@@ -1,7 +1,7 @@
-const VERSION='20261128-torcida';
+const VERSION='20261128-central';
 
 /** Present the existing live DOM in a clean, responsive 16:9 capture surface. */
-export function mountBroadcastMode({panel,gallery,onChange}={}) {
+export function mountBroadcastMode({panel,gallery,onChange,onNavigate}={}) {
   if(!panel?.querySelector)return {enter(){},exit(){},get active(){return false;}};
   const document=panel.ownerDocument,window=document.defaultView;
   const match=panel.querySelector('.live-match'),toolbar=panel.querySelector('.live-match__toolbar');
@@ -26,6 +26,12 @@ export function mountBroadcastMode({panel,gallery,onChange}={}) {
   const actions=make('div','broadcast-controls__actions');
   const fullscreen=button('Tela cheia'),copy=button('Copiar link'),helpToggle=button('Como transmitir'),hide=button('Ocultar controles'),leave=button('Voltar ao site');
   helpToggle.setAttribute('aria-expanded','false');actions.append(fullscreen,copy,helpToggle,hide,leave);
+  const tableLink=button('Tabela e campeonatos'),predictionsLink=button('Palpites');
+  actions.prepend(tableLink,predictionsLink);
+  const reveal=button('Menu do Catimba','broadcast-reveal');reveal.hidden=true;document.body.append(reveal);
+  tableLink.addEventListener('click',()=>{exit();if(typeof onNavigate==='function')onNavigate('menu');});
+  predictionsLink.addEventListener('click',()=>{exit();if(typeof onNavigate==='function')onNavigate('predictions');});
+  reveal.addEventListener('click',showControls);
   const scenes=make('div','broadcast-controls__actions broadcast-controls__scenes');
   const fieldScene=button('Campinho'),posterScene=button('Pôster do X'),gridScene=button('Imagens divididas'),crowdScene=button('Torcida'),previous=button('Imagem anterior'),next=button('Próxima imagem');
   scenes.append(fieldScene,posterScene,gridScene,crowdScene,previous,next);scenes.hidden=!gallery?.count;
@@ -51,7 +57,7 @@ export function mountBroadcastMode({panel,gallery,onChange}={}) {
   previous.addEventListener('click',()=>{gallery?.previous();showScene('x');});
   next.addEventListener('click',()=>{gallery?.next();showScene('x');});
   function fit(){if(!enabled)return;const unit=Math.max(.1,Math.min(window.innerWidth/1280,window.innerHeight/720));document.documentElement.style.setProperty('--broadcast-unit',`${unit}px`);}
-  function showControls(){if(!enabled)return;controls.hidden=false;document.body.classList.remove('broadcast-controls-hidden');}
+  function showControls(){if(!enabled)return;controls.hidden=false;reveal.hidden=true;document.body.classList.remove('broadcast-controls-hidden');}
   function enter(){
     if(enabled){showControls();return;}
     enabled=true;returnUrl=window.location.href;previousFocus=document.activeElement;
@@ -63,14 +69,14 @@ export function mountBroadcastMode({panel,gallery,onChange}={}) {
   function exit(){
     if(!enabled)return;enabled=false;document.body.classList.remove('is-broadcast','broadcast-controls-hidden','broadcast-scene-x');
     if(hadRecording)document.body.classList.add('is-recording-mode');
-    controls.hidden=true;open.setAttribute('aria-pressed','false');
+    controls.hidden=true;reveal.hidden=true;open.setAttribute('aria-pressed','false');
     try{const url=new URL(returnUrl||window.location.href);for(const key of ['transmissao','cena','imagem'])url.searchParams.delete(key);window.history.replaceState(window.history.state,'',url.href);}catch{}
     if(document.fullscreenElement&&document.exitFullscreen)Promise.resolve(document.exitFullscreen()).catch(()=>{});
     if(typeof onChange==='function')onChange(false);
     if(previousFocus?.isConnected)previousFocus.focus({preventScroll:true});else open.focus({preventScroll:true});
   }
   open.addEventListener('click',enter);leave.addEventListener('click',exit);
-  hide.addEventListener('click',()=>{controls.hidden=true;document.body.classList.add('broadcast-controls-hidden');});
+  hide.addEventListener('click',()=>{controls.hidden=true;reveal.hidden=false;document.body.classList.add('broadcast-controls-hidden');});
   helpToggle.addEventListener('click',()=>{help.hidden=!help.hidden;helpToggle.setAttribute('aria-expanded',String(!help.hidden));});
   fullscreen.addEventListener('click',async()=>{
     try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else throw Error('Unavailable');}

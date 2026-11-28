@@ -1,4 +1,7 @@
-const LEAGUE = 'conmebol.libertadores';
+const LEAGUES = {
+  brasileirao:'bra.1',libertadores:'conmebol.libertadores','copa-brasil':'bra.copa_do_brazil',
+  carioca:'bra.camp.carioca',paulista:'bra.camp.paulista'
+};
 const CACHE_TTL = 30_000;
 const memory = new Map();
 const inFlight = new Map();
@@ -8,6 +11,19 @@ const teamKey = value => {
   const key=normalize(value);
   if(['palmeiras','sepalmeiras','pal'].includes(key))return 'palmeiras';
   if(['estudiantes','estudiantesdelaplata','estudianteslp','est'].includes(key))return 'estudiantes';
+  const aliases=[
+    ['atleticomg','atleticomineiro','clubatleticomineiro','cam'],
+    ['athleticopr','athleticoparanaense','atleticoparanaense','cap'],
+    ['vascodagama','vasco','crvascodagama','vas'],
+    ['redbullbragantino','rbbragantino','bragantino','rbb'],
+    ['gremio','gremioportoalegre','gre'],['saopaulo','saopaulofc','sao'],
+    ['flamengo','crflamengo','fla'],['chapecoense','achapecoense','cha'],
+    ['corinthians','sccorinthianspaulista','cor'],['internacional','scinternacional','int'],
+    ['botafogo','botafogofr','bot'],['fluminense','fluminensefc','flu'],
+    ['cruzeiro','cruzeiroec','cru'],['coritiba','coritibafc','cfc'],['mirassol','mirassolfc','mir'],
+    ['bahia','ecbahia','bah'],['vitoria','ecvitoria','vit'],['santos','santosfc','san'],['remo','clubedoremo']
+  ];
+  const group=aliases.find(names=>names.includes(key));if(group)return group[0];
   return key;
 };
 const DEFINITIONS = [
@@ -68,13 +84,14 @@ function dateInBrazil(value) {
 
 function fixtureConfig(fixture) {
   const eventId=String(fixture?.eventId??'');
-  if(typeof fixture?.id!=='string'||!fixture.id||fixture.competition!=='libertadores'
+  const league=LEAGUES[fixture?.competition];
+  if(typeof fixture?.id!=='string'||!fixture.id||!league
     ||!/^\d+$/.test(eventId)||!/^\d{4}$/.test(String(fixture.season))||typeof fixture.kickoff!=='string'
     ||!Number.isFinite(Date.parse(fixture.kickoff))||String(fixture.season)!==fixture.kickoff.slice(0,4)
     ||typeof fixture.home!=='string'||typeof fixture.away!=='string'
     ||!teamKey(fixture.home)||!teamKey(fixture.away)||teamKey(fixture.home)===teamKey(fixture.away))return null;
-  return {eventId,signature:JSON.stringify([fixture.id,eventId,fixture.season,fixture.kickoff,teamKey(fixture.home),teamKey(fixture.away)]),
-    key:`catimba:live-match:v1:${LEAGUE}:${eventId}`};
+  return {eventId,league,signature:JSON.stringify([fixture.id,eventId,fixture.season,fixture.kickoff,teamKey(fixture.home),teamKey(fixture.away)]),
+    key:`catimba:live-match:v1:${league}:${eventId}`};
 }
 
 function safeSource(header,eventId) {
@@ -179,7 +196,7 @@ function eventList(events,home,away) {
 function normalizeSummary(payload,fixture,config) {
   const header=payload?.header;
   if(String(header?.id)!==config.eventId||Number(header.season?.year)!==Number(fixture.season)
-    ||(header.league?.slug&&header.league.slug!==LEAGUE))throw Error('Identidade da partida não confirmada.');
+    ||(header.league?.slug&&header.league.slug!==config.league))throw Error('Identidade da partida não confirmada.');
   const competitions=(Array.isArray(header.competitions)?header.competitions:[])
     .filter(game=>String(game.id)===config.eventId);
   if(competitions.length!==1)throw Error('Partida não localizada de forma única.');
@@ -274,7 +291,7 @@ export async function fetchLiveMatch(fixture,{force=false}={}) {
   const task=(async()=>{
     const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12_000);
     try{
-      const response=await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${LEAGUE}/summary?event=${config.eventId}`,
+      const response=await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${config.league}/summary?event=${config.eventId}`,
         {signal:controller.signal,cache:'no-store'});
       if(!response.ok)throw Error('A fonte não respondeu.');
       const data=normalizeSummary(await response.json(),fixture,config);

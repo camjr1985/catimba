@@ -1,0 +1,62 @@
+let centralNavigationSequence=0;
+
+/** Reuse the site's existing filters and input listeners without remounting them. */
+export function mountCentralNavigation({container,filters,sections={},onNavigate,onCompetitionChange}={}) {
+  if(!container?.ownerDocument)throw new TypeError('A central navigation container is required.');
+  const document=container.ownerDocument;
+  const make=(tag,className,value)=>{
+    const node=document.createElement(tag);
+    if(className)node.className=className;
+    if(value!==undefined)node.textContent=value;
+    return node;
+  };
+  const root=make('div','central-navigation');
+  const heading=make('h2','central-navigation__heading','Central do Catimba');
+  heading.id=`central-navigation-title-${++centralNavigationSequence}`;
+  root.setAttribute('role','region');root.setAttribute('aria-labelledby',heading.id);
+  const introduction=make('p','central-navigation__intro','Escolha o campeonato e navegue entre tabela, palpites e campinhos.');
+  const selection=make('p','central-navigation__selection');selection.setAttribute('aria-live','polite');
+  const filterArea=make('div','central-navigation__filters');
+  if(filters)filterArea.append(filters);
+  const nav=make('nav','central-navigation__links');nav.setAttribute('aria-label','Navegar no Catimba');
+  const buttons=new Map();
+  for(const [key,label] of [['table','Tabela'],['predictions','Palpites'],['players','Jogos e jogadores'],['pitches','Campinhos'],['images','Imagens'],['final','Final encerrada']]){
+    const button=make('button','central-navigation__link',label);button.type='button';button.dataset.section=key;
+    button.addEventListener('click',()=>{
+      setActive(key);
+      if(typeof onNavigate==='function')onNavigate(key,currentSelection());
+      else {
+        const target=sections[key];
+        if(target?.tagName==='DETAILS')target.open=true;
+        target?.scrollIntoView?.({behavior:'auto',block:'start'});
+      }
+    });
+    buttons.set(key,button);nav.append(button);
+  }
+  root.append(heading,introduction,filterArea,selection,nav);container.append(root);
+
+  function currentSelection(){
+    return Object.fromEntries(['competition','season','round'].map(key=>[key,filters?.querySelector(`#${key}`)?.value||'']));
+  }
+  function refresh(){
+    selection.textContent=['competition','season','round'].map(key=>{
+      const select=filters?.querySelector(`#${key}`);
+      return select?.selectedOptions?.[0]?.textContent?.trim()||'';
+    }).filter(Boolean).join(' · ');
+  }
+  function setActive(key){
+    for(const [name,button] of buttons){
+      if(name===key)button.setAttribute('aria-current','location');
+      else button.removeAttribute('aria-current');
+    }
+  }
+  for(const field of filters?.querySelectorAll('select')||[])field.addEventListener('change',()=>{
+    refresh();
+    if(typeof onCompetitionChange==='function')onCompetitionChange(currentSelection(),field.id);
+  });
+  refresh();
+  return {
+    refresh,setActive,
+    setFinalStatus(value){buttons.get('final').textContent=typeof value==='string'&&value.trim()?value.trim().slice(0,100):'Final encerrada';}
+  };
+}

@@ -14,6 +14,8 @@
   <link rel="stylesheet" href="match-pitches.css?v=20261127-arraste">
   <link rel="stylesheet" href="broadcast.css?v=20261128-imagens-x">
   <link rel="stylesheet" href="x-gallery.css?v=20261128-imagens-x">
+  <link rel="stylesheet" href="central-navigation.css?v=20261128-central">
+  <link rel="stylesheet" href="match-explorer.css?v=20261128-central">
 </head>
 <body>
   <header class="site-header">
@@ -48,6 +50,8 @@
   </header>
   <main>
     <p class="notice" id="storage-notice" hidden></p>
+    <div id="central-navigation"></div>
+    <div class="calendar-actions"><button id="refresh-calendar" type="button">Buscar jogos deste campeonato</button><p id="calendar-status" role="status"></p></div>
     <section id="standings-board" aria-labelledby="board-title">
       <div class="board-heading"><div><p class="board-kicker">NA MESA DO CATIMBA</p><h2 id="board-title">Campeões, resultados e classificação</h2></div><button type="button" id="recording-mode" aria-pressed="false">Modo gravação</button></div>
       <div id="live-match-panel"></div>
@@ -85,7 +89,7 @@
       <p id="guest-status" role="status"></p>
     </section>
 
-    <section aria-labelledby="games-title">
+    <section id="predictions-section" aria-labelledby="games-title">
       <h2 id="games-title">Bora palpitar!</h2>
       <div class="filters">
         <label>Campeonato<select id="competition">
@@ -127,6 +131,7 @@
       <p class="muted">Os palpites, convidados e campinhos ficam neste navegador. Exporte uma cópia para guardar ou levar a outro aparelho.</p>
     </section>
 
+    <section id="players-section" aria-labelledby="players-title"><h2 id="players-title">Outros jogos e jogadores</h2><p class="muted">Escolha o campeonato e a rodada na Central do Catimba. Aqui você consulta as escalações e os números de cada partida disponibilizados pela fonte.</p><div id="match-explorer"></div></section>
     <div id="pitch"></div>
 
 
@@ -147,6 +152,7 @@
     </section>
   </main>
   <footer>AQUI TEM FUTEBOL, RESENHA E CATIMBA!</footer>
-  <script type="module" src="app.js?v=20261128-torcida"></script>
+  <a href="#central-navigation" class="central-return">↑ Campeonatos e menu</a>
+  <script type="module" src="app.js?v=20261128-central"></script>
 </body>
 </html>

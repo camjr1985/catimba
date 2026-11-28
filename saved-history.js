@@ -68,7 +68,7 @@ export function mountSavedHistory(container,{
     const predictions=Array.isArray(saved.predictions)?saved.predictions:[];
     const results=Array.isArray(saved.results)?saved.results:[];
     const row=create('tr');row.dataset.historyId=saved.id;
-    const round=saved.round==='archive'?'Arquivo anterior':saved.round?`${saved.round}ª rodada`:'Rodada a identificar';
+    const round=saved.fixture?.roundLabel||(saved.round==='archive'?'Arquivo anterior':saved.round==='final'?'Final':/^\d+$/.test(saved.round)?`${saved.round}ª rodada`:'Rodada a identificar');
     row.append(create('td',`${saved.season||'Temporada anterior'} · ${round}`,'saved-history__period'));
     const game=create('td',undefined,'saved-history__game');
     const label=saved.label||(saved.home&&saved.away?`${saved.home} × ${saved.away}`:'Confronto anterior a identificar');
