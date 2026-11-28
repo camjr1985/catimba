@@ -4,14 +4,15 @@ import { finalLineups } from './lineups.js';
 import { mountTitlePicks } from './title-picks.js?v=20261128-digitacao';
 import { fetchMatchResults } from './match-results.js?v=20261128-automatico';
 import { automaticScore,scorePredictions } from './prediction-scoring.js?v=20261128-automatico';
-import { startAutoRefresh } from './auto-refresh.js?v=20261128-automatico';
+import { startAutoRefresh } from './auto-refresh.js?v=20261128-transmissao';
 import { projectZones } from './standings-zones.js?v=20261128-tabela';
 import { projectStandings } from './standings-projection.js?v=20261128-tabela';
 import { enhanceScoreInput } from './score-input.js?v=20261128-digitacao';
 import { readSavedSources,recoverMissing,buildHistoryRows } from './history-data.js?v=20261128-historico';
 import { mountSavedHistory } from './saved-history.js?v=20261128-historico';
 import { fetchLiveMatch } from './live-match-data.js?v=20261128-campo-ao-vivo';
-import { mountLiveMatch } from './live-match.js?v=20261128-arraste-ao-vivo';
+import { mountLiveMatch } from './live-match.js?v=20261128-transmissao';
+import { mountBroadcastMode } from './broadcast.js?v=20261128-transmissao';
 
 const $ = id => document.getElementById(id);
 const KEY = 'catimba:v2';
@@ -522,3 +523,4 @@ renderComparisonPeople();renderRounds();renderGames();renderPitch();renderTitleP
 autoRefreshController=startAutoRefresh({refreshResults:refreshOfficialResults,refreshStandings});
 liveMatchView=mountLiveMatch($('live-match-panel'),{fixture:fixtures.find(game=>game.eventId==='401912519'),onRefresh:()=>liveMatchRefresh?.refresh()});
 liveMatchRefresh=startAutoRefresh({refreshResults:refreshLiveMatch,refreshStandings:async()=>{},resultInterval:30000});
+mountBroadcastMode({panel:$('live-match-panel'),onChange:enabled=>liveMatchRefresh.setBackgroundUpdates(enabled)});

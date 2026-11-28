@@ -10,7 +10,8 @@ function interval(value, fallback) {
  * Refresh the visible Catimba page without overlapping automatic cycles.
  * Starts immediately with results and standings. Results bypass their cache;
  * standings run when their interval expires. Hidden/offline pages pause, then
- * catch up when visible/online. refresh() queues both; stop() removes timers
+ * catch up when visible/online. Transmission mode can explicitly keep a hidden
+ * tab updating; offline pages still pause. refresh() queues both; stop() removes timers
  * and listeners (requests already started are allowed to settle).
  *
  * The callback owns source errors and UI feedback. A rejected callback never
@@ -21,6 +22,7 @@ export function startAutoRefresh({
   refreshStandings,
   document = globalThis.document,
   window = globalThis.window,
+  backgroundUpdates = false,
   resultInterval = DEFAULT_RESULTS_INTERVAL,
   standingsInterval = DEFAULT_STANDINGS_INTERVAL
 } = {}) {
@@ -36,8 +38,9 @@ export function startAutoRefresh({
   let pending = false, pendingStandings = false;
   let lastResultsAttempt = null, lastStandingsAttempt = null;
   let runPromise = Promise.resolve();
+  let allowBackground = backgroundUpdates === true;
 
-  const paused = () => stopped || document?.hidden === true || window?.navigator?.onLine === false;
+  const paused = () => stopped || (document?.hidden === true && !allowBackground) || window?.navigator?.onLine === false;
 
   function clearScheduled() {
     if (timer !== null) clearTimer(timer);
@@ -106,6 +109,15 @@ export function startAutoRefresh({
   return {
     /** Request both sources; concurrent calls collapse into one queued cycle. */
     refresh() { return request(true); },
+    /** Keep a shared transmission tab updating while its studio is focused. */
+    setBackgroundUpdates(enabled) {
+      if (stopped) return Promise.resolve();
+      const next = enabled === true;
+      if (next === allowBackground) return runPromise;
+      allowBackground = next;
+      if (paused()) { clearScheduled(); return runPromise; }
+      return request(false);
+    },
     stop() {
       if (stopped) return;
       stopped = true;

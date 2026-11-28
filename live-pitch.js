@@ -130,6 +130,17 @@ export function mountLivePitch(container,{fixture={}}={}) {
     } catch {text(positionStatus,'Posição ajustada nesta tela. Não foi possível guardar no navegador.');}
   }
 
+  const ResizeObserverClass=document.defaultView?.ResizeObserver;
+  if(typeof ResizeObserverClass==='function'){
+    const observer=new ResizeObserverClass(()=>{
+      if(drag)return;
+      for(const nodes of Object.values(teamNodes))for(const [key,entry] of nodes.buttons){
+        place(entry,positions.get(key)||entry.position);
+      }
+    });
+    observer.observe(field);
+  }
+
   function flushPending() {
     if(pendingData){const next=pendingData;pendingData=null;update(next);}
   }

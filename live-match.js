@@ -1,4 +1,4 @@
-import { mountLivePitch } from './live-pitch.js?v=20261128-arraste-ao-vivo';
+import { mountLivePitch } from './live-pitch.js?v=20261128-transmissao';
 
 let liveMatchSequence=0;
 
