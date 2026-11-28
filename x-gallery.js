@@ -43,7 +43,7 @@ export function mountXGallery(container,{posts:initialPosts=[],onChange}={}){
   const root=make('div','x-gallery');root.setAttribute('role','region');
   const instance=++gallerySequence;
   const header=make('div','x-gallery__header');
-  const heading=make('h3','x-gallery__heading','Campeões e jogadores · imagens do X');heading.id=`x-gallery-title-${instance}`;
+  const heading=make('h3','x-gallery__heading','Campeões, jogadores e torcida · imagens do X');heading.id=`x-gallery-title-${instance}`;
   root.setAttribute('aria-labelledby',heading.id);
   header.append(heading,make('p','x-gallery__intro','Fotos e artes das publicações indicadas. Escolha uma imagem para mostrar como pôster, ou use o mosaico para exibir até quatro imagens.'));
   const toolbar=make('div','x-gallery__toolbar');

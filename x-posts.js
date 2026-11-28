@@ -15,5 +15,21 @@ export const officialXPosts=[
   {id:'carlos-miguel-2',title:'Carlos Miguel · pré-final de 22/11 · foto 2',author:'@Palmeiras',
     postUrl:'https://x.com/Palmeiras/status/2124578865150586946/photo/2',
     imageUrl:'https://pbs.twimg.com/media/HXwFNwlXcAE4D6n.jpg',
-    alt:'Segundo retrato do goleiro Carlos Miguel na publicação de preparação para a final.',publishedAt:'Pré-final · 22/11/2026 · foto 2'}
+    alt:'Segundo retrato do goleiro Carlos Miguel na publicação de preparação para a final.',publishedAt:'Pré-final · 22/11/2026 · foto 2'},
+  {id:'torcida-1',title:'Torcida recebendo a equipe · pré-final',author:'@Palmeiras',
+    postUrl:'https://x.com/Palmeiras/status/2125757391346045414/photo/2',
+    imageUrl:'https://pbs.twimg.com/media/HYA1DY5XYAAGBSe.jpg',
+    alt:'Grupo de torcedores do Palmeiras, com um senhor de cachecol fazendo sinal de positivo em primeiro plano.',publishedAt:'Pré-final · publicado em 26/11/2026 · 01:03 UTC'},
+  {id:'torcida-2',title:'A galera registrando a recepção · pré-final',author:'@Palmeiras',
+    postUrl:'https://x.com/Palmeiras/status/2125757391346045414/photo/3',
+    imageUrl:'https://pbs.twimg.com/media/HYA1DY2XYAAmmDH.jpg',
+    alt:'Torcedores sorrindo na recepção à equipe, com uma torcedora registrando o encontro pelo celular.',publishedAt:'Pré-final · publicado em 26/11/2026 · 01:03 UTC'},
+  {id:'torcida-3',title:'Torcedores na recepção ao Palmeiras · pré-final',author:'@Palmeiras',
+    postUrl:'https://x.com/Palmeiras/status/2125757391346045414/photo/5',
+    imageUrl:'https://pbs.twimg.com/media/HYA1DY6WYAAFPq8.jpg',
+    alt:'Grupo de torcedores de verde, com um torcedor de óculos e boné xadrez no centro.',publishedAt:'Pré-final · publicado em 26/11/2026 · 01:03 UTC'},
+  {id:'torcida-4',title:'O sorriso da torcida · pré-final',author:'@Palmeiras',
+    postUrl:'https://x.com/Palmeiras/status/2125757391346045414/photo/6',
+    imageUrl:'https://pbs.twimg.com/media/HYA1EtBXoAAS-Mw.jpg',
+    alt:'Torcedora sorrindo com a camisa amarela do Palmeiras, ao lado de outros torcedores.',publishedAt:'Pré-final · publicado em 26/11/2026 · 01:03 UTC'}
 ];
