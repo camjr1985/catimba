@@ -2,7 +2,9 @@
 const LEAGUES = {
   brasileirao: 'bra.1',
   libertadores: 'conmebol.libertadores',
-  'copa-brasil': 'bra.copa_do_brazil'
+  'copa-brasil': 'bra.copa_do_brazil',
+  carioca: 'bra.camp.carioca',
+  paulista: 'bra.camp.paulista'
 };
 const CACHE_VERSION = 1;
 const CACHE_TTL = 3 * 60 * 1000;
@@ -43,6 +45,7 @@ const TEAM_ALIASES = [
 ];
 const canonicalTeams = new Map(TEAM_ALIASES.flatMap(names => names.map(name => [name, names[0]])));
 const canonical = value => canonicalTeams.get(normalize(value)) || normalize(value);
+export const canonicalTeamKey=canonical;
 
 function numberScore(value) {
   if (value && typeof value === 'object') value = value.value ?? value.displayValue;

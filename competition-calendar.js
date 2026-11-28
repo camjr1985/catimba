@@ -1,0 +1,133 @@
+const LEAGUES={brasileirao:'bra.1',libertadores:'conmebol.libertadores','copa-brasil':'bra.copa_do_brazil',carioca:'bra.camp.carioca',paulista:'bra.camp.paulista'};
+const TTL=180_000,MAX_EVENTS=1000;
+const cache=new Map(),inFlight=new Map();
+const LABELS={
+  final:'Final',finals:'Final',semifinals:'Semifinais','semi-finals':'Semifinais',
+  quarterfinals:'Quartas de final','quarter-finals':'Quartas de final',
+  'round-of-16':'Oitavas de final','group-stage':'Fase de grupos',
+  'taca-guanabara':'Taça Guanabara','taca-rio':'Taça Rio',
+  'first-round':'Primeira fase','second-round':'Segunda fase','third-round':'Terceira fase',
+  'fourth-round':'Quarta fase','fifth-round':'Quinta fase',
+  'qualifying-first-round':'Primeira fase preliminar','qualifying-second-round':'Segunda fase preliminar',
+  'qualifying-third-round':'Terceira fase preliminar'
+};
+const text=value=>typeof value==='string'?value.trim().slice(0,140):'';
+
+function configuration(competition,season){
+  const league=LEAGUES[competition],year=String(season??'');
+  if(!league||!/^202[67]$/.test(year))return null;
+  return {competition,season:year,league,key:`catimba:competition-calendar:v1:${league}:${year}`,
+    sourceUrl:`https://www.espn.com.br/futebol/placar/_/liga/${league}/data/${year}0101`};
+}
+
+function sourceLink(links,fallback){
+  for(const link of Array.isArray(links)?links:[]){
+    try{const url=new URL(link?.href);if(url.protocol==='https:'&&/(^|\.)espn\.(com|com\.br)$/i.test(url.hostname))return url.href;}catch{}
+  }
+  return fallback;
+}
+
+function brazilDay(value){
+  const parts=new Intl.DateTimeFormat('en',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(value));
+  const part=name=>parts.find(item=>item.type===name)?.value;
+  return `${part('year')}-${part('month')}-${part('day')}`;
+}
+
+function phase(event,kickoff){
+  const slug=text(event.season?.slug).toLowerCase();
+  if(LABELS[slug])return {round:['final','finals'].includes(slug)?'final':`phase:${slug}`,roundLabel:LABELS[slug]};
+  const week=event.week?.number;
+  if(Number.isInteger(week)&&week>0&&week<=100)return {round:String(week),roundLabel:`${week}ª rodada`};
+  const day=brazilDay(kickoff),[year,month,date]=day.split('-');
+  return {round:`date:${day}`,roundLabel:`Jogos de ${date}/${month}/${year}`};
+}
+
+function fixtureFrom(event,config){
+  const id=String(event?.id??'');
+  const kickoff=typeof event?.date==='string'?event.date:'';
+  if(!/^\d{1,25}$/.test(id)||Number(event?.season?.year)!==Number(config.season)
+    ||!/^\d{4}-\d{2}-\d{2}T/.test(kickoff)||kickoff.slice(0,4)!==config.season
+    ||!Number.isFinite(Date.parse(kickoff)))return null;
+  const contests=(Array.isArray(event.competitions)?event.competitions:[])
+    .filter(contest=>String(contest?.id)===id&&Array.isArray(contest.competitors)&&contest.competitors.length===2);
+  if(contests.length!==1)return null;
+  const contest=contests[0],homes=contest.competitors.filter(team=>team?.homeAway==='home'),aways=contest.competitors.filter(team=>team?.homeAway==='away');
+  if(homes.length!==1||aways.length!==1)return null;
+  const home=text(homes[0].team?.displayName||homes[0].team?.name),away=text(aways[0].team?.displayName||aways[0].team?.name);
+  const homeId=String(homes[0].team?.id??''),awayId=String(aways[0].team?.id??'');
+  if(!home||!away||home.toLocaleLowerCase('pt-BR')===away.toLocaleLowerCase('pt-BR')
+    ||!/^\d+$/.test(homeId)||!/^\d+$/.test(awayId)||homeId===awayId)return null;
+  return {id:`${config.competition}:${config.season}:espn:${id}`,eventId:id,
+    competition:config.competition,season:config.season,...phase(event,kickoff),
+    home,away,kickoff,stadium:text(contest.venue?.fullName||event.venue?.displayName)||'Estádio não informado pela fonte',
+    sourceUrl:sourceLink([...(Array.isArray(event.links)?event.links:[]),...(Array.isArray(contest.links)?contest.links:[])],`https://www.espn.com.br/futebol/partida/_/jogoId/${id}`)};
+}
+
+function normalize(payload,config){
+  const leagues=(Array.isArray(payload?.leagues)?payload.leagues:[]).filter(league=>league?.slug===config.league);
+  if(leagues.length!==1||Number(leagues[0].season?.year)!==Number(config.season))throw Error('A fonte não confirmou o calendário desta temporada.');
+  if(!Array.isArray(payload.events)||payload.events.length>MAX_EVENTS)throw Error('Calendário inválido ou grande demais.');
+  const fixtures=[],ids=new Set();let rejected=0;
+  for(const event of payload.events){
+    const fixture=fixtureFrom(event,config);
+    if(!fixture){rejected++;continue;}
+    if(ids.has(fixture.eventId))continue;
+    ids.add(fixture.eventId);fixtures.push(fixture);
+  }
+  fixtures.sort((a,b)=>Date.parse(a.kickoff)-Date.parse(b.kickoff)||a.home.localeCompare(b.home,'pt-BR'));
+  const messages=[];
+  if(payload.events.length===MAX_EVENTS)messages.push('A fonte atingiu o limite da consulta; o calendário pode estar incompleto.');
+  if(rejected)messages.push(`${rejected} partida${rejected===1?' foi descartada':'s foram descartadas'} por identificação incompleta.`);
+  if(!fixtures.length)messages.push('A fonte ainda não disponibilizou jogos confirmados desta temporada.');
+  return {...config,fixtures,fetchedAt:new Date().toISOString(),stale:false,error:messages.join(' ')};
+}
+
+function validFixture(fixture,config){
+  if(!fixture||fixture.competition!==config.competition||fixture.season!==config.season
+    ||!/^\d{1,25}$/.test(fixture.eventId)||fixture.id!==`${config.competition}:${config.season}:espn:${fixture.eventId}`
+    ||typeof fixture.kickoff!=='string'||fixture.kickoff.slice(0,4)!==config.season||!Number.isFinite(Date.parse(fixture.kickoff))
+    ||typeof fixture.round!=='string'||!fixture.round||fixture.round.length>100
+    ||typeof fixture.roundLabel!=='string'||!fixture.roundLabel||fixture.roundLabel.length>140
+    ||typeof fixture.home!=='string'||!fixture.home||fixture.home.length>140||typeof fixture.away!=='string'||!fixture.away||fixture.away.length>140
+    ||fixture.home===fixture.away||typeof fixture.stadium!=='string'||fixture.stadium.length>140)return false;
+  return sourceLink([{href:fixture.sourceUrl}],null)===fixture.sourceUrl;
+}
+
+function readSaved(config){
+  let value=cache.get(config.key);
+  if(!value){try{const raw=globalThis.localStorage?.getItem(config.key);if(raw&&raw.length<=2_000_000)value=JSON.parse(raw);}catch{}}
+  if(!value||value.version!==1||value.competition!==config.competition||value.season!==config.season||value.league!==config.league
+    ||value.sourceUrl!==config.sourceUrl||typeof value.error!=='string'||value.error.length>1000
+    ||!Number.isFinite(Date.parse(value.fetchedAt))||Date.parse(value.fetchedAt)>Date.now()+300_000
+    ||!Array.isArray(value.fixtures)||value.fixtures.length>MAX_EVENTS||!value.fixtures.every(fixture=>validFixture(fixture,config))
+    ||new Set(value.fixtures.map(fixture=>fixture.eventId)).size!==value.fixtures.length)return null;
+  cache.set(config.key,value);return value;
+}
+
+const copy=value=>({...value,fixtures:value.fixtures.map(fixture=>({...fixture}))});
+
+/** Public source fixtures only; no prediction, result or participant storage is touched. */
+export async function fetchCompetitionCalendar({competition,season,force=false}={}){
+  const config=configuration(competition,season);
+  if(!config)return {competition,season:String(season??''),fixtures:[],fetchedAt:null,stale:false,error:'Campeonato ou temporada não configurado.',sourceUrl:''};
+  const saved=readSaved(config),age=saved?Date.now()-Date.parse(saved.fetchedAt):Infinity;
+  if(!force&&age>=0&&age<TTL)return copy({...saved,stale:false});
+  if(inFlight.has(config.key))return inFlight.get(config.key).then(copy);
+  const task=(async()=>{
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15_000);
+    try{
+      // The soccer endpoint accepts a four-digit year. Date ranges return HTTP 400.
+      const response=await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${config.league}/scoreboard?dates=${config.season}&limit=${MAX_EVENTS}`,
+        {cache:'no-store',signal:controller.signal});
+      if(!response.ok)throw Error('A fonte do calendário não respondeu.');
+      const result=normalize(await response.json(),config),stored={...result,version:1};cache.set(config.key,stored);
+      try{globalThis.localStorage?.setItem(config.key,JSON.stringify(stored));}catch{}
+      return result;
+    }catch{
+      if(saved)return {...saved,stale:true,error:'Não foi possível atualizar o calendário. Exibindo a última consulta guardada.'};
+      return {...config,fixtures:[],fetchedAt:null,stale:true,error:'A fonte não disponibilizou um calendário válido desta temporada. Tente atualizar depois.'};
+    }finally{clearTimeout(timer);}
+  })();
+  inFlight.set(config.key,task);
+  try{return copy(await task);}finally{inFlight.delete(config.key);}
+}

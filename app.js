@@ -2,19 +2,23 @@ import { mountPitch } from './campinho.js';
 import { mountMatchPitches } from './match-pitches.js?v=20261127-arraste';
 import { finalLineups } from './lineups.js';
 import { mountTitlePicks } from './title-picks.js?v=20261128-digitacao';
-import { fetchMatchResults } from './match-results.js?v=20261128-automatico';
+import { fetchMatchResults,canonicalTeamKey } from './match-results.js?v=20261128-central';
 import { automaticScore,scorePredictions } from './prediction-scoring.js?v=20261128-automatico';
 import { startAutoRefresh } from './auto-refresh.js?v=20261128-transmissao';
 import { projectZones } from './standings-zones.js?v=20261128-tabela';
 import { projectStandings } from './standings-projection.js?v=20261128-tabela';
 import { enhanceScoreInput } from './score-input.js?v=20261128-digitacao';
 import { readSavedSources,recoverMissing,buildHistoryRows } from './history-data.js?v=20261128-historico';
-import { mountSavedHistory } from './saved-history.js?v=20261128-historico';
-import { fetchLiveMatch } from './live-match-data.js?v=20261128-campo-ao-vivo';
+import { mountSavedHistory } from './saved-history.js?v=20261128-central';
+import { fetchLiveMatch } from './live-match-data.js?v=20261128-central';
 import { mountLiveMatch } from './live-match.js?v=20261128-transmissao';
-import { mountBroadcastMode } from './broadcast.js?v=20261128-torcida';
+import { mountBroadcastMode } from './broadcast.js?v=20261128-central';
 import { mountXGallery } from './x-gallery.js?v=20261128-torcida';
 import { officialXPosts } from './x-posts.js?v=20261128-torcida';
+import { mountCentralNavigation } from './central-navigation.js?v=20261128-central';
+import { fetchChampionshipStandings,renderChampionshipStandings } from './championship-standings.js?v=20261128-central';
+import { mountMatchExplorer } from './match-explorer.js?v=20261128-central';
+import { fetchCompetitionCalendar } from './competition-calendar.js?v=20261128-central';
 
 const $ = id => document.getElementById(id);
 const KEY = 'catimba:v2';
@@ -51,6 +55,7 @@ const fixtures = [
   {id:'copa-brasil:2026:final:gremio-palmeiras',competition:'copa-brasil',season:'2026',round:'final',home:'Grêmio',away:'Palmeiras',stadium:'Arena Mané Garrincha, Brasília',kickoff:'2026-12-06T16:00:00-03:00'}
 ];
 const brazilTeams2026=[...new Set(fixtures.filter(game=>game.competition==='brasileirao'&&game.round==='38').flatMap(game=>[game.home,game.away]))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+const fixedFixtureIds=new Set(fixtures.map(game=>game.id));
 const blankState = () => ({version:2,participants:[{id:'carlinhos',name:'Carlinhos'},{id:'tiba',name:'Tiba'}],predictions:{},results:{},champions:{},tournamentChampions:{},lineups:{},teamLineups:{},legacy:{},updatedAt:null});
 const isRecord = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 const validScore = value => value === null || (Number.isInteger(value) && value >= 0 && value <= 99);
@@ -155,9 +160,13 @@ let titlePicksView=null,officialResults={},latestStandingsTables=[];
 let resultsRequest=0;
 let autoRefreshController=null,officialViewsPending=false;
 let liveMatchView=null,liveMatchRefresh=null,pendingLiveMatch=null;
+let centralNavigation=null,broadcastController=null,matchExplorer=null,calendarRequest=0,archiveWasOpen=false;
 function applyLiveMatch(data) {
   if(document.activeElement?.classList.contains('catimba-score-input')){pendingLiveMatch=data;return;}
   pendingLiveMatch=null;liveMatchView?.update(data);
+  const summary=$('final-archive-summary');
+  if(summary)summary.textContent=data.completed?`Final encerrada · ${data.home.name} ${data.home.score} × ${data.away.score} ${data.away.name} · ver campinho e imagens`:'Final da Libertadores · ver placar, campinho e imagens';
+  centralNavigation?.setFinalStatus(data.completed?'Final encerrada':'Final da Libertadores');
 }
 async function refreshLiveMatch(options={}) {
   const fixture=fixtures.find(game=>game.eventId==='401912519');
@@ -170,6 +179,7 @@ const scoreControls=new WeakMap();
 let scorePreviewTimer;
 let standingsRenderPending=false;
 function requestStandingsRender() {
+  if($('competition').value!=='brasileirao')return;
   if(!latestStandingsTables.length)return;
   if(document.activeElement?.classList.contains('catimba-score-input')){standingsRenderPending=true;return;}
   renderStandings(latestStandingsTables);
@@ -204,14 +214,18 @@ function persist(message='Salvo automaticamente neste navegador.') {
 }
 function element(tag,text,className) { const node=document.createElement(tag); if(text!==undefined) node.textContent=text; if(className) node.className=className; return node; }
 function currentFixtures() { return fixtures.filter(g=>g.competition===$('competition').value&&g.season===$('season').value&&g.round===$('round').value); }
+function roundLabel(game){return game.roundLabel||(game.round==='final'?'Final':game.round==='archive'?'Histórico provisório':/^\d+$/.test(game.round)?`${game.round}ª rodada`:game.round);}
 function renderRounds() {
   const current=$('round').value;
   const rounds=[...new Set(fixtures.filter(g=>g.competition===$('competition').value&&g.season===$('season').value).map(g=>g.round))];
   $('round').replaceChildren();
-  for(const round of rounds) { const option=element('option',round==='final'?'Final':round==='archive'?'Histórico provisório':`${round}ª rodada`); option.value=round; $('round').append(option); }
+  for(const round of rounds) { const game=fixtures.find(game=>game.competition===$('competition').value&&game.season===$('season').value&&game.round===round);const option=element('option',roundLabel(game)); option.value=round; $('round').append(option); }
   if (!rounds.length) { const option=element('option','Aguardando calendário'); option.value=''; $('round').append(option); }
   $('round').disabled=!rounds.length;
-  $('round').value=rounds.includes(current)?current:rounds.includes('38')?'38':rounds[0]||'';
+  const candidates=fixtures.filter(game=>game.competition===$('competition').value&&game.season===$('season').value&&!game.archived).sort((a,b)=>Date.parse(a.kickoff)-Date.parse(b.kickoff));
+  const nearest=candidates.find(game=>Date.parse(game.kickoff)>=Date.now())||candidates.at(-1);
+  $('round').value=rounds.includes(current)?current:rounds.includes('38')?'38':nearest?.round||rounds[0]||'';
+  centralNavigation?.refresh();
 }
 function renderRanking() {
   const {totals,countedMatches,pendingMatches,cachedMatches}=scorePredictions(state.participants,fixtures,state.predictions,officialResults);
@@ -229,7 +243,7 @@ function scoreRow(game,participant) {
     const goalLabel=element('label',undefined,'score-team');goalLabel.append(element('span',team,'score-team-name'));
     const input=element('input');input.value=pair?.[i]??'';
     input.dataset.matchId=game.id;input.dataset.participantId=participant.id;input.dataset.scoreIndex=String(i);
-    input.setAttribute('aria-label',`${who}: ${team} (${game.round==='final'?'final':game.round+'ª rodada'})`);
+    input.setAttribute('aria-label',`${who}: ${team} (${game.round==='final'?'final':roundLabel(game)})`);
     goalLabel.append(input);inputs.append(goalLabel);
     const control=enhanceScoreInput(input,{onValue:value=>{
       state.predictions[game.id]??={};
@@ -256,11 +270,12 @@ function renderGames() {
   const games=all.filter(g=>normal(`${g.home} ${g.away}`).includes(query));
   $('games').replaceChildren();$('fixture-info').replaceChildren();
   if(all.length) {
-    const source=element('a',all[0].archived?'':'Calendário conferido em fonte oficial');source.href=$('competition').value==='libertadores'?PALMEIRAS_SOURCE:$('competition').value==='copa-brasil'?COPA_SOURCE:CBF_SOURCE;source.target='_blank';source.rel='noopener noreferrer';
+    const dynamic=all.some(game=>!fixedFixtureIds.has(game.id));
+    const source=element('a',all[0].archived?'':dynamic?'Jogos informados pela ESPN':'Calendário conferido em fonte oficial');source.href=all[0].sourceUrl||($('competition').value==='libertadores'?PALMEIRAS_SOURCE:$('competition').value==='copa-brasil'?COPA_SOURCE:CBF_SOURCE);source.target='_blank';source.rel='noopener noreferrer';
     if(all[0].archived) $('fixture-info').textContent='Arquivo dos palpites da versão anterior. Este confronto provisório não pertence à tabela oficial da 37ª rodada e não entra na pontuação.';
-    else { $('fixture-info').append(source,document.createTextNode(' · Conferido em 27/11/2026. Horários abaixo em Brasília e Lisboa.')); }
+    else { $('fixture-info').append(source,document.createTextNode(dynamic?' · Horários abaixo em Brasília e Lisboa.':' · Conferido em 27/11/2026. Horários abaixo em Brasília e Lisboa.')); }
   } else $('fixture-info').textContent=`${names[$('competition').value]} ${$('season').value}: os jogos ainda não foram cadastrados e conferidos no Catimba. O calendário será incluído após a conferência da fonte oficial.`;
-  $('count').textContent=all.length?`${games.length} de ${all.length} jogo${all.length===1?'':'s'}${$('round').value==='38'?' · 20 times na rodada':''}`:'Aguardando jogos conferidos';
+  $('count').textContent=all.length?`${games.length} de ${all.length} jogo${all.length===1?'':'s'} · ${new Set(all.flatMap(game=>[game.home,game.away])).size} times na seleção`:'Aguardando jogos conferidos';
   for(const game of games) {
     const article=element('article');article.dataset.matchId=game.id;article.append(element('h3',`${game.home} × ${game.away}`));
     article.append(element('p',game.kickoff?`${dateLabel(game.kickoff,'America/Sao_Paulo')} (Brasília) · ${dateLabel(game.kickoff,'Europe/Lisbon')} (Lisboa) · ${game.stadium}`:game.stadium,'match-meta'));
@@ -272,6 +287,7 @@ function renderGames() {
   }
   if(!games.length) $('games').append(element('p',all.length?'Nenhum jogo encontrado. Tente outro nome de time.':'Assim que os confrontos forem conferidos, os campos para palpitar aparecerão aqui.','empty'));
   renderChampions();renderRanking();renderOfficialBlocks();
+  matchExplorer?.updateFixtures(currentFixtures());
 }
 function renderPitch() { mountPitch($('pitch'),{participants:state.participants,lineups:state.lineups,onSave:(id,lineup)=>{state.lineups[id]=lineup;return persist('Campinho salvo neste navegador.');}}); }
 function renderMatchPitches() {
@@ -330,7 +346,8 @@ function renderTitlePicks() {
   });
 }
 function boardRoundFixtures() {
-  return fixtures.filter(game=>game.competition==='brasileirao'&&game.season===$('standings-season').value&&game.round===$('board-round').value);
+  const competition=$('competition').value;
+  return fixtures.filter(game=>game.competition===competition&&game.season===$('standings-season').value&&game.round===(competition==='brasileirao'?$('board-round').value:$('round').value));
 }
 function renderComparisonPeople() {
   const selected=$('comparison-person').value;
@@ -342,7 +359,7 @@ function renderSavedHistory() {
   mountSavedHistory($('saved-history'),{rows,participants:state.participants,officialResults,onOpen:id=>{
     const game=fixtures.find(item=>item.id===id);if(!game)return;
     $('competition').value=game.competition;$('season').value=game.season;
-    $('search').value='';renderRounds();$('round').value=game.round;renderGames();
+    $('search').value='';changeCurrentSelection({round:game.round});
     const target=[...$('games').querySelectorAll('article')].find(item=>item.dataset.matchId===id);
     target?.scrollIntoView({block:'center',behavior:'smooth'});
   }});
@@ -378,7 +395,8 @@ function renderBoardResults() {
 }
 async function refreshOfficialResults({force=false}={}) {
   const request=++resultsRequest;
-  const relevant=fixtures.filter(game=>!game.archived);
+  const visibleIds=new Set(currentFixtures().map(game=>game.id));
+  const relevant=fixtures.filter(game=>!game.archived&&(fixedFixtureIds.has(game.id)||visibleIds.has(game.id)||state.predictions[game.id]));
   $('results-status').textContent='Consultando os resultados das partidas…';
   try {
     const data=await fetchMatchResults(relevant,{force});if(request!==resultsRequest)return;
@@ -391,6 +409,7 @@ async function refreshOfficialResults({force=false}={}) {
 function applyOfficialViews() {
   if(document.activeElement?.classList.contains('catimba-score-input')){officialViewsPending=true;return;}
   officialViewsPending=false;
+  matchExplorer?.updateResults(officialResults);
   renderOfficialBlocks();renderBoardResults();renderRanking();renderSavedHistory();titlePicksView?.updateOfficialResults(boardFinals());
   titlePicksView?.updateChampions([{key:'libertadores:2026',champion:officialResults['libertadores:2026:final:palmeiras-estudiantes']?.winner||null},{key:'copa-brasil:2026',champion:officialResults['copa-brasil:2026:final:gremio-palmeiras']?.winner||null}]);
   requestStandingsRender();
@@ -408,8 +427,9 @@ $('guest-form').onsubmit=event=>{
   if(state.participants.length>=100) {$('guest-status').textContent='Limite de 100 participantes atingido.';return;}
   state.participants.push({id:`guest-${crypto.randomUUID()}`,name});const saved=persist();$('guest-name').value='';$('guest-status').textContent=saved?`${name} entrou no Catimba. Já pode palpitar e montar seu campinho.`:`${name} foi adicionado, mas não foi possível salvar. Exporte uma cópia.`;renderGames();renderPitch();renderMatchPitches();renderTitlePicks();renderComparisonPeople();renderSavedHistory();if(latestStandingsTables.length)renderStandings(latestStandingsTables);
 };
-$('search').oninput=renderGames;$('round').onchange=()=>{renderGames();refreshOfficialResults();};
-$('competition').onchange=$('season').onchange=()=>{renderRounds();renderGames();refreshOfficialResults();};
+$('search').oninput=renderGames;
+$('round').onchange=()=>{renderGames();renderBoardResults();centralNavigation?.refresh();refreshOfficialResults();};
+$('competition').onchange=$('season').onchange=()=>changeCurrentSelection();
 $('save').onclick=()=>persist('Palpites e campinhos salvos neste navegador.');
 $('export').onclick=()=>{
   const url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));const anchor=element('a');anchor.href=url;anchor.download=`catimba-${new Date().toISOString().slice(0,10)}.json`;anchor.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('backup-status').textContent='Histórico exportado com palpites, campeões, convidados e campinhos.';
@@ -424,7 +444,7 @@ $('import').onchange=async()=>{
     imported.teamLineups??={};
     imported.tournamentChampions??={};
     localStorage.setItem(`catimba:before-import:${Date.now()}`,JSON.stringify(state));
-    localStorage.setItem(KEY,JSON.stringify(imported));state=imported;loadSavedHistory({recover:false});syncLegacyFixture();$('backup-status').textContent='Histórico restaurado. A versão anterior ficou guardada neste navegador.';renderRounds();renderGames();renderPitch();renderMatchPitches();renderTitlePicks();renderComparisonPeople();renderSavedHistory();if(latestStandingsTables.length)renderStandings(latestStandingsTables);
+    localStorage.setItem(KEY,JSON.stringify(imported));state=imported;loadSavedHistory({recover:false});syncLegacyFixture();$('backup-status').textContent='Histórico restaurado. A versão anterior ficou guardada neste navegador.';renderRounds();renderGames();renderPitch();renderMatchPitches();renderTitlePicks();renderComparisonPeople();renderSavedHistory();if(latestStandingsTables.length)renderStandings(latestStandingsTables);if(hasUnloadedSavedFixtures())void ensureCalendar();
   } catch { $('backup-status').textContent='Não foi possível restaurar. Use um arquivo de histórico do Catimba exportado nesta versão. Seus palpites atuais foram mantidos.'; }
   $('import').value='';
 };
@@ -438,6 +458,7 @@ function collectTables(node,season) {
   return tables;
 }
 function renderStandings(tables) {
+  if($('competition').value!=='brasileirao')return;
   standingsRenderPending=false;
   $('standings').replaceChildren();
   const season=$('standings-season').value,view=$('standings-view').value;
@@ -486,7 +507,26 @@ function renderStandings(tables) {
   $('zone-explanation').textContent=season==='2026'?`Vagas para 2027: projeção com ${view==='real'?'a classificação atual':'as posições de cada tabela'} e os desfechos possíveis das finais. Copa do Brasil é uma indicação sobreposta via permanência na Série A; outras vias de entrada também existem.`:'As regras de vagas desta temporada serão conferidas antes de marcar as zonas.';
 }
 async function refreshStandings({reset=false}={}) {
-  const request=++standingsRequest,competition='brasileirao',season=$('standings-season').value;
+  const request=++standingsRequest,competition=$('competition').value,season=$('standings-season').value;
+  const brazil=competition==='brasileirao';
+  $('standings-view').closest('label').hidden=!brazil;
+  document.querySelector('.zone-rules').hidden=!brazil;
+  $('board-round').closest('label').hidden=!brazil;
+  if(!brazil){
+    $('comparison-person-label').hidden=true;$('comparison-status').hidden=true;
+    $('standings').replaceChildren();$('zone-legend').replaceChildren();$('zone-explanation').textContent='';$('standings-source').replaceChildren();
+    $('standings-title').textContent=`Classificação · ${names[competition]} ${season}`;
+    $('standings-status').textContent=`Consultando ${names[competition]} ${season}…`;$('refresh-standings').disabled=true;
+    try{
+      const data=await fetchChampionshipStandings({competition,season,force:true});
+      if(request!==standingsRequest)return;
+      $('standings-title').textContent=`${data.kind==='knockout'?'Fases e confrontos':'Classificação'} · ${names[competition]} ${season}`;
+      renderChampionshipStandings($('standings'),data);
+      $('standings-status').textContent=data.stale?'Consulta indisponível; a cópia guardada está identificada abaixo.':data.kind==='unavailable'?'A fonte não forneceu uma tabela válida para esta seleção.':'Tabela e fase informadas pela fonte do campeonato.';
+    }catch{if(request===standingsRequest)$('standings-status').textContent='Não foi possível consultar este campeonato agora. Tente atualizar.';}
+    finally{if(request===standingsRequest)$('refresh-standings').disabled=false;}
+    return;
+  }
   if(reset||!latestStandingsTables.length){
     latestStandingsTables=[];
     $('comparison-status').hidden=true;$('comparison-status').textContent='';
@@ -516,7 +556,7 @@ async function refreshStandings({reset=false}={}) {
   } finally { if(request===standingsRequest)$('refresh-standings').disabled=false; }
 }
 $('refresh-standings').onclick=()=>autoRefreshController?.refresh();
-$('standings-season').onchange=()=>{renderTitlePicks();renderBoardResults();refreshStandings({reset:true});refreshOfficialResults();};
+$('standings-season').onchange=()=>{$('season').value=$('standings-season').value;changeCurrentSelection();};
 $('board-round').onchange=()=>{renderBoardResults();refreshOfficialResults();};
 $('standings-view').onchange=()=>{if(latestStandingsTables.length)renderStandings(latestStandingsTables);else $('comparison-person-label').hidden=$('standings-view').value==='real';};
 $('comparison-person').onchange=()=>{if(latestStandingsTables.length)renderStandings(latestStandingsTables);};
@@ -526,4 +566,64 @@ autoRefreshController=startAutoRefresh({refreshResults:refreshOfficialResults,re
 liveMatchView=mountLiveMatch($('live-match-panel'),{fixture:fixtures.find(game=>game.eventId==='401912519'),onRefresh:()=>liveMatchRefresh?.refresh()});
 liveMatchRefresh=startAutoRefresh({refreshResults:refreshLiveMatch,refreshStandings:async()=>{},resultInterval:30000});
 const xGallery=mountXGallery($('live-match-panel').querySelector('.live-match'),{posts:officialXPosts});
-mountBroadcastMode({panel:$('live-match-panel'),gallery:xGallery,onChange:enabled=>liveMatchRefresh.setBackgroundUpdates(enabled)});
+const archive=element('details');archive.id='final-archive';
+const archiveSummary=element('summary','Final da Libertadores · ver placar, campinho e imagens');archiveSummary.id='final-archive-summary';
+const finalPanel=$('live-match-panel').querySelector('.live-match');archive.append(archiveSummary,finalPanel);$('live-match-panel').append(archive);
+centralNavigation=mountCentralNavigation({container:$('central-navigation'),filters:document.querySelector('#predictions-section .filters'),onNavigate:navigateCentral});
+matchExplorer=mountMatchExplorer($('match-explorer'),{fixtures:currentFixtures(),getResults:()=>officialResults});
+broadcastController=mountBroadcastMode({panel:$('live-match-panel'),gallery:xGallery,onNavigate:navigateCentral,onChange:enabled=>{
+  if(enabled){archiveWasOpen=archive.open;archive.open=true;}else archive.open=archiveWasOpen;
+  liveMatchRefresh.setBackgroundUpdates(enabled);
+}});
+$('refresh-calendar').onclick=()=>ensureCalendar({force:true});
+if(hasUnloadedSavedFixtures())void ensureCalendar();
+if(new URLSearchParams(location.search).get('transmissao')!=='1'&&location.hash==='#central-navigation')$('central-navigation').scrollIntoView({block:'start'});
+
+function navigateCentral(key){
+  broadcastController?.exit();
+  if(document.body.classList.contains('is-recording-mode'))setRecordingMode(false);
+  centralNavigation?.setActive(key);
+  const targets={table:$('standings-title'),predictions:$('predictions-section'),players:$('players-section'),pitches:$('pitch'),images:$('live-match-panel').querySelector('.x-gallery'),final:$('live-match-panel')};
+  if(key==='images'||key==='final')$('final-archive').open=true;
+  if(key==='pitches'){const ownPitch=$('pitch').querySelector('details');if(ownPitch)ownPitch.open=true;}
+  const target=targets[key]||$('central-navigation');
+  target.scrollIntoView({block:'start',behavior:'instant'});
+}
+function hasUnloadedSavedFixtures(){
+  const prefix=`${$('competition').value}:${$('season').value}:espn:`;
+  const loadedIds=new Set(fixtures.map(game=>game.id));
+  return [...Object.keys(state.predictions),...Object.keys(state.results)].some(id=>id.startsWith(prefix)&&!loadedIds.has(id));
+}
+function changeCurrentSelection({round}={}){
+  $('standings-season').value=$('season').value;
+  renderRounds();
+  if(round&&[...$('round').options].some(option=>option.value===round))$('round').value=round;
+  renderGames();renderTitlePicks();renderBoardResults();renderSavedHistory();
+  refreshStandings({reset:true});refreshOfficialResults();
+  centralNavigation?.refresh();
+  if(hasUnloadedSavedFixtures()||!fixtures.some(game=>game.competition===$('competition').value&&game.season===$('season').value&&!game.archived))void ensureCalendar();
+  else $('calendar-status').textContent='Você pode buscar o calendário completo deste campeonato sem apagar seus palpites.';
+}
+function fixtureDateKey(game){
+  const parts=new Intl.DateTimeFormat('en',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(game.kickoff));
+  const part=key=>parts.find(value=>value.type===key)?.value;
+  return `${game.competition}:${game.season}:${part('year')}-${part('month')}-${part('day')}:${canonicalTeamKey(game.home)}:${canonicalTeamKey(game.away)}`;
+}
+async function ensureCalendar({force=false}={}){
+  const request=++calendarRequest,competition=$('competition').value,season=$('season').value;
+  $('refresh-calendar').disabled=true;$('calendar-status').textContent=`Buscando jogos de ${names[competition]} ${season}…`;
+  try{
+    const data=await fetchCompetitionCalendar({competition,season,force});
+    if(request!==calendarRequest||competition!==$('competition').value||season!==$('season').value)return;
+    const identities=new Map(fixtures.filter(game=>!game.archived&&game.kickoff).map(game=>[fixtureDateKey(game),game]));
+    for(const game of data.fixtures){
+      const existing=fixtures.find(item=>item.id===game.id||item.eventId===game.eventId)||identities.get(fixtureDateKey(game));
+      if(existing){if(!existing.eventId)existing.eventId=game.eventId;}
+      else{fixtures.push(game);identities.set(fixtureDateKey(game),game);}
+    }
+    $('calendar-status').textContent=data.error||`${data.fixtures.length} jogos informados pela fonte${data.stale?' · cópia guardada':''}. Seus palpites anteriores foram mantidos.`;
+    renderRounds();renderGames();renderBoardResults();renderSavedHistory();
+    await refreshOfficialResults();
+  }catch{if(request===calendarRequest)$('calendar-status').textContent='Não foi possível consultar o calendário agora. Os jogos e palpites já guardados continuam disponíveis.';}
+  finally{if(request===calendarRequest)$('refresh-calendar').disabled=false;}
+}
