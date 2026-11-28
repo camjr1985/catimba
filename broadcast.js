@@ -1,4 +1,4 @@
-const VERSION='20261128-imagens-x';
+const VERSION='20261128-torcida';
 
 /** Present the existing live DOM in a clean, responsive 16:9 capture surface. */
 export function mountBroadcastMode({panel,gallery,onChange}={}) {
@@ -27,8 +27,8 @@ export function mountBroadcastMode({panel,gallery,onChange}={}) {
   const fullscreen=button('Tela cheia'),copy=button('Copiar link'),helpToggle=button('Como transmitir'),hide=button('Ocultar controles'),leave=button('Voltar ao site');
   helpToggle.setAttribute('aria-expanded','false');actions.append(fullscreen,copy,helpToggle,hide,leave);
   const scenes=make('div','broadcast-controls__actions broadcast-controls__scenes');
-  const fieldScene=button('Campinho'),posterScene=button('Pôster do X'),gridScene=button('Imagens divididas'),previous=button('Imagem anterior'),next=button('Próxima imagem');
-  scenes.append(fieldScene,posterScene,gridScene,previous,next);scenes.hidden=!gallery?.count;
+  const fieldScene=button('Campinho'),posterScene=button('Pôster do X'),gridScene=button('Imagens divididas'),crowdScene=button('Torcida'),previous=button('Imagem anterior'),next=button('Próxima imagem');
+  scenes.append(fieldScene,posterScene,gridScene,crowdScene,previous,next);scenes.hidden=!gallery?.count;
   const status=make('p','broadcast-controls__status','Compartilhe esta aba. Oculte os controles antes de colocar no ar. Esc mostra os controles novamente.');status.setAttribute('role','status');
   const linkInput=make('input','broadcast-controls__link');linkInput.type='text';linkInput.readOnly=true;linkInput.hidden=true;linkInput.setAttribute('aria-label','Link do modo transmissão');
   const help=make('div','broadcast-controls__help');help.hidden=true;
@@ -47,6 +47,7 @@ export function mountBroadcastMode({panel,gallery,onChange}={}) {
   fieldScene.addEventListener('click',()=>showScene('field'));
   posterScene.addEventListener('click',()=>{gallery?.showPoster();showScene('x');});
   gridScene.addEventListener('click',()=>{gallery?.showGrid();showScene('x');});
+  crowdScene.addEventListener('click',()=>{gallery?.showPoster('torcida-1');showScene('x');});
   previous.addEventListener('click',()=>{gallery?.previous();showScene('x');});
   next.addEventListener('click',()=>{gallery?.next();showScene('x');});
   function fit(){if(!enabled)return;const unit=Math.max(.1,Math.min(window.innerWidth/1280,window.innerHeight/720));document.documentElement.style.setProperty('--broadcast-unit',`${unit}px`);}

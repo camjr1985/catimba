@@ -12,9 +12,9 @@ import { readSavedSources,recoverMissing,buildHistoryRows } from './history-data
 import { mountSavedHistory } from './saved-history.js?v=20261128-historico';
 import { fetchLiveMatch } from './live-match-data.js?v=20261128-campo-ao-vivo';
 import { mountLiveMatch } from './live-match.js?v=20261128-transmissao';
-import { mountBroadcastMode } from './broadcast.js?v=20261128-imagens-x';
-import { mountXGallery } from './x-gallery.js?v=20261128-imagens-x';
-import { officialXPosts } from './x-posts.js?v=20261128-imagens-x';
+import { mountBroadcastMode } from './broadcast.js?v=20261128-torcida';
+import { mountXGallery } from './x-gallery.js?v=20261128-torcida';
+import { officialXPosts } from './x-posts.js?v=20261128-torcida';
 
 const $ = id => document.getElementById(id);
 const KEY = 'catimba:v2';
