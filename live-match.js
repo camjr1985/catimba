@@ -1,4 +1,4 @@
-import { mountLivePitch } from './live-pitch.js?v=20261128-campo-ao-vivo';
+import { mountLivePitch } from './live-pitch.js?v=20261128-arraste-ao-vivo';
 
 let liveMatchSequence=0;
 
@@ -115,6 +115,7 @@ export function mountLiveMatch(container,{fixture={},onRefresh}={}) {
   const brazil=date(fixture.kickoff,'America/Sao_Paulo'),lisbon=date(fixture.kickoff,'Europe/Lisbon');
   schedule.textContent=[brazil?`${brazil} (Brasília)`:'',lisbon?`${lisbon} (Lisboa)`:'',text(fixture.stadium)].filter(Boolean).join(' · ');
   const pitchContainer=make('div','live-match__pitch');
+  pitchContainer.id='live-match-pitch';
   const livePitch=mountLivePitch(pitchContainer,{fixture});
 
   const table=make('table','live-match__stats');

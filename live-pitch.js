@@ -4,6 +4,23 @@ const metricDefinitions=[['ballPossession','Posse','%'],['totalShots','Finaliza�
 const formatter=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:2});
 const text=(node,value)=>{const next=String(value??'');if(node.textContent!==next)node.textContent=next;};
 
+function savedPositions(key) {
+  const result=new Map();
+  if(!key)return result;
+  try {
+    const raw=globalThis.localStorage?.getItem(key);
+    if(!raw||raw.length>50_000)return result;
+    const saved=JSON.parse(raw),items=Object.entries(saved?.positions||{});
+    if(saved?.version!==1||items.length>120)return result;
+    for(const [id,point] of items){
+      if(!/^(home|away):\d{1,24}$/.test(id)||!point||!Number.isFinite(point.x)||!Number.isFinite(point.y)
+        ||point.x<0||point.x>100||point.y<0||point.y>100)return new Map();
+      result.set(id,{x:point.x,y:point.y});
+    }
+  } catch {}
+  return result;
+}
+
 function playerRow(player) {
   const position=clean(player.position).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
   if(/^(g|gk)$|goleiro|goalkeeper/.test(position))return 0;
@@ -46,7 +63,11 @@ export function mountLivePitch(container,{fixture={}}={}) {
   const root=make('section','live-pitch');
   const heading=make('h4','live-pitch__heading','Campinho e números do jogo');heading.id=`live-pitch-heading-${instance}`;
   root.setAttribute('aria-labelledby',heading.id);
-  const instruction=make('p','live-pitch__instruction','Clique em um botão para ver os números do jogador. No celular, deslize o campo para os lados.');
+  const instruction=make('p','live-pitch__instruction','Segure e arraste um botão com o mouse ou o dedo para mudar a posição. Solte para guardar neste navegador. Um clique rápido mostra as estatísticas. No celular, deslize o gramado vazio para ver os dois times.');
+  const tools=make('div','live-pitch__tools');
+  const reset=make('button','live-pitch__reset','Restaurar posições');reset.type='button';
+  const positionStatus=make('span','live-pitch__position-status','As posições escolhidas permanecem durante as atualizações do jogo.');positionStatus.setAttribute('role','status');
+  tools.append(reset,positionStatus);
   const comparisons=make('div','live-pitch__comparisons');
   const scroll=make('div','live-pitch__scroll');scroll.tabIndex=0;
   scroll.setAttribute('role','region');scroll.setAttribute('aria-label','Campinho horizontal com as escalações; deslize para ver os dois times');
@@ -82,9 +103,89 @@ export function mountLivePitch(container,{fixture={}}={}) {
   const detailStats=make('dl','live-pitch__player-stats');
   const detailEmpty=make('p','live-pitch__detail-empty');detailEmpty.hidden=true;
   detail.append(detailTitle,detailMeta,detailStats,detailEmpty);
-  root.append(heading,instruction,comparisons,scroll,note,roster,detail);container.append(root);
+  root.append(heading,instruction,tools,comparisons,scroll,note,roster,detail);container.append(root);
   let selected='',latest=null,lastDetail='';
   const allPlayers=new Map();
+  const storageKey=typeof fixture.id==='string'&&fixture.id&&fixture.id.length<=300?`catimba:live-pitch-positions:v1:${fixture.id}`:null;
+  const positions=savedPositions(storageKey);
+  let drag=null,pendingData=null,suppressClickUntil=0;
+
+  function place(entry,point) {
+    const bounds=field.getBoundingClientRect(),box=entry.button.getBoundingClientRect();
+    const width=field.clientWidth||bounds.width,height=field.clientHeight||bounds.height;
+    const halfWidth=(entry.button.offsetWidth||box.width||102)/2;
+    const halfHeight=(entry.button.offsetHeight||box.height||64)/2;
+    const minX=width?Math.min(50,100*halfWidth/width):0,minY=height?Math.min(50,100*halfHeight/height):0;
+    entry.position={x:Math.max(minX,Math.min(100-minX,point.x)),y:Math.max(minY,Math.min(100-minY,point.y))};
+    entry.button.style.setProperty('--player-x',`${entry.position.x}%`);
+    entry.button.style.setProperty('--player-y',`${entry.position.y}%`);
+    entry.button.style.setProperty('--player-half-height',`${halfHeight}px`);
+  }
+
+  function writePositions() {
+    try {
+      if(!storageKey||!globalThis.localStorage)throw Error('Storage unavailable');
+      globalThis.localStorage.setItem(storageKey,JSON.stringify({version:1,positions:Object.fromEntries(positions)}));
+      text(positionStatus,'Posição guardada neste navegador. Os números do jogo continuam atualizando.');
+    } catch {text(positionStatus,'Posição ajustada nesta tela. Não foi possível guardar no navegador.');}
+  }
+
+  function flushPending() {
+    if(pendingData){const next=pendingData;pendingData=null;update(next);}
+  }
+
+  function bindDrag(entry,key) {
+    const button=entry.button;button.draggable=false;
+    button.addEventListener('dragstart',event=>event.preventDefault());
+    button.addEventListener('pointerdown',event=>{
+      if(drag||event.isPrimary===false||(event.pointerType==='mouse'&&event.button!==0))return;
+      const box=button.getBoundingClientRect();
+      drag={entry,key,pointerId:event.pointerId,startX:event.clientX,startY:event.clientY,
+        centerX:box.left+box.width/2,centerY:box.top+box.height/2,original:{...entry.position},moved:false};
+      try {button.setPointerCapture(event.pointerId);}catch {drag=null;return;}
+      button.focus({preventScroll:true});event.preventDefault();
+    });
+    button.addEventListener('pointermove',event=>{
+      if(!drag||drag.entry!==entry||drag.pointerId!==event.pointerId)return;
+      if(!drag.moved&&Math.hypot(event.clientX-drag.startX,event.clientY-drag.startY)<5)return;
+      drag.moved=true;root.classList.add('live-pitch--dragging');button.classList.add('live-pitch__button--dragging');
+      button.parentElement.classList.add('live-pitch__half--dragging');
+      const bounds=field.getBoundingClientRect(),width=field.clientWidth||bounds.width,height=field.clientHeight||bounds.height;
+      if(!width||!height)return;
+      place(entry,{x:100*(drag.centerX+event.clientX-drag.startX-bounds.left-(field.clientLeft||0))/width,
+        y:100*(drag.centerY+event.clientY-drag.startY-bounds.top-(field.clientTop||0))/height});
+      event.preventDefault();
+    });
+    function finish(event,cancelled) {
+      if(!drag||drag.entry!==entry||drag.pointerId!==event.pointerId)return;
+      const finished=drag;drag=null;
+      root.classList.remove('live-pitch--dragging');button.classList.remove('live-pitch__button--dragging');
+      button.parentElement?.classList.remove('live-pitch__half--dragging');
+      try {if(button.hasPointerCapture(event.pointerId))button.releasePointerCapture(event.pointerId);}catch {}
+      if(finished.moved){
+        suppressClickUntil=performance.now()+450;
+        if(cancelled){place(entry,finished.original);text(positionStatus,'Movimento cancelado; a posição anterior foi mantida.');}
+        else {
+          if(!positions.has(key)&&positions.size>=120)positions.delete(positions.keys().next().value);
+          positions.set(key,{x:Number(entry.position.x.toFixed(4)),y:Number(entry.position.y.toFixed(4))});writePositions();
+        }
+        event.preventDefault();
+      }
+      flushPending();
+    }
+    button.addEventListener('pointerup',event=>finish(event,false));
+    button.addEventListener('pointercancel',event=>finish(event,true));
+    button.addEventListener('lostpointercapture',event=>finish(event,true));
+  }
+
+  reset.addEventListener('click',()=>{
+    if(drag)return;
+    positions.clear();
+    let saved=true;
+    try {if(storageKey&&globalThis.localStorage)globalThis.localStorage.removeItem(storageKey);else saved=false;}catch {saved=false;}
+    if(latest)update(latest);
+    text(positionStatus,saved?'Posições restauradas. Os dados do jogo e os palpites foram mantidos.':'Posições restauradas nesta tela. Não foi possível atualizar o navegador.');
+  });
 
   function select(key){selected=key;renderDetail();}
   function renderDetail(){
@@ -113,11 +214,18 @@ export function mountLivePitch(container,{fixture={}}={}) {
     const button=make('button',compact?'live-pitch__reserve':'live-pitch__button');button.type='button';button.dataset.player=key;button.setAttribute('aria-pressed','false');
     const disk=make('span',compact?'live-pitch__reserve-number':'live-pitch__disk','—');
     const name=make('span',compact?'live-pitch__reserve-name':'live-pitch__player-name');
-    button.append(disk,name);button.addEventListener('click',()=>select(key));return {button,disk,name};
+    const entry={button,disk,name,position:{x:50,y:50}};
+    button.append(disk,name);button.addEventListener('click',event=>{
+      if(!compact&&event.detail!==0&&performance.now()<suppressClickUntil){event.preventDefault();return;}
+      select(key);
+    });
+    if(!compact)bindDrag(entry,key);
+    return entry;
   }
 
   function update(data={}){
     if(data.fixtureId&&fixture.id&&data.fixtureId!==fixture.id)return false;
+    if(drag){pendingData=data;return true;}
     latest=data;allPlayers.clear();
     let any=false,bothCurrent=true;
     const stats=new Map((Array.isArray(data.stats)?data.stats:[]).filter(Boolean).map(stat=>[stat.key,stat]));
@@ -146,8 +254,8 @@ export function mountLivePitch(container,{fixture={}}={}) {
         const jersey=player.number===null||player.number===undefined||player.number===''?'—':String(player.number).slice(0,3);
         text(entry.disk,jersey);text(entry.name,clean(player.name));
         entry.button.setAttribute('aria-label',`${teamName}, ${clean(player.name)}, ${jersey==='—'?'número não informado':`camisa ${jersey}`}. Ver estatísticas`);
-        entry.button.style.setProperty('--player-x',`${[11,36,62,87][row]}%`);
-        entry.button.style.setProperty('--player-y',`${y}%`);
+        const defaultX=[11,36,62,87][row]/2;
+        place(entry,positions.get(key)||{x:side==='home'?defaultX:100-defaultX,y});
         entry.button.classList.toggle('live-pitch__button--keeper',row===0);
       }
       for(const [key,entry] of nodes.buttons)if(!keys.has(key)){
