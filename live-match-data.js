@@ -21,6 +21,26 @@ const DEFINITIONS = [
   {key:'offsides',label:'Impedimentos',names:['offsides']},
   {key:'saves',label:'Defesas',names:['saves']}
 ];
+const PLAYER_DEFINITIONS = [
+  {key:'totalGoals',label:'Gols'},
+  {key:'goalAssists',label:'Assistências'},
+  {key:'totalShots',label:'Finalizações'},
+  {key:'shotsOnTarget',label:'Finalizações no alvo'},
+  {key:'foulsCommitted',label:'Faltas cometidas'},
+  {key:'foulsSuffered',label:'Faltas sofridas'},
+  {key:'yellowCards',label:'Cartões amarelos'},
+  {key:'redCards',label:'Cartões vermelhos'},
+  {key:'offsides',label:'Impedimentos'},
+  {key:'saves',label:'Defesas'}
+];
+const PLAYER_POSITIONS = {
+  G:'Goleiro',GK:'Goleiro',CD:'Zagueiro','CD-L':'Zagueiro pela esquerda','CD-R':'Zagueiro pela direita',
+  D:'Defensor',LD:'Lateral esquerdo',RD:'Lateral direito',LB:'Lateral esquerdo',RB:'Lateral direito',
+  M:'Meio-campista',CM:'Meio-campista','CM-L':'Meio-campista pela esquerda','CM-R':'Meio-campista pela direita',
+  LM:'Meio-campista pela esquerda',RM:'Meio-campista pela direita',DM:'Volante',AM:'Meia ofensivo',
+  F:'Atacante',CF:'Centroavante','CF-L':'Atacante pela esquerda','CF-R':'Atacante pela direita',
+  LF:'Atacante pela esquerda',RF:'Atacante pela direita',SUB:'Reserva'
+};
 const emptyStats = () => DEFINITIONS.map(({key,label,unit})=>({key,label,home:null,away:null,...(unit?{unit}:{})}));
 const pairNames = team => [team?.displayName,team?.shortDisplayName,team?.name,team?.abbreviation]
   .filter(name=>typeof name==='string'&&name.trim()).map(teamKey);
@@ -99,6 +119,39 @@ function statistic(team,definition) {
   return numberValue(stat.value??stat.displayValue,{integer:definition.unit!=='%',percent:definition.unit==='%'});
 }
 
+function rosterFor(payload,person,name,active) {
+  const id=String(person.team?.id??person.id??'');
+  const matches=(Array.isArray(payload.rosters)?payload.rosters:[])
+    .filter(roster=>String(roster?.team?.id??'')===id&&pairNames(roster.team).includes(teamKey(name)));
+  if(matches.length!==1||!Array.isArray(matches[0].roster)||matches[0].roster.length>60)return null;
+  const roster=matches[0],players=[],ids=new Set();
+  for(const row of roster.roster){
+    const athlete=row?.athlete,playerId=String(athlete?.id??'');
+    const playerName=typeof athlete?.displayName==='string'?athlete.displayName.trim():'';
+    if(!/^\d+$/.test(playerId)||!playerName||typeof row.starter!=='boolean')continue;
+    if(ids.has(playerId))return null;
+    ids.add(playerId);
+    const sourceStats=Array.isArray(row.stats)?row.stats:[];
+    const stats=PLAYER_DEFINITIONS.map(({key,label})=>{
+      const found=sourceStats.filter(stat=>stat?.name===key);
+      return {key,label,value:active&&found.length===1?numberValue(found[0].value??found[0].displayValue,{integer:true}):null};
+    });
+    const jersey=String(row.jersey??'');
+    const code=typeof row.position?.abbreviation==='string'?row.position.abbreviation.slice(0,20):'';
+    const place=numberValue(row.formationPlace,{integer:true});
+    const redCards=stats.find(stat=>stat.key==='redCards').value;
+    const flags=typeof row.subbedIn==='boolean'&&typeof row.subbedOut==='boolean';
+    // `active` in the source also marks unused substitutes; only explicit match flags identify participation.
+    const onField=active&&flags?(!(row.starter||row.subbedIn)||row.subbedOut?false:redCards===null?null:redCards===0):null;
+    players.push({id:playerId,name:playerName.slice(0,100),number:/^\d{1,3}$/.test(jersey)?jersey:null,
+      position:PLAYER_POSITIONS[code]||'Posição não informada',positionCode:code,starter:row.starter,onField,
+      fieldPosition:row.starter&&place!==null&&place>=1&&place<=11?place:null,stats});
+  }
+  if(!players.length)return null;
+  const formation=typeof roster.formation==='string'&&/^\d(?:-\d){1,5}$/.test(roster.formation)?roster.formation:null;
+  return {name,formation,coach:null,players};
+}
+
 function eventList(events,home,away) {
   if(!Array.isArray(events))return [];
   const labels={goal:'Gol','own-goal':'Gol contra','penalty---scored':'Gol de pênalti',
@@ -160,6 +213,7 @@ function normalizeSummary(payload,fixture,config) {
       ...(definition.unit?{unit:definition.unit}:{})})),
     events:active?eventList(payload.keyEvents,{id:home.team?.id??home.id,name:fixture.home},
       {id:away.team?.id??away.id,name:fixture.away}):[],
+    lineups:{home:rosterFor(payload,home,fixture.home,active),away:rosterFor(payload,away,fixture.away,active)},
     sourceUrl:safeSource(header,config.eventId),fetchedAt:new Date().toISOString(),stale:false,error:''};
 }
 
@@ -174,7 +228,34 @@ function validCached(data,fixture) {
     &&Number.isFinite(Date.parse(data.fetchedAt))&&typeof data.sourceUrl==='string'
     &&typeof data.clock==='string'&&typeof data.statusText==='string'&&Array.isArray(data.events)&&data.events.length<=8
     &&data.events.every(event=>typeof event?.id==='string'&&typeof event.minute==='string'&&typeof event.text==='string'
-      &&(event.team===undefined||typeof event.team==='string'));
+      &&(event.team===undefined||typeof event.team==='string'))
+    &&validCachedLineups(data.lineups,fixture);
+}
+
+function validCachedLineups(lineups,fixture) {
+  // Existing versions did not store lineups; they remain usable until the next automatic refresh.
+  if(lineups===undefined)return true;
+  if(!lineups||typeof lineups!=='object')return false;
+  return [['home',fixture.home],['away',fixture.away]].every(([side,name])=>{
+    const lineup=lineups[side];
+    if(lineup===null)return true;
+    if(!lineup||lineup.name!==name||(lineup.formation!==null
+      &&(typeof lineup.formation!=='string'||!/^\d(?:-\d){1,5}$/.test(lineup.formation)))
+      ||lineup.coach!==null||!Array.isArray(lineup.players)||!lineup.players.length||lineup.players.length>60)return false;
+    const ids=new Set();
+    return lineup.players.every(player=>{
+      if(!player||typeof player.id!=='string'||!/^\d+$/.test(player.id)||ids.has(player.id)
+        ||typeof player.name!=='string'||!player.name.trim()||player.name.length>100
+        ||(player.number!==null&&(typeof player.number!=='string'||!/^\d{1,3}$/.test(player.number)))
+        ||typeof player.position!=='string'||player.position.length>100||typeof player.positionCode!=='string'||player.positionCode.length>20
+        ||typeof player.starter!=='boolean'||![true,false,null].includes(player.onField)
+        ||(player.fieldPosition!==null&&(!Number.isInteger(player.fieldPosition)||player.fieldPosition<1||player.fieldPosition>11))
+        ||!Array.isArray(player.stats)||player.stats.length!==PLAYER_DEFINITIONS.length)return false;
+      ids.add(player.id);
+      return player.stats.every((stat,index)=>stat?.key===PLAYER_DEFINITIONS[index].key
+        &&stat.label===PLAYER_DEFINITIONS[index].label&&(stat.value===null||numberValue(stat.value,{integer:true})===stat.value));
+    });
+  });
 }
 
 /** Read-only, identity-checked live data. It never writes picks or scoring state. */

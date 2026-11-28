@@ -1,3 +1,5 @@
+import { mountLivePitch } from './live-pitch.js?v=20261128-campo-ao-vivo';
+
 let liveMatchSequence=0;
 
 const METRICS=[
@@ -112,6 +114,8 @@ export function mountLiveMatch(container,{fixture={},onRefresh}={}) {
   const schedule=make('p','live-match__schedule');
   const brazil=date(fixture.kickoff,'America/Sao_Paulo'),lisbon=date(fixture.kickoff,'Europe/Lisbon');
   schedule.textContent=[brazil?`${brazil} (Brasília)`:'',lisbon?`${lisbon} (Lisboa)`:'',text(fixture.stadium)].filter(Boolean).join(' · ');
+  const pitchContainer=make('div','live-match__pitch');
+  const livePitch=mountLivePitch(pitchContainer,{fixture});
 
   const table=make('table','live-match__stats');
   table.append(make('caption','live-match__caption','Estatísticas da partida'));
@@ -144,7 +148,7 @@ export function mountLiveMatch(container,{fixture={},onRefresh}={}) {
   footer.append(source,updated);
   const warning=make('p','live-match__warning');warning.hidden=true;
   warning.setAttribute('role','status');
-  root.append(toolbar,statusLine,scoreboard,shootout,schedule,table,note,eventsWrap,footer,warning);
+  root.append(toolbar,statusLine,scoreboard,shootout,schedule,pitchContainer,table,note,eventsWrap,footer,warning);
   container.replaceChildren(root);
 
   let loading=false,lastEvents='';
@@ -214,6 +218,7 @@ export function mountLiveMatch(container,{fixture={},onRefresh}={}) {
     else if(data.error||state==='unavailable')messages.push('Não foi possível obter todos os dados agora. Uma nova consulta será feita automaticamente.');
     messages.push('Os dados podem chegar com atraso em relação à partida.');
     replaceText(warning,messages.join(' '));warning.hidden=false;
+    livePitch.update(data);
     return true;
   }
   return {update,setLoading};
