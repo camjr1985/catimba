@@ -57,6 +57,12 @@ const catalog=JSON.parse(fs.readFileSync('club-catalog-data.json','utf8'));asser
 assert.ok(catalog.clubs.some(club=>club.name==='Novorizontino'),'A real long club-name case must remain in the catalogue');
 console.log('OK mobile/desktop breakpoints, vh fallback, keyboard focus, 44px editor controls, fixed pitch geometry and no hidden-content/page-clipping workaround.');
 const styles=[...html.matchAll(/<link\s+rel="stylesheet"\s+href="([^"?]+)(?:\?[^"]*)?"/g)].map(match=>match[1]);
-if(process.argv.includes('--require-index'))assert.equal(styles.at(-1),'responsive-fixes.css','Load responsive-fixes.css after all component styles in index.html');
-else if(styles.at(-1)!=='responsive-fixes.css')console.log('INTEGRATION PENDING: index.html must load responsive-fixes.css last; run again with --require-index after integration.');
-console.log('Responsive static QA passed. Actual browser layout and keyboard navigation require the separate CUA review.');
+const fixesIndex=styles.indexOf('responsive-fixes.css'),following=styles.slice(fixesIndex+1);
+const responsiveOrder=fixesIndex>=0&&following.every(file=>file==='portal.css');
+if(process.argv.includes('--require-index'))assert.ok(responsiveOrder,'Load responsive-fixes.css after component styles; only the editorial portal stylesheet may follow it.');
+else if(!responsiveOrder)console.log('INTEGRATION PENDING: responsive-fixes.css must follow component styles; only portal.css may follow it.');
+if(following.includes('portal.css')){
+ const portal=fs.readFileSync('portal.css','utf8');
+ assert.doesNotMatch(portal,/(?:^|})\s*[^{}]*(?:\.match-pitches__canvas|\.prediction-confrontation-columns|\.pitch\b|\btable\b)[^{}]*\{/m,'The later portal stylesheet must not override pitch/table component geometry.');
+}
+console.log('Responsive static QA passed. Actual browser layout and keyboard navigation require the separately authorized isolated remote runner.');

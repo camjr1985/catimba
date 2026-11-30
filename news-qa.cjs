@@ -37,11 +37,11 @@ function descendants(node){return [node,...node.children.filter(child=>typeof ch
  console.log('OK real seed: attributed headlines, dates, three regions/topics and unique items within the club-aware limit');
  const enriched={...clean,maxItems:180,clubFeeds:[{clubId:'flamengo',available:true}]};
  const general={...clean,maxItems:60,clubFeeds:[],updatedAt:new Date(NOW).toISOString()};
- assert.equal(chooseNewsSnapshot([general,enriched]),enriched);assert.equal(chooseNewsSnapshot([enriched,general]),enriched);
+ assert.equal(chooseNewsSnapshot([general,enriched]),general);assert.equal(chooseNewsSnapshot([enriched,general]),general);
  const latest={...enriched,updatedAt:new Date(NOW).toISOString()};assert.equal(chooseNewsSnapshot([enriched,latest]),latest);
  assert.equal(normalizeNews(enriched,{now:NOW}).maxItems,180);assert.equal(normalizeNews(enriched,{now:NOW}).clubFeeds[0].clubId,'flamengo');
- const expanded={...clean,maxItems:MAX_NEWS_ITEMS,clubFeeds:clean.clubFeeds};assert.equal(chooseNewsSnapshot([enriched,expanded]),expanded);
- console.log('OK the validated club edition survives a newer legacy general feed, while newer club editions win and cached metadata remains usable');
+ const expanded={...clean,maxItems:MAX_NEWS_ITEMS,clubFeeds:clean.clubFeeds,updatedAt:new Date(NOW).toISOString()};assert.equal(chooseNewsSnapshot([enriched,expanded]),expanded);
+ console.log('OK the newest validated snapshot wins independently of edition coverage, while cached metadata remains usable');
 
  const invalid=[{...first,publishedAt:null},{...first,publishedAt:'invalid'},{...first,publishedAt:new Date(NOW-WEEK-1).toISOString()},
   {...first,publishedAt:new Date(NOW+300001).toISOString()},...['http://ge.globo.com/a','javascript:alert(1)','https://ge.globo.com.evil.test/a','https://evil.test/a','https://name:password@ge.globo.com/a','https://ge.globo.com:444/a'].map(url=>({...first,url})),
@@ -100,7 +100,7 @@ function descendants(node){return [node,...node.children.filter(child=>typeof ch
  const viewSeed=JSON.parse(JSON.stringify(seed));
  viewSeed.items=Array.from({length:8},(_,index)=>({...first,title:`Notícia de teste ${index}`,url:`https://ge.globo.com/futebol/times/${index<4?'flamengo':'palmeiras'}/noticia/2026/11/30/teste-${index}.ghtml`,publishedAt:new Date(NOW-1000-index*1000).toISOString(),sourceId:'ge',topic:'futebol',region:'brasil',clubIds:[index<4?'flamengo':'palmeiras'],imageUrl:`${geImage}?item=${index}`,imageCredit:'Foto da publicação · ge'}));
  Date.now=()=>NOW;global.fetch=async()=>({ok:true,json:async()=>JSON.parse(JSON.stringify(viewSeed))});global.setInterval=()=>123;global.clearInterval=()=>{};
- const doc={hidden:false,listeners:{},events:[],createElement(tag){return new Element(tag,this);},addEventListener(name,listener){this.listeners[name]=listener;},removeEventListener(name){delete this.listeners[name];},dispatchEvent(event){this.events.push(event);this.listeners[event.type]?.(event);}};
+ const doc={hidden:false,defaultView:{location:{href:'https://camjr1985.github.io/catimba/?secao=news&producao=1'}},listeners:{},events:[],createElement(tag){return new Element(tag,this);},addEventListener(name,listener){this.listeners[name]=listener;},removeEventListener(name){delete this.listeners[name];},dispatchEvent(event){this.events.push(event);this.listeners[event.type]?.(event);}};
  const root=new Element('div',doc);const controller=mountNews(root);await controller.refresh();
  assert.equal(descendants(root).filter(node=>node.className==='news-club-button').length,12);
  const pickerSearch=descendants(root).find(node=>node.attributes['aria-label']==='Buscar clube');pickerSearch.value='Ceará';pickerSearch.listeners.input();assert.equal(descendants(root).filter(node=>node.className==='news-club-button').length,1);assert.ok(descendants(root).some(node=>node.attributes['aria-label']==='Notícias do Ceará'));pickerSearch.value='';pickerSearch.listeners.input();
@@ -115,7 +115,7 @@ function descendants(node){return [node,...node.children.filter(child=>typeof ch
  assert.ok(descendants(cards[0]).some(node=>node.tagName==='IMG'&&node.src));
  assert.ok(descendants(cards[0]).some(node=>node.tagName==='FIGCAPTION'&&node.textContent.startsWith('Foto da publicação')));
  assert.ok(descendants(cards[0]).some(node=>node.className==='news-meta'&&/^(ge|Palmeiras · oficial) ·/.test(node.textContent)));
- assert.ok(descendants(cards[0]).some(node=>node.tagName==='BUTTON'&&node.textContent==='Ler no Catimba'&&node.listeners.click));assert.ok(descendants(cards[0]).some(node=>node.tagName==='A'&&node.textContent==='Fonte original'&&node.target==='_blank'));
+ assert.ok(descendants(cards[0]).some(node=>node.tagName==='A'&&node.textContent==='Ver contexto'&&node.listeners.click));assert.ok(descendants(cards[0]).some(node=>node.tagName==='A'&&node.textContent==='Ler na fonte'&&node.target==='_blank'));
  assert.ok(!descendants(root).some(node=>node.tagName==='BUTTON'&&node.textContent==='Atualizar notícias'));
  const image=descendants(cards[0]).find(node=>node.tagName==='IMG');image.listeners.error();assert.equal(image.hidden,true);
  assert.ok(descendants(cards[0]).some(node=>node.className==='news-image-fallback'&&!node.hidden));
@@ -133,7 +133,7 @@ function descendants(node){return [node,...node.children.filter(child=>typeof ch
  controller.selectClub(NEWS_CLUBS.find(club=>club.name==='Ceará').id);assert.match(root.textContent,/A fonte disponibilizou 0 notícias recentes nos últimos sete dias/);assert.equal(descendants(root).filter(node=>node.className.split(' ').includes('news-card')).length,0);
  assert.equal(controller.selectClub('flamengo'),true);
  let currentCards=descendants(root).filter(node=>node.className.split(' ').includes('news-card'));assert.equal(currentCards.length,3);
- assert.match(root.textContent,/Notícias do Flamengo/);assert.match(root.textContent,/Mostrando 3 notícias para acompanhar/);
+ assert.match(root.textContent,/Últimas do Flamengo/);assert.match(root.textContent,/Mostrando 3 notícias para acompanhar/);
  const chosen=descendants(root).find(node=>node.attributes['aria-label']==='Notícias do Flamengo');assert.equal(chosen.attributes['aria-pressed'],'true');
  const chosenLogo=descendants(chosen).find(node=>node.attributes['data-club-logo']==='flamengo'),chosenImage=descendants(chosenLogo).find(node=>node.tagName==='IMG'),logoSources=getClubLogoSources('flamengo');
  assert.equal(chosenImage.src,logoSources[0]);assert.equal(chosenLogo.attributes['data-logo-state'],'loading');
@@ -142,20 +142,20 @@ function descendants(node){return [node,...node.children.filter(child=>typeof ch
  assert.equal(chosenLogo.attributes['data-logo-state'],'fallback');assert.equal(chosenLogo.children[0].hidden,false);assert.match(chosenLogo.textContent,/FLA/);assert.ok(chosen.textContent.includes('Flamengo'));
  descendants(root).find(node=>node.tagName==='BUTTON'&&node.textContent==='Ver tabela').listeners.click();assert.deepEqual(doc.events.at(-1).detail,{competition:'brasileirao',season:'2026'});
  descendants(root).find(node=>node.tagName==='BUTTON'&&node.textContent==='Ver notícias').listeners.click();assert.deepEqual(doc.events.at(-1).detail,{section:'news'});
- doc.listeners['catimba:club-news']({detail:{clubId:'palmeiras'}});assert.match(root.textContent,/Notícias do Palmeiras/);assert.equal(storage.get('catimba:news-club:v1'),'palmeiras');
- assert.equal(controller.selectClub('not-a-club'),false);assert.match(root.textContent,/Notícias do Palmeiras/);
- currentCards=descendants(root).filter(node=>node.className.split(' ').includes('news-card'));assert.equal(currentCards.length,3);assert.equal(descendants(root).filter(node=>node.className.split(' ').includes('news-card--featured')).length,3);assert.match(root.textContent,/SELEÇÃO AUTOMÁTICA/);assert.equal(JSON.parse(storage.get('catimba:news-featured:v2')).length,2);
+ doc.listeners['catimba:club-news']({detail:{clubId:'palmeiras'}});assert.match(root.textContent,/Últimas do Palmeiras/);assert.equal(storage.get('catimba:news-club:v1'),'palmeiras');
+ assert.equal(controller.selectClub('not-a-club'),false);assert.match(root.textContent,/Últimas do Palmeiras/);
+ currentCards=descendants(root).filter(node=>node.className.split(' ').includes('news-card'));assert.equal(currentCards.length,3);assert.equal(descendants(root).filter(node=>node.className.split(' ').includes('news-card--featured')).length,3);assert.match(root.textContent,/MANCHETE/);assert.equal(JSON.parse(storage.get('catimba:news-featured:v2')).length,2);
  console.log('OK paginated club picker, internal reading, table/news navigation, automatic three club stories and private highlights scoped without deleting saved picks');
  for(const [key,value] of privateSnapshot)assert.equal(storage.get(key),value);
  assert.deepEqual([...storage.keys()].filter(key=>!privateSnapshot.some(([old])=>old===key)).sort(),['catimba:news-club:v1','catimba:news-featured:v1','catimba:news-featured:v2','catimba:news:v1']);
  const editedId=viewSeed.items[4].url;storage.set('catimba:news-editorial:v1',JSON.stringify({[editedId]:{title:'Chamada própria da resenha',text:'Comentário local conferido por Tiba.',author:'Tiba',updatedAt:new Date(NOW).toISOString()}}));doc.listeners['catimba:news-edited']({detail:{id:editedId}});
- assert.match(root.textContent,/Chamada própria da resenha/);assert.match(root.textContent,/Chamada e comentário do Catimba · Tiba/);assert.equal(store.getNewsSnapshot().items.find(item=>item.id===editedId).title,'Chamada própria da resenha');assert.equal(store.getNewsSnapshot().items.find(item=>item.id===editedId).sourceTitle,viewSeed.items[4].title);
+ assert.match(root.textContent,/Chamada própria da resenha/);assert.match(root.textContent,/Rascunho local do Catimba · Tiba/);assert.equal(store.getNewsSnapshot().items.find(item=>item.id===editedId).title,'Chamada própria da resenha');assert.equal(store.getNewsSnapshot().items.find(item=>item.id===editedId).sourceTitle,viewSeed.items[4].title);
  storage.delete('catimba:news-editorial:v1');doc.listeners['catimba:news-edited']({detail:{id:editedId}});
  console.log('OK identified local edits immediately update cards and transmission while preserving the original source title');
  controller.destroy();
- const linkedId=viewSeed.items[2].url;doc.defaultView={location:{search:`?transmissao=1&cena=noticias&noticia=${encodeURIComponent(linkedId)}`}};
+ const linkedId=viewSeed.items[2].url;doc.defaultView={location:{href:`https://camjr1985.github.io/catimba/?secao=news&producao=1&clube=palmeiras&transmissao=1&cena=noticias&noticia=${encodeURIComponent(linkedId)}`,search:`?transmissao=1&cena=noticias&noticia=${encodeURIComponent(linkedId)}`}};
  const restored=mountNews(root);await restored.refresh();
- assert.match(root.textContent,/Notícias do Palmeiras/);assert.equal(descendants(root).filter(node=>node.className.split(' ').includes('news-card--featured')).length,3);
+ assert.match(root.textContent,/Últimas do Palmeiras/);assert.equal(descendants(root).filter(node=>node.className.split(' ').includes('news-card--featured')).length,3);
  assert.ok(!descendants(root).some(node=>node.tagName==='BUTTON'&&node.textContent==='Retirar destaque'));
  assert.ok(store.getNewsSnapshot().items.some(item=>item.id===linkedId));
  assert.equal(store.getNewsSnapshot().items.length,7); // 4 Palmeiras, 2 pinned Flamengo, 1 requested Flamengo.

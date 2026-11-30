@@ -28,10 +28,9 @@ import { getOfficialFootballLinks } from './official-football-sources.js?v=20261
 import { mountChronicles } from './chronicles.js?v=20261130-todas-series';
 import { REGIONS as BRAZIL_REGIONS,STATE_NAMES,STATE_REGIONS,resolveTeamRegion,resolveTeamUF,resolveTeamCity,knownFootballCities,loadOfficialTeamRegions } from './football-regions.js?v=20261130-regioes';
 import { getNewsClub,findNewsClub } from './news-clubs.js?v=20261130-todas-series';
-import {mountSiteNavigation} from './site-navigation.js?v=20261130-todas-series';
+import {navigateArea} from './news-routing.js?v=20261130-cux';
 import {renderPredictionComparison} from './prediction-comparison.js?v=20261130-qualidade';
 import {mountOfficialBorderos} from './borderos-panel.js?v=20261130-todas-series';
-import {mountAudience} from './audience.js?v=20261130-todas-series';
 
 const $ = id => document.getElementById(id);
 const KEY = 'catimba:v2';
@@ -651,8 +650,6 @@ const archive=element('details');archive.id='final-archive';
 const archiveSummary=element('summary','Final da Libertadores · ver detalhes');archiveSummary.id='final-archive-summary';
 const finalPanel=$('live-match-panel').querySelector('.live-match');archive.append(archiveSummary,finalPanel,$('final-preview'));$('live-match-panel').append(archive);
 centralNavigation=mountCentralNavigation({container:$('central-navigation'),filters:document.querySelector('#predictions-section .filters'),onNavigate:navigateCentral});
-siteNavigation=mountSiteNavigation($('site-sections-menu'),{onSelect:section=>activateSiteSection(section)});
-document.addEventListener('catimba:navigate',event=>{if(['tables','picks','news','tv'].includes(event.detail?.section))activateSiteSection(event.detail.section);});
 document.addEventListener('catimba:club-selected',event=>{const club=getNewsClub(event.detail?.clubId);if(club)selectedClubContext=event.detail;});
 document.addEventListener('catimba:competition',event=>{
   const detail=event.detail||{};if(!COMPETITION_BY_ID[detail.competition])return;
@@ -662,7 +659,7 @@ document.addEventListener('catimba:club-news',()=>navigateCentral('news'));
 for(const button of $('standings-switcher').querySelectorAll('[data-standings-shortcut]'))button.addEventListener('click',()=>navigateCentral(`brasileirao-${button.dataset.standingsShortcut}`));
 syncPredictionShortcuts();
 matchExplorer=mountMatchExplorer($('match-explorer'),{fixtures:currentFixtures(),getResults:()=>officialResults});
-void loadOfficialTeamRegions().then(()=>{applyRegionalTableFilter();mountLiveTV($('live-tv-room'),{getOfficialLinks:getOfficialFootballLinks});});mountChronicles($('chronicles-room'));void mountOfficialBorderos($('borderos-room'));mountAudience($('audience-room'));
+void loadOfficialTeamRegions().then(()=>{applyRegionalTableFilter();mountLiveTV($('live-tv-room'),{getOfficialLinks:getOfficialFootballLinks});});mountChronicles($('chronicles-room'));void mountOfficialBorderos($('borderos-room'));
 for(const button of document.querySelectorAll('[data-edit-prediction-round]'))button.addEventListener('click',()=>{
   $('competition-area').value='Brasil';$('competition-region').value='';$('competition-state').value='';$('competition-city').value='';configureCompetitions();$('competition').value='brasileirao';$('season').value='2026';changeCurrentSelection({round:button.dataset.editPredictionRound});$('predictions-section').scrollIntoView({block:'start',behavior:'instant'});
 });
@@ -672,7 +669,7 @@ broadcastController=mountBroadcastMode({panel:$('live-match-panel'),gallery:xGal
 }});
 $('refresh-calendar').onclick=()=>ensureCalendar({force:true});
 if(hasUnloadedSavedFixtures())void ensureCalendar();
-activateSiteSection(new URLSearchParams(location.search).get('tv')==='1'?'tv':new URLSearchParams(location.search).get('secao')||(location.hash==='#predictions-section'?'picks':'tables'),{scroll:false,refresh:false,preserveBroadcast:true});
+activateSiteSection(new URLSearchParams(location.search).get('tv')==='1'?'tv':new URLSearchParams(location.search).get('secao')||(location.hash==='#predictions-section'?'picks':'news'),{scroll:false,refresh:false,preserveBroadcast:true,updateHistory:false});
 if(new URLSearchParams(location.search).get('transmissao')!=='1'&&location.hash==='#central-navigation')$('central-navigation').scrollIntoView({block:'start'});
 
 function navigateCentral(key){
@@ -699,8 +696,8 @@ function navigateCentral(key){
   const target=targets[key]||$('central-navigation');
   target.scrollIntoView({block:'start',behavior:'instant'});
 }
-function activateSiteSection(section,{scroll=true,preserveStandings=false,refresh=true,preserveBroadcast=false}={}){
-  if(!['tables','picks','news','tv','players','pitches'].includes(section))section='tables';siteSection=section;
+export function activateSiteSection(section,{scroll=true,preserveStandings=false,refresh=true,preserveBroadcast=false,updateHistory=true}={}){
+  if(!['tables','picks','news','tv','players','pitches'].includes(section))section='news';siteSection=section;
   if(!preserveBroadcast)broadcastController?.exit();if(document.body.classList.contains('is-recording-mode'))setRecordingMode(false);
   for(const node of document.querySelectorAll('[data-site-sections]'))node.hidden=!node.dataset.siteSections.split(' ').includes(section);
   siteNavigation?.setActive(section);document.body.dataset.siteSection=section;
@@ -710,7 +707,7 @@ function activateSiteSection(section,{scroll=true,preserveStandings=false,refres
     if(refresh)changeCurrentSelection();
   }
   $('board-title').textContent=section==='picks'?'Confronto de palpites':'Tabelas e classificação';
-  if(!preserveBroadcast){const sectionUrl=new URL(location.href);sectionUrl.searchParams.set('secao',section);sectionUrl.searchParams.delete('tv');history.replaceState(null,'',sectionUrl);}
+  if(!preserveBroadcast&&updateHistory)navigateArea(section);
   if(scroll)(section==='news'?$('noticias'):section==='picks'?$('standings-board'):section==='tv'?$('live-tv-section'):$('clubs-section')).scrollIntoView({block:'start',behavior:'instant'});
 }
 document.addEventListener('click',event=>{if(event.target.closest?.('a[href="#saved-history-title"]')){$('prediction-history-details').open=true;activateSiteSection('picks',{preserveStandings:true,refresh:false,scroll:false});}});
