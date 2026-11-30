@@ -115,6 +115,8 @@ jobs:
           }
           STAGE=official-sdk-install
           write_setup preparing 0
+          install_remaining sudo apt-get update -qq > "$CUX_ARTIFACTS_DIR/ubuntu-runtime-update.log" 2>&1
+          install_remaining sudo apt-get install -y --no-install-recommends libpulse0 > "$CUX_ARTIFACTS_DIR/ubuntu-runtime-install.log" 2>&1
           install_remaining "$SDKMANAGER" --list --channel=0 > "$CUX_ARTIFACTS_DIR/sdk-available.txt" 2>&1
           grep -F "$IMAGE" "$CUX_ARTIFACTS_DIR/sdk-available.txt"
           install_remaining "$SDKMANAGER" --licenses < <(yes) > "$CUX_ARTIFACTS_DIR/sdk-licenses.log" 2>&1
@@ -124,6 +126,7 @@ jobs:
           timeout 20 "$SDKMANAGER" --list_installed > "$CUX_ARTIFACTS_DIR/sdk-installed.txt" 2>&1
           cp "$ANDROID_HOME/system-images/android-35/google_apis/x86_64/source.properties" "$CUX_ARTIFACTS_DIR/system-image-source.properties"
           cp "$ANDROID_HOME/emulator/source.properties" "$CUX_ARTIFACTS_DIR/emulator-source.properties"
+          ldd "$ANDROID_HOME/emulator/qemu/linux-x86_64/qemu-system-x86_64" > "$CUX_ARTIFACTS_DIR/emulator-runtime-libraries.txt"
           "$ANDROID_HOME/emulator/emulator" -version > "$CUX_ARTIFACTS_DIR/emulator-version.txt" 2>&1
           "$ADB" version > "$CUX_ARTIFACTS_DIR/adb-version.txt"
           STAGE=kvm-acceleration
