@@ -153,6 +153,7 @@ export function mountNews(container,{clubContainer=null}={}){
   function savePins(){try{localStorage.setItem(FEATURE_LIST_KEY,JSON.stringify(pinIds));if(selected)localStorage.setItem(FEATURE_KEY,selected);}catch{feedback.textContent='O destaque está visível, mas não foi possível guardá-lo neste navegador.';}}
   function chooseClub(id){
     if(id&&!getNewsClub(id))return false;
+    if(!id){clubSearch.value='';clubPage=0;}
     if(id&&!matchingClubs().some(club=>club.id===id)){clubRegion.value='';clubUf.value='';clubCompetition.value='';clubSearch.value='';}
     clubId=id;limit=id?3:6;region.value='';topic.value='';search.value='';
     if(id)clubPage=Math.max(0,Math.floor(matchingClubs().findIndex(club=>club.id===id)/CLUB_PAGE_SIZE));
@@ -198,7 +199,7 @@ export function mountNews(container,{clubContainer=null}={}){
     const now=Date.now(),recent=(data?.items||[]).filter(item=>{const published=Date.parse(item.publishedAt);return published>=now-WEEK&&published<=now+300000;});
     const items=filterNews(recent,{region:region.value,topic:topic.value,query:search.value,clubId,clubRegion:clubRegion.value,clubCompetition:clubCompetition.value,clubUf:clubUf.value});
     const allPinned=pinIds.map(id=>recent.find(item=>item.id===id)).filter(Boolean);
-    const pinned=allPinned.filter(item=>!clubId||inferNewsClubIds(item).includes(clubId));
+    const visibleIds=new Set(items.map(item=>item.id)),pinned=allPinned.filter(item=>visibleIds.has(item.id));
     const automatic=Boolean(clubId&&!pinned.length),featuredItems=automatic?items.slice(0,3):pinned;
     let linked=null;
     try{const query=new URLSearchParams(doc.defaultView?.location?.search||'');if(query.get('cena')==='noticias')linked=recent.find(item=>item.id===query.get('noticia'))||null;}catch{}
@@ -237,7 +238,7 @@ export function mountNews(container,{clubContainer=null}={}){
     }finally{if(id===request)root.setAttribute('aria-busy','false');}
   }
   for(const field of [region,topic])field.addEventListener('change',()=>{limit=clubId?3:6;render();});
-  const changeClubFilter=field=>{if(field===clubRegion){clubUf.value='';clubCompetition.value='';}else if(field===clubUf)clubCompetition.value='';clubId='';clubPage=0;limit=6;region.value='';topic.value='';search.value='';try{localStorage.setItem(CLUB_KEY,'');}catch{}render();};
+  const changeClubFilter=field=>{if(field===clubRegion){clubUf.value='';clubCompetition.value='';}else if(field===clubUf)clubCompetition.value='';clubSearch.value='';clubId='';clubPage=0;limit=6;region.value='';topic.value='';search.value='';try{localStorage.setItem(CLUB_KEY,'');}catch{}render();};
   for(const field of [clubRegion,clubUf,clubCompetition])field.addEventListener('change',()=>changeClubFilter(field));
   clubSearch.addEventListener('input',()=>{clubPage=0;renderClubPicker();});
   clubPrevious.addEventListener('click',()=>{clubPage=Math.max(0,clubPage-1);renderClubPicker();});clubNext.addEventListener('click',()=>{clubPage++;renderClubPicker();});
