@@ -32,6 +32,13 @@ SOURCES = (
      "kind": "wordpress", "hosts": {"palmeiras.com.br", "www.palmeiras.com.br"}},
 )
 SOURCE_BY_ID = {source["id"]: source for source in SOURCES}
+# Publisher topic feeds keep national and international football available even
+# when the latest 100 headlines in the main sports feed are mostly regional.
+# They retain the same reviewed publisher identity and item schema.
+EDITORIAL_FEEDS = tuple({**SOURCE_BY_ID["ge"], "feed": "https://pox.globo.com/rss/ge/" + path}
+                        for path in ("futebol/", "futebol/brasileirao-serie-a/",
+                                     "futebol/futebol-internacional/", "futebol/libertadores/"))
+GENERAL_REGION_QUOTAS = (("brasil", 24, 18), ("america-do-sul", 12, 9), ("mundo", 24, 18))
 # These are the publisher's actual regional feeds. The short national paths for
 # clubs such as Santos and Grêmio are obsolete feeds with articles from 2018.
 CLUB_PATHS = {
@@ -240,7 +247,7 @@ def item_from(title, url, published_at, source, now, *, image=None, credit=None,
         return None
     if date < now - timedelta(days=WINDOW_DAYS) or date > now + timedelta(minutes=5):
         return None
-    topic = "palmeiras" if source["id"] == "palmeiras" or re.search(r"\bpalmeiras\b", title, re.I) or "/times/palmeiras/" in url else "futebol" if "/futebol/" in url else "esportes"
+    topic = "palmeiras" if source["id"] == "palmeiras" or re.search(r"\bpalmeiras\b", title, re.I) or "/times/palmeiras/" in url else "futebol" if re.search(r"/(?:futebol|gato-mestre)/", url) else "esportes"
     region = region_for(title, url, source)
     image = image_url(image, source)
     return {"id": hashlib.sha256(url.encode("utf-8")).hexdigest()[:20],
@@ -267,11 +274,15 @@ def region_for(title, url, source):
     text = (url + " " + title).lower()
     if source["id"] == "palmeiras":
         return "brasil"
+    # The international desk is world football even when its headline mentions
+    # an Argentine player or a Brazilian club in a transfer story.
+    if "/futebol/futebol-internacional/" in url:
+        return "mundo"
     if re.search(r"libertadores|sul-americana|conmebol|argent(in|ina)|uruguai|paraguai|colombia|colômbia|equador|bolivia|bolívia|venezuela|\bchile\b|\bperu\b", text):
         return "america-do-sul"
     if re.search(r"futebol-internacional|formula-1|formula1|/nba/|/nfl/|liga-dos-campeoes|champions|premier-league|mundial|copa-do-mundo|olimpiadas|olímp|/tenis/", text):
         return "mundo"
-    if re.search(r"/futebol/times/|brasileir|brasil|copa-do-brasil|paulista|carioca|superliga|/nbb/", text):
+    if re.search(r"/futebol/times/|/gato-mestre/|brasileir|brasil|copa-do-brasil|paulista|carioca|superliga|/nbb/", text):
         return "brasil"
     if re.search(r"ge\.globo\.com/(ac|al|am|ap|ba|ce|df|es|go|ma|mg|ms|mt|pa|pb|pe|pi|pr|rj|rn|ro|rr|rs|sc|se|sp|to)/", url):
         return "brasil"
@@ -349,9 +360,19 @@ def select_items(items):
     general = [item for item in ordered if not item.get("clubIds")]
     # Apply quotas without making sparse regions reduce the general selection.
     general_selected = []
-    for region, limit in (("brasil", 24), ("america-do-sul", 12), ("mundo", 24)):
-        general_selected.extend([item for item in general if item["region"] == region][:limit])
+    for region, limit, football_minimum in GENERAL_REGION_QUOTAS:
+        regional = [item for item in general if item["region"] == region]
+        football = [item for item in regional if item["topic"] in {"futebol", "palmeiras"}][:football_minimum]
+        football_ids = {item["id"] for item in football}
+        # Reserve football within each existing regional quota. Other sports
+        # keep the remaining slots; sparse desks still use the normal fallback.
+        general_selected.extend((football + [item for item in regional if item["id"] not in football_ids])[:limit])
     seen_general = {item["id"] for item in general_selected}
+    football_missing = max(0, sum(minimum for _, _, minimum in GENERAL_REGION_QUOTAS)
+                           - sum(item["topic"] in {"futebol", "palmeiras"} for item in general_selected))
+    spare_football = [item for item in general if item["id"] not in seen_general and item["topic"] in {"futebol", "palmeiras"}]
+    general_selected.extend(spare_football[:football_missing])
+    seen_general.update(item["id"] for item in general_selected)
     general_selected.extend(item for item in general if item["id"] not in seen_general)
     selected.extend(general_selected[:GENERAL_ITEMS])
     selected_ids.update(item["id"] for item in selected)
@@ -367,7 +388,7 @@ def select_items(items):
     return sorted(selected[:MAX_ITEMS], key=lambda item: (item["publishedAt"], item["id"]), reverse=True)
 
 
-def collect(previous=None, fetcher=fetch_source, now=None, *, club_feeds=()):
+def collect(previous=None, fetcher=fetch_source, now=None, *, club_feeds=(), editorial_feeds=EDITORIAL_FEEDS):
     now = (now or datetime.now(UTC)).astimezone(UTC)
     previous = previous if isinstance(previous, dict) and previous.get("version") == 1 else {}
     source_rows = previous.get("sources") if isinstance(previous.get("sources"), list) else []
@@ -383,7 +404,7 @@ def collect(previous=None, fetcher=fetch_source, now=None, *, club_feeds=()):
                               image=old.get("imageUrl"), credit=old.get("imageCredit"), saved_clubs=old.get("clubIds"), brief=old.get("sourceBrief"), author=old.get("author"))
             if valid:
                 merged[valid["url"]] = valid
-    statuses = []
+    statuses, publisher_statuses = [], {}
     def ingest(source):
         last = parse_date(old_sources.get(source["id"], {}).get("lastSuccessAt"))
         status = {key: source[key] for key in ("id", "name", "url")}
@@ -400,7 +421,7 @@ def collect(previous=None, fetcher=fetch_source, now=None, *, club_feeds=()):
         except Exception:
             status["error"] = "Não foi possível atualizar esta fonte. Últimas manchetes válidas preservadas."
         return source, status, fresh
-    feeds = [*SOURCES, *club_feeds]
+    feeds = [*SOURCES, *editorial_feeds, *club_feeds]
     # Bounded parallel I/O keeps the catalogue's club feeds within the job's
     # time limit. The merge below stays deterministic in configured feed order.
     with ThreadPoolExecutor(max_workers=16) as pool:
@@ -411,7 +432,7 @@ def collect(previous=None, fetcher=fetch_source, now=None, *, club_feeds=()):
             feed_statuses.append({"clubId": source["clubId"], "url": source["feed"],
                                   "available": not bool(status["error"])})
         else:
-            statuses.append(status)
+            publisher_statuses.setdefault(source["id"], []).append(status)
         for item in fresh:
             old = merged.get(item["url"])
             if old:
@@ -422,6 +443,15 @@ def collect(previous=None, fetcher=fetch_source, now=None, *, club_feeds=()):
                     elif item["imageUrl"] == old["imageUrl"] and not item["imageCredit"]:
                         item["imageCredit"] = old.get("imageCredit")
             merged[item["url"]] = item
+    # Several feeds belong to ge, but the public status contract remains one
+    # row per reviewed publisher. A partial outage must not erase good feeds.
+    for source in SOURCES:
+        rows = publisher_statuses[source["id"]]
+        status = {key: source[key] for key in ("id", "name", "url")}
+        errors = [row["error"] for row in rows if row["error"]]
+        status.update(lastSuccessAt=max((row["lastSuccessAt"] for row in rows if row["lastSuccessAt"]), default=None),
+                      error=(errors[0] if len(errors) == len(rows) else "Parte dos feeds desta fonte não pôde ser atualizada. Últimas manchetes válidas preservadas.") if errors else None)
+        statuses.append(status)
     selected = select_items(list(merged.values()))
     return {"version": 1, "updatedAt": iso(now), "windowDays": WINDOW_DAYS, "maxItems": MAX_ITEMS,
             "sources": statuses, "clubFeeds": feed_statuses, "items": selected}
