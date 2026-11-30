@@ -1,6 +1,12 @@
 name: Atualizar notícias do Catimba
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/news.yml'
+      - 'scripts/update-news.py'
+      - 'scripts/test_update_news.py'
   schedule:
     - cron: '17 * * * *'
   workflow_dispatch:
