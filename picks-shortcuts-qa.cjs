@@ -30,6 +30,7 @@ function descendants(node){return [node,...node.children.filter(child=>child ins
  const {projectZones}=await import('./standings-zones.js');
  const {COMPETITIONS,COMPETITION_BY_ID,competitionSeasonLabel}=await import('./competition-config.js');
  const {mountCentralNavigation}=await import('./central-navigation.js');
+ const {navigateArea}=await import('./news-routing.js');
  const {createClubNewsButton}=await import('./club-news-link.js');
  const {getNewsClub,findNewsClub}=await import('./news-clubs.js');const {resolveTeamRegion,resolveTeamUF,resolveTeamCity,knownFootballCities,STATE_NAMES,STATE_REGIONS,REGIONS:BRAZIL_REGIONS}=await import('./football-regions.js');
  const ids=new Map(),allButtons=[];
@@ -44,15 +45,16 @@ function descendants(node){return [node,...node.children.filter(child=>child ins
  const localStorage={getItem:key=>storage.get(key)??null,setItem(){throw Error('Shortcuts must not write storage');},removeItem(){throw Error('Shortcuts must not remove storage');}};
  const calls={selection:0,table:0,refresh:0,exit:0,active:[]};
  const location={href:'https://camjr1985.github.io/catimba/'};
+ const routingView={location,history:{replaceState(_state,_title,url){location.href=new URL(url).href;},pushState(_state,_title,url){location.href=new URL(url).href;}},addEventListener(){}};
  const context=vm.createContext({document:doc,console,Intl,URL,localStorage,COMPETITIONS,COMPETITION_BY_ID,STATE_NAMES,STATE_REGIONS,knownFootballCities,competitionSeasonLabel,projectStandings,projectZones,createClubNewsButton,resolveTeamRegion,resolveTeamUF,resolveTeamCity,getNewsClub,findNewsClub,BRAZIL_REGIONS,
-  siteSection:'tables',siteNavigation:null,selectedClubContext:null,location,history:{replaceState(_state,_title,url){location.href=new URL(url).href;}},
+  siteSection:'tables',siteNavigation:null,selectedClubContext:null,location,history:routingView.history,navigateArea:section=>navigateArea(section,{view:routingView}),
   brazilChampion:()=>null,confirmedBrazilDestinations:()=>({}),standingsRenderPending:false,
   centralNavigation:{setActive:key=>calls.active.push(key),refresh(){}},broadcastController:{exit(){calls.exit++;}},
   setRecordingMode(active){doc.body.classList.toggle('is-recording-mode',active);},
   renderRounds(){},renderGames(){},renderTitlePicks(){},renderBoardResults(){},renderSavedHistory(){},refreshOfficialResults(){},hasUnloadedSavedFixtures:()=>false,
   refreshStandings(){calls.refresh++;},ensureCalendar(){throw Error('Existing BR fixtures must not require a calendar');}});
  const functions=[one('element'),between('renderStandings','refreshStandings'),between('navigateCentral','syncPredictionShortcuts'),between('syncPredictionShortcuts','hasUnloadedSavedFixtures'),between('changeCurrentSelection','syncSeasonLabels'),between('syncSeasonLabels','configureCompetitions'),between('configureCompetitions','applyRegionalTableFilter'),app.match(/^function applyRegionalTableFilter\([^\n]*[\s\S]*?\r?\n\}/m)[0]].join('\n');
- vm.runInContext(prefix+'\n'+functions+'\nglobalThis.qa={fixtures,blankState,navigateCentral,syncPredictionShortcuts,renderStandings};',context);
+ vm.runInContext((prefix+'\n'+functions).replace(/^export /gm,'')+'\nglobalThis.qa={fixtures,blankState,navigateCentral,syncPredictionShortcuts,renderStandings};',context);
  const qa=context.qa,state=JSON.parse(JSON.stringify(qa.blankState())),fixture=qa.fixtures.find(game=>game.round==='38'&&game.home==='Flamengo');
  const originalState=JSON.stringify(state);context.state=deepFreeze(state);context.officialResults={};context.latestStandingsTables=[];
  qa.navigateCentral('brasileirao-carlinhos');

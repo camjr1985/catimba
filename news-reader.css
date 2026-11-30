@@ -1,1 +1,39 @@
-.news-reader{width:min(960px,calc(100vw - 28px));max-height:92vh;margin:auto;padding:28px;background:#17251d;color:#fff;border:1px solid #e5cc26;border-radius:14px;overflow:auto;line-height:1.7}.news-reader::backdrop{background:#000b}.news-reader h2{font-size:clamp(25px,3.5vw,38px);line-height:1.25;margin:20px 0 12px}.news-reader-top{display:flex;align-items:center;justify-content:space-between;gap:14px;color:#ffdf00}.news-reader-top button{font-size:14px}.news-reader-meta,.news-reader figcaption{font-size:14px;color:#cad8ce}.news-reader figure{margin:22px 0}.news-reader figure img{display:block;width:100%;max-height:440px;object-fit:cover;border-radius:8px}.news-reader-body{max-width:760px;font-size:18px}.news-reader-kicker{color:#ffdf00;letter-spacing:.08em;font-size:13px;font-weight:bold}.news-reader section{padding:18px;background:#203b2a;border:1px solid #4e6c57}.news-reader-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:24px 0}.news-reader-actions button,.news-reader-actions a{font-size:14px}.news-reader-actions a{padding:10px}.news-reader-editor{padding:20px;border:1px solid #aa9938;background:#2b2b19;border-radius:8px}.news-reader-editor label{margin:12px 0}.news-reader-editor input,.news-reader-editor textarea,.news-reader-editor select{width:100%;margin-top:5px}.news-reader-editor[hidden]{display:none!important}.news-reader-comment h3{color:#ffdf00}.news-reader-context{font-size:15px}@media(max-width:600px){.news-reader{padding:18px}.news-reader-top{align-items:flex-start}.news-reader-body{font-size:17px}}
+.news-reader{box-sizing:border-box;width:calc(100% - 24px);max-width:960px;min-width:0;margin:auto;padding:24px;background:#17251d;color:#fff;border:1px solid #e5cc26;border-radius:14px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word}
+dialog.news-reader[open]{max-height:calc(100vh - 24px);max-height:calc(100vh - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow:auto;overscroll-behavior:contain;padding-top:max(18px,env(safe-area-inset-top,0px));padding-bottom:max(18px,env(safe-area-inset-bottom,0px));padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.news-reader::backdrop{background:#000b}
+.news-reader h2{font-size:1.75rem;font-size:clamp(1.375rem,3.5vw,2.25rem);line-height:1.25;margin:20px 0 12px;min-width:0;max-width:100%;height:auto;white-space:normal;overflow:visible;overflow-wrap:anywhere}
+.news-reader h3{line-height:1.35;overflow-wrap:anywhere}
+.news-reader-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 14px;padding:8px 0;background:#17251d;color:#ffdf00}
+.news-reader-top>*{min-width:0;max-width:100%}
+.news-reader button,.news-reader-actions a,.news-reader-context a,.news-reader-related a,.news-reader-source{box-sizing:border-box;min-height:44px;max-width:100%;font-size:1rem;line-height:1.4;white-space:normal;overflow-wrap:anywhere}
+.news-reader-close{flex:0 1 auto;padding:10px 14px}
+.news-reader-meta,.news-reader figcaption{font-size:.875rem;line-height:1.55;color:#cad8ce}
+.news-reader-promise{font-size:1rem;line-height:1.5;color:#e4eadf}
+.news-reader-source{display:inline-flex;align-items:center;padding:11px 14px;background:#ffdf00;color:#111;border-radius:6px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.news-reader figure{margin:22px 0;min-width:0}
+.news-reader figure img{display:block;width:100%;height:auto;max-height:440px;object-fit:cover;border-radius:8px}
+.news-reader-body{max-width:760px;min-width:0;font-size:1.125rem}
+.news-reader-body p{margin:1em 0}
+.news-reader-kicker{color:#ffdf00;letter-spacing:.06em;font-size:.875rem;font-weight:bold}
+.news-reader section{min-width:0;padding:18px;background:#203b2a;border:1px solid #4e6c57}
+.news-reader-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:24px 0 8px}
+.news-reader-actions a{padding:10px}
+.news-reader-share-status{font-size:.875rem;line-height:1.5}
+.news-reader input,.news-reader textarea,.news-reader select{box-sizing:border-box;display:block;width:100%;max-width:100%;min-width:0;font:inherit;font-size:1rem;min-height:44px}
+.news-reader textarea{resize:vertical;min-height:10em;scroll-margin-block:80px}
+.news-reader input,.news-reader select{scroll-margin-block:80px}
+.news-reader-editor{padding:18px;border:1px solid #aa9938;background:#2b2b19;border-radius:8px}
+.news-reader-editor label{margin:12px 0}
+.news-reader-editor input,.news-reader-editor textarea,.news-reader-editor select{margin-top:5px}
+.news-reader-editor[hidden],.news-reader [hidden]{display:none!important}
+.news-reader-comment:empty{display:none}
+.news-reader-comment h3{color:#ffdf00}
+.news-reader-production-note{border-left:3px solid #ffdf00;padding:10px 12px;background:#302d16;font-size:.875rem;line-height:1.5;color:#fff0aa}
+.news-reader-context,.news-reader-related{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:24px;border-top:1px solid #597160;padding-top:16px}
+.news-reader-context h3,.news-reader-related h3{margin:0}
+.news-reader-context a,.news-reader-related a{display:flex;align-items:center;padding:10px 12px;border:1px solid #597160;border-radius:6px;color:#ffdf00;background:#1a3022}
+.news-reader a:focus-visible,.news-reader button:focus-visible,.news-reader input:focus-visible,.news-reader select:focus-visible,.news-reader textarea:focus-visible{outline:3px solid #ffdf00;outline-offset:3px}
+.news-reader--inline{position:relative;max-height:none;overflow:visible;margin:24px auto;scroll-margin-top:12px}
+.news-reader--inline:focus{outline:3px solid #ffdf00;outline-offset:3px}
+@supports(height:100dvh){dialog.news-reader[open]{max-height:calc(100dvh - 24px);max-height:calc(100dvh - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}}
+@media(max-width:600px){.news-reader{padding:16px}.news-reader-top{align-items:flex-start}.news-reader-body{font-size:1.0625rem}.news-reader-editor,.news-reader section{padding:12px}.news-reader-actions button{flex:1 1 160px}}

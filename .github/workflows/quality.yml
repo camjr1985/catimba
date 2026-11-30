@@ -52,6 +52,9 @@ jobs:
       matrix:
         test:
           - news-qa.cjs
+          - news-regressions-qa.cjs
+          - reader-qa.cjs
+          - news-pages-qa.cjs
           - audience-qa.cjs
           - site-integration-qa.cjs
           - state-standings-qa.cjs
