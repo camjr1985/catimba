@@ -99,6 +99,7 @@ jobs:
           name: cux-summary-${{ steps.target.outputs.source_ref }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             cux-artifacts/evidence.json
+            cux-artifacts/compact.json
             cux-artifacts/results.json
             cux-artifacts/target.json
             cux-artifacts/playwright-version.txt

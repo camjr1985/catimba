@@ -31,6 +31,10 @@ class EvidenceReporter {
       limits: ['Linux WebKit is not real Safari.', 'Viewport/CSS zoom are not real browser zoom.', 'No physical Android, WhatsApp or Instagram browser was executed.'],
     };
     fs.writeFileSync(path.join(this.outputDir, 'evidence.json'), JSON.stringify(evidence, null, 2));
+    const compact = require('./compact-evidence.cjs')(this.outputDir, {
+      runUrl: process.env.GITHUB_RUN_ID ? `https://github.com/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}` : undefined,
+    });
+    fs.writeFileSync(path.join(this.outputDir, 'compact.json'), JSON.stringify(compact, null, 2));
     console.log('CUX_RESULT ' + JSON.stringify({ status: evidence.status, sourceRef: evidence.sourceRef, expectedCases: evidence.expectedCases,
       executedCases: evidence.executedCases, counts: ['chromium','firefox','webkit'].map(project => ({ project,
         passed: this.cases.filter(c => c.project === project && c.status === 'passed').length,
