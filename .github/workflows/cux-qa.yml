@@ -33,7 +33,6 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
-      PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/catimba-cux-browsers
       CUX_ARTIFACTS_DIR: ${{ github.workspace }}/cux-artifacts
       CUX_HARNESS_REF: ${{ github.event.pull_request.head.sha || github.sha }}
     steps:
@@ -63,7 +62,7 @@ jobs:
           fs.mkdirSync(process.env.CUX_ARTIFACTS_DIR, { recursive: true });
           fs.writeFileSync(process.env.CUX_ARTIFACTS_DIR + '/target.json', JSON.stringify({ ...target, sourceRef, suite, harnessRef: process.env.CUX_HARNESS_REF }, null, 2));
           fs.appendFileSync(process.env.GITHUB_OUTPUT, `source_ref=${sourceRef}\nplaywright_version=${target.playwrightVersion}\n`);
-          fs.appendFileSync(process.env.GITHUB_ENV, `CUX_SOURCE_REF=${sourceRef}\nCUX_PHASE=${target.phase}\nCUX_SUITE=${suite}\nNODE_PATH=${process.env.RUNNER_TEMP}/catimba-cux-tools/node_modules\nCATIMBA_SOURCE_DIR=${process.env.GITHUB_WORKSPACE}/app-source\n`);
+          fs.appendFileSync(process.env.GITHUB_ENV, `CUX_SOURCE_REF=${sourceRef}\nCUX_PHASE=${target.phase}\nCUX_SUITE=${suite}\nNODE_PATH=${process.env.RUNNER_TEMP}/catimba-cux-tools/node_modules\nPLAYWRIGHT_BROWSERS_PATH=${process.env.RUNNER_TEMP}/catimba-cux-browsers\nCATIMBA_SOURCE_DIR=${process.env.GITHUB_WORKSPACE}/app-source\n`);
           NODE
       - name: Checkout separado da fonte (nenhuma modificação)
         uses: actions/checkout@v7
