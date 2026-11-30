@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="match-pitches.css?v=20261127-arraste">
   <link rel="stylesheet" href="broadcast.css?v=20261130-noticias-tv">
   <link rel="stylesheet" href="x-gallery.css?v=20261128-imagens-x">
-  <link rel="stylesheet" href="central-navigation.css?v=20261128-central">
+  <link rel="stylesheet" href="central-navigation.css?v=20261130-tabelas-palpites">
   <link rel="stylesheet" href="match-explorer.css?v=20261128-central">
   <link rel="stylesheet" href="news.css?v=20261130-noticias-tv">
 </head>
@@ -72,6 +72,15 @@
       <p id="history-recovery-status" class="muted" role="status"></p>
       <div class="saved-history-panel"><h3 id="saved-history-title">Todos os palpites e resultados guardados · Brasileirão</h3><div id="saved-history" aria-labelledby="saved-history-title"></div></div>
       <p id="history-warnings" class="muted" role="status"></p>
+      <div id="standings-switcher" class="standings-switcher screen-only">
+        <p class="prediction-shortcuts__label">Brasileirão 2026 · escolha a tabela</p>
+        <div class="prediction-shortcuts" role="group" aria-label="Alternar tabela do Brasileirão">
+          <button type="button" data-standings-shortcut="real">Tabela do Brasileirão</button>
+          <button type="button" data-standings-shortcut="carlinhos">Palpites do Carlinhos</button>
+          <button type="button" data-standings-shortcut="tiba">Palpites do Tiba</button>
+        </div>
+        <a class="prediction-history-link" href="#saved-history-title">Ver os placares que já foram guardados</a>
+      </div>
       <div class="board-controls screen-only">
         <label>Temporada da tabela<select id="standings-season"><option value="2025">2025</option><option value="2026" selected>2026</option><option value="2027">2027</option></select></label>
         <label>Ver classificação<select id="standings-view"><option value="real">Tabela real</option><option value="comparison">Comparar real × palpites</option><option value="projection">Tabela dos palpites</option></select></label>
@@ -165,7 +174,7 @@
   </main>
   <footer>AQUI TEM FUTEBOL, RESENHA E CATIMBA!</footer>
   <a href="#central-navigation" class="central-return">↑ Campeonatos e menu</a>
-  <script type="module" src="app.js?v=20261130-noticias-tv"></script>
+  <script type="module" src="app.js?v=20261130-tabelas-palpites"></script>
   <script type="module" src="news.js?v=20261130-noticias-tv"></script>
 </body>
 </html>

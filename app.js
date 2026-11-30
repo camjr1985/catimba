@@ -15,7 +15,7 @@ import { mountLiveMatch } from './live-match.js?v=20261128-transmissao';
 import { mountBroadcastMode } from './broadcast.js?v=20261130-noticias-tv';
 import { mountXGallery } from './x-gallery.js?v=20261128-torcida';
 import { officialXPosts } from './x-posts.js?v=20261128-torcida';
-import { mountCentralNavigation } from './central-navigation.js?v=20261130-noticias-tv';
+import { mountCentralNavigation } from './central-navigation.js?v=20261130-tabelas-palpites';
 import { fetchChampionshipStandings,renderChampionshipStandings } from './championship-standings.js?v=20261130-mundo';
 import { mountMatchExplorer } from './match-explorer.js?v=20261130-mundo';
 import { fetchCompetitionCalendar } from './competition-calendar.js?v=20261130-mundo';
@@ -465,6 +465,7 @@ function renderStandings(tables) {
   $('standings').replaceChildren();
   const season=$('standings-season').value,view=$('standings-view').value;
   const participant=state.participants.find(person=>person.id===$('comparison-person').value)||state.participants[0];
+  syncPredictionShortcuts();
   $('comparison-person-label').hidden=view==='real';
   $('comparison-status').hidden=view==='real';
   $('standings-title').textContent=view==='real'?`Classificação real do Brasileirão Série A · ${season}`:`${view==='comparison'?'Tabela real × palpites':'Tabela dos palpites'} · ${participant.name} · ${season}`;
@@ -492,6 +493,12 @@ function renderStandings(tables) {
       if(classified.length){const details=element('details',undefined,'qualified-list');details.append(element('summary',`Classificados com vagas já asseguradas · ${classified.length} times`));const table=element('table');const head=element('thead'),tr=element('tr');for(const text of ['Time','Competições confirmadas']){const th=element('th',text);th.scope='col';tr.append(th);}head.append(tr);table.append(head);const body=element('tbody');for(const [team,info] of classified){const row=element('tr');row.append(element('td',team),element('td',info.destinations.join(' · ')));body.append(row);}table.append(body);details.append(table);$('standings').append(details);}
     }
     const projection=view==='real'?null:projectStandings(rows,{fixtures,predictions:state.predictions,participantId:participant.id,officialResults,season});
+    if(projection&&!projection.appliedCount){
+      const completedPicks=fixtures.filter(game=>game.competition==='brasileirao'&&game.season===season&&['37','38'].includes(game.round)&&completePair(state.predictions[game.id]?.[participant.id])).length;
+      const notice=element('div',undefined,'prediction-table-notice');
+      notice.append(element('strong',completedPicks?'Aguardando dados para aplicar os palpites.':`Nenhum placar completo de ${participant.name} foi encontrado para as rodadas 37 e 38 neste navegador.`),element('p','Enquanto nenhum palpite for aplicado, as posições e os pontos abaixo permanecem iguais aos da tabela real.'));
+      const link=element('a','Conferir os palpites guardados');link.href='#saved-history-title';notice.append(link);$('standings').append(notice);
+    }
     const projectedRows=projection?.rows||rows;
     const realZones=projectZones(rows,zoneOptions),predictedZones=projectZones(projectedRows,zoneOptions);
     const table=element('table',undefined,view==='comparison'?'comparison-table':''),caption=element('caption',view==='real'?`Tabela real · Brasileirão Série A ${season}`:`${view==='comparison'?'Comparação com a tabela real':'Simulação dos palpites'} · ${participant.name}`),thead=element('thead'),header=element('tr');
@@ -523,6 +530,7 @@ function renderStandings(tables) {
 }
 async function refreshStandings({reset=false}={}) {
   const request=++standingsRequest,competition=$('competition').value,season=$('standings-season').value;
+  syncPredictionShortcuts();
   const brazil=competition==='brasileirao'&&season!=='2025';
   $('standings-view').closest('label').hidden=!brazil;
   document.querySelector('.zone-rules').hidden=!brazil;
@@ -586,6 +594,8 @@ const archive=element('details');archive.id='final-archive';
 const archiveSummary=element('summary','Final da Libertadores · ver detalhes');archiveSummary.id='final-archive-summary';
 const finalPanel=$('live-match-panel').querySelector('.live-match');archive.append(archiveSummary,finalPanel,$('final-preview'));$('live-match-panel').append(archive);
 centralNavigation=mountCentralNavigation({container:$('central-navigation'),filters:document.querySelector('#predictions-section .filters'),onNavigate:navigateCentral});
+for(const button of $('standings-switcher').querySelectorAll('[data-standings-shortcut]'))button.addEventListener('click',()=>navigateCentral(`brasileirao-${button.dataset.standingsShortcut}`));
+syncPredictionShortcuts();
 matchExplorer=mountMatchExplorer($('match-explorer'),{fixtures:currentFixtures(),getResults:()=>officialResults});
 broadcastController=mountBroadcastMode({panel:$('live-match-panel'),gallery:xGallery,onNavigate:navigateCentral,onChange:enabled=>{
   if(enabled){archiveWasOpen=archive.open;archive.open=true;}else archive.open=archiveWasOpen;
@@ -599,11 +609,27 @@ function navigateCentral(key){
   broadcastController?.exit();
   if(document.body.classList.contains('is-recording-mode'))setRecordingMode(false);
   centralNavigation?.setActive(key);
-  const targets={table:$('standings-title'),news:$('noticias'),predictions:$('predictions-section'),players:$('players-section'),pitches:$('pitch'),images:$('live-match-panel').querySelector('.x-gallery'),final:$('live-match-panel')};
+  if(['brasileirao-real','brasileirao-carlinhos','brasileirao-tiba'].includes(key)){
+    const shortcut=key.slice('brasileirao-'.length),changed=$('competition').value!=='brasileirao'||$('season').value!=='2026';
+    $('competition').value='brasileirao';$('season').value='2026';$('standings-season').value='2026';
+    $('standings-view').value=shortcut==='real'?'real':'projection';
+    if(shortcut!=='real')$('comparison-person').value=shortcut;
+    if(changed)changeCurrentSelection();
+    else if(latestStandingsTables.length)renderStandings(latestStandingsTables);
+    else void refreshStandings({reset:true});
+    syncPredictionShortcuts();$('standings-switcher').scrollIntoView({block:'start',behavior:'instant'});return;
+  }
+  const targets={table:$('standings-switcher').hidden?$('standings-title'):$('standings-switcher'),history:$('saved-history-title'),news:$('noticias'),predictions:$('predictions-section'),players:$('players-section'),pitches:$('pitch'),images:$('live-match-panel').querySelector('.x-gallery'),final:$('live-match-panel')};
   if(key==='images'||key==='final')$('final-archive').open=true;
   if(key==='pitches'){const ownPitch=$('pitch').querySelector('details');if(ownPitch)ownPitch.open=true;}
   const target=targets[key]||$('central-navigation');
   target.scrollIntoView({block:'start',behavior:'instant'});
+}
+function syncPredictionShortcuts(){
+  const eligible=$('competition').value==='brasileirao'&&$('season').value==='2026';
+  $('standings-switcher').hidden=!eligible;
+  const active=eligible?$('standings-view').value==='real'?'real':$('standings-view').value==='projection'?$('comparison-person').value:'':'';
+  for(const button of document.querySelectorAll('[data-standings-shortcut]'))button.setAttribute('aria-pressed',String(button.dataset.standingsShortcut===active));
 }
 function hasUnloadedSavedFixtures(){
   const prefix=`${$('competition').value}:${$('season').value}:espn:`;
