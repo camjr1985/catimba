@@ -4,7 +4,7 @@ import {REGIONS as BRAZIL_REGIONS,STATE_NAMES} from './football-regions.js?v=202
 import {COMPETITION_BY_ID} from './competition-config.js?v=20261130-todas-series';
 import {openNewsReader,getNewsDisplay,getNewsEditorial,loadNewsEditorial,subscribeNewsEditorial} from './news-reader.js?v=20261130-cux';
 import {requestJSON,copyText,safeStorage} from './news-platform.js?v=20261130-cux';
-import {getNewsRoute,newsHref,navigateNews,subscribeNewsRoute,closeNewsRoute,rememberNewsScroll} from './news-routing.js?v=20261130-cux';
+import {getNewsRoute,newsHref,navigateNews,subscribeNewsRoute,closeNewsRoute,rememberNewsScroll,isNewsRouteClosing} from './news-routing.js?v=20261130-cux';
 import {createClubLogo} from './club-logos.js?v=20261130-qualidade';
 const NEWS_URL='https://raw.githubusercontent.com/camjr1985/catimba/codex/news-feed/news-data.json';
 const CACHE_KEY='catimba:news:v1',FEATURE_KEY='catimba:news-featured:v1',FEATURE_LIST_KEY='catimba:news-featured:v2',CLUB_KEY='catimba:news-club:v1';
@@ -121,7 +121,7 @@ export function mountNews(container,{clubContainer=null}={}){
   const updateAvailable=make('button','Novas notícias disponíveis · Mostrar','news-update-available');updateAvailable.type='button';updateAvailable.hidden=true;
   if(clubContainer)clubContainer.replaceChildren(clubArea);else root.append(clubArea);
   root.append(modeBanner,toolbar,status,feedback,updateAvailable,featured,resultHeading,count,list,more,sourceLine,productionLink);container.replaceChildren(root);
-  let data=null,limit=6,request=0,selected='',clubId='',pinIds=[],clubPage=0,route=getNewsRoute(view),reader=null,readerId='',closingForRoute=false,activeAction='read',pendingSnapshot=null,destroyed=false,hasInteracted=false;
+  let data=null,limit=6,request=0,selected='',clubId='',pinIds=[],clubPage=0,route=getNewsRoute(view),reader=null,readerId='',readerProduction=false,closingForRoute=false,activeAction='read',pendingSnapshot=null,destroyed=false,hasInteracted=false;
   try{
     selected=safeStorage.getItem(FEATURE_KEY)||'';
     const saved=safeStorage.getItem(FEATURE_LIST_KEY),parsed=saved===null?null:JSON.parse(saved);
@@ -143,15 +143,15 @@ export function mountNews(container,{clubContainer=null}={}){
   function openArticle(item,{action='read',navigate=true}={}){
     activeAction=action;
     if(navigate){hasInteracted=true;rememberNewsScroll(view,{catimbaNewsLimit:limit});navigateNews({section:'news',...filters(),article:item.id},{view});return;}
-    if(readerId===item.id&&reader)return;
+    if(readerId===item.id&&reader&&readerProduction===route.production)return;
     if(reader){closingForRoute=true;reader.close({restoreFocus:false,reason:'route'});closingForRoute=false;}
-    readerId=item.id;
+    readerId=item.id;readerProduction=route.production;
     reader=openNewsReader(item,{production:route.production,
       onHighlight:()=>togglePin(item),onBroadcast:()=>{selectNews(item.id);requestNewsBroadcast(item.id);},
       returnFocus:()=>liveTrigger(item.id,activeAction),
       related:relatedNews(recentItems(),item).map(candidate=>({...candidate,href:articleHref(candidate)})),
       onNavigateRelated:candidate=>openArticle(candidate,{action:'headline'}),
-      onClose:({reason}={})=>{reader=null;readerId='';if(!closingForRoute&&reason!=='broadcast')closeNewsRoute({view});}
+      onClose:({reason}={})=>{reader=null;readerId='';readerProduction=false;if(!closingForRoute&&reason!=='broadcast')closeNewsRoute({view});}
     });
   }
   function readerLink(node,item,action){identify(node,item,action);node.href=articleHref(item);node.addEventListener('click',event=>{if(!plainClick(event))return;event?.preventDefault?.();openArticle(item,{action});});return node;}
@@ -288,6 +288,7 @@ export function mountNews(container,{clubContainer=null}={}){
     root.setAttribute('aria-busy','false');render();syncReader({settled:true});return data;
   }
   function syncReader({settled=false}={}){
+    if(isNewsRouteClosing(view))return;
     if(!route.article||route.broadcast||route.section!=='news'){
       if(reader){closingForRoute=true;reader.close({restoreFocus:route.section==='news',reason:'route'});closingForRoute=false;reader=null;readerId='';}return;
     }

@@ -19,10 +19,16 @@ export function getNewsRoute(view){
 }
 function channel(view){
   if(!channels.has(view)){
-    const listeners=new Set(),notify=(reason,state=view.history?.state)=>{const route=getNewsRoute(view);for(const listener of [...listeners])listener(route,{reason,state});};
+    const listeners=new Set(),state={listeners,closing:null},notify=(reason,historyState=view.history?.state)=>{const route=getNewsRoute(view);for(const listener of [...listeners])listener(route,{reason,state:historyState});};state.notify=notify;
     try{if(view.history&&'scrollRestoration' in view.history)view.history.scrollRestoration='manual';}catch{}
-    const pop=event=>notify('popstate',event.state);view.addEventListener?.('popstate',pop);
-    channels.set(view,{listeners,notify});
+    const pop=event=>{
+      const closing=state.closing;state.closing=null;
+      try{notify('popstate',event.state);}finally{
+        closing?.resolve(getNewsRoute(view));
+        if(closing?.queued)navigateNews(closing.queued.patch,closing.queued.options);
+      }
+    };view.addEventListener?.('popstate',pop);
+    channels.set(view,state);
   }return channels.get(view);
 }
 export function subscribeNewsRoute(listener,{view,immediate=true}={}){
@@ -43,15 +49,25 @@ export function rememberNewsScroll(view,extra={}){
   view=browser(view);try{view.history?.replaceState({...view.history.state,...extra,catimbaNewsScroll:Math.max(0,Number(view.scrollY)||0)},'',currentURL(view).href);}catch{}
 }
 export function navigateNews(patch={}, {replace=false,view,state={}}={}){
-  view=browser(view);const href=newsHref(patch,{view});if(href===currentURL(view).href)return getNewsRoute(view);
+  view=browser(view);const routing=channel(view);
+  // A native traversal completes asynchronously. Build the next URL from its
+  // destination, rather than pushing against the article being closed.
+  if(routing.closing){routing.closing.queued={patch:{...patch},options:{replace,view,state}};return getNewsRoute(view);}
+  const href=newsHref(patch,{view});if(href===currentURL(view).href)return getNewsRoute(view);
   rememberNewsScroll(view);
   const previous=currentURL(view).href,nextState={...state};
-  if(patch.article)nextState.catimbaNewsArticle={parentURL:previous,returnScroll:Math.max(0,Number(view.scrollY)||0)};
+  if(patch.article&&!replace)nextState.catimbaNewsArticle={parentURL:previous,returnScroll:Math.max(0,Number(view.scrollY)||0)};
   try{if(view.history?.[replace?'replaceState':'pushState']){view.history[replace?'replaceState':'pushState'](nextState,'',href);virtualURLs.delete(view);}else virtualURLs.set(view,href);}catch{virtualURLs.set(view,href);}
   channel(view).notify(replace?'replace':'push',nextState);return getNewsRoute(view);
 }
 export function navigateArea(section,options={}){return navigateNews({section,...(section==='news'?{}:{article:''})},options);}
+export function isNewsRouteClosing(view){return Boolean(channel(browser(view)).closing);}
 export function closeNewsRoute({view}={}){
-  view=browser(view);if(view.history?.state?.catimbaNewsArticle&&typeof view.history.back==='function')view.history.back();
-  else navigateNews({article:''},{replace:true,view});
+  view=browser(view);const routing=channel(view);if(routing.closing)return routing.closing.promise;
+  if(view.history?.state?.catimbaNewsArticle&&typeof view.history.back==='function'){
+    let resolve;const promise=new Promise(done=>{resolve=done;});routing.closing={promise,resolve,queued:null};
+    try{view.history.back();}catch{routing.closing=null;navigateNews({article:''},{replace:true,view});resolve(getNewsRoute(view));}
+    return promise;
+  }
+  return Promise.resolve(navigateNews({article:''},{replace:true,view}));
 }
