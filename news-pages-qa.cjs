@@ -16,7 +16,8 @@ function clone(value) { return JSON.parse(JSON.stringify(value)); }
 
 (async () => {
   const input = JSON.parse(fs.readFileSync(INPUT, 'utf8').replace(/^\uFEFF/u, ''));
-  const { pages, items, indexSource } = buildSnapshot(input);
+  const { pages, items, indexSource, articleCSS } = buildSnapshot(input);
+  assert.equal(fs.readFileSync(path.join(ROOT,'news-article.css'),'utf8'),articleCSS,'Article styles are a reproducible shared asset');
   assert.equal(input.provenance.feed.count, 509, 'Input must be the connector-verified feed, not the stale local feed');
   assert.equal(input.provenance.editorial.count, 28);
   assert.equal(pages.length, 26, 'Only the actual remote intersection has a page');
@@ -72,7 +73,10 @@ function clone(value) { return JSON.parse(JSON.stringify(value)); }
     const sourceLink = body.match(/<a class="source-link"[^>]*>/u)?.[0];
     assert.equal(attr(sourceLink, 'href'), item.url);
     assert.equal(attr(sourceLink, 'rel'), 'noopener noreferrer');
-    assert.ok(body.indexOf('class="source-link"') < body.indexOf('class="summary"'), 'The original source remains prominent before the summary');
+    assert.ok(body.indexOf('class="source-link"') > body.indexOf('class="summary"'), 'The source sits after the reading as requested');
+    assert.ok(body.includes('<footer class="article-source">'), 'Source attribution remains a distinct footer');
+    assert.ok(body.includes('Fonte: '+item.sourceName+' · publicação original'));
+    assert.ok(html.includes('href="../../site-theme.css?v=20261130-leitura-1"'), 'Every generated page uses the shared theme');
     const summary = body.match(/<div class="summary"[^>]*>([\s\S]*?)<\/div>/u)?.[1];
     const paragraphs = [...summary.matchAll(/<p>([\s\S]*?)<\/p>/gu)].map(match => decode(match[1]));
     assert.deepEqual(paragraphs, item.paragraphs, 'Preserve every verified original paragraph exactly');
@@ -98,11 +102,13 @@ function clone(value) { return JSON.parse(JSON.stringify(value)); }
     const rootLinks = [...body.matchAll(/<a\b[^>]*>/gu)].map(match => attr(match[0], 'href')).filter(href => href.startsWith('../../'));
     assert.ok(rootLinks.includes('../../?secao=news'));
     for (const href of rootLinks) assert.equal(new URL(href, page.canonical).pathname, new URL(input.siteBase).pathname);
-    assert.match(html, /min-block-size:44px/u);
-    assert.match(html, /overflow-wrap:anywhere/u);
-    assert.match(html, /font-size:clamp\(1\.75rem/u);
-    assert.match(html, /max-inline-size:72ch/u);
-    assert.match(html, /safe-area-inset-left/u);
+    assert.ok(html.includes('href="../../news-article.css?v=20261130-leitura-1"'),'Every page loads the versioned shared article stylesheet');
+    assert.ok(html.indexOf('news-article.css')<html.indexOf('site-theme.css'),'The shared theme is loaded last');
+    assert.match(articleCSS, /min-block-size:44px/u);
+    assert.match(articleCSS, /overflow-wrap:anywhere/u);
+    assert.match(articleCSS, /font-size:clamp\(1\.75rem/u);
+    assert.match(articleCSS, /max-inline-size:72ch/u);
+    assert.match(articleCSS, /safe-area-inset-left/u);
     assert.match(body, /<a class="skip" href="#conteudo">/u);
     assert.match(body, /<main class="shell" id="conteudo" tabindex="-1">/u);
   }

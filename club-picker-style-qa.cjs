@@ -106,7 +106,8 @@ function background(value){
   else if(!/^(?:fixed|local|scroll|border-box|padding-box|content-box)$/.test(word))(afterSlash?size:position).push(word);
  }if(position.length)result['background-position']=position.join(' ');if(size.length)result['background-size']=size.join(' ');return result;
 }
-function cascade(rules,node,width=390){
+function cascade(rules,node,width=390,cache=new Map()){
+ if(cache.has(node))return cache.get(node);
  const winners=new Map();let order=0;
  for(const rule of rules){if(!active(rule.conditions,width))continue;const matching=rule.selectors.filter(s=>matchesSelector(s,node));if(!matching.length)continue;
   const spec=matching.map(specificity).sort(compare).at(-1);
@@ -114,15 +115,43 @@ function cascade(rules,node,width=390){
    for(const [property,value]of Object.entries(values)){const rank=[+declaration.important,...spec,order],old=winners.get(property);if(!old||compare(rank,old.rank)>=0)winners.set(property,{value,rank});}
   }
  }
- return {get(property){const value=winners.get(property)?.value;if(value==='inherit'||value===undefined&&property==='color')return node.parent?cascade(rules,node.parent,width).get(property):'#000';return value;}};
+ // Custom properties inherit their computed value. Resolve at the element that
+ // declares the variable, not by replacing strings with a global root palette.
+ const parent=()=>node.parent?cascade(rules,node.parent,width,cache):null;
+ function resolve(value,stack=[]){
+  if(value===undefined)return undefined;
+  let start=value.indexOf('var(');
+  while(start>=0){
+   let depth=1,end=start+4;for(;end<value.length&&depth;end++){if(value[end]==='(')depth++;else if(value[end]===')')depth--;}
+   assert.equal(depth,0,`Unclosed CSS variable in ${value}`);
+   const [key,...fallback]=splitTop(value.slice(start+4,end-1),',');assert.match(key,/^--[\w-]+$/,'Invalid custom property name');
+   let replacement=custom(key,stack);if(replacement===undefined&&fallback.length)replacement=resolve(fallback.join(','),stack);
+   if(replacement===undefined)return undefined;
+   value=value.slice(0,start)+replacement+value.slice(end);start=value.indexOf('var(');
+  }return value;
+ }
+ function custom(property,stack=[]){
+  if(stack.some(entry=>entry.node===node&&entry.property===property))return undefined;
+  const raw=winners.get(property)?.value;
+  if(raw===undefined||raw==='inherit'||raw==='unset')return parent()?.custom(property,stack);
+  if(raw==='initial')return undefined;
+  return resolve(raw,[...stack,{node,property}]);
+ }
+ const result={custom,get(property){
+  if(property.startsWith('--'))return custom(property);
+  const raw=winners.get(property)?.value;
+  if(raw==='inherit'||raw===undefined&&property==='color')return parent()?.get(property)??'#000';
+  const value=resolve(raw);if(value==='currentColor'&&property!=='color')return result.get('color');return value;
+ }};
+ cache.set(node,result);return result;
 }
 function element(tag,parent=null,{classes='',attrs={},states=[]}={}){return {tag,parent,classes:new Set(classes.split(/\s+/).filter(Boolean)),attrs,states:new Set(states)};}
 function clubFixture(section){
  const html=element('html'),body=element('body',html,{attrs:{'data-site-section':section}}),main=element('main',body,{attrs:{id:'main-content'}}),heading=element('div',main,{classes:'editorial-heading'}),picker=element('details',heading,{classes:'club-selection',attrs:{id:'club-selection',open:''}}),area=element('section',picker,{attrs:{id:'clubs-section'}}),clubs=element('div',area,{classes:'news-clubs'}),advanced=element('details',clubs,{classes:'news-club-filter-details',attrs:{open:''}}),fields=element('div',advanced,{classes:'news-club-filters'}),label=element('label',fields),select=element('select',label),grid=element('div',clubs,{classes:'news-club-grid'}),button=element('button',grid,{classes:'news-club-button',attrs:{'aria-pressed':'true'}}),span=element('span',button),small=element('small',span);return {select,grid,button,small};
 }
-function editorialFixture(){const html=element('html'),body=element('body',html,{attrs:{'data-site-section':'news'}}),main=element('main',body),area=element('section',main,{classes:'news-section',attrs:{id:'noticias'}}),root=element('div',area,{classes:'news-room'}),toolbar=element('div',root,{classes:'news-toolbar'}),details=element('details',toolbar,{classes:'news-filter-details',attrs:{open:''}}),fields=element('div',details,{classes:'news-filter-fields'}),label=element('label',fields);return element('select',label);}
+function editorialFixture(){const html=element('html'),body=element('body',html,{attrs:{'data-site-section':'news'}}),main=element('main',body,{attrs:{id:'main-content'}}),area=element('section',main,{classes:'news-section',attrs:{id:'noticias'}}),root=element('div',area,{classes:'news-room'}),toolbar=element('div',root,{classes:'news-toolbar'}),details=element('details',toolbar,{classes:'news-filter-details',attrs:{open:''}}),fields=element('div',details,{classes:'news-filter-fields'}),label=element('label',fields);return element('select',label);}
 function shortcutFixture(){
- const html=element('html'),body=element('body',html,{attrs:{'data-site-section':'news'}}),main=element('main',body),root=element('div',main,{classes:'news-room'}),coverage=element('nav',root,{classes:'news-coverage'}),coverageLink=element('a',coverage,{attrs:{'aria-current':'page'},states:['focus-visible']}),shortcuts=element('nav',root,{classes:'news-club-shortcuts'}),rail=element('div',shortcuts,{classes:'news-club-shortcuts-links'}),clubLink=element('a',rail,{attrs:{'aria-current':'page'},states:['focus-visible']}),name=element('span',clubLink),all=element('button',shortcuts,{classes:'news-club-shortcuts-all',states:['focus-visible']});return {coverage,coverageLink,shortcuts,rail,clubLink,name,all};
+ const html=element('html'),body=element('body',html,{attrs:{'data-site-section':'news'}}),main=element('main',body,{attrs:{id:'main-content'}}),root=element('div',main,{classes:'news-room'}),coverage=element('nav',root,{classes:'news-coverage'}),coverageLink=element('a',coverage,{attrs:{'aria-current':'page'},states:['focus-visible']}),shortcuts=element('nav',root,{classes:'news-club-shortcuts'}),rail=element('div',shortcuts,{classes:'news-club-shortcuts-links'}),clubLink=element('a',rail,{attrs:{'aria-current':'page'},states:['focus-visible']}),name=element('span',clubLink),all=element('button',shortcuts,{classes:'news-club-shortcuts-all',states:['focus-visible']});return {coverage,coverageLink,shortcuts,rail,clubLink,name,all};
 }
 
 const index=fs.readFileSync(path.join(ROOT,'index.html'),'utf8');
@@ -139,6 +168,8 @@ assert.deepEqual(specificity('body[data-site-section="news"] select'),[0,1,2]);
 assert.deepEqual(specificity('body .club-selection select'),[0,1,2]);
 assert.equal(cascade(rulesFrom('select{background-repeat:no-repeat!important}body select{background-repeat:repeat}'),newsSelect).get('background-repeat'),'no-repeat');
 assert.equal(cascade(rulesFrom('body select{background-repeat:repeat}body select{background-repeat:no-repeat}'),newsSelect).get('background-repeat'),'no-repeat');
+assert.equal(cascade(rulesFrom(':root{--surface:#fff;--ink:#111;--label:var(--ink)}body{--ink:#222}select{color:var(--label);background-color:var(--missing,var(--surface))}'),newsSelect).get('color'),'#111','Inherited aliases keep their value computed on the declaring root');
+assert.equal(cascade(rulesFrom(':root{--loop:var(--loop)}select{color:var(--loop,#111)}'),newsSelect).get('color'),'#111','Invalid custom properties use the declared fallback');
 console.log('OK model reproduces color-shorthand reset plus image-only override, importance, specificity and source order.');
 
 for(const [name,target]of [['News club picker',newsSelect],['News editorial filters',editorialFixture()],['Tables club picker',clubFixture('tables').select]])for(const width of [240,390,768,1280]){
@@ -168,7 +199,9 @@ for(const width of [240,320,390,768,1280]){
  for(const control of [shortcuts.coverageLink,shortcuts.clubLink,shortcuts.all]){
   const controlStyle=style(control);assert.ok(defaultPixels(controlStyle.get('min-height'))>=44,'Navigation targets need at least 44px height');
   assert.ok(defaultPixels(controlStyle.get('font-size'))>=14,'Navigation names need at least 14px at the default root size');
-  assert.equal(controlStyle.get('outline'),'3px solid #9a7e00','Keyboard focus must remain visible');
+  const outline=controlStyle.get('outline');assert.match(outline,/^3px solid #[\da-f]{3,6}$/i,'Keyboard focus needs a visible 3px ring');
+  const ring=luminance(rgb(outline.split(' ').at(-1))),surface=luminance(rgb(controlStyle.get('--catimba-surface')||'#fff'));
+  assert.ok((Math.max(ring,surface)+.05)/(Math.min(ring,surface)+.05)>=3,'Focus ring needs at least 3:1 contrast against the surrounding surface');
  }
  for(const selected of [shortcuts.coverageLink,shortcuts.clubLink]){
   const selectedStyle=style(selected),bg=luminance(rgb(selectedStyle.get('background-color'))),fg=luminance(rgb(selectedStyle.get('color')));

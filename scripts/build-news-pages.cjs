@@ -86,6 +86,8 @@ const CSS = `:root{color-scheme:light;--ink:#111;--muted:#606060;--paper:#fff;--
 .skip{position:absolute;inset-block-start:.5rem;inset-inline-start:.5rem;transform:translateY(-200%);padding:.75rem;background:var(--brand);color:var(--ink);z-index:2}.skip:focus{transform:none}.site-header{border-block-end:3px solid var(--brand);background:var(--ink);color:var(--paper)}.header-inner,.shell{inline-size:min(100%,74rem);margin-inline:auto;padding-inline:clamp(.75rem,4vw,2rem)}.header-inner{padding-block:.8rem;display:flex;flex-wrap:wrap;gap:.4rem 1.5rem;align-items:center;justify-content:space-between}.brand{display:inline-flex;flex-wrap:wrap;gap:.15rem .75rem;max-inline-size:100%;min-inline-size:0;min-block-size:44px;align-items:center;font-size:1.9rem;font-weight:950;letter-spacing:-.07em;text-decoration:none;color:var(--paper)}.brand-mark{display:inline-flex;align-items:baseline}.brand-mark::after{content:'.';color:var(--brand)}.brand small{font-size:.625rem;letter-spacing:.09em;margin-inline-start:0;max-inline-size:13ch;line-height:1.4;color:#bdbdbd;font-weight:650}.primary-nav{display:flex;flex-wrap:wrap;min-inline-size:0;max-inline-size:100%;gap:0 1.2rem}.primary-nav a{min-block-size:44px;display:inline-flex;align-items:center;font-size:.8rem;font-weight:650;text-decoration:none;border-block-end:2px solid transparent}.primary-nav a[aria-current="page"]{border-color:var(--brand)}.primary-nav a:hover{color:var(--brand)}.site-header a:focus-visible{outline-color:var(--brand)}.shell{padding-block:clamp(.75rem,3vw,1.75rem) 2rem}.breadcrumbs{max-inline-size:72ch;margin:0 auto 1rem;font-size:.8rem;color:var(--muted)}.breadcrumbs a{display:inline-flex;min-block-size:44px;align-items:center}.article{max-inline-size:72ch;margin-inline:auto;min-inline-size:0;background:var(--paper);padding:clamp(.25rem,2vw,1rem) 0}.kicker{display:flex;align-items:center;gap:.55rem;font-size:.6875rem;letter-spacing:.1em;font-weight:800;text-transform:uppercase;color:var(--ink);margin-block-start:0}.kicker::before{content:'';flex:0 0 .45rem;inline-size:.45rem;block-size:.45rem;background:var(--brand)}.subtitle{font-size:1rem;line-height:1.55;color:var(--muted);font-weight:400;max-inline-size:62ch}.source-link{display:inline-flex;max-inline-size:100%;min-inline-size:0;align-items:center;gap:.65rem;min-block-size:44px;padding:.6rem .9rem;background:var(--ink);color:var(--paper);border:1px solid var(--ink);border-radius:3px;font-size:.8125rem;font-weight:700;text-decoration:none;line-height:1.45}.source-link:hover{background:#303030}.attribution{font-size:.8125rem;border-block:1px solid var(--line);padding-block:1rem;margin-block:1.5rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.9rem 1.25rem}.attribution div{min-inline-size:0}dt{font-size:.6875rem;font-weight:700;letter-spacing:.025em;color:var(--muted);margin-block-end:.2rem}dd{margin:0}.summary{font-family:Georgia,"Times New Roman",serif;font-size:18px;line-height:1.8}.context{border-inline-start:3px solid var(--brand);padding-inline-start:1rem;font-family:Georgia,"Times New Roman",serif;font-size:18px;line-height:1.7;color:#454545}.verification,.image-note{font-size:.8125rem;color:var(--muted);line-height:1.65}figure{margin:1.5rem 0}img{display:block;max-inline-size:100%;block-size:auto}figcaption{font-size:.8125rem;color:var(--muted);margin-block-start:.5rem}.related{margin-block-start:2.5rem;padding-block-start:1.25rem;border-block-start:2px solid var(--ink)}.related h2{margin-block:.1rem 1rem}.related ul{list-style:none;padding:0;display:grid;gap:0;margin:0}.related li{min-inline-size:0;border-block-start:1px solid var(--line)}.related a{display:block;min-block-size:44px;padding:1rem 0;font-family:Georgia,"Times New Roman",serif;font-size:1.075rem;font-weight:700;line-height:1.35;text-decoration:none}.related a:hover{text-decoration:underline}.related small{display:block;color:var(--muted);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-weight:400;font-size:.6875rem;margin-block-start:.4rem}.site-footer{max-inline-size:72ch;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.2rem 1rem;margin:2.5rem auto 0;padding-block-start:1rem;border-block-start:1px solid var(--line);color:var(--muted);font-size:.75rem}.site-footer p{margin:0}.site-footer strong{color:var(--ink);font-weight:900;letter-spacing:-.035em}.site-footer a{display:inline-flex;min-block-size:44px;align-items:center;font-weight:650}.sr-only{position:absolute;inline-size:1px;block-size:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 @media(max-width:420px){.header-inner{gap:.15rem .8rem}.brand{font-size:1.7rem}.primary-nav{gap:0 .9rem}.primary-nav a{font-size:.75rem}.breadcrumbs{margin-block-end:.5rem}.attribution{margin-block:1.2rem}.summary,.context{font-size:17px}.related a{font-size:1rem}}@supports(padding:max(0px)){.header-inner,.shell{padding-inline-start:max(clamp(.75rem,4vw,2rem),env(safe-area-inset-left));padding-inline-end:max(clamp(.75rem,4vw,2rem),env(safe-area-inset-right))}.site-footer{padding-block-end:env(safe-area-inset-bottom)}}@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}@media print{body{background:white}.site-header,.breadcrumbs,.related,.site-footer{display:none}.article{border:0;max-inline-size:none}.source-link{border:0;padding:0;background:white;color:#111}.source-link::after{content:" (" attr(href) ")";font-weight:400}}`;
 
+const ARTICLE_CSS = CSS + '\n.summary{font-size:1.25rem;line-height:1.8}.context{font-size:1.125rem}figure img{width:100%;height:auto;object-fit:contain}.article-source{margin-block:1.5rem;padding-block:1rem;border-block-start:1px solid var(--line);font-size:.8125rem;color:var(--muted)}.article-source .source-link{min-block-size:44px;padding:.5rem 0;border:0;background:transparent;color:var(--muted);font-size:.8125rem;font-weight:400;text-decoration:underline;box-shadow:none}@media(max-width:767px){.summary,.context{font-size:1.125rem}}\n';
+
 function renderPage(item, related, base) {
   const canonical = new URL(item.path, base).href;
   const description = descriptionFor(item);
@@ -112,7 +114,8 @@ ${HTML_MARKER}
   <meta property="og:url" content="${e(canonical)}">
   <meta name="catimba:source-published-at" content="${e(item.publishedAt)}">${ogImage}
   <meta name="twitter:card" content="summary">
-  <style>${CSS}</style>
+  <link rel="stylesheet" href="../../news-article.css?v=20261130-leitura-1">
+  <link rel="stylesheet" href="../../site-theme.css?v=20261130-leitura-1">
 </head>
 <body>
   <a class="skip" href="#conteudo">Pular para o resumo</a>
@@ -127,7 +130,6 @@ ${HTML_MARKER}
         <p class="kicker">Futebol com fonte</p>
         <h1 id="article-title">${e(item.title)}</h1>
         <p class="subtitle">Resumo do Catimba · síntese baseada em ${e(item.sourceName)}</p>
-        <a class="source-link" href="${e(item.url)}" target="_blank" rel="noopener noreferrer">Ler a reportagem original no ${e(item.sourceName)} <span class="sr-only">(abre em nova aba)</span></a>
         <dl class="attribution">
           <div><dt>Fonte da reportagem</dt><dd>${e(item.sourceName)}</dd></div>
           <div><dt>Publicação na fonte</dt><dd><time datetime="${e(item.publishedAt)}">${e(formatDate(item.publishedAt))}</time> (Brasília)</dd></div>
@@ -139,7 +141,8 @@ ${HTML_MARKER}
 ${item.paragraphs.map(paragraph => `        <p>${e(paragraph)}</p>`).join('\n')}
       </div>
 ${item.context ? `      <aside class="context" aria-label="Contexto do Catimba"><p>${e(item.context)}</p></aside>\n` : ''}      <p class="verification">Esta síntese foi escrita pelo Catimba a partir da fonte identificada. Consulte a reportagem original para a cobertura completa.</p>
-${!item.imageUrl ? '      <p class="image-note">Imagem da fonte não reproduzida nesta página. Crédito não informado no feed.</p>\n' : ''}      <nav class="related" aria-labelledby="more-summaries">
+${!item.imageUrl ? '      <p class="image-note">Imagem da fonte não reproduzida nesta página. Crédito não informado no feed.</p>\n' : ''}      <footer class="article-source"><a class="source-link" href="${e(item.url)}" target="_blank" rel="noopener noreferrer">Fonte: ${e(item.sourceName)} · publicação original <span class="sr-only">(abre em nova aba)</span></a></footer>
+      <nav class="related" aria-labelledby="more-summaries">
         <h2 id="more-summaries">Leia também no Catimba</h2>
         <ul>
 ${related.map(other => `          <li><a href="../${other.key}/">${e(other.title)}<small>Resumo do Catimba · ${e(other.sourceName)}</small></a></li>`).join('\n')}
@@ -162,7 +165,7 @@ function indexSource(items, provenance) {
 function buildSnapshot(input, { siteBase = input.siteBase } = {}) {
   const base = siteURL(siteBase);
   const items = validateInput(input);
-  return { items, indexSource: indexSource(items, input.provenance), pages: items.map(item => {
+  return { items, articleCSS: ARTICLE_CSS, indexSource: indexSource(items, input.provenance), pages: items.map(item => {
     const related = relatedFor(item, items);
     return { key: item.key, path: item.path, url: item.url, canonical: new URL(item.path, base).href, relatedUrls: related.map(other => other.url), html: renderPage(item, related, base) };
   }) };
@@ -172,7 +175,7 @@ function main(argv = process.argv.slice(2)) {
   if (argv.some(arg => arg !== '--check')) throw new Error('Usage: node scripts/build-news-pages.cjs [--check]');
   const input = JSON.parse(fs.readFileSync(INPUT, 'utf8').replace(/^\uFEFF/u, ''));
   const snapshot = buildSnapshot(input);
-  const files = [{ filename: path.join(ROOT, 'news-page-index.js'), content: snapshot.indexSource }, ...snapshot.pages.map(page => ({ filename: path.join(ROOT, page.path, 'index.html'), content: page.html }))];
+  const files = [{ filename: path.join(ROOT, 'news-article.css'), content: snapshot.articleCSS }, { filename: path.join(ROOT, 'news-page-index.js'), content: snapshot.indexSource }, ...snapshot.pages.map(page => ({ filename: path.join(ROOT, page.path, 'index.html'), content: page.html }))];
   for (const { filename, content } of files) {
     if (argv.includes('--check')) {
       if (!fs.existsSync(filename) || fs.readFileSync(filename, 'utf8') !== content) throw new Error(`Generated page is stale or missing: ${path.relative(ROOT, filename)}`);

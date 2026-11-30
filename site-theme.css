@@ -1,0 +1,572 @@
+/* Catimba theme contract. Load last on every public entry point.
+   Only colors are owned here. Layout, drag coordinates and data stay in their modules.
+   Field grass, field markings, team disks and official images keep their sports colors. */
+:root {
+  color-scheme: light;
+  --catimba-background: #f6f6f6;
+  --catimba-surface: #fff;
+  --catimba-surface-alt: #f0f0f0;
+  --catimba-text: #111;
+  --catimba-muted: #626262;
+  --catimba-border: #aaa;
+  --catimba-divider: #ddd;
+  --catimba-accent: #ffdb00;
+  --catimba-accent-text: #111;
+  --catimba-focus: #806900;
+  --catimba-action: #111;
+  --catimba-action-text: #fff;
+  --catimba-action-hover: #333;
+  --catimba-selected: #111;
+  --catimba-selected-text: #fff;
+  --catimba-selected-muted: #e5e5e5;
+  --catimba-disabled: #eee;
+  --catimba-disabled-text: #626262;
+  --catimba-inverse: #111;
+  --catimba-inverse-text: #fff;
+  --catimba-inverse-muted: #ccc;
+  --catimba-success: #16582e;
+  --catimba-success-surface: #e9f5ed;
+  --catimba-warning: #614800;
+  --catimba-warning-surface: #fff5cd;
+  --catimba-error: #9b1c2a;
+  --catimba-error-surface: #fff0f2;
+  --catimba-zone-libertadores: #23804d;
+  --catimba-zone-libertadores-surface: #e7f4ec;
+  --catimba-zone-sulamericana: #216dad;
+  --catimba-zone-sulamericana-surface: #eaf2fa;
+  --catimba-zone-pending: #79509a;
+  --catimba-zone-pending-surface: #f2ecf8;
+  --catimba-zone-relegation: #b52b3a;
+  --catimba-zone-relegation-surface: #fdecef;
+  --catimba-select-indicator: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m1 1 5 5 5-5' stroke='%23111' fill='none' stroke-width='2'/%3E%3C/svg%3E");
+  --ink: var(--catimba-text);
+  --paper: var(--catimba-surface);
+  --ground: var(--catimba-background);
+  --muted: var(--catimba-muted);
+  --line: var(--catimba-divider);
+  --yellow: var(--catimba-accent);
+  --brand: var(--catimba-accent);
+}
+
+/* Shared surfaces, including recording and TV modes. */
+html, body, body:not(.is-broadcast), body.is-broadcast {
+  background-color: var(--catimba-background);
+  color: var(--catimba-text);
+}
+body #main-content,
+body:not(.is-broadcast):not([data-site-section="news"]) #main-content,
+body[data-site-section="news"] #main-content,
+body .shell {
+  color: var(--catimba-text);
+}
+body #main-content :is(section, article),
+body #main-content :where(.central-navigation, .standings-switcher, .ranking-item,
+  .prediction-confrontation-card, .match-explorer__summary, .news-club-availability, .news-filter-fields,
+  .news-filter-details[open], .board-result, .title-picks__final-pick,
+  .qualified-list, .prediction-update-links,
+  .match-pitches__graphic, .match-pitches__editor, .match-pitches__banner,
+  .match-pitches__graphic-tools, .live-pitch, .live-pitch__detail,
+  .live-pitch__summary, .catimba-pitch, .live-tv-screen, .live-tv-status, .live-tv-empty-guide, .live-tv-game,
+  .live-match, .live-match__team, .x-gallery, .x-gallery__card, .x-gallery__caption,
+  .x-gallery__picture, .chronicle-entry, .chronicle-dialog,
+  .saved-history__versions-row > td, .saved-history__table caption,
+  .saved-history__table th),
+body #prediction-history-details,
+body #storage-audit,
+body #comparison-status,
+body #final-archive,
+body .news-reader,
+body .news-reader :is(section, .news-reader-top, .news-reader-editor,
+  .news-reader-context a, .news-reader-related a),
+body .article,
+body .portal-noscript,
+body .brand-ad {
+  background-color: var(--catimba-surface);
+  color: var(--catimba-text);
+  border-color: var(--catimba-border);
+}
+body #main-content :is(.live-tv-screen, .live-match),
+body.is-broadcast #live-match-panel,
+body.is-broadcast .live-match,
+body.is-broadcast.broadcast-scene-news .broadcast-news,
+body.is-broadcast .broadcast-news__image-fallback,
+body .live-tv--theater {
+  background-image: none;
+  background-color: var(--catimba-surface);
+  color: var(--catimba-text);
+}
+body #main-content :is(h1, h2, h3, h4, h5, p, label, legend, summary, dt, dd, th, td, caption),
+body #main-content :is(.title-picks, .title-picks__person, .title-picks__team-name,
+  .title-picks__champion, .title-picks__goal-readout, .title-picks__actual,
+  .title-picks__official-match, .title-picks__winner, .title-picks__versus,
+  .saved-history__score, .live-tv-score > strong, .live-tv-brand > strong,
+  .live-match__team-name, .live-match__score, .live-match__versus,
+  .live-match__shootout, .live-pitch__team-name, .live-pitch__metric-value,
+  .match-explorer__player-name, .match-pitches, .match-pitches__club-name,
+  .match-pitches__versus, .match-pitches__competition, .match-pitches__owner,
+  .borderos-panel__numbers dd, .news-headline, .x-gallery__title,
+  .news-card h3 a, .news-card h4 a, .ranking-item strong),
+body .news-reader :is(h2, h3, h4, p, label, legend),
+body .article :is(h1, h2, h3, dd),
+body .chronicle-main :is(h1, h2, h3) {
+  color: var(--catimba-text);
+}
+body #main-content :is(.muted, .board-kicker, .match-meta, .score-team-name,
+  .central-navigation__intro, .central-navigation__selection, .calendar-actions p,
+  .prediction-shortcuts__label, .prediction-confrontation-note,
+  .prediction-confrontation-meta, .title-picks__intro, .title-picks__competition,
+  .title-picks__comparison, .title-picks__kickoff, .title-picks__official-heading,
+  .saved-history__intro, .saved-history__note, .saved-history__period,
+  .saved-history__origin, .saved-history__reference, .official-result small, .standing-zone small,
+  .live-tv-region-note, .live-tv-status, .live-tv-game > small, .live-tv-stadium,
+  .live-tv-bordero small, .live-tv-source, .live-tv-empty, .live-tv-feedback,
+  .live-match__kicker, .live-match__clock, .live-match__schedule, .live-match__note,
+  .live-match__updated, .live-match__warning, .live-pitch__instruction,
+  .live-pitch__position-status, .live-pitch__team-meta, .live-pitch__metric-label,
+  .live-pitch__note, .live-pitch__detail-meta, .live-pitch__detail-empty,
+  .live-pitch__player-stat dt, .match-explorer__status, .match-explorer__formation,
+  .match-explorer__empty, .match-explorer__source, .match-pitches__instructions,
+  .match-pitches__graphic-title, .match-pitches__graphic-tools-status,
+  .match-pitches__club-coach, .match-pitches__kickoff, .match-pitches__sources,
+  .match-pitches__status, .match-pitches__editor-help, .match-pitches__empty,
+  .catimba-pitch__intro, .catimba-pitch__status, .borderos-panel__numbers dt,
+  .borderos-panel__card small, .news-status, .news-source-note, .news-sources,
+  .news-meta, .news-card time, .news-count, .news-clubs-intro, .news-club-summary,
+  .news-editorial-preview,
+  .news-club-pager span, .news-picture figcaption, .x-gallery__intro,
+  .x-gallery__status, .x-gallery__caption, .x-gallery__date,
+  .x-gallery__unavailable, .x-gallery__empty),
+body .news-reader :is(.news-reader-meta, figcaption, .news-reader-promise),
+body :is(.portal-eyebrow, .portal-byline, .editorial-kicker, .brand-ad-label,
+  .brand-chronicle-copy > span, .brand-ad-formats p, .brand-ad-message,
+  .chronicle-breadcrumb, .chronicle-deck, .chronicle-status p,
+  .chronicle-author-description, .chronicle-other p, .chronicle-footer),
+body .article :is(.subtitle, dt, figcaption, .verification, .image-note,
+  .related small, .context),
+body .shell :is(.breadcrumbs, .site-footer) {
+  color: var(--catimba-muted);
+}
+
+/* Form controls use longhands, so a color update cannot tile the select arrow. */
+body #main-content :is(input, select, textarea),
+body .news-reader :is(input, select, textarea),
+body .broadcast-controls :is(input, select, textarea) {
+  background-color: var(--catimba-surface);
+  color: var(--catimba-text);
+  border-color: var(--catimba-border);
+  caret-color: var(--catimba-text);
+  accent-color: var(--catimba-action);
+}
+body #main-content select,
+body .news-reader select,
+body .broadcast-controls select {
+  background-image: var(--catimba-select-indicator);
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 12px 8px;
+}
+body #main-content :is(input, select, textarea):focus,
+body .news-reader :is(input, select, textarea):focus {
+  background-color: var(--catimba-surface);
+  border-color: var(--catimba-focus);
+}
+body #main-content :is(input, textarea)::placeholder,
+body .news-reader :is(input, textarea)::placeholder {
+  color: var(--catimba-muted);
+  opacity: 1;
+}
+body #main-content :is(button, .file-label),
+body .news-reader button,
+body .news-reader .news-reader-source,
+body .broadcast-controls button,
+body .site-update-notice button,
+body :is(.broadcast-reveal, .live-tv-reveal, .chronicle-button) {
+  background-color: var(--catimba-action);
+  color: var(--catimba-action-text);
+  border-color: var(--catimba-action);
+}
+body #main-content :is(button, .file-label):hover,
+body .news-reader button:hover,
+body .news-reader .news-reader-source:hover,
+body .broadcast-controls button:hover,
+body .site-update-notice button:hover,
+body :is(.broadcast-reveal, .live-tv-reveal, .chronicle-button):hover {
+  background-color: var(--catimba-action-hover);
+  color: var(--catimba-action-text);
+  border-color: var(--catimba-action-hover);
+}
+body #main-content :is(a, .prediction-history-link),
+body .news-reader a,
+body .article a,
+body .chronicle-main a {
+  color: var(--catimba-text);
+}
+body #main-content :is(.news-tags a, .news-coverage > a,
+  .news-club-shortcuts-links > a, .central-navigation__link,
+  .club-selection > summary, .news-filter-details > summary),
+body .news-reader :is(.news-reader-context a, .news-reader-related a) {
+  background-color: var(--catimba-surface);
+  color: var(--catimba-text);
+  border-color: var(--catimba-border);
+}
+body #main-content :is(.news-tags a, .news-coverage > a,
+  .news-club-shortcuts-links > a, .central-navigation__link,
+  .club-selection > summary, .news-filter-details > summary):hover,
+body .news-reader :is(.news-reader-context a, .news-reader-related a):hover {
+  background-color: var(--catimba-surface-alt);
+  color: var(--catimba-text);
+}
+body #main-content :is(.news-club-button, .live-tv-game,
+  .live-pitch__reserve, .x-gallery__picture) {
+  background-color: var(--catimba-surface);
+  color: var(--catimba-text);
+  border-color: var(--catimba-border);
+}
+body #main-content :is(.news-club-button, .live-tv-game,
+  .live-pitch__reserve, .x-gallery__picture):hover {
+  background-color: var(--catimba-surface-alt);
+  color: var(--catimba-text);
+}
+body #main-content .news-actions .news-read {
+  background-color: var(--catimba-action);
+  color: var(--catimba-action-text);
+  border-color: var(--catimba-action);
+}
+body #main-content .news-actions .news-read:hover {
+  background-color: var(--catimba-action-hover);
+  color: var(--catimba-action-text);
+  border-color: var(--catimba-action-hover);
+}
+body #main-content :is(button[aria-pressed="true"], button[aria-current="page"],
+  a[aria-current="page"], .central-navigation__link[aria-current="location"],
+  .news-selected-club, .club-selection[open] > summary),
+body #main-content .news-selected-club :is(strong, span, small) {
+  background-color: var(--catimba-selected);
+  color: var(--catimba-selected-text);
+  border-color: var(--catimba-selected);
+}
+body #main-content :is(button[aria-pressed="true"], button[aria-current="page"],
+  a[aria-current="page"], .central-navigation__link[aria-current="location"],
+  .club-selection[open] > summary):hover {
+  background-color: var(--catimba-action-hover);
+  color: var(--catimba-selected-text);
+}
+body #main-content :is(.news-club-button[aria-pressed="true"] small,
+  .news-selected-club small, .news-selected-club span) {
+  color: var(--catimba-selected-muted);
+}
+body #main-content .live-pitch__reserve[aria-pressed="true"] .live-pitch__reserve-number {
+  color: var(--catimba-selected-text);
+}
+body #main-content .live-tv-game[aria-pressed="true"] > small {
+  color: var(--catimba-selected-muted);
+}
+body #main-content .news-selected-club button,
+body #main-content .news-selected-club button:hover {
+  background-color: var(--catimba-surface);
+  color: var(--catimba-text);
+  border-color: var(--catimba-border);
+}
+body #main-content :is(button, input, select, textarea, .file-label):disabled,
+body #main-content :is(button, input, select, textarea, .file-label)[aria-disabled="true"],
+body #main-content button[aria-pressed]:disabled,
+body #main-content button[aria-pressed]:disabled:hover,
+body #main-content button[aria-pressed][aria-disabled="true"],
+body #main-content button[aria-pressed][aria-disabled="true"]:hover,
+body .news-reader :is(button, input, select, textarea, .file-label):disabled,
+body .broadcast-controls :is(button, input, select, textarea, .file-label):disabled {
+  background-color: var(--catimba-disabled);
+  color: var(--catimba-disabled-text);
+  border-color: var(--catimba-border);
+  opacity: 1;
+}
+body #main-content .news-club-button:disabled small,
+body #main-content .live-tv-game:disabled > small,
+body #main-content .live-pitch__reserve:disabled .live-pitch__reserve-number {
+  color: var(--catimba-disabled-text);
+}
+body #main-content :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible,
+body .news-reader :is(a, button, input, select, textarea, summary):focus-visible,
+body :is(.portal-header, .portal-footer, .broadcast-controls, .chronicle-masthead,
+  .chronicle-main, .article, .shell) :is(a, button, input, select, textarea, summary):focus-visible {
+  outline: 3px solid var(--catimba-focus);
+  outline-offset: 3px;
+}
+
+/* Tables keep their qualification semantics with light surfaces and dark text. */
+body #main-content :is(th, td, caption, .table-scroll, .saved-history__scroll,
+  .board-results-wrap, .live-tv-brand, .live-tv-bordero,
+  .live-match__stats, .live-match__events, .live-match__event,
+  .live-pitch__comparisons, .live-pitch__roster, .live-pitch__detail,
+  .match-pitches__bench, .central-predictions) {
+  border-color: var(--catimba-divider);
+}
+body #main-content :is(.zone-key, .saved-history__pick, .saved-history__manual,
+  .saved-history__automatic, .comparison-table td:nth-child(3),
+  .comparison-table td:nth-child(5), .live-match__stats .live-match__caption,
+  .live-match__stats .live-match__stat-value, .live-match__stats .live-match__metric,
+  .live-tv-stats th, .live-tv-stats td, .news-image-fallback,
+  .match-pitches__graphic-tools, .news-picture figcaption) {
+  background-color: var(--catimba-surface-alt);
+  color: var(--catimba-text);
+}
+body #main-content :is(.live-match__stats .live-match__column,
+  .live-match__stats .live-match__column--home,
+  .live-match__stats .live-match__column--away,
+  .live-pitch__player-stat dd, .live-pitch__reserve-number,
+  .match-explorer__score, .news-club-button small) {
+  color: var(--catimba-text);
+}
+body #main-content .zone-key--libertadores { --zone-color: var(--catimba-zone-libertadores); }
+body #main-content .zone-key--sulamericana { --zone-color: var(--catimba-zone-sulamericana); }
+body #main-content .zone-key--pending { --zone-color: var(--catimba-zone-pending); }
+body #main-content .zone-key--relegation { --zone-color: var(--catimba-zone-relegation); }
+body #main-content .zone-key--copa { --zone-color: var(--catimba-accent); }
+body #main-content .zone-libertadores { background-color: var(--catimba-zone-libertadores-surface); }
+body #main-content .zone-sulamericana { background-color: var(--catimba-zone-sulamericana-surface); }
+body #main-content :is(.zone-continental-pending, .zone-sula-pending) { background-color: var(--catimba-zone-pending-surface); }
+body #main-content .zone-relegation { background-color: var(--catimba-zone-relegation-surface); }
+body #main-content .zone-libertadores td:first-child { border-left-color: var(--catimba-zone-libertadores); }
+body #main-content .zone-sulamericana td:first-child { border-left-color: var(--catimba-zone-sulamericana); }
+body #main-content :is(.zone-continental-pending, .zone-sula-pending) td:first-child { border-left-color: var(--catimba-zone-pending); }
+body #main-content .zone-relegation td:first-child { border-left-color: var(--catimba-zone-relegation); }
+body #main-content :is(.copa-badge, .qualification-tag, .champion-badge,
+  .match-pitches__badge, .champion-banner) {
+  background-color: var(--catimba-accent);
+  color: var(--catimba-accent-text);
+  border-color: var(--catimba-accent-text);
+}
+body #main-content :is(.official-result, .title-picks__official,
+  .prediction-save-detail, .live-match__badge--ended) {
+  background-color: var(--catimba-success-surface);
+  color: var(--catimba-success);
+  border-color: var(--catimba-success);
+}
+body #main-content :is(.title-picks__comparison--correct, .title-picks__status),
+body #status, body #guest-status, body #backup-status {
+  color: var(--catimba-success);
+}
+body #main-content :is(.notice, .prediction-table-notice,
+  .prediction-confrontation-empty, .saved-history__empty, .previous-result,
+  .entry-help, .live-tv-stale, .match-pitches__note, .match-pitches__editor-status,
+  .live-match__warning, .news-production-note),
+body .news-reader .news-reader-production-note {
+  background-color: var(--catimba-warning-surface);
+  color: var(--catimba-warning);
+  border-color: var(--catimba-warning);
+}
+body #main-content :is(.notice, .prediction-table-notice) p {
+  color: var(--catimba-warning);
+}
+body #main-content :is(.score-input-error, .title-picks__status--error) {
+  color: var(--catimba-error);
+}
+body #main-content :is(input, select, textarea)[aria-invalid="true"] {
+  border-color: var(--catimba-error);
+}
+body #main-content .live-match__badge {
+  background-color: var(--catimba-surface-alt);
+  color: var(--catimba-text);
+  border-color: var(--catimba-border);
+}
+body #main-content .live-match__badge--live {
+  background-color: var(--catimba-error-surface);
+  color: var(--catimba-error);
+  border-color: var(--catimba-error);
+}
+body #main-content .live-match__badge--ended {
+  background-color: var(--catimba-success-surface);
+  color: var(--catimba-success);
+  border-color: var(--catimba-success);
+}
+
+/* The monochrome brand is shared by the homepage, crônicas and static articles. */
+body .portal-header,
+body .portal-search,
+body .portal-channels,
+body .brand-ad-formats {
+  background-color: var(--catimba-surface);
+  color: var(--catimba-text);
+  border-color: var(--catimba-divider);
+}
+body :is(.portal-wordmark a, .brand-chronicle, .brand-ad-action,
+  .brand-ad-formats h3, .portal-channels h2, .site-footer strong) {
+  color: var(--catimba-text);
+}
+body :is(.portal-wordmark span, .footer-wordmark span,
+  .chronicle-brand span),
+body .brand-mark::after {
+  color: var(--catimba-accent);
+}
+body .portal-header .site-sections-links a {
+  background-color: var(--catimba-surface);
+  color: var(--catimba-muted);
+}
+body .portal-header .site-sections-links a:hover,
+body .portal-search:hover {
+  background-color: var(--catimba-surface-alt);
+  color: var(--catimba-text);
+}
+body .portal-header .site-sections-links a[aria-current="page"] {
+  background-color: var(--catimba-surface);
+  color: var(--catimba-text);
+  border-color: var(--catimba-text);
+}
+body :is(.brand-channel, .portal-footer, .chronicle-masthead),
+body #main-content .brand-channel,
+body .shell .site-header,
+body > .site-header {
+  background-color: var(--catimba-inverse);
+  color: var(--catimba-inverse-text);
+  border-color: var(--catimba-accent);
+}
+body .brand-channel:hover,
+body #main-content .brand-channel:hover {
+  background-color: var(--catimba-action-hover);
+  color: var(--catimba-inverse-text);
+}
+body :is(.brand-channel strong, .footer-wordmark, .chronicle-brand,
+  .chronicle-home-link),
+body .site-header :is(.brand, .primary-nav a) {
+  color: var(--catimba-inverse-text);
+}
+body .brand-channel-copy :is(.brand-channel-kicker, span:last-child),
+body .portal-footer :is(p, nav a, .brand-audience-disclosure > summary),
+body .site-header .brand small {
+  color: var(--catimba-inverse-muted);
+}
+body :is(.brand-channel-watch, .chronicle-masthead .chronicle-brand span),
+body .site-header .primary-nav a:hover {
+  color: var(--catimba-accent);
+}
+body .audience-strip .audience-card {
+  background-color: var(--catimba-inverse);
+  color: var(--catimba-inverse-text);
+}
+body .audience-card :is(.audience-label, .audience-note) { color: var(--catimba-inverse-muted); }
+body .audience-card .audience-value { color: var(--catimba-inverse-text); }
+body :is(.portal-footer, .chronicle-masthead, .site-header, .brand-channel) a:focus-visible,
+body a.brand-channel:focus-visible {
+  outline-color: var(--catimba-accent);
+}
+body :is(.skip-link, .chronicle-skip, .skip) {
+  background-color: var(--catimba-accent);
+  color: var(--catimba-accent-text);
+}
+body .chronicle-main .chronicle-button {
+  background-color: var(--catimba-action);
+  color: var(--catimba-action-text);
+  border-color: var(--catimba-action);
+}
+body .chronicle-main .chronicle-button:hover {
+  background-color: var(--catimba-action-hover);
+  color: var(--catimba-action-text);
+  border-color: var(--catimba-action-hover);
+}
+body .article .article-source .source-link,
+body .article .article-source .source-link:hover {
+  background-color: transparent;
+  color: var(--catimba-muted);
+  border-color: transparent;
+}
+body .site-update-notice button:last-child {
+  background-color: var(--catimba-surface);
+  color: var(--catimba-text);
+  border-color: var(--catimba-border);
+}
+body .site-update-notice button:last-child:hover {
+  background-color: var(--catimba-surface-alt);
+  color: var(--catimba-text);
+}
+/* The full-page reader uses a quiet attribution link, not another primary CTA. */
+body .news-reader.news-reader--page,
+body .news-reader.news-reader--page .news-reader-top {
+  background-color: var(--catimba-surface);
+  color: var(--catimba-text);
+  border-color: var(--catimba-divider);
+}
+body .news-reader.news-reader--page .news-reader-close,
+body .news-reader.news-reader--page .news-reader-close:hover {
+  background-color: var(--catimba-surface);
+  color: var(--catimba-text);
+  border-color: var(--catimba-border);
+}
+body .news-reader.news-reader--page > h2,
+body .news-reader.news-reader--page .news-reader-body,
+body .news-reader.news-reader--page .news-reader-body h3 {
+  color: var(--catimba-text);
+}
+body .news-reader.news-reader--page :is(.news-reader-content-kind,
+  .news-reader-meta, figcaption, .news-reader-attribution) {
+  color: var(--catimba-muted);
+  border-color: var(--catimba-divider);
+}
+body .news-reader.news-reader--page .news-reader-attribution .news-reader-source,
+body .news-reader.news-reader--page .news-reader-attribution .news-reader-source:hover {
+  background-color: transparent;
+  color: var(--catimba-muted);
+  border-color: transparent;
+}
+
+/* Broadcast changes colors only. Its pixel canvas and positioning are untouched. */
+body.is-broadcast :is(.live-pitch, .live-pitch__detail, .live-match__stats,
+  .live-match__stats .live-match__caption, .x-gallery, .x-gallery__caption,
+  .broadcast-news__figure, .broadcast-news__credit, .broadcast-news__image-fallback) {
+  background-image: none;
+  background-color: var(--catimba-surface);
+  color: var(--catimba-text);
+  border-color: var(--catimba-border);
+}
+body.is-broadcast :is(.broadcast-brand__name, .broadcast-brand__subtitle,
+  .broadcast-brand__match, .broadcast-brand__podcast, .broadcast-news__title,
+  .broadcast-news__kicker, .broadcast-news__source,
+  .broadcast-news__image-fallback strong),
+body.is-broadcast .broadcast-news__brand .broadcast-brand__podcast:first-child {
+  color: var(--catimba-text);
+}
+body.is-broadcast :is(.broadcast-news__credit, .broadcast-news__publisher,
+  .broadcast-news__footer, .broadcast-news__updated,
+  .broadcast-news__image-fallback span) {
+  color: var(--catimba-muted);
+}
+body .broadcast-controls {
+  background-color: var(--catimba-surface);
+  color: var(--catimba-text);
+  border-color: var(--catimba-border);
+}
+body .broadcast-controls :is(.broadcast-controls__status,
+  .broadcast-controls__news-position) { color: var(--catimba-muted); }
+
+/* Sports artwork: preserve official team disks and grass; theme the surrounding chrome.
+   These exact exceptions prevent generic button colors from painting a player rectangle. */
+body #main-content :is(.live-pitch__button, .match-pitches__button),
+body #main-content :is(.live-pitch__button, .match-pitches__button):hover,
+body #main-content :is(.live-pitch__button, .match-pitches__button)[aria-pressed="true"] {
+  background-color: transparent;
+  color: var(--catimba-inverse-text);
+  border-color: transparent;
+}
+body #main-content :is(.live-pitch__button, .match-pitches__button):focus-visible {
+  outline-color: var(--catimba-inverse-text);
+}
+body #main-content :is(.live-pitch__player-name, .match-pitches__player-name,
+  .catimba-pitch__position) {
+  color: var(--catimba-inverse-text);
+}
+body #main-content .live-pitch__empty {
+  background-color: var(--catimba-inverse);
+  color: var(--catimba-inverse-text);
+}
+body #main-content :is(.live-pitch__brand, .match-pitches__center-brand) {
+  background-color: var(--catimba-inverse);
+  color: var(--catimba-accent);
+  border-color: var(--catimba-accent);
+}
+body #main-content :is(.match-pitches__brand-overline, .match-pitches__brand-tagline) {
+  color: var(--catimba-inverse-text);
+}
+body #main-content .match-pitches__brand-name { color: var(--catimba-accent); }
+body #main-content .match-pitches__club-name { text-shadow: none; }
+body #main-content :is(.live-pitch__scroll, .match-pitches__scroll) {
+  scrollbar-color: var(--catimba-action) var(--catimba-surface-alt);
+}
