@@ -23,6 +23,36 @@ async function request(method, endpoint, body) {
 }
 const command = (method, endpoint, body) => request(method, '/session/' + session + endpoint, body);
 const execute = (script, args = []) => command('POST', '/execute/sync', { script, args });
+const executeAsync = (script, args = []) => command('POST', '/execute/async', { script, args });
+// Sent as source to Safari, never evaluated by Node or on the user PC.
+function captureReflowGeometry() {
+  const rect = selector => {
+    const element = document.querySelector(selector); if (!element) return null;
+    const r = element.getBoundingClientRect();
+    return { x: r.x, y: r.y, top: r.top, right: r.right, bottom: r.bottom, left: r.left, width: r.width, height: r.height };
+  };
+  const room = document.querySelector('.news-room'), viewport = window.visualViewport;
+  return { scrollX, scrollY, innerWidth, innerHeight, clientWidth: document.documentElement.clientWidth,
+    clientHeight: document.documentElement.clientHeight, scrollWidth: document.documentElement.scrollWidth,
+    scrollHeight: document.documentElement.scrollHeight,
+    visualViewport: viewport ? { width: viewport.width, height: viewport.height, scale: viewport.scale,
+      offsetLeft: viewport.offsetLeft, offsetTop: viewport.offsetTop, pageLeft: viewport.pageLeft, pageTop: viewport.pageTop } : null,
+    ready: { document: document.readyState, roomClass: room?.className || null,
+      dataReady: room?.dataset.ready || room?.dataset.state || null, ariaBusy: room?.getAttribute('aria-busy') },
+    rects: { header: rect('.portal-header'), newsRoom: rect('#news-room'), featured: rect('.news-featured'),
+      firstH3: rect('.news-room h3'), leadHeading: rect('.news-card--lead h3'), headline: rect('.news-room .news-headline') } };
+}
+const captureReflowScript = '(' + captureReflowGeometry.toString() + ')()';
+async function sampleReflowFrames() {
+  return executeAsync(`const done=arguments[arguments.length-1], capture=${captureReflowGeometry.toString()};
+    const started=performance.now(), samples=[];let afterTwoAnimationFrames=null,previous='',equalFrames=0,finished=false,frameId;
+    function finish(stable,reason){if(finished)return;finished=true;clearTimeout(deadline);cancelAnimationFrame(frameId);
+      done({stable,reason,deadlineMs:2000,equalFrames,elapsedMs:performance.now()-started,afterTwoAnimationFrames,samples,final:samples.at(-1)?.geometry||capture()});}
+    const deadline=setTimeout(()=>finish(false,'layout did not settle to three identical animation-frame samples within 2000ms'),2000);
+    function sample(){if(finished)return;const geometry=capture(),key=JSON.stringify(geometry);samples.push({elapsedMs:performance.now()-started,geometry});
+      equalFrames=key===previous?equalFrames+1:1;previous=key;if(equalFrames>=3)finish(true,'three identical consecutive animation-frame geometry samples');else frameId=requestAnimationFrame(sample);}
+    frameId=requestAnimationFrame(()=>{frameId=requestAnimationFrame(()=>{if(finished)return;afterTwoAnimationFrames={elapsedMs:performance.now()-started,geometry:capture()};frameId=requestAnimationFrame(sample);});});`);
+}
 async function until(check, timeout = 12000) {
   const start = Date.now(); let last;
   do { try { last = await check(); if (last) return last; } catch (error) { last = error.message; } await sleep(200); } while (Date.now() - start < timeout);
@@ -39,7 +69,7 @@ async function scenario(name, work) {
   try {
     await command('POST', '/url', { url: 'http://127.0.0.1:8765/?secao=news' });
     await until(() => execute('return !document.querySelector(".news-reader") && [...document.querySelectorAll(".news-room .news-headline")].some(el=>el.textContent.includes(arguments[0]));', [TITLE]));
-    entry.evidence = await work(); entry.status = 'passed';
+    entry.evidence = await work(entry); entry.status = 'passed';
   }
   catch (error) { entry.status = 'failed'; entry.error = error.message; }
   try { await screenshot(name); } catch (error) { entry.screenshotError = error.message; }
@@ -66,15 +96,26 @@ function launch(program, args, name, env = process.env) {
     await command('POST', '/window/rect', { width: 1000, height: 900 });
     await command('POST', '/url', { url: 'http://127.0.0.1:8765/?secao=news' });
     await until(() => execute('return [...document.querySelectorAll(".news-room .news-headline")].some(el=>el.textContent.includes(arguments[0]));', [TITLE]));
-    await scenario('news-entry-and-reflow', async () => {
-      const samples = [];
+    await scenario('news-entry-and-reflow', async entry => {
+      const evidence = entry.evidence = { synchronization: 'Three identical consecutive animation-frame geometry samples within 2000ms; no passing condition is used to wait.', samples: [] };
+      const save = () => fs.writeFileSync(path.join(dir, 'safari-reflow-diagnostics.json'), JSON.stringify(evidence, null, 2));
       for (const width of [600, 1000]) {
         await command('POST', '/window/rect', { width, height: 900 });
-        const geometry = await execute('const el=document.querySelector(".news-room .news-headline"),r=el.getBoundingClientRect();return {requestedWindowWidth:arguments[0],actualViewport:{width:innerWidth,height:innerHeight},documentWidth:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth,headlineY:r.y,headlineBottom:r.bottom};', [width]);
-        if (geometry.scrollWidth > geometry.documentWidth + 1) throw Error('Safari document overflows: ' + JSON.stringify(geometry));
-        if (geometry.headlineY < 0 || geometry.headlineBottom > geometry.actualViewport.height) throw Error('Safari headline is outside the first viewport: ' + JSON.stringify(geometry)); samples.push(geometry);
+        const sample = { requestedWindowWidth: width, recordedAt: new Date().toISOString(), immediate: await execute('return ' + captureReflowScript + ';') };
+        evidence.samples.push(sample); save();
+        // This is the first screenshot command after the immediate sample, not the same instant as that sample.
+        try { await screenshot('reflow-' + width + '-immediate'); sample.immediateScreenshot = 'reflow-' + width + '-immediate.png'; }
+        catch (error) { sample.immediateScreenshotError = error.message; }
+        sample.frames = await sampleReflowFrames(); save();
+        try { await screenshot('reflow-' + width + '-stable'); sample.stableScreenshot = 'reflow-' + width + '-stable.png'; }
+        catch (error) { sample.stableScreenshotError = error.message; } save();
+        if (!sample.frames.stable) throw Error('Safari layout stability deadline exceeded: ' + JSON.stringify(sample.frames));
+        const geometry = sample.frames.final, headline = geometry.rects.headline;
+        if (geometry.scrollWidth > geometry.clientWidth + 1) throw Error('Safari document overflows: ' + JSON.stringify(geometry));
+        if (Math.abs(geometry.scrollY) > 1) throw Error('Safari is not at the first viewport after reflow: ' + JSON.stringify(geometry));
+        if (!headline || headline.y < 0 || headline.bottom > geometry.innerHeight) throw Error('Safari headline is outside the first viewport: ' + JSON.stringify(geometry));
       }
-      return samples;
+      return evidence;
     });
     await scenario('reader-url-escape-focus', async () => {
       await click('.news-room .news-headline');
