@@ -163,6 +163,11 @@ jobs:
           STAGE=chrome-command-line-support
           write_setup preparing 0
           "$ADB" -s "$CUX_ANDROID_SERIAL" shell am set-debug-app --persistent com.android.chrome > "$CUX_ARTIFACTS_DIR/chrome-debug-app.log" 2>&1
+          # Official Android permission-test preparation suppresses Chrome's native notification rationale in this disposable AVD.
+          "$ADB" -s "$CUX_ANDROID_SERIAL" shell pm grant com.android.chrome android.permission.POST_NOTIFICATIONS > "$CUX_ARTIFACTS_DIR/chrome-notification-preparation.log" 2>&1
+          "$ADB" -s "$CUX_ANDROID_SERIAL" shell pm set-permission-flags com.android.chrome android.permission.POST_NOTIFICATIONS user-set >> "$CUX_ARTIFACTS_DIR/chrome-notification-preparation.log" 2>&1
+          "$ADB" -s "$CUX_ANDROID_SERIAL" shell pm clear-permission-flags com.android.chrome android.permission.POST_NOTIFICATIONS user-fixed >> "$CUX_ARTIFACTS_DIR/chrome-notification-preparation.log" 2>&1
+          "$ADB" -s "$CUX_ANDROID_SERIAL" shell dumpsys package com.android.chrome > "$CUX_ARTIFACTS_DIR/chrome-package-after-preparation.txt"
           "$ADB" -s "$CUX_ANDROID_SERIAL" shell svc power stayon true > "$CUX_ARTIFACTS_DIR/android-awake.log" 2>&1
           "$ADB" -s "$CUX_ANDROID_SERIAL" shell input keyevent KEYCODE_WAKEUP >> "$CUX_ARTIFACTS_DIR/android-awake.log" 2>&1
           "$ADB" -s "$CUX_ANDROID_SERIAL" reverse tcp:8765 tcp:8765 > "$CUX_ARTIFACTS_DIR/adb-reverse.log" 2>&1
