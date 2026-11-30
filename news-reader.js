@@ -47,7 +47,7 @@ export function openNewsReader(item,{production=false,onHighlight,onBroadcast,on
   const candidate=make('dialog');let native=typeof candidate.showModal==='function';
   let current=native?candidate:make('section');current.className='news-reader'+(native?'':' news-reader--inline');current.dataset.newsId=newsId;current.setAttribute('aria-labelledby',`news-reader-title-${token}`);
   if(!native){current.setAttribute('role','region');current.setAttribute('tabindex','-1');}
-  const top=make('div',undefined,'news-reader-top'),brand=make('strong','CATIMBA · NOTÍCIAS'),close=make('button','Fechar notícia','news-reader-close');close.type='button';top.append(brand,close);current.append(top);
+  const top=make('div',undefined,'news-reader-top'),brand=make('strong','CATIMBA · NOTÍCIAS'),close=make('button',undefined,'news-reader-close');close.type='button';close.setAttribute('aria-label','Fechar notícia');close.title='Fechar notícia';close.append(make('span','Fechar notícia','news-reader-close-label'));top.append(brand,close);current.append(top);
   const display=getNewsDisplay(item,{production}),heading=make('h2',display.title);heading.id=`news-reader-title-${token}`;heading.tabIndex=-1;current.append(heading);
   const byline=[item.sourceName||'Fonte identificada',clean(item.author,160),dateText(item.publishedAt)].filter(Boolean);current.append(make('p',byline.join(' · '),'news-reader-meta'));
   if(production)current.append(make('p','MODO PRODUÇÃO · Rascunhos e destaques ficam somente neste navegador. Não são publicação no portal.','news-reader-production-note'));

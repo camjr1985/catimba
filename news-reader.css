@@ -1,12 +1,15 @@
 .news-reader{box-sizing:border-box;width:calc(100% - 24px);max-width:960px;min-width:0;margin:auto;padding:24px;background:#17251d;color:#fff;border:1px solid #e5cc26;border-radius:14px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word}
-dialog.news-reader[open]{max-height:calc(100vh - 24px);max-height:calc(100vh - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow:auto;overscroll-behavior:contain;padding-top:max(18px,env(safe-area-inset-top,0px));padding-bottom:max(18px,env(safe-area-inset-bottom,0px));padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+dialog.news-reader[open]{max-height:calc(100vh - 24px);max-height:min(calc(100vh - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)),calc(100% - 24px));overflow:auto;overscroll-behavior:contain;padding-top:max(18px,env(safe-area-inset-top,0px));padding-bottom:max(18px,env(safe-area-inset-bottom,0px));padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
 .news-reader::backdrop{background:#000b}
 .news-reader h2{font-size:1.75rem;font-size:clamp(1.375rem,3.5vw,2.25rem);line-height:1.25;margin:20px 0 12px;min-width:0;max-width:100%;height:auto;white-space:normal;overflow:visible;overflow-wrap:anywhere}
 .news-reader h3{line-height:1.35;overflow-wrap:anywhere}
-.news-reader-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 14px;padding:8px 0;background:#17251d;color:#ffdf00}
+.news-reader-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:10px;padding:8px 0;background:#17251d;color:#ffdf00}
 .news-reader-top>*{min-width:0;max-width:100%}
+.news-reader-top strong{flex:1 1 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .news-reader button,.news-reader-actions a,.news-reader-context a,.news-reader-related a,.news-reader-source{box-sizing:border-box;min-height:44px;max-width:100%;font-size:1rem;line-height:1.4;white-space:normal;overflow-wrap:anywhere}
-.news-reader-close{flex:0 1 auto;padding:10px 14px}
+.news-reader-close{position:relative;flex:0 0 auto;width:44px;min-width:0;padding:4px;line-height:1}
+.news-reader-close::before{content:'×';font-size:1.75rem}
+.news-reader-close-label{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .news-reader-meta,.news-reader figcaption{font-size:.875rem;line-height:1.55;color:#cad8ce}
 .news-reader-promise{font-size:1rem;line-height:1.5;color:#e4eadf}
 .news-reader-source{display:inline-flex;align-items:center;padding:11px 14px;background:#ffdf00;color:#111;border-radius:6px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
@@ -35,5 +38,5 @@ dialog.news-reader[open]{max-height:calc(100vh - 24px);max-height:calc(100vh - 2
 .news-reader a:focus-visible,.news-reader button:focus-visible,.news-reader input:focus-visible,.news-reader select:focus-visible,.news-reader textarea:focus-visible{outline:3px solid #ffdf00;outline-offset:3px}
 .news-reader--inline{position:relative;max-height:none;overflow:visible;margin:24px auto;scroll-margin-top:12px}
 .news-reader--inline:focus{outline:3px solid #ffdf00;outline-offset:3px}
-@supports(height:100dvh){dialog.news-reader[open]{max-height:calc(100dvh - 24px);max-height:calc(100dvh - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}}
+@supports(height:100dvh){dialog.news-reader[open]{max-height:calc(100dvh - 24px);max-height:min(calc(100dvh - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)),calc(100% - 24px))}}
 @media(max-width:600px){.news-reader{padding:16px}.news-reader-top{align-items:flex-start}.news-reader-body{font-size:1.0625rem}.news-reader-editor,.news-reader section{padding:12px}.news-reader-actions button{flex:1 1 160px}}
