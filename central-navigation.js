@@ -33,7 +33,14 @@ export function mountCentralNavigation({container,filters,sections={},onNavigate
     });
     buttons.set(key,button);nav.append(button);
   }
-  root.append(heading,introduction,filterArea,selection,nav);container.append(root);
+  const picks=make('div','central-predictions');picks.append(make('p','prediction-shortcuts__label','Brasileirão 2026 · tabela real e nossos palpites'));
+  const shortcuts=make('div','prediction-shortcuts');shortcuts.setAttribute('role','group');shortcuts.setAttribute('aria-label','Tabelas do Brasileirão 2026');
+  for(const [key,label] of [['real','Tabela do Brasileirão'],['carlinhos','Palpites do Carlinhos'],['tiba','Palpites do Tiba']]){
+    const button=make('button','',label);button.type='button';button.dataset.standingsShortcut=key;
+    button.addEventListener('click',()=>onNavigate?.(`brasileirao-${key}`,currentSelection()));shortcuts.append(button);
+  }
+  const saved=make('button','prediction-history-link','Ver palpites guardados');saved.type='button';saved.addEventListener('click',()=>onNavigate?.('history',currentSelection()));
+  picks.append(shortcuts,saved);root.append(heading,introduction,filterArea,selection,picks,nav);container.append(root);
 
   function currentSelection(){
     return Object.fromEntries(['competition','season','round'].map(key=>[key,filters?.querySelector(`#${key}`)?.value||'']));
