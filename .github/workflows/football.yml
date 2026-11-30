@@ -7,6 +7,15 @@ on:
       - '.github/workflows/football.yml'
       - 'scripts/update-football.cjs'
       - 'scripts/test_update-football.cjs'
+      - 'scripts/update-state-football.cjs'
+      - 'state-competition-sources.js'
+      - 'state-standings-qa.cjs'
+      - 'state-membership-evidence.json'
+      - 'official-state-documents-data.json'
+      - 'public-match-reports-qa.cjs'
+      - 'scripts/update-uefa-reports.cjs'
+      - 'uefa-match-reports-qa.cjs'
+      - 'uefa-reports-data.json'
   schedule:
     - cron: '41 * * * *'
   workflow_dispatch:
@@ -22,7 +31,7 @@ jobs:
   update:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 7
+    timeout-minutes: 12
     permissions:
       contents: write
     steps:
@@ -30,17 +39,25 @@ jobs:
         with:
           persist-credentials: false
       - name: Conferir interpretação das fontes
-        run: node scripts/test_update-football.cjs
+        run: |
+          node scripts/test_update-football.cjs
+          node state-standings-qa.cjs
+          node public-match-reports-qa.cjs
+          node uefa-match-reports-qa.cjs
       - name: Recuperar últimas cópias oficiais
         uses: actions/github-script@v9
         with:
           script: |
             const fs = require('node:fs');
-            for (const path of ['official-standings-data.json','official-clubs-data.json','official-borderos-data.json']) {
+            for (const path of ['official-standings-data.json','official-clubs-data.json','official-borderos-data.json','state-tables-data.json','state-clubs-data.json','uefa-reports-data.json']) {
               try {
                 const {data} = await github.rest.repos.getContent({...context.repo,path,ref:'codex/football-feed'});
-                if (data.type !== 'file' || data.size > 4000000 || data.encoding !== 'base64') throw new Error('Cópia inválida.');
-                const text = Buffer.from(data.content,'base64').toString('utf8');
+                if (data.type !== 'file' || !Number.isInteger(data.size) || data.size > 8000000) throw new Error('Cópia inválida.');
+                const encoded = data.encoding === 'base64' ? data : (await github.rest.git.getBlob({...context.repo,file_sha:data.sha})).data;
+                if (encoded.encoding !== 'base64' || encoded.size > 8000000) throw new Error('Conteúdo inválido.');
+                const bytes = Buffer.from(encoded.content,'base64');
+                if (bytes.length > 8000000) throw new Error('Cópia excessiva.');
+                const text = bytes.toString('utf8');
                 if (JSON.parse(text).version !== 1) throw new Error('Versão inválida.');
                 fs.writeFileSync(path,text);
               } catch (error) {
@@ -50,6 +67,10 @@ jobs:
             }
       - name: Consultar CBF Séries A, B, C e D
         run: node scripts/update-football.cjs 2026 2027
+      - name: Consultar 27 estaduais e divisões inferiores
+        run: node scripts/update-state-football.cjs
+      - name: Consultar públicos oficiais da UEFA Champions League
+        run: node scripts/update-uefa-reports.cjs 2026 2027
       - name: Publicar somente dados públicos na branch de futebol
         uses: actions/github-script@v9
         with:
@@ -63,12 +84,12 @@ jobs:
             }
             const {data:commit} = await github.rest.git.getCommit({...context.repo,commit_sha:parent});
             const tree=[];
-            for(const path of ['official-standings-data.json','official-clubs-data.json','official-borderos-data.json']) {
+            for(const path of ['official-standings-data.json','official-clubs-data.json','official-borderos-data.json','state-tables-data.json','state-clubs-data.json','official-state-documents-data.json','uefa-reports-data.json']) {
               const content=fs.readFileSync(path,'utf8'), parsed=JSON.parse(content);
-              if(parsed.version!==1 || Buffer.byteLength(content)>4000000) throw new Error('Dados públicos inválidos.');
+              if(parsed.version!==1 || Buffer.byteLength(content)>8000000) throw new Error('Dados públicos inválidos.');
               tree.push({path,mode:'100644',type:'blob',content});
             }
             const {data:nextTree}=await github.rest.git.createTree({...context.repo,base_tree:commit.tree.sha,tree});
             if(nextTree.sha===commit.tree.sha){core.info('Dados já publicados.');return;}
-            const {data:nextCommit}=await github.rest.git.createCommit({...context.repo,message:'Atualizar tabelas e documentos públicos da CBF',tree:nextTree.sha,parents:[parent]});
+            const {data:nextCommit}=await github.rest.git.createCommit({...context.repo,message:'Atualizar tabelas públicas nacionais e estaduais',tree:nextTree.sha,parents:[parent]});
             await github.rest.git.updateRef({...context.repo,ref:`heads/${branch}`,sha:nextCommit.sha,force:false});

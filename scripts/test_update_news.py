@@ -166,20 +166,56 @@ class NewsTests(unittest.TestCase):
         self.assertIsNone(result["items"][0]["imageUrl"])
         self.assertIsNone(result["items"][0]["imageCredit"])
 
-    def test_each_club_keeps_six_recent_stories_with_room_for_general_news(self):
+    def test_every_covered_club_keeps_three_recent_stories_before_spare_slots(self):
         items = [ge_item(i) for i in range(100)]
         for club_id, path in news.CLUB_PATHS.items():
             for number in range(15):
+                feed = {**GE, "clubId": club_id}
                 item = news.item_from(f"Notícia do clube {club_id} {number}",
                     f"https://ge.globo.com/{path}noticia/2026/11/30/noticia-{number}.ghtml",
-                    "2026-11-30T10:00:00Z", GE, NOW)
+                    "2026-11-30T10:00:00Z", feed, NOW)
                 self.assertEqual(item["clubIds"], [club_id])
                 items.append(item)
         selected = news.select_items(items)
-        self.assertEqual(len(selected), 180)
+        self.assertEqual(len(selected), min(news.MAX_ITEMS, len(news.CLUB_PATHS) * news.CLUB_ITEMS + news.GENERAL_ITEMS))
         for club_id in news.CLUB_PATHS:
-            self.assertEqual(sum(club_id in item["clubIds"] for item in selected), 6)
+            self.assertGreaterEqual(sum(club_id in item["clubIds"] for item in selected), 3)
+            self.assertLessEqual(sum(club_id in item["clubIds"] for item in selected), 6)
         self.assertEqual(sum(not item["clubIds"] for item in selected), 60)
+
+    def test_shared_catalogue_feed_coverage_includes_lower_divisions_and_northeast(self):
+        by_id = {row["id"]: row for row in news.CLUB_CATALOG}
+        self.assertGreaterEqual(len(by_id), 150)
+        northeast_lower = [row for row in by_id.values() if row.get("region") == "nordeste" and row.get("division") in {"b", "c", "d"}]
+        self.assertGreaterEqual(len(northeast_lower), 15)
+        configured = {row["clubId"]: row for row in news.CLUB_FEEDS}
+        for name in ("Ceará", "CRB", "Náutico", "Sport"):
+            club = next(row for row in by_id.values() if row.get("name") == name)
+            self.assertIn(club["id"], configured)
+            self.assertEqual(configured[club["id"]]["feed"], club["newsFeed"])
+            self.assertTrue(configured[club["id"]]["feed"].startswith("https://pox.globo.com/rss/ge/"))
+
+    def test_expanded_catalogue_preserves_three_per_club_before_global_cap(self):
+        items = [ge_item(number) for number in range(70)]
+        for club_id in news.CLUB_IDS:
+            for number in range(7):
+                items.append(news.item_from(f"Publicação verificada do clube {club_id} {number}",
+                    f"https://ge.globo.com/futebol/noticia/2026/11/30/{club_id}-{number}.ghtml",
+                    "2026-11-30T10:00:00Z", GE, NOW, saved_clubs=[club_id]))
+        selected = news.select_items(items)
+        self.assertLessEqual(len(selected), news.MAX_ITEMS)
+        self.assertEqual(sum(not item["clubIds"] for item in selected), news.GENERAL_ITEMS)
+        for club_id in news.CLUB_IDS:
+            self.assertGreaterEqual(sum(club_id in item["clubIds"] for item in selected), news.MIN_CLUB_ITEMS, club_id)
+
+    def test_short_source_excerpt_is_bounded_and_never_keeps_html_or_article_body(self):
+        brief = news.source_brief("<p>" + " ".join(f"palavra{i}" for i in range(100)) + "</p>")
+        self.assertEqual(len(brief.split()), 25)
+        self.assertNotIn("<", brief)
+        item = news.item_from("Manchete verificada do clube", "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/11/30/jogo.ghtml",
+                              "2026-11-30T10:00:00Z", GE, NOW, brief="<p>Trecho curto da fonte.</p>", author="<b>Redação ge</b>")
+        self.assertEqual(item["sourceBrief"], "Trecho curto da fonte.")
+        self.assertEqual(item["author"], "Redação ge")
 
     def test_feed_membership_merges_with_story_path_and_survives_outage(self):
         url = "https://ge.globo.com/futebol/brasileirao-serie-a/noticia/2026/11/30/proximo-jogo.ghtml"

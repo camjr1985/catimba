@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict');
-const {rscValues,parsePage,parseClubs,parseDocuments,financeDocument}=require('./update-football.cjs');
+const {rscValues,parsePage,parseClubs,parseDocuments,financeDocument,collectCompetition,createLimiter,mergeDocuments,sourceUrl}=require('./update-football.cjs');
 const source='https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-b/2026/2009';
 const options={division:'b',season:'2026',url:source};
 const meta={year:'2026',championship:'Campeonato Brasileiro',category:'Série B',competitionId:'1260612',phase:{fase_id:'2009',fase_nome:'1ª Fase',fase_tipo:'pontuacao',rodadas_qtd:'38'},phasesList:[]};
@@ -27,4 +27,49 @@ assert.equal(parseDocuments({jogos:[{jogo:[{...game,data:'29/11/2025'}]}]},docOp
 assert.equal(financeDocument('https://conteudo.cbf.com.br.evil.test/sumulas/2026/142368b.pdf','2026'),null);
 assert.equal(financeDocument('https://conteudo.cbf.com.br/sumulas/2025/142368b.pdf','2026'),null);
 assert.equal(financeDocument('https://conteudo.cbf.com.br/sumulas/2026/142368se.pdf','2026'),null);
+assert.equal(financeDocument('https://conteudo.cbf.com.br/sumulas/2026/142368b.pdf?token=x','2026'),null);
 console.log('OK financial links use exact official PDF/season and never invent attendance or revenue');
+
+(async()=>{
+ const initial={fase_id:'2009',fase_nome:'1ª Fase',fase_tipo:'pontuacao',rodadas_qtd:'3'},final={fase_id:'2010',fase_nome:'Final',fase_tipo:'eliminacao',rodadas_qtd:'2'};
+ const metadata={...meta,phase:final,phasesList:[initial,final]},base=sourceUrl('b','2026'),calls=[];
+ const clubPage=page({children:[{time_id:'61590',nome_popular:'Coritiba SAF',time_uf:'PR'},{time_id:'20016',nome_popular:'Flamengo',time_uf:'RJ'}]});
+ async function read(url){
+  calls.push(url);
+  if(url===base)return page({competitionData:metadata});
+  if(url===`${base}/2009`)return page({competitionData:{...metadata,phase:initial},title:'Grupo A',data:[row]});
+  if(url.includes('/times/'))return clubPage;
+  const match=/\/rodada\/(\d+)\/fase\/(\d+)$/.exec(url);if(!match)throw Error('Unexpected request');
+  if(match[1]==='2'&&match[2]==='2009')throw Error('One round temporarily unavailable');
+  const suffix=match[2]==='2009'?`1${match[1]}`:`2${match[1]}`;
+  return JSON.stringify({jogos:[{jogo:[{...game,id_jogo:`8322${suffix}`,documentos:[{title:'Boletim Financeiro',url:`https://conteudo.cbf.com.br/sumulas/2026/1423${suffix}b.pdf`}]}]}]});
+ }
+ const result=await collectCompetition('brasileirao-b','b','2026',{read});
+ assert.equal(calls.filter(url=>url.includes('/rodada/')).length,5,'every round from both documented phases is queried');
+ assert.ok(calls.some(url=>url.endsWith('/rodada/1/fase/2009')));assert.ok(calls.some(url=>url.endsWith('/rodada/3/fase/2009')));
+ assert.equal(result.documents.length,4);assert.ok(result.documents.some(doc=>doc.phaseId==='2009'&&doc.round===1));
+ assert.ok(result.documents.every(doc=>doc.homeCbfId==='61590'&&doc.awayCbfId==='20016'&&doc.homeUF==='PR'&&doc.awayUF==='RJ'));
+ assert.ok(result.documents.every(doc=>doc.discoveryUrl.includes(`/rodada/${doc.round}/fase/${doc.phaseId}`)&&doc.sourceUrl.endsWith(`/${doc.phaseId}`)));
+ const coverage=result.competition.documentCoverage.phases.find(phase=>phase.phaseId==='2009');assert.equal(coverage.roundsExpected,3);assert.equal(coverage.roundsFetched,2);assert.deepEqual(coverage.failedRounds,[2]);
+ const incrementalCalls=[];
+ const recovered=await collectCompetition('brasileirao-b','b','2026',{previousDocuments:result.documents,previousCoverage:result.competition.documentCoverage,previousUpdatedAt:new Date().toISOString(),read:async url=>{incrementalCalls.push(url);if(url.endsWith('/rodada/2/fase/2009'))return JSON.stringify({jogos:[{jogo:[{...game,id_jogo:'832212',documentos:[{title:'Boletim Financeiro',url:'https://conteudo.cbf.com.br/sumulas/2026/142312b.pdf'}]}]}]});return read(url);}});
+ assert.equal(incrementalCalls.filter(url=>url.includes('/rodada/')).length,1,'only the failed round is retried while successful discoveries are fresh');
+ assert.equal(recovered.documents.length,1);assert.equal(recovered.competition.documentCoverage.phases.reduce((sum,phase)=>sum+phase.roundsReused,0),4);
+ assert.equal(recovered.competition.documentCoverage.phases.reduce((sum,phase)=>sum+phase.roundsFetched,0),5);
+ const wrong=await collectCompetition('brasileirao-b','b','2026',{read:async url=>url===`${base}/2009`?page({competitionData:{...metadata,phase:{...initial,fase_id:'9999'}}}):read(url)});
+ assert.ok(wrong.documents.every(doc=>doc.phaseId==='2010'),'a wrong phase response never contributes round documents');
+ let active=0,maximum=0;const limit=createLimiter(6);
+ await Promise.all(Array.from({length:20},()=>limit(async()=>{active++;maximum=Math.max(maximum,active);await new Promise(resolve=>setTimeout(resolve,2));active--;})));assert.equal(maximum,6);
+ console.log('OK every documented phase/round is collected with per-round failure coverage, exact source identity, and at most six concurrent public requests');
+ const verified={...docs[0],totalAttendance:1000,paidAttendance:900,grossRevenueBRL:50000,financialStatus:'verified-official-pdf',evidencePage:1};
+ const priorOtherSeason={...docs[0],season:'2025',cbfMatchId:'old-ignored',documentUrl:'https://conteudo.cbf.com.br/sumulas/2025/142368b.pdf'};
+ const history={...priorOtherSeason,cbfMatchId:'123456'};
+ const merged=mergeDocuments([verified,history],result.documents.concat(docs[0]));
+ assert.ok(merged.some(doc=>doc.season==='2025'&&doc.cbfMatchId==='123456'),'unrequested historical seasons remain available');
+ assert.equal(merged.find(doc=>doc.cbfMatchId===verified.cbfMatchId).grossRevenueBRL,50000);
+ assert.equal(merged.find(doc=>doc.cbfMatchId===verified.cbfMatchId).totalAttendance,1000);
+ assert.equal(merged.find(doc=>doc.cbfMatchId===verified.cbfMatchId).financialStatus,'verified-official-pdf');
+ assert.deepEqual(mergeDocuments([verified],[]),[verified]);
+ assert.equal(mergeDocuments([verified],[{...docs[0],documentUrl:'https://conteudo.cbf.com.br/sumulas/2026/142999b.pdf'}])[0].grossRevenueBRL,null,'a changed PDF must be checked again before reusing its numbers');
+ console.log('OK incremental documents preserve past seasons, unavailable rounds and verified financial values without copying numbers to a different PDF');
+})().catch(error=>{console.error(error);process.exitCode=1;});

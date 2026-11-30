@@ -5,7 +5,9 @@ const BASE='https://www.cbf.com.br';
 const SERIES=[['brasileirao','a'],['brasileirao-b','b'],['brasileirao-c','c'],['brasileirao-d','d']];
 const UFS=new Set('AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split(' '));
 const MAX_BYTES=8_000_000;
+const MAX_PHASE_ROUNDS=64;
 const clean=value=>typeof value==='string'?value.trim().slice(0,180):'';
+const errorMessage=error=>clean(`${error?.message||'Fonte indisponível'}${error?.cause?.code?` [${error.cause.code}]`:''}`);
 const iso=()=>new Date().toISOString();
 function sourceUrl(division,season){return `${BASE}/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-${division}/${season}`;}
 function rscValues(html){
@@ -65,9 +67,9 @@ function parseClubs(html,{competition,season,url}){
   return [...found.values()];
 }
 function financeDocument(value,season){
-  try{const url=new URL(value);return url.protocol==='https:'&&url.hostname==='conteudo.cbf.com.br'&&!url.port&&!url.username&&!url.password&&new RegExp(`^/sumulas/${season}/[0-9]+b\\.pdf$`).test(url.pathname)?url.href:null;}catch{return null;}
+  try{const url=new URL(value);return url.protocol==='https:'&&url.hostname==='conteudo.cbf.com.br'&&!url.port&&!url.username&&!url.password&&!url.search&&!url.hash&&new RegExp(`^/sumulas/${season}/[0-9]+b\\.pdf$`).test(url.pathname)?url.href:null;}catch{return null;}
 }
-function parseDocuments(payload,{competition,season,sourceUrl,fetchedAt,clubs=[]}){
+function parseDocuments(payload,{competition,season,sourceUrl,fetchedAt,clubs=[],phaseId=null,round=null,discoveryUrl=null}){
   const byId=new Map(clubs.map(club=>[club.cbfId,club]));const items=[];
   if(!Array.isArray(payload?.jogos))return items;
   for(const group of payload.jogos)for(const game of Array.isArray(group?.jogo)?group.jogo:[]){
@@ -77,49 +79,103 @@ function parseDocuments(payload,{competition,season,sourceUrl,fetchedAt,clubs=[]
     const dateStamp=Date.parse(`${matchDate}T12:00:00Z`);if(!Number.isFinite(dateStamp)||new Date(dateStamp).toISOString().slice(0,10)!==matchDate)continue;
     const documents=(Array.isArray(game.documentos)?game.documentos:[]).filter(doc=>clean(doc.title)==='Boletim Financeiro').map(doc=>financeDocument(doc.url,season)).filter(Boolean);
     if(documents.length!==1)continue;
-    items.push({competition,season,cbfMatchId:id,cbfMatchNumber:clean(game.num_jogo),home,away,homeUF:byId.get(String(game.mandante?.id))?.uf||null,awayUF:byId.get(String(game.visitante?.id))?.uf||null,matchDate,time:/^\d{2}:\d{2}$/.test(clean(game.hora))?clean(game.hora):null,documentUrl:documents[0],sourceName:'CBF',sourceUrl,fetchedAt,totalAttendance:null,paidAttendance:null,grossRevenueBRL:null,financialStatus:'document-link-only'});
+    items.push({competition,season,cbfMatchId:id,cbfMatchNumber:clean(game.num_jogo),home,away,homeCbfId:/^\d+$/.test(String(game.mandante?.id))?String(game.mandante.id):null,awayCbfId:/^\d+$/.test(String(game.visitante?.id))?String(game.visitante.id):null,homeUF:byId.get(String(game.mandante?.id))?.uf||null,awayUF:byId.get(String(game.visitante?.id))?.uf||null,matchDate,time:/^\d{2}:\d{2}$/.test(clean(game.hora))?clean(game.hora):null,documentUrl:documents[0],sourceName:'CBF',sourceUrl,fetchedAt,phaseId,round,discoveryUrl,totalAttendance:null,paidAttendance:null,grossRevenueBRL:null,financialStatus:'document-link-only'});
   }
   return items;
 }
-async function readPublic(url){
-  const parsed=new URL(url);if(parsed.protocol!=='https:'||parsed.hostname!=='www.cbf.com.br')throw Error('Unrecognized official source.');
-  const response=await fetch(url,{headers:{'User-Agent':'CatimbaFootball/1.0 (+https://camjr1985.github.io/catimba/)','Accept':'application/json,text/html'},signal:AbortSignal.timeout(20000)});
-  if(!response.ok||new URL(response.url).hostname!==parsed.hostname)throw Error(`Official source unavailable (${response.status}).`);
-  const data=await response.text();if(Buffer.byteLength(data)>MAX_BYTES)throw Error('Official response exceeds limit.');return data;
+function createLimiter(limit=6){
+  let active=0;const queue=[];
+  const next=()=>{while(active<limit&&queue.length){const {task,resolve,reject}=queue.shift();active++;Promise.resolve().then(task).then(resolve,reject).finally(()=>{active--;next();});}};
+  return task=>new Promise((resolve,reject)=>{queue.push({task,resolve,reject});next();});
 }
-async function collectCompetition(competition,division,season){
-  const url=sourceUrl(division,season),fetchedAt=iso(),parsed=parsePage(await readPublic(url),{division,season,url});
-  const phases=[];for(const phase of parsed.phases){
+const limitPublic=createLimiter(6);
+async function readPublicNow(url){
+  const parsed=new URL(url);if(parsed.protocol!=='https:'||parsed.hostname!=='www.cbf.com.br')throw Error('Unrecognized official source.');
+  for(let attempt=0;attempt<3;attempt++){
+    try{
+      const response=await fetch(url,{headers:{'User-Agent':'CatimbaFootball/1.0 (+https://camjr1985.github.io/catimba/)','Accept':'application/json,text/html'},signal:AbortSignal.timeout(20000)});
+      if(!response.ok||new URL(response.url).hostname!==parsed.hostname){const error=Error(`Official source unavailable (HTTP ${response.status}).`);error.status=response.status;throw error;}
+      const data=await response.text();if(Buffer.byteLength(data)>MAX_BYTES)throw Error('Official response exceeds limit.');return data;
+    }catch(error){if(attempt===2||error.status&&error.status<500&&error.status!==429)throw error;await new Promise(resolve=>setTimeout(resolve,[1000,3000][attempt]));}
+  }
+}
+const readPublic=url=>limitPublic(()=>readPublicNow(url));
+async function collectCompetition(competition,division,season,{read=readPublic,previousClubs=[],previousDocuments=[],previousCoverage=null,previousUpdatedAt=null,now=Date.now()}={}){
+  const url=sourceUrl(division,season),fetchedAt=iso(),parsed=parsePage(await read(url),{division,season,url});
+  const confirmed=new Map();
+  const phases=await Promise.all(parsed.phases.slice(0,32).map(async phase=>{
     const current=phase.id===parsed.metadata.phase?.fase_id,phaseUrl=`${url}/${phase.id}`;
     try{
-      const data=current?parsed:parsePage(await readPublic(phaseUrl),{division,season,url:phaseUrl});
+      const data=current?parsed:parsePage(await read(phaseUrl),{division,season,url:phaseUrl});
       if(data.metadata.competitionId!==parsed.metadata.competitionId||data.metadata.phase?.fase_id!==phase.id)throw Error('Different phase returned.');
-      phases.push({id:phase.id,name:phase.name,kind:data.tables.length?'tables':phase.type==='eliminacao'?'knockout':'unavailable',sourceUrl:phaseUrl,tables:data.tables.map(table=>({...table,sourceUrl:phaseUrl}))});
-    }catch{phases.push({id:phase.id,name:phase.name,kind:'unavailable',sourceUrl:phaseUrl,tables:[],error:'Não foi possível consultar esta fase agora.'});}
-  }
+      const documented=data.phases.find(row=>row.id===phase.id);
+      if(documented?.rounds>0&&documented.rounds<=MAX_PHASE_ROUNDS)confirmed.set(phase.id,{...phase,rounds:documented.rounds,sourceUrl:phaseUrl});
+      return {id:phase.id,name:phase.name,kind:data.tables.length?'tables':phase.type==='eliminacao'?'knockout':'unavailable',sourceUrl:phaseUrl,tables:data.tables.map(table=>({...table,sourceUrl:phaseUrl}))};
+    }catch{return {id:phase.id,name:phase.name,kind:'unavailable',sourceUrl:phaseUrl,tables:[],error:'Não foi possível consultar esta fase agora.'};}
+  }));
   const clubsUrl=`${BASE}/futebol-brasileiro/times/campeonato-brasileiro/serie-${division}/${season}`;
-  let clubs=[];try{clubs=parseClubs(await readPublic(clubsUrl),{competition,season,url:clubsUrl});}catch{}
-  const currentPhase=parsed.phases.find(p=>p.id===parsed.metadata.phase?.fase_id);const documents=[];
-  if(currentPhase?.rounds){for(const round of [...new Set([currentPhase.rounds,Math.max(1,currentPhase.rounds-1)])]){
-    try{const endpoint=`${BASE}/api/cbf/jogos/campeonato/${parsed.metadata.competitionId}/rodada/${round}/fase/${currentPhase.id}`;
-      documents.push(...parseDocuments(JSON.parse(await readPublic(endpoint)),{competition,season,sourceUrl:url,fetchedAt,clubs}));}catch{}
-  }}
-  return {competition:{competition,season,label:`Brasileirão Série ${division.toUpperCase()}`,provider:'cbf',sourceUrl:url,fetchedAt,currentPhaseId:parsed.metadata.phase?.fase_id||null,phases},clubs,documents};
+  let clubs=[];try{clubs=parseClubs(await read(clubsUrl),{competition,season,url:clubsUrl});}catch{}
+  const clubIdentities=[...previousClubs.filter(club=>club.competition===competition&&club.season===season),...clubs];
+  const documents=[],coverage=phases.map(phase=>({phaseId:phase.id,phaseName:phase.name,roundsExpected:confirmed.get(phase.id)?.rounds||0,roundsFetched:0,roundsReused:0,documents:0,failedRounds:[],roundResults:[],available:confirmed.has(phase.id)}));
+  await Promise.all([...confirmed.values()].flatMap(phase=>Array.from({length:phase.rounds},(_,index)=>({phase,round:index+1}))).map(async({phase,round})=>{
+    const status=coverage.find(row=>row.phaseId===phase.id),endpoint=`${BASE}/api/cbf/jogos/campeonato/${parsed.metadata.competitionId}/rodada/${round}/fase/${phase.id}`;
+    const previousPhase=previousCoverage?.phases?.find(row=>row.phaseId===phase.id);
+    let previousRound=previousPhase?.roundResults?.find(row=>row.round===round);
+    if(!previousRound&&previousPhase?.available&&!previousPhase.failedRounds?.includes(round)&&round<=previousPhase.roundsExpected){
+      const oldRound=previousDocuments.filter(doc=>doc.phaseId===phase.id&&doc.round===round);
+      previousRound={round,checkedAt:previousUpdatedAt,available:true,documents:oldRound.length,lastMatchDate:oldRound.map(doc=>doc.matchDate).sort().at(-1)||null};
+    }
+    const recentMatch=Date.parse(previousRound?.lastMatchDate)>=now-3*86400000;
+    const previousTime=Date.parse(previousRound?.checkedAt),ttl=previousRound?.documents&&!recentMatch?6*3600000:30*60000;
+    if(previousRound?.available&&Number.isFinite(previousTime)&&previousTime<=now&&now-previousTime<ttl){status.roundsFetched++;status.roundsReused++;status.documents+=previousRound.documents||0;status.roundResults.push({...previousRound});return;}
+    try{
+      const payload=JSON.parse(await read(endpoint));if(!Array.isArray(payload?.jogos))throw Error('Invalid official round.');
+      const fresh=parseDocuments(payload,{competition,season,sourceUrl:phase.sourceUrl,fetchedAt,clubs:clubIdentities,phaseId:phase.id,round,discoveryUrl:endpoint});
+      documents.push(...fresh);status.roundsFetched++;status.documents+=fresh.length;status.roundResults.push({round,checkedAt:iso(),available:true,documents:fresh.length,lastMatchDate:fresh.map(doc=>doc.matchDate).sort().at(-1)||null});
+    }catch(error){status.failedRounds.push(round);status.roundResults.push({round,checkedAt:iso(),available:false,documents:0,error:errorMessage(error)});}
+  }));
+  coverage.forEach(row=>{row.failedRounds.sort((a,b)=>a-b);row.roundResults.sort((a,b)=>a.round-b.round);});
+  documents.sort((a,b)=>a.matchDate.localeCompare(b.matchDate)||a.cbfMatchId.localeCompare(b.cbfMatchId));
+  return {competition:{competition,season,label:`Brasileirão Série ${division.toUpperCase()}`,provider:'cbf',sourceUrl:url,fetchedAt,currentPhaseId:parsed.metadata.phase?.fase_id||null,phases,documentCoverage:{scope:'all-documented-phase-rounds',phases:coverage}},clubs,documents};
+}
+function mergeDocuments(previous,fresh){
+  const found=new Map();
+  for(const item of [...previous,...fresh]){
+    if(!item||!SERIES.some(([id])=>id===item.competition)||!/^202[567]$/.test(String(item.season))||!/^\d+$/.test(String(item.cbfMatchId))||!financeDocument(item.documentUrl,item.season))continue;
+    const key=`${item.season}:${item.competition}:${item.cbfMatchId}`,old=found.get(key);let next={...item};
+    if(old?.documentUrl===next.documentUrl){
+      for(const field of ['homeUF','awayUF','homeCbfId','awayCbfId'])if(!next[field]&&old[field])next[field]=old[field];
+      if(['verified-official-pdf','parsed-official-pdf'].includes(old.financialStatus)&&!['verified-official-pdf','parsed-official-pdf'].includes(next.financialStatus)){
+        for(const field of ['totalAttendance','paidAttendance','grossRevenueBRL','financialStatus','evidencePage','evidenceNote'])if(old[field]!==undefined)next[field]=old[field];
+      }
+    }
+    found.set(key,next);
+  }
+  return [...found.values()].sort((a,b)=>a.season.localeCompare(b.season)||a.competition.localeCompare(b.competition)||a.matchDate.localeCompare(b.matchDate)||a.cbfMatchId.localeCompare(b.cbfMatchId));
 }
 async function main(){
-  const root=path.resolve(__dirname,'..'),seasons=process.argv.slice(2).length?process.argv.slice(2):[String(new Date().getUTCFullYear())];
+  const args=process.argv.slice(2),documentsOnly=args.includes('--documents-only'),requested=args.filter(arg=>arg!=='--documents-only');
+  const root=path.resolve(__dirname,'..'),seasons=requested.length?requested:[String(new Date().getUTCFullYear())];
   if(!seasons.every(year=>/^202[567]$/.test(year)))throw Error('Unsupported season.');
   const previous=async file=>{try{return JSON.parse(await fs.readFile(path.join(root,file),'utf8'));}catch{return {};}};
   const old=await previous('official-standings-data.json'),oldClubs=await previous('official-clubs-data.json'),oldDocuments=await previous('official-borderos-data.json');
-  const competitions=[],clubs=[],documents=[];const results=await Promise.allSettled(SERIES.flatMap(([competition,division])=>seasons.map(season=>collectCompetition(competition,division,season))));
+  const competitions=[],clubs=[],documents=[],results=[],failedCompetitions=[];
+  // Keep competition/season batches sequential; each batch still uses at most six public requests.
+  for(const [competition,division] of SERIES)for(const season of seasons){
+    try{const value=await collectCompetition(competition,division,season,{previousClubs:Array.isArray(oldClubs.clubs)?oldClubs.clubs:[],previousDocuments:(Array.isArray(oldDocuments.items)?oldDocuments.items:[]).filter(item=>item.competition===competition&&item.season===season),previousCoverage:oldDocuments.coverage?.find(row=>row.competition===competition&&row.season===season),previousUpdatedAt:oldDocuments.updatedAt});results.push({status:'fulfilled',value});console.error(`${competition} ${season}: ${value.documents.length} documentos consultados.`);}
+    catch(error){failedCompetitions.push({competition,season,sourceUrl:sourceUrl(division,season),available:false,error:errorMessage(error)});console.error(`${competition} ${season}: ${errorMessage(error)}; cópia anterior preservada.`);}
+  }
   for(const result of results){if(result.status==='fulfilled'){competitions.push(result.value.competition);clubs.push(...result.value.clubs);documents.push(...result.value.documents);}}
   for(const item of Array.isArray(old.competitions)?old.competitions:[])if(seasons.includes(item.season)&&SERIES.some(([id])=>id===item.competition)&&!competitions.some(next=>next.competition===item.competition&&next.season===item.season))competitions.push({...item,stale:true,error:'Fonte oficial indisponível; última consulta preservada.'});
   if(!competitions.length)throw Error('No valid CBF competitions available; originals preserved.');
   const clubMap=new Map([...(Array.isArray(oldClubs.clubs)?oldClubs.clubs:[]),...clubs].filter(club=>seasons.includes(club.season)).map(club=>[`${club.season}:${club.competition}:${club.cbfId}`,club]));
-  const docMap=new Map([...(Array.isArray(oldDocuments.items)?oldDocuments.items:[]),...documents].filter(item=>seasons.includes(item.season)&&financeDocument(item.documentUrl,item.season)).map(item=>[`${item.season}:${item.competition}:${item.cbfMatchId}`,item]));
-  const updatedAt=iso();const outputs={'official-standings-data.json':{version:1,updatedAt,competitions},'official-clubs-data.json':{version:1,updatedAt,clubs:[...clubMap.values()]},'official-borderos-data.json':{version:1,updatedAt,items:[...docMap.values()]}};
-  for(const [file,data] of Object.entries(outputs))await fs.writeFile(path.join(root,file),JSON.stringify(data,null,2)+'\n');
-  console.log(JSON.stringify({updatedAt,competitions:competitions.map(item=>({competition:item.competition,season:item.season,phases:item.phases.map(p=>({name:p.name,kind:p.kind,teams:p.tables.reduce((sum,t)=>sum+t.rows.length,0)}))})),clubs:clubMap.size,documents:docMap.size}));
+  const items=mergeDocuments(Array.isArray(oldDocuments.items)?oldDocuments.items:[],documents);
+  const updatedAt=iso(),outputs={};
+  if(results.length)outputs['official-borderos-data.json']={version:1,updatedAt,coverage:competitions.map(item=>({competition:item.competition,season:item.season,sourceUrl:item.sourceUrl,...(item.documentCoverage||oldDocuments.coverage?.find(row=>row.competition===item.competition&&row.season===item.season))})),unavailableCompetitions:failedCompetitions,items};
+  else console.error('Nenhuma consulta nova à CBF foi possível. O JSON de documentos permanece intacto.');
+  if(!documentsOnly){outputs['official-standings-data.json']={version:1,updatedAt,competitions};outputs['official-clubs-data.json']={version:1,updatedAt,clubs:[...clubMap.values()]};}
+  for(const [file,data] of Object.entries(outputs)){const temporary=path.join(root,file+'.tmp');await fs.writeFile(temporary,JSON.stringify(data,null,2)+'\n');await fs.rename(temporary,path.join(root,file));}
+  console.log(JSON.stringify({updatedAt,documentsOnly,competitions:competitions.map(item=>({competition:item.competition,season:item.season,phases:item.phases.map(p=>({name:p.name,kind:p.kind,teams:p.tables.reduce((sum,t)=>sum+t.rows.length,0)})),documentCoverage:item.documentCoverage})),clubs:clubMap.size,documents:items.length}));
 }
-module.exports={rscValues,parsePage,parseClubs,parseDocuments,financeDocument,sourceUrl};
+module.exports={rscValues,parsePage,parseClubs,parseDocuments,financeDocument,sourceUrl,createLimiter,collectCompetition,mergeDocuments};
 if(require.main===module)main().catch(error=>{console.error(error.message);process.exitCode=1;});

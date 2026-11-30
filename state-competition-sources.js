@@ -1,0 +1,43 @@
+// Public table URLs observed in ge's competition navigation on 2026-11-30.
+// The edition is read from each response, never inferred from the URL or the date.
+const rows=[
+ ['acreano','AC','Campeonato Acreano','ac/futebol/campeonato-acreano'],
+ ['alagoano','AL','Campeonato Alagoano','al/futebol/campeonato-alagoano'],
+ ['amapaense','AP','Campeonato Amapaense','ap/futebol/campeonato-amapaense'],
+ ['amazonense','AM','Campeonato Amazonense','am/futebol/campeonato-amazonense'],
+ ['baiano','BA','Campeonato Baiano','ba/futebol/campeonato-baiano'],
+ ['brasiliense','DF','Campeonato Brasiliense','df/futebol/campeonato-brasiliense'],
+ ['capixaba','ES','Campeonato Capixaba','es/futebol/campeonato-capixaba'],
+ ['carioca','RJ','Campeonato Carioca','rj/futebol/campeonato-carioca'],
+ ['catarinense','SC','Campeonato Catarinense','sc/futebol/campeonato-catarinense'],
+ ['cearense','CE','Campeonato Cearense','ce/futebol/campeonato-cearense'],
+ ['gaucho','RS','Campeonato Gaúcho','rs/futebol/campeonato-gaucho'],
+ ['goiano','GO','Campeonato Goiano','go/futebol/campeonato-goiano'],
+ ['maranhense','MA','Campeonato Maranhense','ma/futebol/campeonato-maranhense'],
+ ['mato-grossense','MT','Campeonato Mato-grossense','mt/futebol/campeonato-mato-grossense'],
+ ['mineiro','MG','Campeonato Mineiro','mg/futebol/campeonato-mineiro'],
+ ['paraense','PA','Campeonato Paraense','pa/futebol/campeonato-paraense'],
+ ['paraibano','PB','Campeonato Paraibano','pb/futebol/campeonato-paraibano'],
+ ['paranaense','PR','Campeonato Paranaense','pr/futebol/campeonato-paranaense'],
+ ['paulista','SP','Paulista A1','sp/futebol/campeonato-paulista'],
+ ['pernambucano','PE','Campeonato Pernambucano','pe/futebol/campeonato-pernambucano'],
+ ['piauiense','PI','Campeonato Piauiense','pi/futebol/campeonato-piauiense'],
+ ['potiguar','RN','Campeonato Potiguar','rn/futebol/campeonato-potiguar'],
+ ['rondoniense','RO','Campeonato Rondoniense','ro/futebol/campeonato-rondoniense'],
+ ['roraimense','RR','Campeonato Roraimense','rr/futebol/campeonato-roraimense'],
+ ['sergipano','SE','Campeonato Sergipano','se/futebol/campeonato-sergipano'],
+ ['sul-mato-grossense','MS','Campeonato Sul-mato-grossense','ms/futebol/campeonato-sul-mato-grossense'],
+ ['tocantinense','TO','Campeonato Tocantinense','to/futebol/campeonato-tocantinense'],
+ ['paulista-a2','SP','Paulista A2','sp/futebol/paulista-serie-a2','A2'],
+ ['paulista-a3','SP','Paulista A3','sp/futebol/paulista-serie-a3','A3'],
+ ['paulista-a4','SP','Paulista A4','sp/futebol/paulista-serie-a4','A4'],
+ ['paulista-segunda-divisao','SP','Paulista Segunda Divisão','sp/futebol/paulista-segunda-divisao','Segunda Divisão'],
+ ['carioca-a2','RJ','Carioca A2','rj/futebol/carioca-serie-a2','A2'],
+ ['catarinense-segunda-divisao','SC','Catarinense Segunda Divisão','sc/futebol/catarinense-segunda-divisao','Segunda Divisão'],
+ ['goiano-segunda-divisao','GO','Goiano Segunda Divisão','go/futebol/goiano-segunda-divisao','Segunda Divisão'],
+ ['mineiro-modulo-2','MG','Mineiro Módulo II','mg/futebol/mineiro-modulo-2','Módulo II'],
+ ['mineiro-segunda-divisao','MG','Mineiro Segunda Divisão','mg/futebol/mineiro-segunda-divisao','Segunda Divisão'],
+ ['paranaense-serie-b','PR','Paranaense Segunda Divisão','pr/futebol/paranaense-serie-b','Segunda Divisão']
+];
+export const STATE_COMPETITION_SOURCES=Object.freeze(rows.map(([id,uf,label,path,stateDivision='Principal'])=>Object.freeze({id,uf,label,stateDivision,sourceName:'ge',sourceUrl:`https://ge.globo.com/${path}/`})));
+export const STATE_COMPETITION_SOURCE_BY_ID=Object.freeze(Object.fromEntries(STATE_COMPETITION_SOURCES.map(row=>[row.id,row])));

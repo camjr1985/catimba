@@ -7,8 +7,9 @@ on:
       - '.github/workflows/news.yml'
       - 'scripts/update-news.py'
       - 'scripts/test_update_news.py'
+      - 'club-catalog-data.json'
   schedule:
-    - cron: '17 * * * *'
+    - cron: '17,47 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -22,7 +23,7 @@ jobs:
   update:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     permissions:
       contents: write
     steps:
@@ -41,8 +42,14 @@ jobs:
             const fs = require('node:fs');
             try {
               const {data} = await github.rest.repos.getContent({...context.repo, path:'news-data.json', ref:'codex/news-feed'});
-              if (data.type !== 'file' || data.size > 2000000 || data.encoding !== 'base64') throw new Error('Formato inválido.');
-              const text = Buffer.from(data.content, 'base64').toString('utf8');
+              if (data.type !== 'file' || !Number.isInteger(data.size) || data.size > 4000000) throw new Error('Formato inválido.');
+              // The Contents API omits file content above 1 MB; the Git blob API
+              // still returns base64 for our bounded 4 MB data file.
+              const encoded = data.encoding === 'base64' ? data : (await github.rest.git.getBlob({...context.repo, file_sha:data.sha})).data;
+              if (encoded.encoding !== 'base64' || encoded.size > 4000000) throw new Error('Conteúdo inválido.');
+              const bytes = Buffer.from(encoded.content, 'base64');
+              if (bytes.length > 4000000) throw new Error('Seleção excessiva.');
+              const text = bytes.toString('utf8');
               if (JSON.parse(text).version !== 1) throw new Error('Versão inválida.');
               fs.writeFileSync('news-data.json', text);
             } catch (error) {
@@ -59,7 +66,7 @@ jobs:
             const branch = 'codex/news-feed', path = 'news-data.json';
             const text = fs.readFileSync(path, 'utf8');
             const news = JSON.parse(text);
-            if (news.version !== 1 || !Array.isArray(news.items) || news.items.length > 180) throw new Error('Seleção inválida.');
+            if (news.version !== 1 || news.maxItems !== 1800 || !Array.isArray(news.items) || news.items.length > 1800 || Buffer.byteLength(text,'utf8') > 4000000) throw new Error('Seleção inválida.');
             try {
               await github.rest.git.getRef({...context.repo, ref:`heads/${branch}`});
             } catch (error) {
@@ -69,8 +76,12 @@ jobs:
             let sha;
             try {
               const {data} = await github.rest.repos.getContent({...context.repo, path, ref:branch});
-              if (data.type !== 'file' || data.encoding !== 'base64') throw new Error('Arquivo remoto inválido.');
-              if (Buffer.from(data.content, 'base64').toString('utf8') === text) {
+              if (data.type !== 'file' || !Number.isInteger(data.size) || data.size > 4000000) throw new Error('Arquivo remoto inválido.');
+              const encoded = data.encoding === 'base64' ? data : (await github.rest.git.getBlob({...context.repo, file_sha:data.sha})).data;
+              if (encoded.encoding !== 'base64' || encoded.size > 4000000) throw new Error('Conteúdo remoto inválido.');
+              const bytes = Buffer.from(encoded.content, 'base64');
+              if (bytes.length > 4000000) throw new Error('Arquivo remoto excessivo.');
+              if (bytes.toString('utf8') === text) {
                 core.info('Seleção já publicada.');
                 return;
               }

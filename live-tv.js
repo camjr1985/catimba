@@ -1,6 +1,6 @@
-import {TV_COMPETITIONS,fetchTVSchedule,fetchTVMatch,filterTVGames,tvBrazilDate,validTVDate} from './live-tv-data.js?v=20261130-tv';
+import {TV_COMPETITIONS,fetchTVSchedule,fetchTVMatch,filterTVGames,tvBrazilDate,validTVDate} from './live-tv-data.js?v=20261130-todas-series';
 import {REGIONS,resolveTeamUF} from './football-regions.js?v=20261130-regioes';
-import {fetchOfficialMatchDocument} from './official-match-documents.js?v=20261130-tv';
+import {fetchOfficialMatchDocument} from './official-match-documents.js?v=20261130-todas-series';
 
 const score=value=>Number.isInteger(value)&&value>=0?String(value):'—';
 const numeric=value=>typeof value==='number'&&Number.isFinite(value)?new Intl.NumberFormat('pt-BR',{maximumFractionDigits:1}).format(value):'—';
@@ -22,6 +22,7 @@ export function mountLiveTV(container,{getOfficialLinks=()=>[]}={}){
   const introduction=make('p','O filtro considera a origem dos clubes. Em confrontos entre regiões, o adversário também aparece. Clubes sem região confirmada ficam em “Todo o Brasil e exterior”.','live-tv-region-note');
   const status=make('p','Consultando os jogos…','live-tv-status');status.setAttribute('role','status');
   const lastDate=make('button','','live-tv-last-date');lastDate.type='button';lastDate.hidden=true;
+  const emptyGuide=make('div',undefined,'live-tv-empty-guide');
   const choices=make('div',undefined,'live-tv-games');choices.setAttribute('role','group');choices.setAttribute('aria-label','Escolher jogo da TV');
   const toolbar=make('div',undefined,'live-tv-toolbar');
   const theater=make('button','Abrir modo TV');theater.type='button';
@@ -31,7 +32,7 @@ export function mountLiveTV(container,{getOfficialLinks=()=>[]}={}){
   toolbar.append(theater,copy,hide);
   const feedback=make('p',undefined,'live-tv-feedback');feedback.setAttribute('role','status');
   const screen=make('section',undefined,'live-tv-screen');screen.setAttribute('aria-label','Placar e estatísticas da TV');
-  root.append(controls,introduction,status,lastDate,choices,toolbar,feedback,screen,reveal);container.append(root);
+  root.append(controls,introduction,status,lastDate,choices,emptyGuide,toolbar,feedback,screen,reveal);container.append(root);
   let data=null,chosen='',shown=null,generation=0,detailGeneration=0,loading=false,theaterMode=false,controlsHidden=false,destroyed=false,lastRefresh=0;
   const initial=new URLSearchParams(view.location?.search||'');
   if(TV_COMPETITIONS.some(config=>config.id===initial.get('tv_campeonato')))competition.value=initial.get('tv_campeonato');
@@ -43,9 +44,9 @@ export function mountLiveTV(container,{getOfficialLinks=()=>[]}={}){
   function crest(team){const group=make('span',undefined,'live-tv-team');if(team?.logoUrl){const image=make('img');image.src=team.logoUrl;image.alt='';image.width=56;image.height=56;image.addEventListener('error',()=>{image.hidden=true;});group.append(image);}group.append(make('strong',team?.name||'Equipe'));return group;}
   function link(text,url){const href=safeLink(url);if(!href)return null;const anchor=make('a',text);anchor.href=href;anchor.target='_blank';anchor.rel='noopener noreferrer';return anchor;}
   function renderScreen(game){
-    screen.replaceChildren();shown=game;
+    screen.replaceChildren();shown=game;screen.hidden=!game&&!theaterMode;theater.disabled=!game;copy.disabled=!game;emptyGuide.hidden=Boolean(game);emptyGuide.replaceChildren();
     const brand=make('div',undefined,'live-tv-brand');brand.append(make('strong','CATIMBA'),make('span','DO CARLINHOS E TIBA'));for(const [src,alt] of [['assets/logo-resenha.png','Logo do Resenha Esporte+'],['assets/logo-tiba-cast.png','Logo do Tiba Cast']]){const image=make('img');image.src=src;image.alt=alt;image.width=40;image.height=40;brand.append(image);}brand.append(make('span',config()?.label||'Futebol'));screen.append(brand);
-    if(!game){screen.append(make('h3','Escolha um jogo para acompanhar'),make('p',data?'Nenhuma partida corresponde à data e aos filtros escolhidos.':'Aguardando os jogos da fonte.'));const source=link('Consultar os jogos na fonte',data?.sourceUrl);if(source)screen.append(source);let official=[];try{official=getOfficialLinks({competition:competition.value,season:date.value.slice(0,4),uf:config()?.uf,region:region.value})||[];}catch{}const links=make('div',undefined,'live-tv-official-links');for(const item of Array.isArray(official)?official:[]){const anchor=link(item.label||item.name||'Consultar documentos oficiais',item.url||item.href);if(anchor)links.append(anchor);}if(links.children.length)screen.append(links);return;}
+    if(!game){emptyGuide.append(make('p',loading?'Buscando partidas…':'Escolha outra data ou use a última rodada com jogos. Depois selecione uma partida para abrir o placar da transmissão.'));let official=[];try{official=getOfficialLinks({competition:competition.value,season:date.value.slice(0,4),uf:config()?.uf,region:region.value})||[];}catch{}for(const item of Array.isArray(official)?official:[]){const anchor=link(item.label||item.name||'Consultar documentos oficiais',item.url||item.href);if(anchor)emptyGuide.append(anchor);}return;}
     screen.append(make('p',`${game.stadium} · ${when(game.kickoff)} (Lisboa)`,'live-tv-stadium'));
     const scoreboard=make('div',undefined,'live-tv-scoreboard'),result=make('div',undefined,'live-tv-score');result.append(make('strong',`${score(game.homeScore)} × ${score(game.awayScore)}`),make('span',`${game.statusText}${game.clock?` · ${game.clock}`:''}`));scoreboard.append(crest(game.homeTeam),result,crest(game.awayTeam));screen.append(scoreboard);
     if(game.stale||data?.stale)screen.append(make('p','Última consulta guardada · aguardando atualização da fonte','live-tv-stale'));
@@ -54,10 +55,10 @@ export function mountLiveTV(container,{getOfficialLinks=()=>[]}={}){
     const body=make('tbody');for(const stat of game.stats||[]){const row=make('tr'),label=make('th',stat.label);label.scope='row';const value=side=>stat[side]===null||stat[side]===undefined?'—':`${numeric(stat[side])}${stat.unit||''}`;row.append(make('td',value('home')),label,make('td',value('away')));body.append(row);}stats.append(body);screen.append(stats);
     const bordero=make('div',undefined,'live-tv-bordero'),documentRecord=game.officialDocument;bordero.append(make('h4','Público e renda'));
     if(documentRecord){
-      const people=value=>value===null||value===undefined?'Leitura automática indisponível':`${numeric(value)} pessoas`,revenue=documentRecord.grossRevenueBRL;
-      bordero.append(make('p',`Público total · CBF: ${people(documentRecord.totalAttendance)}`),make('p',`Público pagante · CBF: ${people(documentRecord.paidAttendance)}`),make('p',`Renda bruta · CBF: ${revenue===null||revenue===undefined?'Leitura automática indisponível':new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(revenue)}`));
-      const financial=link('Abrir borderô oficial desta partida · CBF (PDF)',documentRecord.documentUrl);if(financial)bordero.append(financial);
-      bordero.append(make('small',`${documentRecord.stale?'Última cópia do registro':documentRecord.financialStatus==='document-link-only'?'Link informado pela CBF':'Borderô conferido'}: ${when(documentRecord.fetchedAt)} (Lisboa). Fonte: CBF.`));
+      const publisher=documentRecord.sourceName||'Fonte oficial',people=value=>value===null||value===undefined?'Não informado no documento':`${numeric(value)} pessoas`,revenue=documentRecord.grossRevenueBRL;
+      bordero.append(make('p',`Público total · ${publisher}: ${people(documentRecord.totalAttendance)}`),make('p',`Público pagante · ${publisher}: ${people(documentRecord.paidAttendance)}`),make('p',`Renda bruta · ${publisher}: ${revenue===null||revenue===undefined?'Leitura automática indisponível':new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(revenue)}`));
+      const financial=link(`Abrir borderô oficial desta partida · ${publisher} (PDF)`,documentRecord.documentUrl);if(financial)bordero.append(financial);
+      bordero.append(make('small',`${documentRecord.stale?'Última cópia do registro':documentRecord.financialStatus==='document-link-only'?'Link informado pela fonte':'Documento conferido'}: ${when(documentRecord.fetchedAt)} (Lisboa). Fonte: ${publisher}.${documentRecord.evidencePage?` Valores na página ${documentRecord.evidencePage}.`:''}`));
     }else{
       bordero.append(make('p',game.officialDocumentState==='loading'?'Consultando os documentos oficiais da partida…':'Borderô oficial ainda não identificado para esta partida.'),make('p','Público e renda oficiais: não disponíveis nesta consulta.'));
     }
@@ -82,7 +83,7 @@ export function mountLiveTV(container,{getOfficialLinks=()=>[]}={}){
     const request=++generation;detailGeneration++;loading=true;refresh.disabled=true;status.textContent='Consultando os jogos da fonte…';
     try{const next=await fetchTVSchedule({competition:competition.value,date:date.value,force});if(destroyed||request!==generation)return;data=next;lastRefresh=Date.now();status.textContent=`${next.stale?'Última cópia guardada':next.available?'Consulta da ESPN':'Consulta indisponível'}${next.fetchedAt?` · ${when(next.fetchedAt)} (Lisboa)`:''}. ${next.message||`${next.games.length} jogo${next.games.length===1?'':'s'} informado${next.games.length===1?'':'s'} na data.`}`;renderGames({force});}
     catch{if(request===generation){data=null;choices.replaceChildren();renderScreen(null);status.textContent='Não foi possível consultar esta seleção. A próxima consulta será automática.';}}
-    finally{if(request===generation){loading=false;refresh.disabled=false;}}
+    finally{if(request===generation){loading=false;refresh.disabled=false;if(!shown)renderScreen(null);}}
   }
   function setTheater(enabled){theaterMode=enabled;root.classList.toggle('live-tv--theater',enabled);theater.textContent=enabled?'Voltar ao site':'Abrir modo TV';hide.hidden=!enabled;if(!enabled)setControlsHidden(false);if(enabled)theater.focus?.();}
   function setControlsHidden(enabled){controlsHidden=enabled;root.classList.toggle('live-tv--controls-hidden',enabled);reveal.hidden=!enabled;}
