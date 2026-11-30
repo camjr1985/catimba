@@ -9,7 +9,7 @@ test('@evidence entrada e leitor 390×844 sem alterar a fonte', async ({ page, b
   const dir = path.join(process.env.CUX_ARTIFACTS_DIR, 'visuals'); fs.mkdirSync(dir, { recursive: true });
   const entry = await page.locator('.news-room .news-headline').first().evaluate(el => { const r = el.getBoundingClientRect(); return { headlineY: r.y, headlineBottom: r.bottom, viewport: { width: innerWidth, height: innerHeight }, scrollY }; });
   await page.screenshot({ path: path.join(dir, info.project.name + '-entry-390x844.png') });
-  await f.headline(page).click(); await expect(f.reader(page)).toContainText(f.SUMMARY);
+  await f.openReader(page); await expect(f.reader(page)).toContainText(f.SUMMARY);
   await page.screenshot({ path: path.join(dir, info.project.name + '-reader-390x844.png') });
   const evidence = { sourceRef: process.env.CUX_SOURCE_REF, phase: process.env.CUX_PHASE, browser: info.project.name,
     browserVersion: browser.version(), fixtureItems: 8, entry, screenshotKind: 'unmodified viewport PNG from the isolated runner',

@@ -2,7 +2,7 @@
 
 Suite canónica copiada da auditoria de 30/11/2026. A preparação e a verificação de sintaxe não executam browsers. **É proibido instalar ou executar browsers, inclusive headless, no PC do utilizador.** O config recusa ambientes fora do GitHub Actions Linux.
 
-A execução autorizada é `.github/workflows/cux-qa.yml`, num runner Ubuntu descartável, com checkout da suite e checkout separado da fonte identificada por SHA completo em `target.json`. Apenas a branch `codex/cux-qa-baseline` é publicada para este baseline; não se altera nem se faz merge da produção. Dependências, browsers e perfis temporários ficam no runner. O servidor de QA é somente leitura e escuta apenas localhost.
+A execução autorizada é `.github/workflows/cux-qa.yml`, num runner Ubuntu descartável, com checkout da suite e checkout separado da fonte identificada por SHA completo em `target.json`. As branches `codex/cux-qa-*` contêm apenas o harness e seus alvos/evidências; não se altera nem se faz merge da produção. Dependências, browsers e perfis temporários ficam no runner. O servidor de QA é somente leitura e escuta apenas localhost. Tentativas separadas de Safari real em macOS e Chrome em emulador Android têm workflows/branches próprios e permanecem limitadas aos runners descartáveis.
 
 ## Baseline e contagem
 
@@ -23,6 +23,8 @@ Para o DEPOIS, publicar outra branch `codex/cux-qa-*` com apenas `qa/target.json
 WebKit Linux não equivale a Safari real. Chromium não certifica Android físico, Samsung Internet, WhatsApp ou Instagram. Viewport e CSS zoom não equivalem a zoom real do navegador. Safari real, aparelhos Android, navegadores internos WhatsApp/Instagram, zoom real 200%/400%, VoiceOver/TalkBack, teclado virtual, safe areas, barras dinâmicas, pinch zoom e desempenho em rede móvel permanecem **não testados** até haver ambiente autorizado e evidência própria.
 
 As regressões ampliadas CUX preservam os sete comportamentos: render progressivo com uma fonte atrasada 12s, snapshots recentes, histórico e link limpo, APIs ausentes, texto 200%, CSS zoom 200%/400%, orientação e foco do salto ao conteúdo. Os seletores agora abrangem a manchete principal e a grade sem duplicar o mesmo artigo; o destaque é testado no modo produção. Esses testes não substituem as pendências manuais acima.
+
+A suite completa tem **81 testes**: 21 dos sete comportamentos originais, 54 regressões ampliadas e seis medições de laboratório. A matriz original de 27 larguras permanece; 180px e 200px são sondagens adicionais de conteúdo essencial, sem exigir a primeira manchete na primeira viewport abaixo de 320px. Campos móveis exigem pelo menos 16px; controles da leitura pública/produção exigem nome e alvo de pelo menos 44×44px. O contraste efetivo não foi medido e permanece pendente.
 
 ## Evidência do baseline executado
 

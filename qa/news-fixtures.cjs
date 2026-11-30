@@ -47,10 +47,16 @@ async function install(page, { local = payload(), remote = local, remoteDelayMs 
 }
 const headline = (page, title = TITLE) => page.locator('.news-room .news-headline').filter({ hasText: title }).first();
 const reader = page => page.locator('.news-reader');
+async function openReader(page, title = TITLE) {
+  const link = headline(page, title);
+  // Headlines are available before editorial summaries. Wait only for this reader-opening action, never for first-headline timing.
+  if (await link.evaluate(el => el.tagName) === 'A') await require('@playwright/test').expect(link).toHaveAttribute('href', /[?&]noticia=/);
+  await link.click();
+}
 async function home(page, query = '?secao=news') {
   await page.goto(query, { waitUntil: 'domcontentloaded' });
   // The documented baseline can block for the full 12s source deadline; measure that delay instead of hiding it behind a locator timeout.
   await headline(page).waitFor({ state: 'visible', timeout: 20000 });
 }
 async function attach(info, name, data) { await info.attach(name + '.json', { body: Buffer.from(JSON.stringify(data, null, 2)), contentType: 'application/json' }); }
-module.exports = { TITLE, ARTICLE_URL, SUMMARY, payload, install, headline, reader, home, attach };
+module.exports = { TITLE, ARTICLE_URL, SUMMARY, payload, install, headline, reader, openReader, home, attach };

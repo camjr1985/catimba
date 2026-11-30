@@ -38,6 +38,11 @@ async function fixtures(page) {
 }
 
 const headline = (page, title = TITLE) => page.locator('.news-room .news-headline').filter({ hasText: title }).first();
+async function openReader(page, title = TITLE) {
+  const link = headline(page, title);
+  if (await link.evaluate(el => el.tagName) === 'A') await expect(link).toHaveAttribute('href', /[?&]noticia=/);
+  await link.click();
+}
 async function home(page, query = '?secao=news') {
   await page.goto(query, { waitUntil: 'domcontentloaded' });
   await expect(page.locator('body')).toHaveAttribute('data-site-section', 'news');
@@ -83,7 +88,7 @@ test('@regressao leitor cabe e Escape restaura foco no fluxo simples', async ({ 
   for (const [width, height] of matrix.leitor_viewports) {
     await page.setViewportSize({ width, height });
     const opener = headline(page);
-    await opener.focus(); await opener.click();
+    await opener.focus(); await openReader(page);
     const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible();
     await expect(dialog).toContainText('Resumo próprio de teste');
@@ -108,7 +113,7 @@ test('@regressao leitor cabe e Escape restaura foco no fluxo simples', async ({ 
 test('@aceite-futuro foco após destacar — falha conhecida: retorna para BODY', async ({ page }, info) => {
   // Public readers have no editorial controls; exercise the same highlight/focus behavior in production mode.
   await home(page, '?secao=news&producao=1');
-  await headline(page).click();
+  await openReader(page);
   await page.getByRole('dialog').getByRole('button', { name: 'Destacar notícia', exact: true }).click();
   await page.keyboard.press('Escape');
   const active = await page.evaluate(() => ({ tag: document.activeElement.tagName, text: document.activeElement.textContent.trim() }));
@@ -132,7 +137,7 @@ test('@aceite-futuro notícia cedo e URL recarregável — falhas conhecidas', a
     expect.soft(result.headlineBottom, `título completo dentro da primeira viewport ${width}x${height}`).toBeLessThanOrEqual(height);
   }
   const before = page.url();
-  await headline(page).click();
+  await openReader(page);
   const articleUrl = page.url();
   expect.soft(articleUrl, 'abrir uma notícia precisa gerar endereço interno próprio').not.toBe(before);
   if (articleUrl === before) {
@@ -151,13 +156,13 @@ test('@aceite-futuro notícia cedo e URL recarregável — falhas conhecidas', a
 test('@aceite-futuro feed e leitura funcionam sem AbortSignal.timeout', async ({ page }) => {
   await page.addInitScript(() => { Object.defineProperty(AbortSignal, 'timeout', { value: undefined, configurable: true }); });
   await home(page);
-  await headline(page).click();
+  await openReader(page);
   await expect(page.getByRole('dialog')).toContainText('Resumo próprio de teste');
 });
 
 test('@aceite-futuro título extremo não alarga o leitor', async ({ page }, info) => {
   await home(page);
-  await headline(page, LONG_TITLE).click();
+  await openReader(page, LONG_TITLE);
   const dialog = page.getByRole('dialog');
   await expect(dialog).toContainText('Resumo próprio de teste');
   const result = await dialog.evaluate(el => ({ scrollWidth: el.scrollWidth, clientWidth: el.clientWidth }));
