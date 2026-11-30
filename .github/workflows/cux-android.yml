@@ -88,6 +88,14 @@ jobs:
           test "$CUX_ANDROID" = 1
           ls -l /dev/kvm > "$CUX_ARTIFACTS_DIR/kvm-device.txt" 2>&1 || true
           test -c /dev/kvm
+          STAGE=kvm-device-permissions
+          write_setup preparing 0
+          id > "$CUX_ARTIFACTS_DIR/runner-identity.txt"
+          # GitHub exposes KVM as root:kvm 0660; grant only this disposable runner access to this exact device.
+          if [ ! -r /dev/kvm ] || [ ! -w /dev/kvm ]; then
+            sudo chown "$(id -u)" /dev/kvm
+          fi
+          ls -l /dev/kvm > "$CUX_ARTIFACTS_DIR/kvm-device-after.txt"
           test -r /dev/kvm
           test -w /dev/kvm
           SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
