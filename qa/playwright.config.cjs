@@ -5,7 +5,7 @@ const { defineConfig } = require('@playwright/test');
 const artifacts = path.resolve(process.env.CUX_ARTIFACTS_DIR || path.join(process.env.RUNNER_TEMP, 'catimba-cux-artifacts'));
 module.exports = defineConfig({
   testDir: __dirname,
-  testMatch: process.env.CUX_SUITE === 'all' ? /(?:responsividade|cux-regressions|performance)\.spec\.cjs/ : process.env.CUX_SUITE === 'perf' ? 'performance.spec.cjs' : 'responsividade.spec.cjs',
+  testMatch: process.env.CUX_SUITE === 'all' ? /(?:responsividade|cux-regressions|performance)\.spec\.cjs/ : process.env.CUX_SUITE === 'perf' ? 'performance.spec.cjs' : process.env.CUX_SUITE === 'visuals' ? 'visual-evidence.spec.cjs' : 'responsividade.spec.cjs',
   outputDir: path.join(artifacts, 'test-results'),
   reporter: [
     ['list'],
@@ -22,6 +22,7 @@ module.exports = defineConfig({
   metadata: { sourceRef: process.env.CUX_SOURCE_REF, phase: process.env.CUX_PHASE, suite: process.env.CUX_SUITE || 'baseline' },
   use: {
     baseURL: 'http://127.0.0.1:8765/', headless: true,
+    actionTimeout: 10000, navigationTimeout: 20000,
     locale: 'pt-BR', timezoneId: 'Europe/Lisbon', viewport: { width: 390, height: 844 },
     screenshot: 'only-on-failure', trace: 'retain-on-failure',
   },

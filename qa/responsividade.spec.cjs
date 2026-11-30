@@ -95,6 +95,11 @@ test('@regressao leitor cabe e Escape restaura foco no fluxo simples', async ({ 
     const failed = result.x < -1 || result.y < -1 || result.right > width + 1 || result.bottom > height + 1 || result.scrollWidth > result.clientWidth + 1;
     await evidence(page, info, `leitor-${width}x${height}`, result, failed);
     expect.soft(failed, JSON.stringify(result)).toBe(false);
+    if (width === 390 && height === 844) {
+      const fs = require('node:fs'), path = require('node:path'), dir = path.join(process.env.CUX_ARTIFACTS_DIR, 'visuals');
+      fs.mkdirSync(dir, { recursive: true });
+      await page.screenshot({ path: path.join(dir, info.project.name + '-reader-390x844.png') });
+    }
     await page.keyboard.press('Escape');
     await expect(dialog).toHaveCount(0); await expect.soft(opener).toBeFocused();
   }

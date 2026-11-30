@@ -49,7 +49,8 @@ const headline = (page, title = TITLE) => page.locator('.news-room .news-headlin
 const reader = page => page.locator('.news-reader');
 async function home(page, query = '?secao=news') {
   await page.goto(query, { waitUntil: 'domcontentloaded' });
-  await headline(page).waitFor({ state: 'visible' });
+  // The documented baseline can block for the full 12s source deadline; measure that delay instead of hiding it behind a locator timeout.
+  await headline(page).waitFor({ state: 'visible', timeout: 20000 });
 }
 async function attach(info, name, data) { await info.attach(name + '.json', { body: Buffer.from(JSON.stringify(data, null, 2)), contentType: 'application/json' }); }
 module.exports = { TITLE, ARTICLE_URL, SUMMARY, payload, install, headline, reader, home, attach };
