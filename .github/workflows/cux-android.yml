@@ -116,7 +116,7 @@ jobs:
           STAGE=official-sdk-install
           write_setup preparing 0
           install_remaining "$SDKMANAGER" --list --channel=0 > "$CUX_ARTIFACTS_DIR/sdk-available.txt" 2>&1
-          rg -F "$IMAGE" "$CUX_ARTIFACTS_DIR/sdk-available.txt"
+          grep -F "$IMAGE" "$CUX_ARTIFACTS_DIR/sdk-available.txt"
           install_remaining "$SDKMANAGER" --licenses < <(yes) > "$CUX_ARTIFACTS_DIR/sdk-licenses.log" 2>&1
           install_remaining "$SDKMANAGER" --install "platform-tools" "emulator" "$IMAGE" --channel=0 > "$CUX_ARTIFACTS_DIR/sdk-install.log" 2>&1
           install_remaining npm install --prefix "$RUNNER_TEMP/cux-android-tools" --no-audit --no-fund --save-exact @playwright/test@1.65.1 > "$CUX_ARTIFACTS_DIR/playwright-install.log" 2>&1
@@ -146,7 +146,7 @@ jobs:
           STAGE=installed-chrome
           write_setup preparing 0
           "$ADB" -s "$CUX_ANDROID_SERIAL" shell pm path com.android.chrome > "$CUX_ARTIFACTS_DIR/chrome-path.txt"
-          rg '^package:' "$CUX_ARTIFACTS_DIR/chrome-path.txt"
+          grep '^package:' "$CUX_ARTIFACTS_DIR/chrome-path.txt"
           "$ADB" -s "$CUX_ANDROID_SERIAL" shell dumpsys package com.android.chrome > "$CUX_ARTIFACTS_DIR/chrome-package.txt"
           node <<'NODE'
           const fs=require('node:fs'),path=require('node:path');
