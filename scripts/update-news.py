@@ -24,10 +24,12 @@ SOURCES = (
     {"id": "ge", "name": "ge", "url": "https://ge.globo.com/",
      "feed": "https://pox.globo.com/rss/ge/", "kind": "rss", "hosts": {"ge.globo.com"}},
     {"id": "palmeiras", "name": "Palmeiras Oficial", "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-     "feed": "https://www.palmeiras.com.br/wp-json/wp/v2/posts?per_page=60&orderby=date&order=desc&categories=3056&_fields=id,date_gmt,link,title,categories",
+     "feed": "https://www.palmeiras.com.br/wp-json/wp/v2/posts?per_page=60&orderby=date&order=desc&categories=3056&_embed=wp:featuredmedia&_fields=id,date_gmt,link,title,categories,featured_media,_links,_embedded",
      "kind": "wordpress", "hosts": {"palmeiras.com.br", "www.palmeiras.com.br"}},
 )
 SOURCE_BY_ID = {source["id"]: source for source in SOURCES}
+IMAGE_HOSTS = {"ge": {"s2-ge.glbimg.com"}, "palmeiras": {"www.palmeiras.com.br", "palmeiras.com.br"}}
+MEDIA = "{http://search.yahoo.com/mrss/}"
 
 
 class PlainText(HTMLParser):
@@ -37,6 +39,16 @@ class PlainText(HTMLParser):
 
     def handle_data(self, value):
         self.parts.append(value)
+
+
+class FirstImage(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.image = None
+
+    def handle_starttag(self, tag, attrs):
+        if tag.lower() == "img" and self.image is None:
+            self.image = dict(attrs)
 
 
 def clean_title(value):
@@ -86,7 +98,89 @@ def canonical_url(value, source):
     return urlunsplit(("https", host, url.path, "", ""))
 
 
-def item_from(title, url, published_at, source, now):
+def image_url(value, source):
+    if not isinstance(value, str) or len(value) > 2500 or any(character.isspace() or ord(character) < 32 for character in value):
+        return None
+    try:
+        url = urlsplit(html.unescape(value))
+        if (url.scheme != "https" or url.username or url.password or url.port
+                or url.hostname not in IMAGE_HOSTS[source["id"]]
+                or not re.search(r"\.(?:jpe?g|png|webp|gif|avif)$", url.path, re.I)):
+            return None
+    except ValueError:
+        return None
+    if source["id"] == "palmeiras" and not url.path.startswith("/wp-content/uploads/"):
+        return None
+    return urlunsplit((url.scheme, url.netloc, url.path, url.query, ""))
+
+
+def image_credit(value):
+    if not isinstance(value, str) or len(value) > 2000:
+        return None
+    parser = PlainText()
+    parser.feed(value)
+    text = " ".join("".join(parser.parts).split())
+    text = "".join(character for character in text if character.isprintable())
+    return text if text and len(text) <= 200 else None
+
+
+def substantial_image(width, height, *, required=False):
+    if width is None and height is None:
+        return not required
+    try:
+        return int(width) >= 300 and int(height) >= 160
+    except (ValueError, TypeError):
+        return False
+
+
+def rss_image(entry, source):
+    candidates = entry.findall(f"{MEDIA}content") + entry.findall(f"{MEDIA}group/{MEDIA}content")
+    for media in candidates:
+        kind = media.get("medium") == "image" or media.get("type", "").startswith("image/")
+        url = image_url(media.get("url"), source)
+        if kind and url and substantial_image(media.get("width"), media.get("height")):
+            credit = media.findtext(f"{MEDIA}credit") or entry.findtext(f"{MEDIA}credit")
+            return url, image_credit(credit)
+    description = entry.findtext("description") or ""
+    parser = FirstImage()
+    parser.feed(description)
+    attrs = parser.image
+    if attrs and substantial_image(attrs.get("width"), attrs.get("height")):
+        url = image_url(attrs.get("src"), source)
+        if url:
+            return url, image_credit(entry.findtext(f"{MEDIA}credit"))
+    return None, None
+
+
+def wordpress_image(post, source):
+    featured_id = post.get("featured_media")
+    embedded = post.get("_embedded")
+    media_list = embedded.get("wp:featuredmedia") if isinstance(embedded, dict) else None
+    if not isinstance(featured_id, int) or featured_id <= 0 or not isinstance(media_list, list):
+        return None, None
+    for media in media_list:
+        if not isinstance(media, dict) or media.get("id") != featured_id or media.get("media_type") != "image" or media.get("mime_type") not in {"image/jpeg", "image/png", "image/webp", "image/gif", "image/avif"}:
+            continue
+        details = media.get("media_details")
+        if not isinstance(details, dict) or not substantial_image(details.get("width"), details.get("height"), required=True):
+            continue
+        sizes = details.get("sizes") if isinstance(details.get("sizes"), dict) else {}
+        large = sizes.get("large") if isinstance(sizes.get("large"), dict) else {}
+        url = image_url(large.get("source_url"), source) if substantial_image(large.get("width"), large.get("height"), required=True) else None
+        url = url or image_url(media.get("source_url"), source)
+        if not url:
+            continue
+        caption = media.get("caption")
+        caption_text = caption.get("rendered") if isinstance(caption, dict) else ""
+        match = re.search(r"(?:Foto|Cr[eé]dito|Imagem)\s*:\s*([^\)]+)", caption_text or "", re.I)
+        metadata = details.get("image_meta") if isinstance(details.get("image_meta"), dict) else {}
+        credit = image_credit(match.group(1)) if match else None
+        credit = credit or image_credit(metadata.get("credit")) or image_credit(metadata.get("copyright"))
+        return url, credit
+    return None, None
+
+
+def item_from(title, url, published_at, source, now, *, image=None, credit=None):
     title, url, date = clean_title(title), canonical_url(url, source), parse_date(published_at)
     if not title or not url or date is None:
         return None
@@ -94,9 +188,11 @@ def item_from(title, url, published_at, source, now):
         return None
     topic = "palmeiras" if source["id"] == "palmeiras" or re.search(r"\bpalmeiras\b", title, re.I) or "/times/palmeiras/" in url else "futebol" if "/futebol/" in url else "esportes"
     region = region_for(title, url, source)
+    image = image_url(image, source)
     return {"id": hashlib.sha256(url.encode("utf-8")).hexdigest()[:20],
             "title": title, "url": url, "sourceId": source["id"], "sourceName": source["name"],
-            "publishedAt": iso(date), "topic": topic, "region": region}
+            "publishedAt": iso(date), "topic": topic, "region": region,
+            "imageUrl": image, "imageCredit": image_credit(credit) if image else None}
 
 
 def region_for(title, url, source):
@@ -127,7 +223,8 @@ def parse_source(data, source, now):
             title = post.get("title")
             if not isinstance(title, dict):
                 continue
-            item = item_from(title.get("rendered"), post.get("link"), post.get("date_gmt"), source, now)
+            image, credit = wordpress_image(post, source)
+            item = item_from(title.get("rendered"), post.get("link"), post.get("date_gmt"), source, now, image=image, credit=credit)
             if item:
                 items.append(item)
         return items
@@ -142,7 +239,8 @@ def parse_source(data, source, now):
         raise ValueError("too many entries")
     items = []
     for entry in entries:
-        item = item_from(entry.findtext("title"), entry.findtext("link"), entry.findtext("pubDate"), source, now)
+        image, credit = rss_image(entry, source)
+        item = item_from(entry.findtext("title"), entry.findtext("link"), entry.findtext("pubDate"), source, now, image=image, credit=credit)
         if item:
             items.append(item)
     return items
@@ -196,7 +294,8 @@ def collect(previous=None, fetcher=fetch_source, now=None):
             continue
         source = SOURCE_BY_ID.get(old.get("sourceId")) if isinstance(old.get("sourceId"), str) else None
         if source:
-            valid = item_from(old.get("title"), old.get("url"), old.get("publishedAt"), source, now)
+            valid = item_from(old.get("title"), old.get("url"), old.get("publishedAt"), source, now,
+                              image=old.get("imageUrl"), credit=old.get("imageCredit"))
             if valid:
                 merged[valid["url"]] = valid
     statuses = []
@@ -209,6 +308,12 @@ def collect(previous=None, fetcher=fetch_source, now=None):
             if not isinstance(data, bytes) or len(data) > MAX_BYTES:
                 raise ValueError("invalid response")
             for item in parse_source(data, source, now):
+                old = merged.get(item["url"])
+                if old and old.get("imageUrl"):
+                    if not item["imageUrl"]:
+                        item["imageUrl"], item["imageCredit"] = old["imageUrl"], old.get("imageCredit")
+                    elif item["imageUrl"] == old["imageUrl"] and not item["imageCredit"]:
+                        item["imageCredit"] = old.get("imageCredit")
                 merged[item["url"]] = item
             status["lastSuccessAt"] = iso(now)
         except HTTPError as error:

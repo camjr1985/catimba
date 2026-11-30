@@ -117,6 +117,55 @@ class NewsTests(unittest.TestCase):
         result = news.collect({"version": 1, "sources": None, "items": None}, lambda source: b"invalid", NOW)
         self.assertEqual(result["items"], [])
 
+    def test_primary_rss_image_precedes_description_image_and_preserves_structured_credit(self):
+        raw = '<rss xmlns:media="http://search.yahoo.com/mrss/"><channel><item><title>Palmeiras prepara próximo jogo</title><link>https://ge.globo.com/futebol/times/palmeiras/noticia/2026/11/30/jogo.ghtml</link><pubDate>2026-11-30T10:00:00Z</pubDate><media:content medium="image" url="https://s2-ge.glbimg.com/main.jpg"/><media:credit>Fotógrafo / Agência</media:credit><description><![CDATA[<img src="https://s2-ge.glbimg.com/avatar.jpg" width="100" height="100">]]></description></item></channel></rss>'
+        item = news.parse_source(raw.encode(), GE, NOW)[0]
+        self.assertEqual(item["imageUrl"], "https://s2-ge.glbimg.com/main.jpg")
+        self.assertEqual(item["imageCredit"], "Fotógrafo / Agência")
+        fallback = raw.replace('<media:content medium="image" url="https://s2-ge.glbimg.com/main.jpg"/>', '').replace('width="100" height="100"', 'width="1024" height="576"').replace('avatar.jpg', 'description-main.jpg')
+        item = news.parse_source(fallback.encode(), GE, NOW)[0]
+        self.assertEqual(item["imageUrl"], "https://s2-ge.glbimg.com/description-main.jpg")
+        small = fallback.replace('width="1024" height="576"', 'width="100" height="100"')
+        self.assertIsNone(news.parse_source(small.encode(), GE, NOW)[0]["imageUrl"])
+
+    def test_wordpress_requires_the_posts_featured_media_not_an_avatar_or_other_attachment(self):
+        media = {"id": 10, "media_type": "image", "mime_type": "image/jpeg", "source_url": "https://www.palmeiras.com.br/wp-content/uploads/2026/11/main.jpg",
+                 "media_details": {"width": 1500, "height": 844, "image_meta": {"credit": "CESAR GRECO"},
+                                   "sizes": {"large": {"width": 1024, "height": 576, "source_url": "https://www.palmeiras.com.br/wp-content/uploads/2026/11/main-1024.jpg"}}},
+                 "caption": {"rendered": "<p>Comemoração. (Foto: Cesar Greco/Palmeiras/by Canon)</p>"}}
+        post = {"featured_media": 10, "_embedded": {"wp:featuredmedia": [media]}}
+        image, credit = news.wordpress_image(post, PAL)
+        self.assertEqual(image, "https://www.palmeiras.com.br/wp-content/uploads/2026/11/main-1024.jpg")
+        self.assertEqual(credit, "Cesar Greco/Palmeiras/by Canon")
+        for mutation in [{"id": 11}, {"media_type": "file"}, {"mime_type": "image/svg+xml"}, {"media_details": {"width": 100, "height": 100}}]:
+            changed = {**post, "_embedded": {"wp:featuredmedia": [{**media, **mutation}]}}
+            self.assertEqual(news.wordpress_image(changed, PAL), (None, None))
+
+    def test_image_host_allowlist_rejects_lookalikes_ports_credentials_and_non_image_paths(self):
+        for url in ["http://s2-ge.glbimg.com/photo.jpg", "https://s2-ge.glbimg.com.evil.test/photo.jpg", "https://user:pass@s2-ge.glbimg.com/photo.jpg", "https://s2-ge.glbimg.com:444/photo.jpg", "https://s2-ge.glbimg.com/file.svg", "javascript:alert(1)", "https://evil.test/photo.jpg"]:
+            self.assertIsNone(news.image_url(url, GE))
+        self.assertIsNone(news.image_url("https://www.palmeiras.com.br/avatar.jpg", PAL))
+        self.assertIsNone(news.image_url("https://www.palmeiras.com.br/wp-content/uploads/photo.jpg", GE))
+        self.assertEqual(news.image_url("https://s2-ge.glbimg.com/photo.jpg?quality=90#fragment", GE), "https://s2-ge.glbimg.com/photo.jpg?quality=90")
+
+    def test_image_cache_survives_outage_and_missing_media_without_crossing_story_or_date(self):
+        old = {**ge_item(), "imageUrl": "https://s2-ge.glbimg.com/main.jpg", "imageCredit": "Agência"}
+        previous = {"version": 1, "items": [old]}
+        def unavailable(source):
+            raise RuntimeError("offline")
+        result = news.collect(previous, unavailable, NOW)
+        self.assertEqual(result["items"], [old])
+        fresh = rss([(old["title"], old["url"], old["publishedAt"])])
+        result = news.collect(previous, lambda source: fresh if source["id"] == "ge" else b"[]", NOW)
+        self.assertEqual(result["items"][0]["imageUrl"], old["imageUrl"])
+        self.assertEqual(result["items"][0]["imageCredit"], old["imageCredit"])
+        result = news.collect(previous, unavailable, NOW + timedelta(days=8))
+        self.assertEqual(result["items"], [])
+        previous["items"][0]["imageUrl"] = "https://s2-ge.glbimg.com.evil.test/photo.jpg"
+        result = news.collect(previous, unavailable, NOW)
+        self.assertIsNone(result["items"][0]["imageUrl"])
+        self.assertIsNone(result["items"][0]["imageCredit"])
+
 
 if __name__ == "__main__":
     unittest.main()
