@@ -1,0 +1,15 @@
+{
+  "name": "catimba-portal",
+  "private": true,
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "build:ui": "node scripts/build-brand.mjs",
+    "check": "node scripts/check-quality.cjs",
+    "preview": "node preview-server.cjs"
+  },
+  "dependencies": {
+    "esbuild": "0.28.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

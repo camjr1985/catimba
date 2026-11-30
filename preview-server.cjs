@@ -1,0 +1,18 @@
+const http = require('node:http');
+const fs = require('node:fs');
+const path = require('node:path');
+const allowed = new Set(['index.html','history-preview.html','styles.css','app.js','campinho.js','campinho.css','match-pitches.js','match-pitches.css','lineups.js','title-picks.js','title-picks.css','score-input.js','match-results.js','auto-refresh.js','prediction-scoring.js','standings-zones.js','standings-projection.js','board.css','history-data.js','saved-history.js','saved-history.css','live-match-data.js','live-match.js','live-match.css','news.js','news.css','news-data.json','news-store.js','news-clubs.js','club-news-link.js','competition-config.js','brazil-honours.js']);
+for(const filename of ["site-navigation.js","site-layout.css","prediction-comparison.js","news-reader.js","news-reader.css","news-editorial-data.json","borderos-panel.js","borderos-panel.css","public-match-reports.js","official-state-documents-data.json","state-championship-standings.js","state-competition-sources.js","state-tables-data.json","state-clubs-data.json","state-membership-evidence.json","club-catalog-data.json","audience.js","audience.css","audience-data.json"])allowed.add(filename);
+for(const filename of ['uefa-match-reports.js','uefa-reports-data.json','club-logos.js','club-logo-data.js','responsive-fixes.css'])allowed.add(filename);
+for(const filename of ['output/cux-entrega.html','output/cux-entrega.json','output/cux-node-final.json','output/cux-evidencias/antes-390x844.png','output/cux-evidencias/depois-390x844.png','output/cux-evidencias/antes-leitor-390x844.png','output/cux-evidencias/depois-leitor-390x844.png','output/cux-zoom-2.html','output/cux-zoom-4.html','portal.js','portal.css','news-routing.js','news-platform.js','news-page-index.js'])allowed.add(filename);
+for(const filename of ['cronica-carlinhos.html','cronica-tiba.html','chronicles-pages.css','assets/ui/brand.js','assets/ui/brand.js.LEGAL.txt'])allowed.add(filename);
+http.createServer((request,response)=>{
+  let filename = new URL(request.url,'http://localhost').pathname.slice(1) || 'index.html';
+  if(/^noticias\/[a-f0-9]{16}\/$/.test(filename))filename+='index.html';
+  if(/^noticias\/[a-f0-9]{16}\/index\.html$/.test(filename))allowed.add(filename);
+  if(!allowed.has(filename)&&!['live-pitch.js','live-pitch.css','broadcast.js','broadcast.css','x-gallery.js','x-gallery.css','x-posts.js','central-navigation.js','central-navigation.css','championship-standings.js','match-explorer.js','match-explorer.css','competition-calendar.js','prediction-storage.js','football-regions.js','official-football-sources.js','live-tv.js','live-tv.css','live-tv-data.js','chronicles.js','official-standings.js','official-standings-data.json','official-match-documents.js','official-match-documents.json','official-borderos-data.json','official-clubs-data.json','brazil-clubs-data.json'].includes(filename)&&!/^cronicas\/(caminho|titulo)\.json$/.test(filename)&&!/^assets\/(?:(?:clubs|hosts)\/)?[a-z0-9-]+\.(png|jpe?g|svg|webp)$/.test(filename)){response.writeHead(404);response.end('Not found');return;}
+  if(!fs.existsSync(path.join(__dirname,filename))){response.writeHead(404);response.end('Not found');return;}
+  const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.svg':'image/svg+xml','.webp':'image/webp'};
+  response.writeHead(200,{'Content-Type':types[path.extname(filename)],'Cache-Control':'no-store'});
+  fs.createReadStream(path.join(__dirname,filename)).pipe(response);
+}).listen(Number(process.argv[2]||8765),'127.0.0.1',()=>console.log('Local: http://127.0.0.1:'+(process.argv[2]||8765)));
