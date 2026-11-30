@@ -1,7 +1,4 @@
-const LEAGUES = {
-  brasileirao:'bra.1',libertadores:'conmebol.libertadores','copa-brasil':'bra.copa_do_brazil',
-  carioca:'bra.camp.carioca',paulista:'bra.camp.paulista'
-};
+import { COMPETITION_BY_ID,seasonDateMatches } from './competition-config.js';
 const CACHE_TTL = 30_000;
 const memory = new Map();
 const inFlight = new Map();
@@ -84,10 +81,10 @@ function dateInBrazil(value) {
 
 function fixtureConfig(fixture) {
   const eventId=String(fixture?.eventId??'');
-  const league=LEAGUES[fixture?.competition];
+  const league=COMPETITION_BY_ID[fixture?.competition]?.league;
   if(typeof fixture?.id!=='string'||!fixture.id||!league
     ||!/^\d+$/.test(eventId)||!/^\d{4}$/.test(String(fixture.season))||typeof fixture.kickoff!=='string'
-    ||!Number.isFinite(Date.parse(fixture.kickoff))||String(fixture.season)!==fixture.kickoff.slice(0,4)
+    ||!Number.isFinite(Date.parse(fixture.kickoff))||!seasonDateMatches(fixture.competition,fixture.season,fixture.kickoff)
     ||typeof fixture.home!=='string'||typeof fixture.away!=='string'
     ||!teamKey(fixture.home)||!teamKey(fixture.away)||teamKey(fixture.home)===teamKey(fixture.away))return null;
   return {eventId,league,signature:JSON.stringify([fixture.id,eventId,fixture.season,fixture.kickoff,teamKey(fixture.home),teamKey(fixture.away)]),

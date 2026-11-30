@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="x-gallery.css?v=20261128-imagens-x">
   <link rel="stylesheet" href="central-navigation.css?v=20261128-central">
   <link rel="stylesheet" href="match-explorer.css?v=20261128-central">
+  <link rel="stylesheet" href="news.css?v=20261130-mundo">
 </head>
 <body>
   <header class="site-header">
@@ -56,6 +57,13 @@
     <p class="notice" id="storage-notice" hidden></p>
     <div id="central-navigation"></div>
     <div class="calendar-actions"><button id="refresh-calendar" type="button">Buscar jogos deste campeonato</button><p id="calendar-status" role="status"></p></div>
+    <section class="news-section" id="noticias" aria-labelledby="news-title">
+      <p class="board-kicker">BRASIL, AMÉRICA DO SUL E MUNDO</p>
+      <h2 id="news-title">Notícias da semana</h2>
+      <p class="news-intro">O esporte entra na resenha: confira as chamadas recentes, destaque uma notícia para o programa e copie o link para compartilhar.</p>
+      <div id="news-room"></div>
+      <p class="news-sources"><a href="https://ge.globo.com/" target="_blank" rel="noopener noreferrer">Acompanhar o ge</a><a href="https://www.palmeiras.com.br/central-de-midia/noticias/" target="_blank" rel="noopener noreferrer">Notícias oficiais do Palmeiras</a></p>
+    </section>
     <section id="standings-board" aria-labelledby="board-title">
       <div class="board-heading"><div><p class="board-kicker">NA MESA DO CATIMBA</p><h2 id="board-title">Campeões, resultados e classificação</h2></div><button type="button" id="recording-mode" aria-pressed="false">Modo gravação</button></div>
       <div id="live-match-panel"></div>
@@ -65,7 +73,7 @@
       <div class="saved-history-panel"><h3 id="saved-history-title">Todos os palpites e resultados guardados · Brasileirão</h3><div id="saved-history" aria-labelledby="saved-history-title"></div></div>
       <p id="history-warnings" class="muted" role="status"></p>
       <div class="board-controls screen-only">
-        <label>Temporada da tabela<select id="standings-season"><option>2026</option><option>2027</option></select></label>
+        <label>Temporada da tabela<select id="standings-season"><option value="2025">2025</option><option value="2026" selected>2026</option><option value="2027">2027</option></select></label>
         <label>Ver classificação<select id="standings-view"><option value="real">Tabela real</option><option value="comparison">Comparar real × palpites</option><option value="projection">Tabela dos palpites</option></select></label>
         <label id="comparison-person-label" hidden>Palpites de<select id="comparison-person"></select></label>
         <button type="button" id="refresh-standings">Atualizar tabela e resultados</button>
@@ -103,7 +111,7 @@
           <option value="carioca">Campeonato Carioca</option>
           <option value="paulista">Campeonato Paulista</option>
         </select></label>
-        <label>Temporada<select id="season"><option>2026</option><option>2027</option></select></label>
+        <label>Temporada<select id="season"><option value="2025">2025</option><option value="2026" selected>2026</option><option value="2027">2027</option></select></label>
         <label>Rodada / fase<select id="round"></select></label>
       </div>
       <label class="search-label" for="search">Buscar um time ou jogo</label>
@@ -157,6 +165,7 @@
   </main>
   <footer>AQUI TEM FUTEBOL, RESENHA E CATIMBA!</footer>
   <a href="#central-navigation" class="central-return">↑ Campeonatos e menu</a>
-  <script type="module" src="app.js?v=20261128-central"></script>
+  <script type="module" src="app.js?v=20261130-mundo"></script>
+  <script type="module" src="news.js?v=20261130-mundo"></script>
 </body>
 </html>

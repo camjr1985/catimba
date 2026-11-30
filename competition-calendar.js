@@ -1,10 +1,10 @@
-const LEAGUES={brasileirao:'bra.1',libertadores:'conmebol.libertadores','copa-brasil':'bra.copa_do_brazil',carioca:'bra.camp.carioca',paulista:'bra.camp.paulista'};
+import { COMPETITION_BY_ID,seasonDateMatches } from './competition-config.js';
 const TTL=180_000,MAX_EVENTS=1000;
 const cache=new Map(),inFlight=new Map();
 const LABELS={
   final:'Final',finals:'Final',semifinals:'Semifinais','semi-finals':'Semifinais',
   quarterfinals:'Quartas de final','quarter-finals':'Quartas de final',
-  'round-of-16':'Oitavas de final','group-stage':'Fase de grupos',
+  'round-of-16':'Oitavas de final','group-stage':'Fase de grupos','league-phase':'Fase de liga',
   'taca-guanabara':'Taça Guanabara','taca-rio':'Taça Rio',
   'first-round':'Primeira fase','second-round':'Segunda fase','third-round':'Terceira fase',
   'fourth-round':'Quarta fase','fifth-round':'Quinta fase',
@@ -14,9 +14,10 @@ const LABELS={
 const text=value=>typeof value==='string'?value.trim().slice(0,140):'';
 
 function configuration(competition,season){
-  const league=LEAGUES[competition],year=String(season??'');
-  if(!league||!/^202[67]$/.test(year))return null;
+  const definition=COMPETITION_BY_ID[competition],league=definition?.league,year=String(season??'');
+  if(!league||!/^202[567]$/.test(year))return null;
   return {competition,season:year,league,key:`catimba:competition-calendar:v1:${league}:${year}`,
+    seasonMode:definition.seasonMode,
     sourceUrl:`https://www.espn.com.br/futebol/placar/_/liga/${league}/data/${year}0101`};
 }
 
@@ -46,7 +47,7 @@ function fixtureFrom(event,config){
   const id=String(event?.id??'');
   const kickoff=typeof event?.date==='string'?event.date:'';
   if(!/^\d{1,25}$/.test(id)||Number(event?.season?.year)!==Number(config.season)
-    ||!/^\d{4}-\d{2}-\d{2}T/.test(kickoff)||kickoff.slice(0,4)!==config.season
+    ||!/^\d{4}-\d{2}-\d{2}T/.test(kickoff)||!seasonDateMatches(config.competition,config.season,kickoff)
     ||!Number.isFinite(Date.parse(kickoff)))return null;
   const contests=(Array.isArray(event.competitions)?event.competitions:[])
     .filter(contest=>String(contest?.id)===id&&Array.isArray(contest.competitors)&&contest.competitors.length===2);
@@ -65,18 +66,23 @@ function fixtureFrom(event,config){
 
 function normalize(payload,config){
   const leagues=(Array.isArray(payload?.leagues)?payload.leagues:[]).filter(league=>league?.slug===config.league);
-  if(leagues.length!==1||Number(leagues[0].season?.year)!==Number(config.season))throw Error('A fonte não confirmou o calendário desta temporada.');
-  if(!Array.isArray(payload.events)||payload.events.length>MAX_EVENTS)throw Error('Calendário inválido ou grande demais.');
+  // The league header describes the current season, including on historical requests.
+  // The requested season is established by each event's own year and date window.
+  if(leagues.length!==1)throw Error('A fonte não confirmou o campeonato deste calendário.');
+  if(!Array.isArray(payload.events)||payload.events.length>MAX_EVENTS*2)throw Error('Calendário inválido ou grande demais.');
   const fixtures=[],ids=new Set();let rejected=0;
   for(const event of payload.events){
+    // A calendar-year request includes both European seasons. Keep the source's season identity.
+    if(Number(event?.season?.year)!==Number(config.season))continue;
     const fixture=fixtureFrom(event,config);
     if(!fixture){rejected++;continue;}
     if(ids.has(fixture.eventId))continue;
     ids.add(fixture.eventId);fixtures.push(fixture);
   }
+  if(payload.events.length&&!payload.events.some(event=>Number(event?.season?.year)===Number(config.season)))throw Error('A fonte não confirmou jogos desta temporada.');
   fixtures.sort((a,b)=>Date.parse(a.kickoff)-Date.parse(b.kickoff)||a.home.localeCompare(b.home,'pt-BR'));
   const messages=[];
-  if(payload.events.length===MAX_EVENTS)messages.push('A fonte atingiu o limite da consulta; o calendário pode estar incompleto.');
+  if(payload.truncated)messages.push('A fonte atingiu o limite da consulta; o calendário pode estar incompleto.');
   if(rejected)messages.push(`${rejected} partida${rejected===1?' foi descartada':'s foram descartadas'} por identificação incompleta.`);
   if(!fixtures.length)messages.push('A fonte ainda não disponibilizou jogos confirmados desta temporada.');
   return {...config,fixtures,fetchedAt:new Date().toISOString(),stale:false,error:messages.join(' ')};
@@ -85,7 +91,7 @@ function normalize(payload,config){
 function validFixture(fixture,config){
   if(!fixture||fixture.competition!==config.competition||fixture.season!==config.season
     ||!/^\d{1,25}$/.test(fixture.eventId)||fixture.id!==`${config.competition}:${config.season}:espn:${fixture.eventId}`
-    ||typeof fixture.kickoff!=='string'||fixture.kickoff.slice(0,4)!==config.season||!Number.isFinite(Date.parse(fixture.kickoff))
+    ||typeof fixture.kickoff!=='string'||!seasonDateMatches(config.competition,config.season,fixture.kickoff)||!Number.isFinite(Date.parse(fixture.kickoff))
     ||typeof fixture.round!=='string'||!fixture.round||fixture.round.length>100
     ||typeof fixture.roundLabel!=='string'||!fixture.roundLabel||fixture.roundLabel.length>140
     ||typeof fixture.home!=='string'||!fixture.home||fixture.home.length>140||typeof fixture.away!=='string'||!fixture.away||fixture.away.length>140
@@ -116,11 +122,20 @@ export async function fetchCompetitionCalendar({competition,season,force=false}=
   const task=(async()=>{
     const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15_000);
     try{
-      // The soccer endpoint accepts a four-digit year. Date ranges return HTTP 400.
-      const response=await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${config.league}/scoreboard?dates=${config.season}&limit=${MAX_EVENTS}`,
-        {cache:'no-store',signal:controller.signal});
-      if(!response.ok)throw Error('A fonte do calendário não respondeu.');
-      const result=normalize(await response.json(),config),stored={...result,version:1};cache.set(config.key,stored);
+      // ESPN's four-digit dates parameter is a calendar year, even for a split season.
+      // Read both years, then validate every event's own season and date window.
+      const years=config.seasonMode==='split'?[Number(config.season),Number(config.season)+1]:[Number(config.season)];
+      const parts=await Promise.all(years.map(async year=>{
+        const response=await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${config.league}/scoreboard?dates=${year}&limit=${MAX_EVENTS}`,
+          {cache:'no-store',signal:controller.signal});
+        if(!response.ok)throw Error('A fonte do calendário não respondeu.');
+        const payload=await response.json();
+        const leagues=(Array.isArray(payload?.leagues)?payload.leagues:[]).filter(league=>league?.slug===config.league);
+        if(leagues.length!==1||!Array.isArray(payload.events)||payload.events.length>MAX_EVENTS)throw Error('Calendário sem identidade válida.');
+        return payload;
+      }));
+      const payload={leagues:parts[0].leagues,events:parts.flatMap(part=>part.events),truncated:parts.some(part=>part.events.length===MAX_EVENTS)};
+      const result=normalize(payload,config),stored={...result,version:1};cache.set(config.key,stored);
       try{globalThis.localStorage?.setItem(config.key,JSON.stringify(stored));}catch{}
       return result;
     }catch{

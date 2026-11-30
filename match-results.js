@@ -1,11 +1,5 @@
+import { COMPETITION_BY_ID,seasonDateMatches } from './competition-config.js';
 // Read-only scoreboard data. Predictions and manually entered results belong to the app.
-const LEAGUES = {
-  brasileirao: 'bra.1',
-  libertadores: 'conmebol.libertadores',
-  'copa-brasil': 'bra.copa_do_brazil',
-  carioca: 'bra.camp.carioca',
-  paulista: 'bra.camp.paulista'
-};
 const CACHE_VERSION = 1;
 const CACHE_TTL = 3 * 60 * 1000;
 const memoryCache = new Map();
@@ -176,7 +170,8 @@ async function fetchGroup(league, date, force) {
 }
 
 function matchEvent(event, fixture) {
-  if (event.year !== Number(fixture.season) || brazilDate(event.date) !== fixture.kickoff.slice(0, 10)) return null;
+  if (event.year !== Number(fixture.season) || brazilDate(event.date) !== brazilDate(fixture.kickoff)
+    || (fixture.eventId && String(fixture.eventId)!==event.id)) return null;
   const homeName = canonical(fixture.home), awayName = canonical(fixture.away);
   if (!homeName || !awayName || homeName === awayName) return null;
   const home = event.competitors.find(person => person.names.includes(homeName));
@@ -342,13 +337,13 @@ export async function fetchMatchResults(fixtures, { force = false } = {}) {
   const fetchedAt = new Date().toISOString();
   const results = {}, errors = [], groups = new Map(), regulationJobs = [];
   for (const fixture of Array.isArray(fixtures) ? fixtures : []) {
-    const league = LEAGUES[fixture?.competition];
+    const league = COMPETITION_BY_ID[fixture?.competition]?.league;
     if (!fixture?.id || !league || !/^\d{4}-\d{2}-\d{2}T/.test(fixture.kickoff || '')
-      || !Number.isFinite(Date.parse(fixture.kickoff)) || String(fixture.season) !== fixture.kickoff.slice(0, 4)) {
+      || !Number.isFinite(Date.parse(fixture.kickoff)) || !seasonDateMatches(fixture.competition,fixture.season,fixture.kickoff)) {
       if (fixture?.id && !fixture.archived) errors.push(`Calendário não configurado para ${fixture.id}.`);
       continue;
     }
-    const date = fixture.kickoff.slice(0, 10).replaceAll('-', '');
+    const date = brazilDate(fixture.kickoff).replaceAll('-', '');
     const key = `${league}:${date}`;
     if (!groups.has(key)) groups.set(key, { league, date, fixtures: [] });
     groups.get(key).fixtures.push(fixture);
