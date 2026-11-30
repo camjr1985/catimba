@@ -30,7 +30,7 @@ export function mountMatchExplorer(container,{fixtures:initialFixtures=[],getRes
     if(team?.formation)section.append(make('p','match-explorer__formation',`Formação da fonte: ${clean(team.formation)}`));
     const players=Array.isArray(team?.players)?team.players:[];
     if(!players.length){section.append(make('p','match-explorer__empty',data.state==='pre'?'Escalação ainda não informada para este jogo.':'A fonte ainda não disponibilizou a lista de jogadores.'));return section;}
-    const scroll=make('div','match-explorer__table-scroll'),table=make('table','match-explorer__players'),thead=make('thead'),tr=make('tr');
+    const scroll=make('div','match-explorer__table-scroll'),table=make('table','match-explorer__players'),thead=make('thead'),tr=make('tr');scroll.tabIndex=0;scroll.setAttribute('role','region');scroll.setAttribute('aria-label','Jogadores e estatísticas: deslize ou use as setas para ver todas as colunas');
     for(const title of ['Nº','Jogador','Posição / participação','Gols','Chutes']){const th=make('th','',title);th.scope='col';tr.append(th);}thead.append(tr);table.append(thead);
     const body=make('tbody');
     for(const player of players){

@@ -7,7 +7,7 @@ const one=name=>app.match(new RegExp('^function '+name+'\\([^\\n]*$','m'))[0];
 const between=(name,next)=>app.slice(app.indexOf('function '+name+'('),app.indexOf('function '+next+'(')).replace(/\basync\s*$/,'');
 const deepFreeze=value=>{if(value&&typeof value==='object'&&!Object.isFrozen(value)){Object.freeze(value);Object.values(value).forEach(deepFreeze);}return value;};
 class Element{
- constructor(tag,doc){this.tagName=tag.toUpperCase();this.ownerDocument=doc;this.children=[];this.attributes={};this.dataset={};this.listeners={};this._value='';this.hidden=false;this.ownText='';this.className='';this.scrolled=false;this.classList={contains:name=>this.className.split(/\s+/).includes(name),toggle:(name,active)=>{const values=new Set(this.className.split(/\s+/).filter(Boolean));if(active)values.add(name);else values.delete(name);this.className=[...values].join(' ');}};}
+ constructor(tag,doc){this.tagName=tag.toUpperCase();this.ownerDocument=doc;this.children=[];this.attributes={};this.dataset={};this.listeners={};this.style={};this._value='';this.hidden=false;this.ownText='';this.className='';this.scrolled=false;this.classList={contains:name=>this.className.split(/\s+/).includes(name),toggle:(name,active)=>{const values=new Set(this.className.split(/\s+/).filter(Boolean));if(active)values.add(name);else values.delete(name);this.className=[...values].join(' ');}};}
  set value(value){value=String(value);this._value=this.tagName==='SELECT'&&!this.options.some(option=>option.value===value)?'':value;}get value(){return this._value;}
  set textContent(value){this.ownText=String(value);this.children=[];}
  get textContent(){return this.ownText+this.children.map(child=>child.textContent??String(child)).join('');}

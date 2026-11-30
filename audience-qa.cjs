@@ -32,9 +32,15 @@ class Element{constructor(tag,doc){this.tagName=tag;this.ownerDocument=doc;this.
  await assert.rejects(other.readPublicVisits({fetcher:failing,location:live,storage:timeoutStorage}));await assert.rejects(other.readPublicVisits({fetcher:failing,location:live,storage:timeoutStorage}));
  assert.equal(timeoutCalls.filter(url=>!url.includes('readOnly')).length,1,'ambiguous timeout is never blindly incremented twice');
  const doc={createElement(tag){return new Element(tag,this);}},root=new Element('div',doc),uiFetch=async url=>({ok:true,json:async()=>url.startsWith('./')?snapshot:counter});
- const ui=module.mountAudience(root,{fetcher:uiFetch,location:local,storage});await ui.ready;
- assert.match(root.textContent,/Visitas desde 30\/11\/2026/);assert.match(root.textContent,/17/);assert.match(root.textContent,/4,42 mil inscritos/);assert.match(root.textContent,/15,1 mil inscritos/);assert.match(root.textContent,/aproximado/);ui.destroy();
- const down=module.mountAudience(root,{fetcher:async()=>{throw Error('offline');},location:local,storage});await down.ready;assert.match(root.textContent,/Indisponível/);assert.ok(!root.textContent.includes('undefined'));down.destroy();
+ const savedNow=Date.now,fixtureNow=Date.parse(snapshot.updatedAt)+1000;
+ try{
+  Date.now=()=>fixtureNow;
+  const ui=module.mountAudience(root,{fetcher:uiFetch,location:local,storage});await ui.ready;
+  assert.match(root.textContent,/Visitas desde 30\/11\/2026/);assert.match(root.textContent,/17/);for(const channel of snapshot.channels)assert.ok(root.textContent.includes(channel.subscriberCountText));assert.match(root.textContent,/aproximado/);ui.destroy();
+  Date.now=()=>fixtureNow+3*86400000;
+  const aged=module.mountAudience(root,{fetcher:uiFetch,location:local,storage});await aged.ready;assert.equal(root.children.filter(card=>card.className.includes('youtube')&&card.textContent.includes('Indisponível')).length,2);aged.destroy();
+  const down=module.mountAudience(root,{fetcher:async()=>{throw Error('offline');},location:local,storage});await down.ready;assert.match(root.textContent,/Indisponível/);assert.ok(!root.textContent.includes('undefined'));down.destroy();
+ }finally{Date.now=savedNow;}
  const workflow=fs.readFileSync('.github/workflows/audience.yml','utf8');assert.ok(workflow.includes('persist-credentials: false'));assert.ok(!workflow.includes('git push'));
  const scripts=[...workflow.matchAll(/          script: \|\r?\n([\s\S]*?)(?=\r?\n      - |$)/g)].map(match=>match[1].split(/\r?\n/).map(line=>line.startsWith('            ')?line.slice(12):line).join('\n'));
  const AsyncFunction=Object.getPrototypeOf(async function(){}).constructor,remoteWrites=[];

@@ -22,6 +22,7 @@
   <link rel="stylesheet" href="site-layout.css?v=20261130-todas-series">
   <link rel="stylesheet" href="borderos-panel.css?v=20261130-todas-series">
   <link rel="stylesheet" href="audience.css?v=20261130-todas-series">
+  <link rel="stylesheet" href="responsive-fixes.css?v=20261130-qualidade">
 </head>
 <body>
   <header class="site-header">
@@ -86,7 +87,7 @@
       <p id="standings-status" role="status">Consultando a classificação…</p>
       <p id="comparison-status" class="muted" role="status" hidden></p>
       <div id="zone-legend" class="zone-legend"></div>
-      <div id="standings" class="table-scroll"></div>
+      <div id="standings" class="table-scroll" tabindex="0" role="region" aria-label="Classificação: deslize ou use as setas para ver todas as colunas"></div>
       <p id="zone-explanation" class="muted"></p>
       <p id="standings-region-status" class="muted" role="status"></p>
       <p class="muted" id="standings-source"></p>
@@ -196,7 +197,7 @@
   </main>
   <footer>AQUI TEM FUTEBOL, RESENHA E CATIMBA!</footer>
   <a href="#site-sections-menu" class="central-return">Áreas e menu</a>
-  <script type="module" src="app.js?v=20261130-todas-series"></script>
-  <script type="module" src="news.js?v=20261130-regioes-corrigidas"></script>
+  <script type="module" src="app.js?v=20261130-qualidade"></script>
+  <script type="module" src="news.js?v=20261130-qualidade"></script>
 </body>
 </html>
