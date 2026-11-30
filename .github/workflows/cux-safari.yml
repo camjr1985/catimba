@@ -1,0 +1,61 @@
+name: CUX · Safari real no macOS isolado
+
+on:
+  push:
+    branches: ['codex/cux-safari-*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  actual-safari:
+    name: Safari real · tentativa separada dos três motores Linux
+    runs-on: macos-15
+    timeout-minutes: 8
+    env:
+      CUX_REAL_SAFARI: '1'
+      CUX_ARTIFACTS_DIR: ${{ github.workspace }}/cux-safari-artifacts
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: qa-harness
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Validar SHA completo da fonte AFTER
+        id: target
+        run: |
+          node <<'NODE'
+          const fs=require('node:fs'),target=require('./qa-harness/qa/target.json');
+          if(target.phase!=='after'||!/^[a-f0-9]{40}$/.test(target.sourceRef))throw Error('Esta tentativa só roda após o QA Linux, em fonte AFTER explícita.');
+          fs.mkdirSync(process.env.CUX_ARTIFACTS_DIR,{recursive:true});
+          fs.appendFileSync(process.env.GITHUB_OUTPUT,`source_ref=${target.sourceRef}\n`);
+          fs.appendFileSync(process.env.GITHUB_ENV,`CUX_SOURCE_REF=${target.sourceRef}\nCATIMBA_SOURCE_DIR=${process.env.GITHUB_WORKSPACE}/app-source\n`);
+          NODE
+      - uses: actions/checkout@v7
+        id: source
+        with:
+          ref: ${{ steps.target.outputs.source_ref }}
+          path: app-source
+          persist-credentials: false
+      - name: Habilitar apenas o Safari do runner descartável
+        timeout-minutes: 1
+        run: sudo /usr/bin/safaridriver --enable > "$CUX_ARTIFACTS_DIR/safaridriver-enable.txt" 2>&1
+      - name: Executar fluxos essenciais via SafariDriver real
+        if: ${{ !cancelled() && steps.source.outcome == 'success' }}
+        timeout-minutes: 5
+        run: node qa-harness/qa/safari-real.cjs
+      - name: Confirmar fonte intacta
+        if: always()
+        run: git -C app-source diff --exit-code
+      - name: Guardar versão, OS, screenshots e erro real se indisponível
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: cux-real-safari-${{ github.run_id }}-${{ github.run_attempt }}
+          path: cux-safari-artifacts/
+          if-no-files-found: error
+          retention-days: 30
+

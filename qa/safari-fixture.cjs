@@ -14,3 +14,4 @@ module.exports = function safariFixture() {
     };
   }.toString() + ')(' + JSON.stringify(data) + ',' + JSON.stringify(editorial) + ');\n</script>\n';
 };
+

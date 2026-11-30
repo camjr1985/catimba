@@ -113,3 +113,4 @@ function launch(program, args, name, env = process.env) {
     if (result.status !== 'passed') process.exitCode = 1;
   }
 })();
+
