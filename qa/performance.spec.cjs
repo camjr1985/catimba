@@ -51,6 +51,8 @@ for (const condition of [
       resources, totals: resources.reduce((sum, entry) => ({ transferBytes: sum.transferBytes + entry.transferSize, encodedBodyBytes: sum.encodedBodyBytes + entry.encodedBodySize, decodedBodyBytes: sum.decodedBodyBytes + entry.decodedBodySize }), { transferBytes: 0, encodedBodyBytes: 0, decodedBodyBytes: 0 }),
       navigation: navigation ? { durationMs: navigation.duration, domContentLoadedMs: navigation.domContentLoadedEventEnd, transferSize: navigation.transferSize, encodedBodySize: navigation.encodedBodySize } : null };
   });
+  const visualDir = path.join(process.env.CUX_ARTIFACTS_DIR, 'visuals'); fs.mkdirSync(visualDir, { recursive: true });
+  await page.screenshot({ path: path.join(visualDir, info.project.name + '-' + condition.id + '-entry-390x844.png') });
   // Measure input→next rendered result, labelled as an observed lab interaction only.
   await page.evaluate(() => {
     const search = document.querySelector('input[aria-label="Buscar notícia"]');

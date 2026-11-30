@@ -137,7 +137,19 @@ for (const factor of [2, 4]) test(`@CUX10 CSS zoom ${factor * 100}% — não equ
 });
 
 test('@CUX10 texto ampliado a 200% continua legível e sem overflow', async ({ page }, info) => {
-  await f.install(page); await page.setViewportSize({ width: 390, height: 844 }); await f.home(page);
+  await f.install(page); await page.setViewportSize({ width: 390, height: 844 });
+  for (const production of [false, true]) {
+    await f.home(page, '?secao=news' + (production ? '&producao=1' : ''));
+    const mobileFields = await page.locator('.news-room input, .news-room select').evaluateAll(nodes => nodes.filter(el => el.getBoundingClientRect().width && el.getBoundingClientRect().height).map(el => ({ label: el.getAttribute('aria-label') || el.name || el.tagName, fontSize: parseFloat(getComputedStyle(el).fontSize) })));
+    await f.headline(page).click();
+    if (production) await f.reader(page).getByRole('button', { name: 'Editar rascunho local', exact: true }).click();
+    const readerFields = await f.reader(page).locator('input, select, textarea').evaluateAll(nodes => nodes.filter(el => el.getBoundingClientRect().width && el.getBoundingClientRect().height).map(el => ({ label: el.getAttribute('aria-label') || el.name || el.tagName, fontSize: parseFloat(getComputedStyle(el).fontSize) })));
+    const controls = await f.reader(page).locator('button, a[href]').evaluateAll(nodes => nodes.filter(el => el.getBoundingClientRect().width && el.getBoundingClientRect().height).map(el => { const r = el.getBoundingClientRect(); return { label: el.getAttribute('aria-label') || el.textContent.trim(), width: r.width, height: r.height }; }));
+    await f.attach(info, production ? 'mobile-production-fields-and-targets' : 'mobile-public-fields-and-targets', { viewport: page.viewportSize(), mobileFields, readerFields, controls });
+    for (const field of [...mobileFields, ...readerFields]) expect.soft(field.fontSize, field.label).toBeGreaterThanOrEqual(16);
+    for (const control of controls) { expect.soft(control.label).not.toBe(''); expect.soft(control.width, control.label).toBeGreaterThanOrEqual(44); expect.soft(control.height, control.label).toBeGreaterThanOrEqual(44); }
+  }
+  await f.home(page);
   await f.headline(page).click();
   await page.evaluate(() => {
     const nodes = [...document.querySelectorAll('.news-room *, .news-reader *')];
@@ -229,4 +241,41 @@ test('@CUX12 páginas HTML próprias têm conteúdo e metadados sem JavaScript',
     await f.attach(info, 'standalone-html-no-javascript', { pageCount: results.length, results });
     await info.attach('standalone-html-no-javascript.png', { body: await page.screenshot(), contentType: 'image/png' });
   } finally { await context.close(); }
+});
+
+test('@CUX05 fechar e clicar imediatamente em outro artigo preserva o destino', async ({ page }, info) => {
+  await f.install(page); await f.home(page); await f.headline(page).click();
+  await expect(f.reader(page)).toHaveAttribute('data-news-id', f.ARTICLE_URL);
+  const destination = await page.evaluate(currentId => {
+    const next = [...document.querySelectorAll('.news-room .news-headline')].find(el => el.getAttribute('data-news-id') !== currentId);
+    if (!next) throw Error('Fixture requires a different destination article.');
+    const wanted = { id: next.getAttribute('data-news-id'), title: next.textContent.trim(), href: next.href };
+    // Same turn exercises the pending history transition without waiting for the old popstate.
+    document.querySelector('.news-reader-close').click();
+    const liveNext = [...document.querySelectorAll('.news-room .news-headline')].find(el => el.getAttribute('data-news-id') === wanted.id);
+    liveNext.click(); return wanted;
+  }, f.ARTICLE_URL);
+  await expect(f.reader(page)).toHaveAttribute('data-news-id', destination.id);
+  // Check again after a pending popstate has had time to run, so a transient correct reader cannot pass.
+  await page.waitForTimeout(300);
+  expect(new URL(page.url()).searchParams.get('noticia')).toBe(destination.id);
+  await expect(f.reader(page)).toHaveAttribute('data-news-id', destination.id);
+  await expect(f.reader(page).getByRole('heading', { name: destination.title, exact: true })).toBeVisible();
+  await f.attach(info, 'immediate-close-navigation', { destination, finalURL: page.url() });
+});
+
+test('@CUX04/CUX09 SECTION produção→público remove o editor no mesmo artigo', async ({ page }) => {
+  await f.install(page);
+  await page.addInitScript(() => { Object.defineProperty(HTMLDialogElement.prototype, 'showModal', { value: undefined, configurable: true }); });
+  await f.home(page, '?secao=news&producao=1'); await f.headline(page).click();
+  await expect(f.reader(page)).toHaveAttribute('role', 'region');
+  await f.reader(page).getByRole('button', { name: 'Editar rascunho local', exact: true }).click();
+  await expect(f.reader(page).getByRole('textbox', { name: 'Rascunho local do Catimba', exact: true })).toBeVisible();
+  await page.getByRole('link', { name: 'Voltar à leitura pública', exact: true }).click();
+  expect(new URL(page.url()).searchParams.has('producao')).toBe(false);
+  expect(new URL(page.url()).searchParams.get('noticia')).toBe(f.ARTICLE_URL);
+  await expect(f.reader(page)).toHaveAttribute('data-news-id', f.ARTICLE_URL);
+  await expect(f.reader(page)).toContainText(f.SUMMARY);
+  await expect(f.reader(page).getByRole('button', { name: /Editar|Destacar|Transmitir|Salvar rascunho/ })).toHaveCount(0);
+  await expect(f.reader(page).locator('form')).toHaveCount(0);
 });
