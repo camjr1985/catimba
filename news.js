@@ -116,6 +116,7 @@ export function mountNews(container,{clubContainer=null}={}){
   const count=make('p',undefined,'news-count');const list=make('div',undefined,'news-grid');
   const more=make('button','Ver mais notícias','news-more');more.type='button';more.hidden=true;
   const sourceLine=make('p','Notícias com fonte, data e créditos. “Resumo do Catimba” identifica uma síntese própria; a reportagem completa permanece na publicação original.','news-source-note');
+  const sourceHome=make('a','Abrir notícias do ge','news-source-link');sourceHome.href='https://ge.globo.com/';sourceHome.target='_blank';sourceHome.rel='noopener noreferrer';sourceLine.append(' ',sourceHome);
   const modeBanner=make('p','Modo produção · destaques e rascunhos ficam neste navegador.','news-production-note');modeBanner.hidden=true;
   const productionLink=make('a','Ferramentas de produção','news-production-link');productionLink.href=newsHref({production:true},{view});
   const updateAvailable=make('button','Novas notícias disponíveis · Mostrar','news-update-available');updateAvailable.type='button';updateAvailable.hidden=true;
@@ -254,7 +255,7 @@ export function mountNews(container,{clubContainer=null}={}){
     if(!broadcastItems.some(item=>item.id===selected))selected=broadcastItems[0]?.id||'';
     if(publish)setNewsSnapshot({items:broadcastItems.map(item=>getNewsDisplay(item,{production:route.production||route.broadcast})),selectedId:selected,updatedAt:data?.updatedAt});
     renderClubPicker();
-    modeBanner.hidden=!route.production;root.className=`news-room${route.production?' news-room--production':''}`;
+    modeBanner.hidden=!route.production;root.className=`news-room ${data?'news-room--ready':'news-room--empty'}${route.production?' news-room--production':''}`;
     productionLink.textContent=route.production?'Voltar à leitura pública':'Ferramentas de produção';productionLink.href=newsHref({production:!route.production},{view});
     clearFilters.hidden=!Object.values(filters()).some(Boolean);
     featuredHeading.textContent=clubId?`Destaques · ${getNewsClub(clubId).name}`:'Em destaque';
@@ -285,6 +286,7 @@ export function mountNews(container,{clubContainer=null}={}){
     }));
     if(destroyed||id!==request)return;
     status.textContent=data?`${successes?'Seleção disponível':'Sem conexão · cópia guardada'}: ${date(data.updatedAt)} (Lisboa).${pendingSnapshot?' Há notícias atualizadas prontas para mostrar.':''}`:'Não foi possível consultar notícias agora. Use os links das fontes ou tente novamente.';
+    if(!data)feedback.textContent='Nenhuma chamada foi carregada nesta consulta. As notícias continuam disponíveis no link do ge abaixo.';
     root.setAttribute('aria-busy','false');render();syncReader({settled:true});return data;
   }
   function syncReader({settled=false}={}){
