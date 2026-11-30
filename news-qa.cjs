@@ -115,13 +115,13 @@ function descendants(node){return [node,...node.children.filter(child=>typeof ch
  assert.ok(descendants(cards[0]).some(node=>node.tagName==='IMG'&&node.src));
  assert.ok(descendants(cards[0]).some(node=>node.tagName==='FIGCAPTION'&&node.textContent.startsWith('Foto da publicação')));
  assert.ok(descendants(cards[0]).some(node=>node.className==='news-meta'&&/^(ge|Palmeiras · oficial) ·/.test(node.textContent)));
- assert.ok(descendants(cards[0]).some(node=>node.tagName==='A'&&node.textContent==='Ver contexto'&&node.listeners.click));assert.ok(descendants(cards[0]).some(node=>node.tagName==='A'&&node.textContent==='Ler na fonte'&&node.target==='_blank'));
+ const internalRead=descendants(cards[0]).find(node=>node.tagName==='A'&&node.textContent==='Ler notícia');assert.ok(internalRead?.listeners.click);assert.equal(internalRead.target,undefined);assert.ok(new URL(internalRead.href).searchParams.has('noticia'));assert.ok(!descendants(cards[0]).some(node=>node.tagName==='A'&&node.target==='_blank'));
  assert.ok(!descendants(root).some(node=>node.tagName==='BUTTON'&&node.textContent==='Atualizar notícias'));
  const image=descendants(cards[0]).find(node=>node.tagName==='IMG');image.listeners.error();assert.equal(image.hidden,true);
  assert.ok(descendants(cards[0]).some(node=>node.className==='news-image-fallback'&&!node.hidden));
  const requests=[],unsubscribe=store.subscribeNewsBroadcastRequests(id=>requests.push(id));
  const transmit=descendants(cards[0]).find(node=>node.tagName==='BUTTON'&&node.textContent==='Transmitir notícia');assert.ok(transmit);
- const expectedId=descendants(cards[0]).find(node=>node.tagName==='A')?.href;
+ const expectedId=new URL(descendants(cards[0]).find(node=>node.tagName==='A')?.href).searchParams.get('noticia');
  transmit.listeners.click();assert.equal(requests.at(-1),expectedId);assert.equal(store.getNewsSnapshot().selectedId,expectedId);unsubscribe();
  console.log('OK illustrated headline/source, image failure fallback, broadcast selection and absence of a manual update button');
  const spotlight=descendants(cards[0]).find(node=>node.tagName==='BUTTON'&&node.textContent==='Destacar');spotlight.listeners.click();

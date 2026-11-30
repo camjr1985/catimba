@@ -2,7 +2,7 @@ import {setNewsSnapshot,selectNews,subscribeNews,requestNewsBroadcast} from './n
 import {NEWS_CLUBS,getNewsClub,inferNewsClubIds} from './news-clubs.js?v=20261130-todas-series';
 import {REGIONS as BRAZIL_REGIONS,STATE_NAMES} from './football-regions.js?v=20261130-regioes';
 import {COMPETITION_BY_ID} from './competition-config.js?v=20261130-todas-series';
-import {openNewsReader,getNewsDisplay,getNewsEditorial,loadNewsEditorial,subscribeNewsEditorial} from './news-reader.js?v=20261130-cux';
+import {openNewsReader,getNewsDisplay,loadNewsEditorial,subscribeNewsEditorial} from './news-reader.js?v=20261130-leitura-1';
 import {requestJSON,copyText,safeStorage} from './news-platform.js?v=20261130-cux';
 import {getNewsRoute,newsHref,navigateNews,subscribeNewsRoute,closeNewsRoute,rememberNewsScroll,isNewsRouteClosing} from './news-routing.js?v=20261130-cux';
 import {createClubLogo} from './club-logos.js?v=20261130-qualidade';
@@ -245,12 +245,12 @@ export function mountNews(container,{clubContainer=null}={}){
     savePins();render();if(!reader)liveTrigger(item.id,'highlight')?.focus?.({preventScroll:true});
   }
   function card(item,{highlight=false,lead=false}={}){
-    const display=getNewsDisplay(item,{production:route.production}),editorial=getNewsEditorial(item);
+    const display=getNewsDisplay(item,{production:route.production});
     const article=make('article',undefined,`news-card${highlight?' news-card--featured':''}${lead?' news-card--lead':''}`);article.setAttribute('data-news-id',item.id);
     if(highlight)article.append(make('p',route.production&&pinIds.includes(item.id)?'DESTAQUE DA PRODUÇÃO':lead?'MANCHETE':'EM DESTAQUE','news-kicker'));
     const meta=make('p',[item.sourceName,item.author,REGIONS[item.region],TOPICS[item.topic]].filter(Boolean).join(' · '),'news-meta');
     const heading=make(lead?'h3':'h4'),headline=make('a',display.title,'news-headline');identify(headline,item,'headline');
-    if(editorial)readerLink(headline,item,'headline');else {headline.href=item.url;headline.target='_blank';headline.rel='noopener noreferrer';}
+    readerLink(headline,item,'headline');
     heading.append(headline);
     const time=make('time',`${date(item.publishedAt)} (Lisboa)`);time.dateTime=item.publishedAt;
     article.append(meta,heading,time);
@@ -263,11 +263,8 @@ export function mountNews(container,{clubContainer=null}={}){
     }
     const tags=make('div',undefined,'news-tags');for(const id of inferNewsClubIds(item).slice(0,2)){const club=getNewsClub(id);if(!club)continue;const tag=make('a',club.name);tag.href=newsHref({section:'news',article:'',clubId:id,query:'',clubRegion:'',clubUf:'',clubCompetition:''},{view});tag.addEventListener('click',event=>{if(plainClick(event)){event?.preventDefault?.();chooseClub(id);}});tags.append(tag);}if(tags.children.length)article.append(tags);
     const actions=make('div',undefined,'news-actions');
-    const read=make('a',editorial?'Resumo do Catimba':'Ler na fonte','news-read');
-    if(editorial)readerLink(read,item,'read');else {identify(read,item,'source');read.href=item.url;read.target='_blank';read.rel='noopener noreferrer';}
+    const read=readerLink(make('a','Ler notícia','news-read'),item,'read');
     actions.append(read);
-    if(editorial){const original=identify(make('a','Publicação original','news-original'),item,'source');original.href=item.url;original.target='_blank';original.rel='noopener noreferrer';actions.append(original);}
-    else actions.append(readerLink(make('a','Ver contexto','news-context'),item,'context'));
     const share=identify(make('button','Compartilhar'),item,'share');share.type='button';share.addEventListener('click',()=>copy(item));actions.append(share);
     if(route.production){
       const transmit=identify(make('button','Transmitir notícia','news-transmit'),item,'broadcast');transmit.type='button';transmit.addEventListener('click',()=>{selectNews(item.id);requestNewsBroadcast(item.id);});actions.append(transmit);
