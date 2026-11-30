@@ -1,0 +1,47 @@
+:root{color-scheme:light;--ink:#111;--paper:#fff;--yellow:#ffdb00;--line:#ddd;--muted:#626262}
+*{box-sizing:border-box}
+html{font-size:100%;text-size-adjust:100%;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.0625rem/1.65 Arial,Helvetica,sans-serif}
+a{color:inherit;text-underline-offset:.2em}
+a:focus-visible{outline:3px solid var(--ink);outline-offset:5px}
+img{display:block;max-width:100%;height:auto}
+.chronicle-skip{position:fixed;top:.5rem;left:.5rem;z-index:10;padding:.7rem 1rem;background:var(--yellow);color:var(--ink);font-weight:700;transform:translateY(-180%)}
+.chronicle-skip:focus{transform:none}
+.chronicle-masthead{background:var(--ink);color:#fff;border-bottom:4px solid var(--yellow);padding:1.25rem clamp(1rem,4vw,3rem)}
+.chronicle-masthead-inner{max-width:1160px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;min-width:0}
+.chronicle-brand{font-family:Impact,'Arial Narrow',Arial,sans-serif;font-size:clamp(1.75rem,4vw,2.4rem);line-height:1;letter-spacing:-.025em;text-decoration:none}
+.chronicle-brand span{color:var(--yellow)}
+.chronicle-masthead a:focus-visible{outline-color:var(--yellow)}
+.chronicle-home-link{display:inline-flex;align-items:center;gap:.6rem;min-height:44px;font-size:.875rem;font-weight:700;text-decoration:none;overflow-wrap:anywhere}
+.chronicle-home-link:hover{text-decoration:underline}
+.chronicle-main{max-width:1160px;margin:auto;padding:clamp(1.5rem,5vw,4rem) clamp(1rem,4vw,3rem);min-width:0}
+.chronicle-breadcrumb{font-size:.875rem;line-height:1.6;color:var(--muted);margin:0 0 clamp(2rem,6vw,4.5rem);overflow-wrap:anywhere}
+.chronicle-breadcrumb a{display:inline-flex;align-items:center;min-height:44px}
+.chronicle-breadcrumb span{padding:0 .5rem}
+.chronicle-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,260px);gap:clamp(2rem,7vw,6rem);align-items:start}
+.chronicle-copy,.chronicle-author{min-width:0}
+.chronicle-label{display:flex;align-items:center;gap:.55rem;margin:0 0 1.1rem;font-size:.75rem;line-height:1.5;font-weight:800;letter-spacing:.14em;text-transform:uppercase;overflow-wrap:anywhere}
+.chronicle-label::before{content:'';height:9px;width:9px;flex-shrink:0;background:var(--yellow);box-shadow:0 0 0 1px var(--ink)}
+.chronicle-title{font-family:Georgia,'Times New Roman',serif;font-size:clamp(2.25rem,5.7vw,4.75rem);font-weight:400;line-height:1.06;letter-spacing:-.055em;overflow-wrap:anywhere;margin:0 0 1.4rem;max-width:13ch}
+.chronicle-deck{font-family:Georgia,'Times New Roman',serif;font-size:clamp(1.25rem,2.4vw,1.65rem);line-height:1.5;max-width:32ch;margin:0 0 2rem;color:#444}
+.chronicle-status{border-top:1px solid var(--ink);padding-top:1.25rem;max-width:38rem}
+.chronicle-status h2{margin:0 0 .7rem;display:inline-block;font-size:.75rem;letter-spacing:.09em;line-height:1.6;text-transform:uppercase;font-weight:800;border-bottom:5px solid var(--yellow)}
+.chronicle-status p{margin:0 0 1.5rem;max-width:48ch;color:var(--muted);overflow-wrap:anywhere}
+.chronicle-button{display:inline-flex;align-items:center;justify-content:center;gap:.8rem;min-height:48px;max-width:100%;padding:.7rem 1rem;background:var(--ink);color:#fff;font-size:.9375rem;font-weight:700;text-decoration:none;overflow-wrap:anywhere}
+.chronicle-button:hover{background:#353535}
+.chronicle-button:focus-visible{outline-color:var(--ink)}
+.chronicle-author{margin:0;padding:0;border-bottom:1px solid var(--line)}
+.chronicle-author-photo{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center;background:#eee;filter:grayscale(100%)}
+.chronicle-author-photo--carlinhos{object-position:center 42%}
+.chronicle-author figcaption{padding:1.1rem 0 1.25rem}
+.chronicle-author-name{font-family:Georgia,'Times New Roman',serif;display:block;font-size:1.75rem;line-height:1.1;font-weight:400;letter-spacing:-.03em;margin-bottom:.5rem;overflow-wrap:anywhere}
+.chronicle-author-description{display:block;font-size:.875rem;color:var(--muted);line-height:1.6;margin-bottom:.7rem;overflow-wrap:anywhere}
+.chronicle-author-link{display:inline-flex;align-items:center;min-height:44px;font-size:.8125rem;font-weight:700;line-height:1.5;overflow-wrap:anywhere}
+.chronicle-other{margin-top:clamp(3.5rem,10vw,7rem);border-top:1px solid var(--line);padding-top:1.2rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.chronicle-other p{font-size:.875rem;line-height:1.6;color:var(--muted);margin:0;overflow-wrap:anywhere}
+.chronicle-other a{display:inline-flex;align-items:center;min-height:44px;gap:.6rem;font-family:Georgia,'Times New Roman',serif;font-size:1.25rem;line-height:1.4;overflow-wrap:anywhere}
+.chronicle-footer{max-width:1160px;margin:auto;padding:1.5rem clamp(1rem,4vw,3rem);font-size:.75rem;line-height:1.7;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);overflow-wrap:anywhere}
+@media(min-width:1800px){.chronicle-main{padding-top:5rem;padding-bottom:5rem}}
+@media(max-width:650px){.chronicle-layout{grid-template-columns:minmax(0,1fr);gap:2.5rem}.chronicle-title{max-width:16ch}.chronicle-author{display:grid;grid-template-columns:minmax(0,104px) minmax(0,1fr);gap:1.1rem;align-items:start;padding-bottom:1rem}.chronicle-author-photo{aspect-ratio:1/1;object-position:center 28%}.chronicle-author figcaption{padding:0}.chronicle-author-name{font-size:1.5rem}.chronicle-author-description{margin-bottom:.2rem}.chronicle-other{margin-top:3rem}.chronicle-breadcrumb{margin-bottom:2rem}}
+@media(max-width:319px){body{font-size:1.0625rem}.chronicle-masthead{padding:1rem}.chronicle-title{font-size:2.2rem}.chronicle-home-link{font-size:.8125rem}.chronicle-author{grid-template-columns:minmax(0,72px) minmax(0,1fr);gap:.8rem}.chronicle-author-name{font-size:1.3rem}.chronicle-author-link{font-size:.8125rem}.chronicle-button{width:100%;font-size:.875rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}

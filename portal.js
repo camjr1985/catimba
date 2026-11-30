@@ -45,7 +45,7 @@ doc.querySelector('[data-portal-search]')?.addEventListener('click',()=>{
   const search=doc.querySelector('.news-toolbar input[aria-label="Buscar notícia"]');search?.focus();search?.scrollIntoView({block:'center'});
 });
 const channels=doc.getElementById('portal-channels');let audience=false;
-channels?.addEventListener('toggle',()=>{if(channels.open&&!audience){audience=true;void import('./audience.js?v=20261130-todas-series').then(({mountAudience})=>mountAudience(doc.getElementById('audience-room'))).catch(()=>{audience=false;});}});
+for(const disclosure of [channels,doc.getElementById('audience-disclosure')])disclosure?.addEventListener('toggle',()=>{if(disclosure.open&&!audience){audience=true;void import('./audience.js?v=20261130-todas-series').then(({mountAudience})=>mountAudience(doc.getElementById('audience-room'))).catch(()=>{audience=false;});}});
 if(['#clubs-section','#club-directory-container','#club-selection'].includes(view.location.hash)){doc.getElementById('club-selection').open=true;}
 let stopBroadcastBroker=()=>{};
 stopBroadcastBroker=subscribeNewsBroadcastRequests(async id=>{
