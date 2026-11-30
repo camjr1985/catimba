@@ -1,8 +1,8 @@
-import {findNewsClub} from './news-clubs.js?v=20261130-regioes';
+import {findNewsClub} from './news-clubs.js?v=20261130-todas-series';
 
 /** Reuses the club picker from a table without changing competition or saved scores. */
-export function createClubNewsButton(document,teamName){
-  const club=findNewsClub(teamName);if(!club)return null;
+export function createClubNewsButton(document,teamName,identity={}){
+  const club=findNewsClub(teamName,identity);if(!club)return null;
   const button=document.createElement('button');button.type='button';button.className='team-news-link';
   button.dataset.clubNews=club.id;button.setAttribute('aria-label',`Ver notícias do ${club.name}`);
   const image=document.createElement('img');image.src=club.logoUrl;image.alt='';image.width=28;image.height=28;image.loading='lazy';

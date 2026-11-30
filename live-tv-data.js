@@ -1,4 +1,4 @@
-import {COMPETITIONS,COMPETITION_BY_ID,seasonDateMatches} from './competition-config.js?v=20261130-brasil';
+import {COMPETITIONS,COMPETITION_BY_ID,seasonDateMatches} from './competition-config.js?v=20261130-todas-series';
 import {resolveTeamRegion,resolveTeamUF} from './football-regions.js?v=20261130-regioes';
 
 const extra=[

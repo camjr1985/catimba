@@ -16,8 +16,12 @@
   <link rel="stylesheet" href="x-gallery.css?v=20261128-imagens-x">
   <link rel="stylesheet" href="central-navigation.css?v=20261130-tv">
   <link rel="stylesheet" href="match-explorer.css?v=20261128-central">
-  <link rel="stylesheet" href="news.css?v=20261130-regioes">
-  <link rel="stylesheet" href="live-tv.css?v=20261130-tv">
+  <link rel="stylesheet" href="news.css?v=20261130-todas-series">
+  <link rel="stylesheet" href="live-tv.css?v=20261130-todas-series">
+  <link rel="stylesheet" href="news-reader.css?v=20261130-todas-series">
+  <link rel="stylesheet" href="site-layout.css?v=20261130-todas-series">
+  <link rel="stylesheet" href="borderos-panel.css?v=20261130-todas-series">
+  <link rel="stylesheet" href="audience.css?v=20261130-todas-series">
 </head>
 <body>
   <header class="site-header">
@@ -53,29 +57,16 @@
         </article>
       </div>
     </div>
+    <p class="lives-banner">NOSSAS LIVES · QUARTAS E SEXTAS</p><div id="audience-room"></div>
   </header>
   <main>
     <p class="notice" id="storage-notice" hidden></p>
-    <div id="central-navigation"></div>
-    <div class="calendar-actions"><button id="refresh-calendar" type="button">Buscar jogos deste campeonato</button><p id="calendar-status" role="status"></p></div>
-    <section class="news-section" id="noticias" aria-labelledby="news-title">
-      <p class="board-kicker">BRASIL, AMÉRICA DO SUL E MUNDO</p>
-      <h2 id="news-title">Notícias da semana</h2>
-      <p class="news-intro">Escolha o escudo do seu clube para ver três notícias recentes com fonte e imagem. Marque as notícias que quiser destacar na transmissão.</p>
-      <div id="news-room"></div>
-      <p class="news-sources"><a href="https://ge.globo.com/" target="_blank" rel="noopener noreferrer">Acompanhar o ge</a><a href="https://www.palmeiras.com.br/central-de-midia/noticias/" target="_blank" rel="noopener noreferrer">Notícias oficiais do Palmeiras</a></p>
-    </section>
-
-    <section id="live-tv-section" aria-labelledby="live-tv-heading"><p class="board-kicker">PLACARES, ESTATÍSTICAS E DOCUMENTOS OFICIAIS</p><h2 id="live-tv-heading">TV de jogos ao vivo</h2><p>Escolha o campeonato, a data e a região dos clubes para acompanhar os jogos. Público e renda são apresentados conforme as fontes disponíveis, com acesso à CBF e às federações.</p><div id="live-tv-room"></div></section>
-    <section id="standings-board" aria-labelledby="board-title">
-      <div class="board-heading"><div><p class="board-kicker">NA MESA DO CATIMBA</p><h2 id="board-title">Campeões, resultados e classificação</h2></div><button type="button" id="recording-mode" aria-pressed="false">Modo gravação</button></div>
-      <div id="live-match-panel"></div>
-      <div id="title-picks"></div>
-      <p class="muted screen-only">Palpites de placar valem pelos 90 minutos e acréscimos. O campeão considera a decisão completa. Os resultados da fonte aparecem à parte e podem incluir prorrogação e pênaltis.</p>
-      <p id="history-recovery-status" class="muted" role="status"></p>
-      <div class="saved-history-panel"><h3 id="saved-history-title">Todos os palpites e resultados guardados · Brasileirão</h3><div id="saved-history" aria-labelledby="saved-history-title"></div></div>
-      <details id="storage-audit"><summary>Conferir armazenamento e cópias dos palpites</summary><p>Esta conferência lê apenas os registros do Catimba deste navegador. Ela não altera os placares.</p><button type="button" id="check-storage">Verificar histórico gravado</button><div id="storage-audit-result" role="status"></div></details>
-      <p id="history-warnings" class="muted" role="status"></p>
+    <div id="site-sections-menu"></div>
+    <section id="clubs-section" data-site-sections="tables news" aria-labelledby="clubs-heading"><p class="board-kicker">DO SEU CLUBE ATÉ O FUTEBOL DO INTERIOR</p><h2 id="clubs-heading">Escolha seu clube</h2><div id="club-directory-container"></div></section>
+    <div id="central-navigation" data-site-sections="tables picks"></div>
+    <div class="calendar-actions" data-site-sections="tables picks"><button id="refresh-calendar" type="button">Buscar jogos deste campeonato</button><p id="calendar-status" role="status"></p></div>
+    <section data-site-sections="tables picks" id="standings-board" aria-labelledby="board-title">
+      <div class="board-heading"><div><p class="board-kicker">NA MESA DO CATIMBA</p><h2 id="board-title">Tabelas e classificação</h2></div><button type="button" id="recording-mode" aria-pressed="false">Modo gravação</button></div>
       <div id="standings-switcher" class="standings-switcher screen-only">
         <p class="prediction-shortcuts__label">Brasileirão 2026 · escolha a tabela</p>
         <div class="prediction-shortcuts" role="group" aria-label="Alternar tabela do Brasileirão">
@@ -87,7 +78,7 @@
       </div>
       <div class="board-controls screen-only">
         <label>Temporada da tabela<select id="standings-season"><option value="2025">2025</option><option value="2026" selected>2026</option><option value="2027">2027</option></select></label>
-        <label>Ver classificação<select id="standings-view"><option value="real">Tabela real</option><option value="comparison">Comparar real × palpites</option><option value="projection">Tabela dos palpites</option></select></label>
+        <label>Ver classificação<select id="standings-view"><option value="real">Tabela real</option><option value="comparison">Comparar real × palpites</option><option value="projection">Tabela dos palpites</option><option value="confrontation">Real × Carlinhos × Tiba</option></select></label>
         <label id="comparison-person-label" hidden>Palpites de<select id="comparison-person"></select></label>
         <button type="button" id="refresh-standings">Atualizar tabela e resultados</button>
       </div>
@@ -101,8 +92,18 @@
       <p class="muted" id="standings-source"></p>
       <details class="zone-rules screen-only"><summary>Como ler as zonas</summary><p>As cores são projeções de vagas para 2027 com a classificação atual, os finalistas conhecidos e os regulamentos. Palpites de campeão não alteram a tabela real. Libertadores e Sul-Americana dependem dos resultados das copas e da permanência na Série A.</p><p>A Copa do Brasil aparece como indicação adicional: a entrada pela Série A se sobrepõe às vagas continentais. A lista de participantes de 2027 também depende de outros critérios.</p><p>Fontes: <a href="https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/REC_Brasileiro_Serie_A_2026_c984f8cf05.pdf" target="_blank" rel="noopener noreferrer">regulamento Série A 2026</a> · <a href="https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/REC_Copa_do_Brasil_2026_66989a5426.pdf" target="_blank" rel="noopener noreferrer">regulamento Copa do Brasil 2026</a> · <a href="https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro/a/cbf-oficializa-calendario-do-futebol-profissional-masculino-de-2027" target="_blank" rel="noopener noreferrer">calendário CBF 2027</a>.</p></details>
       <details id="board-results-wrap" class="board-results-wrap"><summary>Resultados da rodada</summary><label class="screen-only">Rodada<select id="board-round"><option value="37">37ª rodada</option><option value="38" selected>38ª rodada</option></select></label><p id="results-status" role="status" class="muted"></p><div id="board-results" class="board-results"></div></details>
+      <details id="prediction-history-details" class="screen-only"><summary>Palpites de campeões e histórico guardado</summary>
+
+      <div id="title-picks"></div>
+      <p class="muted screen-only">Palpites de placar valem pelos 90 minutos e acréscimos. O campeão considera a decisão completa. Os resultados da fonte aparecem à parte e podem incluir prorrogação e pênaltis.</p>
+      <p id="history-recovery-status" class="muted" role="status"></p>
+      <div class="saved-history-panel"><h3 id="saved-history-title">Todos os palpites e resultados guardados · Brasileirão</h3><div id="saved-history" aria-labelledby="saved-history-title"></div></div>
+      <details id="storage-audit"><summary>Conferir armazenamento e cópias dos palpites</summary><p>Esta conferência lê apenas os registros do Catimba deste navegador. Ela não altera os placares.</p><button type="button" id="check-storage">Verificar histórico gravado</button><div id="storage-audit-result" role="status"></div></details>
+      <p id="history-warnings" class="muted" role="status"></p>
+      </details>
+      <div id="live-match-panel"></div>
     </section>
-    <section aria-labelledby="ranking-title">
+    <section id="ranking-section" data-site-sections="picks" aria-labelledby="ranking-title">
       <h2 id="ranking-title">Quem manja mais?</h2>
       <div id="ranking" class="ranking"></div>
       <p class="muted">3 pontos pelo placar exato; 1 pelo resultado correto. O palpite do campeão fica registrado à parte.</p>
@@ -115,7 +116,7 @@
       <p id="guest-status" role="status"></p>
     </section>
 
-    <section id="predictions-section" aria-labelledby="games-title">
+    <section data-site-sections="picks" id="predictions-section" aria-labelledby="games-title">
       <h2 id="games-title">Bora palpitar!</h2>
       <div class="prediction-update-links"><strong>Atualizar os nossos palpites</strong><button type="button" data-edit-prediction-round="37">Abrir 37ª rodada</button><button type="button" data-edit-prediction-round="38">Abrir 38ª rodada</button></div>
       <p id="prediction-save-detail" class="prediction-save-detail" role="status"></p>
@@ -163,12 +164,21 @@
       <p class="muted">Os palpites, convidados e campinhos ficam neste navegador. Exporte uma cópia para guardar ou levar a outro aparelho.</p>
     </section>
 
-    <section id="players-section" aria-labelledby="players-title"><h2 id="players-title">Outros jogos e jogadores</h2><p class="muted">Escolha o campeonato e a rodada na Central do Catimba. Aqui você consulta as escalações e os números de cada partida disponibilizados pela fonte.</p><div id="match-explorer"></div></section>
-    <section id="chronicles-section" aria-labelledby="chronicles-heading"><p class="board-kicker">A NOSSA RESENHA TAMBÉM VIRA TEXTO</p><h2 id="chronicles-heading">Crônicas da semana</h2><p>Crônica do Caminho e Crônica do Título. As datas e a periodicidade serão definidas por nós.</p><div id="chronicles-room" class="chronicles-room"></div></section>
-    <div id="pitch"></div>
+    <section data-site-sections="picks" id="chronicles-section" aria-labelledby="chronicles-heading"><p class="board-kicker">A NOSSA RESENHA TAMBÉM VIRA TEXTO</p><h2 id="chronicles-heading">Crônicas da semana</h2><p>Crônica do Caminho e Crônica do Título. As datas e a periodicidade serão definidas por nós.</p><div id="chronicles-room" class="chronicles-room"></div></section>
+    <section data-site-sections="news" class="news-section" id="noticias" aria-labelledby="news-title">
+      <p class="board-kicker">BRASIL, AMÉRICA DO SUL E MUNDO</p>
+      <h2 id="news-title">Notícias da semana</h2>
+      <p class="news-intro">Escolha o escudo do seu clube para ver três notícias recentes com fonte e imagem. Marque as notícias que quiser destacar na transmissão.</p>
+      <div id="news-room"></div>
+      <p class="news-sources"><a href="https://ge.globo.com/" target="_blank" rel="noopener noreferrer">Acompanhar o ge</a><a href="https://www.palmeiras.com.br/central-de-midia/noticias/" target="_blank" rel="noopener noreferrer">Notícias oficiais do Palmeiras</a></p>
+    </section>
+
+    <section data-site-sections="tv" id="live-tv-section" aria-labelledby="live-tv-heading"><p class="board-kicker">PLACARES, ESTATÍSTICAS E DOCUMENTOS OFICIAIS</p><h2 id="live-tv-heading">Placar para transmissão</h2><p>Escolha uma partida para exibir o placar e as estatísticas na live. Sem jogos na data, consulte a última rodada disponível. Abaixo, os borderôs podem ser consultados por clube e campeonato.</p><div id="live-tv-room"></div><h3>Borderôs dos jogos</h3><div id="borderos-room"></div></section>
+    <section data-site-sections="players" id="players-section" aria-labelledby="players-title"><h2 id="players-title">Outros jogos e jogadores</h2><p class="muted">Escolha o campeonato e a rodada na Central do Catimba. Aqui você consulta as escalações e os números de cada partida disponibilizados pela fonte.</p><div id="match-explorer"></div></section>
+    <div id="pitch" data-site-sections="pitches"></div>
 
 
-    <section aria-labelledby="how-title">
+    <section aria-labelledby="how-title" data-site-sections="picks">
       <h2 id="how-title">Como jogar no Catimba</h2>
       <ol>
         <li>Escolha o campeonato, a temporada e a rodada. A 38ª rodada já abre com os dez jogos.</li>
@@ -185,8 +195,8 @@
     </section>
   </main>
   <footer>AQUI TEM FUTEBOL, RESENHA E CATIMBA!</footer>
-  <a href="#central-navigation" class="central-return">↑ Campeonatos e menu</a>
-  <script type="module" src="app.js?v=20261130-tv"></script>
-  <script type="module" src="news.js?v=20261130-regioes"></script>
+  <a href="#site-sections-menu" class="central-return">Áreas e menu</a>
+  <script type="module" src="app.js?v=20261130-todas-series"></script>
+  <script type="module" src="news.js?v=20261130-todas-series"></script>
 </body>
 </html>

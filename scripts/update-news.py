@@ -19,15 +19,16 @@ import xml.etree.ElementTree as ET
 
 UTC = timezone.utc
 WINDOW_DAYS = 7
-MAX_ITEMS = 180
+MAX_ITEMS = 1800
 GENERAL_ITEMS = 60
+MIN_CLUB_ITEMS = 3
 CLUB_ITEMS = 6
-MAX_BYTES = 2_000_000
+MAX_BYTES = 4_000_000
 SOURCES = (
     {"id": "ge", "name": "ge", "url": "https://ge.globo.com/",
      "feed": "https://pox.globo.com/rss/ge/", "kind": "rss", "hosts": {"ge.globo.com"}},
     {"id": "palmeiras", "name": "Palmeiras Oficial", "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-     "feed": "https://www.palmeiras.com.br/wp-json/wp/v2/posts?per_page=60&orderby=date&order=desc&categories=3056&_embed=wp:featuredmedia&_fields=id,date_gmt,link,title,categories,featured_media,_links,_embedded",
+     "feed": "https://www.palmeiras.com.br/wp-json/wp/v2/posts?per_page=60&orderby=date&order=desc&categories=3056&_embed=wp:featuredmedia&_fields=id,date_gmt,link,title,excerpt,categories,featured_media,_links,_embedded",
      "kind": "wordpress", "hosts": {"palmeiras.com.br", "www.palmeiras.com.br"}},
 )
 SOURCE_BY_ID = {source["id"]: source for source in SOURCES}
@@ -46,7 +47,27 @@ CLUB_PATHS = {
     "vitoria": "ba/futebol/times/vitoria/", "bahia": "ba/futebol/times/bahia/",
     "chapecoense": "sc/futebol/times/chapecoense/",
 }
-CLUB_FEEDS = tuple({**SOURCE_BY_ID["ge"], "feed": "https://pox.globo.com/rss/ge/" + path,
+def load_club_catalog(path=None):
+    """Use only explicit publisher URLs in the reviewed shared club catalogue."""
+    path = path or Path(__file__).resolve().parents[1] / "club-catalog-data.json"
+    if not path.exists():
+        return []
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    rows = payload.get("clubs") if isinstance(payload, dict) else None
+    if not isinstance(rows, list) or len(rows) > 500:
+        raise ValueError("invalid club catalogue")
+    return [row for row in rows if isinstance(row, dict) and re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", str(row.get("id", "")))]
+
+
+CLUB_CATALOG = load_club_catalog()
+CLUB_IDS = tuple(dict.fromkeys([*CLUB_PATHS, *(row["id"] for row in CLUB_CATALOG)]))
+_catalog_feeds = {}
+for _row in CLUB_CATALOG:
+    _feed = _row.get("newsFeed") or _row.get("feedUrl")
+    if isinstance(_feed, str) and re.fullmatch(r"https://pox\.globo\.com/rss/ge/(?:[a-z0-9-]+/)*futebol/times/[a-z0-9-]+/", _feed):
+        _catalog_feeds[_row["id"]] = _feed
+        CLUB_PATHS[_row["id"]] = _feed.removeprefix("https://pox.globo.com/rss/ge/")
+CLUB_FEEDS = tuple({**SOURCE_BY_ID["ge"], "feed": _catalog_feeds.get(club_id, "https://pox.globo.com/rss/ge/" + path),
                     "clubId": club_id} for club_id, path in CLUB_PATHS.items())
 IMAGE_HOSTS = {"ge": {"s2-ge.glbimg.com"}, "palmeiras": {"www.palmeiras.com.br", "palmeiras.com.br"}}
 MEDIA = "{http://search.yahoo.com/mrss/}"
@@ -202,17 +223,18 @@ def wordpress_image(post, source):
 
 def club_ids(url, source, saved=None):
     """Membership is attributed by publisher feed/path, never a name substring."""
-    ids = {club_id for club_id, path in CLUB_PATHS.items() if "/times/" + path.split("/times/")[1] in url}
+    path_matches = {club_id for club_id, path in CLUB_PATHS.items() if urlsplit(url).path.startswith("/" + path)}
+    ids = path_matches if len(path_matches) == 1 else set()
     if source["id"] == "palmeiras":
         ids.add("palmeiras")
-    if source.get("clubId") in CLUB_PATHS:
+    if source.get("clubId") in CLUB_IDS:
         ids.add(source["clubId"])
     if isinstance(saved, list):
-        ids.update(club_id for club_id in saved if isinstance(club_id, str) and club_id in CLUB_PATHS)
+        ids.update(club_id for club_id in saved if isinstance(club_id, str) and club_id in CLUB_IDS)
     return sorted(ids)
 
 
-def item_from(title, url, published_at, source, now, *, image=None, credit=None, saved_clubs=None):
+def item_from(title, url, published_at, source, now, *, image=None, credit=None, saved_clubs=None, brief=None, author=None):
     title, url, date = clean_title(title), canonical_url(url, source), parse_date(published_at)
     if not title or not url or date is None:
         return None
@@ -225,7 +247,19 @@ def item_from(title, url, published_at, source, now, *, image=None, credit=None,
             "title": title, "url": url, "sourceId": source["id"], "sourceName": source["name"],
             "publishedAt": iso(date), "topic": topic, "region": region,
             "imageUrl": image, "imageCredit": image_credit(credit) if image else None,
-            "clubIds": club_ids(url, source, saved_clubs)}
+            "clubIds": club_ids(url, source, saved_clubs),
+            "sourceBrief": source_brief(brief), "author": image_credit(author)}
+
+
+def source_brief(value):
+    """A short attributed excerpt, never a stored article body."""
+    if not isinstance(value, str) or len(value) > 20_000:
+        return None
+    parser = PlainText()
+    parser.feed(value)
+    text = " ".join("".join(parser.parts).split())
+    text = "".join(character for character in text if character.isprintable())
+    return " ".join(text.split()[:25])[:500] or None
 
 
 def region_for(title, url, source):
@@ -257,7 +291,9 @@ def parse_source(data, source, now):
             if not isinstance(title, dict):
                 continue
             image, credit = wordpress_image(post, source)
-            item = item_from(title.get("rendered"), post.get("link"), post.get("date_gmt"), source, now, image=image, credit=credit)
+            excerpt = post.get("excerpt")
+            item = item_from(title.get("rendered"), post.get("link"), post.get("date_gmt"), source, now, image=image, credit=credit,
+                             brief=excerpt.get("rendered") if isinstance(excerpt, dict) else None)
             if item:
                 items.append(item)
         return items
@@ -273,7 +309,8 @@ def parse_source(data, source, now):
     items = []
     for entry in entries:
         image, credit = rss_image(entry, source)
-        item = item_from(entry.findtext("title"), entry.findtext("link"), entry.findtext("pubDate"), source, now, image=image, credit=credit)
+        item = item_from(entry.findtext("title"), entry.findtext("link"), entry.findtext("pubDate"), source, now, image=image, credit=credit,
+                         brief=entry.findtext("description"), author=entry.findtext("{http://purl.org/dc/elements/1.1/}creator") or entry.findtext("author"))
         if item:
             items.append(item)
     return items
@@ -282,7 +319,7 @@ def parse_source(data, source, now):
 def fetch_source(source):
     request = Request(source["feed"], headers={"User-Agent": "CatimbaNews/1.0 (+https://camjr1985.github.io/catimba/)",
                                             "Accept": "application/rss+xml, application/xml, application/json"})
-    with urlopen(request, timeout=20) as response:
+    with urlopen(request, timeout=8) as response:
         # Redirects must stay with the publisher, too.
         final = urlsplit(response.url)
         permitted = source["hosts"] | ({"pox.globo.com"} if source["id"] == "ge" else set())
@@ -295,12 +332,17 @@ def fetch_source(source):
 
 
 def select_items(items):
-    ordered = sorted(items, key=lambda item: (item["publishedAt"], item["id"]), reverse=True)
+    unique = {}
+    for item in items:
+        prior = unique.get(item["id"])
+        unique[item["id"]] = {**item, "clubIds": sorted(set(item.get("clubIds", [])) | set(prior.get("clubIds", []) if prior else []))}
+    ordered = sorted(unique.values(), key=lambda item: (item["publishedAt"], item["id"]), reverse=True)
     selected, selected_ids = [], set()
-    # Every available club keeps its own recent headlines even when the home
-    # feed is dominated by a final or one of the larger clubs.
-    for club_id in CLUB_PATHS:
-        for item in [item for item in ordered if club_id in item.get("clubIds", [])][:CLUB_ITEMS]:
+    # Reserve three stories for every covered club before assigning spare slots.
+    # A final or a larger club must not crowd out lower divisions or regions.
+    buckets = {club_id: [item for item in ordered if club_id in item.get("clubIds", [])][:CLUB_ITEMS] for club_id in CLUB_IDS}
+    for club_id in CLUB_IDS:
+        for item in buckets[club_id][:MIN_CLUB_ITEMS]:
             if item["id"] not in selected_ids:
                 selected.append(item)
                 selected_ids.add(item["id"])
@@ -312,6 +354,16 @@ def select_items(items):
     seen_general = {item["id"] for item in general_selected}
     general_selected.extend(item for item in general if item["id"] not in seen_general)
     selected.extend(general_selected[:GENERAL_ITEMS])
+    selected_ids.update(item["id"] for item in selected)
+    for position in range(MIN_CLUB_ITEMS, CLUB_ITEMS):
+        for club_id in CLUB_IDS:
+            if len(selected) >= MAX_ITEMS:
+                break
+            if len(buckets[club_id]) > position:
+                item = buckets[club_id][position]
+                if item["id"] not in selected_ids:
+                    selected.append(item)
+                    selected_ids.add(item["id"])
     return sorted(selected[:MAX_ITEMS], key=lambda item: (item["publishedAt"], item["id"]), reverse=True)
 
 
@@ -328,7 +380,7 @@ def collect(previous=None, fetcher=fetch_source, now=None, *, club_feeds=()):
         source = SOURCE_BY_ID.get(old.get("sourceId")) if isinstance(old.get("sourceId"), str) else None
         if source:
             valid = item_from(old.get("title"), old.get("url"), old.get("publishedAt"), source, now,
-                              image=old.get("imageUrl"), credit=old.get("imageCredit"), saved_clubs=old.get("clubIds"))
+                              image=old.get("imageUrl"), credit=old.get("imageCredit"), saved_clubs=old.get("clubIds"), brief=old.get("sourceBrief"), author=old.get("author"))
             if valid:
                 merged[valid["url"]] = valid
     statuses = []
@@ -349,9 +401,9 @@ def collect(previous=None, fetcher=fetch_source, now=None, *, club_feeds=()):
             status["error"] = "Não foi possível atualizar esta fonte. Últimas manchetes válidas preservadas."
         return source, status, fresh
     feeds = [*SOURCES, *club_feeds]
-    # Bounded parallel I/O keeps twenty club feeds within the scheduled job's
+    # Bounded parallel I/O keeps the catalogue's club feeds within the job's
     # time limit. The merge below stays deterministic in configured feed order.
-    with ThreadPoolExecutor(max_workers=6) as pool:
+    with ThreadPoolExecutor(max_workers=16) as pool:
         fetched = list(pool.map(ingest, feeds))
     feed_statuses = []
     for source, status, fresh in fetched:
@@ -388,7 +440,10 @@ def main():
     result = collect(previous, club_feeds=CLUB_FEEDS)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     temporary = args.output.with_suffix(args.output.suffix + ".tmp")
-    temporary.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    serialized = json.dumps(result, ensure_ascii=False, indent=2) + "\n"
+    if len(serialized.encode("utf-8")) > MAX_BYTES:
+        raise ValueError("news selection exceeds the shared payload limit")
+    temporary.write_text(serialized, encoding="utf-8")
     temporary.replace(args.output)
     print(f"Notícias: {len(result['items'])} manchetes válidas, {sum(bool(source['error']) for source in result['sources'])} fonte(s) indisponível(is).")
 

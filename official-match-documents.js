@@ -1,5 +1,6 @@
 import {canonicalTeamKey} from './match-results.js?v=20261130-brasil';
 import {resolveTeamUF} from './football-regions.js?v=20261130-regioes';
+import {fetchPublicMatchReports,findPublicMatchReport} from './public-match-reports.js?v=20261130-borderos';
 
 const REMOTE='https://raw.githubusercontent.com/camjr1985/catimba/codex/football-feed/official-borderos-data.json';
 const CACHE_KEY='catimba:official-match-documents:v1',TTL=60_000;
@@ -47,4 +48,10 @@ export async function fetchOfficialDocuments({force=false}={}){
     return cached?{...cached,stale:true}:{version:1,updatedAt:null,items:[],stale:false,available:false};
   }finally{inFlight=null;}})();inFlight=task;return task;
 }
-export async function fetchOfficialMatchDocument(fixture,options={}){const snapshot=await fetchOfficialDocuments(options),record=findOfficialMatchDocument(snapshot,fixture);return record?{...record,snapshotUpdatedAt:snapshot.updatedAt,stale:snapshot.stale||Date.now()-Date.parse(record.fetchedAt)>24*60*60*1000}:null;}
+export async function fetchOfficialMatchDocument(fixture,options={}){
+  const [snapshot,reports]=await Promise.all([fetchOfficialDocuments(options),fetchPublicMatchReports(options)]),record=findOfficialMatchDocument(snapshot,fixture),report=findPublicMatchReport(reports,fixture);
+  // A verified primary report supplies values when the CBF entry identifies only a document link.
+  const selected=report&&(!record||record.financialStatus==='document-link-only')?report:record;
+  if(!selected)return null;const metadata=selected===report?reports:snapshot;
+  return {...selected,snapshotUpdatedAt:metadata.updatedAt,stale:metadata.stale||Date.now()-Date.parse(selected.fetchedAt)>24*60*60*1000};
+}

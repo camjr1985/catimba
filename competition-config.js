@@ -1,5 +1,6 @@
-import {BRAZIL_FEDERATIONS} from './official-football-sources.js?v=20261130-brasil';
+import {BRAZIL_FEDERATIONS} from './official-football-sources.js?v=20261130-todas-series';
 import {STATE_REGIONS} from './football-regions.js?v=20261130-regioes';
+import {STATE_COMPETITION_SOURCES,STATE_COMPETITION_SOURCE_BY_ID} from './state-competition-sources.js?v=20261130-estaduais';
 
 const STATE_IDS={AC:'acreano',AL:'alagoano',AP:'amapaense',AM:'amazonense',BA:'baiano',CE:'cearense',DF:'brasiliense',ES:'capixaba',GO:'goiano',MA:'maranhense',MT:'mato-grossense',MS:'sul-mato-grossense',MG:'mineiro',PA:'paraense',PB:'paraibano',PR:'paranaense',PE:'pernambucano',PI:'piauiense',RJ:'carioca',RN:'potiguar',RS:'gaucho',RO:'rondoniense',RR:'roraimense',SC:'catarinense',SP:'paulista',SE:'sergipano',TO:'tocantinense'};
 // Only these four state feeds were confirmed in the publisher's competition selector and API.
@@ -13,8 +14,13 @@ const states=BRAZIL_FEDERATIONS.map(federation=>({
   id:STATE_IDS[federation.uf],label:federation.competitionLabel,region:'Brasil',seasonMode:'calendar',format:'cup',
   uf:federation.uf,brRegion:STATE_REGIONS[federation.uf],scope:'state',
   league:STATE_FEEDS[federation.uf]?.league||null,names:STATE_FEEDS[federation.uf]?.names||[],
-  officialUrl:federation.officialUrl,standingsUrl:federation.standingsUrl||federation.officialUrl,standingsBySeason:federation.standingsBySeason,sourceName:federation.name
+  officialUrl:federation.officialUrl,standingsUrl:federation.standingsUrl||federation.officialUrl,standingsBySeason:federation.standingsBySeason,sourceName:federation.name,
+  stateDivision:'Principal',stateTableUrl:STATE_COMPETITION_SOURCE_BY_ID[STATE_IDS[federation.uf]]?.sourceUrl
 })).sort((a,b)=>a.label.localeCompare(b.label,'pt-BR'));
+const lowerStates=STATE_COMPETITION_SOURCES.filter(row=>row.stateDivision!=='Principal').map(row=>{
+  const federation=BRAZIL_FEDERATIONS.find(value=>value.uf===row.uf);
+  return {id:row.id,label:row.label,region:'Brasil',seasonMode:'calendar',format:'cup',uf:row.uf,brRegion:STATE_REGIONS[row.uf],scope:'state',stateDivision:row.stateDivision,stateTableUrl:row.sourceUrl,league:null,names:[],officialUrl:federation.officialUrl,standingsUrl:federation.standingsUrl,sourceName:federation.name};
+});
 
 /** Confirmed identifiers only. A state without an API feed still links to its federation. */
 export const COMPETITIONS=Object.freeze([
@@ -25,6 +31,7 @@ export const COMPETITIONS=Object.freeze([
   {id:'brasileirao-d',label:'Brasileirão Série D',league:'bra.4',region:'Brasil',seasonMode:'calendar',names:['brazilianseried'],format:'mixed',finalDecidesTitle:true,scope:'national',division:'D'},
   {id:'copa-brasil',label:'Copa do Brasil',league:'bra.copa_do_brazil',region:'Brasil',seasonMode:'calendar',names:['copadobrasil','copadobrazil'],format:'cup',knockout:true,scope:'national'},
   ...states,
+  ...lowerStates,
   {id:'libertadores',label:'Libertadores',league:'conmebol.libertadores',region:'América do Sul',seasonMode:'calendar',names:['conmebollibertadores','copalibertadores'],format:'cup'},
   {id:'sul-americana',label:'Copa Sul-Americana',league:'conmebol.sudamericana',region:'América do Sul',seasonMode:'calendar',names:['conmebolsudamericana','copasudamericana'],format:'cup'},
   {id:'argentina',label:'Campeonato Argentino',league:'arg.1',region:'América do Sul',seasonMode:'calendar',names:['argentineprimeradivision','argentineliga profesionaldefutbol','argentineligaprofesionaldefutbol'],format:'cup'},

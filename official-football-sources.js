@@ -30,7 +30,7 @@ const rows=[
   ['SC','Santa Catarina','sul','Federação Catarinense de Futebol','https://fcf.com.br/','https://fcf.com.br/competicoes/profissionais/','Campeonato Catarinense']
 ];
 const editionLinks={
-  AM:{'2026':'https://www.fafamazonas.com.br/site/campeonato/campeonato-amazonense-serie-a-2026/2/'},
+  AM:{'2026':'https://www.fafamazonas.com.br/site/campeonato/campeonato-amazonense-serie-a-2026/4/'},
   PA:{'2026':'https://www.fpfpara.com.br/competicao/95'},
   AL:{'2026':'https://www.fafalagoas.com.br/tabela?ID=1633'},
   MA:{'2026':'https://futebolmaranhense.com.br/competicoes/tabela/1655'},

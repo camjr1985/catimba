@@ -1,4 +1,4 @@
-import { COMPETITION_BY_ID,seasonDateMatches } from './competition-config.js?v=20261130-brasil';
+import { COMPETITION_BY_ID,seasonDateMatches } from './competition-config.js?v=20261130-todas-series';
 const TTL=180_000,MAX_EVENTS=1000;
 const cache=new Map(),inFlight=new Map();
 const LABELS={

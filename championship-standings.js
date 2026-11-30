@@ -1,6 +1,7 @@
-import {COMPETITION_BY_ID,competitionSeasonLabel,seasonDateMatches} from './competition-config.js?v=20261130-brasil';
-import {createClubNewsButton} from './club-news-link.js?v=20261130-clubes';
-import {officialBrazilSeriesUrl} from './official-football-sources.js?v=20261130-brasil';
+import {COMPETITION_BY_ID,competitionSeasonLabel,seasonDateMatches} from './competition-config.js?v=20261130-todas-series';
+import {createClubNewsButton} from './club-news-link.js?v=20261130-todas-series';
+import {officialBrazilSeriesUrl} from './official-football-sources.js?v=20261130-todas-series';
+import {fetchStateStandings,fetchAvailableStateEditions,stateTableSource} from './state-championship-standings.js?v=20261130-todas-series';
 const CONFIG=COMPETITION_BY_ID;
 const UF_CODES=new Set(Object.values(CONFIG).map(config=>config.uf).filter(Boolean));
 const TTL=180_000,memory=new Map(),inFlight=new Map();
@@ -233,7 +234,12 @@ function validCache(value,competition,season,config){
 export async function fetchChampionshipStandings({competition,season,force=false}={}){
   season=String(season??'');const config=CONFIG[competition];
   if(!config||!/^20\d{2}$/.test(season))return {...base(competition,season,config),message:'Escolha um campeonato e uma temporada válidos.'};
-  if(!config.league)return {...base(competition,season,config),officialOnly:true,sourceName:config.sourceName||'Federação estadual',message:`A tabela de ${config.label} ${season} pode ser consultada na federação. A cópia interna ainda não está disponível; abra a fonte oficial abaixo.`};
+  let availableEditions=[];
+  if(config.scope==='state'){
+    const state=await fetchStateStandings({competition,season,force});if(state)return {...state,label:config.label};
+    availableEditions=(await fetchAvailableStateEditions({competition})).filter(edition=>edition.season!==season);
+  }
+  if(!config.league)return {...base(competition,season,config),availableEditions,officialOnly:true,sourceName:config.sourceName||'Federação estadual',message:availableEditions.length?`A edição ${season} não está nesta cópia. A fonte já publicou ${availableEditions.map(edition=>edition.seasonLabel).join(' e ')}; abra a edição disponível abaixo.`:`A tabela de ${config.label} ${season} pode ser consultada na federação. A cópia interna ainda não está disponível; abra a fonte oficial abaixo.`};
   const key=`catimba:championship-standings:v2:${config.league}:${season}`;
   let cached=memory.get(key);
   if(!cached){try{cached=JSON.parse(globalThis.localStorage?.getItem(key)||'null');}catch{}}
@@ -266,7 +272,7 @@ export async function fetchChampionshipStandings({competition,season,force=false
       return data;
     }catch{
       if(cached)return {...cached.data,stale:true,message:'Não foi possível atualizar a fonte agora. Exibindo a última cópia guardada deste campeonato e temporada.'};
-      return {...base(competition,season,config),message:`Não foi possível consultar uma tabela confirmada de ${config.label} ${season} agora. Tente atualizar ou confira a fonte.`};
+      return {...base(competition,season,config),availableEditions,message:availableEditions.length?`A edição ${season} não está nesta cópia. Há outra edição publicada, identificada abaixo.`:`Não foi possível consultar uma tabela confirmada de ${config.label} ${season} agora. Tente atualizar ou confira a fonte.`};
     }finally{clearTimeout(timer);}
   })();
   inFlight.set(key,task);try{return await task;}finally{inFlight.delete(key);}
@@ -276,12 +282,17 @@ export async function fetchChampionshipStandings({competition,season,force=false
 export function renderChampionshipStandings(container,data){
   const document=container.ownerDocument;
   const make=(tag,text,className)=>{const node=document.createElement(tag);if(text!==undefined)node.textContent=text;if(className)node.className=className;return node;};
-  const identify=(node,row)=>{node.dataset.teamId=String(row.teamId||'');node.dataset.teamName=row.teamName||'';if(UF_CODES.has(row.uf))node.dataset.teamUf=row.uf;if(row.teamProvider==='cbf')node.dataset.teamProvider='cbf';};
+  const identify=(node,row)=>{node.dataset.teamId=String(row.teamId||'');node.dataset.teamName=row.teamName||'';if(UF_CODES.has(row.uf))node.dataset.teamUf=row.uf;if(['cbf','ge'].includes(row.teamProvider))node.dataset.teamProvider=row.teamProvider;};
   const root=make('div',undefined,'generic-standings');
   const message=make('p',data?.message||'Aguardando a fonte.','muted');message.setAttribute('role','status');root.append(message);
-  if(data?.officialSnapshot&&Array.isArray(data.phases)){
-    const details=make('details'),summary=make('summary','Fases e confrontos na fonte oficial'),list=make('ul');details.append(summary);
-    for(const phase of data.phases){const url=cbfSource(phase.sourceUrl,data.competition,data.season);if(!url)continue;const item=make('li'),link=make('a',`${phase.name} · ${phase.kind==='knockout'?'confrontos eliminatórios':'fase com classificação'}`);link.href=url;link.target='_blank';link.rel='noopener noreferrer';item.append(link);list.append(item);}
+  if(CONFIG[data?.competition]?.scope==='state'&&Array.isArray(data?.availableEditions))for(const edition of data.availableEditions.slice(0,3)){
+    if(!/^20\d{2}$/.test(edition?.season)||edition.season===data.season||!plain(edition.editionName)||!plain(edition.seasonLabel))continue;
+    const button=make('button',`Ver edição ${edition.seasonLabel} disponível`);button.type='button';button.dataset.competition=data.competition;button.dataset.season=edition.season;
+    button.addEventListener('click',()=>document.dispatchEvent(new CustomEvent('catimba:competition',{detail:{competition:data.competition,season:edition.season}})));root.append(button);
+  }
+  if((data?.officialSnapshot||data?.stateSnapshot)&&Array.isArray(data.phases)){
+    const details=make('details'),summary=make('summary',data.stateSnapshot?'Fases e confrontos na fonte':'Fases e confrontos na fonte oficial'),list=make('ul');details.append(summary);
+    for(const phase of data.phases){const url=data.stateSnapshot?stateTableSource(phase.sourceUrl,data.competition):cbfSource(phase.sourceUrl,data.competition,data.season);if(!url)continue;const item=make('li'),link=make('a',`${phase.name} · ${phase.kind==='knockout'?'confrontos eliminatórios':'fase com classificação'}`);link.href=url;link.target='_blank';link.rel='noopener noreferrer';item.append(link);list.append(item);}
     details.append(list);root.append(details);
   }
   const honours=data?.honours?.length?data.honours:data?.champion?[data.champion]:[];
@@ -295,7 +306,7 @@ export function renderChampionshipStandings(container,data){
   if(data?.finalClassification?.length){
     const table=make('table'),head=make('thead'),headers=make('tr');table.append(make('caption',`${data.label} ${data.seasonLabel||data.season} · classificação da final`));
     for(const label of ['Pos.','Time','Fase','Classificação']){const th=make('th',label);th.scope='col';headers.append(th);}head.append(headers);table.append(head);
-    const body=make('tbody');for(const row of data.finalClassification){const tr=make('tr');identify(tr,row);for(const value of [row.rank,`${row.rank===1?'🏆 ':''}${row.teamName}`,row.stage,row.qualification])tr.append(make('td',String(value)));const button=createClubNewsButton(document,row.teamName);if(button){tr.children[1].replaceChildren(button);if(row.rank===1)tr.children[1].append(make('span','🏆'));}body.append(tr);}table.append(body);
+    const body=make('tbody');for(const row of data.finalClassification){const tr=make('tr');identify(tr,row);for(const value of [row.rank,`${row.rank===1?'🏆 ':''}${row.teamName}`,row.stage,row.qualification])tr.append(make('td',String(value)));const button=createClubNewsButton(document,row.teamName,{provider:row.teamProvider||'espn',teamId:row.teamId,uf:row.uf});if(button){tr.children[1].replaceChildren(button);if(row.rank===1)tr.children[1].append(make('span','🏆'));}body.append(tr);}table.append(body);
     const scroll=make('div',undefined,'table-scroll');scroll.append(table);root.append(scroll);
   }
   const groupRows=[];
@@ -316,18 +327,24 @@ export function renderChampionshipStandings(container,data){
       const tr=make('tr'),destination=row.qualification?(row.qualified||data.completed?'':'Zona: ')+row.qualification:'—';
       identify(tr,row);
       for(const value of [row.rank,`${data.champion?.teamId===row.teamId?'🏆 ':''}${row.teamName}`,row.points,row.played,row.wins,row.draws,row.losses,row.goalsFor,row.goalsAgainst,row.goalDifference,destination])tr.append(make('td',value===null||value===undefined?'—':String(value)));
-      const button=createClubNewsButton(document,row.teamName);if(button){tr.children[1].replaceChildren(button);if(data.champion?.teamId===row.teamId)tr.children[1].append(make('span','🏆'));}
+      const button=createClubNewsButton(document,row.teamName,{provider:row.teamProvider||'espn',teamId:row.teamId,uf:row.uf});if(button){tr.children[1].replaceChildren(button);if(data.champion?.teamId===row.teamId)tr.children[1].append(make('span','🏆'));}
       groupRows.push({node:tr,row});body.append(tr);
     }
     table.append(body);scroll.append(table);root.append(scroll);
   }
   if(data?.tables?.some(group=>group.rows.some(row=>row.qualification)))root.append(make('p','Classificados e destinos seguem as indicações da fonte. Nas competições em andamento, as zonas de classificação podem mudar.','muted'));
+  if(data?.stateSnapshot&&data.matches?.length){
+    const details=make('details'),summary=make('summary','Confrontos publicados por fase'),list=make('ul');details.append(summary);
+    for(const match of data.matches){const score=match.state==='PAST'&&match.homeScore!==null&&match.awayScore!==null?`${match.homeScore} × ${match.awayScore}`:'×';list.append(make('li',`${match.phase} · ${match.date.split('-').reverse().join('/')} · ${match.home} ${score} ${match.away}`));}
+    details.append(list);root.append(details);
+  }
   if(data?.fetchedAt&&Number.isFinite(Date.parse(data.fetchedAt))){const date=new Intl.DateTimeFormat('pt-BR',{timeZone:'Europe/Lisbon',dateStyle:'short',timeStyle:'short'}).format(new Date(data.fetchedAt));root.append(make('p',`${data.stale?'Cópia consultada':'Última consulta'}: ${date} (Lisboa).`,'muted'));}
   try{
     const url=new URL(data?.sourceUrl);
-    const config=CONFIG[data?.competition],official=config&&!config.league&&url.href===source(config,data.season),cbf=data.officialSnapshot===true&&cbfSource(url.href,data.competition,data.season);
-    if((url.protocol==='https:'&&url.hostname==='www.espn.com.br')||(official&&['https:','http:'].includes(url.protocol))||cbf){
-      const link=make('a',cbf?'Consultar classificação oficial na CBF':official?`Consultar tabela oficial · ${config.sourceName||'federação estadual'}`:data?.kind==='knockout'?'Conferir confrontos e resultados na ESPN':'Conferir classificação na ESPN');link.href=url.href;link.target='_blank';link.rel='noopener noreferrer';root.append(link);
+    const config=CONFIG[data?.competition],official=config&&!config.league&&url.href===source(config,data.season),cbf=data.officialSnapshot===true&&cbfSource(url.href,data.competition,data.season),state=data.stateSnapshot===true&&stateTableSource(url.href,data.competition);
+    if((url.protocol==='https:'&&url.hostname==='www.espn.com.br')||(official&&['https:','http:'].includes(url.protocol))||cbf||state){
+      const link=make('a',state?'Conferir tabela e edição no ge':cbf?'Consultar classificação oficial na CBF':official?`Consultar tabela oficial · ${config.sourceName||'federação estadual'}`:data?.kind==='knockout'?'Conferir confrontos e resultados na ESPN':'Conferir classificação na ESPN');link.href=url.href;link.target='_blank';link.rel='noopener noreferrer';root.append(link);
+      if(state&&config?.officialUrl){const federation=new URL(config.officialUrl);if(federation.protocol==='https:'&&!federation.username&&!federation.password&&!federation.port){const officialLink=make('a',`Consultar federação · ${config.sourceName}`);officialLink.href=federation.href;officialLink.target='_blank';officialLink.rel='noopener noreferrer';root.append(make('p'));root.append(officialLink);}}
     }
   }catch{}
   container.replaceChildren(root);return root;
