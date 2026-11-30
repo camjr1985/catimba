@@ -1,0 +1,187 @@
+name: CUX · Chrome Android em emulador remoto
+
+on:
+  push:
+    branches: ['codex/cux-android-*']
+
+permissions:
+  contents: read
+
+jobs:
+  android-emulator-smoke:
+    name: Android 35 x86_64 · Chrome do SDK oficial · não é aparelho físico
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      CUX_ANDROID: '1'
+      CUX_ANDROID_SERIAL: emulator-5554
+      CUX_ARTIFACTS_DIR: ${{ github.workspace }}/cux-android-artifacts
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: qa-harness
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Validar fonte AFTER exata e criar evidência inicial
+        id: target
+        run: |
+          node <<'NODE'
+          const fs=require('node:fs'),path=require('node:path'),os=require('node:os');
+          const dir=process.env.CUX_ARTIFACTS_DIR,target=require('./qa-harness/qa/target.json');
+          fs.mkdirSync(dir,{recursive:true});
+          const initial={version:1,status:'unavailable',stage:'target-validation',sourceRef:target.sourceRef,harnessRef:process.env.GITHUB_SHA,phase:target.phase,
+            environment:{kind:'Android SDK emulator; not physical Android',os:os.platform(),release:os.release(),arch:os.arch(),node:process.version},
+            cases:[],pending:['Physical Android','WhatsApp/Instagram in-app browsers','Actual mobile network and field RUM']};
+          fs.writeFileSync(path.join(dir,'android-smoke-result.json'),JSON.stringify(initial,null,2));
+          fs.writeFileSync(path.join(dir,'target.json'),JSON.stringify({...target,harnessRef:process.env.GITHUB_SHA},null,2));
+          if(process.env.GITHUB_ACTIONS!=='true'||process.env.RUNNER_OS!=='Linux'||process.env.RUNNER_ARCH!=='X64'||process.platform!=='linux'||process.arch!=='x64'||process.env.CUX_ANDROID!=='1')throw Error('Requires explicitly selected isolated Linux/X64 Android runner.');
+          if(!process.env.GITHUB_REF.startsWith('refs/heads/codex/cux-android-'))throw Error('Only the dedicated Android QA push branch is authorized.');
+          if(target.phase!=='after'||!/^[a-f0-9]{40}$/.test(target.sourceRef)||target.playwrightVersion!=='1.65.1')throw Error('Requires exact AFTER SHA and Playwright 1.65.1.');
+          fs.appendFileSync(process.env.GITHUB_OUTPUT,`source_ref=${target.sourceRef}\n`);
+          fs.appendFileSync(process.env.GITHUB_ENV,`CUX_SOURCE_REF=${target.sourceRef}\nCUX_PHASE=after\nCATIMBA_SOURCE_DIR=${process.env.GITHUB_WORKSPACE}/app-source\n`);
+          NODE
+      - uses: actions/checkout@v7
+        id: source
+        with:
+          ref: ${{ steps.target.outputs.source_ref }}
+          path: app-source
+          persist-credentials: false
+      - name: Preparar SDK oficial e executar smoke apenas no runner descartável
+        timeout-minutes: 13
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          STAGE=runner-preflight
+          EMULATOR_PID=''
+          export PATH="$ANDROID_HOME/platform-tools:$PATH"
+          export PLAYWRIGHT_BROWSERS_PATH="$RUNNER_TEMP/cux-android-no-desktop-browsers"
+          ADB="${ANDROID_HOME}/platform-tools/adb"
+          write_setup() {
+            CUX_SETUP_STATUS="$1" CUX_SETUP_EXIT="$2" CUX_SETUP_STAGE="$STAGE" node <<'NODE'
+          const fs=require('node:fs'),path=require('node:path');
+          const value={status:process.env.CUX_SETUP_STATUS,stage:process.env.CUX_SETUP_STAGE,exitCode:Number(process.env.CUX_SETUP_EXIT),recordedAt:new Date().toISOString(),
+            sourceRef:process.env.CUX_SOURCE_REF,image:'system-images;android-35;google_apis;x86_64',kind:'disposable Android SDK emulator; never physical Android'};
+          fs.writeFileSync(path.join(process.env.CUX_ARTIFACTS_DIR,'setup-result.json'),JSON.stringify(value,null,2));
+          NODE
+          }
+          cleanup() {
+            local code=$?
+            trap - EXIT
+            write_setup "$([ "$code" -eq 0 ] && echo completed || echo unavailable)" "$code" || true
+            if [ -n "$EMULATOR_PID" ]; then
+              timeout 8 "$ADB" -s "$CUX_ANDROID_SERIAL" exec-out screencap -p > "$CUX_ARTIFACTS_DIR/emulator-final.png" 2> "$CUX_ARTIFACTS_DIR/emulator-screenshot.log" || true
+              timeout 8 "$ADB" -s "$CUX_ANDROID_SERIAL" emu kill >> "$CUX_ARTIFACTS_DIR/emulator-cleanup.log" 2>&1 || true
+              kill "$EMULATOR_PID" 2>/dev/null || true
+            fi
+            exit "$code"
+          }
+          trap cleanup EXIT
+          write_setup preparing 0
+          cat /etc/os-release > "$CUX_ARTIFACTS_DIR/runner-os.txt"
+          uname -a > "$CUX_ARTIFACTS_DIR/runner-kernel.txt"
+          test "$GITHUB_ACTIONS" = true
+          test "$RUNNER_OS" = Linux
+          test "$RUNNER_ARCH" = X64
+          test "$CUX_ANDROID" = 1
+          ls -l /dev/kvm > "$CUX_ARTIFACTS_DIR/kvm-device.txt" 2>&1 || true
+          test -c /dev/kvm
+          test -r /dev/kvm
+          test -w /dev/kvm
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          AVDMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager"
+          test -x "$SDKMANAGER"
+          test -x "$AVDMANAGER"
+          export ANDROID_USER_HOME="$RUNNER_TEMP/cux-android-user"
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/cux-android-avds"
+          export NODE_PATH="$RUNNER_TEMP/cux-android-tools/node_modules"
+          mkdir -p "$ANDROID_USER_HOME" "$ANDROID_AVD_HOME"
+          IMAGE='system-images;android-35;google_apis;x86_64'
+          INSTALL_DEADLINE=$((SECONDS + 360))
+          install_remaining() {
+            local remaining=$((INSTALL_DEADLINE - SECONDS))
+            test "$remaining" -gt 0
+            timeout "$remaining" "$@"
+          }
+          STAGE=official-sdk-install
+          write_setup preparing 0
+          install_remaining "$SDKMANAGER" --list --channel=0 > "$CUX_ARTIFACTS_DIR/sdk-available.txt" 2>&1
+          rg -F "$IMAGE" "$CUX_ARTIFACTS_DIR/sdk-available.txt"
+          install_remaining "$SDKMANAGER" --licenses < <(yes) > "$CUX_ARTIFACTS_DIR/sdk-licenses.log" 2>&1
+          install_remaining "$SDKMANAGER" --install "platform-tools" "emulator" "$IMAGE" --channel=0 > "$CUX_ARTIFACTS_DIR/sdk-install.log" 2>&1
+          install_remaining npm install --prefix "$RUNNER_TEMP/cux-android-tools" --no-audit --no-fund --save-exact @playwright/test@1.65.1 > "$CUX_ARTIFACTS_DIR/playwright-install.log" 2>&1
+          cp "$RUNNER_TEMP/cux-android-tools/package-lock.json" "$CUX_ARTIFACTS_DIR/tools-package-lock.json"
+          timeout 20 "$SDKMANAGER" --list_installed > "$CUX_ARTIFACTS_DIR/sdk-installed.txt" 2>&1
+          cp "$ANDROID_HOME/system-images/android-35/google_apis/x86_64/source.properties" "$CUX_ARTIFACTS_DIR/system-image-source.properties"
+          cp "$ANDROID_HOME/emulator/source.properties" "$CUX_ARTIFACTS_DIR/emulator-source.properties"
+          "$ANDROID_HOME/emulator/emulator" -version > "$CUX_ARTIFACTS_DIR/emulator-version.txt" 2>&1
+          "$ADB" version > "$CUX_ARTIFACTS_DIR/adb-version.txt"
+          STAGE=kvm-acceleration
+          write_setup preparing 0
+          timeout 15 "$ANDROID_HOME/emulator/emulator" -accel-check > "$CUX_ARTIFACTS_DIR/emulator-accel-check.txt" 2>&1
+          STAGE=avd-create
+          printf 'no\n' | timeout 20 "$AVDMANAGER" create avd -n cux-api35 -k "$IMAGE" -d pixel_5 > "$CUX_ARTIFACTS_DIR/avd-create.log" 2>&1
+          cp "$ANDROID_AVD_HOME/cux-api35.avd/config.ini" "$CUX_ARTIFACTS_DIR/avd-config.ini"
+          STAGE=emulator-boot
+          write_setup preparing 0
+          "$ANDROID_HOME/emulator/emulator" @cux-api35 -port 5554 -accel on -gpu software -no-window -no-audio -no-snapshot -wipe-data -no-boot-anim > "$CUX_ARTIFACTS_DIR/emulator.log" 2>&1 &
+          EMULATOR_PID=$!
+          export ADB
+          timeout 180 bash -c '
+            "$ADB" -s "$CUX_ANDROID_SERIAL" wait-for-device
+            until [ "$("$ADB" -s "$CUX_ANDROID_SERIAL" shell getprop sys.boot_completed | tr -d "\r")" = 1 ]; do sleep 2; done
+          ' > "$CUX_ARTIFACTS_DIR/emulator-boot.log" 2>&1
+          "$ADB" devices -l > "$CUX_ARTIFACTS_DIR/adb-devices.txt"
+          "$ADB" -s "$CUX_ANDROID_SERIAL" shell getprop > "$CUX_ARTIFACTS_DIR/android-properties.txt"
+          STAGE=installed-chrome
+          write_setup preparing 0
+          "$ADB" -s "$CUX_ANDROID_SERIAL" shell pm path com.android.chrome > "$CUX_ARTIFACTS_DIR/chrome-path.txt"
+          rg '^package:' "$CUX_ARTIFACTS_DIR/chrome-path.txt"
+          "$ADB" -s "$CUX_ANDROID_SERIAL" shell dumpsys package com.android.chrome > "$CUX_ARTIFACTS_DIR/chrome-package.txt"
+          node <<'NODE'
+          const fs=require('node:fs'),path=require('node:path');
+          const value=fs.readFileSync(path.join(process.env.CUX_ARTIFACTS_DIR,'chrome-package.txt'),'utf8').match(/^\s*versionName=(\S+)/m)?.[1];
+          const major=Number.parseInt(value,10);
+          if(!value||!Number.isInteger(major)||major<105)throw Error('No preinstalled Chrome >=105. No APK will be downloaded.');
+          fs.writeFileSync(path.join(process.env.CUX_ARTIFACTS_DIR,'chrome-version.txt'),value+'\n');
+          NODE
+          # Official Chrome supports command-line flags for the debug app in Android test environments.
+          # This changes only the disposable emulator; failure remains unavailable, with no APK/UI fallback.
+          STAGE=chrome-command-line-support
+          write_setup preparing 0
+          "$ADB" -s "$CUX_ANDROID_SERIAL" shell am set-debug-app --persistent com.android.chrome > "$CUX_ARTIFACTS_DIR/chrome-debug-app.log" 2>&1
+          "$ADB" -s "$CUX_ANDROID_SERIAL" shell svc power stayon true > "$CUX_ARTIFACTS_DIR/android-awake.log" 2>&1
+          "$ADB" -s "$CUX_ANDROID_SERIAL" shell input keyevent KEYCODE_WAKEUP >> "$CUX_ARTIFACTS_DIR/android-awake.log" 2>&1
+          "$ADB" -s "$CUX_ANDROID_SERIAL" reverse tcp:8765 tcp:8765 > "$CUX_ARTIFACTS_DIR/adb-reverse.log" 2>&1
+          STAGE=smoke
+          write_setup ready 0
+          timeout 180 node qa-harness/qa/android-smoke.cjs 2>&1 | tee "$CUX_ARTIFACTS_DIR/android-smoke.log"
+      - name: Completar diagnóstico e resumo mesmo quando Android estiver indisponível
+        if: always()
+        run: |
+          node <<'NODE'
+          const fs=require('node:fs'),path=require('node:path'),dir=process.env.CUX_ARTIFACTS_DIR;
+          fs.mkdirSync(dir,{recursive:true});
+          const file=path.join(dir,'android-smoke-result.json'),setupFile=path.join(dir,'setup-result.json');
+          let result=fs.existsSync(file)?JSON.parse(fs.readFileSync(file,'utf8')):{version:1,status:'unavailable',cases:[],stage:'workflow-setup'};
+          if(fs.existsSync(setupFile))result.setup=JSON.parse(fs.readFileSync(setupFile,'utf8'));
+          if(!result.finishedAt){result.status='unavailable';result.error='Android smoke did not finish; see setup stage, exit code and logs.';result.finishedAt=new Date().toISOString();}
+          fs.writeFileSync(file,JSON.stringify(result,null,2));
+          if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,`## Android SDK emulator / Chrome\n\n**${result.status}** · ${(result.cases||[]).filter(c=>c.status==='passed').length}/${(result.cases||[]).length} smoke scenarios.\n\nExact source: \`${result.sourceRef||'unavailable'}\`\n\nAndroid 35 x86_64 emulator; this is not physical Android, WhatsApp or Instagram. Missing KVM/Chrome/command-line support is unavailable, never a pass.\n`);
+          NODE
+      - name: Confirmar checkout da fonte intacto
+        if: ${{ always() && steps.source.outcome == 'success' }}
+        run: |
+          test "$(git -C app-source rev-parse HEAD)" = "$CUX_SOURCE_REF"
+          git -C app-source diff --exit-code
+          test -z "$(git -C app-source status --porcelain --untracked-files=all)"
+      - name: Guardar versões, JSON, logs e PNG do emulador remoto
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: cux-android-emulator-${{ github.run_id }}-${{ github.run_attempt }}
+          path: cux-android-artifacts/
+          if-no-files-found: error
+          retention-days: 30
