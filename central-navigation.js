@@ -14,13 +14,13 @@ export function mountCentralNavigation({container,filters,sections={},onNavigate
   const heading=make('h2','central-navigation__heading','Central do Catimba');
   heading.id=`central-navigation-title-${++centralNavigationSequence}`;
   root.setAttribute('role','region');root.setAttribute('aria-labelledby',heading.id);
-  const introduction=make('p','central-navigation__intro','Escolha o campeonato e navegue entre tabela, palpites e campinhos.');
+  const introduction=make('p','central-navigation__intro','O Brasileirão vem primeiro. Escolha também as principais ligas e copas do mundo, ou acompanhe as notícias da semana.');
   const selection=make('p','central-navigation__selection');selection.setAttribute('aria-live','polite');
   const filterArea=make('div','central-navigation__filters');
   if(filters)filterArea.append(filters);
   const nav=make('nav','central-navigation__links');nav.setAttribute('aria-label','Navegar no Catimba');
   const buttons=new Map();
-  for(const [key,label] of [['table','Tabela'],['predictions','Palpites'],['players','Jogos e jogadores'],['pitches','Campinhos'],['images','Imagens'],['final','Final encerrada']]){
+  for(const [key,label] of [['table','Tabelas do mundo'],['news','Notícias'],['predictions','Palpites'],['players','Jogos e jogadores'],['pitches','Campinhos'],['images','Imagens'],['final','Final encerrada']]){
     const button=make('button','central-navigation__link',label);button.type='button';button.dataset.section=key;
     button.addEventListener('click',()=>{
       setActive(key);

@@ -1,0 +1,624 @@
+{
+  "version": 1,
+  "updatedAt": "2026-11-30T09:52:04Z",
+  "windowDays": 7,
+  "maxItems": 60,
+  "sources": [
+    {
+      "id": "ge",
+      "name": "ge",
+      "url": "https://ge.globo.com/",
+      "lastSuccessAt": "2026-11-30T09:52:04Z",
+      "error": null
+    },
+    {
+      "id": "palmeiras",
+      "name": "Palmeiras Oficial",
+      "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
+      "lastSuccessAt": "2026-11-30T09:52:04Z",
+      "error": null
+    }
+  ],
+  "items": [
+    {
+      "id": "389d5af40841348e99f6",
+      "title": "Lutador vira \"zumbi\" após soco e cai desacordado; veja vídeo",
+      "url": "https://ge.globo.com/boxe/noticia/2026/11/30/lutador-vira-zumbi-apos-soco-e-cai-desacordado-veja-video.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-11-30T09:35:16Z",
+      "topic": "esportes",
+      "region": "mundo"
+    },
+    {
+      "id": "762567ef579e0f8a4446",
+      "title": "Brasileiro defende Monaco após decidir quebra de jejum com gol: \"Trabalho estava sendo bem feito\"",
+      "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/11/30/brasileiro-defende-monaco-apos-decidir-quebra-de-jejum-com-gol-trabalho-estava-sendo-bem-feito.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-11-30T09:25:43Z",
+      "topic": "futebol",
+      "region": "mundo"
+    },
+    {
+      "id": "14768744383e7287a4cc",
+      "title": "Os \"Santos\" do Palmeiras: Carlos Miguel comemora título da Libertadores com Marcos",
+      "url": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/11/30/os-santos-do-palmeiras-carlos-miguel-comemora-titulo-da-libertadores-com-marcos.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-11-30T09:00:01Z",
+      "topic": "palmeiras",
+      "region": "america-do-sul"
+    },
+    {
+      "id": "101fef06ec79b0c49b36",
+      "title": "GP do Catar confirma Verstappen e Ferrari como vice-campeões da F1 em 2026",
+      "url": "https://ge.globo.com/motor/formula-1/noticia/2026/11/30/gp-do-catar-confirma-verstappen-e-ferrari-como-vice-campeoes-da-f1-em-2026.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-11-30T09:00:01Z",
+      "topic": "esportes",
+      "region": "mundo"
+    },
+    {
+      "id": "9fe97eec96663a66cd91",
+      "title": "Vasco arranca no Brasileirão com Pedro Emanuel e tem números de G-6 no returno",
+      "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/11/30/vasco-arranca-no-brasileirao-com-pedro-emanuel-e-tem-numeros-de-g-6-no-returno.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-11-30T09:00:00Z",
+      "topic": "futebol",
+      "region": "brasil"
+    },
+    {
+      "id": "0321f672bcf12ed9c280",
+      "title": "Análise: em \"amistoso de luxo\", testes de Jardim dão mostras para o Flamengo versão 2027",
+      "url": "https://ge.globo.com/futebol/times/flamengo/noticia/2026/11/30/analise-em-amistoso-de-luxo-testes-de-jardim-dao-mostras-para-o-flamengo-versao-2027.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-11-30T07:02:54Z",
+      "topic": "futebol",
+      "region": "brasil"
+    },
+    {
+      "id": "f2a2ad990d51a47ed6d8",
+      "title": "Viralizou: 500 vezes Neymar, golaço contra, Tite hostilizado e Leila baila até o chão com tetra do Palmeiras",
+      "url": "https://ge.globo.com/pe/futebol/noticia/2026/11/30/viralizou-500-vezes-neymar-golaco-contra-tite-hostilizado-e-leila-baila-ate-o-chao-com-tetra-do-palmeiras.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-11-30T07:00:01Z",
+      "topic": "palmeiras",
+      "region": "brasil"
+    },
+    {
+      "id": "c05e9882b0fa3a0e4db3",
+      "title": "Análise: alívio por permanência e despedidas ofuscam derrota do Vitória para o Santos",
+      "url": "https://ge.globo.com/ba/futebol/times/vitoria/noticia/2026/11/30/analise-alivio-por-permanencia-e-despedidas-ofuscam-derrota-do-vitoria-para-o-santos.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-11-30T07:00:01Z",
+      "topic": "futebol",
+      "region": "brasil"
+    },
+    {
+      "id": "3faeef24722e65ae6b7c",
+      "title": "Atlético-GO não comprará Gustavo Coutinho, e atacante deve voltar ao Sport em 2027",
+      "url": "https://ge.globo.com/pe/futebol/noticia/2026/11/30/atletico-go-nao-comprara-gustavo-coutinho-e-atacante-deve-voltar-ao-sport-em-2027.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-11-30T07:00:01Z",
+      "topic": "futebol",
+      "region": "brasil"
+    },
+    {
+      "id": "38e535bf67f4006ab594",
+      "title": "Análise: Corinthians tem início avassalador, evolui com Seedorf e encaminha salvação",
+      "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/11/30/analise-corinthians-tem-inicio-avassalador-evolui-com-seedorf-e-encaminha-salvacao.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-11-30T07:00:01Z",
+      "topic": "futebol",
+      "region": "brasil"
+    },
+    {
+      "id": "fed4b3ea9d3d5c9f7be1",
+      "title": "Coritiba convence em jogão contra o Flamengo e se despede da torcida em grande estilo; análise",
+      "url": "https://ge.globo.com/pr/futebol/times/coritiba/noticia/2026/11/30/coritiba-convence-em-jogao-contra-o-flamengo-e-se-despede-da-torcida-em-grande-estilo-analise.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-11-30T07:00:00Z",
+      "topic": "futebol",
+      "region": "brasil"
+    },
+    {
+      "id": "fa99826bf618875a3b05",
+      "title": "Análise: Mirassol faz jogo do ano, cumpre dever de casa e encaminha permanência na elite",
+      "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/mirassol/noticia/2026/11/30/analise-mirassol-faz-jogo-do-ano-cumpre-dever-de-casa-e-encaminha-permanencia-na-elite.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-11-30T07:00:00Z",
+      "topic": "futebol",
+      "region": "brasil"
+    },
+    {
+      "id": "e84eec0c386cd3d68c1a",
+      "title": "Análise: Athletico é apático e deixa decisão pela Libertadores para última rodada",
+      "url": "https://ge.globo.com/pr/futebol/times/athletico-pr/noticia/2026/11/30/analise-athletico-e-apatico-e-deixa-decisao-pela-libertadores-para-ultima-rodada.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-11-30T07:00:00Z",
+      "topic": "futebol",
+      "region": "america-do-sul"
+    },
+    {
+      "id": "e40de8eb3e41eb1294b9",
+      "title": "Fluminense adiará férias do elenco depois do fim do Brasileirão; entenda",
+      "url": "https://ge.globo.com/futebol/times/fluminense/noticia/2026/11/30/fluminense-adiara-ferias-do-elenco-depois-do-fim-do-brasileirao-entenda.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-11-30T07:00:00Z",
+      "topic": "futebol",
+      "region": "brasil"
+    },
+    {
+      "id": "c9ce1083561b3dd5b2a9",
+      "title": "Como fica a corrida presidencial do São Paulo com a vitória da oposição na eleição do Conselho",
+      "url": "https://ge.globo.com/futebol/times/sao-paulo/noticia/2026/11/30/como-fica-a-corrida-presidencial-do-sao-paulo-com-a-vitoria-da-oposicao-na-eleicao-do-conselho.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-11-30T07:00:00Z",
+      "topic": "futebol",
+      "region": "brasil"
+    },
+    {
+      "id": "9f32faba2f101d09edbd",
+      "title": "Treze investidores de seis países: saiba quem é quem na SAF do Santa Cruz",
+      "url": "https://ge.globo.com/pe/futebol/times/santa-cruz/noticia/2026/11/30/treze-investidores-de-seis-paises-saiba-quem-e-quem-na-saf-do-santa-cruz.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-11-30T07:00:00Z",
+      "topic": "futebol",
+      "region": "brasil"
+    },
+    {
+      "id": "8ac708b18f0a61fbc708",
+      "title": "Clube de SP adota segundo mascote e mantém diabinho que já foi alvo de polêmicas",
+      "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/america-sp/noticia/2026/11/30/clube-de-sp-adota-segundo-mascote-e-mantem-diabinho-que-ja-foi-alvo-de-polemicas.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-11-30T07:00:00Z",
+      "topic": "futebol",
+      "region": "brasil"
+    },
+    {
+      "id": "67dfbb030e3a745a75c9",
+      "title": "Veja chances do Bahia por vaga direta na fase de grupos da Libertadores",
+      "url": "https://ge.globo.com/ba/futebol/times/bahia/noticia/2026/11/30/veja-chances-do-bahia-por-vaga-direta-na-fase-de-grupos-da-libertadores.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-11-30T07:00:00Z",
+      "topic": "futebol",
+      "region": "america-do-sul"
+    },
+    {
+      "id": "31ad5a334724f8c013b6",
+      "title": "Vice-presidente do Náutico acusa oposição de atrapalhar gestão após divisão de aporte da Ticketmaster",
+      "url": "https://ge.globo.com/pe/futebol/times/nautico/noticia/2026/11/30/vice-presidente-do-nautico-acusa-oposicao-de-atrapalhar-gestao-apos-divisao-de-aporte-da-ticketmaster.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-11-30T07:00:00Z",
+      "topic": "futebol",
+      "region": "brasil"
+    },
+    {
+      "id": "2b486a3b89d6d6f8e4e1",
+      "title": "Bastidores do título do Palmeiras têm funk, charutos e recado para a taça: \"Esperamos tanto por ti\"",
+      "url": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/11/30/bastidores-do-titulo-do-palmeiras-tem-funk-charutos-e-recado-para-a-taca-esperamos-tanto-por-ti.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-11-30T07:00:00Z",
+      "topic": "palmeiras",
+      "region": "brasil"
+    },
+    {
+      "id": "21f018902e709947067b",
+      "title": "Análise: Santos mantém dificuldade para finalizar e depende de Neymar e da bola parada",
+      "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/11/30/analise-santos-mantem-dificuldade-para-finalizar-e-depende-de-neymar-e-da-bola-parada.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-11-30T07:00:00Z",
+      "topic": "futebol",
+      "region": "brasil"
+    },
+    {
+      "id": "17d2c4bda1b947d78e61",
+      "title": "Dioran é novamente decisivo, e Treze abre vantagem na briga pelo título da Copa Paraíba 2026",
+      "url": "https://ge.globo.com/pb/futebol/times/treze/noticia/2026/11/30/dioran-e-novamente-decisivo-e-treze-abre-vantagem-na-briga-pelo-titulo-da-copa-paraiba-2026.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-11-30T07:00:00Z",
+      "topic": "futebol",
+      "region": "brasil"
+    },
+    {
+      "id": "0ada24245f7e2661dfc9",
+      "title": "Operação Santos: Botafogo antecipa viagem para São Paulo e blinda elenco antes de decisão",
+      "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/11/30/operacao-santos-botafogo-antecipa-viagem-para-sao-paulo-e-blinda-elenco-antes-de-decisao.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-11-30T07:00:00Z",
+      "topic": "futebol",
+      "region": "brasil"
+    },
+    {
+      "id": "c1dfefe42956c4c8af49",
+      "title": "Títulos? Artur Jorge relaciona metas de 2027 ao planejamento do Cruzeiro",
+      "url": "https://ge.globo.com/futebol/times/cruzeiro/noticia/2026/11/30/titulos-artur-jorge-relaciona-metas-de-2027-ao-planejamento-do-cruzeiro.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-11-30T06:00:01Z",
+      "topic": "futebol",
+      "region": "brasil"
+    },
+    {
+      "id": "af0fd49d2debcaebfc44",
+      "title": "Análise: Atlético-MG chega ao 10º jogo sem vencer e coloca o planejamento de 2027 em risco",
+      "url": "https://ge.globo.com/futebol/times/atletico-mg/noticia/2026/11/30/analise-atletico-mg-chega-ao-10o-jogo-sem-vencer-e-coloca-o-planejamento-de-2027-em-risco.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-11-30T06:00:01Z",
+      "topic": "futebol",
+      "region": "brasil"
+    },
+    {
+      "id": "aa2053cb1aacdff9e3ec",
+      "title": "Análise: Pedro Emanuel supera desfalques e mantém o Vasco vivo na briga pela Libertadores",
+      "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/11/30/analise-pedro-emanuel-supera-desfalques-e-mantem-o-vasco-vivo-na-briga-pela-libertadores.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-11-30T06:00:01Z",
+      "topic": "futebol",
+      "region": "america-do-sul"
+    },
+    {
+      "id": "9ce1351f8910d1ef2469",
+      "title": "Quarterback dos Browns leva pancada, desmaia e sai de campo de maca; veja vídeo",
+      "url": "https://ge.globo.com/futebol-americano/nfl/noticia/2026/11/30/quarterback-dos-browns-leva-pancada-desmaia-e-sai-de-campo-de-maca-veja-video.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-11-30T04:49:13Z",
+      "topic": "esportes",
+      "region": "mundo"
+    },
+    {
+      "id": "01872af2d2e95bbb9046",
+      "title": "Flamengo vive clima de despedida com Leonardo Jardim e já mapeia opções no mercado",
+      "url": "https://ge.globo.com/futebol/times/flamengo/noticia/2026/11/30/flamengo-vive-clima-de-despedida-com-jardim-e-ja-mapeia-opcoes-no-mercado.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-11-30T04:33:22Z",
+      "topic": "futebol",
+      "region": "brasil"
+    },
+    {
+      "id": "8a222e47c2fb646a5e40",
+      "title": "Análise: Inter resiste à pressão, vence, sobrevive e parte em busca do milagre no Mineirão",
+      "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/11/30/analise-inter-resiste-a-pressao-vence-sobrevive-e-parte-em-busca-do-milagre-no-mineirao.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-11-30T04:30:18Z",
+      "topic": "futebol",
+      "region": "brasil"
+    },
+    {
+      "id": "433669e136c95672a039",
+      "title": "Análise: Grêmio perde para o Corinthians em 17 minutos, e jogo poderia ter acabado mais cedo",
+      "url": "https://ge.globo.com/rs/futebol/times/gremio/noticia/2026/11/30/analise-gremio-perde-para-o-corinthians-em-17-minutos-e-jogo-poderia-ter-acabado-mais-cedo.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-11-30T04:30:15Z",
+      "topic": "futebol",
+      "region": "brasil"
+    },
+    {
+      "id": "9ce9ea1dcf0d44f867bb",
+      "title": "Gui Santos decide no estouro do relógio, e Warriors vencem Clippers na NBA",
+      "url": "https://ge.globo.com/basquete/nba/noticia/2026/11/30/gui-santos-decide-no-estouro-do-relogio-e-warriors-vencem-clippers-na-nba.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-11-30T04:21:10Z",
+      "topic": "esportes",
+      "region": "mundo"
+    },
+    {
+      "id": "4af0d993e151d84e7432",
+      "title": "Manchester City reclama da arbitragem no empate com o Arsenal e diz que cobrará explicações",
+      "url": "https://ge.globo.com/futebol/futebol-internacional/futebol-ingles/noticia/2026/11/30/manchester-city-reclama-da-arbitragem-no-empate-com-o-arsenal-e-diz-que-cobrara-explicacoes.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-11-30T04:00:01Z",
+      "topic": "futebol",
+      "region": "mundo"
+    },
+    {
+      "id": "3bba8339f821c3a43285",
+      "title": "O voo do tetra: as imagens exclusivas da viagem do Palmeiras depois do tetra da Libertadores",
+      "url": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/11/30/o-voo-do-tetra-as-imagens-exclusivas-da-viagem-do-palmeiras-depois-do-tetra-da-libertadores.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-11-30T03:11:57Z",
+      "topic": "palmeiras",
+      "region": "america-do-sul"
+    },
+    {
+      "id": "be8b34255a63ca8105c5",
+      "title": "Santos passa a ter 69% de chance de disputar a Libertadores em 2027",
+      "url": "https://ge.globo.com/gato-mestre/noticia/2026/11/30/santos-passa-a-ter-69percent-de-chance-de-disputar-a-libertadores-em-2027.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-11-30T03:01:22Z",
+      "topic": "esportes",
+      "region": "america-do-sul"
+    },
+    {
+      "id": "fc353db80e37d4d01f2b",
+      "title": "Corinthians x Sorocaba: onde assistir ao vivo e horário do jogo de ida da final do Paulista de futsal",
+      "url": "https://ge.globo.com/sp/tem-esporte/futsal/noticia/2026/11/30/corinthians-x-sorocaba-onde-assistir-ao-vivo-e-horario-do-jogo-de-ida-da-final-do-paulista-de-futsal.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-11-30T03:01:00Z",
+      "topic": "esportes",
+      "region": "brasil"
+    },
+    {
+      "id": "39bb5975167f97374012",
+      "title": "Raphinha supera Ronaldinho e entra no top 4 de artilheiros brasileiros do Barcelona; veja lista",
+      "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/11/30/raphinha-supera-ronaldinho-e-entra-no-top-4-de-artilheiros-brasileiros-do-barcelona-veja-lista.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-11-30T03:00:02Z",
+      "topic": "futebol",
+      "region": "mundo"
+    },
+    {
+      "id": "dbb1f4a1a3ff887d8afc",
+      "title": "Técnico do Inter comete gafe após vitória: \"Estrutura do Grêmio é espetacular\"",
+      "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/11/29/tecnico-do-inter-comete-gafe-apos-vitoria-estrutura-do-gremio-espetacular.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-11-30T02:56:33Z",
+      "topic": "futebol",
+      "region": "brasil"
+    },
+    {
+      "id": "0bb2e33f9bee88adcb30",
+      "title": "Jogadores do Inter rezam no gramado após vitória que mantém time vivo no Brasileirão",
+      "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/11/29/jogadores-do-inter-rezam-no-gramado-apos-vitoria-que-mantem-time-vivo-no-brasileirao.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-11-30T02:19:44Z",
+      "topic": "futebol",
+      "region": "brasil"
+    },
+    {
+      "id": "bbe46d51d76ff8c9a4fc",
+      "title": "Memphis se diz envergonhado e cobra diretoria do Corinthians: \"Precisam pedir desculpa\"",
+      "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/11/29/memphis-se-diz-envergonhado-e-cobra-diretoria-do-corinthians-precisam-pedir-desculpa.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-11-30T02:08:07Z",
+      "topic": "futebol",
+      "region": "brasil"
+    },
+    {
+      "id": "b9bc369ff1e60a4a64e2",
+      "title": "Domínguez cita \"copo cheio\" de trabalho no Atlético-MG em meio à crise e protestos",
+      "url": "https://ge.globo.com/futebol/times/atletico-mg/noticia/2026/11/29/dominguez-cita-copo-cheio-de-trabalho-no-atletico-mg-em-meio-a-crise-e-protestos.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-11-30T02:02:44Z",
+      "topic": "futebol",
+      "region": "brasil"
+    },
+    {
+      "id": "136c7956f6f7ac37f8a6",
+      "title": "Expulsão contra o Corinthians pode fazer Grêmio ser rebaixado por cartões; entenda",
+      "url": "https://ge.globo.com/rs/futebol/times/gremio/noticia/2026/11/29/expulsao-contra-o-corinthians-pode-fazer-gremio-ser-rebaixado-por-cartoes-entenda.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-11-30T01:40:07Z",
+      "topic": "futebol",
+      "region": "brasil"
+    },
+    {
+      "id": "15375ee5ad9ff8fe182b",
+      "title": "Pedro Emanuel exalta dedicação do Vasco e comenta briga por possível G-8: \"Merecemos\"",
+      "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/11/29/pedro-emanuel-analisa-a-vitoria-do-vasco-sobre-o-atletico-mg.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-11-30T01:35:50Z",
+      "topic": "futebol",
+      "region": "brasil"
+    },
+    {
+      "id": "37f1ff7921b6503b102f",
+      "title": "Seleção feminina da Argentina supera Alemanha e consegue primeira vitória sobre uma campeã mundial",
+      "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/11/29/selecao-feminina-da-argentina-supera-alemanha-e-consegue-primeira-vitoria-sobre-uma-campea-mundial.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-11-30T01:17:39Z",
+      "topic": "futebol",
+      "region": "america-do-sul"
+    },
+    {
+      "id": "158c2cb0e0013338fc32",
+      "title": "Brasil x Moçambique pelo Mundial Sub-17: onde assistir ao vivo, horário e escalações",
+      "url": "https://ge.globo.com/pr/futebol/noticia/2026/11/29/brasil-x-mocambique-pelo-mundial-sub-17-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-11-30T01:04:54Z",
+      "topic": "futebol",
+      "region": "mundo"
+    },
+    {
+      "id": "a37bcbf779bca3694508",
+      "title": "NFL: Commanders vencem Cardinals fora de casa e emplacam terceira vitória seguida",
+      "url": "https://ge.globo.com/futebol-americano/nfl/noticia/2026/11/29/nfl-commanders-vencem-cardinals-fora-de-casa-e-emplacam-terceira-vitoria-seguida.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-11-30T00:57:42Z",
+      "topic": "esportes",
+      "region": "mundo"
+    },
+    {
+      "id": "bf1fd964ad14d9969651",
+      "title": "Sóbis valoriza vitória do Internacional: \"É hora de ter caráter\"",
+      "url": "https://ge.globo.com/sportv/programas/fechamento-sportv/noticia/2026/11/29/sobis-valoriza-vitoria-do-internacional-e-hora-de-ter-carater.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-11-30T00:41:58Z",
+      "topic": "esportes",
+      "region": "mundo"
+    },
+    {
+      "id": "b12684ff102cc818b03a",
+      "title": "Veja do que o Atlético-MG precisa para se classificar à Libertadores 2027",
+      "url": "https://ge.globo.com/futebol/times/atletico-mg/noticia/2026/11/29/atletico-mg-amplia-ma-fase-se-complica-por-vaga-na-libertadores-e-torcida-protesta.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-11-30T00:27:27Z",
+      "topic": "futebol",
+      "region": "america-do-sul"
+    },
+    {
+      "id": "39823d5c5df060629345",
+      "title": "Veja do que o Vasco precisa para se classificar à Libertadores 2027",
+      "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/11/29/veja-do-que-o-vasco-precisa-para-se-classificar-a-libertadores-2027.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-11-30T00:27:04Z",
+      "topic": "futebol",
+      "region": "america-do-sul"
+    },
+    {
+      "id": "280ad32b969e09adfaea",
+      "title": "Sertanejo Henrique comemora título do Palmeiras no gramado e brinca: \"Nasci em Palmeirópolis, não tinha como ser diferente\"",
+      "url": "https://ge.globo.com/to/futebol/noticia/2026/11/29/sertanejo-henrique-comemora-titulo-do-palmeiras-no-gramado-e-brinca-nasci-em-palmeiropolis-nao-tinha-como-ser-diferente.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-11-30T00:14:24Z",
+      "topic": "palmeiras",
+      "region": "brasil"
+    },
+    {
+      "id": "86c211b92f037d92f6ad",
+      "title": "Wembanyama faz 6º jogo de 40 pontos na temporada e lidera vitória dos Spurs sobre Celtics",
+      "url": "https://ge.globo.com/basquete/nba/noticia/2026/11/29/wembanyama-faz-6o-jogo-de-40-pontos-na-temporada-e-lidera-vitoria-dos-spurs-sobre-celtics.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-11-30T00:02:55Z",
+      "topic": "esportes",
+      "region": "mundo"
+    },
+    {
+      "id": "c6a61dfedc82882522c6",
+      "title": "Auxiliar do Vitória aponta falhas nas bolas paradas e mantém foco na Sul-Americana: \"Vamos buscar\"",
+      "url": "https://ge.globo.com/ba/futebol/times/vitoria/noticia/2026/11/29/auxiliar-do-vitoria-aponta-falhas-nas-bolas-paradas-e-mantem-foco-na-sul-americana-vamos-buscar.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-11-29T22:49:23Z",
+      "topic": "futebol",
+      "region": "america-do-sul"
+    },
+    {
+      "id": "f18b685b7b7057f6cca2",
+      "title": "Bortoleto celebra ponto com 10º lugar no Catar: “É uma vitória para a gente”",
+      "url": "https://ge.globo.com/motor/formula-1/noticia/2026/11/29/bortoleto-celebra-ponto-com-10o-lugar-no-catar-e-uma-vitoria-para-a-gente.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-11-29T22:27:41Z",
+      "topic": "esportes",
+      "region": "mundo"
+    },
+    {
+      "id": "884350c716e4a89e0b29",
+      "title": "Salvo pelo VAR nos acréscimos, Monaco derrota Lyon e volta a vencer no Campeonato Francês",
+      "url": "https://ge.globo.com/futebol/futebol-internacional/futebol-frances/noticia/2026/11/29/salvo-pelo-var-nos-acrescimos-monaco-derrota-lyon-e-volta-a-vencer-no-campeonato-frances.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-11-29T22:00:04Z",
+      "topic": "futebol",
+      "region": "mundo"
+    },
+    {
+      "id": "97c0104f33981bf2ff1d",
+      "title": "Itália vence a Espanha e conquista o título da Copa Davis pelo quarto ano consecutivo",
+      "url": "https://ge.globo.com/tenis/noticia/2026/11/29/italia-vence-a-espanha-e-conquista-o-tetracampeonato-da-copa-davis.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-11-29T21:59:51Z",
+      "topic": "esportes",
+      "region": "mundo"
+    },
+    {
+      "id": "3193b7433634c691e6ec",
+      "title": "Palmeiras recebe Flamengo pela terceira rodada da Copinha F",
+      "url": "https://palmeiras.com.br/noticias/palmeiras-recebe-flamengo-pela-terceira-rodada-da-copinha-f/",
+      "sourceId": "palmeiras",
+      "sourceName": "Palmeiras Oficial",
+      "publishedAt": "2026-11-29T19:28:15Z",
+      "topic": "palmeiras",
+      "region": "brasil"
+    },
+    {
+      "id": "b18c17c86e3c1dfcd954",
+      "title": "Verdão goleia Red Bull Bragantino como visitante no jogo de ida da final do Paulista Sub-17",
+      "url": "https://palmeiras.com.br/noticias/verdao-goleia-red-bull-bragantino-como-visitante-no-jogo-de-ida-da-final-do-paulista-sub-17/",
+      "sourceId": "palmeiras",
+      "sourceName": "Palmeiras Oficial",
+      "publishedAt": "2026-11-29T15:47:51Z",
+      "topic": "palmeiras",
+      "region": "brasil"
+    },
+    {
+      "id": "96447c9b406df8142f5c",
+      "title": "Ingressos para jogo contra Coritiba no Nubank Parque; haverá setores com visibilidade parcial",
+      "url": "https://palmeiras.com.br/noticias/ingressos-para-jogo-contra-coritiba-no-nubank-parque-havera-setores-com-visibilidade-parcial/",
+      "sourceId": "palmeiras",
+      "sourceName": "Palmeiras Oficial",
+      "publishedAt": "2026-11-29T13:06:03Z",
+      "topic": "palmeiras",
+      "region": "brasil"
+    },
+    {
+      "id": "204a2b939b3c6cd99b10",
+      "title": "Em vantagem, Palmeiras encara Corinthians na grande final do Paulista Sub-20",
+      "url": "https://palmeiras.com.br/noticias/em-vantagem-palmeiras-encara-corinthians-na-grande-final-do-paulista-sub-20/",
+      "sourceId": "palmeiras",
+      "sourceName": "Palmeiras Oficial",
+      "publishedAt": "2026-11-29T01:16:44Z",
+      "topic": "palmeiras",
+      "region": "brasil"
+    },
+    {
+      "id": "9f30750c6ab0ef2660ae",
+      "title": "Com gol de Sosa, Palmeiras vence Estudiantes em Montevidéu e conquista tetra da Libertadores",
+      "url": "https://palmeiras.com.br/noticias/com-gol-de-sosa-palmeiras-vence-estudiantes-em-montevideu-e-conquista-tetra-da-libertadores/",
+      "sourceId": "palmeiras",
+      "sourceName": "Palmeiras Oficial",
+      "publishedAt": "2026-11-28T22:46:23Z",
+      "topic": "palmeiras",
+      "region": "brasil"
+    },
+    {
+      "id": "470e036fd24e814ec5ef",
+      "title": "Palmeiras empata com Vasco pela segunda rodada da Copinha F",
+      "url": "https://palmeiras.com.br/noticias/palmeiras-empata-com-vasco-pela-segunda-rodada-da-copinha-f/",
+      "sourceId": "palmeiras",
+      "sourceName": "Palmeiras Oficial",
+      "publishedAt": "2026-11-28T00:22:55Z",
+      "topic": "palmeiras",
+      "region": "brasil"
+    }
+  ]
+}

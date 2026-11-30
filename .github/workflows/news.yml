@@ -1,0 +1,77 @@
+name: Atualizar notícias do Catimba
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: catimba-news-feed
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Conferir o coletor
+        run: python scripts/test_update_news.py
+      - name: Recuperar últimas notícias válidas
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const fs = require('node:fs');
+            try {
+              const {data} = await github.rest.repos.getContent({...context.repo, path:'news-data.json', ref:'codex/news-feed'});
+              if (data.type !== 'file' || data.size > 2000000 || data.encoding !== 'base64') throw new Error('Formato inválido.');
+              const text = Buffer.from(data.content, 'base64').toString('utf8');
+              if (JSON.parse(text).version !== 1) throw new Error('Versão inválida.');
+              fs.writeFileSync('news-data.json', text);
+            } catch (error) {
+              if (error.status !== 404) throw error;
+              core.info('Primeira coleta: usando a seleção inicial do site.');
+            }
+      - name: Coletar manchetes dos últimos sete dias
+        run: python scripts/update-news.py
+      - name: Publicar somente os dados na branch de notícias
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const fs = require('node:fs');
+            const branch = 'codex/news-feed', path = 'news-data.json';
+            const text = fs.readFileSync(path, 'utf8');
+            const news = JSON.parse(text);
+            if (news.version !== 1 || !Array.isArray(news.items) || news.items.length > 60) throw new Error('Seleção inválida.');
+            try {
+              await github.rest.git.getRef({...context.repo, ref:`heads/${branch}`});
+            } catch (error) {
+              if (error.status !== 404) throw error;
+              await github.rest.git.createRef({...context.repo, ref:`refs/heads/${branch}`, sha:context.sha});
+            }
+            let sha;
+            try {
+              const {data} = await github.rest.repos.getContent({...context.repo, path, ref:branch});
+              if (data.type !== 'file' || data.encoding !== 'base64') throw new Error('Arquivo remoto inválido.');
+              if (Buffer.from(data.content, 'base64').toString('utf8') === text) {
+                core.info('Seleção já publicada.');
+                return;
+              }
+              sha = data.sha;
+            } catch (error) {
+              if (error.status !== 404) throw error;
+            }
+            await github.rest.repos.createOrUpdateFileContents({...context.repo, branch, path, sha,
+              message:'Atualizar manchetes públicas da semana', content:Buffer.from(text, 'utf8').toString('base64')});
+            core.info(`${news.items.length} manchetes publicadas na branch de notícias.`);

@@ -1,0 +1,242 @@
+#!/usr/bin/env python3
+"""Collect public sports headlines and links. No article bodies are retained."""
+from __future__ import annotations
+
+import argparse
+from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
+import hashlib
+import html
+from html.parser import HTMLParser
+import json
+from pathlib import Path
+import re
+from urllib.error import HTTPError
+from urllib.parse import urlsplit, urlunsplit
+from urllib.request import Request, urlopen
+import xml.etree.ElementTree as ET
+
+UTC = timezone.utc
+WINDOW_DAYS = 7
+MAX_ITEMS = 60
+MAX_BYTES = 2_000_000
+SOURCES = (
+    {"id": "ge", "name": "ge", "url": "https://ge.globo.com/",
+     "feed": "https://pox.globo.com/rss/ge/", "kind": "rss", "hosts": {"ge.globo.com"}},
+    {"id": "palmeiras", "name": "Palmeiras Oficial", "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
+     "feed": "https://www.palmeiras.com.br/wp-json/wp/v2/posts?per_page=60&orderby=date&order=desc&categories=3056&_fields=id,date_gmt,link,title,categories",
+     "kind": "wordpress", "hosts": {"palmeiras.com.br", "www.palmeiras.com.br"}},
+)
+SOURCE_BY_ID = {source["id"]: source for source in SOURCES}
+
+
+class PlainText(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.parts = []
+
+    def handle_data(self, value):
+        self.parts.append(value)
+
+
+def clean_title(value):
+    if not isinstance(value, str) or len(value) > 4000:
+        return ""
+    parser = PlainText()
+    parser.feed(value)
+    title = " ".join("".join(parser.parts).split())
+    title = "".join(character for character in title if character.isprintable())
+    return title if 8 <= len(title) <= 300 else ""
+
+
+def iso(value):
+    return value.astimezone(UTC).isoformat(timespec="seconds").replace("+00:00", "Z")
+
+
+def parse_date(value):
+    if not isinstance(value, str) or len(value) > 100:
+        return None
+    try:
+        date = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        try:
+            date = parsedate_to_datetime(value)
+        except (ValueError, TypeError, OverflowError):
+            return None
+    if date.tzinfo is None:
+        date = date.replace(tzinfo=UTC)
+    return date.astimezone(UTC)
+
+
+def canonical_url(value, source):
+    if not isinstance(value, str) or len(value) > 2000 or any(ord(char) < 32 for char in value):
+        return None
+    try:
+        url = urlsplit(html.unescape(value.strip()))
+        if (url.scheme != "https" or url.username or url.password or url.port
+                or url.hostname not in source["hosts"] or not url.path.startswith("/")):
+            return None
+    except ValueError:
+        return None
+    if source["id"] == "ge" and ("/noticia/" not in url.path or not url.path.endswith(".ghtml")):
+        return None
+    if source["id"] == "palmeiras" and not re.fullmatch(r"/noticias/[^?#]+", url.path):
+        return None
+    host = "palmeiras.com.br" if source["id"] == "palmeiras" else "ge.globo.com"
+    return urlunsplit(("https", host, url.path, "", ""))
+
+
+def item_from(title, url, published_at, source, now):
+    title, url, date = clean_title(title), canonical_url(url, source), parse_date(published_at)
+    if not title or not url or date is None:
+        return None
+    if date < now - timedelta(days=WINDOW_DAYS) or date > now + timedelta(minutes=5):
+        return None
+    topic = "palmeiras" if source["id"] == "palmeiras" or re.search(r"\bpalmeiras\b", title, re.I) or "/times/palmeiras/" in url else "futebol" if "/futebol/" in url else "esportes"
+    region = region_for(title, url, source)
+    return {"id": hashlib.sha256(url.encode("utf-8")).hexdigest()[:20],
+            "title": title, "url": url, "sourceId": source["id"], "sourceName": source["name"],
+            "publishedAt": iso(date), "topic": topic, "region": region}
+
+
+def region_for(title, url, source):
+    """An automatic editorial grouping, not a claimed fact about event location."""
+    text = (url + " " + title).lower()
+    if source["id"] == "palmeiras":
+        return "brasil"
+    if re.search(r"libertadores|sul-americana|conmebol|argent(in|ina)|uruguai|paraguai|colombia|colômbia|equador|bolivia|bolívia|venezuela|\bchile\b|\bperu\b", text):
+        return "america-do-sul"
+    if re.search(r"futebol-internacional|formula-1|formula1|/nba/|/nfl/|liga-dos-campeoes|champions|premier-league|mundial|copa-do-mundo|olimpiadas|olímp|/tenis/", text):
+        return "mundo"
+    if re.search(r"/futebol/times/|brasileir|brasil|copa-do-brasil|paulista|carioca|superliga|/nbb/", text):
+        return "brasil"
+    if re.search(r"ge\.globo\.com/(ac|al|am|ap|ba|ce|df|es|go|ma|mg|ms|mt|pa|pb|pe|pi|pr|rj|rn|ro|rr|rs|sc|se|sp|to)/", url):
+        return "brasil"
+    return "mundo"
+
+
+def parse_source(data, source, now):
+    if source["kind"] == "wordpress":
+        posts = json.loads(data)
+        if not isinstance(posts, list) or len(posts) > 100:
+            raise ValueError("invalid posts")
+        items = []
+        for post in posts:
+            if not isinstance(post, dict) or 3056 not in (post.get("categories") or []):
+                continue
+            title = post.get("title")
+            if not isinstance(title, dict):
+                continue
+            item = item_from(title.get("rendered"), post.get("link"), post.get("date_gmt"), source, now)
+            if item:
+                items.append(item)
+        return items
+    if b"<!DOCTYPE" in data.upper() or b"<!ENTITY" in data.upper():
+        raise ValueError("unsupported XML declaration")
+    root = ET.fromstring(data)
+    channel = root.find("channel")
+    if root.tag != "rss" or channel is None:
+        raise ValueError("invalid RSS")
+    entries = channel.findall("item")
+    if len(entries) > 1000:
+        raise ValueError("too many entries")
+    items = []
+    for entry in entries:
+        item = item_from(entry.findtext("title"), entry.findtext("link"), entry.findtext("pubDate"), source, now)
+        if item:
+            items.append(item)
+    return items
+
+
+def fetch_source(source):
+    request = Request(source["feed"], headers={"User-Agent": "CatimbaNews/1.0 (+https://camjr1985.github.io/catimba/)",
+                                            "Accept": "application/rss+xml, application/xml, application/json"})
+    with urlopen(request, timeout=20) as response:
+        # Redirects must stay with the publisher, too.
+        final = urlsplit(response.url)
+        permitted = source["hosts"] | ({"pox.globo.com"} if source["id"] == "ge" else set())
+        if final.scheme != "https" or final.hostname not in permitted:
+            raise ValueError("unexpected redirect")
+        data = response.read(MAX_BYTES + 1)
+        if len(data) > MAX_BYTES:
+            raise ValueError("large response")
+        return data
+
+
+def select_items(items):
+    ordered = sorted(items, key=lambda item: (item["publishedAt"], item["id"]), reverse=True)
+    filtered, counts = [], {"ge": 0, "palmeiras": 0}
+    for item in ordered:
+        if item["topic"] == "palmeiras":
+            if counts[item["sourceId"]] >= 6:
+                continue
+            counts[item["sourceId"]] += 1
+        filtered.append(item)
+    selected = [item for item in filtered if item["topic"] == "palmeiras"]
+    selected_ids = {item["id"] for item in selected}
+    # Reserve room for each regional grouping when the source supplies it.
+    for region, limit in (("brasil", 24), ("america-do-sul", 12), ("mundo", 24)):
+        remaining = max(0, limit - sum(item["region"] == region for item in selected))
+        for item in [entry for entry in filtered if entry["region"] == region and entry["id"] not in selected_ids][:remaining]:
+            selected.append(item)
+            selected_ids.add(item["id"])
+    selected.extend(item for item in filtered if item["id"] not in selected_ids)
+    return sorted(selected[:MAX_ITEMS], key=lambda item: (item["publishedAt"], item["id"]), reverse=True)
+
+
+def collect(previous=None, fetcher=fetch_source, now=None):
+    now = (now or datetime.now(UTC)).astimezone(UTC)
+    previous = previous if isinstance(previous, dict) and previous.get("version") == 1 else {}
+    source_rows = previous.get("sources") if isinstance(previous.get("sources"), list) else []
+    old_sources = {source.get("id"): source for source in source_rows if isinstance(source, dict) and isinstance(source.get("id"), str)}
+    merged = {}
+    old_items = previous.get("items") if isinstance(previous.get("items"), list) else []
+    for old in old_items:
+        if not isinstance(old, dict):
+            continue
+        source = SOURCE_BY_ID.get(old.get("sourceId")) if isinstance(old.get("sourceId"), str) else None
+        if source:
+            valid = item_from(old.get("title"), old.get("url"), old.get("publishedAt"), source, now)
+            if valid:
+                merged[valid["url"]] = valid
+    statuses = []
+    for source in SOURCES:
+        last = parse_date(old_sources.get(source["id"], {}).get("lastSuccessAt"))
+        status = {key: source[key] for key in ("id", "name", "url")}
+        status.update(lastSuccessAt=iso(last) if last and last <= now + timedelta(minutes=5) else None, error=None)
+        try:
+            data = fetcher(source)
+            if not isinstance(data, bytes) or len(data) > MAX_BYTES:
+                raise ValueError("invalid response")
+            for item in parse_source(data, source, now):
+                merged[item["url"]] = item
+            status["lastSuccessAt"] = iso(now)
+        except HTTPError as error:
+            status["error"] = f"Fonte indisponível (HTTP {error.code}). Últimas manchetes válidas preservadas."
+        except Exception:
+            status["error"] = "Não foi possível atualizar esta fonte. Últimas manchetes válidas preservadas."
+        statuses.append(status)
+    return {"version": 1, "updatedAt": iso(now), "windowDays": WINDOW_DAYS, "maxItems": MAX_ITEMS,
+            "sources": statuses, "items": select_items(list(merged.values()))}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=Path(__file__).resolve().parents[1] / "news-data.json")
+    args = parser.parse_args()
+    previous = None
+    if args.output.exists() and args.output.stat().st_size <= MAX_BYTES:
+        try:
+            previous = json.loads(args.output.read_text(encoding="utf-8"))
+        except (ValueError, OSError):
+            pass
+    result = collect(previous)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    temporary = args.output.with_suffix(args.output.suffix + ".tmp")
+    temporary.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    temporary.replace(args.output)
+    print(f"Notícias: {len(result['items'])} manchetes válidas, {sum(bool(source['error']) for source in result['sources'])} fonte(s) indisponível(is).")
+
+
+if __name__ == "__main__":
+    main()
