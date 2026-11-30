@@ -1,0 +1,142 @@
+{
+  "sourceRef": "13ee4ba65f357f6a98d69c5f0cb36156191a0e69",
+  "harnessRef": "e8808ad69c297ca1a42e595bb9beaed7ebc3a06e",
+  "runUrl": "https://github.com/camjr1985/catimba/actions/runs/46493410992",
+  "artifactUrl": "https://github.com/camjr1985/catimba/actions/runs/46493410992/artifacts/15411259684",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "fixtureItems": 8,
+  "measurements": [
+    {
+      "browser": "chromium",
+      "browserVersion": "159.0.8154.6",
+      "condition": "local-immediate-remote-delayed-12000ms",
+      "firstHeadlineMs": 12371.800000000003,
+      "headlineY": 3584.375,
+      "resourceCount": 115,
+      "transferBytes": 6540225,
+      "encodedBodyBytes": 6512625,
+      "headerImagesLoaded": 4,
+      "headerImageCount": 4,
+      "lcp": {
+        "startTime": 132,
+        "size": 69384,
+        "url": "http://127.0.0.1:8765/assets/foto-carlinhos.jpg",
+        "element": "IMG"
+      },
+      "cls": 0,
+      "observedInputListenerToNextFrameMs": 3.3999999999941792
+    },
+    {
+      "browser": "chromium",
+      "browserVersion": "159.0.8154.6",
+      "condition": "local-immediate-remote-immediate",
+      "firstHeadlineMs": 496.5,
+      "headlineY": 3584.375,
+      "resourceCount": 115,
+      "transferBytes": 6540225,
+      "encodedBodyBytes": 6512625,
+      "headerImagesLoaded": 4,
+      "headerImageCount": 4,
+      "lcp": {
+        "startTime": 176,
+        "size": 69384,
+        "url": "http://127.0.0.1:8765/assets/foto-carlinhos.jpg",
+        "element": "IMG"
+      },
+      "cls": 0,
+      "observedInputListenerToNextFrameMs": 12.69999999999709
+    },
+    {
+      "browser": "firefox",
+      "browserVersion": "159.0",
+      "condition": "local-immediate-remote-delayed-12000ms",
+      "firstHeadlineMs": 12439,
+      "headlineY": 3584.5,
+      "resourceCount": 104,
+      "transferBytes": 5966025,
+      "encodedBodyBytes": 5942325,
+      "headerImagesLoaded": 4,
+      "headerImageCount": 4,
+      "lcp": {
+        "startTime": 133,
+        "size": 69431,
+        "url": "http://127.0.0.1:8765/assets/foto-carlinhos.jpg",
+        "element": "IMG"
+      },
+      "cls": "unsupported",
+      "observedInputListenerToNextFrameMs": 3
+    },
+    {
+      "browser": "firefox",
+      "browserVersion": "159.0",
+      "condition": "local-immediate-remote-immediate",
+      "firstHeadlineMs": 807,
+      "headlineY": 3584.5,
+      "resourceCount": 104,
+      "transferBytes": 5966025,
+      "encodedBodyBytes": 5942325,
+      "headerImagesLoaded": 4,
+      "headerImageCount": 4,
+      "lcp": {
+        "startTime": 281,
+        "size": 69431,
+        "url": "http://127.0.0.1:8765/assets/foto-carlinhos.jpg",
+        "element": "IMG"
+      },
+      "cls": "unsupported",
+      "observedInputListenerToNextFrameMs": 3
+    },
+    {
+      "browser": "webkit",
+      "browserVersion": "27.2",
+      "condition": "local-immediate-remote-delayed-12000ms",
+      "firstHeadlineMs": 12427,
+      "headlineY": 3584.375,
+      "resourceCount": 80,
+      "transferBytes": 5967714,
+      "encodedBodyBytes": 5944014,
+      "headerImagesLoaded": 4,
+      "headerImageCount": 4,
+      "lcp": {
+        "startTime": 432,
+        "size": 69428,
+        "url": "http://127.0.0.1:8765/assets/foto-carlinhos.jpg",
+        "element": "IMG"
+      },
+      "cls": "unsupported",
+      "observedInputListenerToNextFrameMs": 18
+    },
+    {
+      "browser": "webkit",
+      "browserVersion": "27.2",
+      "condition": "local-immediate-remote-immediate",
+      "firstHeadlineMs": 610,
+      "headlineY": 3584.375,
+      "resourceCount": 81,
+      "transferBytes": 5967714,
+      "encodedBodyBytes": 5944014,
+      "headerImagesLoaded": 4,
+      "headerImageCount": 4,
+      "lcp": {
+        "startTime": 1672,
+        "size": 69428,
+        "url": "http://127.0.0.1:8765/assets/foto-carlinhos.jpg",
+        "element": "IMG"
+      },
+      "cls": "unsupported",
+      "observedInputListenerToNextFrameMs": 5
+    }
+  ],
+  "limits": [
+    "Single synthetic lab run per condition/engine, not RUM, field p75 or INP.",
+    "External images blocked equally; actual local source assets and data were served.",
+    "Observed input-listener time excludes earlier input handlers.",
+    "Unsupported CLS remains unsupported even though the raw initial placeholder was 0.",
+    "Baseline Chromium CLS had no layout-shift entries, so its session-window value is 0."
+  ],
+  "measurementProtocol": "v1-after-headline-1500ms",
+  "comparisonNote": "Preserved first collection; use v2 fixed-navigation-15000ms for byte/LCP/CLS BEFORE/AFTER comparisons."
+}

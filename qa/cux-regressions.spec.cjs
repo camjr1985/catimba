@@ -19,12 +19,17 @@ test('@CUX07 seleção local aparece antes de 1s com fonte remota atrasada 12s',
   }, f.TITLE);
   await f.home(page);
   const firstHeadlineMs = await page.evaluate(() => window.__cuxFirstHeadlineMs);
+  const pendingRemote = events.find(event => event.source === 'remote');
   await f.attach(info, 'progressive-first-headline', { firstHeadlineMs, requirementMs: 1000, remoteDelayMs: 12000, events });
   expect.soft(firstHeadlineMs).not.toBeNull();
   expect.soft(firstHeadlineMs).toBeLessThan(1000);
+  expect(pendingRemote, 'remote fixture must actually be pending during first render').toBeDefined();
+  expect(pendingRemote.fulfilledAt).toBeUndefined();
   await f.headline(page).click();
   await expect(f.reader(page)).toContainText(f.SUMMARY);
-  await expect.poll(() => events.some(event => event.source === 'remote' && event.fulfilledAt), { timeout: 15000 }).toBe(true);
+  // The product deadline is also 12s: an aborted late reply is valid. Do not require a successful response at that race boundary.
+  await expect.poll(() => events.some(event => event.source === 'remote' && (event.fulfilledAt || event.closedBeforeFulfilment)), { timeout: 15000 }).toBe(true);
+  await expect(f.reader(page)).toContainText(f.SUMMARY);
   await f.attach(info, 'progressive-after-remote', { events });
 });
 
@@ -34,6 +39,7 @@ test('@CUX08 snapshot recente com 348 feeds vence antigo com 349', async ({ page
   const events = await f.install(page, { local, remote, remoteDelayMs: 300 });
   await f.home(page);
   await expect.poll(() => events.some(e => e.source === 'remote' && e.fulfilledAt)).toBe(true);
+  await expect(page.locator('.news-room')).toHaveAttribute('aria-busy', 'false');
   await expect(f.headline(page, local.items[0].title)).toBeVisible();
   await expect(f.headline(page, remote.items[0].title)).toHaveCount(0);
   await f.attach(info, 'freshness', { local: { updatedAt: local.updatedAt, feedCount: local.clubFeeds.length }, remote: { updatedAt: remote.updatedAt, feedCount: remote.clubFeeds.length }, events });
@@ -179,8 +185,13 @@ test('@CUX12 relacionadas são links internos reais de outros artigos', async ({
     expect(url.origin).toBe('http://127.0.0.1:8765'); expect(url.searchParams.get('noticia')).not.toBe(f.ARTICLE_URL);
     expect(url.searchParams.get('noticia')).toMatch(/^https:\/\/ge\.globo\.com\//);
   }
-  const nextURL = await links.first().getAttribute('href'); await links.first().click();
-  await expect(page).toHaveURL(nextURL); await expect(f.reader(page)).toContainText(f.SUMMARY);
+  const nextURL = await links.first().getAttribute('href'), nextTitle = await links.first().textContent();
+  const nextId = new URL(nextURL).searchParams.get('noticia'); await links.first().click();
+  await expect(page).toHaveURL(nextURL);
+  await expect(f.reader(page)).toHaveAttribute('data-news-id', nextId);
+  await expect(f.reader(page).getByRole('heading', { name: nextTitle, exact: true })).toBeVisible();
+  await expect(f.reader(page).getByRole('link', { name: /publicação original/ })).toHaveAttribute('href', nextId);
+  await expect(f.reader(page)).toContainText(f.SUMMARY);
 });
 
 test('@CUX09 sem JavaScript oferece navegação ou fonte útil', async ({ browser }) => {
@@ -189,5 +200,33 @@ test('@CUX09 sem JavaScript oferece navegação ou fonte útil', async ({ browse
     const page = await context.newPage(); await page.goto('http://127.0.0.1:8765/', { waitUntil: 'domcontentloaded' });
     const useful = page.locator('noscript a[href], main a[href^="https://ge.globo.com"], main a[href*="secao="]');
     expect(await useful.count()).toBeGreaterThan(0); await expect(useful.first()).toBeVisible();
+  } finally { await context.close(); }
+});
+
+test('@CUX12 páginas HTML próprias têm conteúdo e metadados sem JavaScript', async ({ browser }, info) => {
+  const path = require('node:path'), { pathToFileURL } = require('node:url');
+  const manifest = await import(pathToFileURL(path.join(process.env.CATIMBA_SOURCE_DIR, 'news-page-index.js')).href);
+  const entries = Object.entries(manifest.NEWS_PAGE_PATHS);
+  expect(entries.length).toBeGreaterThan(0);
+  const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+  const results = [];
+  try {
+    const page = await context.newPage();
+    for (const [sourceURL, articlePath] of entries) {
+      const response = await page.goto('http://127.0.0.1:8765/' + articlePath, { waitUntil: 'domcontentloaded' });
+      expect(response.status()).toBe(200);
+      await expect(page.locator('h1')).toBeVisible();
+      expect(await page.locator('.summary p').count()).toBeGreaterThanOrEqual(2);
+      await expect(page.locator('.source-link')).toHaveAttribute('href', sourceURL);
+      expect(await page.locator('script').count()).toBe(0);
+      const canonical = await page.locator('link[rel="canonical"]').getAttribute('href');
+      expect(canonical).toBe('https://camjr1985.github.io/catimba/' + articlePath);
+      await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', canonical);
+      const geometry = await page.evaluate(() => ({ width: document.documentElement.clientWidth, scrollWidth: document.documentElement.scrollWidth }));
+      expect.soft(geometry.scrollWidth).toBeLessThanOrEqual(geometry.width + 1);
+      results.push({ sourceURL, articlePath, canonical, status: response.status(), geometry });
+    }
+    await f.attach(info, 'standalone-html-no-javascript', { pageCount: results.length, results });
+    await info.attach('standalone-html-no-javascript.png', { body: await page.screenshot(), contentType: 'image/png' });
   } finally { await context.close(); }
 });

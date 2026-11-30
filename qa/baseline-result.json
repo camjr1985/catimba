@@ -1,0 +1,31 @@
+{
+  "sourceRef": "13ee4ba65f357f6a98d69c5f0cb36156191a0e69",
+  "harnessRef": "64b9589b9f70ce5e7cbcc6e5bfc2752b5a3fa367",
+  "runUrl": "https://github.com/camjr1985/catimba/actions/runs/46491863642",
+  "artifactUrl": "https://github.com/camjr1985/catimba/actions/runs/46491863642/artifacts/15411129838",
+  "playwrightVersion": "1.65.1",
+  "runner": "ubuntu-24.04",
+  "executed": 21,
+  "passed": 9,
+  "failed": 12,
+  "skipped": 0,
+  "byEngine": [
+    { "engine": "chromium", "passed": 3, "failed": 4 },
+    { "engine": "firefox", "passed": 3, "failed": 4 },
+    { "engine": "webkit", "passed": 3, "failed": 4 }
+  ],
+  "failedBehaviorsInEachEngine": [
+    "Horizontal document overflow at 240 CSS px",
+    "Focus returns to BODY after highlight then Escape",
+    "First headline below first viewport and no own reloadable article URL",
+    "News startup fails when AbortSignal.timeout is unavailable"
+  ],
+  "passedBehaviorsInEachEngine": [
+    "Reader fits six viewports and Escape restores focus in simple flow",
+    "Unbroken extreme title does not widen reader",
+    "Search, empty result, clear search and load more with eight fixed items"
+  ],
+  "verification": "Completed remote Actions job logs and successfully uploaded artifact; source checkout git diff exited zero.",
+  "unavailable": ["Physical Android", "WhatsApp/Instagram in-app browsers", "Real browser zoom 200/400%", "RUM and field p75"],
+  "note": "WebKit Linux is not real Safari. These baseline failures are not skipped or marked expected."
+}
