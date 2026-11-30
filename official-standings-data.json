@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-30T13:21:50.343Z",
+  "updatedAt": "2026-11-30T17:17:10.595Z",
   "competitions": [
     {
       "competition": "brasileirao",
@@ -8,7 +8,7 @@
       "label": "Brasileirão Série A",
       "provider": "cbf",
       "sourceUrl": "https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-a/2026",
-      "fetchedAt": "2026-11-30T13:21:43.125Z",
+      "fetchedAt": "2026-11-30T17:16:35.591Z",
       "currentPhaseId": "1993",
       "phases": [
         {
@@ -325,7 +325,329 @@
             }
           ]
         }
-      ]
+      ],
+      "documentCoverage": {
+        "scope": "all-documented-phase-rounds",
+        "phases": [
+          {
+            "phaseId": "1993",
+            "phaseName": "Fase Única",
+            "roundsExpected": 38,
+            "roundsFetched": 0,
+            "roundsReused": 0,
+            "documents": 0,
+            "failedRounds": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38
+            ],
+            "roundResults": [
+              {
+                "round": 1,
+                "checkedAt": "2026-11-30T17:16:37.551Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 2,
+                "checkedAt": "2026-11-30T17:16:37.785Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 3,
+                "checkedAt": "2026-11-30T17:16:37.793Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 4,
+                "checkedAt": "2026-11-30T17:16:37.789Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 5,
+                "checkedAt": "2026-11-30T17:16:37.794Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 6,
+                "checkedAt": "2026-11-30T17:16:37.793Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 7,
+                "checkedAt": "2026-11-30T17:16:37.921Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 8,
+                "checkedAt": "2026-11-30T17:16:37.922Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 9,
+                "checkedAt": "2026-11-30T17:16:37.922Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 10,
+                "checkedAt": "2026-11-30T17:16:37.924Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 11,
+                "checkedAt": "2026-11-30T17:16:37.928Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 12,
+                "checkedAt": "2026-11-30T17:16:37.927Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 13,
+                "checkedAt": "2026-11-30T17:16:38.054Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 14,
+                "checkedAt": "2026-11-30T17:16:38.055Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 15,
+                "checkedAt": "2026-11-30T17:16:38.305Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 16,
+                "checkedAt": "2026-11-30T17:16:38.057Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 17,
+                "checkedAt": "2026-11-30T17:16:38.063Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 18,
+                "checkedAt": "2026-11-30T17:16:38.075Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 19,
+                "checkedAt": "2026-11-30T17:16:38.190Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 20,
+                "checkedAt": "2026-11-30T17:16:38.191Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 21,
+                "checkedAt": "2026-11-30T17:16:38.192Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 22,
+                "checkedAt": "2026-11-30T17:16:38.196Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 23,
+                "checkedAt": "2026-11-30T17:16:38.208Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 24,
+                "checkedAt": "2026-11-30T17:16:38.324Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 25,
+                "checkedAt": "2026-11-30T17:16:38.328Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 26,
+                "checkedAt": "2026-11-30T17:16:38.324Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 27,
+                "checkedAt": "2026-11-30T17:16:38.331Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 28,
+                "checkedAt": "2026-11-30T17:16:38.341Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 29,
+                "checkedAt": "2026-11-30T17:16:38.441Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 30,
+                "checkedAt": "2026-11-30T17:16:38.458Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 31,
+                "checkedAt": "2026-11-30T17:16:38.459Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 32,
+                "checkedAt": "2026-11-30T17:16:38.461Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 33,
+                "checkedAt": "2026-11-30T17:16:38.462Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 34,
+                "checkedAt": "2026-11-30T17:16:38.474Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 35,
+                "checkedAt": "2026-11-30T17:16:38.574Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 36,
+                "checkedAt": "2026-11-30T17:16:38.591Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 37,
+                "checkedAt": "2026-11-30T17:16:38.591Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 38,
+                "checkedAt": "2026-11-30T17:16:38.595Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              }
+            ],
+            "available": true
+          }
+        ]
+      }
     },
     {
       "competition": "brasileirao-b",
@@ -333,7 +655,7 @@
       "label": "Brasileirão Série B",
       "provider": "cbf",
       "sourceUrl": "https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-b/2026",
-      "fetchedAt": "2026-11-30T13:21:43.359Z",
+      "fetchedAt": "2026-11-30T17:16:38.819Z",
       "currentPhaseId": "2010",
       "phases": [
         {
@@ -657,7 +979,358 @@
             }
           ]
         }
-      ]
+      ],
+      "documentCoverage": {
+        "scope": "all-documented-phase-rounds",
+        "phases": [
+          {
+            "phaseId": "2010",
+            "phaseName": "Playoff de Acesso",
+            "roundsExpected": 2,
+            "roundsFetched": 0,
+            "roundsReused": 0,
+            "documents": 0,
+            "failedRounds": [
+              1,
+              2
+            ],
+            "roundResults": [
+              {
+                "round": 1,
+                "checkedAt": "2026-11-30T17:16:39.933Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 2,
+                "checkedAt": "2026-11-30T17:16:39.932Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              }
+            ],
+            "available": true
+          },
+          {
+            "phaseId": "2009",
+            "phaseName": "1ª Fase",
+            "roundsExpected": 38,
+            "roundsFetched": 0,
+            "roundsReused": 0,
+            "documents": 0,
+            "failedRounds": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38
+            ],
+            "roundResults": [
+              {
+                "round": 1,
+                "checkedAt": "2026-11-30T17:16:39.933Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 2,
+                "checkedAt": "2026-11-30T17:16:39.934Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 3,
+                "checkedAt": "2026-11-30T17:16:39.939Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 4,
+                "checkedAt": "2026-11-30T17:16:39.989Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 5,
+                "checkedAt": "2026-11-30T17:16:40.067Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 6,
+                "checkedAt": "2026-11-30T17:16:40.065Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 7,
+                "checkedAt": "2026-11-30T17:16:40.105Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 8,
+                "checkedAt": "2026-11-30T17:16:40.068Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 9,
+                "checkedAt": "2026-11-30T17:16:40.085Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 10,
+                "checkedAt": "2026-11-30T17:16:40.125Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 11,
+                "checkedAt": "2026-11-30T17:16:40.199Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 12,
+                "checkedAt": "2026-11-30T17:16:40.199Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 13,
+                "checkedAt": "2026-11-30T17:16:40.239Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 14,
+                "checkedAt": "2026-11-30T17:16:40.219Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 15,
+                "checkedAt": "2026-11-30T17:16:40.238Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 16,
+                "checkedAt": "2026-11-30T17:16:40.259Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 17,
+                "checkedAt": "2026-11-30T17:16:40.334Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 18,
+                "checkedAt": "2026-11-30T17:16:40.334Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 19,
+                "checkedAt": "2026-11-30T17:16:40.352Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 20,
+                "checkedAt": "2026-11-30T17:16:40.373Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 21,
+                "checkedAt": "2026-11-30T17:16:40.387Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 22,
+                "checkedAt": "2026-11-30T17:16:40.392Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 23,
+                "checkedAt": "2026-11-30T17:16:40.470Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 24,
+                "checkedAt": "2026-11-30T17:16:40.469Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 25,
+                "checkedAt": "2026-11-30T17:16:40.486Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 26,
+                "checkedAt": "2026-11-30T17:16:40.508Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 27,
+                "checkedAt": "2026-11-30T17:16:40.524Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 28,
+                "checkedAt": "2026-11-30T17:16:40.525Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 29,
+                "checkedAt": "2026-11-30T17:16:40.607Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 30,
+                "checkedAt": "2026-11-30T17:16:40.608Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 31,
+                "checkedAt": "2026-11-30T17:16:40.661Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 32,
+                "checkedAt": "2026-11-30T17:16:40.644Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 33,
+                "checkedAt": "2026-11-30T17:16:40.659Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 34,
+                "checkedAt": "2026-11-30T17:16:40.661Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 35,
+                "checkedAt": "2026-11-30T17:16:40.748Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 36,
+                "checkedAt": "2026-11-30T17:16:40.759Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 37,
+                "checkedAt": "2026-11-30T17:16:40.776Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 38,
+                "checkedAt": "2026-11-30T17:16:40.791Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              }
+            ],
+            "available": true
+          }
+        ]
+      }
     },
     {
       "competition": "brasileirao-c",
@@ -665,7 +1338,7 @@
       "label": "Brasileirão Série C",
       "provider": "cbf",
       "sourceUrl": "https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-c/2026",
-      "fetchedAt": "2026-11-30T13:21:43.362Z",
+      "fetchedAt": "2026-11-30T17:16:40.939Z",
       "currentPhaseId": "2117",
       "phases": [
         {
@@ -1129,7 +1802,267 @@
             }
           ]
         }
-      ]
+      ],
+      "documentCoverage": {
+        "scope": "all-documented-phase-rounds",
+        "phases": [
+          {
+            "phaseId": "2117",
+            "phaseName": "Final",
+            "roundsExpected": 2,
+            "roundsFetched": 0,
+            "roundsReused": 0,
+            "documents": 0,
+            "failedRounds": [
+              1,
+              2
+            ],
+            "roundResults": [
+              {
+                "round": 1,
+                "checkedAt": "2026-11-30T17:16:42.362Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 2,
+                "checkedAt": "2026-11-30T17:16:42.368Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              }
+            ],
+            "available": true
+          },
+          {
+            "phaseId": "2013",
+            "phaseName": "1ª Fase",
+            "roundsExpected": 19,
+            "roundsFetched": 0,
+            "roundsReused": 0,
+            "documents": 0,
+            "failedRounds": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "roundResults": [
+              {
+                "round": 1,
+                "checkedAt": "2026-11-30T17:16:42.364Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 2,
+                "checkedAt": "2026-11-30T17:16:42.361Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 3,
+                "checkedAt": "2026-11-30T17:16:42.362Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 4,
+                "checkedAt": "2026-11-30T17:16:42.364Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 5,
+                "checkedAt": "2026-11-30T17:16:42.496Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 6,
+                "checkedAt": "2026-11-30T17:16:42.497Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 7,
+                "checkedAt": "2026-11-30T17:16:47.063Z",
+                "available": false,
+                "documents": 0,
+                "error": "fetch failed [ECONNRESET]"
+              },
+              {
+                "round": 8,
+                "checkedAt": "2026-11-30T17:16:42.498Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 9,
+                "checkedAt": "2026-11-30T17:16:42.497Z",
+                "available": false,
+                "documents": 0,
+                "error": "Official source unavailable (HTTP 404)."
+              },
+              {
+                "round": 10,
+                "checkedAt": "2026-11-30T17:16:46.851Z",
+                "available": false,
+                "documents": 0,
+                "error": "fetch failed [ECONNRESET]"
+              },
+              {
+                "round": 11,
+                "checkedAt": "2026-11-30T17:16:47.075Z",
+                "available": false,
+                "documents": 0,
+                "error": "fetch failed [ECONNRESET]"
+              },
+              {
+                "round": 12,
+                "checkedAt": "2026-11-30T17:16:47.076Z",
+                "available": false,
+                "documents": 0,
+                "error": "fetch failed [ECONNRESET]"
+              },
+              {
+                "round": 13,
+                "checkedAt": "2026-11-30T17:16:46.963Z",
+                "available": false,
+                "documents": 0,
+                "error": "fetch failed [ECONNRESET]"
+              },
+              {
+                "round": 14,
+                "checkedAt": "2026-11-30T17:16:47.078Z",
+                "available": false,
+                "documents": 0,
+                "error": "fetch failed [ECONNRESET]"
+              },
+              {
+                "round": 15,
+                "checkedAt": "2026-11-30T17:16:51.550Z",
+                "available": false,
+                "documents": 0,
+                "error": "fetch failed [ECONNRESET]"
+              },
+              {
+                "round": 16,
+                "checkedAt": "2026-11-30T17:16:51.664Z",
+                "available": false,
+                "documents": 0,
+                "error": "fetch failed [ECONNRESET]"
+              },
+              {
+                "round": 17,
+                "checkedAt": "2026-11-30T17:16:51.764Z",
+                "available": false,
+                "documents": 0,
+                "error": "fetch failed [ECONNRESET]"
+              },
+              {
+                "round": 18,
+                "checkedAt": "2026-11-30T17:16:51.772Z",
+                "available": false,
+                "documents": 0,
+                "error": "fetch failed [ECONNRESET]"
+              },
+              {
+                "round": 19,
+                "checkedAt": "2026-11-30T17:16:51.773Z",
+                "available": false,
+                "documents": 0,
+                "error": "fetch failed [ECONNRESET]"
+              }
+            ],
+            "available": true
+          },
+          {
+            "phaseId": "2098",
+            "phaseName": "2ª Fase",
+            "roundsExpected": 6,
+            "roundsFetched": 0,
+            "roundsReused": 0,
+            "documents": 0,
+            "failedRounds": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "roundResults": [
+              {
+                "round": 1,
+                "checkedAt": "2026-11-30T17:16:51.775Z",
+                "available": false,
+                "documents": 0,
+                "error": "fetch failed [ECONNRESET]"
+              },
+              {
+                "round": 2,
+                "checkedAt": "2026-11-30T17:16:56.246Z",
+                "available": false,
+                "documents": 0,
+                "error": "fetch failed [ECONNRESET]"
+              },
+              {
+                "round": 3,
+                "checkedAt": "2026-11-30T17:16:56.365Z",
+                "available": false,
+                "documents": 0,
+                "error": "fetch failed [ECONNRESET]"
+              },
+              {
+                "round": 4,
+                "checkedAt": "2026-11-30T17:16:56.469Z",
+                "available": false,
+                "documents": 0,
+                "error": "fetch failed [ECONNRESET]"
+              },
+              {
+                "round": 5,
+                "checkedAt": "2026-11-30T17:16:56.471Z",
+                "available": false,
+                "documents": 0,
+                "error": "fetch failed [ECONNRESET]"
+              },
+              {
+                "round": 6,
+                "checkedAt": "2026-11-30T17:16:56.472Z",
+                "available": false,
+                "documents": 0,
+                "error": "fetch failed [ECONNRESET]"
+              }
+            ],
+            "available": true
+          }
+        ]
+      }
     },
     {
       "competition": "brasileirao-d",
@@ -2733,7 +3666,9 @@
           "sourceUrl": "https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-d/2026/2090",
           "tables": []
         }
-      ]
+      ],
+      "stale": true,
+      "error": "Fonte oficial indisponível; última consulta preservada."
     }
   ]
 }
