@@ -1,0 +1,20 @@
+const assert=require('node:assert/strict');
+(async()=>{
+  const {automaticScore,scorePredictions}=await import('./prediction-scoring.js');
+  const people=[{id:'a',name:'Carlinhos'},{id:'b',name:'Tiba'}];
+  const fixtures=[{id:'one'},{id:'two'},{id:'live'},{id:'waiting'},{id:'archive',archived:true},{id:'one'}];
+  const picks={one:{a:[1,0],b:[2,0]},two:{a:[0,0],b:[1,0]},live:{a:[9,0]},waiting:{a:[0,0]},archive:{a:[1,0]}};
+  const results={one:{completed:true,regulationConfirmed:true,regulationScore:[1,0]},two:{completed:true,regulationConfirmed:true,regulationScore:[0,0],homeScore:1,awayScore:0,stale:true},live:{completed:false,regulationConfirmed:true,homeScore:9,awayScore:0},waiting:{completed:true,regulationConfirmed:false,homeScore:0,awayScore:0},archive:{completed:true,regulationConfirmed:true,homeScore:1,awayScore:0}};
+  const original=JSON.stringify({picks,results});
+  const scored=scorePredictions(people,fixtures,picks,results);
+  assert.deepEqual(scored.totals.map(row=>[row.name,row.points]),[['Carlinhos',6],['Tiba',1]]);
+  assert.equal(scored.countedMatches,2);assert.equal(scored.pendingMatches,1);assert.equal(scored.cachedMatches,1);
+  assert.equal(JSON.stringify({picks,results}),original);
+  assert.equal(automaticScore({completed:false,regulationConfirmed:true,regulationScore:[0,0]}),null);
+  assert.equal(automaticScore({completed:true,regulationConfirmed:false,regulationScore:[0,0]}),null);
+  assert.equal(automaticScore({completed:true,regulationConfirmed:true,regulationScore:[null,0]}),null);
+  assert.deepEqual(automaticScore({completed:true,regulationConfirmed:true,homeScore:0,awayScore:0}),[0,0]);
+  const partial=scorePredictions(people,[{id:'one'}],{one:{a:[null,0],b:[0,0]}},{one:results.one});
+  assert.ok(partial.totals.every(row=>row.points===0));
+  console.log('Pontuação automática aprovada: exato/resultado, zero/vazio, 90min vs prorrogação, live/pendência, cache, arquivo, duplicação e não mutação.');
+})().catch(error=>{console.error(error);process.exitCode=1;});

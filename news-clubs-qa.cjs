@@ -48,7 +48,7 @@ const read=name=>JSON.parse(fs.readFileSync(path.join(root,name),'utf8'));
  assert.ok(filterClubs({region:'nordeste',uf:'PE',competition:'pernambucano'}).length>=24);
  assert.equal(filterClubs({region:'sul',uf:'PE'}).length,0);assert.equal(filterClubs({query:'magUARY'}).length,1);
  console.log('OK explicit state memberships, Paulista A2/A3/A4, national divisions and combined region/UF/league filters');
- const research=read('output/club-news-research.json').clubs;
+ const research=read('test-fixtures/club-news-research.json').clubs;
  assert.ok(NEWS_CLUBS.filter(club=>club.newsFeed).length>100);
  for(const club of NEWS_CLUBS.filter(club=>club.newsFeed)){
   const feed=new URL(club.newsFeed),news=new URL(club.newsUrl);assert.equal(feed.origin,'https://pox.globo.com');assert.equal(news.origin,'https://ge.globo.com');
