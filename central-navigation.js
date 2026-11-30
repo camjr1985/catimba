@@ -20,7 +20,7 @@ export function mountCentralNavigation({container,filters,sections={},onNavigate
   if(filters)filterArea.append(filters);
   const nav=make('nav','central-navigation__links');nav.setAttribute('aria-label','Navegar no Catimba');
   const buttons=new Map();
-  for(const [key,label] of [['table','Tabelas do mundo'],['news','Notícias'],['predictions','Palpites'],['players','Jogos e jogadores'],['pitches','Campinhos'],['images','Imagens'],['final','Final encerrada']]){
+  for(const [key,label] of [['table','Tabelas do mundo'],['tv','TV de jogos ao vivo'],['news','Notícias'],['predictions','Palpites'],['chronicles','Crônicas'],['players','Jogos e jogadores'],['pitches','Campinhos'],['images','Imagens'],['final','Final encerrada']]){
     const button=make('button','central-navigation__link',label);button.type='button';button.dataset.section=key;
     button.addEventListener('click',()=>{
       setActive(key);

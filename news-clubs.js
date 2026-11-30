@@ -1,3 +1,4 @@
+import {resolveTeamUF,resolveTeamCity,STATE_REGIONS} from './football-regions.js?v=20261130-regioes';
 // Club names and crest URLs checked against ESPN's bra.1 teams endpoint on 2026-11-30.
 // https://site.api.espn.com/apis/site/v2/sports/soccer/bra.1/teams?limit=100
 const rows=[
@@ -15,7 +16,7 @@ const rows=[
   ['vasco','Vasco da Gama','3454',['Vasco']],['vitoria','Vitória','3457',['Vitória-BA']]
 ];
 const key=value=>typeof value==='string'?value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''):'';
-export const NEWS_CLUBS=Object.freeze(rows.map(([id,name,espnId,aliases])=>Object.freeze({id,name,espnId,aliases:Object.freeze(aliases),logoUrl:`https://a.espncdn.com/i/teamlogos/soccer/500/${espnId}.png`,newsUrl:`https://ge.globo.com/futebol/times/${id}/`})));
+export const NEWS_CLUBS=Object.freeze(rows.map(([id,name,espnId,aliases])=>{const uf=resolveTeamUF({id:espnId});return Object.freeze({id,name,espnId,uf,city:resolveTeamCity({id:espnId}),region:STATE_REGIONS[uf]||null,aliases:Object.freeze(aliases),logoUrl:`https://a.espncdn.com/i/teamlogos/soccer/500/${espnId}.png`,newsUrl:`https://ge.globo.com/futebol/times/${id}/`});}));
 const clubs=new Map(NEWS_CLUBS.map(club=>[club.id,club]));
 const names=new Map(NEWS_CLUBS.flatMap(club=>[club.id,club.name,...club.aliases].map(name=>[key(name),club])));
 export function getNewsClub(id){return typeof id==='string'?clubs.get(id)||null:null;}

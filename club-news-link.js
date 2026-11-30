@@ -1,4 +1,4 @@
-import {findNewsClub} from './news-clubs.js?v=20261130-clubes';
+import {findNewsClub} from './news-clubs.js?v=20261130-regioes';
 
 /** Reuses the club picker from a table without changing competition or saved scores. */
 export function createClubNewsButton(document,teamName){

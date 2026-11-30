@@ -1,4 +1,4 @@
-import { COMPETITION_BY_ID,seasonDateMatches } from './competition-config.js';
+import { COMPETITION_BY_ID,seasonDateMatches } from './competition-config.js?v=20261130-brasil';
 const TTL=180_000,MAX_EVENTS=1000;
 const cache=new Map(),inFlight=new Map();
 const LABELS={
@@ -15,10 +15,10 @@ const text=value=>typeof value==='string'?value.trim().slice(0,140):'';
 
 function configuration(competition,season){
   const definition=COMPETITION_BY_ID[competition],league=definition?.league,year=String(season??'');
-  if(!league||!/^202[567]$/.test(year))return null;
+  if(!definition||!/^202[567]$/.test(year))return null;
   return {competition,season:year,league,key:`catimba:competition-calendar:v1:${league}:${year}`,
     seasonMode:definition.seasonMode,
-    sourceUrl:`https://www.espn.com.br/futebol/placar/_/liga/${league}/data/${year}0101`};
+    sourceUrl:league?`https://www.espn.com.br/futebol/placar/_/liga/${league}/data/${year}0101`:definition.standingsBySeason?.[year]||definition.standingsUrl||definition.officialUrl||''};
 }
 
 function sourceLink(links,fallback){
@@ -116,6 +116,7 @@ const copy=value=>({...value,fixtures:value.fixtures.map(fixture=>({...fixture})
 export async function fetchCompetitionCalendar({competition,season,force=false}={}){
   const config=configuration(competition,season);
   if(!config)return {competition,season:String(season??''),fixtures:[],fetchedAt:null,stale:false,error:'Campeonato ou temporada não configurado.',sourceUrl:''};
+  if(!config.league)return {...config,fixtures:[],fetchedAt:null,stale:false,officialOnly:true,error:'O calendário deste estadual pode ser consultado na federação. A cópia interna ainda não está disponível.'};
   const saved=readSaved(config),age=saved?Date.now()-Date.parse(saved.fetchedAt):Infinity;
   if(!force&&age>=0&&age<TTL)return copy({...saved,stale:false});
   if(inFlight.has(config.key))return inFlight.get(config.key).then(copy);
