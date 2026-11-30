@@ -69,7 +69,7 @@ test.beforeEach(async ({ page, browser }, info) => {
 
 test('@aceite-futuro reflow na matriz de larguras — falha conhecida em 240px na versão auditada', async ({ page }, info) => {
   await home(page);
-  for (const width of matrix.larguras_css_px) {
+  for (const width of [...matrix.larguras_css_px, ...(matrix.larguras_essenciais_css_px || [])]) {
     await page.setViewportSize({ width, height: 900 });
     const result = await geometry(page), failed = result.scrollWidth > result.width + 1;
     await evidence(page, info, `overflow-${width}`, result, failed);

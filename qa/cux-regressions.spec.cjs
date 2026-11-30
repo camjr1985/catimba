@@ -137,7 +137,19 @@ for (const factor of [2, 4]) test(`@CUX10 CSS zoom ${factor * 100}% — não equ
 });
 
 test('@CUX10 texto ampliado a 200% continua legível e sem overflow', async ({ page }, info) => {
-  await f.install(page); await page.setViewportSize({ width: 390, height: 844 }); await f.home(page);
+  await f.install(page); await page.setViewportSize({ width: 390, height: 844 });
+  for (const production of [false, true]) {
+    await f.home(page, '?secao=news' + (production ? '&producao=1' : ''));
+    const mobileFields = await page.locator('.news-room input, .news-room select').evaluateAll(nodes => nodes.filter(el => el.getBoundingClientRect().width && el.getBoundingClientRect().height).map(el => ({ label: el.getAttribute('aria-label') || el.name || el.tagName, fontSize: parseFloat(getComputedStyle(el).fontSize) })));
+    await f.headline(page).click();
+    if (production) await f.reader(page).getByRole('button', { name: 'Editar rascunho local', exact: true }).click();
+    const readerFields = await f.reader(page).locator('input, select, textarea').evaluateAll(nodes => nodes.filter(el => el.getBoundingClientRect().width && el.getBoundingClientRect().height).map(el => ({ label: el.getAttribute('aria-label') || el.name || el.tagName, fontSize: parseFloat(getComputedStyle(el).fontSize) })));
+    const controls = await f.reader(page).locator('button, a[href]').evaluateAll(nodes => nodes.filter(el => el.getBoundingClientRect().width && el.getBoundingClientRect().height).map(el => { const r = el.getBoundingClientRect(); return { label: el.getAttribute('aria-label') || el.textContent.trim(), width: r.width, height: r.height }; }));
+    await f.attach(info, production ? 'mobile-production-fields-and-targets' : 'mobile-public-fields-and-targets', { viewport: page.viewportSize(), mobileFields, readerFields, controls });
+    for (const field of [...mobileFields, ...readerFields]) expect.soft(field.fontSize, field.label).toBeGreaterThanOrEqual(16);
+    for (const control of controls) { expect.soft(control.label).not.toBe(''); expect.soft(control.width, control.label).toBeGreaterThanOrEqual(44); expect.soft(control.height, control.label).toBeGreaterThanOrEqual(44); }
+  }
+  await f.home(page);
   await f.headline(page).click();
   await page.evaluate(() => {
     const nodes = [...document.querySelectorAll('.news-room *, .news-reader *')];
