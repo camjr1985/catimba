@@ -28,7 +28,7 @@ import { getOfficialFootballLinks } from './official-football-sources.js?v=20261
 import { mountChronicles } from './chronicles.js?v=20261130-todas-series';
 import { REGIONS as BRAZIL_REGIONS,STATE_NAMES,STATE_REGIONS,resolveTeamRegion,resolveTeamUF,resolveTeamCity,knownFootballCities,loadOfficialTeamRegions } from './football-regions.js?v=20261130-regioes';
 import { getNewsClub,findNewsClub } from './news-clubs.js?v=20261130-todas-series';
-import {navigateArea} from './news-routing.js?v=20261130-cux';
+import {getNewsRoute,navigateArea} from './news-routing.js?v=20261130-cux';
 import {renderPredictionComparison} from './prediction-comparison.js?v=20261130-qualidade';
 import {mountOfficialBorderos} from './borderos-panel.js?v=20261130-todas-series';
 
@@ -179,6 +179,8 @@ let autoRefreshController=null,officialViewsPending=false;
 let liveMatchView=null,liveMatchRefresh=null,pendingLiveMatch=null;
 let centralNavigation=null,broadcastController=null,matchExplorer=null,calendarRequest=0,archiveWasOpen=false;
 let siteSection='tables',siteNavigation=null,selectedClubContext=null;
+const initialClubRoute=getNewsRoute(document.defaultView||window);
+setSelectedClubContext({clubId:initialClubRoute.clubId,competition:initialClubRoute.clubCompetition});
 function applyLiveMatch(data) {
   if(document.activeElement?.classList.contains('catimba-score-input')){pendingLiveMatch=data;return;}
   pendingLiveMatch=null;liveMatchView?.update(data);
@@ -639,6 +641,8 @@ $('board-round').onchange=()=>{renderBoardResults();refreshOfficialResults();};
 $('standings-view').onchange=()=>{if(latestStandingsTables.length)renderStandings(latestStandingsTables);else $('comparison-person-label').hidden=$('standings-view').value==='real';};
 $('comparison-person').onchange=()=>{if(latestStandingsTables.length)renderStandings(latestStandingsTables);};
 configureCompetitions();
+const initialSectionParams=new URLSearchParams(location.search),initialLegacySection=!initialSectionParams.has('secao')?({'#predictions-section':'picks','#central-navigation':'tables','#pitch':'pitches','#players-section':'players'}[location.hash]):null;
+activateSiteSection(initialSectionParams.get('tv')==='1'?'tv':initialLegacySection||initialClubRoute.section,{scroll:false,refresh:false,preserveBroadcast:true,updateHistory:false});
 renderOriginalLineups();renderMatchPitches();
 renderComparisonPeople();renderRounds();renderGames();renderPitch();renderTitlePicks();renderBoardResults();renderSavedHistory();
 void restoreAdditionalPredictions();
@@ -650,7 +654,7 @@ const archive=element('details');archive.id='final-archive';
 const archiveSummary=element('summary','Final da Libertadores · ver detalhes');archiveSummary.id='final-archive-summary';
 const finalPanel=$('live-match-panel').querySelector('.live-match');archive.append(archiveSummary,finalPanel,$('final-preview'));$('live-match-panel').append(archive);
 centralNavigation=mountCentralNavigation({container:$('central-navigation'),filters:document.querySelector('#predictions-section .filters'),onNavigate:navigateCentral});
-document.addEventListener('catimba:club-selected',event=>{const club=getNewsClub(event.detail?.clubId);if(club)selectedClubContext=event.detail;});
+document.addEventListener('catimba:club-selected',event=>setSelectedClubContext(event.detail));
 document.addEventListener('catimba:competition',event=>{
   const detail=event.detail||{};if(!COMPETITION_BY_ID[detail.competition])return;
   $('competition-area').value=COMPETITION_BY_ID[detail.competition].region;$('competition-region').value='';$('competition-state').value='';$('competition-city').value='';configureCompetitions();$('competition').value=detail.competition;if(/^202[567]$/.test(String(detail.season)))$('season').value=String(detail.season);$('standings-view').value='real';activateSiteSection('tables',{preserveStandings:true,refresh:false});changeCurrentSelection();$('standings-board').scrollIntoView({block:'start'});
@@ -669,7 +673,6 @@ broadcastController=mountBroadcastMode({panel:$('live-match-panel'),gallery:xGal
 }});
 $('refresh-calendar').onclick=()=>ensureCalendar({force:true});
 if(hasUnloadedSavedFixtures())void ensureCalendar();
-activateSiteSection(new URLSearchParams(location.search).get('tv')==='1'?'tv':new URLSearchParams(location.search).get('secao')||(location.hash==='#predictions-section'?'picks':'news'),{scroll:false,refresh:false,preserveBroadcast:true,updateHistory:false});
 if(new URLSearchParams(location.search).get('transmissao')!=='1'&&location.hash==='#central-navigation')$('central-navigation').scrollIntoView({block:'start'});
 
 function navigateCentral(key){
@@ -696,6 +699,15 @@ function navigateCentral(key){
   const target=targets[key]||$('central-navigation');
   target.scrollIntoView({block:'start',behavior:'instant'});
 }
+export function setSelectedClubContext(detail){
+  const club=getNewsClub(detail?.clubId);
+  if(!club){selectedClubContext=null;return null;}
+  const memberships=(club.memberships||[]).map(row=>typeof row==='string'?{competition:row}:row);
+  const membership=memberships.find(row=>row?.competition===detail.competition)||memberships[0]||club;
+  const competition=membership.competition;
+  selectedClubContext={clubId:club.id,competition:COMPETITION_BY_ID[competition]?competition:null,season:/^202[567]$/.test(String(detail.season))?String(detail.season):String(membership.season||club.season||'2026')};
+  return selectedClubContext;
+}
 export function activateSiteSection(section,{scroll=true,preserveStandings=false,refresh=true,preserveBroadcast=false,updateHistory=true}={}){
   if(!['tables','picks','news','tv','players','pitches'].includes(section))section='news';siteSection=section;
   if(!preserveBroadcast)broadcastController?.exit();if(document.body.classList.contains('is-recording-mode'))setRecordingMode(false);
@@ -703,7 +715,7 @@ export function activateSiteSection(section,{scroll=true,preserveStandings=false
   siteNavigation?.setActive(section);document.body.dataset.siteSection=section;
   if((section==='tables'||section==='picks')&&!preserveStandings){
     if(section==='picks'){$('competition-area').value='Brasil';$('competition-region').value='';$('competition-state').value='';$('competition-city').value='';configureCompetitions();$('competition').value='brasileirao';$('season').value='2026';$('standings-season').value='2026';$('standings-view').value='confrontation';}
-    else {$('standings-view').value='real';if(selectedClubContext&&COMPETITION_BY_ID[selectedClubContext.competition]){$('competition-area').value=COMPETITION_BY_ID[selectedClubContext.competition].region;$('competition-region').value='';$('competition-state').value='';$('competition-city').value='';configureCompetitions();$('competition').value=selectedClubContext.competition;$('season').value=String(selectedClubContext.season||'2026');}}
+    else {$('standings-view').value='real';if(selectedClubContext&&COMPETITION_BY_ID[selectedClubContext.competition]){$('competition-area').value=COMPETITION_BY_ID[selectedClubContext.competition].region;$('competition-region').value='';$('competition-state').value='';$('competition-city').value='';configureCompetitions();$('competition').value=selectedClubContext.competition;$('season').value=String(selectedClubContext.season||'2026');$('standings-season').value=$('season').value;}}
     if(refresh)changeCurrentSelection();
   }
   $('board-title').textContent=section==='picks'?'Confronto de palpites':'Tabelas e classificação';

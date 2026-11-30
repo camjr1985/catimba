@@ -242,6 +242,94 @@ class NewsTests(unittest.TestCase):
                              saved_clubs=["flamengo", "invalid", {}, "santos"])
         self.assertEqual(safe["clubIds"], ["flamengo", "santos"])
 
+    def test_editorial_football_feeds_keep_the_reviewed_publisher_and_schema(self):
+        feeds = {source["feed"] for source in news.EDITORIAL_FEEDS}
+        self.assertIn("https://pox.globo.com/rss/ge/futebol/", feeds)
+        self.assertIn("https://pox.globo.com/rss/ge/futebol/brasileirao-serie-a/", feeds)
+        self.assertIn("https://pox.globo.com/rss/ge/futebol/futebol-internacional/", feeds)
+        self.assertIn("https://pox.globo.com/rss/ge/futebol/libertadores/", feeds)
+        self.assertNotIn("https://pox.globo.com/rss/ge/futebol-internacional/", feeds)
+        for source in news.EDITORIAL_FEEDS:
+            self.assertEqual(source["id"], "ge")
+            self.assertEqual(source["hosts"], GE["hosts"])
+            self.assertEqual(source["kind"], "rss")
+
+    def test_national_and_world_football_are_classified_from_publisher_paths(self):
+        cases = [
+            ("Argentino troca de equipe e se aproxima de clube brasileiro", "/futebol/futebol-internacional/noticia/2026/11/30/transferencia.ghtml", "mundo"),
+            ("Gato Mestre apresenta os acertos da rodada", "/gato-mestre/noticia/2026/11/30/palpites.ghtml", "brasil"),
+            ("Final continental tem novos detalhes", "/futebol/libertadores/noticia/2026/11/30/final.ghtml", "america-do-sul"),
+        ]
+        for title, path, region in cases:
+            item = news.item_from(title, "https://ge.globo.com" + path, "2026-11-30T10:00:00Z", GE, NOW)
+            self.assertEqual((item["region"], item["topic"]), (region, "futebol"))
+
+    def test_general_region_quotas_reserve_football_without_removing_other_sports(self):
+        paths = {"brasil": ("futebol/brasileirao-serie-a", "volei"),
+                 "america-do-sul": ("futebol/libertadores", "atletismo/conmebol"),
+                 "mundo": ("futebol/futebol-internacional", "motor/formula-1")}
+        items = []
+        for region, (football_path, sports_path) in paths.items():
+            for number in range(35):
+                for path, date in ((football_path, "2026-11-29T10:00:00Z"), (sports_path, "2026-11-30T10:00:00Z")):
+                    items.append(news.item_from(f"Manchete esportiva verificada {region} {number}",
+                        f"https://ge.globo.com/{path}/noticia/2026/11/30/noticia-{number}.ghtml", date, GE, NOW))
+        selected = news.select_items(items)
+        self.assertEqual(len(selected), news.GENERAL_ITEMS)
+        for region, quota, football_minimum in news.GENERAL_REGION_QUOTAS:
+            regional = [item for item in selected if item["region"] == region]
+            self.assertEqual(len(regional), quota)
+            self.assertEqual(sum(item["topic"] == "futebol" for item in regional), football_minimum)
+            self.assertEqual(sum(item["topic"] == "esportes" for item in regional), quota - football_minimum)
+
+    def test_sparse_football_does_not_leave_empty_region_slots(self):
+        items = [news.item_from(f"Notícia recente de automobilismo {number}",
+                 f"https://ge.globo.com/motor/formula-1/noticia/2026/11/30/corrida-{number}.ghtml",
+                 "2026-11-30T10:00:00Z", GE, NOW) for number in range(70)]
+        football = news.item_from("Campeonato internacional tem novo líder",
+                    "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/11/30/lider.ghtml",
+                    "2026-11-29T10:00:00Z", GE, NOW)
+        selected = news.select_items([*items, football])
+        self.assertEqual(len(selected), news.GENERAL_ITEMS)
+        self.assertIn(football["id"], {item["id"] for item in selected})
+
+    def test_sparse_regions_fill_unused_slots_with_available_football_first(self):
+        items = []
+        for path in ("futebol/brasileirao-serie-a", "futebol/futebol-internacional", "volei", "motor/formula-1"):
+            for number in range(60):
+                items.append(news.item_from(f"Manchete esportiva verificada {number}",
+                    f"https://ge.globo.com/{path}/noticia/2026/11/30/rodada-{number}.ghtml",
+                    "2026-11-29T10:00:00Z" if "futebol" in path else "2026-11-30T10:00:00Z", GE, NOW))
+        selected = news.select_items(items)
+        self.assertEqual(len(selected), news.GENERAL_ITEMS)
+        self.assertEqual(sum(item["topic"] == "futebol" for item in selected), 45)
+        self.assertEqual(sum(item["topic"] == "esportes" for item in selected), 15)
+
+    def test_extra_editorial_feeds_deduplicate_and_survive_partial_outage(self):
+        domestic_url = "https://ge.globo.com/futebol/brasileirao-serie-a/noticia/2026/11/30/rodada.ghtml"
+        world_url = "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/11/30/campeonato.ghtml"
+        domestic = rss([("Brasileirão entra na rodada decisiva", domestic_url, "2026-11-30T10:00:00Z")])
+        world = rss([("Futebol internacional tem novo líder", world_url, "2026-11-30T10:00:00Z")])
+        def fetcher(source):
+            if source["id"] == "palmeiras":
+                return b"[]"
+            if source["feed"].endswith("futebol/libertadores/"):
+                raise RuntimeError("network secret must not escape")
+            return world if source["feed"].endswith("futebol/futebol-internacional/") else domestic
+        collected = news.collect(None, fetcher, NOW)
+        self.assertEqual(len(collected["items"]), 2)
+        self.assertEqual({(item["region"], item["topic"]) for item in collected["items"]}, {("brasil", "futebol"), ("mundo", "futebol")})
+        self.assertEqual([source["id"] for source in collected["sources"]], ["ge", "palmeiras"])
+        self.assertEqual(collected["sources"][0]["lastSuccessAt"], "2026-11-30T12:00:00Z")
+        self.assertIn("Parte dos feeds", collected["sources"][0]["error"])
+        self.assertNotIn("network secret", json.dumps(collected))
+        self.assertEqual(set(collected), {"version", "updatedAt", "windowDays", "maxItems", "sources", "clubFeeds", "items"})
+        def unavailable(source):
+            raise RuntimeError("offline")
+        preserved = news.collect(collected, unavailable, NOW)
+        self.assertEqual(preserved["items"], collected["items"])
+        self.assertEqual(preserved["sources"][0]["lastSuccessAt"], collected["sources"][0]["lastSuccessAt"])
+
 
 if __name__ == "__main__":
     unittest.main()
