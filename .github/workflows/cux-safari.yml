@@ -11,7 +11,7 @@ permissions:
 jobs:
   actual-safari:
     name: Safari real · tentativa separada dos três motores Linux
-    runs-on: macos-15
+    runs-on: macos-15-intel
     timeout-minutes: 8
     env:
       CUX_REAL_SAFARI: '1'
