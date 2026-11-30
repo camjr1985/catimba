@@ -59,7 +59,7 @@ jobs:
             const branch = 'codex/news-feed', path = 'news-data.json';
             const text = fs.readFileSync(path, 'utf8');
             const news = JSON.parse(text);
-            if (news.version !== 1 || !Array.isArray(news.items) || news.items.length > 60) throw new Error('Seleção inválida.');
+            if (news.version !== 1 || !Array.isArray(news.items) || news.items.length > 180) throw new Error('Seleção inválida.');
             try {
               await github.rest.git.getRef({...context.repo, ref:`heads/${branch}`});
             } catch (error) {

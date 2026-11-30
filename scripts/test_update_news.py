@@ -73,13 +73,13 @@ class NewsTests(unittest.TestCase):
 
     def test_limit_prevents_featured_team_from_dominating_other_sports(self):
         selected = news.select_items([ge_item(i, "palmeiras") for i in range(80)] + [ge_item(i) for i in range(80)])
-        self.assertEqual(len(selected), 60)
+        self.assertEqual(len(selected), 66)
         self.assertEqual(sum(item["topic"] == "palmeiras" for item in selected), 6)
-        self.assertEqual(len({item["id"] for item in selected}), 60)
+        self.assertEqual(len({item["id"] for item in selected}), 66)
 
     def test_allocation_fills_unused_slots_without_inventing_items(self):
         selected = news.select_items([ge_item(i) for i in range(90)] + [ge_item(200, "palmeiras")])
-        self.assertEqual(len(selected), 60)
+        self.assertEqual(len(selected), 61)
         self.assertEqual(sum(item["topic"] == "palmeiras" for item in selected), 1)
         self.assertEqual(news.select_items([]), [])
 
@@ -107,7 +107,7 @@ class NewsTests(unittest.TestCase):
         result = news.collect({"version": 1, "items": [old]}, lambda source: b'<!DOCTYPE rss [<!ENTITY x "x">]><rss/>', NOW)
         self.assertEqual(result["items"], [old])
         self.assertTrue(result["sources"][0]["error"])
-        self.assertEqual(set(result), {"version", "updatedAt", "windowDays", "maxItems", "sources", "items"})
+        self.assertEqual(set(result), {"version", "updatedAt", "windowDays", "maxItems", "sources", "clubFeeds", "items"})
 
     def test_malformed_previous_data_does_not_block_a_fresh_collection(self):
         malformed = {"version": 1, "sources": [{"id": []}], "items": [{"sourceId": []}]}
@@ -165,6 +165,46 @@ class NewsTests(unittest.TestCase):
         result = news.collect(previous, unavailable, NOW)
         self.assertIsNone(result["items"][0]["imageUrl"])
         self.assertIsNone(result["items"][0]["imageCredit"])
+
+    def test_each_club_keeps_six_recent_stories_with_room_for_general_news(self):
+        items = [ge_item(i) for i in range(100)]
+        for club_id, path in news.CLUB_PATHS.items():
+            for number in range(15):
+                item = news.item_from(f"Notícia do clube {club_id} {number}",
+                    f"https://ge.globo.com/{path}noticia/2026/11/30/noticia-{number}.ghtml",
+                    "2026-11-30T10:00:00Z", GE, NOW)
+                self.assertEqual(item["clubIds"], [club_id])
+                items.append(item)
+        selected = news.select_items(items)
+        self.assertEqual(len(selected), 180)
+        for club_id in news.CLUB_PATHS:
+            self.assertEqual(sum(club_id in item["clubIds"] for item in selected), 6)
+        self.assertEqual(sum(not item["clubIds"] for item in selected), 60)
+
+    def test_feed_membership_merges_with_story_path_and_survives_outage(self):
+        url = "https://ge.globo.com/futebol/brasileirao-serie-a/noticia/2026/11/30/proximo-jogo.ghtml"
+        payload = rss([("Confronto vale vaga para o próximo torneio", url, "2026-11-30T10:00:00Z")])
+        feeds = [source for source in news.CLUB_FEEDS if source["clubId"] in {"flamengo", "santos"}]
+        def fetcher(source):
+            return payload if source.get("clubId") else rss([]) if source["id"] == "ge" else b"[]"
+        collected = news.collect(None, fetcher, NOW, club_feeds=feeds)
+        self.assertEqual(len(collected["items"]), 1)
+        self.assertEqual(collected["items"][0]["clubIds"], ["flamengo", "santos"])
+        self.assertTrue(all(row["available"] for row in collected["clubFeeds"]))
+        def unavailable(source):
+            raise RuntimeError("offline")
+        preserved = news.collect(collected, unavailable, NOW, club_feeds=feeds)
+        self.assertEqual(preserved["items"], collected["items"])
+        self.assertFalse(any(row["available"] for row in preserved["clubFeeds"]))
+
+    def test_club_membership_is_not_inferred_from_ambiguous_title_words(self):
+        item = news.item_from("Santos e Internacional são nomes na notícia genérica",
+            "https://ge.globo.com/futebol/noticia/2026/11/30/futebol.ghtml",
+            "2026-11-30T10:00:00Z", GE, NOW)
+        self.assertEqual(item["clubIds"], [])
+        safe = news.item_from(item["title"], item["url"], item["publishedAt"], GE, NOW,
+                             saved_clubs=["flamengo", "invalid", {}, "santos"])
+        self.assertEqual(safe["clubIds"], ["flamengo", "santos"])
 
 
 if __name__ == "__main__":

@@ -1,4 +1,5 @@
 import {COMPETITION_BY_ID,competitionSeasonLabel,seasonDateMatches} from './competition-config.js?v=20261130-mundo';
+import {createClubNewsButton} from './club-news-link.js?v=20261130-clubes';
 const CONFIG=COMPETITION_BY_ID;
 const TTL=180_000,memory=new Map(),inFlight=new Map();
 const normalize=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
@@ -214,7 +215,7 @@ export function renderChampionshipStandings(container,data){
   if(data?.finalClassification?.length){
     const table=make('table'),head=make('thead'),headers=make('tr');table.append(make('caption',`${data.label} ${data.seasonLabel||data.season} · classificação da final`));
     for(const label of ['Pos.','Time','Fase','Classificação']){const th=make('th',label);th.scope='col';headers.append(th);}head.append(headers);table.append(head);
-    const body=make('tbody');for(const row of data.finalClassification){const tr=make('tr');for(const value of [row.rank,`${row.rank===1?'🏆 ':''}${row.teamName}`,row.stage,row.qualification])tr.append(make('td',String(value)));body.append(tr);}table.append(body);
+    const body=make('tbody');for(const row of data.finalClassification){const tr=make('tr');for(const value of [row.rank,`${row.rank===1?'🏆 ':''}${row.teamName}`,row.stage,row.qualification])tr.append(make('td',String(value)));const button=createClubNewsButton(document,row.teamName);if(button){tr.children[1].replaceChildren(button);if(row.rank===1)tr.children[1].append(make('span','🏆'));}body.append(tr);}table.append(body);
     const scroll=make('div',undefined,'table-scroll');scroll.append(table);root.append(scroll);
   }
   const groupRows=[];
@@ -232,6 +233,7 @@ export function renderChampionshipStandings(container,data){
     for(const row of group.rows){
       const tr=make('tr'),destination=row.qualification?(row.qualified||data.completed?'':'Zona: ')+row.qualification:'—';
       for(const value of [row.rank,`${data.champion?.teamId===row.teamId?'🏆 ':''}${row.teamName}`,row.points,row.played,row.wins,row.draws,row.losses,row.goalsFor,row.goalsAgainst,row.goalDifference,destination])tr.append(make('td',value===null||value===undefined?'—':String(value)));
+      const button=createClubNewsButton(document,row.teamName);if(button){tr.children[1].replaceChildren(button);if(data.champion?.teamId===row.teamId)tr.children[1].append(make('span','🏆'));}
       groupRows.push({node:tr,row});body.append(tr);
     }
     table.append(body);scroll.append(table);root.append(scroll);

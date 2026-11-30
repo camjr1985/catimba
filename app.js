@@ -16,11 +16,12 @@ import { mountBroadcastMode } from './broadcast.js?v=20261130-noticias-tv';
 import { mountXGallery } from './x-gallery.js?v=20261128-torcida';
 import { officialXPosts } from './x-posts.js?v=20261128-torcida';
 import { mountCentralNavigation } from './central-navigation.js?v=20261130-tabelas-palpites';
-import { fetchChampionshipStandings,renderChampionshipStandings } from './championship-standings.js?v=20261130-mundo';
+import { fetchChampionshipStandings,renderChampionshipStandings } from './championship-standings.js?v=20261130-clubes';
 import { mountMatchExplorer } from './match-explorer.js?v=20261130-mundo';
 import { fetchCompetitionCalendar } from './competition-calendar.js?v=20261130-mundo';
 import { COMPETITIONS,COMPETITION_BY_ID,competitionSeasonLabel } from './competition-config.js?v=20261130-mundo';
 import { brazilChampion,confirmedBrazilDestinations } from './brazil-honours.js?v=20261130-mundo';
+import { createClubNewsButton } from './club-news-link.js?v=20261130-clubes';
 
 const $ = id => document.getElementById(id);
 const KEY = 'catimba:v2';
@@ -517,7 +518,8 @@ function renderStandings(tables) {
         [view==='projection'&&item.tied?`${rank}*`:rank,teamName,stats.points,stats.gamesPlayed,stats.wins,stats.ties,stats.losses,stats.pointDifferential??stats.goalDifference].forEach(value=>row.append(element('td',value===undefined?'—':String(value))));
         row.append(zoneCell(zone,view==='real'?confirmed[teamName]:null));
       }
-      if(champion?.teamName===teamName){const badge=element('span','🏆 Campeão','champion-badge');badge.title=`Campeão real do Brasileirão ${season}`;row.children[view==='comparison'?0:1].append(badge);}
+      const teamCell=row.children[view==='comparison'?0:1],newsButton=createClubNewsButton(document,teamName);if(newsButton)teamCell.replaceChildren(newsButton);
+      if(champion?.teamName===teamName){const badge=element('span','🏆 Campeão','champion-badge');badge.title=`Campeão real do Brasileirão ${season}`;teamCell.append(badge);}
       body.append(row);
     }
     table.append(body);$('standings').append(table);
@@ -594,6 +596,7 @@ const archive=element('details');archive.id='final-archive';
 const archiveSummary=element('summary','Final da Libertadores · ver detalhes');archiveSummary.id='final-archive-summary';
 const finalPanel=$('live-match-panel').querySelector('.live-match');archive.append(archiveSummary,finalPanel,$('final-preview'));$('live-match-panel').append(archive);
 centralNavigation=mountCentralNavigation({container:$('central-navigation'),filters:document.querySelector('#predictions-section .filters'),onNavigate:navigateCentral});
+document.addEventListener('catimba:club-news',()=>navigateCentral('news'));
 for(const button of $('standings-switcher').querySelectorAll('[data-standings-shortcut]'))button.addEventListener('click',()=>navigateCentral(`brasileirao-${button.dataset.standingsShortcut}`));
 syncPredictionShortcuts();
 matchExplorer=mountMatchExplorer($('match-explorer'),{fixtures:currentFixtures(),getResults:()=>officialResults});

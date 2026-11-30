@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 import hashlib
@@ -18,7 +19,9 @@ import xml.etree.ElementTree as ET
 
 UTC = timezone.utc
 WINDOW_DAYS = 7
-MAX_ITEMS = 60
+MAX_ITEMS = 180
+GENERAL_ITEMS = 60
+CLUB_ITEMS = 6
 MAX_BYTES = 2_000_000
 SOURCES = (
     {"id": "ge", "name": "ge", "url": "https://ge.globo.com/",
@@ -28,6 +31,23 @@ SOURCES = (
      "kind": "wordpress", "hosts": {"palmeiras.com.br", "www.palmeiras.com.br"}},
 )
 SOURCE_BY_ID = {source["id"]: source for source in SOURCES}
+# These are the publisher's actual regional feeds. The short national paths for
+# clubs such as Santos and Grêmio are obsolete feeds with articles from 2018.
+CLUB_PATHS = {
+    "flamengo": "futebol/times/flamengo/", "palmeiras": "futebol/times/palmeiras/",
+    "atletico-mg": "futebol/times/atletico-mg/", "athletico-pr": "pr/futebol/times/athletico-pr/",
+    "botafogo": "futebol/times/botafogo/", "corinthians": "futebol/times/corinthians/",
+    "coritiba": "pr/futebol/times/coritiba/", "cruzeiro": "futebol/times/cruzeiro/",
+    "fluminense": "futebol/times/fluminense/", "gremio": "rs/futebol/times/gremio/",
+    "internacional": "rs/futebol/times/internacional/", "mirassol": "sp/tem-esporte/futebol/times/mirassol/",
+    "red-bull-bragantino": "sp/vale-do-paraiba-regiao/futebol/times/bragantino/",
+    "remo": "pa/futebol/times/remo/", "santos": "sp/santos-e-regiao/futebol/times/santos/",
+    "sao-paulo": "futebol/times/sao-paulo/", "vasco": "futebol/times/vasco/",
+    "vitoria": "ba/futebol/times/vitoria/", "bahia": "ba/futebol/times/bahia/",
+    "chapecoense": "sc/futebol/times/chapecoense/",
+}
+CLUB_FEEDS = tuple({**SOURCE_BY_ID["ge"], "feed": "https://pox.globo.com/rss/ge/" + path,
+                    "clubId": club_id} for club_id, path in CLUB_PATHS.items())
 IMAGE_HOSTS = {"ge": {"s2-ge.glbimg.com"}, "palmeiras": {"www.palmeiras.com.br", "palmeiras.com.br"}}
 MEDIA = "{http://search.yahoo.com/mrss/}"
 
@@ -180,7 +200,19 @@ def wordpress_image(post, source):
     return None, None
 
 
-def item_from(title, url, published_at, source, now, *, image=None, credit=None):
+def club_ids(url, source, saved=None):
+    """Membership is attributed by publisher feed/path, never a name substring."""
+    ids = {club_id for club_id, path in CLUB_PATHS.items() if "/times/" + path.split("/times/")[1] in url}
+    if source["id"] == "palmeiras":
+        ids.add("palmeiras")
+    if source.get("clubId") in CLUB_PATHS:
+        ids.add(source["clubId"])
+    if isinstance(saved, list):
+        ids.update(club_id for club_id in saved if isinstance(club_id, str) and club_id in CLUB_PATHS)
+    return sorted(ids)
+
+
+def item_from(title, url, published_at, source, now, *, image=None, credit=None, saved_clubs=None):
     title, url, date = clean_title(title), canonical_url(url, source), parse_date(published_at)
     if not title or not url or date is None:
         return None
@@ -192,7 +224,8 @@ def item_from(title, url, published_at, source, now, *, image=None, credit=None)
     return {"id": hashlib.sha256(url.encode("utf-8")).hexdigest()[:20],
             "title": title, "url": url, "sourceId": source["id"], "sourceName": source["name"],
             "publishedAt": iso(date), "topic": topic, "region": region,
-            "imageUrl": image, "imageCredit": image_credit(credit) if image else None}
+            "imageUrl": image, "imageCredit": image_credit(credit) if image else None,
+            "clubIds": club_ids(url, source, saved_clubs)}
 
 
 def region_for(title, url, source):
@@ -263,26 +296,26 @@ def fetch_source(source):
 
 def select_items(items):
     ordered = sorted(items, key=lambda item: (item["publishedAt"], item["id"]), reverse=True)
-    filtered, counts = [], {"ge": 0, "palmeiras": 0}
-    for item in ordered:
-        if item["topic"] == "palmeiras":
-            if counts[item["sourceId"]] >= 6:
-                continue
-            counts[item["sourceId"]] += 1
-        filtered.append(item)
-    selected = [item for item in filtered if item["topic"] == "palmeiras"]
-    selected_ids = {item["id"] for item in selected}
-    # Reserve room for each regional grouping when the source supplies it.
+    selected, selected_ids = [], set()
+    # Every available club keeps its own recent headlines even when the home
+    # feed is dominated by a final or one of the larger clubs.
+    for club_id in CLUB_PATHS:
+        for item in [item for item in ordered if club_id in item.get("clubIds", [])][:CLUB_ITEMS]:
+            if item["id"] not in selected_ids:
+                selected.append(item)
+                selected_ids.add(item["id"])
+    general = [item for item in ordered if not item.get("clubIds")]
+    # Apply quotas without making sparse regions reduce the general selection.
+    general_selected = []
     for region, limit in (("brasil", 24), ("america-do-sul", 12), ("mundo", 24)):
-        remaining = max(0, limit - sum(item["region"] == region for item in selected))
-        for item in [entry for entry in filtered if entry["region"] == region and entry["id"] not in selected_ids][:remaining]:
-            selected.append(item)
-            selected_ids.add(item["id"])
-    selected.extend(item for item in filtered if item["id"] not in selected_ids)
+        general_selected.extend([item for item in general if item["region"] == region][:limit])
+    seen_general = {item["id"] for item in general_selected}
+    general_selected.extend(item for item in general if item["id"] not in seen_general)
+    selected.extend(general_selected[:GENERAL_ITEMS])
     return sorted(selected[:MAX_ITEMS], key=lambda item: (item["publishedAt"], item["id"]), reverse=True)
 
 
-def collect(previous=None, fetcher=fetch_source, now=None):
+def collect(previous=None, fetcher=fetch_source, now=None, *, club_feeds=()):
     now = (now or datetime.now(UTC)).astimezone(UTC)
     previous = previous if isinstance(previous, dict) and previous.get("version") == 1 else {}
     source_rows = previous.get("sources") if isinstance(previous.get("sources"), list) else []
@@ -295,34 +328,51 @@ def collect(previous=None, fetcher=fetch_source, now=None):
         source = SOURCE_BY_ID.get(old.get("sourceId")) if isinstance(old.get("sourceId"), str) else None
         if source:
             valid = item_from(old.get("title"), old.get("url"), old.get("publishedAt"), source, now,
-                              image=old.get("imageUrl"), credit=old.get("imageCredit"))
+                              image=old.get("imageUrl"), credit=old.get("imageCredit"), saved_clubs=old.get("clubIds"))
             if valid:
                 merged[valid["url"]] = valid
     statuses = []
-    for source in SOURCES:
+    def ingest(source):
         last = parse_date(old_sources.get(source["id"], {}).get("lastSuccessAt"))
         status = {key: source[key] for key in ("id", "name", "url")}
         status.update(lastSuccessAt=iso(last) if last and last <= now + timedelta(minutes=5) else None, error=None)
+        fresh = []
         try:
             data = fetcher(source)
             if not isinstance(data, bytes) or len(data) > MAX_BYTES:
                 raise ValueError("invalid response")
-            for item in parse_source(data, source, now):
-                old = merged.get(item["url"])
-                if old and old.get("imageUrl"):
-                    if not item["imageUrl"]:
-                        item["imageUrl"], item["imageCredit"] = old["imageUrl"], old.get("imageCredit")
-                    elif item["imageUrl"] == old["imageUrl"] and not item["imageCredit"]:
-                        item["imageCredit"] = old.get("imageCredit")
-                merged[item["url"]] = item
+            fresh = parse_source(data, source, now)
             status["lastSuccessAt"] = iso(now)
         except HTTPError as error:
             status["error"] = f"Fonte indisponível (HTTP {error.code}). Últimas manchetes válidas preservadas."
         except Exception:
             status["error"] = "Não foi possível atualizar esta fonte. Últimas manchetes válidas preservadas."
-        statuses.append(status)
+        return source, status, fresh
+    feeds = [*SOURCES, *club_feeds]
+    # Bounded parallel I/O keeps twenty club feeds within the scheduled job's
+    # time limit. The merge below stays deterministic in configured feed order.
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        fetched = list(pool.map(ingest, feeds))
+    feed_statuses = []
+    for source, status, fresh in fetched:
+        if source.get("clubId"):
+            feed_statuses.append({"clubId": source["clubId"], "url": source["feed"],
+                                  "available": not bool(status["error"])})
+        else:
+            statuses.append(status)
+        for item in fresh:
+            old = merged.get(item["url"])
+            if old:
+                item["clubIds"] = sorted(set(item["clubIds"]) | set(old.get("clubIds", [])))
+                if old.get("imageUrl"):
+                    if not item["imageUrl"]:
+                        item["imageUrl"], item["imageCredit"] = old["imageUrl"], old.get("imageCredit")
+                    elif item["imageUrl"] == old["imageUrl"] and not item["imageCredit"]:
+                        item["imageCredit"] = old.get("imageCredit")
+            merged[item["url"]] = item
+    selected = select_items(list(merged.values()))
     return {"version": 1, "updatedAt": iso(now), "windowDays": WINDOW_DAYS, "maxItems": MAX_ITEMS,
-            "sources": statuses, "items": select_items(list(merged.values()))}
+            "sources": statuses, "clubFeeds": feed_statuses, "items": selected}
 
 
 def main():
@@ -335,7 +385,7 @@ def main():
             previous = json.loads(args.output.read_text(encoding="utf-8"))
         except (ValueError, OSError):
             pass
-    result = collect(previous)
+    result = collect(previous, club_feeds=CLUB_FEEDS)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     temporary = args.output.with_suffix(args.output.suffix + ".tmp")
     temporary.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
