@@ -1,4 +1,4 @@
-import { COMPETITION_BY_ID,seasonDateMatches } from './competition-config.js';
+import { COMPETITION_BY_ID,seasonDateMatches } from './competition-config.js?v=20261130-brasil';
 const CACHE_TTL = 30_000;
 const memory = new Map();
 const inFlight = new Map();

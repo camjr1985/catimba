@@ -1,0 +1,74 @@
+name: Atualizar tabelas e documentos oficiais
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/football.yml'
+      - 'scripts/update-football.cjs'
+      - 'scripts/test_update-football.cjs'
+  schedule:
+    - cron: '41 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: catimba-football-feed
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Conferir interpretação das fontes
+        run: node scripts/test_update-football.cjs
+      - name: Recuperar últimas cópias oficiais
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const fs = require('node:fs');
+            for (const path of ['official-standings-data.json','official-clubs-data.json','official-borderos-data.json']) {
+              try {
+                const {data} = await github.rest.repos.getContent({...context.repo,path,ref:'codex/football-feed'});
+                if (data.type !== 'file' || data.size > 4000000 || data.encoding !== 'base64') throw new Error('Cópia inválida.');
+                const text = Buffer.from(data.content,'base64').toString('utf8');
+                if (JSON.parse(text).version !== 1) throw new Error('Versão inválida.');
+                fs.writeFileSync(path,text);
+              } catch (error) {
+                if (error.status !== 404) throw error;
+                core.info(`Primeira coleta de ${path}: usando a cópia inicial.`);
+              }
+            }
+      - name: Consultar CBF Séries A, B, C e D
+        run: node scripts/update-football.cjs 2026 2027
+      - name: Publicar somente dados públicos na branch de futebol
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const fs = require('node:fs'), branch = 'codex/football-feed';
+            let parent;
+            try { const {data} = await github.rest.git.getRef({...context.repo,ref:`heads/${branch}`}); parent=data.object.sha; }
+            catch(error) {
+              if(error.status!==404) throw error;
+              await github.rest.git.createRef({...context.repo,ref:`refs/heads/${branch}`,sha:context.sha}); parent=context.sha;
+            }
+            const {data:commit} = await github.rest.git.getCommit({...context.repo,commit_sha:parent});
+            const tree=[];
+            for(const path of ['official-standings-data.json','official-clubs-data.json','official-borderos-data.json']) {
+              const content=fs.readFileSync(path,'utf8'), parsed=JSON.parse(content);
+              if(parsed.version!==1 || Buffer.byteLength(content)>4000000) throw new Error('Dados públicos inválidos.');
+              tree.push({path,mode:'100644',type:'blob',content});
+            }
+            const {data:nextTree}=await github.rest.git.createTree({...context.repo,base_tree:commit.tree.sha,tree});
+            if(nextTree.sha===commit.tree.sha){core.info('Dados já publicados.');return;}
+            const {data:nextCommit}=await github.rest.git.createCommit({...context.repo,message:'Atualizar tabelas e documentos públicos da CBF',tree:nextTree.sha,parents:[parent]});
+            await github.rest.git.updateRef({...context.repo,ref:`heads/${branch}`,sha:nextCommit.sha,force:false});

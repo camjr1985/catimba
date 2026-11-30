@@ -1,4 +1,4 @@
-import { fetchLiveMatch } from './live-match-data.js?v=20261130-mundo';
+import { fetchLiveMatch } from './live-match-data.js?v=20261130-brasil';
 
 const clean=value=>typeof value==='string'?value.trim().slice(0,120):'';
 const score=value=>Number.isInteger(value)&&value>=0?String(value):'—';

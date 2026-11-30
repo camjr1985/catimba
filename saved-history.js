@@ -101,7 +101,7 @@ export function mountSavedHistory(container,{
       variantCount+=extras.length;
       const versionsRow=create('tr',undefined,'saved-history__versions-row'),cell=create('td');cell.colSpan=ordered.length+4;
       const details=create('details',undefined,'saved-history__versions');
-      details.open=true;
+      details.open=extras.some(({record})=>!String(record.sourceKey).startsWith('catimba:autosave:')&&!String(record.sourceKey).startsWith('catimba:indexeddb:'));
       details.append(create('summary',`${extras.length} outro${extras.length===1?' registro preservado':'s registros preservados'} deste jogo`));
       const list=create('ul');
       for(const {record,label} of extras){

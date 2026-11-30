@@ -1,11 +1,32 @@
-/** ESPN competition identifiers and season conventions verified against the public source. */
+import {BRAZIL_FEDERATIONS} from './official-football-sources.js?v=20261130-brasil';
+import {STATE_REGIONS} from './football-regions.js?v=20261130-regioes';
+
+const STATE_IDS={AC:'acreano',AL:'alagoano',AP:'amapaense',AM:'amazonense',BA:'baiano',CE:'cearense',DF:'brasiliense',ES:'capixaba',GO:'goiano',MA:'maranhense',MT:'mato-grossense',MS:'sul-mato-grossense',MG:'mineiro',PA:'paraense',PB:'paraibano',PR:'paranaense',PE:'pernambucano',PI:'piauiense',RJ:'carioca',RN:'potiguar',RS:'gaucho',RO:'rondoniense',RR:'roraimense',SC:'catarinense',SP:'paulista',SE:'sergipano',TO:'tocantinense'};
+// Only these four state feeds were confirmed in the publisher's competition selector and API.
+const STATE_FEEDS={
+  RJ:{league:'bra.camp.carioca',names:['braziliancampeonatocarioca','brazilcarioca','campeonatocarioca']},
+  SP:{league:'bra.camp.paulista',names:['braziliancampeonatopaulista','brazilpaulista','campeonatopaulista']},
+  MG:{league:'bra.camp.mineiro',names:['braziliancampeonatomineiro']},
+  RS:{league:'bra.camp.gaucho',names:['braziliancampeonatogaucho']}
+};
+const states=BRAZIL_FEDERATIONS.map(federation=>({
+  id:STATE_IDS[federation.uf],label:federation.competitionLabel,region:'Brasil',seasonMode:'calendar',format:'cup',
+  uf:federation.uf,brRegion:STATE_REGIONS[federation.uf],scope:'state',
+  league:STATE_FEEDS[federation.uf]?.league||null,names:STATE_FEEDS[federation.uf]?.names||[],
+  officialUrl:federation.officialUrl,standingsUrl:federation.standingsUrl||federation.officialUrl,standingsBySeason:federation.standingsBySeason,sourceName:federation.name
+})).sort((a,b)=>a.label.localeCompare(b.label,'pt-BR'));
+
+/** Confirmed identifiers only. A state without an API feed still links to its federation. */
 export const COMPETITIONS=Object.freeze([
-  {id:'brasileirao',label:'Brasileirão Série A',league:'bra.1',region:'Brasil',seasonMode:'calendar',names:['brazilianseriea','campeonatobrasileiroseriea'],format:'league'},
+  {id:'brasileirao',label:'Brasileirão Série A',league:'bra.1',region:'Brasil',seasonMode:'calendar',names:['brazilianseriea','campeonatobrasileiroseriea'],format:'league',scope:'national',division:'A'},
+  // Do not infer lower-division titles from Série A's double round-robin formula.
+  {id:'brasileirao-b',label:'Brasileirão Série B',league:'bra.2',region:'Brasil',seasonMode:'calendar',names:['brazilianserieb'],format:'mixed',scope:'national',division:'B'},
+  {id:'brasileirao-c',label:'Brasileirão Série C',league:'bra.3',region:'Brasil',seasonMode:'calendar',names:['brazilianseriec'],format:'mixed',finalDecidesTitle:true,scope:'national',division:'C'},
+  {id:'brasileirao-d',label:'Brasileirão Série D',league:'bra.4',region:'Brasil',seasonMode:'calendar',names:['brazilianseried'],format:'mixed',finalDecidesTitle:true,scope:'national',division:'D'},
+  {id:'copa-brasil',label:'Copa do Brasil',league:'bra.copa_do_brazil',region:'Brasil',seasonMode:'calendar',names:['copadobrasil','copadobrazil'],format:'cup',knockout:true,scope:'national'},
+  ...states,
   {id:'libertadores',label:'Libertadores',league:'conmebol.libertadores',region:'América do Sul',seasonMode:'calendar',names:['conmebollibertadores','copalibertadores'],format:'cup'},
-  {id:'copa-brasil',label:'Copa do Brasil',league:'bra.copa_do_brazil',region:'Brasil',seasonMode:'calendar',names:['copadobrasil','copadobrazil'],format:'cup',knockout:true},
   {id:'sul-americana',label:'Copa Sul-Americana',league:'conmebol.sudamericana',region:'América do Sul',seasonMode:'calendar',names:['conmebolsudamericana','copasudamericana'],format:'cup'},
-  {id:'carioca',label:'Campeonato Carioca',league:'bra.camp.carioca',region:'Brasil',seasonMode:'calendar',names:['braziliancampeonatocarioca','brazilcarioca','campeonatocarioca'],format:'cup'},
-  {id:'paulista',label:'Campeonato Paulista',league:'bra.camp.paulista',region:'Brasil',seasonMode:'calendar',names:['braziliancampeonatopaulista','brazilpaulista','campeonatopaulista'],format:'cup'},
   {id:'argentina',label:'Campeonato Argentino',league:'arg.1',region:'América do Sul',seasonMode:'calendar',names:['argentineprimeradivision','argentineliga profesionaldefutbol','argentineligaprofesionaldefutbol'],format:'cup'},
   {id:'premier-league',label:'Premier League · Inglaterra',league:'eng.1',region:'Europa',seasonMode:'split',names:['englishpremierleague'],format:'league'},
   {id:'la-liga',label:'La Liga · Espanha',league:'esp.1',region:'Europa',seasonMode:'split',names:['spanishlaliga','spanishprimeradivision'],format:'league'},

@@ -1,5 +1,5 @@
 const MAX_SOURCE_SIZE = 5_000_000;
-const SOURCE_KEY = /^(?:catimba|catimba:(?:before-import|recovery|before-recovery):.+)$/;
+const SOURCE_KEY = /^(?:catimba|catimba:(?:before-import|recovery|before-recovery):.+|catimba:autosave:v1:\d+)$/;
 const OLD_KEY = /^\d+-\d+$/;
 const PARTICIPANT_ID = /^[a-zA-Z0-9:-]{1,100}$/;
 const own = (value, key) => value !== null && typeof value === 'object' && Object.hasOwn(value, key);
@@ -43,7 +43,7 @@ function readableState(value) {
 
 function sourceLabel(key) {
   if(key==='catimba')return 'Histórico da primeira versão';
-  const label=key.startsWith('catimba:before-import:')?'Cópia anterior à importação':key.startsWith('catimba:before-recovery:')?'Cópia anterior à recuperação':'Cópia de recuperação';
+  const label=key.startsWith('catimba:autosave:v1:')?'Cópia automática local':key.startsWith('catimba:before-import:')?'Cópia anterior à importação':key.startsWith('catimba:before-recovery:')?'Cópia anterior à recuperação':'Cópia de recuperação';
   const stamp=key.slice(key.lastIndexOf(':')+1);
   const date=new Date(Number(stamp));
   const when=/^\d+$/.test(stamp)&&Number.isFinite(date.getTime())?new Intl.DateTimeFormat('pt-BR',{timeZone:'Europe/Lisbon',dateStyle:'short',timeStyle:'short'}).format(date):'data anterior';
