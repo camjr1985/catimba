@@ -48,6 +48,7 @@ export function mountTitlePicks(container, {
   const people = participants.filter(person => person && typeof person.id === 'string' && typeof person.name === 'string');
   const tournaments = competitions.filter(item => item && typeof item.key === 'string');
   const games = finals.filter(item => item && typeof item.id === 'string');
+  const editableGames = games.filter(game => !game.predictionClosed);
   const picks = new Map();
   const scores = new Map();
   const officialNodes = new Map();
@@ -196,7 +197,7 @@ export function mountTitlePicks(container, {
     card.append(choices);
 
     const scoreGrid = create('div', 'title-picks__scores');
-    games.forEach(game => {
+    editableGames.forEach(game => {
       const fieldset = create('fieldset', 'title-picks__final-pick');
       fieldset.append(create('legend', '', `Palpite · ${game.title || 'Final'}`));
       const comparison = create('p', 'title-picks__comparison title-picks__score-comparison');
@@ -233,7 +234,7 @@ export function mountTitlePicks(container, {
       });
       fieldset.append(match, comparison); scoreGrid.append(fieldset);
     });
-    if (games.length) card.append(scoreGrid);
+    if (editableGames.length) card.append(scoreGrid);
     const feedback = create('p', 'title-picks__status');
     feedback.setAttribute('role', 'status'); feedback.setAttribute('aria-live', 'polite');
     statusNodes.set(person.id, feedback); card.append(feedback);
@@ -243,7 +244,7 @@ export function mountTitlePicks(container, {
   wrapper.append(grid);
 
   const officialGrid = create('div', 'title-picks__officials');
-  games.forEach(game => {
+  editableGames.forEach(game => {
     const card = create('article', 'title-picks__official');
     card.dataset.fixtureId = game.id;
     card.append(create('h4', 'title-picks__official-heading', `Resultado real · ${game.title || 'Final'}`),

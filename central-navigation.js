@@ -14,7 +14,7 @@ export function mountCentralNavigation({container,filters,sections={},onNavigate
   const heading=make('h2','central-navigation__heading','Central do Catimba');
   heading.id=`central-navigation-title-${++centralNavigationSequence}`;
   root.setAttribute('role','region');root.setAttribute('aria-labelledby',heading.id);
-  const introduction=make('p','central-navigation__intro','O Brasileirão vem primeiro. Escolha também as principais ligas e copas do mundo, ou acompanhe as notícias da semana.');
+  const introduction=make('p','central-navigation__intro','Aqui o palpite é o mais importante! Você também pode acompanhar as principais ligas e as notícias da semana.');
   const selection=make('p','central-navigation__selection');selection.setAttribute('aria-live','polite');
   const filterArea=make('div','central-navigation__filters');
   if(filters)filterArea.append(filters);
