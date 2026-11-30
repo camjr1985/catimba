@@ -17,7 +17,7 @@ on:
       suite:
         description: 'Sete comportamentos da auditoria ou suite completa'
         type: choice
-        options: [baseline, all]
+        options: [baseline, perf, all]
         default: baseline
 
 permissions:
@@ -57,7 +57,7 @@ jobs:
           const sourceRef = process.env.INPUT_SOURCE_REF || target.sourceRef;
           const suite = process.env.INPUT_SUITE || target.suite;
           if (!/^[a-f0-9]{40}$/.test(sourceRef)) throw new Error('A fonte deve ser um SHA completo.');
-          if (!['baseline', 'all'].includes(suite)) throw new Error('Suite inválida.');
+          if (!['baseline', 'perf', 'all'].includes(suite)) throw new Error('Suite inválida.');
           if (!/^\d+\.\d+\.\d+$/.test(target.playwrightVersion)) throw new Error('Playwright sem versão fixa.');
           fs.mkdirSync(process.env.CUX_ARTIFACTS_DIR, { recursive: true });
           fs.writeFileSync(process.env.CUX_ARTIFACTS_DIR + '/target.json', JSON.stringify({ ...target, sourceRef, suite, harnessRef: process.env.CUX_HARNESS_REF }, null, 2));
@@ -90,5 +90,19 @@ jobs:
         with:
           name: cux-${{ steps.target.outputs.source_ref }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: cux-artifacts/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Publicar também evidência compacta sem os traces grandes
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: cux-summary-${{ steps.target.outputs.source_ref }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            cux-artifacts/evidence.json
+            cux-artifacts/results.json
+            cux-artifacts/target.json
+            cux-artifacts/playwright-version.txt
+            cux-artifacts/runner-os.txt
+            cux-artifacts/perf/
           if-no-files-found: error
           retention-days: 30

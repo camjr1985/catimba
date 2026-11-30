@@ -37,10 +37,11 @@ async function fixtures(page) {
   });
 }
 
-async function home(page) {
-  await page.goto('?secao=news', { waitUntil: 'domcontentloaded' });
+const headline = (page, title = TITLE) => page.locator('.news-room .news-headline').filter({ hasText: title }).first();
+async function home(page, query = '?secao=news') {
+  await page.goto(query, { waitUntil: 'domcontentloaded' });
   await expect(page.locator('body')).toHaveAttribute('data-site-section', 'news');
-  await expect(page.locator('.news-grid .news-headline').filter({ hasText: TITLE })).toBeVisible();
+  await expect(headline(page)).toBeVisible();
 }
 
 async function geometry(page) {
@@ -73,7 +74,7 @@ test('@aceite-futuro reflow na matriz de larguras — falha conhecida em 240px n
     const result = await geometry(page), failed = result.scrollWidth > result.width + 1;
     await evidence(page, info, `overflow-${width}`, result, failed);
     expect.soft(result.scrollWidth, `documento em ${width}px; ${JSON.stringify(result.offenders)}`).toBeLessThanOrEqual(result.width + 1);
-    await expect.soft(page.locator('.news-grid .news-headline').filter({ hasText: TITLE }), `chamada em ${width}px`).toBeVisible();
+    await expect.soft(headline(page), `chamada em ${width}px`).toBeVisible();
   }
 });
 
@@ -81,7 +82,7 @@ test('@regressao leitor cabe e Escape restaura foco no fluxo simples', async ({ 
   await home(page);
   for (const [width, height] of matrix.leitor_viewports) {
     await page.setViewportSize({ width, height });
-    const opener = page.locator('.news-grid .news-headline').filter({ hasText: TITLE });
+    const opener = headline(page);
     await opener.focus(); await opener.click();
     const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible();
@@ -100,8 +101,9 @@ test('@regressao leitor cabe e Escape restaura foco no fluxo simples', async ({ 
 });
 
 test('@aceite-futuro foco após destacar — falha conhecida: retorna para BODY', async ({ page }, info) => {
-  await home(page);
-  await page.locator('.news-grid .news-headline').filter({ hasText: TITLE }).click();
+  // Public readers have no editorial controls; exercise the same highlight/focus behavior in production mode.
+  await home(page, '?secao=news&producao=1');
+  await headline(page).click();
   await page.getByRole('dialog').getByRole('button', { name: 'Destacar notícia', exact: true }).click();
   await page.keyboard.press('Escape');
   const active = await page.evaluate(() => ({ tag: document.activeElement.tagName, text: document.activeElement.textContent.trim() }));
@@ -115,7 +117,7 @@ test('@aceite-futuro notícia cedo e URL recarregável — falhas conhecidas', a
   for (const [width, height] of matrix.entrada_viewports) {
     await page.setViewportSize({ width, height });
     await page.evaluate(() => scrollTo(0, 0));
-    const result = await page.locator('.news-grid .news-headline').first().evaluate(el => {
+    const result = await page.locator('.news-room .news-headline').first().evaluate(el => {
       const rect = el.getBoundingClientRect();
       return { headlineY: rect.top, headlineBottom: rect.bottom, viewportHeight: innerHeight };
     });
@@ -125,7 +127,7 @@ test('@aceite-futuro notícia cedo e URL recarregável — falhas conhecidas', a
     expect.soft(result.headlineBottom, `título completo dentro da primeira viewport ${width}x${height}`).toBeLessThanOrEqual(height);
   }
   const before = page.url();
-  await page.locator('.news-grid .news-headline').filter({ hasText: TITLE }).click();
+  await headline(page).click();
   const articleUrl = page.url();
   expect.soft(articleUrl, 'abrir uma notícia precisa gerar endereço interno próprio').not.toBe(before);
   if (articleUrl === before) {
@@ -135,22 +137,22 @@ test('@aceite-futuro notícia cedo e URL recarregável — falhas conhecidas', a
   // Página nova tem storage limpo: prova que a URL transporta o estado.
   const other = await page.context().newPage();
   await fixtures(other); await other.goto(articleUrl, { waitUntil: 'domcontentloaded' });
-  await expect(other.getByRole('heading', { name: TITLE, exact: true })).toBeVisible();
+  await expect(other.locator('.news-reader').getByRole('heading', { name: TITLE, exact: true })).toBeVisible();
   await other.reload({ waitUntil: 'domcontentloaded' });
-  await expect(other.getByRole('heading', { name: TITLE, exact: true })).toBeVisible();
+  await expect(other.locator('.news-reader').getByRole('heading', { name: TITLE, exact: true })).toBeVisible();
   await other.close();
 });
 
 test('@aceite-futuro feed e leitura funcionam sem AbortSignal.timeout', async ({ page }) => {
   await page.addInitScript(() => { Object.defineProperty(AbortSignal, 'timeout', { value: undefined, configurable: true }); });
   await home(page);
-  await page.locator('.news-grid .news-headline').filter({ hasText: TITLE }).click();
+  await headline(page).click();
   await expect(page.getByRole('dialog')).toContainText('Resumo próprio de teste');
 });
 
 test('@aceite-futuro título extremo não alarga o leitor', async ({ page }, info) => {
   await home(page);
-  await page.locator('.news-grid .news-headline').filter({ hasText: LONG_TITLE }).click();
+  await headline(page, LONG_TITLE).click();
   const dialog = page.getByRole('dialog');
   await expect(dialog).toContainText('Resumo próprio de teste');
   const result = await dialog.evaluate(el => ({ scrollWidth: el.scrollWidth, clientWidth: el.clientWidth }));
@@ -160,20 +162,21 @@ test('@aceite-futuro título extremo não alarga o leitor', async ({ page }, inf
 
 test('@regressao buscar, zerar resultados e carregar mais com dados fixos', async ({ page }) => {
   await home(page);
-  const cards = page.locator('.news-grid .news-card');
+  const cards = page.locator('.news-room .news-card');
+  const uniqueTitles = async () => new Set(await cards.locator('.news-headline').allTextContents()).size;
   const search = page.locator('.news-toolbar input[aria-label="Buscar notícia"]');
   const more = page.getByRole('button', { name: 'Ver mais notícias', exact: true });
-  await expect(cards).toHaveCount(6);
+  await expect.poll(uniqueTitles).toBe(6);
   await more.click();
-  await expect(cards).toHaveCount(8);
+  await expect.poll(uniqueTitles).toBe(8);
   await expect(more).toBeHidden();
   await search.fill('prepara a próxima partida');
-  await expect(cards).toHaveCount(1);
-  await expect(cards.first()).toContainText(TITLE);
+  await expect.poll(uniqueTitles).toBe(1);
+  await expect(headline(page)).toBeVisible();
   await search.fill('consulta-qa-sem-correspondencia');
-  await expect(cards).toHaveCount(0);
+  await expect.poll(uniqueTitles).toBe(0);
   await expect(page.locator('.news-grid .empty')).toContainText('Nenhuma notícia encontrada');
   await search.fill('');
-  await expect(cards).toHaveCount(6);
+  await expect.poll(uniqueTitles).toBe(6);
   await expect(more).toBeVisible();
 });

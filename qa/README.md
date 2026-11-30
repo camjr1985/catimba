@@ -22,4 +22,14 @@ Para o DEPOIS, publicar outra branch `codex/cux-qa-*` com apenas `qa/target.json
 
 WebKit Linux não equivale a Safari real. Chromium não certifica Android físico, Samsung Internet, WhatsApp ou Instagram. Viewport e CSS zoom não equivalem a zoom real do navegador. Safari real, aparelhos Android, navegadores internos WhatsApp/Instagram, zoom real 200%/400%, VoiceOver/TalkBack, teclado virtual, safe areas, barras dinâmicas, pinch zoom e desempenho em rede móvel permanecem **não testados** até haver ambiente autorizado e evidência própria.
 
-As regressões ampliadas CUX serão acrescentadas preservando os sete comportamentos: render progressivo com uma fonte atrasada 12s, snapshots recentes, histórico e link limpo, APIs ausentes, texto 200%, CSS zoom 200%/400%, orientação e foco do salto ao conteúdo. Esses testes não substituem as pendências manuais acima.
+As regressões ampliadas CUX preservam os sete comportamentos: render progressivo com uma fonte atrasada 12s, snapshots recentes, histórico e link limpo, APIs ausentes, texto 200%, CSS zoom 200%/400%, orientação e foco do salto ao conteúdo. Os seletores agora abrangem a manchete principal e a grade sem duplicar o mesmo artigo; o destaque é testado no modo produção. Esses testes não substituem as pendências manuais acima.
+
+## Evidência do baseline executado
+
+[Run 46491863642](https://github.com/camjr1985/catimba/actions/runs/46491863642) em fonte `13ee4ba65f357f6a98d69c5f0cb36156191a0e69`: **9 passaram, 12 falharam**, com os 21 casos executados. Em cada motor falharam overflow em 240px, foco após destaque, primeira manchete/URL e API `AbortSignal.timeout` ausente. As seis dimensões do leitor, título extremo e busca/carregar mais passaram nos três. [Artifact completo](https://github.com/camjr1985/catimba/actions/runs/46491863642/artifacts/15411129838). O checkout da fonte permaneceu sem alterações. O primeiro push teve erro de validação do YAML antes de iniciar jobs; não é contado como teste executado.
+
+## Desempenho de laboratório comparável
+
+`suite: "perf"` executa apenas `performance.spec.cjs` (duas condições × três motores = seis casos), sem repetir os 21 comportamentos. A branch `codex/cux-qa-baseline-perf` mede a mesma fonte `13ee4ba`; depois usar a mesma suite/fixture na fonte CUX. `suite: "all"` inclui comportamentos e desempenho.
+
+Cada condição usa contexto novo, 390×844, os mesmos oito artigos, assets locais reais e bloqueio idêntico de imagens externas: fonte local imediata com fonte remota imediata ou atrasada 12s. Os JSONs registam recursos, `encodedBodySize`, transferências, imagens do cabeçalho, posição/tempo da manchete, LCP/CLS apenas se o motor os suportar, e tempo de uma interação de busca até o próximo frame. Falta de suporte não vira zero. São observações sintéticas de laboratório, sem alegação de INP, p75, Core Web Vitals de campo ou rede móvel. RUM permanece pendente.

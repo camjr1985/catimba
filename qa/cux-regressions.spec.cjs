@@ -1,0 +1,193 @@
+'use strict';
+const { test, expect } = require('@playwright/test');
+const f = require('./news-fixtures.cjs');
+
+test.beforeEach(async ({ page, browser }, info) => {
+  await f.attach(info, 'environment', { scenario: info.title, browser: info.project.name, browserVersion: browser.version(),
+    viewport: page.viewportSize(), sourceRef: process.env.CUX_SOURCE_REF, platform: process.platform });
+});
+
+test('@CUX07 seleção local aparece antes de 1s com fonte remota atrasada 12s', async ({ page }, info) => {
+  const events = await f.install(page, { remoteDelayMs: 12000 });
+  await page.addInitScript(title => {
+    window.__cuxFirstHeadlineMs = null;
+    const observer = new MutationObserver(() => {
+      const node = [...document.querySelectorAll('.news-headline')].find(el => el.textContent.includes(title) && el.getBoundingClientRect().height);
+      if (node) { window.__cuxFirstHeadlineMs = performance.now(); observer.disconnect(); }
+    });
+    observer.observe(document, { childList: true, subtree: true });
+  }, f.TITLE);
+  await f.home(page);
+  const firstHeadlineMs = await page.evaluate(() => window.__cuxFirstHeadlineMs);
+  await f.attach(info, 'progressive-first-headline', { firstHeadlineMs, requirementMs: 1000, remoteDelayMs: 12000, events });
+  expect.soft(firstHeadlineMs).not.toBeNull();
+  expect.soft(firstHeadlineMs).toBeLessThan(1000);
+  await f.headline(page).click();
+  await expect(f.reader(page)).toContainText(f.SUMMARY);
+  await expect.poll(() => events.some(event => event.source === 'remote' && event.fulfilledAt), { timeout: 15000 }).toBe(true);
+  await f.attach(info, 'progressive-after-remote', { events });
+});
+
+test('@CUX08 snapshot recente com 348 feeds vence antigo com 349', async ({ page }, info) => {
+  const local = f.payload({ title: f.TITLE + ' · seleção recente', ageMs: 60000, feedCount: 348 });
+  const remote = f.payload({ title: 'QA Catimba: seleção antiga não pode vencer', ageMs: 5 * 3600000, feedCount: 349 });
+  const events = await f.install(page, { local, remote, remoteDelayMs: 300 });
+  await f.home(page);
+  await expect.poll(() => events.some(e => e.source === 'remote' && e.fulfilledAt)).toBe(true);
+  await expect(f.headline(page, local.items[0].title)).toBeVisible();
+  await expect(f.headline(page, remote.items[0].title)).toHaveCount(0);
+  await f.attach(info, 'freshness', { local: { updatedAt: local.updatedAt, feedCount: local.clubFeeds.length }, remote: { updatedAt: remote.updatedAt, feedCount: remote.clubFeeds.length }, events });
+});
+
+test('@CUX07 cache recente permite leitura enquanto ambas as fontes aguardam', async ({ page }, info) => {
+  const cached = f.payload();
+  await f.install(page, { localDelayMs: 12000, remoteDelayMs: 12000, clearStorage: false });
+  await page.addInitScript(value => localStorage.setItem('catimba:news:v1', JSON.stringify(value)), cached);
+  const startedAt = Date.now(); await f.home(page);
+  const elapsedMs = Date.now() - startedAt;
+  await f.attach(info, 'cached-first-headline', { elapsedMs, delayedSourcesMs: 12000 });
+  expect(elapsedMs).toBeLessThan(1000);
+  await f.headline(page).click(); await expect(f.reader(page)).toContainText(f.SUMMARY);
+});
+
+test('@CUX05 busca, URL da notícia, voltar/avançar e link limpo recarregável', async ({ page, browser }, info) => {
+  await f.install(page); await f.home(page);
+  await page.getByRole('searchbox', { name: 'Buscar notícia', exact: true }).fill('prepara a próxima partida');
+  const filteredURL = page.url(); expect(new URL(filteredURL).searchParams.get('busca')).toBe('prepara a próxima partida');
+  await f.headline(page).click(); const articleURL = page.url();
+  expect(new URL(articleURL).searchParams.get('noticia')).toBe(f.ARTICLE_URL);
+  await page.goBack(); await expect(f.reader(page)).toHaveCount(0);
+  await expect(page.getByRole('searchbox', { name: 'Buscar notícia', exact: true })).toHaveValue('prepara a próxima partida');
+  await expect(f.headline(page)).toBeFocused();
+  await page.goForward(); await expect(f.reader(page)).toContainText(f.SUMMARY);
+  const clean = new URL(articleURL); clean.searchParams.delete('producao');
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  try {
+    const fresh = await context.newPage(); await f.install(fresh);
+    await fresh.goto(clean.href, { waitUntil: 'domcontentloaded' });
+    await expect(f.reader(fresh)).toContainText(f.SUMMARY);
+    await fresh.reload({ waitUntil: 'domcontentloaded' }); await expect(f.reader(fresh)).toContainText(f.SUMMARY);
+    await f.attach(info, 'history-clean-link', { filteredURL, articleURL, cleanURL: clean.href, storage: 'new isolated browser context' });
+  } finally { await context.close(); }
+});
+
+test('@CUX09 ausência de showModal mantém leitor inline útil e foco', async ({ page }, info) => {
+  await f.install(page);
+  await page.addInitScript(() => { Object.defineProperty(HTMLDialogElement.prototype, 'showModal', { value: undefined, configurable: true }); });
+  await f.home(page); await f.headline(page).click();
+  const reader = f.reader(page); await expect(reader).toContainText(f.SUMMARY);
+  await expect(reader).toHaveAttribute('role', 'region');
+  await expect(reader).not.toHaveAttribute('aria-modal', 'true');
+  await expect(reader.locator('h2')).toBeFocused();
+  await expect(reader.getByRole('link', { name: /publicação original/ })).toHaveAttribute('href', f.ARTICLE_URL);
+  await f.attach(info, 'missing-dialog', { mode: await reader.getAttribute('data-reader-mode'), role: await reader.getAttribute('role') });
+  await reader.getByRole('button', { name: 'Fechar notícia', exact: true }).click();
+  await expect(f.headline(page)).toBeFocused();
+});
+
+test('@CUX09 clipboard ausente oferece URL selecionável e pública', async ({ page }) => {
+  await f.install(page);
+  await page.addInitScript(() => { Object.defineProperty(navigator, 'clipboard', { value: undefined, configurable: true }); });
+  await f.home(page, '?secao=news&producao=1'); await f.headline(page).click();
+  await f.reader(page).getByRole('button', { name: 'Copiar link da notícia', exact: true }).click();
+  const fallback = f.reader(page).getByRole('textbox', { name: 'Link da notícia para copiar', exact: true });
+  await expect(fallback).toBeVisible(); await expect(fallback).toBeFocused();
+  const url = new URL(await fallback.inputValue());
+  expect(url.searchParams.get('noticia')).toBe(f.ARTICLE_URL); expect(url.searchParams.has('producao')).toBe(false);
+});
+
+test('@CUX09 storage bloqueado não impede feed nem resumo', async ({ page }) => {
+  await f.install(page);
+  await page.addInitScript(() => { Object.defineProperty(window, 'localStorage', { configurable: true, get() { throw new DOMException('QA blocked storage', 'SecurityError'); } }); });
+  await f.home(page); await f.headline(page).click(); await expect(f.reader(page)).toContainText(f.SUMMARY);
+  await f.reader(page).getByRole('button', { name: 'Fechar notícia', exact: true }).click();
+  await expect(f.headline(page)).toBeFocused();
+});
+
+test('@CUX03/CUX04 leitura pública não mostra controles ou rascunho local', async ({ page }) => {
+  await f.install(page, { clearStorage: false });
+  await page.addInitScript(({ id }) => {
+    localStorage.setItem('catimba:news-editorial:v1', JSON.stringify({ [id]: { title: 'RASCUNHO PRIVADO QA', text: 'TEXTO PRIVADO QA', author: 'Tiba', updatedAt: new Date().toISOString() } }));
+    localStorage.setItem('catimba:picks:qa-sentinel', 'preservar palpites');
+  }, { id: f.ARTICLE_URL });
+  await f.home(page); await f.headline(page).click();
+  await expect(f.reader(page)).toContainText('Resumo próprio'); await expect(f.reader(page)).toContainText('ge');
+  await expect(f.reader(page)).not.toContainText('TEXTO PRIVADO QA');
+  await expect(f.reader(page).getByRole('button', { name: /Editar|Destacar|Transmitir/ })).toHaveCount(0);
+  expect(await page.evaluate(() => localStorage.getItem('catimba:picks:qa-sentinel'))).toBe('preservar palpites');
+});
+
+for (const factor of [2, 4]) test(`@CUX10 CSS zoom ${factor * 100}% — não equivale a zoom real`, async ({ page }, info) => {
+  await f.install(page); await f.home(page); await page.setViewportSize({ width: 1280, height: 900 });
+  await page.evaluate(value => { document.documentElement.style.zoom = String(value); }, factor);
+  await f.headline(page).click(); const reader = f.reader(page); await expect(reader).toContainText(f.SUMMARY);
+  const geometry = await reader.evaluate(el => { const r = el.getBoundingClientRect(); return { x: r.x, y: r.y, right: r.right, bottom: r.bottom, viewportWidth: innerWidth, viewportHeight: innerHeight, scrollWidth: el.scrollWidth, clientWidth: el.clientWidth, documentWidth: document.documentElement.clientWidth, documentScrollWidth: document.documentElement.scrollWidth }; });
+  await f.attach(info, 'css-zoom-' + factor * 100, { kind: 'CSS zoom simulation, not real browser zoom', factor, geometry });
+  expect.soft(geometry.documentScrollWidth).toBeLessThanOrEqual(geometry.documentWidth + 1);
+  expect.soft(geometry.scrollWidth).toBeLessThanOrEqual(geometry.clientWidth + 1);
+  expect.soft(geometry.right).toBeLessThanOrEqual(geometry.viewportWidth + 1);
+  expect.soft(geometry.bottom).toBeLessThanOrEqual(geometry.viewportHeight + 1);
+  await reader.getByRole('button', { name: 'Fechar notícia', exact: true }).click(); await expect(f.headline(page)).toBeFocused();
+});
+
+test('@CUX10 texto ampliado a 200% continua legível e sem overflow', async ({ page }, info) => {
+  await f.install(page); await page.setViewportSize({ width: 390, height: 844 }); await f.home(page);
+  await f.headline(page).click();
+  await page.evaluate(() => {
+    const nodes = [...document.querySelectorAll('.news-room *, .news-reader *')];
+    const sizes = nodes.map(el => parseFloat(getComputedStyle(el).fontSize));
+    nodes.forEach((el, i) => { if (Number.isFinite(sizes[i])) el.style.fontSize = sizes[i] * 2 + 'px'; });
+  });
+  const geometry = await f.reader(page).evaluate(el => ({ scrollWidth: el.scrollWidth, clientWidth: el.clientWidth, documentScrollWidth: document.documentElement.scrollWidth, documentWidth: document.documentElement.clientWidth, paragraphFontSize: getComputedStyle(el.querySelector('.news-reader-body p')).fontSize }));
+  await f.attach(info, 'text-200', { kind: 'font-size 200%, not real browser zoom', geometry });
+  expect.soft(geometry.scrollWidth).toBeLessThanOrEqual(geometry.clientWidth + 1);
+  expect.soft(geometry.documentScrollWidth).toBeLessThanOrEqual(geometry.documentWidth + 1);
+  await expect(f.reader(page)).toContainText(f.SUMMARY);
+  await f.reader(page).getByRole('button', { name: 'Fechar notícia', exact: true }).click(); await expect(f.headline(page)).toBeFocused();
+});
+
+test('@CUX02/CUX10 leitura em mobile landscape e mudança de orientação', async ({ page }, info) => {
+  await f.install(page); await f.home(page); await f.headline(page).click();
+  for (const [width, height] of [[844, 390], [568, 320], [390, 844]]) {
+    await page.setViewportSize({ width, height }); await expect(f.reader(page)).toContainText(f.SUMMARY);
+    const geometry = await f.reader(page).evaluate(el => { const r = el.getBoundingClientRect(); return { x: r.x, y: r.y, right: r.right, bottom: r.bottom, scrollWidth: el.scrollWidth, clientWidth: el.clientWidth }; });
+    await f.attach(info, `landscape-${width}x${height}`, geometry);
+    expect.soft(geometry.x).toBeGreaterThanOrEqual(-1); expect.soft(geometry.y).toBeGreaterThanOrEqual(-1);
+    expect.soft(geometry.right).toBeLessThanOrEqual(width + 1); expect.soft(geometry.bottom).toBeLessThanOrEqual(height + 1);
+    expect.soft(geometry.scrollWidth).toBeLessThanOrEqual(geometry.clientWidth + 1);
+  }
+  await page.keyboard.press('Escape'); await expect(f.headline(page)).toBeFocused();
+});
+
+test('@CUX10 primeiro Tab oferece salto ao conteúdo e transfere foco', async ({ page }) => {
+  await f.install(page); await f.home(page);
+  await page.evaluate(() => { document.activeElement?.blur(); scrollTo(0, 0); });
+  await page.keyboard.press('Tab');
+  const skip = page.getByRole('link', { name: /pular|saltar/i }).first();
+  await expect(skip).toBeVisible(); await expect(skip).toBeFocused();
+  const href = await skip.getAttribute('href'); expect(href).toMatch(/^#[A-Za-z]/);
+  await page.keyboard.press('Enter');
+  await expect(page.locator(href)).toBeFocused();
+});
+
+test('@CUX12 relacionadas são links internos reais de outros artigos', async ({ page }) => {
+  await f.install(page); await f.home(page); await f.headline(page).click();
+  const links = f.reader(page).getByRole('navigation', { name: 'Notícias relacionadas', exact: true }).getByRole('link');
+  expect(await links.count()).toBeGreaterThan(0); expect(await links.count()).toBeLessThanOrEqual(3);
+  for (const link of await links.all()) {
+    const url = new URL(await link.getAttribute('href'));
+    expect(url.origin).toBe('http://127.0.0.1:8765'); expect(url.searchParams.get('noticia')).not.toBe(f.ARTICLE_URL);
+    expect(url.searchParams.get('noticia')).toMatch(/^https:\/\/ge\.globo\.com\//);
+  }
+  const nextURL = await links.first().getAttribute('href'); await links.first().click();
+  await expect(page).toHaveURL(nextURL); await expect(f.reader(page)).toContainText(f.SUMMARY);
+});
+
+test('@CUX09 sem JavaScript oferece navegação ou fonte útil', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+  try {
+    const page = await context.newPage(); await page.goto('http://127.0.0.1:8765/', { waitUntil: 'domcontentloaded' });
+    const useful = page.locator('noscript a[href], main a[href^="https://ge.globo.com"], main a[href*="secao="]');
+    expect(await useful.count()).toBeGreaterThan(0); await expect(useful.first()).toBeVisible();
+  } finally { await context.close(); }
+});

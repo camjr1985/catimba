@@ -10,6 +10,8 @@ class EvidenceReporter {
     this.projects = config.projects.map(p => ({ name: p.name, viewport: p.use.viewport || config.use?.viewport || { width: 390, height: 844 } }));
   }
   onTestEnd(test, result) {
+    const environments = result.attachments.filter(item => item.name === 'environment.json' && item.body).map(item => JSON.parse(item.body.toString()));
+    for (const environment of environments) console.log('CUX_ENGINE ' + JSON.stringify(environment));
     this.cases.push({ id: test.id, scenario: test.title, project: test.parent.project()?.name,
       expectedStatus: test.expectedStatus, status: result.status, durationMs: result.duration,
       errors: result.errors.map(error => ({ message: error.message })),
@@ -29,6 +31,10 @@ class EvidenceReporter {
       limits: ['Linux WebKit is not real Safari.', 'Viewport/CSS zoom are not real browser zoom.', 'No physical Android, WhatsApp or Instagram browser was executed.'],
     };
     fs.writeFileSync(path.join(this.outputDir, 'evidence.json'), JSON.stringify(evidence, null, 2));
+    console.log('CUX_RESULT ' + JSON.stringify({ status: evidence.status, sourceRef: evidence.sourceRef, expectedCases: evidence.expectedCases,
+      executedCases: evidence.executedCases, counts: ['chromium','firefox','webkit'].map(project => ({ project,
+        passed: this.cases.filter(c => c.project === project && c.status === 'passed').length,
+        failed: this.cases.filter(c => c.project === project && ['failed','timedOut'].includes(c.status)).length })) }));
     if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,
       `## CUX ${evidence.phase}\n\nSource: \`${evidence.sourceRef}\`\n\nStatus: **${evidence.status}** · ${evidence.executedCases}/${evidence.expectedCases} cases.\n\n` +
       '| Engine | Passed | Failed | Other |\n|---|---:|---:|---:|\n' +
