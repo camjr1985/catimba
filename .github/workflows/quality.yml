@@ -1,0 +1,72 @@
+name: Qualidade do Catimba
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '**/*.js'
+      - '**/*.cjs'
+      - '**/*.css'
+      - '**/*.html'
+      - '**/*.json'
+      - 'assets/**'
+      - '.github/workflows/quality.yml'
+  push:
+    branches: [main]
+    paths:
+      - '**/*.js'
+      - '**/*.cjs'
+      - '**/*.css'
+      - '**/*.html'
+      - '**/*.json'
+      - 'assets/**'
+      - '.github/workflows/quality.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: catimba-quality-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static:
+    name: Módulos, assets e estrutura responsiva
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - run: node scripts/check-quality.cjs
+  regressions:
+    name: QA · ${{ matrix.test }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        test:
+          - news-qa.cjs
+          - audience-qa.cjs
+          - site-integration-qa.cjs
+          - state-standings-qa.cjs
+          - public-match-reports-qa.cjs
+          - uefa-match-reports-qa.cjs
+          - borderos-panel-qa.cjs
+          - picks-shortcuts-qa.cjs
+          - club-news-link-qa.cjs
+          - club-logos-qa.cjs
+          - responsive-layout-qa.cjs
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - run: node "${{ matrix.test }}"

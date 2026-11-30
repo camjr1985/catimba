@@ -3,6 +3,7 @@ import {NEWS_CLUBS,getNewsClub,inferNewsClubIds} from './news-clubs.js?v=2026113
 import {REGIONS as BRAZIL_REGIONS,STATE_NAMES} from './football-regions.js?v=20261130-regioes';
 import {COMPETITION_BY_ID} from './competition-config.js?v=20261130-todas-series';
 import {openNewsReader,getNewsDisplay} from './news-reader.js?v=20261130-todas-series';
+import {createClubLogo} from './club-logos.js?v=20261130-qualidade';
 const NEWS_URL='https://raw.githubusercontent.com/camjr1985/catimba/codex/news-feed/news-data.json';
 const CACHE_KEY='catimba:news:v1',FEATURE_KEY='catimba:news-featured:v1',FEATURE_LIST_KEY='catimba:news-featured:v2',CLUB_KEY='catimba:news-club:v1';
 const SOURCES={ge:{name:'ge',hosts:['ge.globo.com']},palmeiras:{name:'Palmeiras · oficial',hosts:['www.palmeiras.com.br','palmeiras.com.br']}};
@@ -132,7 +133,7 @@ export function mountNews(container,{clubContainer=null}={}){
     clubControls.clear();clubButtons.replaceChildren();
     for(const club of matches.slice(clubPage*CLUB_PAGE_SIZE,(clubPage+1)*CLUB_PAGE_SIZE)){
       const button=make('button',undefined,'news-club-button');button.type='button';button.setAttribute('aria-label',`Notícias do ${club.name}`);button.setAttribute('aria-pressed',String(club.id===clubId));
-      if(club.logoUrl){const image=make('img');image.src=club.logoUrl;image.alt='';image.width=32;image.height=32;image.loading='lazy';image.decoding='async';image.addEventListener('error',()=>{image.hidden=true;});button.append(image);}
+      button.append(createClubLogo(doc,club,{size:32}));
       const label=make('span',club.name);label.append(make('small',`${club.uf||''}${club.city?` · ${club.city}`:''}`));button.append(label);button.addEventListener('click',()=>chooseClub(club.id));clubButtons.append(button);clubControls.set(club.id,button);
     }
     if(!matches.length)clubButtons.append(make('p','Nenhum clube encontrado nesta seleção. Ajuste os filtros ou o nome.','empty'));
@@ -140,7 +141,7 @@ export function mountNews(container,{clubContainer=null}={}){
     clubPageLabel.textContent=`Página ${clubPage+1} de ${pages}`;clubPrevious.disabled=clubPage===0;clubNext.disabled=clubPage>=pages-1;clubPager.hidden=pages===1;allClubs.setAttribute('aria-pressed',String(!clubId));
     selectedClub.replaceChildren();const club=getNewsClub(clubId);selectedClub.hidden=!club;
     if(club){
-      if(club.logoUrl){const crest=make('img');crest.src=club.logoUrl;crest.alt='';crest.width=40;crest.height=40;crest.addEventListener('error',()=>{crest.hidden=true;});selectedClub.append(crest);}
+      selectedClub.append(createClubLogo(doc,club,{size:40,loading:'eager'}));
       const name=make('strong',club.name),meta=make('span',[BRAZIL_REGIONS[club.region],club.uf,club.city].filter(Boolean).join(' · '));selectedClub.append(name,meta);
       const memberships=clubCompetitions(club),membership=memberships.find(row=>row.competition===clubCompetition.value)||memberships[0];
       if(membership){selectedClub.append(make('span',competitionLabel(membership.competition,membership)));const table=make('button','Ver tabela');table.type='button';table.setAttribute('aria-label',`Ver tabela do campeonato · ${competitionLabel(membership.competition,membership)}`);table.addEventListener('click',()=>{

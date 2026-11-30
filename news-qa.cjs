@@ -6,7 +6,7 @@ const payload=items=>({...seed,updatedAt:new Date(NOW).toISOString(),items});
 const first=seed.items.find(item=>item.sourceId==='ge');
 
 class Element {
-  constructor(tag,doc){this.tagName=tag.toUpperCase();this.ownerDocument=doc;this.children=[];this.attributes={};this.listeners={};this.value='';this.hidden=false;this.className='';this.ownText='';}
+  constructor(tag,doc){this.tagName=tag.toUpperCase();this.ownerDocument=doc;this.children=[];this.attributes={};this.listeners={};this.style={};this.value='';this.hidden=false;this.className='';this.ownText='';}
   set textContent(text){this.ownText=String(text);this.children=[];}
   get textContent(){return this.ownText+this.children.map(child=>typeof child==='string'?child:child.textContent).join('');}
   append(...children){this.children.push(...children);}
@@ -20,6 +20,7 @@ function descendants(node){return [node,...node.children.filter(child=>typeof ch
 (async()=>{
  const {normalizeNews,filterNews,filterNewsClubs,clubCompetitions,mountNews,newsImageUrl,chooseNewsSnapshot,MAX_NEWS_ITEMS,MAX_NEWS_BYTES}=await import('./news.js');
  const {NEWS_CLUBS,findNewsClub,getNewsClub,inferNewsClubIds}=await import('./news-clubs.js');
+ const {getClubLogoSources}=await import('./club-logos.js');
  const store=await import('./news-store.js?v=20261130-noticias-tv');
  assert.ok(NEWS_CLUBS.length>=150);assert.equal(new Set(NEWS_CLUBS.map(club=>club.id)).size,NEWS_CLUBS.length);
  assert.equal(findNewsClub('Athletico Paranaense').id,'athletico-pr');assert.equal(findNewsClub('SÃO PAULO').id,'sao-paulo');assert.equal(getNewsClub('__proto__'),null);
@@ -133,7 +134,12 @@ function descendants(node){return [node,...node.children.filter(child=>typeof ch
  assert.equal(controller.selectClub('flamengo'),true);
  let currentCards=descendants(root).filter(node=>node.className.split(' ').includes('news-card'));assert.equal(currentCards.length,3);
  assert.match(root.textContent,/Notícias do Flamengo/);assert.match(root.textContent,/Mostrando 3 notícias para acompanhar/);
- const chosen=descendants(root).find(node=>node.attributes['aria-label']==='Notícias do Flamengo');assert.equal(chosen.attributes['aria-pressed'],'true');assert.ok(descendants(chosen).some(node=>node.tagName==='IMG'&&node.src===getNewsClub('flamengo').logoUrl));
+ const chosen=descendants(root).find(node=>node.attributes['aria-label']==='Notícias do Flamengo');assert.equal(chosen.attributes['aria-pressed'],'true');
+ const chosenLogo=descendants(chosen).find(node=>node.attributes['data-club-logo']==='flamengo'),chosenImage=descendants(chosenLogo).find(node=>node.tagName==='IMG'),logoSources=getClubLogoSources('flamengo');
+ assert.equal(chosenImage.src,logoSources[0]);assert.equal(chosenLogo.attributes['data-logo-state'],'loading');
+ chosenImage.listeners.load();assert.equal(chosenLogo.attributes['data-logo-state'],'loaded');
+ for(let index=0;index<logoSources.length;index++)chosenImage.listeners.error();
+ assert.equal(chosenLogo.attributes['data-logo-state'],'fallback');assert.equal(chosenLogo.children[0].hidden,false);assert.match(chosenLogo.textContent,/FLA/);assert.ok(chosen.textContent.includes('Flamengo'));
  descendants(root).find(node=>node.tagName==='BUTTON'&&node.textContent==='Ver tabela').listeners.click();assert.deepEqual(doc.events.at(-1).detail,{competition:'brasileirao',season:'2026'});
  descendants(root).find(node=>node.tagName==='BUTTON'&&node.textContent==='Ver notícias').listeners.click();assert.deepEqual(doc.events.at(-1).detail,{section:'news'});
  doc.listeners['catimba:club-news']({detail:{clubId:'palmeiras'}});assert.match(root.textContent,/Notícias do Palmeiras/);assert.equal(storage.get('catimba:news-club:v1'),'palmeiras');

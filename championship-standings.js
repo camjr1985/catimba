@@ -1,7 +1,7 @@
 import {COMPETITION_BY_ID,competitionSeasonLabel,seasonDateMatches} from './competition-config.js?v=20261130-todas-series';
-import {createClubNewsButton} from './club-news-link.js?v=20261130-todas-series';
+import {createClubNewsButton} from './club-news-link.js?v=20261130-qualidade';
 import {officialBrazilSeriesUrl} from './official-football-sources.js?v=20261130-todas-series';
-import {fetchStateStandings,fetchAvailableStateEditions,stateTableSource} from './state-championship-standings.js?v=20261130-todas-series';
+import {fetchStateStandings,fetchAvailableStateEditions,stateTableSource} from './state-championship-standings.js?v=20261130-qualidade';
 const CONFIG=COMPETITION_BY_ID;
 const UF_CODES=new Set(Object.values(CONFIG).map(config=>config.uf).filter(Boolean));
 const TTL=180_000,memory=new Map(),inFlight=new Map();
@@ -307,7 +307,7 @@ export function renderChampionshipStandings(container,data){
     const table=make('table'),head=make('thead'),headers=make('tr');table.append(make('caption',`${data.label} ${data.seasonLabel||data.season} · classificação da final`));
     for(const label of ['Pos.','Time','Fase','Classificação']){const th=make('th',label);th.scope='col';headers.append(th);}head.append(headers);table.append(head);
     const body=make('tbody');for(const row of data.finalClassification){const tr=make('tr');identify(tr,row);for(const value of [row.rank,`${row.rank===1?'🏆 ':''}${row.teamName}`,row.stage,row.qualification])tr.append(make('td',String(value)));const button=createClubNewsButton(document,row.teamName,{provider:row.teamProvider||'espn',teamId:row.teamId,uf:row.uf});if(button){tr.children[1].replaceChildren(button);if(row.rank===1)tr.children[1].append(make('span','🏆'));}body.append(tr);}table.append(body);
-    const scroll=make('div',undefined,'table-scroll');scroll.append(table);root.append(scroll);
+    const scroll=make('div',undefined,'table-scroll');scroll.tabIndex=0;scroll.setAttribute('role','region');scroll.setAttribute('aria-label','Classificação final: deslize ou use as setas para ver todas as colunas');scroll.append(table);root.append(scroll);
   }
   const groupRows=[];
   if(data?.kind==='tables'&&data.tables.some(group=>group.rows.some(row=>row.qualification||row.qualified))){
@@ -316,7 +316,7 @@ export function renderChampionshipStandings(container,data){
     filter.addEventListener('change',()=>{for(const {node,row} of groupRows)node.hidden=filter.checked&&!row.qualified&&!row.qualification;});root.append(label);
   }
   if(data?.kind==='tables')for(const group of data.tables||[]){
-    const scroll=make('div',undefined,'table-scroll'),table=make('table');
+    const scroll=make('div',undefined,'table-scroll'),table=make('table');scroll.tabIndex=0;scroll.setAttribute('role','region');scroll.setAttribute('aria-label',`${data.label} · ${group.name}: deslize ou use as setas para ver todas as colunas`);
     table.append(make('caption',`${data.label} ${data.seasonLabel||data.season} · ${group.name}`));
     const phaseUrl=data.officialSnapshot===true?cbfSource(group.sourceUrl,data.competition,data.season):null;
     if(phaseUrl){const link=make('a','Conferir esta fase na CBF');link.href=phaseUrl;link.target='_blank';link.rel='noopener noreferrer';root.append(link);}
