@@ -34,7 +34,7 @@ function fixture({native=true}={}){
 const native=fixture(),inline=fixture({native:false});
 assert.equal(cascade(baseline,native.reader).get('max-width'),'960px','Baseline must reproduce the constrained native dialog');
 assert.equal(cascade(baseline,native.image).get('max-height'),'440px','Baseline must reproduce the cropped image constraint');
-assert.equal(cascade(baseline,native.image).get('object-fit'),'cover');
+assert.equal(cascade(baseline,native.image).get('object-fit'),'contain','The fallback reader also preserves the complete source photograph');
 assert.equal(cascade(baseline,native.content,390).get('font-size'),'1.0625rem','Baseline mobile copy is 17px at the default base');
 assert.ok(specificity('dialog.news-reader.news-reader--page[open]')[1]>specificity('dialog.news-reader')[1]);
 console.log('OK model reproduces legacy 960px dialog, 440px cropped photo and 17px mobile copy before page-mode rules.');

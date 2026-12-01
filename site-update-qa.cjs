@@ -6,7 +6,8 @@ assert.match(release.version,/^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/);
 assert.ok(entry.includes(`name="catimba:version" content="${release.version}"`),'HTML and manifest must declare the same release');
 if(release.cssVersion!==undefined)assert.match(release.cssVersion,/^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/);
 if(release.appVersion!==undefined)assert.match(release.appVersion,/^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/);
-for(const file of ['portal.js','news.js','site-update.js','news-reader.css','portal.css','site-update.css','site-theme.css']){const expected=['portal.css','site-theme.css'].includes(file)?release.cssVersion||release.version:release.appVersion||release.version;assert.ok(entry.includes(`${file}?v=${expected}`),`Entry asset ${file} needs its current module or CSS release URL`);}
+const releaseStyles=new Set(['news.css','news-reader.css','portal.css','site-theme.css']);
+for(const file of ['portal.js','news.js','site-update.js','site-update.css',...releaseStyles]){const expected=releaseStyles.has(file)?release.cssVersion||release.version:release.appVersion||release.version;assert.ok(entry.includes(`${file}?v=${expected}`),`Entry asset ${file} needs its current module or CSS release URL`);}
 const flush=async()=>{for(let turn=0;turn<8;turn++)await Promise.resolve();};
 class Events{
  constructor(){this.listeners=new Map();}

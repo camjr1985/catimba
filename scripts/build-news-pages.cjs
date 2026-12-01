@@ -115,7 +115,7 @@ ${HTML_MARKER}
   <meta name="catimba:source-published-at" content="${e(item.publishedAt)}">${ogImage}
   <meta name="twitter:card" content="summary">
   <link rel="stylesheet" href="../../news-article.css?v=20261201-dominio-1">
-  <link rel="stylesheet" href="../../site-theme.css?v=20261201-controles-1">
+  <link rel="stylesheet" href="../../site-theme.css?v=20261201-fotos-1">
 </head>
 <body>
   <a class="skip" href="#conteudo">Pular para o resumo</a>
