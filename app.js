@@ -79,7 +79,7 @@ function validateState(value) {
   if (!isRecord(value) || value.version !== 2 || !Array.isArray(value.participants) || !value.participants.length || value.participants.length > 100) return false;
   const ids = new Set(), participantNames = new Set();
   for (const p of value.participants) {
-    if (!isRecord(p) || typeof p.id !== 'string' || !/^[a-zA-Z0-9:-]{1,100}$/.test(p.id) || ids.has(p.id) || typeof p.name !== 'string' || !p.name.trim() || p.name.length > 40 || participantNames.has(normal(p.name))) return false;
+    if (!isRecord(p) || typeof p.id !== 'string' || !/^[a-zA-Z0-9:-]{1,100}$/.test(p.id) || ['constructor','prototype','__proto__'].includes(p.id) || ids.has(p.id) || typeof p.name !== 'string' || !p.name.trim() || p.name.length > 40 || participantNames.has(normal(p.name))) return false;
     ids.add(p.id); participantNames.add(normal(p.name));
   }
   if (!['carlinhos','tiba'].every(id=>ids.has(id))) return false;
@@ -655,7 +655,7 @@ const initialSectionParams=new URLSearchParams(location.search),initialLegacySec
 activateSiteSection(initialSectionParams.get('tv')==='1'?'tv':initialLegacySection||initialClubRoute.section,{scroll:false,refresh:false,preserveBroadcast:true,updateHistory:false});
 renderOriginalLineups();renderMatchPitches();
 renderComparisonPeople();renderRounds();renderGames();renderPitch();renderTitlePicks();renderBoardResults();renderSavedHistory();
-void restoreAdditionalPredictions();
+const initialPredictionRecovery=restoreAdditionalPredictions();
 autoRefreshController=startAutoRefresh({refreshResults:refreshOfficialResults,refreshStandings});
 liveMatchView=mountLiveMatch($('live-match-panel'),{fixture:fixtures.find(game=>game.eventId==='401912519'),onRefresh:()=>liveMatchRefresh?.refresh()});
 liveMatchRefresh=startAutoRefresh({refreshResults:refreshLiveMatch,refreshStandings:async()=>{},resultInterval:30000});
@@ -708,6 +708,27 @@ function navigateCentral(key){
   if(key==='pitches'){const ownPitch=$('pitch').querySelector('details');if(ownPitch)ownPitch.open=true;}
   const target=targets[key]||$('central-navigation');
   target.scrollIntoView({block:'start',behavior:'instant'});
+}
+/** Read-only migration access to this app instance; the backup module verifies storage itself. */
+export function getDomainMigrationHooks(){
+  return Object.freeze({
+    getCurrentState(){return JSON.parse(JSON.stringify(state));},
+    validateState(value){return validateState(value);},
+    async flush(){
+      await initialPredictionRecovery;
+      let pending=predictionStorage.flush();
+      for(;;){
+        const result=await pending;
+        if(result?.ok===false)throw new Error(`Prediction queue did not drain: ${result.reason||'unavailable'}`);
+        const next=predictionStorage.flush();
+        if(next===pending)break;
+        pending=next;
+      }
+      // The storage queue may settle with undefined after handling a failed replica
+      // write. Draining it is not readback or a claim that data was persisted.
+      return {drained:true,replicaWriteConfirmed:null};
+    }
+  });
 }
 export function setSelectedClubContext(detail){
   const club=getNewsClub(detail?.clubId);

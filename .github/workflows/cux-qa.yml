@@ -106,5 +106,6 @@ jobs:
             cux-artifacts/runner-os.txt
             cux-artifacts/perf/
             cux-artifacts/visuals/
+            cux-artifacts/backup-downloads/
           if-no-files-found: error
           retention-days: 30

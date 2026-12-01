@@ -21,7 +21,9 @@ const flush=async()=>{for(let turn=0;turn<16;turn++)await Promise.resolve();};
     const field=id=>{if(!nodes.has(id))nodes.set(id,new Element());return nodes.get(id);};
     const areas=[['clubs-section','tables news'],['standings-board','tables picks'],['noticias','news'],['live-tv-section','tv']].map(([id,sections])=>{const node=field(id);node.dataset.siteSections=sections;return node;});
     const view={location:{get href(){return url.href;},get search(){return url.search;},get hash(){return url.hash;}},history:{state:null,replaceState(state,_title,next){this.state=state;url=new URL(next);},pushState(state,_title,next){this.state=state;url=new URL(next);}},addEventListener(){},requestAnimationFrame:fn=>fn()};
-    const doc={defaultView:view,body:new Element(),querySelector:selector=>selector==='base'?{href:'https://camjr1985.github.io/catimba/'}:null,querySelectorAll:()=>areas,getElementById:field,
+    // This fixture contains club routes only; migration has its own adapter and
+    // real-browser suites. An absent container must not be fabricated by field().
+    const doc={defaultView:view,body:new Element(),querySelector:selector=>selector==='base'?{href:'https://camjr1985.github.io/catimba/'}:null,querySelectorAll:()=>areas,getElementById:id=>id==='domain-migration-room'?null:field(id),
       addEventListener(type,fn){if(!listeners.has(type))listeners.set(type,[]);listeners.get(type).push(fn);},
       dispatchEvent(event){for(const fn of [...listeners.get(event.type)||[]]){fn(event);if(event.stopped)break;}return true;}
     };view.document=doc;

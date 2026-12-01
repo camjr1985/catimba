@@ -1,6 +1,7 @@
 import {mountSiteNavigation} from './site-navigation.js?v=20261130-cux';
 import {isNewsRouteClosing,navigateArea,subscribeNewsRoute} from './news-routing.js?v=20261130-cux';
 import {subscribeNewsBroadcastRequests,requestNewsBroadcast} from './news-store.js?v=20261130-noticias-tv';
+import {mountDomainMigrationAdapter} from './domain-migration-adapter.js?v=20261201-migracao-backup-1';
 
 const doc=document,view=doc.defaultView||window,allowed=new Set(['news','tables','picks','tv','players','pitches']);
 // Freeze relative assets/fetches at the project root even when history uses article paths.
@@ -14,7 +15,7 @@ function showArea(section,{openClubPicker=false}={}){
   const picker=doc.getElementById('club-selection');if(openClubPicker&&section==='tables'&&pendingClub)picker.open=true;
 }
 async function ensureSports(){
-  if(!sportsPromise)sportsPromise=import('./app.js?v=20261201-tabelas-1').then(module=>{
+  if(!sportsPromise)sportsPromise=import('./app.js?v=20261201-migracao-backup-1').then(module=>{
     sports=module;
     module.setSelectedClubContext(pendingClub);
     return module;
@@ -69,6 +70,21 @@ doc.querySelector('[data-portal-search]')?.addEventListener('click',()=>{
   navigateArea('news',{view});
   const search=doc.querySelector('.news-toolbar input[aria-label="Buscar notícia"]');search?.focus();search?.scrollIntoView({block:'center'});
 });
+const migrationRoom=doc.getElementById('domain-migration-room');
+const migrationPanel=migrationRoom?mountDomainMigrationAdapter(migrationRoom,{loadSports:ensureSports,document:doc,view}):null;
+if(migrationPanel&&!doc.querySelector('[data-domain-migration-link]')){
+  const link=doc.createElement('a');link.href='?secao=picks#domain-migration';link.textContent='Backup para novo domínio';link.setAttribute('data-domain-migration-link','');
+  doc.querySelector('.portal-footer nav')?.append(link);
+}
+async function openMigration(){
+  navigateArea('picks',{view});
+  try{await ensureSports();migrationPanel?.open();}catch{}
+}
+doc.querySelector('[data-domain-migration-link]')?.addEventListener('click',event=>{
+  if(event.button||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+  event.preventDefault();void openMigration();
+});
+if(view.location.hash==='#domain-migration')void openMigration();
 const channels=doc.getElementById('portal-channels');let audience=false;
 for(const disclosure of [channels,doc.getElementById('audience-disclosure')])disclosure?.addEventListener('toggle',()=>{if(disclosure.open&&!audience){audience=true;void import('./audience.js?v=20261130-todas-series').then(({mountAudience})=>mountAudience(doc.getElementById('audience-room'))).catch(()=>{audience=false;});}});
 if(['#clubs-section','#club-directory-container','#club-selection'].includes(view.location.hash)){doc.getElementById('club-selection').open=true;}
