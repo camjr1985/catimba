@@ -1,0 +1,62 @@
+name: Palpites compartilhados · interface isolada
+
+on:
+  push:
+    branches: [codex/shared-picks-ui-qa-20261201]
+    paths: [qa/shared-picks-development/**, .github/workflows/shared-picks-ui-qa.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: catimba-shared-picks-ui-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  interface:
+    name: Interface e integração · Chromium, Firefox, WebKit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      CUX_ARTIFACTS_DIR: ${{ github.workspace }}/shared-ui-artifacts
+      CUX_SOURCE_REF: ${{ github.sha }}
+      CATIMBA_SOURCE_DIR: ${{ github.workspace }}
+      NODE_PATH: ${{ runner.temp }}/catimba-shared-ui-tools/node_modules
+      PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/catimba-shared-ui-browsers
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24.22.3'
+      - name: Confirmar runner e registrar fonte
+        run: |
+          node -e 'if(process.platform!=="linux"||process.env.GITHUB_ACTIONS!=="true"||process.env.RUNNER_OS!=="Linux")throw Error("Only isolated Linux Actions is authorized");require("node:fs").mkdirSync(process.env.CUX_ARTIFACTS_DIR,{recursive:true});'
+          git rev-parse HEAD > "$CUX_ARTIFACTS_DIR/source-ref.txt"
+          find qa/shared-picks-development/core qa/shared-picks-development/ui -type f -print0 | sort -z | xargs -0 sha256sum > "$CUX_ARTIFACTS_DIR/source-sha256.txt"
+      - name: Executar contratos sem serviço real
+        run: |
+          set -o pipefail
+          node qa/shared-picks-development/core/shared-picks-core-qa.cjs 2>&1 | tee "$CUX_ARTIFACTS_DIR/core-results.log"
+          for file in qa/shared-picks-development/ui/*-qa.cjs; do node "$file"; done 2>&1 | tee "$CUX_ARTIFACTS_DIR/ui-contracts.log"
+      - name: Instalar navegadores exclusivamente no runner descartável
+        run: |
+          npm install --prefix "$RUNNER_TEMP/catimba-shared-ui-tools" --no-audit --no-fund --save-exact @playwright/test@1.65.1
+          "$RUNNER_TEMP/catimba-shared-ui-tools/node_modules/.bin/playwright" install --with-deps chromium firefox webkit
+          "$RUNNER_TEMP/catimba-shared-ui-tools/node_modules/.bin/playwright" --version > "$CUX_ARTIFACTS_DIR/playwright-version.txt"
+          cp "$RUNNER_TEMP/catimba-shared-ui-tools/package-lock.json" "$CUX_ARTIFACTS_DIR/tools-package-lock.json"
+      - name: Exercitar interface e portal candidato sem Auth ou Firebase reais
+        run: '"$RUNNER_TEMP/catimba-shared-ui-tools/node_modules/.bin/playwright" test --config qa/shared-picks-development/cloud/shared-picks-ui.config.cjs'
+      - name: Confirmar fontes intactas
+        if: always()
+        run: git diff --exit-code -- . ':!shared-ui-artifacts'
+      - name: Guardar evidências isoladas sem contas reais
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: shared-picks-ui-${{ github.sha }}-${{ github.run_id }}
+          path: shared-ui-artifacts/
+          if-no-files-found: error
+          retention-days: 14

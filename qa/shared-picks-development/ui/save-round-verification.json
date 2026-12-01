@@ -1,0 +1,71 @@
+{
+  "status": "frozen-isolated-not-published",
+  "controllerCases": {
+    "passed": 33,
+    "total": 33,
+    "command": "node output/shared-picks-development/ui/shared-picks-save-round-qa.cjs",
+    "core": "real frozen module",
+    "provider": "independent transactional fake with receipts"
+  },
+  "syntaxChecks": 2,
+  "independentReview": "controller reviewed; capability delta verified by real-core QA",
+  "files": [
+    {
+      "path": "output/shared-picks-development/ui/shared-picks-save-round.js",
+      "bytes": 17085,
+      "sha256": "98a381460391d343e7ca7270190728f77761831f71101f4ae26ef5ba57180337",
+      "blob": "dadba0b1c158a1e4887f4d23f2c929f66f2ef45c"
+    },
+    {
+      "path": "output/shared-picks-development/ui/shared-picks-save-round-qa.cjs",
+      "bytes": 24931,
+      "sha256": "6adb851024da48f8748bd825205ce1adc0f225d93a984cbc4e7f5949344cb5c8",
+      "blob": "a224496ec2968f5f8aa4c712321e72a0de2918b1"
+    },
+    {
+      "path": "output/shared-picks-development/ui/scope-save.md",
+      "bytes": 9598,
+      "sha256": "7933e3f6033ff596107ab12e1a7f457314d52bcc5c63cba810980f375dc18d91",
+      "blob": "fa167ceca8a53bff8cd8d94fc39550ab24f64dae"
+    },
+    {
+      "path": "output/shared-picks-development/ui/app-integration-brief.md",
+      "bytes": 13172,
+      "sha256": "adc0943d5863ef87bd047543cd1f2d92e5f8438abac2bd0535c14422831170ec",
+      "blob": "1535e9e7a29c57331cef4cfc442e19d1b8b1c869"
+    }
+  ],
+  "coreSHA256": "187c02b91c8508390b71b9fa6ab44cd1c9f17bfea034d6d914c0ed79e3e02452",
+  "contractSHA256": "e13a0595ea58e2be52647a72aab412c6907577bcf968783446a30cf74484cb6a",
+  "browser": false,
+  "network": false,
+  "sdk": false,
+  "productionChanges": false,
+  "limitations": [
+    "getScope must provide a new session/selection token including A-to-B-to-A transitions",
+    "cancel cannot roll back a transaction already sent",
+    "recovery retries only the core-owned pending envelope and cannot reconstruct prior multi-batch round progress",
+    "not integrated with published app or Firebase"
+  ],
+  "capability": {
+    "default": "client.getView().maxPatches",
+    "optionalCeiling": "integer 1..100",
+    "effective": "min(ceiling, provider)",
+    "currentBackend": 4,
+    "currentRoundBatches": [
+      4,
+      4,
+      2
+    ]
+  },
+  "draftStoreReview": {
+    "mode": "read-only",
+    "blockers": [],
+    "qa": "8/8 independently rerun",
+    "limits": [
+      "optimistic read/check/write, not an atomic inter-process CAS",
+      "inner record validation belongs to the core",
+      "published author-backup integration for the new prefix is still separate work"
+    ]
+  }
+}
