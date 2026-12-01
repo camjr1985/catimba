@@ -3,6 +3,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const {pathToFileURL}=require('node:url');
 const ROOT=__dirname,VERSION='20261201-dominio-1',read=name=>fs.readFileSync(path.join(ROOT,name),'utf8');
+const release=JSON.parse(read('site-version.json')),versionFor=name=>release.moduleVersions?.[name]||VERSION;
 const source=read('news-clubs.js'),template=read('scripts/club-catalog-facade.txt');
 assert.equal(source,template,'Regeneration must retain the iterative browser facade');
 const start=source.indexOf('const nameKey='),end=source.indexOf('export function getNewsClub');
@@ -39,10 +40,10 @@ const importLocal=reference=>import(new URL(reference,pathToFileURL(path.join(RO
  const changed=new Set(['news-clubs.js','app.js','news.js','news-reader.js','news-home.js','borderos-panel.js','club-logos.js','club-news-link.js','championship-standings.js','prediction-comparison.js']);
  const entry='https://catimbafutebol.com.br/',queue=[],seen=new Set(),facadeParents=new Set();let cacheEdges=0;
  for(const match of read('index.html').matchAll(/<script\b[^>]*type="module"[^>]*src="([^"]+)"/g))queue.push(new URL(match[1],entry));
- while(queue.length){const url=queue.shift(),relative=url.pathname.slice(1);if(seen.has(relative))continue;seen.add(relative);assert.ok(fs.existsSync(path.join(ROOT,relative)),`Module exists: ${relative}`);if(changed.has(relative))assert.equal(url.searchParams.get('v'),VERSION,`Fresh entry URI for ${relative}`);const text=read(relative);
-  for(const match of text.matchAll(/(?:\bfrom\s*|\bimport\s*\(\s*|\bimport\s*)['"](\.\.?\/[^'"]+)['"]/g)){const dependency=new URL(match[1],url),target=dependency.pathname.slice(1);if(!target.endsWith('.js'))continue;if(changed.has(target)){assert.equal(dependency.searchParams.get('v'),VERSION,`${relative} must load corrected ${target}`);cacheEdges++;}if(target==='news-clubs.js')facadeParents.add(relative);queue.push(dependency);}
+ while(queue.length){const url=queue.shift(),relative=url.pathname.slice(1);if(seen.has(relative))continue;seen.add(relative);assert.ok(fs.existsSync(path.join(ROOT,relative)),`Module exists: ${relative}`);if(changed.has(relative))assert.equal(url.searchParams.get('v'),versionFor(relative),`Fresh entry URI for ${relative}`);const text=read(relative);
+  for(const match of text.matchAll(/(?:\bfrom\s*|\bimport\s*\(\s*|\bimport\s*)['"](\.\.?\/[^'"]+)['"]/g)){const dependency=new URL(match[1],url),target=dependency.pathname.slice(1);if(!target.endsWith('.js'))continue;if(changed.has(target)){assert.equal(dependency.searchParams.get('v'),versionFor(target),`${relative} must load corrected ${target}`);cacheEdges++;}if(target==='news-clubs.js')facadeParents.add(relative);queue.push(dependency);}
  }
  assert.deepEqual([...facadeParents].sort(),['app.js','borderos-panel.js','club-logos.js','club-news-link.js','news-home.js','news-reader.js','news.js']);
- console.log(`PASS cache graph: all 7 direct facade importers and ${cacheEdges} affected entry/dependency references use ${VERSION}; no old facade URI remains in the browser graph.`);
+ console.log(`PASS cache graph: all 7 direct facade importers and ${cacheEdges} affected entry/dependency references use the exact manifest version; the facade singleton remains ${VERSION}.`);
  console.log('Node-only verification. Confirming the Firefox engine failure is resolved requires the isolated remote rerun.');
 })().catch(error=>{console.error(error);process.exitCode=1;});

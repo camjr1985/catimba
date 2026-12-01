@@ -1,0 +1,13 @@
+body #main-content .portal-audience{min-width:0;margin:12px 0 18px;padding:0;border:0;border-radius:0;background:transparent}
+body #main-content .portal-audience .audience-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0;padding:12px 0;border-top:1px solid var(--catimba-divider);border-bottom:1px solid var(--catimba-divider)}
+body #main-content .portal-audience .audience-card{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:3px;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:var(--catimba-text);text-decoration:none}
+body #main-content .portal-audience .audience-label{font-size:.75rem;line-height:1.4;color:var(--catimba-muted);font-weight:500;overflow-wrap:anywhere}
+body #main-content .portal-audience .audience-value{font-size:1rem;line-height:1.4;color:var(--catimba-text);letter-spacing:0;font-weight:700}
+body #main-content .portal-audience .audience-note{font-size:.6875rem;line-height:1.5;color:var(--catimba-muted);overflow-wrap:anywhere}
+body #main-content .portal-audience .audience-card--visits{grid-column:auto}
+body #main-content .portal-audience a{min-height:44px}
+body #main-content .portal-audience a:hover .audience-label{text-decoration:underline;text-underline-offset:3px}
+body #main-content .portal-audience a:focus-visible{outline:3px solid var(--catimba-focus);outline-offset:3px}
+body.is-broadcast #main-content .portal-audience,body.is-recording-mode #main-content .portal-audience{display:none!important}
+@media(max-width:480px){body #main-content .portal-audience .audience-strip{gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}body #main-content .portal-audience .audience-card--visits{grid-column:1/-1;grid-template-columns:1fr auto;align-items:baseline}body #main-content .portal-audience .audience-card--visits .audience-note{grid-column:1/-1}}
+@media(max-width:260px){body #main-content .portal-audience .audience-strip{grid-template-columns:minmax(0,1fr)}body #main-content .portal-audience .audience-card--visits{grid-template-columns:minmax(0,1fr)}}

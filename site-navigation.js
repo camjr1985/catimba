@@ -1,4 +1,4 @@
-const sections=[['news','Notícias','Notícias do seu clube'],['tables','Tabelas','Tabelas do seu clube'],['picks','Palpites','Palpites'],['tv','Jogos','Jogos e borderôs']];
+const sections=[['news','Notícias','Notícias'],['tables','Tabelas','Tabelas'],['picks','Palpites','Palpites'],['tv','Jogos','Jogos e borderôs']];
 export function mountSiteNavigation(container,{onSelect}={}){
   const doc=container.ownerDocument,make=(tag,text)=>{const node=doc.createElement(tag);if(text!==undefined)node.textContent=text;return node;};
   const nav=make('nav');nav.className='site-sections';nav.setAttribute('aria-label','Áreas do Catimba');

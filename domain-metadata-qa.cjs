@@ -16,7 +16,7 @@ const input=JSON.parse(read('news-pages-data.json'));
  assert.match(read('CNAME'),/^catimbafutebol\.com\.br\n?$/,'Pages hostname matches the tested production origin');
  const index=read('index.html');assert.equal(meta(index,'catimba:version'),release.version);
  const releaseStyles=new Set(['news.css','news-reader.css','portal.css','site-theme.css']);
- for(const name of ['portal.js','news.js','site-update.js','site-update.css',...releaseStyles]){const expected=releaseStyles.has(name)?cssVersion:VERSION;assert.ok(index.includes(`${name}?v=${expected}`),`${name} has a coherent application or CSS release URL`);}
+ for(const name of ['portal.js','news.js','site-update.js','site-update.css',...releaseStyles]){const expected=releaseStyles.has(name)?cssVersion:release.moduleVersions?.[name]||VERSION;assert.ok(index.includes(`${name}?v=${expected}`),`${name} has a coherent application or CSS release URL`);}
  const topPages=[['index.html',''],['cronica-carlinhos.html','cronica-carlinhos.html'],['cronica-tiba.html','cronica-tiba.html']];
  for(const [name,relative]of topPages){const html=read(name),url=new URL(relative,BASE).href;assert.equal(canonical(html),url);assert.equal(meta(html,'og:url'),url);const image=meta(html,'og:image');if(image){assert.equal(new URL(image).origin,new URL(BASE).origin);assert.ok(new URL(image).pathname.startsWith('/assets/'));}}
  const {buildSnapshot}=require('./scripts/build-news-pages.cjs'),snapshot=buildSnapshot(input);assert.equal(snapshot.pages.length,26);
@@ -29,9 +29,10 @@ const input=JSON.parse(read('news-pages-data.json'));
  const newsRef=attr(tags(index,'script').find(tag=>attr(tag,'src').startsWith('news.js?'))||'','src');
  const portal=read(portalRef.split('?')[0]),appRef=reference(portal,'app.js'),app=read(appRef.slice(2).split('?')[0]);
  const routeRef=reference(app,'news-routing.js'),news=read(newsRef.split('?')[0]),readerRef=reference(news,'news-reader.js'),reader=read(readerRef.slice(2).split('?')[0]);
- assert.equal(appRef,`./app.js?v=${VERSION}`);assert.equal(routeRef,`./news-routing.js?v=${VERSION}`);
+ const moduleVersion=name=>release.moduleVersions?.[name]||VERSION;
+ assert.equal(appRef,`./app.js?v=${moduleVersion('app.js')}`);assert.equal(routeRef,`./news-routing.js?v=${moduleVersion('news-routing.js')}`);
  for(const source of [portal,news,reader])assert.equal(reference(source,'news-routing.js'),routeRef);
- assert.equal(readerRef,`./news-reader.js?v=${VERSION}`);assert.equal(reference(app,'live-tv.js'),`./live-tv.js?v=${VERSION}`);assert.equal(reference(portal,'audience.js'),`./audience.js?v=${VERSION}`);
+ assert.equal(readerRef,`./news-reader.js?v=${moduleVersion('news-reader.js')}`);assert.equal(reference(app,'live-tv.js'),`./live-tv.js?v=${moduleVersion('live-tv.js')}`);assert.equal(reference(portal,'audience.js'),`./audience.js?v=${moduleVersion('audience.js')}`);
  const adapterRef=reference(portal,'domain-migration-adapter.js'),adapter=read(adapterRef.slice(2).split('?')[0]);assert.equal(adapterRef,'./domain-migration-adapter.js?v=20261201-migracao-backup-2');assert.equal(reference(adapter,'domain-backup.js'),'./domain-backup.js?v=20261201-migracao-backup-2');assert.equal(reference(adapter,'domain-migration-ui.js'),'./domain-migration-ui.js?v=20261201-migracao-backup-2');
  const routes=await import(moduleURL(routeRef));for(const source of [portal,news,reader])assert.equal(await import(moduleURL(reference(source,'news-routing.js'))),routes,'All callers resolve the exact same routing singleton');
  const backupHarness=path.join(ROOT,'qa/domain-backup-harness.cjs');if(fs.existsSync(backupHarness)){const harness=fs.readFileSync(backupHarness,'utf8');assert.ok(harness.includes('sportsPromise=import'),'Backup harness derives the portal app singleton');assert.ok(!/app\.js\?v=/.test(harness),'Backup harness does not hardcode a competing app query');}

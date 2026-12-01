@@ -12,7 +12,10 @@ class Element{constructor(tag,doc){this.tagName=tag;this.ownerDocument=doc;this.
  assert.equal(snapshot.channels.length,2);assert.ok(snapshot.channels.every(row=>row.sourceName==='YouTube'&&row.sourceUrl.includes(row.handle)&&row.checkedAt&&row.subscriberCountText));
  const remote={...snapshot,updatedAt:new Date(Date.parse(snapshot.updatedAt)+1000).toISOString()};
  assert.equal(module.chooseAudienceSnapshot([snapshot,remote]),remote);assert.equal(module.chooseAudienceSnapshot([remote,snapshot]),remote);
- assert.equal(module.chooseAudienceSnapshot([snapshot,{...remote,updatedAt:new Date(Date.now()+300001).toISOString()}]),snapshot);
+ const boundaryNow=Date.now();
+ assert.equal(module.chooseAudienceSnapshot([snapshot,{...remote,updatedAt:new Date(boundaryNow+300001).toISOString()}],{now:boundaryNow}),snapshot);
+ const exactBoundary={...remote,updatedAt:new Date(boundaryNow+300000).toISOString()};
+ assert.equal(module.chooseAudienceSnapshot([snapshot,exactBoundary],{now:boundaryNow}),exactBoundary);
  assert.equal(module.chooseAudienceSnapshot([snapshot,{...remote,channels:[remote.channels[0],remote.channels[0]]}]),snapshot);
  const remoteCalls=[],both=await module.loadAudienceSnapshot(async url=>{remoteCalls.push(url);return {ok:true,json:async()=>url.startsWith('./')?snapshot:remote};});
  assert.equal(both,remote);assert.equal(remoteCalls.length,2);assert.ok(remoteCalls[1].includes('/codex/audience-feed/audience-data.json'));

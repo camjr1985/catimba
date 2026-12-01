@@ -146,6 +146,7 @@ export function mountTitlePicks(container, {
     field.input.value = value;
     field.readout.textContent = value || 'A definir';
     field.readout.title = value || 'Palpite ainda não informado';
+    field.readout.dataset.hasPick = String(Boolean(value));
     compareChampion(participantId, key);
     return true;
   }
@@ -177,7 +178,7 @@ export function mountTitlePicks(container, {
       const teams = Array.isArray(tournament.teams)
         ? [...new Set(tournament.teams.filter(team => typeof team === 'string' && team.trim()))]
         : [];
-      const empty = create('option', '', teams.length ? 'Escolha o campeão' : 'Aguardando definição');
+      const empty = create('option', '', teams.length ? 'Escolher' : 'A definir');
       empty.value = '';
       select.append(empty);
       teams.forEach(team => { const option = create('option', '', team); option.value = team; select.append(option); });

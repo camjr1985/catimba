@@ -115,7 +115,8 @@ ${HTML_MARKER}
   <meta name="catimba:source-published-at" content="${e(item.publishedAt)}">${ogImage}
   <meta name="twitter:card" content="summary">
   <link rel="stylesheet" href="../../news-article.css?v=20261201-dominio-1">
-  <link rel="stylesheet" href="../../site-theme.css?v=20261201-fotos-1">
+  <link rel="stylesheet" href="../../site-credit.css?v=20261201-navegacao-1">
+  <link rel="stylesheet" href="../../site-theme.css?v=20261201-navegacao-1">
 </head>
 <body>
   <a class="skip" href="#conteudo">Pular para o resumo</a>
@@ -149,7 +150,7 @@ ${related.map(other => `          <li><a href="../${other.key}/">${e(other.title
         </ul>
       </nav>
     </article>
-    <footer class="site-footer"><p><strong>CATIMBA</strong> · futebol e resenha de Carlinhos e Tiba.</p><a href="../../?secao=news">Voltar às notícias</a></footer>
+    <footer class="site-footer"><p><strong>CATIMBA</strong> · futebol e resenha de Carlinhos e Tiba.</p><a href="../../?secao=news">Voltar às notícias</a><p class="site-credit">Tecnologia e desenvolvimento © 2026 <a href="https://digitalagiletechnology.com/" target="_blank" rel="noopener noreferrer">Digital Agile Technology<span class="sr-only"> (abre em nova aba)</span></a></p></footer>
   </main>
 </body>
 </html>

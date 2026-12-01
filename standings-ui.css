@@ -64,3 +64,67 @@ body #main-content #standings .standings-table .standings-points{width:48px}
 body #main-content #standings .standings-table .standings-status{width:82px;padding-left:4px;padding-right:4px}
 body #main-content #standings :is(.standing-details-panel,.standings-details) dl{grid-template-columns:minmax(0,1fr)}
 }
+
+/* The three-way comparison renders plain tables, without .standings-table.
+   Keep this component scope independent of its current #standings container. */
+body #main-content .prediction-confrontation{min-width:0;max-width:100%;font-family:Arial,Helvetica,sans-serif;font-size:.875rem;line-height:1.5;color:var(--catimba-text,#111)}
+body #main-content .prediction-confrontation-note{margin:8px 0 16px;color:var(--catimba-muted,#626262);font-size:.875rem;line-height:1.5}
+body #main-content .prediction-confrontation-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start;min-width:0;max-width:100%}
+body #main-content .prediction-confrontation-card{box-sizing:border-box;display:grid;grid-template-rows:auto auto auto auto;gap:8px;align-content:start;min-width:0;max-width:100%;margin:0;padding:12px;border:1px solid var(--catimba-divider,#ddd);border-radius:4px;background-color:var(--catimba-surface,#fff);color:var(--catimba-text,#111)}
+body #main-content .prediction-confrontation-card h4{min-width:0;margin:0;color:var(--catimba-text,#111);font-size:1rem;font-weight:700;line-height:1.4;overflow-wrap:anywhere}
+body #main-content .prediction-confrontation-card .prediction-confrontation-meta{min-width:0;min-height:0;margin:0;color:var(--catimba-muted,#626262);font-size:.8125rem;line-height:1.5;overflow-wrap:anywhere}
+body #main-content .prediction-confrontation-card .prediction-confrontation-empty{box-sizing:border-box;min-width:0;min-height:0;margin:0;padding:8px 10px;border:0;border-left:2px solid var(--catimba-border,#aaa);border-radius:0;background-color:var(--catimba-surface-alt,#f0f0f0);color:var(--catimba-muted,#626262);font-size:.8125rem;font-weight:400;line-height:1.5;overflow-wrap:anywhere}
+body #main-content .prediction-confrontation-card .prediction-confrontation-placeholder{visibility:hidden}
+body #main-content .prediction-confrontation-scroll{box-sizing:border-box;min-width:0;max-width:100%;margin:0;padding:4px;overflow-x:auto;overflow-y:visible;overscroll-behavior-x:contain;scroll-padding-inline:4px;scrollbar-color:var(--catimba-border,#aaa) var(--catimba-surface,#fff)}
+body #main-content .prediction-confrontation-scroll:focus-visible{outline:3px solid var(--catimba-focus,#806900);outline-offset:2px}
+body #main-content .prediction-confrontation-card table{box-sizing:border-box;table-layout:fixed;width:100%;min-width:0;max-width:100%;margin:0;border-collapse:collapse;border-spacing:0;background-color:var(--catimba-surface,#fff);color:var(--catimba-text,#111);font-family:inherit;line-height:1.35;font-variant-numeric:tabular-nums;white-space:normal}
+body #main-content .prediction-confrontation-card table :is(th,td){box-sizing:border-box;min-width:0;max-width:none;padding:4px;border:0;border-bottom:1px solid var(--catimba-divider,#ddd);background-color:transparent;color:var(--catimba-text,#111);vertical-align:middle;white-space:normal;overflow-wrap:normal;text-align:center}
+body #main-content .prediction-confrontation-card table :is(th,td):first-child{width:32px;font-weight:400;color:var(--catimba-muted,#626262)}
+body #main-content .prediction-confrontation-card table :is(th,td):nth-child(2){width:auto;text-align:left;font-weight:600;overflow-wrap:anywhere}
+body #main-content .prediction-confrontation-card table :is(th,td):nth-child(3){width:34px;font-weight:700}
+body #main-content .prediction-confrontation-card table :is(th,td):nth-child(4){width:34px;font-weight:400}
+body #main-content .prediction-confrontation-card table thead th{height:40px;background-color:var(--catimba-surface-alt,#f0f0f0);color:var(--catimba-muted,#626262);font-size:.75rem;font-weight:600}
+body #main-content .prediction-confrontation-card table tbody tr{height:56px;background-color:var(--catimba-surface,#fff)}
+body #main-content .prediction-confrontation-card table tbody tr:hover{background-color:var(--catimba-surface-alt,#f0f0f0)}
+body #main-content .prediction-confrontation-card table tbody tr:last-child>td{border-bottom:0}
+body #main-content .prediction-confrontation-card .team-news-link{box-sizing:border-box;display:flex;align-items:center;justify-content:flex-start;gap:6px;min-width:0;max-width:100%;min-height:44px;width:100%;margin:0;padding:4px 0;border:0;border-radius:0;background-color:transparent;color:var(--catimba-text,#111);box-shadow:none;font-family:inherit;font-weight:600;line-height:1.35;text-align:left;text-transform:none;text-decoration:none;white-space:normal;cursor:pointer}
+body #main-content .prediction-confrontation-card .team-news-link:hover{background-color:transparent;color:var(--catimba-text,#111)}
+body #main-content .prediction-confrontation-card .team-news-link>span:not(.club-logo){min-width:0;max-width:100%;overflow-wrap:anywhere}
+body #main-content .prediction-confrontation-card .team-news-link:hover>span:not(.club-logo){text-decoration:underline;text-underline-offset:3px}
+body #main-content .prediction-confrontation-card .team-news-link>small{display:none}
+body #main-content .prediction-confrontation-card .team-news-link>.club-logo{width:24px;height:24px;flex:0 0 24px}
+/* Only these legacy !important font/crest declarations in site-layout.css need
+   a narrow bridge. The control remains a 44px target with transparent fill. */
+body #main-content .prediction-confrontation-card .team-news-link{font-size:.875rem!important}
+body #main-content .prediction-confrontation-card .team-news-link img{display:block;width:24px!important;height:24px!important;object-fit:contain}
+body #main-content .prediction-confrontation-card .team-news-link:focus-visible{outline:3px solid var(--catimba-focus,#806900);outline-offset:2px}
+body #main-content .prediction-confrontation-card .team-news-link:disabled{background-color:transparent;color:var(--catimba-muted,#626262);opacity:1;cursor:default}
+body #main-content #standings .prediction-table-notice,body #main-content #comparison-status{min-width:0;max-width:100%;margin:12px 0;padding:10px 12px;border:0;border-left:2px solid var(--catimba-border,#aaa);border-radius:0;background-color:var(--catimba-surface-alt,#f0f0f0);color:var(--catimba-muted,#626262);font-size:.875rem;line-height:1.5;overflow-wrap:anywhere}
+body #main-content #standings .prediction-table-notice strong{font-weight:600}
+body #main-content #standings .prediction-table-notice p{margin:6px 0;color:var(--catimba-muted,#626262)}
+body #main-content #standings .prediction-table-notice a{display:inline-flex;align-items:center;min-height:44px;max-width:100%;color:var(--catimba-text,#111);text-underline-offset:3px}
+body #main-content #standings .prediction-table-notice a:focus-visible{outline:3px solid var(--catimba-focus,#806900);outline-offset:2px}
+
+/* Shared tracks align the table headers even when only two cards have a notice.
+   Older engines retain the complete, naturally sized fallback grid above. */
+@supports(grid-template-rows:subgrid){
+body #main-content .prediction-confrontation-columns{row-gap:8px}
+body #main-content .prediction-confrontation-card{grid-template-rows:subgrid;grid-row:span 4}
+}
+@media(max-width:1100px){
+body #main-content .prediction-confrontation-columns{grid-template-columns:minmax(0,1fr);gap:16px}
+body #main-content .prediction-confrontation-card{display:block;grid-row:auto;padding:12px}
+body #main-content .prediction-confrontation-card h4{margin-bottom:6px}
+body #main-content .prediction-confrontation-card .prediction-confrontation-meta{margin-bottom:8px}
+body #main-content .prediction-confrontation-card .prediction-confrontation-empty{margin-bottom:12px}
+body #main-content .prediction-confrontation-card .prediction-confrontation-placeholder{display:none}
+}
+@media(max-width:480px){
+body #main-content .prediction-confrontation-card{padding:8px}
+body #main-content .prediction-confrontation-card table :is(th,td){padding-left:2px;padding-right:2px}
+body #main-content .prediction-confrontation-card table :is(th,td):first-child{width:26px}
+body #main-content .prediction-confrontation-card table :is(th,td):nth-child(3),body #main-content .prediction-confrontation-card table :is(th,td):nth-child(4){width:30px}
+}
+@media(max-width:340px){
+body #main-content .prediction-confrontation-card table{min-width:320px}
+}
