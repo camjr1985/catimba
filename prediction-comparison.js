@@ -1,5 +1,5 @@
 import {projectStandings} from './standings-projection.js?v=20261128-tabela';
-import {createClubNewsButton} from './club-news-link.js?v=20261130-qualidade';
+import {createClubNewsButton} from './club-news-link.js?v=20261201-dominio-1';
 
 /** Compares independent copies of the real standings; never changes scores or source rows. */
 export function renderPredictionComparison(container,{tables=[],fixtures=[],predictions={},officialResults={},season='2026'}={}){

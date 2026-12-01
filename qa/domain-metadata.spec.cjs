@@ -33,12 +33,14 @@ test('@domínio notícias, leitor, compartilhamento e artigo direto funcionam na
   const entry = input.items.find(item => item.clubIds.includes('flamengo')); expect(entry).toBeTruthy();
   const paths = JSON.parse(/Object\.freeze\((\{[\s\S]*?\})\);/.exec(sourceFile('news-page-index.js'))[1]);
   const articlePath = paths[entry.url]; expect(articlePath).toMatch(/^noticias\/[^/]+\/$/);
-  const appRef = moduleReference(sourceFile('portal.js'), 'app.js'), routingRef = moduleReference(sourceFile(appRef.slice(2).split('?')[0]), 'news-routing.js');
+  const portal = sourceFile('portal.js'), appRef = moduleReference(portal, 'app.js'), routingRef = moduleReference(sourceFile(appRef.slice(2).split('?')[0]), 'news-routing.js'), audienceRef = moduleReference(portal, 'audience.js');
   await attach(info, 'domain-metadata-environment', { browser: info.project.name, version: browser.version(), platform: process.platform, sourceRef: process.env.CUX_SOURCE_REF, appRef, routingRef });
   const stamp = new Date().toISOString();
   const news = { version: 1, updatedAt: stamp, items: [{ id: entry.url, url: entry.url, title: TITLE, sourceId: entry.sourceId, sourceName: entry.sourceName, publishedAt: stamp, topic: 'futebol', region: 'brasil', clubIds: ['flamengo'], sourceBrief: SUMMARY, imageUrl: null }], clubFeeds: [{ clubId: 'flamengo', available: true }], sources: [{ id: entry.sourceId, lastSuccessAt: stamp, error: null }] };
   const editorial = { version: 1, updatedAt: stamp, items: [{ url: entry.url, checkedAt: 'QA isolado de domínio', paragraphs: [SUMMARY] }] };
   const transport = await h.installVirtualOrigins(context, { fixtures: { '/news-data.json': news, '/news-editorial-data.json': editorial } });
+  const counterRows = () => transport.blocked.filter(row => new URL(row.url).hostname === 'counterapi.com');
+  const increments = rows => rows.filter(row => new URL(row.url).searchParams.get('readOnly') !== 'true');
   await context.addInitScript(() => { Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async value => { globalThis.__metadataCopiedURL = value; } } }); });
   const moduleRequests = [], assetErrors = [];
   page.on('request', request => { const url = new URL(request.url()); if (/\/(?:app|news-routing)\.js$/.test(url.pathname)) moduleRequests.push(url.href); });
@@ -50,13 +52,24 @@ test('@domínio notícias, leitor, compartilhamento e artigo direto funcionam na
     fixture.localEntries = Object.fromEntries(Object.entries(fixture.localEntries).filter(([key]) => ['catimba:v2', 'catimba:news-editorial:v1', 'catimba:news-club:v1'].includes(key)));
     fixture.snapshots = [fixture.snapshots[0]];
     await h.dataPage(page, base); await h.seedOrigin(page, fixture);
-    const before = await h.readOrigin(page), home = base + '?secao=news&clube=flamengo#metadados';
+    const before = await h.readOrigin(page), home = base + '?secao=news&clube=flamengo#metadados', counterStart = counterRows().length;
     await page.goto(home, { waitUntil: 'domcontentloaded' });
     await expect(page.locator('.news-room .news-headline').first()).toHaveText(TITLE);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', APEX);
     await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', APEX);
     const assets = await publicAssets(page, base);
     await h.appState(page, base); // Derives the motor URI from the actual portal singleton.
+    // Visit counting starts even while the visual audience panel stays closed.
+    // Every attempted request is intercepted and aborted before real transport.
+    const audience = page.locator('#audience-disclosure');
+    await expect(audience).not.toHaveAttribute('open', '');
+    await expect.poll(() => counterRows().length).toBeGreaterThan(counterStart);
+    expect(increments(counterRows().slice(counterStart))).toHaveLength(1);
+    await audience.locator(':scope > summary').click(); await expect(audience).toHaveAttribute('open', '');
+    await expect(audience.locator('.audience-card')).toHaveCount(3);
+    await expect(audience.locator('.audience-card--visits .audience-value')).toHaveText('Indisponível');
+    expect(increments(counterRows().slice(counterStart))).toHaveLength(1);
+    await audience.locator(':scope > summary').click();
     const routeURL = new URL(routingRef, base).href;
     await page.evaluate(async ({ routeURL, article }) => {
       const routes = await import(routeURL); globalThis.__metadataRoutes = routes; globalThis.__metadataRouteEvents = [];
@@ -94,18 +107,27 @@ test('@domínio notícias, leitor, compartilhamento e artigo direto funcionam na
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', new URL(articlePath, APEX).href);
     await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', new URL(articlePath, APEX).href);
     await publicAssets(page, base);
+    const wordmark = await page.locator('.brand-mark').evaluate(node => { const bounds = node.getBoundingClientRect(), style = getComputedStyle(node); return { text: node.textContent, height: bounds.height, lineHeight: parseFloat(style.lineHeight), left: bounds.left, right: bounds.right }; });
+    expect(wordmark.text).toBe('CATIMBA'); expect(wordmark.height).toBeLessThanOrEqual(wordmark.lineHeight + 1);
+    expect(wordmark.left).toBeGreaterThanOrEqual(0); expect(wordmark.right).toBeLessThanOrEqual(page.viewportSize().width);
     const links = await page.locator('.primary-nav a, .site-footer a').evaluateAll(nodes => nodes.map(node => ({ href: node.href, raw: node.getAttribute('href') })));
     for (const link of links) { expect(link.raw.startsWith('../../')).toBe(true); expect(new URL(link.href).origin).toBe(new URL(base).origin); expect(new URL(link.href).pathname).toBe(new URL(base).pathname); }
     await screenshot(page, info, label + '-article-390');
     await page.locator('.site-footer').getByRole('link', { name: 'Voltar às notícias', exact: true }).click();
     await expect(page.locator('.news-room .news-headline').first()).toHaveText(TITLE);
+    await expect.poll(() => counterRows().slice(counterStart).some(row => new URL(row.url).searchParams.get('readOnly') === 'true')).toBe(true);
+    expect(increments(counterRows().slice(counterStart))).toHaveLength(1);
     const final = await h.readOrigin(page);
     for (const [key, value] of Object.entries({ ...fixture.localEntries, ...fixture.unrelatedEntries })) expect(final.localEntries[key], key).toBe(value);
     expect(final.predictions).toEqual(before.predictions); expect(final.archives).toEqual(before.archives); expect(final.unrelated).toEqual(before.unrelated);
     const singletonURIs = Object.fromEntries(['app.js', 'news-routing.js'].map(name => [name, [...new Set(moduleRequests.filter(value => new URL(value).origin === new URL(base).origin && new URL(value).pathname.endsWith('/' + name)))]]));
     expect(singletonURIs['app.js']).toEqual([new URL(appRef, base).href]); expect(singletonURIs['news-routing.js']).toEqual([routeURL]);
-    observations.push({ label, origin: new URL(base).origin, canonical: APEX, shareURL: shared.href, directURL, assets, singletonURIs, privateDataUnchanged: true });
+    observations.push({ label, origin: new URL(base).origin, canonical: APEX, shareURL: shared.href, directURL, assets, singletonURIs, privateDataUnchanged: true, closedPanelCountStarted: true, sessionIncrements: increments(counterRows().slice(counterStart)).length });
   }
+  const beforeBroadcast = counterRows().length;
+  await page.goto(WWW_URL + '?secao=news&transmissao=1', { waitUntil: 'domcontentloaded' }); await h.appState(page, WWW_URL);
+  const guards = await page.evaluate(async url => { const { isAudienceProduction } = await import(url); await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))); return { broadcast: isAudienceProduction(location), preview: isAudienceProduction(new URL('http://127.0.0.1:8765/')) }; }, new URL(audienceRef, WWW_URL).href);
+  expect(guards).toEqual({ broadcast: false, preview: false }); expect(counterRows()).toHaveLength(beforeBroadcast);
   expect(assetErrors).toEqual([]);
   const counterRequests = transport.blocked.filter(row => new URL(row.url).hostname === 'counterapi.com'); expect(counterRequests.length).toBeGreaterThan(0);
   for (const request of counterRequests) expect(new URL(request.url).pathname).toBe('/api/camjr1985.github.io/view/catimba-visits-since-20261130');

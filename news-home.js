@@ -1,4 +1,4 @@
-import {NEWS_CLUBS} from './news-clubs.js?v=20261130-todas-series';
+import {NEWS_CLUBS} from './news-clubs.js?v=20261201-dominio-1';
 
 export const HOME_CLUBS=Object.freeze(NEWS_CLUBS.filter(club=>(club.memberships||[]).some(row=>row.competition==='brasileirao'&&String(row.season||club.season)==='2026')));
 const homeClubIds=new Set(HOME_CLUBS.map(club=>club.id));

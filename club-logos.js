@@ -1,4 +1,4 @@
-import {NEWS_CLUBS,WORLD_NEWS_CLUBS,getNewsClub,findNewsClub} from './news-clubs.js?v=20261201-precisao-1';
+import {NEWS_CLUBS,WORLD_NEWS_CLUBS,getNewsClub,findNewsClub} from './news-clubs.js?v=20261201-dominio-1';
 import {CLUB_LOGO_DATA,CLUB_LOGO_COVERAGE} from './club-logo-data.js?v=20261130-escudos';
 
 export {CLUB_LOGO_COVERAGE};

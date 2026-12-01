@@ -4,7 +4,13 @@ import {WORLD_NEWS_CLUBS,WORLD_CLUB_CATALOG_META,getWorldNewsClub,findWorldNewsC
 export {NEWS_CLUBS,CLUB_CATALOG_META,filterClubs,WORLD_NEWS_CLUBS,WORLD_CLUB_CATALOG_META};
 export {inferNewsClubIds} from './news-club-attribution.js?v=20261201-precisao-1';
 const nameKey=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase().replace(/[^a-z0-9]+/g,'-');
-const brazilNames=new Set(NEWS_CLUBS.flatMap(club=>[club.name,club.officialName,club.fullName,...club.aliases].map(nameKey)));
+const brazilNames=new Set();
+for(const club of NEWS_CLUBS){
+ brazilNames.add(nameKey(club.name));
+ brazilNames.add(nameKey(club.officialName));
+ brazilNames.add(nameKey(club.fullName));
+ for(const alias of club.aliases)brazilNames.add(nameKey(alias));
+}
 export function getNewsClub(id){return getBrazilClub(id)||getWorldNewsClub(id);}
 export function findNewsClub(value,context={}){
  if(value&&typeof value==='object'){context={...value,...context};value=value.name||value.teamName||'';}

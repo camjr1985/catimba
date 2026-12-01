@@ -98,7 +98,11 @@ doc.querySelector('[data-domain-migration-link]')?.addEventListener('click',even
 });
 if(view.location.hash==='#domain-migration')void openMigration();
 const channels=doc.getElementById('portal-channels');let audience=false;
-for(const disclosure of [channels,doc.getElementById('audience-disclosure')])disclosure?.addEventListener('toggle',()=>{if(disclosure.open&&!audience){audience=true;void import('./audience.js?v=20261201-dominio-1').then(({mountAudience})=>mountAudience(doc.getElementById('audience-room'))).catch(()=>{audience=false;});}});
+const loadAudience=()=>import('./audience.js?v=20261201-dominio-1');
+// Count the public visit independently of opening the optional numbers panel.
+// The same module/session guard is reused by its later visual mount.
+void loadAudience().then(api=>{if(api.isAudienceProduction(view.location))return api.readPublicVisits({location:view.location});}).catch(()=>{});
+for(const disclosure of [channels,doc.getElementById('audience-disclosure')])disclosure?.addEventListener('toggle',()=>{if(disclosure.open&&!audience){audience=true;void loadAudience().then(({mountAudience})=>mountAudience(doc.getElementById('audience-room'))).catch(()=>{audience=false;});}});
 if(['#clubs-section','#club-directory-container','#club-selection'].includes(view.location.hash)){doc.getElementById('club-selection').open=true;}
 let stopBroadcastBroker=()=>{};
 stopBroadcastBroker=subscribeNewsBroadcastRequests(async id=>{
