@@ -1,0 +1,111 @@
+name: Manter o Catimba atualizado
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/maintenance.yml'
+  schedule:
+    - cron: '0 8,20 * * *'
+      timezone: 'Europe/Lisbon'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: catimba-maintenance
+  cancel-in-progress: false
+
+jobs:
+  maintain:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        workflow: [news.yml, football.yml, audience.yml]
+    steps:
+      - name: Verificar e recuperar atualização
+        uses: actions/github-script@v9
+        env:
+          COLLECTOR_WORKFLOW: ${{ matrix.workflow }}
+        with:
+          script: |
+            const workflow_id = process.env.COLLECTOR_WORKFLOW;
+            const request = {...context.repo, workflow_id, branch: 'main', per_page: 100};
+            const activeStatuses = new Set(['queued', 'in_progress', 'requested', 'waiting', 'pending']);
+            const maxAgeMs = 3 * 60 * 60 * 1000;
+            const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+            const listRuns = async () => (await github.rest.actions.listWorkflowRuns(request)).data.workflow_runs;
+            const summarize = async (message, run) => {
+              await core.summary
+                .addHeading(workflow_id, 2)
+                .addRaw(message)
+                .addEOL()
+                .addRaw(run ? `[Ver execução no GitHub](${run.html_url})` : '')
+                .addEOL()
+                .write();
+            };
+
+            try {
+              let definition = (await github.rest.actions.getWorkflow({...context.repo, workflow_id})).data;
+              if (['disabled_manually', 'disabled_inactivity'].includes(definition.state)) {
+                await github.rest.actions.enableWorkflow({...context.repo, workflow_id});
+                definition = (await github.rest.actions.getWorkflow({...context.repo, workflow_id})).data;
+              }
+              if (definition.state !== 'active') {
+                throw new Error(`${workflow_id}: agendamento indisponível (${definition.state}).`);
+              }
+
+              const before = await listRuns();
+              const active = before.find(run => activeStatuses.has(run.status));
+              if (active) {
+                await summarize('O coletor já está em execução ou na fila. Nenhuma execução duplicada foi iniciada.', active);
+                return;
+              }
+
+              const latest = before.find(run => run.status === 'completed');
+              const ageMs = latest ? Date.now() - Date.parse(latest.updated_at) : NaN;
+              if (latest?.conclusion === 'success' && Number.isFinite(ageMs) && ageMs >= -300000 && ageMs <= maxAgeMs) {
+                await summarize('A última coleta terminou com sucesso há menos de três horas. O agendamento frequente continua ativo.', latest);
+                return;
+              }
+
+              const knownIds = new Set(before.map(run => run.id));
+              const requestedAt = Date.now();
+              await github.rest.actions.createWorkflowDispatch({...context.repo, workflow_id, ref: 'main'});
+              core.info(`Atualização solicitada em ${workflow_id}, na branch main.`);
+
+              const deadline = requestedAt + 13 * 60 * 1000;
+              let dispatched;
+              while (Date.now() < deadline) {
+                const runs = await listRuns();
+                if (!dispatched) {
+                  dispatched = runs
+                    .filter(run => !knownIds.has(run.id) && run.event === 'workflow_dispatch'
+                      && Date.parse(run.created_at) >= requestedAt - 5000)
+                    .sort((a, b) => a.id - b.id)[0];
+                } else {
+                  dispatched = runs.find(run => run.id === dispatched.id) || dispatched;
+                }
+                if (dispatched?.status === 'completed') {
+                  if (dispatched.conclusion !== 'success') {
+                    await summarize(`A atualização terminou com resultado: ${dispatched.conclusion}. Consulte os logs do coletor.`, dispatched);
+                    core.setFailed(`${workflow_id}: atualização ${dispatched.conclusion}.`);
+                    return;
+                  }
+                  await summarize('A atualização foi recuperada e terminou com sucesso no GitHub.', dispatched);
+                  return;
+                }
+                await sleep(Math.min(15000, Math.max(0, deadline - Date.now())));
+              }
+
+              await summarize('A atualização foi solicitada, mas não concluiu dentro do prazo de verificação. O resultado não foi confirmado.', dispatched);
+              core.setFailed(`${workflow_id}: prazo de verificação excedido.`);
+            } catch (error) {
+              await summarize(`Não foi possível verificar ou recuperar o coletor: ${error.message}`);
+              core.setFailed(error.message);
+            }
