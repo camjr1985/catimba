@@ -1,4 +1,6 @@
 const assert=require('node:assert/strict');
+const routingSpecifier=/['"](\.\/news-routing\.js[^'"]*)['"]/.exec(require('node:fs').readFileSync(require.resolve('./news.js'),'utf8'))?.[1];
+assert.ok(routingSpecifier,'Use the routing singleton imported by the real news entry');
 const flush=async()=>{for(let index=0;index<10;index++)await new Promise(resolve=>setImmediate(resolve));};
 const walk=node=>[node,...node.children.flatMap(walk)];
 class Element{
@@ -47,7 +49,7 @@ const cards=root=>walk(root).filter(node=>node.className.split(' ').includes('ne
   let releaseRemote;global.fetch=async value=>{const url=String(value);if(url.includes('news-editorial-data'))return{ok:true,json:async()=>editorial};if(url.startsWith('./'))return{ok:true,json:async()=>payload};return new Promise(resolve=>{releaseRemote=next=>resolve({ok:true,json:async()=>next});});};
   let env=fixtureDocument();global.document=env.doc;
   const {mountNews,normalizeNews,chooseNewsSnapshot,filterNews,MAX_NEWS_ITEMS,MAX_NEWS_BYTES,relatedNews}=await import('./news.js');
-  const routes=await import('./news-routing.js?v=20261130-cux');
+  const routes=await import(routingSpecifier);
   const {NEWS_PAGE_PATHS}=await import('./news-page-index.js?v=20261130-cux'),[publishedURL,publishedPath]=Object.entries(NEWS_PAGE_PATHS)[0];
   const routeView={location:{href:'https://example.test/project/?secao=news'},document:{querySelector:()=>({href:'https://example.test/project/'})}};
   const shared=new URL(routes.newsHref({section:'news',article:publishedURL},{view:routeView}));assert.equal(shared.pathname,'/project/'+publishedPath);assert.equal(shared.searchParams.get('noticia'),publishedURL);

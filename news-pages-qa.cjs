@@ -102,7 +102,7 @@ function clone(value) { return JSON.parse(JSON.stringify(value)); }
     const rootLinks = [...body.matchAll(/<a\b[^>]*>/gu)].map(match => attr(match[0], 'href')).filter(href => href.startsWith('../../'));
     assert.ok(rootLinks.includes('../../?secao=news'));
     for (const href of rootLinks) assert.equal(new URL(href, page.canonical).pathname, new URL(input.siteBase).pathname);
-    assert.ok(html.includes('href="../../news-article.css?v=20261130-leitura-1"'),'Every page loads the versioned shared article stylesheet');
+    assert.ok(html.includes('href="../../news-article.css?v=20261201-dominio-1"'),'Every page loads the corrected versioned shared article stylesheet');
     assert.ok(html.indexOf('news-article.css')<html.indexOf('site-theme.css'),'The shared theme is loaded last');
     assert.match(articleCSS, /min-block-size:44px/u);
     assert.match(articleCSS, /overflow-wrap:anywhere/u);

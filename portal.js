@@ -1,5 +1,5 @@
 import {mountSiteNavigation} from './site-navigation.js?v=20261130-cux';
-import {isNewsRouteClosing,navigateArea,subscribeNewsRoute} from './news-routing.js?v=20261130-cux';
+import {isNewsRouteClosing,navigateArea,subscribeNewsRoute} from './news-routing.js?v=20261201-dominio-1';
 import {subscribeNewsBroadcastRequests,requestNewsBroadcast} from './news-store.js?v=20261130-noticias-tv';
 import {mountDomainMigrationAdapter} from './domain-migration-adapter.js?v=20261201-migracao-backup-2';
 
@@ -15,7 +15,7 @@ function showArea(section,{openClubPicker=false}={}){
   const picker=doc.getElementById('club-selection');if(openClubPicker&&section==='tables'&&pendingClub)picker.open=true;
 }
 async function ensureSports(){
-  if(!sportsPromise)sportsPromise=import('./app.js?v=20261201-migracao-backup-1').then(module=>{
+  if(!sportsPromise)sportsPromise=import('./app.js?v=20261201-dominio-1').then(module=>{
     sports=module;
     module.setSelectedClubContext(pendingClub);
     return module;
@@ -98,7 +98,11 @@ doc.querySelector('[data-domain-migration-link]')?.addEventListener('click',even
 });
 if(view.location.hash==='#domain-migration')void openMigration();
 const channels=doc.getElementById('portal-channels');let audience=false;
-for(const disclosure of [channels,doc.getElementById('audience-disclosure')])disclosure?.addEventListener('toggle',()=>{if(disclosure.open&&!audience){audience=true;void import('./audience.js?v=20261130-todas-series').then(({mountAudience})=>mountAudience(doc.getElementById('audience-room'))).catch(()=>{audience=false;});}});
+const loadAudience=()=>import('./audience.js?v=20261201-dominio-1');
+// Count the public visit independently of opening the optional numbers panel.
+// The same module/session guard is reused by its later visual mount.
+void loadAudience().then(api=>{if(api.isAudienceProduction(view.location))return api.readPublicVisits({location:view.location});}).catch(()=>{});
+for(const disclosure of [channels,doc.getElementById('audience-disclosure')])disclosure?.addEventListener('toggle',()=>{if(disclosure.open&&!audience){audience=true;void loadAudience().then(({mountAudience})=>mountAudience(doc.getElementById('audience-room'))).catch(()=>{audience=false;});}});
 if(['#clubs-section','#club-directory-container','#club-selection'].includes(view.location.hash)){doc.getElementById('club-selection').open=true;}
 let stopBroadcastBroker=()=>{};
 stopBroadcastBroker=subscribeNewsBroadcastRequests(async id=>{
