@@ -36,10 +36,13 @@ test.beforeEach(async ({ page, browser }, info) => {
 });
 
 test('@clubes catálogo aberto e filtros não repetem setas, mantêm campos acessíveis e não criam overflow', async ({ page }, info) => {
-  for (const section of ['news', 'tables']) {
-    await page.goto(`?secao=${section}`, { waitUntil: 'domcontentloaded' });
-    await expect(page.locator('body')).toHaveAttribute('data-site-section', section);
+  for (const scope of ['brasil', 'mundo']) {
+    await page.goto('?secao=news', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('body')).toHaveAttribute('data-site-section', 'news');
     const panel = await openPicker(page);
+    await expect(panel.locator('.news-club-button')).toHaveCount(20);
+    await panel.locator(`.club-finder__tabs [data-finder-scope="${scope}"]`).click();
+    await expect(panel.locator(`[data-finder-scope="${scope}"]`)).toHaveAttribute('aria-pressed', 'true');
     const advanced = panel.locator('.news-club-filter-details');
     await expect(advanced).toHaveJSProperty('open', false);
     await advanced.locator(':scope > summary').click();
@@ -49,7 +52,7 @@ test('@clubes catálogo aberto e filtros não repetem setas, mantêm campos aces
       const state = await panel.evaluate(el => {
         const documentWidth = document.documentElement.clientWidth;
         return { documentWidth, scrollWidth: document.documentElement.scrollWidth,
-          selects: [...el.querySelectorAll('select')].map(input => {
+          selects: [...el.querySelectorAll('select')].filter(input => input.getClientRects().length).map(input => {
             const s = getComputedStyle(input), r = input.getBoundingClientRect();
             return { label: input.getAttribute('aria-label'), repeat: s.backgroundRepeat, position: s.backgroundPosition,
               size: s.backgroundSize, image: s.backgroundImage, paddingRight: parseFloat(s.paddingRight),
@@ -57,10 +60,10 @@ test('@clubes catálogo aberto e filtros não repetem setas, mantêm campos aces
           }),
           searchBeforeFilters: !!(el.querySelector('.news-club-search').compareDocumentPosition(el.querySelector('.news-club-filter-details')) & Node.DOCUMENT_POSITION_FOLLOWING) };
       });
-      await capture(page, info, `catalog-${section}-${width}x${height}`, state);
+      await capture(page, info, `catalog-${scope}-${width}x${height}`, state);
       expect.soft(state.searchBeforeFilters).toBe(true);
       expect.soft(state.scrollWidth).toBeLessThanOrEqual(state.documentWidth + 1);
-      expect(state.selects).toHaveLength(4);
+      expect(state.selects).toHaveLength(scope === 'mundo' ? 2 : 3);
       for (const select of state.selects) {
         expect.soft(select.repeat, select.label).toBe('no-repeat');
         expect.soft(select.size, select.label).toBe('12px 8px');
@@ -73,6 +76,16 @@ test('@clubes catálogo aberto e filtros não repetem setas, mantêm campos aces
         expect.soft(select.right, select.label).toBeLessThanOrEqual(state.documentWidth + 1);
       }
     }
+  }
+  // Tables now have a competition chooser, with no club prerequisite. Keep the
+  // previous table-area geometry coverage without opening an intentionally hidden picker.
+  await page.goto('?secao=tables', { waitUntil: 'domcontentloaded' });
+  await expect(picker(page)).toBeHidden(); await expect(page.locator('.competition-navigation')).toBeVisible();
+  for (const [width,height] of [[240,900],[320,568],[390,844],[844,390],[1280,900]]) {
+    await page.setViewportSize({width,height});
+    const state = await page.evaluate(() => ({documentWidth:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth}));
+    expect(state.scrollWidth).toBeLessThanOrEqual(state.documentWidth+1);
+    await capture(page,info,`catalog-tables-competition-${width}x${height}`,state);
   }
 });
 
