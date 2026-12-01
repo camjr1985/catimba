@@ -40,8 +40,11 @@ jobs:
         run: |
           set -o pipefail
           node qa/shared-picks-development/core/shared-picks-core-qa.cjs 2>&1 | tee "$CUX_ARTIFACTS_DIR/core-results.log"
-          for file in qa/shared-picks-development/ui/*-qa.cjs; do node "$file"; done 2>&1 | tee "$CUX_ARTIFACTS_DIR/ui-contracts.log"
+          for file in qa/shared-picks-development/ui/*-qa.cjs; do
+            node "$file" || { status=$?; echo "Contrato Node falhou: $file (exit $status)" >&2; exit "$status"; }
+          done 2>&1 | tee "$CUX_ARTIFACTS_DIR/ui-contracts.log"
       - name: Instalar navegadores exclusivamente no runner descartável
+        timeout-minutes: 10
         run: |
           npm install --prefix "$RUNNER_TEMP/catimba-shared-ui-tools" --no-audit --no-fund --save-exact @playwright/test@1.65.1
           "$RUNNER_TEMP/catimba-shared-ui-tools/node_modules/.bin/playwright" install --with-deps chromium firefox webkit
