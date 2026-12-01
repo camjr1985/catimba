@@ -63,7 +63,7 @@ let adapter;
 const provider=(env,extra={})=>adapter.createFirebaseSharedPicksProvider({sdk:env.sdk,db:env.db,auth:env.auth,fixtureIds:fixtures,...extra});
 
 test('import has no side effects; pinned SDK and safe rule transaction cap',()=>{
-  assert.equal(adapter.FIREBASE_SDK_VERSION,'13.4.0');assert.equal(adapter.FIREBASE_MAX_PATCHES,8);
+  assert.equal(adapter.FIREBASE_SDK_VERSION,'13.4.0');assert.equal(adapter.FIREBASE_MAX_PATCHES,4);
   assert.throws(()=>adapter.createFirebaseSharedPicksProvider({}),TypeError);
 });
 test('sparse fixture IDs, scores and patch arrays fail before network or writes',async()=>{
@@ -111,10 +111,10 @@ test('commit writes only own records and private immutable operation receipt',as
   assert.deepEqual(Object.keys(env.remote.get(rowPath('carlinhos'))).sort(),['home','away','revision','mutationId','updatedAt'].sort());
   assert.equal(env.remote.get(`rooms/${ROOM}`).revision,undefined);assert.equal(env.remote.has(rowPath('tiba')),false);
 });
-test('8 patches atomic; 9 patches and partial scores rejected before network',async()=>{
-  const env=fake(),p=provider(env),patches=fixtures.slice(0,8).map(matchId=>({matchId,expectedRevision:0,score:[0,0]}));
-  await p.commit(request('carlinhos','qa-batch-eight',patches));assert.equal(env.commits[0].length,9);
-  for(const bad of [request('carlinhos','qa-too-many-01',fixtures.slice(0,9).map(matchId=>({matchId,expectedRevision:0,score:[1,0]}))),request('carlinhos','qa-partial-001',[{matchId:MATCH,expectedRevision:1,score:[null,2]}])])await assert.rejects(p.commit(bad),{code:'invalid-request'});
+test('4 patches atomic; 5 patches and partial scores rejected before network',async()=>{
+  const env=fake(),p=provider(env),patches=fixtures.slice(0,4).map(matchId=>({matchId,expectedRevision:0,score:[0,0]}));
+  await p.commit(request('carlinhos','qa-batch-four',patches));assert.equal(env.commits[0].length,5);
+  for(const bad of [request('carlinhos','qa-too-many-01',fixtures.slice(0,5).map(matchId=>({matchId,expectedRevision:0,score:[1,0]}))),request('carlinhos','qa-partial-001',[{matchId:MATCH,expectedRevision:1,score:[null,2]}])])await assert.rejects(p.commit(bad),{code:'invalid-request'});
   assert.equal(env.commits.length,1);
 });
 test('lost acknowledgement retry returns original receipt after newer same-account edit',async()=>{

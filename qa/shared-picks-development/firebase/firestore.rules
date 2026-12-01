@@ -64,14 +64,12 @@ service cloud.firestore {
         && knownParticipant(data.participantId)
         && mutationId.matches('^[a-zA-Z0-9][a-zA-Z0-9_-]{7,127}$')
         && data.recordIds is list && data.patches is list
-        && data.patches.size() >= 1 && data.patches.size() <= 8
+        && data.patches.size() >= 1 && data.patches.size() <= 4
         && data.recordIds.size() == data.patches.size()
         && data.recordIds.toSet().size() == data.recordIds.size()
         && data.createdAt is timestamp && data.createdAt == request.time
         && receiptSlot(data, 0, roomId, mutationId) && receiptSlot(data, 1, roomId, mutationId)
-        && receiptSlot(data, 2, roomId, mutationId) && receiptSlot(data, 3, roomId, mutationId)
-        && receiptSlot(data, 4, roomId, mutationId) && receiptSlot(data, 5, roomId, mutationId)
-        && receiptSlot(data, 6, roomId, mutationId) && receiptSlot(data, 7, roomId, mutationId);
+        && receiptSlot(data, 2, roomId, mutationId) && receiptSlot(data, 3, roomId, mutationId);
     }
 
     // Private ownership configuration is administrator-only. No owner UID is public.

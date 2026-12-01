@@ -38,7 +38,7 @@ Durante a inicialização da UI, aguardar `session.prepareSignIn()` antes de hab
 
 ## Provider para o núcleo
 
-`createFirebaseSharedPicksProvider({sdk,db,auth,fixtureIds,timeoutMs})` retorna `load`, `subscribe`, `commit` e `maxPatches:8`.
+`createFirebaseSharedPicksProvider({sdk,db,auth,fixtureIds,timeoutMs})` retorna `load`, `subscribe`, `commit` e `maxPatches:4`.
 
 ```text
 load({roomId}) -> Promise<snapshot>
@@ -107,15 +107,15 @@ Todos os paths não concedidos são negados. Cada escrita requer UID autenticado
 
 O vínculo inicial é feito pelo administrador na Console após conferir os dois UIDs reais. Não há solicitação, botão de aprovação ou autoinscrição nesta etapa. O próprio usuário não pode trocar vínculo nem ativar-se. Público recebe apenas IDs dos participantes, placares e metadados de operação; nunca UID/e-mail em palpites.
 
-Receipt aceita apenas create, pelo próprio UID ativo, com campos exatos, IDs únicos, de1a8patches e `createdAt==request.time`. Cada patch deve corresponder a `getAfter` do registro, incluindo mutationId, revisão e timestamp da mesma requisição. Reciprocamente, cada registro exige `getAfter` do receipt novo que o inclui. Isso bloqueia receipt fabricado sem linhas, linhas extras fora do receipt e receipt alegando uma linha antiga. Receipt antigo não pode ser modificado, removido nem reutilizado para nova escrita. Mesmo o próprio usuário não pode enumerar receipts; somente get por ID conhecido.
+Receipt aceita apenas create, pelo próprio UID ativo, com campos exatos, IDs únicos, de1a4patches e `createdAt==request.time`. Cada patch deve corresponder a `getAfter` do registro, incluindo mutationId, revisão e timestamp da mesma requisição. Reciprocamente, cada registro exige `getAfter` do receipt novo que o inclui. Isso bloqueia receipt fabricado sem linhas, linhas extras fora do receipt e receipt alegando uma linha antiga. Receipt antigo não pode ser modificado, removido nem reutilizado para nova escrita. Mesmo o próprio usuário não pode enumerar receipts; somente get por ID conhecido.
 
 ## Limite de lote e orçamento das Rules
 
-**8partidas por transação** é um limite de segurança deliberado, não limite genérico do Firestore. Uma rodada10deve ser coordenada pela UI em8+2, por um clique, com progresso e confirmação de cada lote; os primeiros8não são revertidos se o segundo lote falhar. Nesse caso mostrar8confirmados/2pendentes e conservar os dois para retry. O provider não fraciona requests nem retorna sucesso parcial opaco. Não exigir seleção manual de oito partidas.
+**4partidas por transação** é um limite de segurança deliberado, não limite genérico do Firestore. Uma rodada10deve ser coordenada pela UI em4+4+2, por um clique, com progresso e confirmação de cada lote. Lotes já confirmados não são revertidos quando um posterior falha: mostrar a contagem real confirmada e conservar os restantes para retry. O provider não fraciona requests nem retorna sucesso parcial opaco. Não exigir seleção manual de quatro partidas.
 
-Orçamento por operação: cada linha depende de member1+room1+fixture1+receipt1 = **4accesscalls**; o receipt de8depende de member1+room1+8linhas `getAfter` = **10accesscalls**, o máximo individual permitido. Na operação atômica inteira, os mesmos member/room/receipt são reutilizados:8fixtures+8linhas+member+room+receipt = **19paths dependentes** frente ao limite20.
+Orçamento por operação: cada linha depende de member1+room1+fixture1+receipt1 = **4accesscalls**; o receipt de4depende de member1+room1+4linhas `getAfter` = **6accesscalls**, abaixo do máximo individual10. Na operação atômica inteira, os mesmos member/room/receipt são reutilizados:4fixtures+4linhas+member+room+receipt = **11paths dependentes** frente ao limite20.
 
-Esse total pressupõe o cache de acessos repetidos do avaliador de Rules. Sem reuso entre operações, a conta bruta seria8×4+10=42; portanto a aceitação real do lote8pelo emulador é um gate obrigatório. Não afirmar compatibilidade somente pelo cálculo ou por mock Node. A suite preparada exige lote8aceito e9inteiramente negado. Se o avaliador real não reaproveitar os paths como esperado, reduzir o limite ou rever o esquema, preservando as garantias; nunca remover validações para fazer o teste passar.
+Esse total pressupõe o cache de acessos repetidos do avaliador de Rules. Sem reuso entre operações, a conta bruta seria4×4+6=22. Além de accesscalls, o avaliador impõe limite de **1.000expressões**: o run real46656136856 passou19/20cenários e rejeitou o lote8por atingir esse limite de expressões, embora a estimativa de paths fosse19. O limite foi reduzido para4, com quatro slots explícitos de receipt, preservando ownership, scores, revisão, timestamps e validação atômica recíproca. Não inferir aceitação pelo cálculo ou mock: a nova suite mantém os mesmos20cenários e exige lote4aceito e5inteiramente negado. Nova execução real do emulador permanece gate obrigatório; não remover validações para fazê-la passar.
 
 ## Provisionamento humano (não executado)
 
@@ -138,11 +138,11 @@ npm install --ignore-scripts
 firebase emulators:exec --project demo-catimba-shared-picks --only firestore --config firebase.json "npm run test:rules"
 ```
 
-O comando exige Firebase CLI previamente aprovado e Java compatível na imagem do runner. O lockfile pode ser gerado e fixado na integração. A configuração desliga a UI do emulador. Não trocar o ID demo por um projeto de produção. Só declarar Rules validadas depois de observar a execução real com lote8, lote9 e concorrência.
+O comando exige Firebase CLI previamente aprovado e Java compatível na imagem do runner. O lockfile pode ser gerado e fixado na integração. A configuração desliga a UI do emulador. Não trocar o ID demo por um projeto de produção. Só declarar as Rules atuais validadas depois de observar a execução real com lote4, lote5 e concorrência.
 
 ## Gratuidade e limites
 
-Spark dispensa cartão; Google social login é opção gratuita. Firestore inclui1GiB,50milreads/dia,20milwrites/dia,20mildeletes/dia e10GiBegress/mês. Cada lote8novo escreve **9documentos** (8palpites+1receipt), e receipts crescem com o histórico. Readbacks, listeners, reaberturas e leituras usadas pelas Rules consomem quota, inclusive visitantes da tabela pública. Escutar só o contexto necessário, desmontar listeners e acompanhar uso. Projeto Spark pode parar de atender quando atingir limites, sem que isso permita apagar pendências locais.
+Spark dispensa cartão; Google social login é opção gratuita. Firestore inclui1GiB,50milreads/dia,20milwrites/dia,20mildeletes/dia e10GiBegress/mês. Cada lote4novo escreve **5documentos** (4palpites+1receipt); uma rodada10em4+4+2escreve13documentos ao todo. Receipts crescem com o histórico. Readbacks, listeners, reaberturas e leituras usadas pelas Rules consomem quota, inclusive visitantes da tabela pública. Escutar só o contexto necessário, desmontar listeners e acompanhar uso. Projeto Spark pode parar de atender quando atingir limites, sem que isso permita apagar pendências locais.
 
 Não habilitar Blaze, Functions, AppHosting, backups gerenciados, PITR ou outros recursos pagos para esta função. Exportação/backup próprio continua necessário; este adaptador não fornece backup gerenciado nem recupera dados históricos perdidos. App Check pode ser avaliado como defesa adicional contra abuso; não substitui ownership e não está ativado por este código.
 

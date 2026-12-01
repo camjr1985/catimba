@@ -134,13 +134,13 @@ test('operation receipts are private immutable get-only; clients cannot enumerat
   await assertFails(getDocs(collection(db,'rooms',ROOM,'mutationReceipts',identities.carlinhos,'operations')));
   await assertFails(setDoc(ref,(await getDoc(ref)).data()));await assertFails(deleteDoc(ref));
 });
-test('eight-record atomic batch accepted within real Rules access-call limits',async()=>{
-  const db=authenticated('carlinhos'),ids=fixtures.slice(0,8);
+test('four-record atomic batch accepted within real Rules expression and access-call limits',async()=>{
+  const db=authenticated('carlinhos'),ids=fixtures.slice(0,4);
   await assertSucceeds(transactionBatch(db,{ids}).commit());
-  assert.equal((await getDocs(collection(db,'rooms',ROOM,'predictions','carlinhos','matches'))).size,8);
+  assert.equal((await getDocs(collection(db,'rooms',ROOM,'predictions','carlinhos','matches'))).size,4);
 });
-test('nine-record batch rejected entirely, leaving zero partial rows and no receipt',async()=>{
-  const db=authenticated('carlinhos');await assertFails(transactionBatch(db,{ids:fixtures.slice(0,9)}).commit());
+test('five-record batch rejected entirely, leaving zero partial rows and no receipt',async()=>{
+  const db=authenticated('carlinhos');await assertFails(transactionBatch(db,{ids:fixtures.slice(0,5)}).commit());
   assert.equal((await getDocs(collection(db,'rooms',ROOM,'predictions','carlinhos','matches'))).size,0);
   assert.equal((await getDoc(receipt(db,identities.carlinhos,'qa-emulator-0001'))).exists(),false);
 });

@@ -1,6 +1,6 @@
 /** Experimental backend adapter. Imports no SDK and performs no work until called. */
 export const FIREBASE_SDK_VERSION='13.4.0';
-export const FIREBASE_MAX_PATCHES=8;
+export const FIREBASE_MAX_PATCHES=4;
 export const FIREBASE_PARTICIPANTS=Object.freeze([
   Object.freeze({id:'carlinhos',name:'Carlinhos'}),
   Object.freeze({id:'tiba',name:'Tiba'})
@@ -43,7 +43,7 @@ function checkedBinding(snapshot,uid){
 /**
  * sdk is the modular firebase/firestore exports; db/auth are initialized instances.
  * sequence is LOCAL to this provider. No shared revision/counter document exists.
- * commit is one atomic transaction of <=8 own records, never silently chunked.
+ * commit is one atomic transaction of <=4 own records, never silently chunked.
  */
 export function createFirebaseSharedPicksProvider({sdk,db,auth,fixtureIds,timeoutMs=15_000}={}){
   optionsValid(sdk,['doc','collection','getDocFromServer','getDocsFromServer','onSnapshot','runTransaction','serverTimestamp','Timestamp'],timeoutMs);
