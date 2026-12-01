@@ -12,9 +12,9 @@ let bridgeSerial=0;
 
 /** SDK-free session/core/controller/presenter bridge. The appHooks must be from the existing app instance. */
 export function createSharedPicksIntegration({appHooks,session,provider,fixtureIds,roomId,draftStore,draftStorage,createDraftStore,container,describeMatch,describePendingRound,createClient=createSharedPicksClient,createController=createRoundSaveController,present=presentSharedPicks,mountPanel=mountSharedPicksPanel}={}){
- if(!appHooks||['getSelection','getCanonicalFixtures','subscribeSelection','installSharedPolicy','updateSharedPolicy'].some(name=>typeof appHooks[name]!=='function')||!session||['prepareSignIn','getSignInStatus','subscribeIdentity','signIn','signOut'].some(name=>typeof session[name]!=='function')||!provider||!Array.isArray(fixtureIds)||!fixtureIds.length||new Set(fixtureIds).size!==fixtureIds.length||fixtureIds.some(id=>!canonical(id))||typeof roomId!=='string'||!/^[a-z][a-z0-9-]{0,79}$/.test(roomId)||[createClient,createController,present,mountPanel].some(fn=>typeof fn!=='function'))throw new TypeError('Prepared session, existing app hooks and the fixed provisioned room catalog are required.');
+ if(!appHooks||['getSelection','getCanonicalFixtures','subscribeSelection','installSharedPolicy','updateSharedPolicy','removeSharedPolicy'].some(name=>typeof appHooks[name]!=='function')||!session||['prepareSignIn','getSignInStatus','subscribeIdentity','signIn','signOut'].some(name=>typeof session[name]!=='function')||!provider||!Array.isArray(fixtureIds)||!fixtureIds.length||new Set(fixtureIds).size!==fixtureIds.length||fixtureIds.some(id=>!canonical(id))||typeof roomId!=='string'||!/^[a-z][a-z0-9-]{0,79}$/.test(roomId)||[createClient,createController,present,mountPanel].some(fn=>typeof fn!=='function'))throw new TypeError('Prepared session, existing app hooks and the fixed provisioned room catalog are required.');
  const instance=++bridgeSerial,provisioned=new Set(fixtureIds),seenActions=new Set();
- let destroyed=false,leaseActive=true,client=null,controller=null,panel=null,panelKey='',panelEpoch=0,authEpoch=0,contextEpoch=0,observerEpoch=0,observerStop=null,prepareTask=null,signInReady=false,popup=null,signout=null,actionId='',rendering=false,renderAgain=false;
+ let destroyed=false,leaveAttempted=false,leaseActive=true,client=null,controller=null,panel=null,panelKey='',panelEpoch=0,authEpoch=0,contextEpoch=0,observerEpoch=0,observerStop=null,prepareTask=null,signInReady=false,popup=null,signout=null,actionId='',rendering=false,renderAgain=false;
  let selectionFingerprint='',selection=null,auth={state:'checking',identity:null,serverVerified:false,sessionId:`shared-auth-${instance}-0`},presentation=null;
  const stops=[];
  const contextId=()=>`shared-context-${instance}-${contextEpoch}`;
@@ -52,14 +52,14 @@ export function createSharedPicksIntegration({appHooks,session,provider,fixtureI
 
  function dropObserver(){observerEpoch++;const stop=observerStop;observerStop=null;try{stop?.();}catch{}}
  function readonlyCore(){if(!client)return;const view=client.getView();if(view.roomId!==roomId||view.identity!==null){let task;try{task=view.roomId===roomId?client.setIdentity(null):client.open({roomId,identity:null});}catch{return;}Promise.resolve(task).catch(()=>{});}}
- function barrier(state){
+ function barrier(state,terminal=false){
   auth={state,identity:null,serverVerified:false,sessionId:`shared-auth-${instance}-${++authEpoch}`};contextEpoch++;actionId='';seenActions.clear();if(selection)selection.token=contextId();
   // This direct mask must also run during a reentrant render, before any core Promise.
   if(leaseActive&&appHooks.updateSharedPolicy(lease,{contextId:contextId(),status:state,participantId:'',canEdit:false,hasServerSnapshot:false,confirmedPredictions:{},ownDrafts:[]})!==true){leaseActive=false;dropObserver();}
   panel?.render({account:{state,identityId:'',sessionId:'',serverVerified:false},round:{id:selection?.id||'',competitionId:selection?.competition||'',season:selection?.season||''},sync:null});
   controller?.cancel();render();
   // The policy/private presentation barrier is already synchronous before the core Promise.
-  readonlyCore();
+  if(!terminal)readonlyCore();
  }
  function loseLease(){leaseActive=false;dropObserver();auth={state:'error',identity:null,serverVerified:false,sessionId:`shared-auth-${instance}-${++authEpoch}`};advance();readonlyCore();renderAgain=true;}
  function safeCore(){const view=client.getView();if(verified())return view;return{...view,identity:null,drafts:[],pending:null,lastSaved:null,predictions:view.identity===null?view.predictions:{},records:view.identity===null?view.records:[],saveStatus:'readonly'};}
@@ -110,14 +110,15 @@ export function createSharedPicksIntegration({appHooks,session,provider,fixtureI
  }
  function mountCurrentPanel(){
   const key=JSON.stringify([contextId(),signInReady]);if(panel&&key===panelKey)return;panel?.destroy();panelKey=key;const expected=contextId(),panelId=++panelEpoch;
-  panel=mountPanel(container,{...(signInReady?{onSignIn:payload=>onSignIn(payload,expected,panelId)}:{}),onSignOut:payload=>onSignOut(payload,expected,panelId),onSave:payload=>request('save',payload,expected,panelId),onRetry:payload=>request('retry',payload,expected,panelId),onResolveConflict:payload=>request('resolve',payload,expected,panelId),describeMatch});
+  const mounted=mountPanel(container,{...(signInReady?{onSignIn:payload=>onSignIn(payload,expected,panelId)}:{}),onSignOut:payload=>onSignOut(payload,expected,panelId),onSave:payload=>request('save',payload,expected,panelId),onRetry:payload=>request('retry',payload,expected,panelId),onResolveConflict:payload=>request('resolve',payload,expected,panelId),describeMatch});
+  if(destroyed||expected!==contextId()||panelId!==panelEpoch){mounted.destroy();return;}panel=mounted;
  }
  function render(){
   if(destroyed||!client||!controller||!selection)return;if(rendering){renderAgain=true;return;}rendering=true;
   try{do{renderAgain=false;const renderedContext=contextId(),renderedSession=auth.sessionId;presentation=present({auth,selection,core:client.getView(),operation:controller.getView(),actionId,describeMatch,describePendingRound});
    if(leaseActive){const applied=appHooks.updateSharedPolicy(lease,{contextId:contextId(),status:auth.state,participantId:auth.identity?.participantId||'',canEdit:presentation.canEdit===true&&verified(),hasServerSnapshot:client.getView().hasServerSnapshot===true,confirmedPredictions:presentation.confirmedPredictions,ownDrafts:presentation.ownDrafts});if(applied!==true){loseLease();continue;}}
    if(renderedContext!==contextId()||renderedSession!==auth.sessionId){renderAgain=true;continue;}
-   mountCurrentPanel();panel.render(presentation.model);
+   mountCurrentPanel();if(destroyed||renderedContext!==contextId()||renderedSession!==auth.sessionId){renderAgain=!destroyed;continue;}panel.render(presentation.model);
   }while(renderAgain&&!destroyed);}finally{rendering=false;}
  }
  function watchIdentity(){
@@ -146,6 +147,20 @@ export function createSharedPicksIntegration({appHooks,session,provider,fixtureI
  stops.push(appHooks.subscribeSelection(value=>refreshSelection(value)));
  render();let initialOpen;try{initialOpen=client.open({roomId,identity:null});}catch{initialOpen=Promise.resolve({ok:false});}
  watchIdentity();const ready=Promise.all([Promise.resolve(initialOpen).catch(()=>({ok:false})),prepareSignIn()]).then(()=>getView());
- function destroy(){if(destroyed)return;destroyed=true;dropObserver();popup=signout=null;barrier('signed-out');for(const stop of stops)try{stop?.();}catch{}controller.destroy();client.close();panel?.destroy();}
- return{ready,getView,prepareSignIn,destroy};
+ function closeReadonly(){
+  if(destroyed)return;destroyed=true;signInReady=false;dropObserver();popup=signout=null;++panelEpoch;
+  for(const stop of stops)try{stop?.();}catch{}
+  // Invalidate/mask this instance before any callback can restore local authoring.
+  barrier('checking',true);controller.destroy();client.close();panel?.destroy();panel=null;panelKey='';
+ }
+ function destroy(){closeReadonly();}
+ function leaveSharedMode(){
+  // Explicit local exit is separate from cleanup/logout. The opaque lease is
+  // never exposed, and a previous bridge cannot remove a newer bridge's policy.
+  if(leaveAttempted)return{ok:false,mode:'shared-readonly',code:'exit-already-attempted'};leaveAttempted=true;
+  closeReadonly();leaseActive=false;let removed;
+  try{removed=appHooks.removeSharedPolicy(lease);}catch{return{ok:false,mode:'shared-readonly',code:'policy-removal-failed'};}
+  return removed===true?{ok:true,mode:'local',code:'left-shared-mode'}:{ok:false,mode:'shared-readonly',code:'policy-replaced'};
+ }
+ return{ready,getView,prepareSignIn,leaveSharedMode,destroy};
 }

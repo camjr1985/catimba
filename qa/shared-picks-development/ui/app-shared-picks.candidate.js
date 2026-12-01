@@ -315,7 +315,7 @@ export function getSharedPicksHooks(){
       const lease=Object.freeze({epoch:++sharedPolicyEpoch});sharedPolicy={lease,fixtureIds:new Set(fixtureIds),canEdit,onDraft,view:{contextId:'',status:'checking',participantId:'',canEdit:false,confirmedPredictions:{},ownDrafts:new Map()}};patchSharedPredictionInputs({resetControls:true});refreshSharedDerived({force:true,peopleChanged:true});return lease;
     },
     updateSharedPolicy(lease,value){if(!sharedPolicy||lease!==sharedPolicy.lease)return false;const before=sharedEditToken();sharedPolicy.view=normalizeSharedPolicyView(value);patchSharedPredictionInputs({resetControls:before!==sharedEditToken()});refreshSharedDerived();return true;},
-    removeSharedPolicy(lease){if(!sharedPolicy||lease!==sharedPolicy.lease)return false;sharedPolicy=null;sharedPolicyEpoch++;patchSharedPredictionInputs({resetControls:true});renderTitlePicks();refreshSharedDerived({force:true,peopleChanged:true});return true;}
+    removeSharedPolicy(lease){if(!sharedPolicy||lease!==sharedPolicy.lease)return false;sharedPolicy=null;sharedPolicyEpoch++;renderGames();renderTitlePicks();refreshSharedDerived({force:true,peopleChanged:true});return true;}
   });
 }
 document.addEventListener('compositionstart',event=>{if(event.target?.dataset?.matchId)sharedComposing.add(event.target);},true);

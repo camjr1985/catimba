@@ -4,7 +4,7 @@
 // hooks in cloud-harness.js. They do not certify Google or a deployed backend.
 const { test, expect } = require('@playwright/test');
 const h = require('./app-shared-picks.browser-harness.cjs');
-const EXPECTED_CANDIDATE_SHA256 = '7ec31a513eb60fbe8b52f3bf1e19d76771a354dede6b85d352bda4e608ff575b';
+const EXPECTED_CANDIDATE_SHA256 = '2df53b2a4cad9eb6e02ee25b99a9e7c91fb5fbc31b64c4220d2cb25ff890f99d';
 
 async function open(page, context) {
   expect(h.CANDIDATE_SHA256).toBe(EXPECTED_CANDIDATE_SHA256);

@@ -53,6 +53,12 @@ Campos de Auth `checking/error/logout` devem chamar `updateSharedPolicy`
 `removeSharedPolicy` para logout: remover significa voltar deliberadamente ao
 histórico local. O estado público continua sob política readonly.
 
+A remoção explícita reconstrói os jogos e finais da seleção atual com todos
+os participantes locais, incluindo convidados que não foram montados enquanto
+a seleção estava no modo compartilhado. Essa reconstrução ocorre somente na
+saída local; realtime continua fazendo patch sem recriar o campo ativo. Não
+grava estado nem publica os palpites restaurados.
+
 Nenhum método grava `state`, `catimba:v2`, histórico, snapshots, campeões,
 campinhos ou resultados. Não há migração/importação automática ou envio. O
 bridge precisa cruzar UID real com a sessão, core e sala; política de UI não é

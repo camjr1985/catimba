@@ -79,6 +79,12 @@ await test('removing the correct lease restores explicit local mode without over
 await test('backup status is sticky after valid install, logout and removal even without storage',()=>{
  const h=fixture();assert.deepEqual(copy(h.api.hooks.getBackupStatus()),{sharedAuthoringUnsupported:false});assert.throws(()=>h.api.hooks.installSharedPolicy({fixtureIds:['legacy:37-0']}));assert.equal(h.api.hooks.getBackupStatus().sharedAuthoringUnsupported,false);const lease=h.api.hooks.installSharedPolicy({fixtureIds:[]});assert.deepEqual(copy(h.api.hooks.getBackupStatus()),{sharedAuthoringUnsupported:true});h.api.hooks.updateSharedPolicy(lease,{contextId:'logged-out',status:'signed-out',canEdit:false});h.api.hooks.removeSharedPolicy(lease);assert.equal(h.api.hooks.getBackupStatus().sharedAuthoringUnsupported,true);assert.equal(h.ctx.localStorage,undefined);assert.equal(h.counters.persist,0);
 });
+await test('explicit local exit rebuilds every local participant after a shared selection change',()=>{
+ const h=fixture(),p=h.install();h.nodes.get('competition').value='copa-brasil';h.nodes.get('season').value='2026';h.nodes.get('round').value='final';h.api.renderGames();
+ const id='copa-brasil:2026:final:gremio-palmeiras';assert.equal(h.input('guest-local',id),undefined);const before=JSON.stringify(h.api.getState());
+ assert.equal(h.api.hooks.removeSharedPolicy(p.lease),true);const guest=h.input('guest-local',id);assert.ok(guest);assert.equal(guest.hidden,false);assert.equal(guest.disabled,false);assert.equal(h.nodes.get('games').querySelectorAll('input').length,6);
+ assert.equal(JSON.stringify(h.api.getState()),before);assert.equal(h.counters.persist,0);assert.equal(p.calls.length,0);assert.equal(h.api.hooks.getBackupStatus().sharedAuthoringUnsupported,true);
+});
 await test('lease replacement rejects old updates/removal and invalid allowlist cannot silently broaden sharing',()=>{
  const h=fixture(),old=h.install(),fresh=h.install();assert.equal(h.api.hooks.updateSharedPolicy(old.lease,old.view),false);assert.equal(h.api.hooks.removeSharedPolicy(old.lease),false);assert.equal(h.api.hooks.updateSharedPolicy(fresh.lease,fresh.view),true);for(const fixtureIds of [['legacy:37-0'],['premier-league:2026:espn:1'],[123],['brasileirao:2026:cbf:371','brasileirao:2026:cbf:371']])assert.throws(()=>h.api.hooks.installSharedPolicy({fixtureIds}),/Canonical/);
 });

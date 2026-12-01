@@ -1,7 +1,7 @@
 // Isolated browser fixture. No Firebase SDK, accounts or external transport.
 import {createSharedPicksIntegration} from './shared-picks-integration.js';
 import {createSharedPicksDraftStore} from './shared-picks-draft-store.js';
-export async function mountIsolatedSharedQA({appHooks:realHooks,container:realContainer,fixtures:realFixtures}={}){
+export async function mountIsolatedSharedQA({appHooks:realHooks,container:realContainer,fixtures:realFixtures,runtimeOnly=false}={}){
 const copy=value=>JSON.parse(JSON.stringify(value));
 const fixtures=realFixtures?copy(realFixtures):Array.from({length:20},(_,i)=>({id:`brasileirao:2026:cbf:${901001+i}`,competition:'brasileirao',season:'2026',round:i<10?'38':'37',home:`Equipe QA ${i+1}`,away:`Visitante QA ${i+1}`}));
 const fixtureIds=fixtures.map(row=>row.id);
@@ -79,15 +79,15 @@ const provider={
   if(loseAck&&calls.length===loseAck){loseAck=0;throw Error('Injected lost ACK');}return ack;
  }
 };
-if(!realHooks)draw();
-const bridge=createSharedPicksIntegration({appHooks:realHooks||syntheticHooks,session,provider,fixtureIds,roomId:'qa-shared',draftStore:createSharedPicksDraftStore({storage:localStorage}),container:realContainer||document.querySelector('#shared-panel'),describeMatch:id=>{const row=fixtures.find(row=>row.id===id);return row?`${row.home} × ${row.away}`:id;},describePendingRound:ids=>`rodada ${fixtures.find(row=>ids.includes(row.id))?.round||''}`});
-const qa={bridge,ready:false,calls,fixtureIds,
+if(!realHooks&&!runtimeOnly)draw();
+const bridge=runtimeOnly?null:createSharedPicksIntegration({appHooks:realHooks||syntheticHooks,session,provider,fixtureIds,roomId:'qa-shared',draftStore:createSharedPicksDraftStore({storage:localStorage}),container:realContainer||document.querySelector('#shared-panel'),describeMatch:id=>{const row=fixtures.find(row=>row.id===id);return row?`${row.home} × ${row.away}`:id;},describePendingRound:ids=>`rodada ${fixtures.find(row=>ids.includes(row.id))?.round||''}`});
+const qa={bridge,session,provider,fixtures:copy(fixtures),ready:false,calls,fixtureIds,
  auth(status,person='carlinhos'){authPublish(status,status==='ready'?{uid:`qa-${person}`,participantId:person}:null);},
  chooseRound(value){if(realHooks)throw Error('Use the real portal selection controls');round=String(value);selectionRevision++;draw();for(const next of selectionListeners)next(selection());},
  remote(person,index,score){const id=fixtureIds[index],key=`${person}/${id}`;records.set(key,{participantId:person,matchId:id,revision:(records.get(key)?.revision||0)+1,score:copy(score)});persistServer();broadcast();},
  setDelay(value){delay=value;},loseAckAt(value){loseAck=value;},hold(){holdCall=0;holdRelease=false;},holdAt(index){holdCall=index;holdRelease=false;},release(){const release=holdRelease;holdRelease=null;holdCall=0;if(typeof release==='function')release();},
  get signInPrepared(){return signInPrepared;},get policy(){return copy({...policy,canEditCallback:undefined,onDraft:undefined});},get records(){return copy([...records.values()]);},get sticky(){return sticky;}
 };
-await bridge.ready;qa.ready=true;return qa;
+await bridge?.ready;qa.ready=true;return qa;
 }
 if(document.querySelector('#qa-games'))window.qa=await mountIsolatedSharedQA();

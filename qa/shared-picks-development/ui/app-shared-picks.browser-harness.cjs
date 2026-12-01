@@ -22,12 +22,13 @@ const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
   '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.ico': 'image/x-icon',
   '.woff': 'font/woff', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.txt': 'text/plain; charset=utf-8' };
 
-function makeFixture() {
+function makeFixture({includeGuest=false}={}) {
   const { makeDomainBackupFixtures } = require(path.join(ROOT, 'qa/domain-backup-fixtures.cjs'));
   const existing = makeDomainBackupFixtures();
   const state = JSON.parse(existing.source.localEntries['catimba:v2']);
   state.legacy = {};
   state.predictions[GAME_ID] = { carlinhos: [77, 77], tiba: [88, 88] };
+  if(includeGuest){state.participants.push({id:'guest-qa-local',name:'Convidado QA'});state.predictions[GAME_ID]['guest-qa-local']=[66,66];}
   const entries = {
     'catimba:v2': JSON.stringify(state),
     'catimba:news-editorial:v1': existing.source.localEntries['catimba:news-editorial:v1'],
@@ -45,9 +46,9 @@ function makeFixture() {
   return { entries, state, news, editorial };
 }
 
-async function installTransport(context, page) {
+async function installTransport(context, page, options={}) {
   require(path.join(ROOT, 'qa/remote-only.cjs'))();
-  const fixture = makeFixture();
+  const fixture = makeFixture(options);
   const transport = { appRequests: [], served: [], blocked: [], assetErrors: [], pageErrors: [], consoleErrors: [] };
   page.on('pageerror', error => transport.pageErrors.push(error.message));
   page.on('console', message => { if (message.type() === 'error') transport.consoleErrors.push(message.text()); });
@@ -170,7 +171,8 @@ async function attachEvidence(info, transport, details) {
   await info.attach('real-candidate-evidence', { body, contentType: 'application/json' });
   const directory = path.join(process.env.CUX_ARTIFACTS_DIR || info.outputDir, 'candidate-evidence');
   fs.mkdirSync(directory, { recursive: true });
-  fs.writeFileSync(path.join(directory, `${info.project.name}-${info.title.replace(/[^a-z0-9]+/gi, '-').slice(0, 100)}.json`), body);
+  const variant=details.storageMode?'-'+String(details.storageMode).replace(/[^a-z0-9]+/gi,'-'):'';
+  fs.writeFileSync(path.join(directory, `${info.project.name}-${info.title.replace(/[^a-z0-9]+/gi, '-').slice(0, 100)}${variant}.json`), body);
 }
 
 module.exports = { ORIGIN, GAME_ID, APP_URL, CANDIDATE_SHA256, installTransport, bootCandidate,

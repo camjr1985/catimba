@@ -1,10 +1,11 @@
 'use strict';
 const assert=require('node:assert/strict');
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const copy=value=>JSON.parse(JSON.stringify(value)),tick=()=>new Promise(resolve=>setImmediate(resolve));
 const deferred=()=>{let resolve,reject;const promise=new Promise((yes,no)=>{resolve=yes;reject=no;});return{promise,resolve,reject};};
 const ids=Array.from({length:20},(_,i)=>`brasileirao:2026:cbf:${901001+i}`),A={uid:'qa-carlinhos',participantId:'carlinhos'},B={uid:'qa-tiba',participantId:'tiba'},roster=[{id:'carlinhos',name:'Carlinhos'},{id:'tiba',name:'Tiba'}];
 const fixtures=ids.map((id,i)=>({id,competition:'brasileirao',season:'2026',round:i<10?'38':'37',home:`QA Home ${i}`,away:`QA Away ${i}`}));
-let action=0,mutation=0,cases=0;
+let action=0,mutation=0,cases=0,failures=0;
 function sessionFake(gate){
  const active=new Set(),all=[];const s={state:'signed-out',identity:null,prepared:false,popupCalls:0,signoutCalls:0,popupGesture:[],inGesture:false,onlyPopupResult:false,signoutGate:null};
  s.prepareSignIn=()=>Promise.resolve(gate?.promise).then(()=>{s.prepared=true;});s.getSignInStatus=()=>({status:s.prepared?'ready':'unprepared',canSignIn:s.prepared});
@@ -22,31 +23,37 @@ function hooksFake(){
  h.getCanonicalFixtures=()=>copy([...fixtures,...h.extra]);h.subscribeSelection=next=>{listeners.add(next);next(h.getSelection());return()=>listeners.delete(next);};
  h.choose=value=>{round=String(value);revision++;for(const next of [...listeners])next(h.getSelection());};
  h.installSharedPolicy=options=>{h.installs++;lease={};callbacks=options;policy={status:'checking',canEdit:false,ownDrafts:[],confirmedPredictions:{}};return lease;};
- h.updateSharedPolicy=(token,value)=>{if(token!==lease||h.refuseLease)return false;policy=copy(value);h.updates.push(copy(value));h.onUpdate?.(value);return true;};h.removeSharedPolicy=()=>{h.removeCalls++;};
- h.edit=(id,value,person='carlinhos',context=policy?.contextId)=>callbacks.onDraft({participantId:person,matchId:id,score:value,contextId:context,selection:h.getSelection()});
- h.canEdit=(id,person='carlinhos')=>callbacks.canEdit({participantId:person,matchId:id,contextId:policy.contextId,selection:h.getSelection()});
+ h.updateSharedPolicy=(token,value)=>{if(token!==lease||h.refuseLease)return false;policy=copy(value);h.updates.push(copy(value));h.onUpdate?.(value);return true;};
+ h.removeSharedPolicy=token=>{h.removeCalls++;if(h.throwRemoval)throw Error('remove failed');if(token!==lease||h.refuseRemoval)return false;lease=callbacks=policy=null;return true;};
+ h.edit=(id,value,person='carlinhos',context=policy?.contextId)=>callbacks?callbacks.onDraft({participantId:person,matchId:id,score:value,contextId:context,selection:h.getSelection()}):{ok:false,code:'local-policy'};
+ h.canEdit=(id,person='carlinhos')=>Boolean(callbacks&&callbacks.canEdit({participantId:person,matchId:id,contextId:policy.contextId,selection:h.getSelection()}));
+ Object.defineProperty(h,'selectionListeners',{get:()=>listeners.size});
  Object.defineProperty(h,'policy',{get:()=>copy(policy)});return h;
 }
 function providerFake(session){
  const records=new Map(),receipts=new Map(),listeners=new Set();let sequence=0;
- const p={maxPatches:4,calls:[],hold:null,loseAt:0};
+ const p={maxPatches:4,calls:[],hold:null,loseAt:0,loads:0,subscriptions:0,activeSubscriptions:()=>listeners.size};
  const snapshot=roomId=>({version:1,roomId,sequence:++sequence,participants:copy(roster),records:copy([...records.values()]),serverConfirmed:true});
- p.load=async({roomId})=>snapshot(roomId);p.subscribe=({roomId},next)=>{const item={roomId,next};listeners.add(item);return()=>listeners.delete(item);};
+ p.load=async({roomId})=>{p.loads++;return snapshot(roomId);};p.subscribe=({roomId},next)=>{p.subscriptions++;const item={roomId,next};listeners.add(item);return()=>listeners.delete(item);};
  p.broadcast=()=>{for(const listener of [...listeners])listener.next(snapshot(listener.roomId));};
  p.remote=(person,id,score)=>{const key=`${person}/${id}`;records.set(key,{participantId:person,matchId:id,revision:(records.get(key)?.revision||0)+1,score:copy(score)});p.broadcast();};
  p.commit=async request=>{const sender=copy(session.identity);p.calls.push(copy(request));const envelope={serverConfirmed:true,roomId:request.roomId,participantId:request.participantId,mutationId:request.mutationId};if(!sender||request.participantId!==sender.participantId)return{ok:false,...envelope,code:'forbidden'};const key=JSON.stringify([sender.uid,request.roomId,request.mutationId]);if(receipts.has(key))return copy(receipts.get(key));if(request.patches.length>4)return{ok:false,...envelope,code:'invalid'};if(request.patches.some(row=>(records.get(`${sender.participantId}/${row.matchId}`)?.revision||0)!==row.expectedRevision))return{ok:false,...envelope,code:'conflict',snapshot:snapshot(request.roomId)};const next=request.patches.map(row=>({participantId:sender.participantId,matchId:row.matchId,revision:row.expectedRevision+1,score:copy(row.score)}));for(const row of next)records.set(`${row.participantId}/${row.matchId}`,row);const result={ok:true,...envelope,records:next};receipts.set(key,copy(result));p.broadcast();if(p.hold){const hold=p.hold;p.hold=null;await hold.promise;}if(p.loseAt===p.calls.length)throw Error('ACK lost');return result;};p.records=records;return p;
 }
 function storageFake(){const values=new Map([['catimba:v2','LEGACY_KEEP']]);return{values,getItem:key=>values.get(key)??null,setItem:(key,value)=>values.set(key,value)};}
+function realHookFixture(){
+ const source=fs.readFileSync(path.join(__dirname,'app-shared-picks-hooks-qa.cjs'),'utf8'),boundary=source.indexOf('let cases=0;async function test(');assert.ok(boundary>0,'Actual app fixture boundary');
+ const context={require,__dirname,console};vm.createContext(context);vm.runInContext(source.slice(0,boundary)+'\nglobalThis.makeFixture=fixture;',context);return context.makeFixture();
+}
 (async()=>{
  const {createSharedPicksIntegration}=await import('./shared-picks-integration.js'),{createSharedPicksClient}=await import('../core/shared-picks-core.js'),{createSharedPicksDraftStore}=await import('./shared-picks-draft-store.js');
  function setup(options={}){
   const session=options.session||sessionFake(options.prepare),hooks=options.hooks||hooksFake(),provider=options.provider||providerFake(session),storage=options.storage||storageFake(),panels=[];let clients=0,bridge;
   const mountPanel=(container,callbacks)=>{const panel={callbacks,model:null,destroyed:false,render(value){this.model=copy(value);options.onPanelRender?.(value,bridge,this);},destroy(){this.destroyed=true;this.model=null;}};panels.push(panel);return panel;};
-  bridge=createSharedPicksIntegration({appHooks:hooks,session,provider,fixtureIds:ids,roomId:'qa-shared',draftStore:createSharedPicksDraftStore({storage}),container:{},mountPanel,createClient:args=>{clients++;const core=createSharedPicksClient({...args,makeMutationId:()=>`qa_bridge_mutation_${++mutation}`,timeoutMs:1000});const set=core.setIdentity;core.setIdentity=value=>{if(value===null){assert.equal(hooks.policy.canEdit,false);assert.deepEqual(hooks.policy.ownDrafts,[]);}return set(value);};return core;},describeMatch:id=>fixtures.find(row=>row.id===id)?.home||id});
+  bridge=createSharedPicksIntegration({appHooks:hooks,session,provider,fixtureIds:options.fixtureIds||ids,roomId:'qa-shared',draftStore:createSharedPicksDraftStore({storage}),container:{},mountPanel,createClient:args=>{clients++;const core=createSharedPicksClient({...args,makeMutationId:()=>`qa_bridge_mutation_${++mutation}`,timeoutMs:1000});const set=core.setIdentity;core.setIdentity=value=>{if(value===null&&Object.hasOwn(hooks,'policy')){assert.equal(hooks.policy.canEdit,false);assert.deepEqual(hooks.policy.ownDrafts,[]);}return set(value);};return core;},describeMatch:id=>fixtures.find(row=>row.id===id)?.home||id});
   const panel=()=>panels.at(-1),payload=()=>{const value=bridge.getView(),sync=value.presentation.model.sync;return{actionId:`qa_action_${++action}`,identityId:value.auth.identity?.participantId||'',sessionId:value.auth.sessionId,roundId:value.selection.id,draftRevision:sync?.draftRevision||'',pendingRequestId:sync?.requestId||''};};
   return{bridge,session,hooks,provider,storage,panels,panel,payload,get clients(){return clients;},async verify(person=A){session.verify(person);await tick();},fill(){for(const id of ids.slice(0,10))assert.equal(hooks.edit(id,[0,1]).ok,true);},close(){bridge.destroy();}};
  }
- async function test(name,run){await run();cases++;console.log('PASS '+name);}
+ async function test(name,run){cases++;try{await run();console.log('PASS '+name);}catch(error){failures++;console.error('FAIL '+name,error);}}
  await test('readonly policy is installed synchronously; preparation publishes the Google callback without auto popup',async()=>{
   const gate=deferred(),h=setup({prepare:gate});try{assert.equal(h.hooks.installs,1);assert.equal(h.hooks.policy.canEdit,false);assert.equal(h.panel().callbacks.onSignIn,undefined);assert.equal(h.session.popupCalls,0);gate.resolve();await h.bridge.ready;assert.equal(typeof h.panel().callbacks.onSignIn,'function');assert.equal(h.session.popupCalls,0);}finally{h.close();}
  });
@@ -99,5 +106,38 @@ function storageFake(){const values=new Map([['catimba:v2','LEGACY_KEEP']]);retu
   const h=setup();try{await h.bridge.ready;h.hooks.refuseLease=true;await assert.rejects(h.panel().callbacks.onSignIn({actionId:'no-lease-login'}),/policy-replaced/);assert.equal(h.session.popupCalls,0);}finally{h.close();}
   const out=setup();try{await out.bridge.ready;await out.verify();out.hooks.refuseLease=true;await assert.rejects(out.panel().callbacks.onSignOut(out.payload()),/policy-replaced/);assert.equal(out.session.signoutCalls,0);assert.deepEqual(out.session.identity,A);}finally{out.close();}
  });
- console.log(`Integration QA: ${cases}/${cases}, real core/controller/presenter and fake session/provider/hooks/panel; no SDK/network/browser.`);
+ await test('explicit local exit restores the actual app roster in another competition without copying online drafts',async()=>{
+  const app=realHookFixture(),catalog=app.api.hooks.getCanonicalFixtures({competition:'brasileirao',season:'2026'}).map(row=>row.id),h=setup({hooks:app.api.hooks,fixtureIds:catalog});
+  try{await h.bridge.ready;await h.verify();const own=app.input('carlinhos');app.control(own).options.onValue(2);assert.equal(h.bridge.getView().core.drafts.length,1);
+   const before=JSON.stringify(app.api.getState()),raw=[...h.storage.values];app.nodes.get('competition').value='copa-brasil';app.nodes.get('season').value='2026';app.nodes.get('round').value='final';app.api.renderGames();assert.equal(h.bridge.getView().selection.provisioned,false);
+   const result=h.bridge.leaveSharedMode();assert.equal(typeof result?.then,'undefined');assert.deepEqual(result,{ok:true,mode:'local',code:'left-shared-mode'});assert.equal(h.bridge.getView().destroyed,true);assert.equal(JSON.stringify(app.api.getState()),before);assert.deepEqual([...h.storage.values],raw);assert.equal(h.session.signoutCalls,0);assert.deepEqual(h.session.identity,A);assert.equal(h.provider.calls.length,0);assert.equal(app.counters.persist,0);
+   const game=app.api.getFixtures().find(row=>row.competition==='copa-brasil'&&row.round==='final'),local=app.input('carlinhos',game.id),guest=app.input('guest-local',game.id);assert.ok(local&&!local.disabled&&!local.hidden);assert.ok(guest&&!guest.disabled&&!guest.hidden,'All local participants must return after a different competition was rendered online');app.control(local).options.onValue(3);assert.equal(app.counters.persist,1);assert.equal(app.api.getState().predictions[game.id].carlinhos[0],3);assert.equal(h.provider.calls.length,0);
+  }finally{h.close();}
+ });
+ await test('an old bridge exit cannot remove a newer verified lease or change its identity',async()=>{
+  const h=setup();let other;try{await h.bridge.ready;await h.verify();h.fill();other=setup({hooks:h.hooks,session:h.session,provider:h.provider,storage:h.storage});await other.bridge.ready;await other.verify(B);const policy=copy(h.hooks.policy),session=other.bridge.getView().auth.sessionId;
+   assert.deepEqual(h.bridge.leaveSharedMode(),{ok:false,mode:'shared-readonly',code:'policy-replaced'});assert.deepEqual(h.hooks.policy,policy);assert.equal(other.bridge.getView().auth.sessionId,session);assert.equal(h.hooks.canEdit(ids[0],'tiba'),true);assert.equal(h.session.signoutCalls,0);assert.equal(h.provider.calls.length,0);
+  }finally{h.close();other?.close();}
+ });
+ await test('local exit retires old panel/observer callbacks, prepare completion and a popup result without signing out',async()=>{
+  const prepare=deferred(),h=setup({prepare});try{const observer=h.session.all.at(-1),callbacks=h.panel().callbacks;assert.equal(h.bridge.leaveSharedMode().ok,true);const updates=h.hooks.updates.length;observer.status({status:'ready'});observer.next(A);prepare.resolve();await h.bridge.ready;await assert.rejects(callbacks.onSave({}),/stale-context/);assert.equal(h.hooks.updates.length,updates);assert.equal(h.hooks.policy,null);assert.equal(h.session.active.size,0);assert.equal(h.hooks.selectionListeners,0);assert.equal(h.bridge.getView().signInReady,false);assert.equal(h.session.signoutCalls,0);assert.ok(h.panels.every(panel=>panel.destroyed));}finally{h.close();}
+  const popup=deferred(),s=sessionFake();s.signIn=()=>{s.popupCalls++;return popup.promise;};const out=setup({session:s});try{await out.bridge.ready;const signed=out.panel().callbacks.onSignIn({});assert.equal(s.popupCalls,1);assert.equal(out.bridge.leaveSharedMode().ok,true);const observers=s.all.length;popup.resolve(A);await signed;await tick();assert.equal(s.all.length,observers);assert.equal(out.hooks.policy,null);assert.equal(s.signoutCalls,0);assert.equal(out.bridge.getView().auth.identity,null);}finally{out.close();}
+ });
+ await test('exit during a batch preserves its exact pending envelope and prevents all later batches after a late ACK',async()=>{
+  const h=setup();try{await h.bridge.ready;await h.verify();h.fill();const hold=deferred();h.provider.hold=hold;const callbacks=h.panel().callbacks,saved=callbacks.onSave(h.payload());await tick();assert.equal(h.provider.calls.length,1);const original=copy(h.provider.calls[0]),reads=[h.provider.loads,h.provider.subscriptions];assert.equal(h.bridge.leaveSharedMode().ok,true);assert.equal(h.hooks.policy,null);assert.equal(h.session.signoutCalls,0);hold.resolve();await saved;await tick();assert.equal(h.provider.calls.length,1);assert.deepEqual([h.provider.loads,h.provider.subscriptions],reads,'Terminal exit must not open another public core subscription');assert.equal(h.provider.activeSubscriptions(),0);await assert.rejects(callbacks.onRetry({}),/stale-context/);
+   const bucket=[...h.storage.values].map(([,raw])=>{try{return JSON.parse(raw);}catch{return null;}}).find(value=>value?.version===1&&value.pending);assert.ok(bucket);assert.deepEqual(bucket.pending.request,original);assert.equal(bucket.drafts.length,10);assert.equal(h.storage.getItem('catimba:v2'),'LEGACY_KEEP');assert.deepEqual(h.bridge.getView().core.drafts,[]);assert.equal(h.session.active.size,0);
+  }finally{h.close();}
+ });
+ await test('reentry creates a fresh epoch and requires explicit exact recovery before a new save of remaining drafts',async()=>{
+  const h=setup();let other;try{await h.bridge.ready;await h.verify();h.fill();h.provider.loseAt=2;const oldCallbacks=h.panel().callbacks,oldPayload=h.payload(),oldSession=h.bridge.getView().auth.sessionId;await oldCallbacks.onSave(oldPayload);const original=copy(h.provider.calls[1]);assert.equal(h.bridge.leaveSharedMode().ok,true);h.provider.loseAt=0;
+   other=setup({hooks:h.hooks,session:h.session,provider:h.provider,storage:h.storage});await other.bridge.ready;await tick();assert.notEqual(other.bridge.getView().auth.sessionId,oldSession);assert.equal(other.bridge.getView().presentation.canRecoverPending,true);assert.equal(h.provider.calls.length,2,'Reentry must not send automatically');await assert.rejects(oldCallbacks.onSave(oldPayload),/stale-context/);await other.panel().callbacks.onRetry(other.payload());assert.deepEqual(h.provider.calls[2],original);assert.equal(h.provider.calls.length,3);assert.equal(other.bridge.getView().operation.kind,'recovery');assert.equal(other.bridge.getView().presentation.model.sync.progress,null);assert.equal(other.bridge.getView().core.drafts.length,2);
+   await other.panel().callbacks.onSave(other.payload());assert.deepEqual(h.provider.calls.map(row=>row.patches.length),[4,4,4,2]);assert.equal(other.bridge.getView().presentation.model.sync.phase,'confirmed');assert.equal(h.storage.getItem('catimba:v2'),'LEGACY_KEEP');assert.equal(h.session.signoutCalls,0);
+  }finally{h.close();other?.close();}
+ });
+ await test('destroy stays readonly; explicit exit is once-only, strict about removal and safe during a reentrant render',async()=>{
+  const h=setup();try{await h.bridge.ready;await h.verify();h.fill();h.close();assert.equal(h.hooks.removeCalls,0);assert.equal(h.hooks.policy.canEdit,false);assert.equal(h.bridge.leaveSharedMode().ok,true);assert.equal(h.hooks.removeCalls,1);assert.equal(h.bridge.leaveSharedMode().code,'exit-already-attempted');assert.equal(h.hooks.removeCalls,1);}finally{h.close();}
+  for(const [returnValue,throws,code]of[[1,false,'policy-replaced'],[false,false,'policy-replaced'],[null,true,'policy-removal-failed']]){const out=setup();try{await out.bridge.ready;out.hooks.removeSharedPolicy=()=>{out.hooks.removeCalls++;if(throws)throw Error('remove failure');return returnValue;};const result=out.bridge.leaveSharedMode();assert.deepEqual(result,{ok:false,mode:'shared-readonly',code});assert.equal(out.hooks.policy.canEdit,false);assert.equal(out.hooks.removeCalls,1);assert.equal(out.session.signoutCalls,0);}finally{out.close();}}
+  const out=setup();try{await out.bridge.ready;await out.verify();let fired=false,closed,privatePaint=false;out.hooks.onUpdate=value=>{if(!fired&&value.status==='verified'&&value.ownDrafts.length){fired=true;closed=out.bridge.leaveSharedMode();}};for(const panel of out.panels){const render=panel.render;panel.render=function(model){if(closed?.ok&&model.sync)privatePaint=true;return render.call(this,model);};}out.hooks.edit(ids[0],[1,2]);assert.equal(closed.ok,true);assert.equal(out.hooks.policy,null);assert.equal(privatePaint,false);assert.ok(out.panels.every(panel=>panel.destroyed));assert.equal(out.provider.calls.length,0);}finally{out.close();}
+ });
+ console.log(`Integration QA: ${cases-failures}/${cases}, real core/controller/presenter and fake session/provider/hooks/panel; no SDK/network/browser.`);if(failures)throw Error(`${failures} integration case(s) failed`);
 })().catch(error=>{console.error(error);process.exitCode=1;});
