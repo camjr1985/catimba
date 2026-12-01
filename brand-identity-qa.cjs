@@ -46,6 +46,8 @@ assert.match(text(byline),/CARLINHOS E TIBA/i);assert.ok(eyebrow,'Editorial eyeb
 const live=html.match(/<(p|div|aside|section)\b[^>]*class="portal-live-intro"[^>]*>[\s\S]*?<\/\1>/)?.[0]||'';
 assert.match(text(live),/quartas/i);assert.match(text(live),/sextas/i);assert.match(text(live),/18h15 do Brasa/);assert.match(text(live),/22h15 de Portugal/);
 const chronicleLinks=[...html.matchAll(/<a\b[^>]*class="brand-chronicle"[^>]*>[\s\S]*?<\/a>/g)].map(match=>match[0]);assert.equal(chronicleLinks.length,2);
+const brandOrder=tags(html,'a').filter(link=>(link.class||'').split(/\s+/).some(name=>name==='brand-channel'||name==='brand-chronicle')).map(link=>link.href);
+assert.deepEqual(brandOrder,['https://www.youtube.com/@resenhaesportesmais','https://www.youtube.com/@tibacast','./cronica-carlinhos.html','./cronica-tiba.html'],'Keyboard reading order follows both channels before the chronicles');
 for(const name of ['Carlinhos','Tiba']){const card=chronicleLinks.find(link=>text(link).includes(name));assert.ok(card);assert.doesNotMatch(text(card),/Em breve|Em construção/i);const href=attrs(card.match(/^<a[^>]*>/)[0]).href;assert.equal(href,`./cronica-${name.toLowerCase()}.html`);}
 console.log('PASS author names lead the masthead; Wednesday/Friday copy preserves the two user-confirmed literal times; top chronicle cards have no placeholder label.');
 

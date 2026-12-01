@@ -10,6 +10,7 @@ Solicitação: facilitar a busca de clubes, escolher campeonatos na área Tabela
 - Campeões: controles largos e nomes completos acessíveis em celular. Avisos de salvamento permanecem ao lado dos campos. Salvamento deste navegador continua identificado como local.
 - Rodapé: crédito Digital Agile Technology ligado ao endereço fornecido, também nas crônicas e resumos estáticos.
 - Números visíveis: as visitas por sessão e os inscritos dos dois canais usam as fontes já existentes, com data/identificação de aproximação. Ausência de resposta aparece como indisponível. Visitas não são apresentadas como pessoas únicas.
+- Identidade e agenda: logos e retratos mantêm as cores originais; canais antecedem as crônicas na ordem visual e de teclado. Símbolo original do Catimba no cabeçalho, favicon e ícones locais nas 29 páginas. Lives de quarta e sexta com os rótulos literais confirmados pela equipe: 18h15 do Brasa e 22h15 de Portugal.
 
 O namespace dos dados, CNAME, fotos integrais e os módulos compartilhados permanecem preservados. Revisões por módulo no manifesto evitam reutilizar um arquivo alterado do cache e evitam duas instâncias do roteador/aplicativo.
 
