@@ -143,7 +143,26 @@ async function appPanel(page, siteURL) {
   await page.goto(siteURL + '?secao=picks&producao=1#domain-migration', { waitUntil: 'domcontentloaded' });
   const panel = page.locator('#domain-migration-room .domain-migration');
   await expect(panel).toBeVisible(); await expect(panel).toHaveAttribute('open', ''); await h.appState(page, siteURL);
-  await expect(page.locator('.news-room article.news-card')).toHaveCount(1); return panel;
+  await expect(page.locator('.news-room article.news-card')).toHaveCount(1); await visibleAfterFrames(page, panel); return panel;
+}
+const twoFrames = page => page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+async function visibleAfterFrames(page, panel) {
+  await twoFrames(page); const bounds = await panel.locator(':scope > summary').boundingBox(), viewport = page.viewportSize();
+  expect(bounds).not.toBeNull(); expect(bounds.y).toBeGreaterThanOrEqual(-1); expect(bounds.y + bounds.height).toBeLessThanOrEqual(viewport.height + 1);
+}
+async function footerIntent(page, panel) {
+  const news = page.locator('.portal-header .site-sections-links').getByRole('link', { name: 'Notícias do seu clube', exact: true });
+  await news.click(); await expect(panel).toBeHidden(); await twoFrames(page);
+  await page.locator('[data-domain-migration-link]').click(); await expect(panel).toBeVisible(); await visibleAfterFrames(page, panel);
+  await panel.locator(':scope > summary').click(); await expect(panel).not.toHaveAttribute('open', '');
+  await news.click(); await twoFrames(page);
+  await page.evaluate(() => {
+    const news = document.querySelector('.portal-header a[aria-label="Notícias do seu clube"]'); news.focus();
+    document.querySelector('[data-domain-migration-link]').click(); news.click();
+  });
+  await twoFrames(page); await expect(page.locator('body')).toHaveAttribute('data-site-section', 'news'); await expect(news).toBeFocused();
+  await expect(panel).not.toHaveAttribute('open', ''); await expect(panel).toBeHidden();
+  await page.locator('[data-domain-migration-link]').click(); await expect(panel).toBeVisible(); await visibleAfterFrames(page, panel);
 }
 async function prepareUI(panel) {
   await panel.getByRole('button', { name: 'Preparar backup deste navegador', exact: true }).click();
@@ -180,6 +199,7 @@ async function checkPostImportLock(page, panel) {
 test('@backup UI real baixa arquivo e restaura na segunda origem com readback após recarga e bloqueio de edição', async ({ page }, info) => {
   const fixture = makeDomainBackupFixtures(); await h.dataPage(page, SOURCE_URL); await h.seedOrigin(page, fixture.source);
   let panel = await appPanel(page, SOURCE_URL);
+  await footerIntent(page, panel);
   const initialState = await h.appState(page, SOURCE_URL);
   for (const key of ['predictions', 'results', 'champions', 'tournamentChampions', 'lineups', 'teamLineups', 'legacy']) expect(initialState[key]).toMatchObject(fixture.state[key]);
   await prepareUI(panel); await expect(panel.getByRole('button', { name: 'Baixar backup', exact: true })).toBeVisible();
@@ -221,6 +241,7 @@ test('@backup UI real baixa arquivo e restaura na segunda origem com readback ap
 });
 
 test('@backup adapter real não dá completude a campos de convidado ou composição IME ainda pendentes', async ({ page }, info) => {
+  await page.addInitScript(() => { if (typeof HTMLDialogElement !== 'undefined') Object.defineProperty(HTMLDialogElement.prototype, 'showModal', { value: undefined, configurable: true }); });
   const fixture = makeDomainBackupFixtures(); await h.dataPage(page, SOURCE_URL); await h.seedOrigin(page, fixture.source);
   const panel = await appPanel(page, SOURCE_URL), guest = page.locator('#guest-name'); await expect(guest).toHaveCount(1);
   await guest.evaluate(el => { el.value = 'Convidado ainda não aplicado'; }); await prepareUI(panel);
@@ -232,6 +253,15 @@ test('@backup adapter real não dá completude a campos de convidado ou composi�
   await prepareUI(panel); await expect(panel.getByRole('button', { name: 'Baixar backup', exact: true })).toBeVisible();
   await expect(panel.locator('.domain-migration__status')).not.toHaveAttribute('data-state', 'success');
   await UIEvidence(page, info, 'pending-fields-cleared', panel);
+  await page.locator('.portal-header .site-sections-links').getByRole('link', { name: 'Notícias do seu clube', exact: true }).click();
+  await page.locator('.news-room .news-headline').first().click();
+  const reader = page.locator('.news-reader--inline'); await expect(reader).toBeVisible();
+  await reader.getByRole('button', { name: 'Editar rascunho local', exact: true }).click();
+  const draft = reader.getByLabel('Rascunho local do Catimba', { exact: true }), unsaved = 'Rascunho ainda aberto: preservar texto e zeros0.'; await draft.fill(unsaved);
+  const url = page.url(), saved = await page.evaluate(() => localStorage.getItem('catimba:news-editorial:v1'));
+  await page.locator('[data-domain-migration-link]').click(); await twoFrames(page);
+  expect(page.url()).toBe(url); await expect(draft).toHaveValue(unsaved); await expect(reader).toBeVisible();
+  expect(await page.evaluate(() => localStorage.getItem('catimba:news-editorial:v1'))).toBe(saved);
 });
 
 test('@backup UI recaptura edição antes de baixar e exige nova ação quando a fonte passa a incompleta', async ({ page }, info) => {
@@ -260,9 +290,10 @@ test('@backup UI recaptura edição antes de baixar e exige nova ação quando a
 });
 
 test('@backup cancelamento não libera download tardio e perfil vazio não é apresentado como resgate confirmado', async ({ page }) => {
-  const fixture = makeDomainBackupFixtures(); await setup(page, SOURCE_URL, fixture.destination, { fault: 'delayed-prepare', timeoutMs: 5000 });
+  const fixture = makeDomainBackupFixtures(); await setup(page, SOURCE_URL, fixture.destination, { fault: 'delayed-second-prepare', timeoutMs: 5000 });
   let panel = await h.mountIsolatedUI(page, SOURCE_URL); const downloads = []; page.on('download', download => downloads.push(download));
-  const before = await h.readOrigin(page); await panel.getByRole('button', { name: 'Preparar backup deste navegador', exact: true }).click();
+  const before = await h.readOrigin(page); await prepareUI(panel);
+  await panel.getByRole('button', { name: 'Baixar backup', exact: true }).click();
   await expect.poll(() => page.evaluate(() => typeof globalThis.__domainBackupPrepareRelease)).toBe('function');
   await panel.getByRole('button', { name: 'Cancelar seleção', exact: true }).click();
   await page.evaluate(() => { globalThis.__domainBackupPrepareRelease(); return globalThis.__domainBackupLastExport; });

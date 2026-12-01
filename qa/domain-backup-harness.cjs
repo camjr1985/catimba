@@ -18,7 +18,7 @@ async function coreService(page, { siteURL, state = null, fault = '', timeoutMs 
     const api = await import(moduleURL);
     const validate = new Function('brazilTeams2026', validator.source + ';return {validateState,blankState};')(validator.teams);
     const native = localStorage, stores = api.createDomainBackupStores(indexedDB, { timeoutMs });
-    let quotaThrown = false, writes = 0;
+    let quotaThrown = false, writes = 0, prepareCalls = 0;
     const storage = {
       get length() { if (fault === 'local-read') throw new DOMException('Injected read denial', 'SecurityError'); return native.length; },
       key: index => native.key(index), getItem: key => native.getItem(key), removeItem: key => native.removeItem(key),
@@ -35,7 +35,7 @@ async function coreService(page, { siteURL, state = null, fault = '', timeoutMs 
     globalThis.__domainBackupQA = {
       api, validate,
       service: api.createDomainBackup({ storage, stores, origin: location.href, timeoutMs,
-        prepare: () => fault === 'delayed-prepare' ? new Promise(resolve => { globalThis.__domainBackupPrepareRelease = () => resolve({ ok: true, pending: false }); }) : Promise.resolve({ ok: true, pending: fault === 'pending-fields' }),
+        prepare: () => fault === 'delayed-prepare' || fault === 'delayed-second-prepare' && ++prepareCalls > 1 ? new Promise(resolve => { globalThis.__domainBackupPrepareRelease = () => resolve({ ok: true, pending: false }); }) : Promise.resolve({ ok: true, pending: fault === 'pending-fields' }),
         flush: async () => { if (fault === 'flush') throw Error('Injected flush denial'); },
         getCurrentState: () => fault === 'invalid-memory' ? {} : state || (() => { const raw = native.getItem('catimba:v2'); return raw ? JSON.parse(raw) : validate.blankState(); })(),
         validateState: validate.validateState }),

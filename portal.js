@@ -77,8 +77,20 @@ if(migrationPanel&&!doc.querySelector('[data-domain-migration-link]')){
   doc.querySelector('.portal-footer nav')?.append(link);
 }
 async function openMigration(){
+  const editor=Array.from(doc.querySelectorAll('.news-reader-editor')).find(node=>!node.hidden);
+  if(editor){
+    let note=editor.querySelector('.domain-migration-pending-note');
+    if(!note){note=doc.createElement('p');note.className='domain-migration-pending-note';note.setAttribute('role','alert');editor.append(note);}
+    note.textContent='Salve o rascunho e feche o editor antes de abrir o backup de migração. O texto foi mantido nesta tela.';
+    editor.querySelector('button[type="submit"]')?.focus();note.scrollIntoView?.({block:'nearest'});return;
+  }
   navigateArea('picks',{view});
-  try{await ensureSports();migrationPanel?.open();}catch{}
+  const intentGeneration=generation;
+  try{
+    await ensureSports();
+    await new Promise(resolve=>view.requestAnimationFrame?view.requestAnimationFrame(resolve):resolve());
+    if(activeArea==='picks'&&generation===intentGeneration)migrationPanel?.open();
+  }catch{}
 }
 doc.querySelector('[data-domain-migration-link]')?.addEventListener('click',event=>{
   if(event.button||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
