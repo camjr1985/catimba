@@ -103,7 +103,8 @@ test('real experience placeholder exits locally before loader resolves then save
 test('real experience retains memory and quota drafts across identities and retries an old pending envelope only explicitly',async({browser},info)=>{
  for(const storageMode of['quota','memory']){
   const context=await browser.newContext({baseURL:h.ORIGIN,viewport:{width:390,height:844},locale:'pt-BR',timezoneId:'Europe/Lisbon'}),page=await context.newPage();
-  await context.tracing.start({screenshots:true,snapshots:true,sources:true});let failed=false;
+  // The runner's retain-on-failure tracing already covers contexts created
+  // through its browser fixture. Starting it again aborts both storage flows.
   let run;
   try{
    run=await open(page,context);
@@ -144,7 +145,7 @@ test('real experience retains memory and quota drafts across identities and retr
    const publicView=await page.evaluate(()=>globalThis.__experienceQA.experience.getView());
    expect(Object.keys(publicView)).toEqual(['mode','phase','epoch','reason','hasIntegration','destroyed']);
    await h.attachEvidence(info,run.transport,{browserVersion:browser.version(),integration:'Real experience/bootstrap/app/core/UI with synthetic Auth/provider.',storageMode,calls,records,publicView,authorDataPreserved:true,retryWasExplicit:true});
-  }catch(error){failed=true;await h.attachEvidence(info,run?.transport||{},{failed:true,error:error.message,storageMode,experience:await page.evaluate(()=>globalThis.__experienceQA?.experience.getView()).catch(()=>null)});throw error;}
-  finally{if(failed){const filename=info.outputPath(`experience-${storageMode}-trace.zip`);await context.tracing.stop({path:filename});await info.attach(`experience-${storageMode}-trace`,{path:filename,contentType:'application/zip'});}else await context.tracing.stop();await context.close();}
+  }catch(error){await h.attachEvidence(info,run?.transport||{},{failed:true,error:error.message,storageMode,experience:await page.evaluate(()=>globalThis.__experienceQA?.experience.getView()).catch(()=>null)});throw error;}
+  finally{await context.close();}
  }
 });
