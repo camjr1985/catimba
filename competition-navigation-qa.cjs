@@ -35,6 +35,7 @@ class Element{
  select('competition-area',['','Brasil','América do Sul','Europa','Mundo'],'Europa');select('competition-region',['','nordeste'],'nordeste');select('competition-state',['','PE'],'PE');select('competition-city',['','Recife'],'Recife');select('season',['2025','2026','2027'],'2026');select('standings-season',['2025','2026','2027'],'2026');select('round',['37','38'],'38');select('standings-view',['real','projection'],'projection');
  competition.addEventListener('change',()=>nativeChanges.push('existing-native-listener'));
  const navigation=mountCentralNavigation({container,filters,onNavigate:(...args)=>requests.push(args),onCompetitionChange:(selection,field)=>nativeChanges.push(field)});
+ const availability=container.querySelector('.competition-navigation__availability');assert.equal(availability.textContent,'');assert.equal(availability.hidden,true,'Normal league selection has no generic paragraph before the standings');
  const app=fs.readFileSync('app.js','utf8'),start=app.indexOf("document.addEventListener('catimba:competition',event=>{");assert.ok(start>=0);const end=app.indexOf('\n});',start)+4;
  const extract=name=>{const match=app.match(new RegExp('function '+name+'\\([^)]*\\)\\s*\\{[\\s\\S]*?\\n\\}'));assert.ok(match,name+' boundary');return match[0];};
  const localBytes='private-local-history-and-backups-preserved';let selections=0;
@@ -50,13 +51,16 @@ class Element{
  assert.equal(events.at(-1).type,'catimba:competition');assert.deepEqual(events.at(-1).detail,{competition:'copa-brasil',season:'2026'});
  assert.equal(competition.value,'copa-brasil');assert.equal(doc.getElementById('competition-area').value,'Brasil');for(const id of ['competition-region','competition-state','competition-city'])assert.equal(doc.getElementById(id).value,'');
  assert.equal(doc.getElementById('standings-view').value,'real');assert.equal(copa.getAttribute('aria-pressed'),'true');assert.equal(doc.activeElement,copa);assert.equal(selections,1);assert.ok(container.textContent.includes('Mata-mata'));assert.ok(container.textContent.includes('não tem uma classificação corrida por pontos'));
+ assert.equal(availability.hidden,false,'Cup format guidance remains visible');
  assert.equal(walk(container).filter(node=>node.tagName==='TABLE').length,0);assert.equal(context.localStorage.getItem('catimba:v2'),localBytes);
  console.log('PASS chips dispatch the actual motor event: clears incompatible filters, real table mode, season preserved; no fabricated cup standings or local writes.');
 
  const search=walk(container).find(node=>node.className==='competition-navigation__search'),results=walk(container).find(node=>node.className==='competition-navigation__results'),more=walk(container).find(node=>node.className==='competition-navigation__more');
  search.value='Portugal';search.dispatchEvent({type:'input'});assert.equal(results.children.length,1);const result=results.children[0].children[0];assert.equal(result.dataset.competition,'liga-portugal');result.focus();result.click();
  assert.equal(competition.value,'liga-portugal');assert.equal(doc.getElementById('competition-area').value,'Europa');assert.equal(doc.getElementById('season').selectedOptions[0].textContent,'2026/27');assert.equal(result.getAttribute('aria-pressed'),'true');assert.equal(doc.activeElement,result);assert.equal(results.children[0].children[0],result);
+ assert.equal(availability.textContent,'');assert.equal(availability.hidden,true,'A loaded league does not keep a stale cup or generic notice');
  assert.equal(navigation.selectCompetition('champions-league'),true);assert.equal(competition.value,'champions-league');assert.equal(container.querySelector('.competition-navigation').getAttribute('aria-busy'),'false');
+ assert.equal(availability.hidden,false);assert.ok(availability.textContent.includes('Grupos e fases'));
  const before=events.length;assert.equal(navigation.selectCompetition('not-a-catalog-id'),false);assert.equal(events.length,before);
  const makeBlank=vm.runInNewContext(app.match(/^const blankState[^\n]*$/m)[0]+';blankState;');
  for(const saved of [false,true]){const state=JSON.parse(JSON.stringify(makeBlank()));if(saved){state.predictions['brasileirao:2026:cbf:371']={carlinhos:[0,0],tiba:[2,1]};state.champions.tiba='Palmeiras';state.tournamentChampions['copa-brasil:2026']={carlinhos:'Grêmio'};}const raw=JSON.stringify(state);context.state=state;for(const id of ['brasileirao','copa-brasil','libertadores'])assert.equal(navigation.selectCompetition(id),true);assert.equal(JSON.stringify(context.state),raw,`${saved?'Saved':'Blank'} state stays intact while the actual motor callback changes selection`);assert.equal(context.localStorage.getItem('catimba:v2'),localBytes);}
@@ -68,6 +72,10 @@ class Element{
  competition.dispatchEvent({type:'change'});assert.deepEqual(nativeChanges,['existing-native-listener','competition']);
  console.log('PASS six original-SVG tiles, named categories and cumulative lists; global search, focus/identity, split-season labels, blank/saved state, real callbacks and existing native listeners remain useful.');
  for(const button of shortcutButtons)button.click();walk(container).find(node=>node.className==='prediction-history-link').click();assert.deepEqual(requests.filter(Array.isArray).map(row=>row[0]),['brasileirao-real','brasileirao-carlinhos','brasileirao-tiba','history']);
+ navigation.selectCompetition('brasileirao');assert.equal(availability.hidden,true);assert.equal(availability.textContent,'');
+ const dispatch=doc.dispatchEvent;try{doc.dispatchEvent=()=>true;assert.equal(navigation.selectCompetition('copa-brasil'),true);assert.equal(availability.hidden,false);assert.equal(availability.textContent,'Abrindo Copa do Brasil…');assert.equal(container.querySelector('.competition-navigation').getAttribute('aria-busy'),'true');}finally{doc.dispatchEvent=dispatch;}
+ navigation.selectCompetition('copa-brasil');assert.equal(availability.hidden,false);assert.ok(availability.textContent.includes('Mata-mata'));assert.equal(container.querySelector('.competition-navigation').getAttribute('aria-busy'),'false');
  const unavailable=doc.createElement('div');mountCentralNavigation({container:unavailable});assert.ok(walk(unavailable).filter(node=>['competition-navigation__chip','competition-navigation__category'].includes(node.className)).every(node=>node.disabled));assert.ok(unavailable.textContent.includes('não está disponível neste painel'));
+ assert.equal(unavailable.querySelector('.competition-navigation__availability').hidden,false);
  console.log('PASS legacy prediction/history actions and unavailable filter state are preserved. No network or browser executed.');
 })().catch(error=>{console.error(error);process.exitCode=1;});

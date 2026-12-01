@@ -118,7 +118,8 @@ export function mountCentralNavigation({container,filters,sections={},onNavigate
     else if(pendingCompetition)availability.textContent=`Abrindo ${COMPETITION_BY_ID[pendingCompetition].label}…`;
     else if(item?.knockout)availability.textContent='Mata-mata: acompanhe fases e confrontos quando disponíveis. Esta competição não tem uma classificação corrida por pontos.';
     else if(item?.format==='cup')availability.textContent='Grupos e fases dependem da edição e da fonte. Em mata-mata, acompanhe os confrontos; não há uma tabela única por pontos.';
-    else availability.textContent='A tabela abaixo usa os dados disponíveis na fonte para a temporada escolhida. Se não houver classificação, o portal informa a indisponibilidade.';
+    else availability.textContent='';
+    availability.hidden=!availability.textContent;
   }
   function renderCatalog(){
     const query=search.value||'';let found=filterCompetitionCatalog(query);
@@ -133,7 +134,7 @@ export function mountCentralNavigation({container,filters,sections={},onNavigate
   function selectCompetition(id){
     const item=COMPETITION_BY_ID[id],field=filters?.querySelector('#competition'),EventType=document.defaultView?.CustomEvent||globalThis.CustomEvent;
     if(!item||!field||typeof document.dispatchEvent!=='function'||typeof EventType!=='function')return false;
-    pendingCompetition=id;chooser.setAttribute('aria-busy','true');availability.textContent=`Abrindo ${item.label}…`;
+    pendingCompetition=id;chooser.setAttribute('aria-busy','true');availability.textContent=`Abrindo ${item.label}…`;availability.hidden=false;
     document.dispatchEvent(new EventType('catimba:competition',{detail:{competition:id,season:currentSelection().season}}));
     return true;
   }

@@ -65,6 +65,15 @@
     <div id="central-navigation" data-site-sections="tables picks" hidden></div>
     <section data-site-sections="tables picks" id="standings-board" aria-labelledby="board-title" hidden>
       <div class="board-heading"><div><p class="board-kicker">NA MESA DO CATIMBA</p><h2 id="board-title">Tabelas e classificação</h2></div></div>
+
+      <h3 id="standings-title">Classificação do Brasileirão Série A</h3>
+      <p id="standings-status" role="status">Consultando a classificação…</p>
+      <p id="comparison-status" class="muted" role="status" hidden></p>
+      <div id="zone-legend" class="zone-legend"></div>
+      <div id="standings" class="standings-region" role="region" aria-label="Classificação e detalhes dos clubes"></div>
+      <p id="zone-explanation" class="muted"></p>
+      <p id="standings-region-status" class="muted" role="status"></p>
+      <p class="muted" id="standings-source"></p>
       <details class="standings-options screen-only"><summary>Comparar tabelas e ver palpites</summary>
       <div id="standings-switcher" class="standings-switcher screen-only">
         <p class="prediction-shortcuts__label">Brasileirão 2026 · escolha a tabela</p>
@@ -84,14 +93,6 @@
       <div class="calendar-actions" data-site-sections="tables picks" hidden><button id="refresh-calendar" type="button">Buscar jogos deste campeonato</button><p id="calendar-status" role="status"></p></div>
       <button type="button" id="recording-mode" aria-pressed="false">Modo gravação</button>
       </details>
-      <h3 id="standings-title">Classificação do Brasileirão Série A</h3>
-      <p id="standings-status" role="status">Consultando a classificação…</p>
-      <p id="comparison-status" class="muted" role="status" hidden></p>
-      <div id="zone-legend" class="zone-legend"></div>
-      <div id="standings" class="standings-region" role="region" aria-label="Classificação e detalhes dos clubes"></div>
-      <p id="zone-explanation" class="muted"></p>
-      <p id="standings-region-status" class="muted" role="status"></p>
-      <p class="muted" id="standings-source"></p>
       <details class="zone-rules screen-only"><summary>Como ler as zonas</summary><p>As cores são projeções de vagas para 2027 com a classificação atual, os finalistas conhecidos e os regulamentos. Palpites de campeão não alteram a tabela real. Libertadores e Sul-Americana dependem dos resultados das copas e da permanência na Série A.</p><p>A Copa do Brasil aparece como indicação adicional: a entrada pela Série A se sobrepõe às vagas continentais. A lista de participantes de 2027 também depende de outros critérios.</p><p>Fontes: <a href="https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/REC_Brasileiro_Serie_A_2026_c984f8cf05.pdf" target="_blank" rel="noopener noreferrer">regulamento Série A 2026</a> · <a href="https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/REC_Copa_do_Brasil_2026_66989a5426.pdf" target="_blank" rel="noopener noreferrer">regulamento Copa do Brasil 2026</a> · <a href="https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro/a/cbf-oficializa-calendario-do-futebol-profissional-masculino-de-2027" target="_blank" rel="noopener noreferrer">calendário CBF 2027</a>.</p></details>
       <details id="board-results-wrap" class="board-results-wrap"><summary>Resultados da rodada</summary><label class="screen-only">Rodada<select id="board-round"><option value="37">37ª rodada</option><option value="38" selected>38ª rodada</option></select></label><p id="results-status" role="status" class="muted"></p><div id="board-results" class="board-results"></div></details>
       <details id="prediction-history-details" class="screen-only"><summary>Palpites de campeões e histórico guardado</summary>

@@ -150,6 +150,8 @@ export function mountNews(container,{clubContainer=null}={}){
   for(const [area,label] of [['','Destaques'],['brasil','Brasil'],['mundo','Mundo']]){
     const link=make('a',label);link.href=newsHref(coveragePatch(area),{view});link.addEventListener('click',event=>{if(!plainClick(event))return;event?.preventDefault?.();navigateNews(coveragePatch(area),{view});dismissClubPicker({restoreFocus:false});});coverage.append(link);coverageControls.set(area,link);
   }
+  const openClubs=make('button','Clubes','news-open-clubs');openClubs.type='button';openClubs.setAttribute('aria-label','Encontrar clube');openClubs.setAttribute('aria-controls','club-selection');openClubs.setAttribute('aria-expanded','false');
+  openClubs.addEventListener('click',()=>{const picker=clubPicker();if(picker)picker.open=true;clubSearch.focus?.();});coverage.append(openClubs);
   const shortcuts=make('nav',undefined,'news-club-shortcuts');shortcuts.setAttribute('aria-label','Clubes do Brasileirão Série A 2026');
   const shortcutTitle=make('p','Clubes da Série A · 2026','news-club-shortcuts-title'),shortcutLinks=make('div',undefined,'news-club-shortcuts-links'),shortcutAll=make('button','Todos os clubes','news-club-shortcuts-all');shortcutAll.type='button';
   shortcutAll.addEventListener('click',()=>{const picker=clubPicker();if(picker)picker.open=true;clubSearch.focus?.();});
@@ -163,7 +165,9 @@ export function mountNews(container,{clubContainer=null}={}){
   // The advertisement owns an independent React root. Move its container,
   // keeping every node managed by that root together and untouched.
   const adSlot=doc.getElementById?.('brand-ad-slot');
-  root.append(coverage,modeBanner,toolbar,status,feedback,updateAvailable,featured,...(adSlot?[adSlot]:[]),shortcuts,resultHeading,count,list,more,sourceLine,productionLink);container.replaceChildren(root);
+  const picker=clubPicker(),audiencePanel=doc.getElementById?.('audience-room')?.parentElement;
+  picker?.addEventListener?.('toggle',()=>openClubs.setAttribute('aria-expanded',String(picker.open)));
+  root.append(coverage,modeBanner,featured,status,feedback,updateAvailable,...(picker?[picker]:[]),toolbar,...(audiencePanel?[audiencePanel]:[]),...(adSlot?[adSlot]:[]),shortcuts,resultHeading,count,list,more,sourceLine,productionLink);container.replaceChildren(root);
   let data=null,limit=6,request=0,selected='',clubId='',pinIds=[],clubPage=0,finderBrowseAll=false,route=getNewsRoute(view),reader=null,readerId='',readerProduction=false,closingForRoute=false,activeAction='read',pendingSnapshot=null,destroyed=false,hasInteracted=false,lastClubContext=null;
   try{
     selected=safeStorage.getItem(FEATURE_KEY)||'';
@@ -321,6 +325,8 @@ export function mountNews(container,{clubContainer=null}={}){
   function render({publish=true}={}){
     const focused=root.contains?.(doc.activeElement)?doc.activeElement:null,focusedId=focused?.getAttribute?.('data-news-id'),focusedAction=focused?.getAttribute?.('data-news-action');
     const recent=recentItems(),home=isGeneralNewsHome(filters(),route),filtered=filterNews(recent,{...filters(),production:route.production}),items=home?filtered.filter(isFootballNews):filtered;
+    if(doc.body?.dataset)doc.body.dataset.newsHome=String(home);
+    shortcuts.hidden=region.value==='mundo'||clubRegion.value==='mundo'||clubRegion.value==='interior'||Boolean(worldClub(getNewsClub(clubId)));
     const allPinned=pinIds.map(id=>recent.find(item=>item.id===id)).filter(Boolean);
     const visibleIds=new Set(items.map(item=>item.id)),pinned=allPinned.filter(item=>visibleIds.has(item.id));
     const manual=Boolean(route.production&&pinned.length),featuredItems=manual?pinned.slice(0,3):home?selectHomeHighlights(items):items.slice(0,3);
@@ -337,7 +343,7 @@ export function mountNews(container,{clubContainer=null}={}){
     productionLink.textContent=route.production?'Voltar à leitura pública':'Ferramentas de produção';productionLink.href=newsHref({production:!route.production},{view});
     clearFilters.hidden=!Object.values(filters()).some(Boolean);
     featuredHeading.textContent=clubId?`Destaques · ${getNewsClub(clubId).name}`:'Em destaque';
-    featuredNote.textContent=manual?'Destaques escolhidos neste navegador para a produção.':home?'Seleção automática de futebol brasileiro e internacional, com fontes e datas. As últimas notícias seguem em ordem de publicação.':'Publicações mais recentes das fontes.';
+    featuredNote.textContent=manual?'Destaques escolhidos neste navegador para a produção.':home?'Futebol brasileiro e mundial, com fontes e datas.':'Publicações mais recentes das fontes.';
     featuredList.replaceChildren(...featuredItems.map((item,index)=>card(item,{highlight:true,lead:index===0})));featured.hidden=!featuredItems.length;
     const featuredIds=new Set(featuredItems.map(item=>item.id));
     const remaining=items.filter(item=>!featuredIds.has(item.id));
