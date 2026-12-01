@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-30T17:41:03.385Z",
+  "updatedAt": "2026-12-01T07:54:18.400Z",
   "visits": {
     "provider": "CounterAPI.com",
     "startedAt": "2026-11-30",
@@ -19,7 +19,7 @@
       "subscriberCountText": "4,42 mil inscritos",
       "approximate": true,
       "checkedAt": "2026-11-30T17:41:03.296Z",
-      "error": null
+      "error": "fetch failed"
     },
     {
       "handle": "tibacast",
@@ -30,7 +30,7 @@
       "subscriberCountText": "15,1 mil inscritos",
       "approximate": true,
       "checkedAt": "2026-11-30T17:16:25.694Z",
-      "error": "Dados públicos do YouTube indisponíveis"
+      "error": "fetch failed"
     }
   ]
 }
