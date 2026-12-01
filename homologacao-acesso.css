@@ -1,0 +1,25 @@
+:root{color-scheme:light;font-family:Arial,Helvetica,sans-serif;color:#111;background:#fff;font-size:16px;line-height:1.55}
+*{box-sizing:border-box}
+body{margin:0}
+a{color:#111;text-underline-offset:.2em;overflow-wrap:anywhere}
+header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:16px clamp(12px,4vw,36px);border-bottom:1px solid #bbb}
+header a{display:inline-flex;align-items:center;min-height:44px}
+.brand{min-width:0;max-width:100%;font-size:clamp(24px,6vw,34px);font-weight:900;letter-spacing:-.06em;text-decoration:none;white-space:nowrap}
+main{width:min(100%,760px);margin:clamp(16px,5vw,52px) auto;padding:0 clamp(12px,4vw,28px);overflow-wrap:anywhere}
+h1{font-size:clamp(27px,6vw,42px);line-height:1.12;margin:.3em 0 .6em}
+h2{font-size:21px;margin:0 0 12px}
+p{margin:0 0 18px}
+.eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:13px;font-weight:700;margin-bottom:8px}
+.notice{padding:14px;border:1px solid #777;border-left:4px solid #111}
+section{padding:20px 0;border-top:1px solid #bbb;border-bottom:1px solid #bbb}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}
+button{max-width:100%;min-width:0;min-height:44px;padding:10px 16px;font:700 16px/1.35 Arial,Helvetica,sans-serif;overflow-wrap:anywhere;border:2px solid #111;border-radius:4px;background:#111;color:#fff;cursor:pointer}
+button:disabled{background:#e8e8e8;color:#555;border-color:#aaa;cursor:default}
+.detail{font-size:14px;color:#444;margin:0}
+.return{display:inline-flex;align-items:center;min-height:44px;margin-top:20px}
+footer{padding:20px clamp(12px,4vw,36px);font-size:14px;color:#444}
+:focus-visible{outline:3px solid #111;outline-offset:4px;box-shadow:0 0 0 3px #fff}
+.skip{position:absolute;left:8px;top:-200px;z-index:2;background:#fff;padding:12px;border:2px solid #111}
+.skip:focus{top:8px}
+@media(max-width:320px){.actions{display:grid;grid-template-columns:minmax(0,1fr)}button{width:100%}header{align-items:flex-start}}
+@media(max-width:180px){.brand{font-size:clamp(16px,13vw,24px);white-space:normal;overflow-wrap:anywhere;letter-spacing:-.04em}header{padding:12px}}
