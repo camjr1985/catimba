@@ -21,7 +21,7 @@ jobs:
     # Official OCI index; linux/amd64 resolves to sha256:766137e2d9caad4744187e53cdc89320ba6f2eb57cff097374020944b44dd0a9.
     container:
       image: mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579
-      options: --ipc=host
+      options: --ipc=host --user 1001
     defaults:
       run:
         shell: bash
