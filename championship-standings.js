@@ -1,7 +1,8 @@
 import {COMPETITION_BY_ID,competitionSeasonLabel,seasonDateMatches} from './competition-config.js?v=20261130-todas-series';
-import {createClubNewsButton} from './club-news-link.js?v=20261130-qualidade';
+import {createClubNewsButton} from './club-news-link.js?v=20261201-tabelas-1';
 import {officialBrazilSeriesUrl} from './official-football-sources.js?v=20261130-todas-series';
 import {fetchStateStandings,fetchAvailableStateEditions,stateTableSource} from './state-championship-standings.js?v=20261130-qualidade';
+import {createStandingDetails,captureStandingDetails,restoreStandingDetails} from './standings-details.js?v=20261201-tabelas-1';
 const CONFIG=COMPETITION_BY_ID;
 const UF_CODES=new Set(Object.values(CONFIG).map(config=>config.uf).filter(Boolean));
 const TTL=180_000,memory=new Map(),inFlight=new Map();
@@ -281,8 +282,10 @@ export async function fetchChampionshipStandings({competition,season,force=false
 /** Renders groups independently; Brazilian Série A qualification zones are never applied. */
 export function renderChampionshipStandings(container,data){
   const document=container.ownerDocument;
+  const previousDetails=captureStandingDetails(container);
   const make=(tag,text,className)=>{const node=document.createElement(tag);if(text!==undefined)node.textContent=text;if(className)node.className=className;return node;};
   const identify=(node,row)=>{node.dataset.teamId=String(row.teamId||'');node.dataset.teamName=row.teamName||'';if(UF_CODES.has(row.uf))node.dataset.teamUf=row.uf;if(['cbf','ge'].includes(row.teamProvider))node.dataset.teamProvider=row.teamProvider;};
+  const teamCell=(row,champion=false)=>{const cell=make('th',undefined,'standings-team');cell.scope='row';const button=createClubNewsButton(document,row.teamName,{provider:row.teamProvider||'espn',teamId:row.teamId,uf:row.uf});cell.append(button||make('span',row.teamName,'standings-team-name'));if(champion){const mark=make('span','🏆','standings-champion-mark');mark.setAttribute('role','img');mark.setAttribute('aria-label','Campeão');cell.append(mark);}return cell;};
   const root=make('div',undefined,'generic-standings');
   const message=make('p',data?.message||'Aguardando a fonte.','muted');message.setAttribute('role','status');root.append(message);
   if(CONFIG[data?.competition]?.scope==='state'&&Array.isArray(data?.availableEditions))for(const edition of data.availableEditions.slice(0,3)){
@@ -304,10 +307,10 @@ export function renderChampionshipStandings(container,data){
   }
   if(data?.completed)root.append(make('p','Competição encerrada. O campeão está confirmado pela decisão ou pela classificação final da fonte.','muted'));
   if(data?.finalClassification?.length){
-    const table=make('table'),head=make('thead'),headers=make('tr');table.append(make('caption',`${data.label} ${data.seasonLabel||data.season} · classificação da final`));
-    for(const label of ['Pos.','Time','Fase','Classificação']){const th=make('th',label);th.scope='col';headers.append(th);}head.append(headers);table.append(head);
-    const body=make('tbody');for(const row of data.finalClassification){const tr=make('tr');identify(tr,row);for(const value of [row.rank,`${row.rank===1?'🏆 ':''}${row.teamName}`,row.stage,row.qualification])tr.append(make('td',String(value)));const button=createClubNewsButton(document,row.teamName,{provider:row.teamProvider||'espn',teamId:row.teamId,uf:row.uf});if(button){tr.children[1].replaceChildren(button);if(row.rank===1)tr.children[1].append(make('span','🏆'));}body.append(tr);}table.append(body);
-    const scroll=make('div',undefined,'table-scroll');scroll.tabIndex=0;scroll.setAttribute('role','region');scroll.setAttribute('aria-label','Classificação final: deslize ou use as setas para ver todas as colunas');scroll.append(table);root.append(scroll);
+    const table=make('table',undefined,'standings-table championship-table championship-table--final'),head=make('thead'),headers=make('tr');table.append(make('caption',`${data.label} ${data.seasonLabel||data.season} · classificação da final`,'standings-caption'));
+    for(const [label,className] of [['Pos.','standings-rank'],['Time','standings-team'],['Fase','standings-phase'],['Classificação','standings-status']]){const th=make('th',label,className);th.scope='col';headers.append(th);}head.append(headers);table.append(head);
+    const body=make('tbody');for(const row of data.finalClassification){const tr=make('tr');identify(tr,row);tr.append(make('td',String(row.rank),'standings-rank'),teamCell(row,row.rank===1),make('td',row.stage,'standings-phase'),make('td',row.qualification,'standings-status'));body.append(tr);}table.append(body);
+    const scroll=make('div',undefined,'table-scroll standings-scroll');scroll.tabIndex=0;scroll.setAttribute('role','region');scroll.setAttribute('aria-label','Classificação final: deslize ou use as setas para ver todas as colunas');scroll.append(table);root.append(scroll);
   }
   const groupRows=[];
   if(data?.kind==='tables'&&data.tables.some(group=>group.rows.some(row=>row.qualification||row.qualified))){
@@ -315,22 +318,24 @@ export function renderChampionshipStandings(container,data){
     label.append(filter,make('span',' Mostrar somente classificados e zonas da fonte'));
     filter.addEventListener('change',()=>{for(const {node,row} of groupRows)node.hidden=filter.checked&&!row.qualified&&!row.qualification;});root.append(label);
   }
-  if(data?.kind==='tables')for(const group of data.tables||[]){
-    const scroll=make('div',undefined,'table-scroll'),table=make('table');scroll.tabIndex=0;scroll.setAttribute('role','region');scroll.setAttribute('aria-label',`${data.label} · ${group.name}: deslize ou use as setas para ver todas as colunas`);
-    table.append(make('caption',`${data.label} ${data.seasonLabel||data.season} · ${group.name}`));
+  if(data?.kind==='tables')for(const [groupIndex,group] of (data.tables||[]).entries()){
+    const scroll=make('div',undefined,'table-scroll standings-scroll'),table=make('table',undefined,'standings-table championship-table');scroll.tabIndex=0;scroll.setAttribute('role','region');scroll.setAttribute('aria-label',`${data.label} · ${group.name}: deslize ou use as setas para ver todas as colunas`);
+    const details=createStandingDetails(document);
+    table.append(make('caption',`${data.label} ${data.seasonLabel||data.season} · ${group.name}`,'standings-caption'));
     const phaseUrl=data.officialSnapshot===true?cbfSource(group.sourceUrl,data.competition,data.season):null;
     if(phaseUrl){const link=make('a','Conferir esta fase na CBF');link.href=phaseUrl;link.target='_blank';link.rel='noopener noreferrer';root.append(link);}
     const head=make('thead'),headers=make('tr');
-    for(const label of ['Pos.','Time','Pts','J','V','E','D','GP','GC','SG','Classificação / destino']){const th=make('th',label);th.scope='col';headers.append(th);}head.append(headers);table.append(head);
+    for(const [label,title] of [['Pos.','Posição'],['Time','Clube'],['Pts','Pontos'],['J','Jogos'],['V','Vitórias'],['E','Empates'],['D','Derrotas'],['GP','Gols pró'],['GC','Gols contra'],['SG','Saldo de gols'],['Situação','Classificação ou destino informado pela fonte']]){const className=label==='Pos.'?'standings-rank':label==='Time'?'standings-team':label==='Situação'?'standings-status':`standings-stat${label==='Pts'?' standings-points':''}`;const th=make('th',label,className);th.scope='col';th.title=title;headers.append(th);}head.append(headers);table.append(head);
     const body=make('tbody');
     for(const row of group.rows){
       const tr=make('tr'),destination=row.qualification?(row.qualified||data.completed?'':'Zona: ')+row.qualification:'—';
       identify(tr,row);
-      for(const value of [row.rank,`${data.champion?.teamId===row.teamId?'🏆 ':''}${row.teamName}`,row.points,row.played,row.wins,row.draws,row.losses,row.goalsFor,row.goalsAgainst,row.goalDifference,destination])tr.append(make('td',value===null||value===undefined?'—':String(value)));
-      const button=createClubNewsButton(document,row.teamName,{provider:row.teamProvider||'espn',teamId:row.teamId,uf:row.uf});if(button){tr.children[1].replaceChildren(button);if(data.champion?.teamId===row.teamId)tr.children[1].append(make('span','🏆'));}
+      tr.append(make('td',row.rank===null||row.rank===undefined?'—':String(row.rank),'standings-rank'),teamCell(row,data.champion?.teamId===row.teamId));
+      for(const [key,value] of [['points',row.points],['played',row.played],['wins',row.wins],['draws',row.draws],['losses',row.losses],['goalsFor',row.goalsFor],['goalsAgainst',row.goalsAgainst],['goalDifference',row.goalDifference]])tr.append(make('td',value===null||value===undefined?'—':String(value),`standings-stat${key==='points'?' standings-points':''}`));
+      const situation=make('td',undefined,'standings-status');situation.append(row.qualification||row.qualified?details.createButton({key:[data.competition,data.season,group.phaseId||group.name,groupIndex,row.teamProvider||'espn',row.teamId].join(':'),teamName:row.teamName,context:`${data.label} ${data.seasonLabel||data.season} · ${group.name}`,paragraphs:[row.qualification?destination:'Classificado na fase informada pela fonte.']}):make('span','—'));tr.append(situation);
       groupRows.push({node:tr,row});body.append(tr);
     }
-    table.append(body);scroll.append(table);root.append(scroll);
+    table.append(body);scroll.append(table);root.append(scroll,details.element);
   }
   if(data?.tables?.some(group=>group.rows.some(row=>row.qualification)))root.append(make('p','Classificados e destinos seguem as indicações da fonte. Nas competições em andamento, as zonas de classificação podem mudar.','muted'));
   if(data?.stateSnapshot&&data.matches?.length){
@@ -347,6 +352,6 @@ export function renderChampionshipStandings(container,data){
       if(state&&config?.officialUrl){const federation=new URL(config.officialUrl);if(federation.protocol==='https:'&&!federation.username&&!federation.password&&!federation.port){const officialLink=make('a',`Consultar federação · ${config.sourceName}`);officialLink.href=federation.href;officialLink.target='_blank';officialLink.rel='noopener noreferrer';root.append(make('p'));root.append(officialLink);}}
     }
   }catch{}
-  container.replaceChildren(root);return root;
+  container.replaceChildren(root);restoreStandingDetails(container,previousDetails);return root;
 }
 export const mountGenericStandings=renderChampionshipStandings;

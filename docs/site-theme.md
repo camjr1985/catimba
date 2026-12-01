@@ -2,6 +2,8 @@
 
 `site-theme.css` é a camada final de cores. Deve ser carregada **depois** dos estilos dos módulos, de `portal.css` e de estilos inline do template. A integração precisa abranger `index.html`, as duas páginas de crônicas e o template de `scripts/build-news-pages.cjs`, regenerando seus artigos. Apenas criar a folha não conclui essa integração.
 
+A apresentação compacta das tabelas usa `standings-ui.css` depois do tema na entrada principal. Essa exceção é restrita a `body #main-content #standings`; ela reaproveita os tokens de cores e protege nomes de clubes contra o estilo genérico de botão. A suíte valida esse limite e a ordem real das folhas.
+
 O arquivo não altera largura, posição, arraste, storage, texto ou fontes de dados. As superfícies públicas usam branco, texto preto e amarelo nos detalhes. O cabeçalho das crônicas/artigos, os canais e o rodapé usam pares inversos explícitos. TV e transmissão usam a mesma paleta, mantendo a geometria de seus canvases.
 
 ## Fonte única

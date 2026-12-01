@@ -18,14 +18,15 @@ class Element {
 function descendants(node){return [node,...node.children.filter(child=>typeof child!=='string').flatMap(descendants)];}
 
 (async()=>{
- const {normalizeNews,filterNews,filterNewsClubs,clubCompetitions,mountNews,newsImageUrl,chooseNewsSnapshot,MAX_NEWS_ITEMS,MAX_NEWS_BYTES}=await import('./news.js');
+ const {normalizeNews,filterNews,filterNewsClubs,clubCompetitions,mountNews,newsImageUrl,chooseNewsSnapshot,MAX_NEWS_ITEMS,MAX_NEWS_BYTES,CLUB_DIRECTORY}=await import('./news.js');
  const {NEWS_CLUBS,findNewsClub,getNewsClub,inferNewsClubIds}=await import('./news-clubs.js');
  const {getClubLogoSources}=await import('./club-logos.js');
  const store=await import('./news-store.js?v=20261130-noticias-tv');
  assert.ok(NEWS_CLUBS.length>=150);assert.equal(new Set(NEWS_CLUBS.map(club=>club.id)).size,NEWS_CLUBS.length);
  assert.equal(findNewsClub('Athletico Paranaense').id,'athletico-pr');assert.equal(findNewsClub('SÃO PAULO').id,'sao-paulo');assert.equal(getNewsClub('__proto__'),null);
  assert.ok(NEWS_CLUBS.every(club=>!club.logoUrl||/^https:\/\//.test(club.logoUrl)));
- assert.deepEqual(inferNewsClubIds({clubIds:['flamengo','invalid','__proto__'],url:'https://ge.globo.com/futebol/noticia/a.ghtml'}),['flamengo']);
+ assert.deepEqual(inferNewsClubIds({clubIds:['flamengo','invalid','__proto__'],url:'https://ge.globo.com/futebol/noticia/a.ghtml'}),[],'Saved feed tags require supporting context');
+ assert.deepEqual(inferNewsClubIds({title:'Flamengo prepara o próximo jogo',clubIds:['flamengo','invalid','__proto__'],url:'https://ge.globo.com/futebol/noticia/a.ghtml'}),['flamengo']);
  assert.deepEqual(inferNewsClubIds({title:'Atleta Santos disputa competição internacional',url:'https://ge.globo.com/esportes/noticia/a.ghtml'}),[]);
  assert.deepEqual(inferNewsClubIds({url:'https://ge.globo.com/futebol/times/vasco/noticia/a.ghtml'}),['vasco']);
  const clean=normalizeNews(seed,{now:NOW});
@@ -173,7 +174,7 @@ function descendants(node){return [node,...node.children.filter(child=>typeof ch
    restoredRegion.value=selectedRegion;restoredRegion.listeners.change();
    assert.equal(restoredClubSearch.value,'');
    const clubsInRegion=filterNewsClubs(NEWS_CLUBS,{region:selectedRegion});assert.ok(clubsInRegion.length>=minClubs);
-   assert.equal(descendants(root).find(node=>node.className==='news-club-summary').textContent,`${clubsInRegion.length} clubes nesta seleção · ${NEWS_CLUBS.length} no catálogo.`);
+   assert.equal(descendants(root).find(node=>node.className==='news-club-summary').textContent,`${clubsInRegion.length} clubes nesta seleção · ${CLUB_DIRECTORY.length} no catálogo.`);
    assert.equal(descendants(root).filter(node=>node.className==='news-club-button').length,12);
    assert.ok(clubsInRegion.some(club=>club.id!=='remo'));
    assert.equal(descendants(root).filter(node=>node.className.split(' ').includes('news-card--featured')).length,0);

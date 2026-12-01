@@ -60,7 +60,7 @@ test('@clubes catálogo aberto e filtros não repetem setas, mantêm campos aces
       await capture(page, info, `catalog-${section}-${width}x${height}`, state);
       expect.soft(state.searchBeforeFilters).toBe(true);
       expect.soft(state.scrollWidth).toBeLessThanOrEqual(state.documentWidth + 1);
-      expect(state.selects).toHaveLength(3);
+      expect(state.selects).toHaveLength(4);
       for (const select of state.selects) {
         expect.soft(select.repeat, select.label).toBe('no-repeat');
         expect.soft(select.size, select.label).toBe('12px 8px');

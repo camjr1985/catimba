@@ -62,6 +62,6 @@ const read=name=>JSON.parse(fs.readFileSync(path.join(root,name),'utf8'));
  assert.deepEqual(inferNewsClubIds({url:'https://ge.globo.com/pr/futebol/times/cascavel/noticia/a.ghtml'}),[]);
  assert.deepEqual(inferNewsClubIds({title:'Atleta Santos disputa competição',url:'https://ge.globo.com/esportes/noticia/a.ghtml'}),[]);
  assert.deepEqual(inferNewsClubIds({url:'https://ge.globo.com.evil.test/futebol/times/flamengo/noticia/a.ghtml'}),[]);
- assert.deepEqual(inferNewsClubIds({clubIds:['flamengo','__proto__','invalid']}),['flamengo']);
+ assert.deepEqual(inferNewsClubIds({clubIds:['flamengo','__proto__','invalid']}),[],'Unattributed IDs alone are not club evidence');
  console.log('OK verified publisher feeds, FC Cascavel namesake protection and explicit/path-only news attribution');
 })().catch(error=>{console.error(error);process.exitCode=1;});

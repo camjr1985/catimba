@@ -43,7 +43,7 @@ for(const width of [240,320,390,600,768,1280,1920])for(const supportsDVH of [fal
  sandbox.supportsDVH=supportsDVH;
  const page=cascade(rules,native.reader,width),photo=cascade(rules,native.image,width),body=cascade(rules,native.content,width),back=cascade(rules,native.close,width),label=cascade(rules,native.closeLabel,width),source=cascade(rules,native.source,width);
  assert.equal(page.get('position'),'fixed');assert.equal(page.get('width'),'100%');assert.equal(page.get('max-width'),'none',`Native reading constrained at ${width}px`);
- assert.equal(page.get('height'),supportsDVH?'100dvh':'100vh');assert.equal(page.get('max-height'),supportsDVH?'100dvh':'100vh');
+ assert.equal(page.get('height'),'100%');assert.equal(page.get('max-height'),'100%','The fixed viewport containing block must also constrain CSS zoom; vh/dvh would be magnified twice');
  assert.equal(page.get('margin'),'0');assert.equal(page.get('padding-top'),'0');assert.match(page.get('padding-left'),/clamp\(16px,4vw,48px\)/);assert.match(page.get('padding-bottom'),/^max\(48px,/);assert.equal(page.get('border-radius'),'0');assert.equal(page.get('overflow-y'),'auto');assert.equal(page.get('background-color'),'#fff');assert.equal(page.get('color'),'#111');
  assert.equal(body.get('max-width'),'72ch');assert.equal(body.get('width'),'100%');assert.equal(body.get('font-size'),width<=767?'1.125rem':'1.25rem',`Reading must be 18px mobile/20px desktop at the default 16px base (${width}px)`);assert.equal(body.get('line-height'),'1.8');
  assert.equal(photo.get('width'),'100%');assert.equal(photo.get('height'),'auto');assert.equal(photo.get('max-width'),'100%');assert.equal(photo.get('max-height'),'none');assert.equal(photo.get('object-fit'),'contain','The full news image must remain visible');
@@ -54,4 +54,4 @@ for(const width of [240,320,390,600,768,1280,1920])for(const supportsDVH of [fal
 }
 assert.ok(rules.some(rule=>rule.selectors.includes('.news-reader.news-reader--page .news-reader-close::before')&&rule.declarations.some(declaration=>declaration.property==='content'&&declaration.value==='none')),'Back text replaces the tiny close-icon-only action');
 console.log('OK page-mode cascade at 240/320/390/600/768/1280/1920px: full viewport native reader, 18–20px copy, full image, visible back label and discrete 44px source link.');
-console.log('OK normal-flow fallback and vh/dvh support paths. Actual rendering and device geometry remain separate browser checks.');
+console.log('OK normal-flow fallback and fixed viewport percentage sizing. Actual rendering and device geometry remain separate browser checks.');

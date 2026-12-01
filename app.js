@@ -14,23 +14,24 @@ import { mountSavedHistory } from './saved-history.js?v=20261130-seguro';
 import { fetchLiveMatch } from './live-match-data.js?v=20261130-todas-series';
 import { mountLiveMatch } from './live-match.js?v=20261128-transmissao';
 import { mountBroadcastMode } from './broadcast.js?v=20261130-noticias-tv';
-import { mountXGallery } from './x-gallery.js?v=20261128-torcida';
+import { mountXGallery } from './x-gallery.js?v=20261201-tabelas-1';
 import { officialXPosts } from './x-posts.js?v=20261128-torcida';
-import { mountCentralNavigation } from './central-navigation.js?v=20261130-tv';
-import { fetchChampionshipStandings,renderChampionshipStandings } from './championship-standings.js?v=20261130-qualidade';
+import { mountCentralNavigation } from './central-navigation.js?v=20261201-tabelas-1';
+import { fetchChampionshipStandings,renderChampionshipStandings } from './championship-standings.js?v=20261201-tabelas-1';
 import { mountMatchExplorer } from './match-explorer.js?v=20261130-qualidade';
 import { fetchCompetitionCalendar } from './competition-calendar.js?v=20261130-todas-series';
 import { COMPETITIONS,COMPETITION_BY_ID,competitionSeasonLabel } from './competition-config.js?v=20261130-todas-series';
 import { brazilChampion,confirmedBrazilDestinations } from './brazil-honours.js?v=20261130-mundo';
-import { createClubNewsButton } from './club-news-link.js?v=20261130-qualidade';
+import { createClubNewsButton } from './club-news-link.js?v=20261201-tabelas-1';
 import { mountLiveTV } from './live-tv.js?v=20261130-todas-series';
 import { getOfficialFootballLinks } from './official-football-sources.js?v=20261130-todas-series';
 import { mountChronicles } from './chronicles.js?v=20261130-todas-series';
 import { REGIONS as BRAZIL_REGIONS,STATE_NAMES,STATE_REGIONS,resolveTeamRegion,resolveTeamUF,resolveTeamCity,knownFootballCities,loadOfficialTeamRegions } from './football-regions.js?v=20261130-regioes';
-import { getNewsClub,findNewsClub } from './news-clubs.js?v=20261130-todas-series';
+import { getNewsClub,findNewsClub } from './news-clubs.js?v=20261201-precisao-1';
 import {getNewsRoute,navigateArea} from './news-routing.js?v=20261130-cux';
 import {renderPredictionComparison} from './prediction-comparison.js?v=20261130-qualidade';
-import {mountOfficialBorderos} from './borderos-panel.js?v=20261130-todas-series';
+import {mountOfficialBorderos} from './borderos-panel.js?v=20261201-tabelas-1';
+import {createStandingDetails,captureStandingDetails,restoreStandingDetails} from './standings-details.js?v=20261201-tabelas-1';
 
 const $ = id => document.getElementById(id);
 const KEY = 'catimba:v2';
@@ -509,6 +510,7 @@ function collectTables(node,season) {
 function renderStandings(tables) {
   if($('competition').value!=='brasileirao'||$('standings-season').value==='2025')return;
   standingsRenderPending=false;
+  const previousDetails=captureStandingDetails($('standings'));
   $('standings').replaceChildren();
   const season=$('standings-season').value,view=$('standings-view').value;
   if(view==='confrontation'){
@@ -523,27 +525,30 @@ function renderStandings(tables) {
   $('comparison-status').hidden=view==='real';
   $('standings-title').textContent=view==='real'?`Classificação real do Brasileirão Série A · ${season}`:`${view==='comparison'?'Tabela real × palpites':'Tabela dos palpites'} · ${participant.name} · ${season}`;
   $('zone-legend').replaceChildren();
-  if(season==='2026')for(const [label,type] of [['Libertadores','libertadores'],['Sul-Americana','sulamericana'],['Vagas dependentes das finais','pending'],['Copa do Brasil · indicação adicional','copa'],['Rebaixamento','relegation']])$('zone-legend').append(element('span',label,`zone-key zone-key--${type}`));
+  if(season==='2026')for(const [label,type] of [['Libertadores','libertadores'],['Sul-Americana','sulamericana'],['Vagas a confirmar','pending'],['Rebaixamento','relegation']])$('zone-legend').append(element('span',label,`zone-key zone-key--${type}`));
   const zoneOptions={season,libertadoresWinner:officialResults['libertadores:2026:final:palmeiras-estudiantes']?.winner||null,copaWinner:officialResults['copa-brasil:2026:final:gremio-palmeiras']?.winner||null};
-  function zoneCell(zone,confirmed=null) {
+  function zoneCell(zone,confirmed,details,teamName,context) {
     const direct=confirmed?.destinations.find(value=>value.startsWith('Libertadores'));
-    const cell=element('td',undefined,'standing-zone');cell.append(element('span',direct||zone?.label||'Critérios de vagas a conferir'));
-    if(zone)cell.append(element('small',direct?'Classificação confirmada':'Projeção pela posição atual; veja as condições abaixo.'));
-    if(zone?.copa2027){const guaranteed=confirmed?.destinations.some(value=>value.startsWith('Copa do Brasil'));const badge=element('span','Copa do Brasil 2027','copa-badge');badge.title=guaranteed?'Participação via permanência na Série A já assegurada pelos pontos.':'Projeção via permanência na Série A; sobrepõe-se às vagas continentais.';cell.append(badge);if(guaranteed)cell.append(element('small','Copa do Brasil: vaga via Série A assegurada.'));}
+    const paragraphs=[direct||zone?.label||'Critérios de vagas a conferir'],tags=[];
+    if(zone)paragraphs.push(direct?'Classificação confirmada.':'Projeção pela posição atual; depende das condições e das decisões das copas.');
+    if(confirmed?.destinations.length)paragraphs.push(`Vagas confirmadas: ${confirmed.destinations.join(' · ')}.`);
+    if(zone?.copa2027){const guaranteed=confirmed?.destinations.some(value=>value.startsWith('Copa do Brasil'));tags.push('Copa do Brasil 2027');paragraphs.push(guaranteed?'Participação na Copa do Brasil via permanência na Série A já assegurada pelos pontos.':'Projeção de Copa do Brasil via permanência na Série A; sobrepõe-se às vagas continentais.');}
+    const cell=element('td',undefined,'standing-zone standings-status');cell.append(details.createButton({teamName,context,paragraphs,tags}));
     return cell;
   }
   for(const group of tables) {
+    const supplementary=[];
     if(tables.length>1)$('standings').append(element('h3',group.name||'Grupo'));
     const rows=group.entries.map((entry,i)=>{const stats=Object.fromEntries((entry.stats||[]).map(stat=>[stat.name,stat.value??stat.displayValue]));return{teamId:String(entry.team?.id||''),teamName:entry.team?.displayName||entry.team?.name||'—',rank:Number(stats.rank??i+1),stats};}).sort((a,b)=>a.rank-b.rank);
     const champion=view==='projection'?null:brazilChampion(rows,{season});
     const confirmed=confirmedBrazilDestinations(rows,{season,libertadoresWinner:zoneOptions.libertadoresWinner});
     if(champion){
       const banner=element('div',undefined,'champion-banner');banner.append(element('strong',`🏆 ${champion.teamName} · campeão brasileiro ${season}`),element('p',champion.completed?'Campeonato encerrado.':'Campeão definido; o campeonato ainda tem jogos.'),element('p',champion.explanation));
-      const link=element('a','Conferir a confirmação do título');link.href=champion.sourceUrl;link.target='_blank';link.rel='noopener noreferrer';banner.append(link);$('standings').append(banner);
+      const link=element('a','Conferir a confirmação do título');link.href=champion.sourceUrl;link.target='_blank';link.rel='noopener noreferrer';banner.append(link);supplementary.push(banner);
     }
     if(view!=='projection'){
       const classified=Object.entries(confirmed).filter(([,value])=>value.destinations.length);
-      if(classified.length){const details=element('details',undefined,'qualified-list');details.append(element('summary',`Classificados com vagas já asseguradas · ${classified.length} times`));const table=element('table');const head=element('thead'),tr=element('tr');for(const text of ['Time','Competições confirmadas']){const th=element('th',text);th.scope='col';tr.append(th);}head.append(tr);table.append(head);const body=element('tbody');for(const [team,info] of classified){const row=element('tr');row.append(element('td',team),element('td',info.destinations.join(' · ')));body.append(row);}table.append(body);details.append(table);$('standings').append(details);}
+      if(classified.length){const details=element('details',undefined,'qualified-list');details.append(element('summary',`Classificados com vagas já asseguradas · ${classified.length} times`));const table=element('table');const head=element('thead'),tr=element('tr');for(const text of ['Time','Competições confirmadas']){const th=element('th',text);th.scope='col';tr.append(th);}head.append(tr);table.append(head);const body=element('tbody');for(const [team,info] of classified){const row=element('tr');row.append(element('td',team),element('td',info.destinations.join(' · ')));body.append(row);}table.append(body);details.append(table);supplementary.push(details);}
     }
     const projection=view==='real'?null:projectStandings(rows,{fixtures,predictions:state.predictions,participantId:participant.id,officialResults,season});
     if(projection&&!projection.appliedCount){
@@ -554,9 +559,10 @@ function renderStandings(tables) {
     }
     const projectedRows=projection?.rows||rows;
     const realZones=projectZones(rows,zoneOptions),predictedZones=projectZones(projectedRows,zoneOptions);
-    const table=element('table',undefined,view==='comparison'?'comparison-table':''),caption=element('caption',view==='real'?`Tabela real · Brasileirão Série A ${season}`:`${view==='comparison'?'Comparação com a tabela real':'Simulação dos palpites'} · ${participant.name}`),thead=element('thead'),header=element('tr');
-    const labels=view==='comparison'?['Time','Pos. real','Pos. palpite','Pts reais','Pts palpite','Dif. pts','Destino · tabela real','Vagas · palpites']:['Pos.','Time','Pts','J','V','E','D','SG',view==='real'?'Destino / situação':'Vagas · projeção'];
-    labels.forEach(h=>{const th=element('th',h);th.scope='col';header.append(th);});thead.append(header);table.append(caption,thead);
+    const details=createStandingDetails(document);
+    const table=element('table',undefined,view==='comparison'?'standings-table comparison-table':'standings-table'),caption=element('caption',view==='real'?`Tabela real · Brasileirão Série A ${season}`:`${view==='comparison'?'Comparação com a tabela real':'Simulação dos palpites'} · ${participant.name}`),thead=element('thead'),header=element('tr');
+    const labels=view==='comparison'?['Time','Pos. real','Pos. palpite','Pts reais','Pts palpite','Dif. pts','Situação real','Situação do palpite']:['Pos.','Time','Pts','J','V','E','D','SG','Situação'];
+    labels.forEach((h,index)=>{const teamIndex=view==='comparison'?0:1,rankIndex=view==='comparison'?1:0,statusIndex=view==='comparison'?6:8,pointsIndices=view==='comparison'?[3,4]:[2];const className=index===teamIndex?'standings-team':index===rankIndex?'standings-rank':index>=statusIndex?'standings-status':`standings-stat${pointsIndices.includes(index)?' standings-points':''}`;const th=element('th',h,className);th.scope='col';header.append(th);});thead.append(header);table.append(caption,thead);
     const body=element('tbody');
     const displayRows=view==='real'?rows:projectedRows;
     for(const item of displayRows){
@@ -566,16 +572,19 @@ function renderStandings(tables) {
       if(view==='comparison'){
         const diff=Number(stats.points)-Number(actual.stats.points),movement=actual.rank-rank;
         [teamName,actual.rank,`${rank}${item.tied?'*':''}${movement?` (${movement>0?'↑':'↓'}${Math.abs(movement)})`:''}`,actual.stats.points,stats.points,`${diff>0?'+':''}${diff}`].forEach(value=>row.append(element('td',String(value))));
-        row.append(zoneCell(realZones[teamName],confirmed[teamName]),zoneCell(zone));
+        row.append(zoneCell(realZones[teamName],confirmed[teamName],details,teamName,'Tabela real'),zoneCell(zone,null,details,teamName,`Palpites de ${participant.name}`));
       }else{
         [view==='projection'&&item.tied?`${rank}*`:rank,teamName,stats.points,stats.gamesPlayed,stats.wins,stats.ties,stats.losses,stats.pointDifferential??stats.goalDifference].forEach(value=>row.append(element('td',value===undefined?'—':String(value))));
-        row.append(zoneCell(zone,view==='real'?confirmed[teamName]:null));
+        row.append(zoneCell(zone,view==='real'?confirmed[teamName]:null,details,teamName,view==='real'?'Tabela real':`Palpites de ${participant.name}`));
       }
-      const teamCell=row.children[view==='comparison'?0:1],newsButton=createClubNewsButton(document,teamName,{provider:'espn',teamId:actual?.teamId||item.teamId});if(newsButton)teamCell.replaceChildren(newsButton);
-      if(champion?.teamName===teamName){const badge=element('span','🏆 Campeão','champion-badge');badge.title=`Campeão real do Brasileirão ${season}`;teamCell.append(badge);}
+      const teamIndex=view==='comparison'?0:1,teamCell=element('th',undefined,'standings-team');teamCell.scope='row';
+      const teamLine=element('span',undefined,'standings-team-line'),newsButton=createClubNewsButton(document,teamName,{provider:'espn',teamId:actual?.teamId||item.teamId});teamLine.append(newsButton||element('span',teamName));teamCell.append(teamLine);row.replaceChildren(...Array.from(row.children).map((child,index)=>index===teamIndex?teamCell:child));
+      for(let index=0;index<row.children.length;index++)if(index!==teamIndex&&!row.children[index].className.includes('standing-zone'))row.children[index].className=index===(view==='comparison'?1:0)?'standings-rank':'standings-stat';
+      row.children[view==='comparison'?3:2].className+=' standings-points';
+      if(champion?.teamName===teamName){const badge=element('span','🏆','standings-champion-mark');badge.title=`Campeão real do Brasileirão ${season}`;badge.setAttribute('role','img');badge.setAttribute('aria-label',badge.title);teamLine.append(badge);}
       body.append(row);
     }
-    table.append(body);$('standings').append(table);
+    table.append(body);const scroll=element('div',undefined,'table-scroll standings-scroll');scroll.tabIndex=0;scroll.setAttribute('tabindex','0');scroll.setAttribute('role','region');scroll.setAttribute('aria-label',`${caption.textContent}. Deslize para ver todas as colunas.`);scroll.append(table);$('standings').append(scroll,details.element,...supplementary);
     if(projection){
       const count=projection.appliedCount||0,played=projection.completedCount||0;
       $('comparison-status').textContent=`Simulação de ${participant.name}: ${count} palpite${count===1?'':'s'} aplicado${count===1?'':'s'} nas rodadas 37 e 38.${played?` Em ${played} jogo${played===1?' já realizado, o resultado real foi substituído':'s já realizados, os resultados reais foram substituídos'} pelo palpite nesta cópia.`:''}${projection.pendingCount?` ${projection.pendingCount} jogo${projection.pendingCount===1?' aguarda':'s aguardam'} palpite completo ou dados válidos.`:''}${projection.skippedCount?' Jogos ao vivo ficam fora do cálculo.':''}${!count?' Preencha os placares em “Bora palpitar!” e atualize os resultados.':''}${projection.tied?' * Desempate pendente: confronto direto, cartões ou outros dados não disponíveis; ordem real mantida como referência.':''} Projeção parcial; a tabela real permanece separada.`;
@@ -583,6 +592,7 @@ function renderStandings(tables) {
   }
   $('zone-explanation').textContent=season==='2026'?`Vagas para 2027: projeção com ${view==='real'?'a classificação atual':'as posições de cada tabela'} e os desfechos possíveis das finais. Copa do Brasil é uma indicação sobreposta via permanência na Série A; outras vias de entrada também existem.`:'As regras de vagas desta temporada serão conferidas antes de marcar as zonas.';
   applyRegionalTableFilter();
+  restoreStandingDetails($('standings'),previousDetails);
 }
 async function refreshStandings({reset=false}={}) {
   const request=++standingsRequest,competition=$('competition').value,season=$('standings-season').value;

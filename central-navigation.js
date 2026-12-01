@@ -11,6 +11,11 @@ export function mountCentralNavigation({container,filters,sections={},onNavigate
     return node;
   };
   const root=make('div','central-navigation');
+  const disclosure=make('details','central-navigation-disclosure');
+  const summary=make('summary','central-navigation-disclosure__summary');
+  const current=make('span','central-navigation-disclosure__current');
+  summary.append(current,make('span','central-navigation-disclosure__action','Campeonato e opções'));
+  disclosure.append(summary,root);
   const heading=make('h2','central-navigation__heading','Central do Catimba');
   heading.id=`central-navigation-title-${++centralNavigationSequence}`;
   root.setAttribute('role','region');root.setAttribute('aria-labelledby',heading.id);
@@ -40,7 +45,7 @@ export function mountCentralNavigation({container,filters,sections={},onNavigate
     button.addEventListener('click',()=>onNavigate?.(`brasileirao-${key}`,currentSelection()));shortcuts.append(button);
   }
   const saved=make('button','prediction-history-link','Ver palpites guardados');saved.type='button';saved.addEventListener('click',()=>onNavigate?.('history',currentSelection()));
-  picks.append(shortcuts,saved);root.append(heading,introduction,filterArea,selection,picks,nav);container.append(root);
+  picks.append(shortcuts,saved);root.append(heading,introduction,filterArea,selection,picks,nav);container.append(disclosure);
 
   function currentSelection(){
     return Object.fromEntries(['competition','season','round'].map(key=>[key,filters?.querySelector(`#${key}`)?.value||'']));
@@ -50,6 +55,7 @@ export function mountCentralNavigation({container,filters,sections={},onNavigate
       const select=filters?.querySelector(`#${key}`);
       return select?.selectedOptions?.[0]?.textContent?.trim()||'';
     }).filter(Boolean).join(' · ');
+    current.textContent=selection.textContent||'Escolher campeonato';
   }
   function setActive(key){
     for(const [name,button] of buttons){

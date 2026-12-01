@@ -127,7 +127,8 @@ for (const factor of [2, 4]) test(`@CUX10 CSS zoom ${factor * 100}% — não equ
   await f.install(page); await f.home(page); await page.setViewportSize({ width: 1280, height: 900 });
   await f.openReader(page); const reader = f.reader(page); await expect(reader).toContainText(f.SUMMARY);
   await page.evaluate(value => { document.documentElement.style.zoom = String(value); }, factor);
-  const geometry = await reader.evaluate(el => { const r = el.getBoundingClientRect(); return { x: r.x, y: r.y, right: r.right, bottom: r.bottom, viewportWidth: innerWidth, viewportHeight: innerHeight, scrollWidth: el.scrollWidth, clientWidth: el.clientWidth, documentWidth: document.documentElement.clientWidth, documentScrollWidth: document.documentElement.scrollWidth }; });
+  const geometry = await reader.evaluate(el => { const r = el.getBoundingClientRect(); return { x: r.x, y: r.y, right: r.right, bottom: r.bottom, viewportWidth: innerWidth, viewportHeight: innerHeight, scrollWidth: el.scrollWidth, clientWidth: el.clientWidth, documentWidth: document.documentElement.clientWidth, documentScrollWidth: document.documentElement.scrollWidth,
+    overflow: [...document.querySelectorAll('body *')].filter(node => { const box = node.getBoundingClientRect(); return box.width && (box.right > innerWidth + 1 || box.left < -1); }).slice(0, 15).map(node => ({ tag: node.tagName, class: node.className, text: node.textContent.slice(0, 70), width: node.getBoundingClientRect().width })) }; });
   await f.attach(info, 'css-zoom-' + factor * 100, { kind: 'CSS zoom simulation, not real browser zoom', factor, geometry });
   expect.soft(geometry.documentScrollWidth).toBeLessThanOrEqual(geometry.documentWidth + 1);
   expect.soft(geometry.scrollWidth).toBeLessThanOrEqual(geometry.clientWidth + 1);

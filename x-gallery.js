@@ -76,6 +76,8 @@ export function mountXGallery(container,{posts:initialPosts=[],onChange}={}){
   }
 
   function render(){
+    const active=document.activeElement,focusedFigure=active&&Array.from(stage.children).find(card=>card.contains?.(active));
+    const focusedAction=focusedFigure?{id:focusedFigure.dataset.post,source:String(active.className||'').split(/\s+/).includes('x-gallery__source')}:null;
     const pages=Math.max(1,Math.ceil(posts.length/4));
     index=posts.length?Math.max(0,Math.min(posts.length-1,index)):0;page=Math.max(0,Math.min(pages-1,page));
     root.dataset.mode=mode;root.dataset.count=String(posts.length);
@@ -90,6 +92,17 @@ export function mountXGallery(container,{posts:initialPosts=[],onChange}={}){
     nextButton.setAttribute('aria-label',mode==='poster'?'Próxima imagem':'Próximo mosaico');
     status.textContent=!posts.length?'Aguardando imagens':mode==='poster'?`Pôster ${index+1} de ${posts.length}`:`Mosaico ${page+1} de ${pages} · ${posts.length} imagens`;
     if(typeof onChange==='function')onChange({mode,index,count:posts.length,id:posts[index]?.id||null,page,pages});
+    // Replacing a picture must not leave keyboard focus on the document body.
+    // A feed refresh only restores a control that was already inside the stage.
+    if(focusedAction&&active.isConnected===false&&(!document.activeElement||document.activeElement===document.body||document.activeElement===active||document.activeElement.isConnected===false)){
+      const card=Array.from(stage.children).find(node=>node.dataset.post===focusedAction.id);
+      const children=card?Array.from(card.children).flatMap(node=>[node,...Array.from(node.children||[])]):[];
+      const name=focusedAction.source?'x-gallery__source':'x-gallery__picture';
+      const replacement=children.find(node=>String(node.className||'').split(/\s+/).includes(name)&&['A','BUTTON'].includes(node.tagName));
+      const target=replacement||(mode==='poster'?posterButton:gridButton);
+      if(!target.disabled)target.focus?.({preventScroll:true});
+      else {heading.tabIndex=-1;heading.focus?.({preventScroll:true});}
+    }
   }
 
   function showPoster(id){const found=posts.findIndex(post=>post.id===id);if(found>=0)index=found;mode='poster';render();}

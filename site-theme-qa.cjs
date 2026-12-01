@@ -51,11 +51,14 @@ function stylesForEntry(filename) {
   const colorProperty = /^(?:--|color(?:-scheme)?$|background(?:-|$)|border(?:-|$)|outline(?:-|$)|(?:box|text)-shadow$|opacity$|filter$|fill$|stroke$|accent-color$|caret-color$|scrollbar-color$)/;
   const colorParts = parts.filter(part => part.name !== '<inline>' || rulesFrom(part.css).some(rule => rule.declarations.some(declaration => colorProperty.test(declaration.property))));
   const links = parts.filter(part => part.name === 'site-theme.css');
-  if (links.length !== 1 || colorParts.at(-1)?.name !== 'site-theme.css') {
+  const themeIndex=colorParts.findIndex(part=>part.name==='site-theme.css'),tail=colorParts.slice(themeIndex+1);
+  const tableSkin=filename==='index.html'&&tail.length===1&&tail[0].name==='standings-ui.css';
+  if(tableSkin)for(const rule of rulesFrom(tail[0].css))for(const selector of rule.selectors)assert.ok(selector.startsWith('body #main-content #standings'),`The table presentation exception must stay scoped: ${selector}`);
+  if (links.length !== 1 || colorParts.at(-1)?.name !== 'site-theme.css'&&!tableSkin) {
     integrationProblems.push(`${filename}: site-theme.css must be the final color stylesheet/style block, exactly once`);
   }
   // --allow-unlinked is explicit pre-integration QA, never an integration approval.
-  return [...parts.filter(part => part.name !== 'site-theme.css').flatMap(part => rulesFrom(part.css)), ...themeRules];
+  return links.length?parts.flatMap(part=>part.name==='site-theme.css'?themeRules:rulesFrom(part.css)):[...parts.flatMap(part=>rulesFrom(part.css)),...themeRules];
 }
 const rules = stylesForEntry('index.html');
 const chronicleRules = stylesForEntry('cronica-carlinhos.html');
