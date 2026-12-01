@@ -14,7 +14,7 @@ dialog.news-reader[open]{max-height:calc(100vh - 24px);max-height:min(calc(100vh
 .news-reader-promise{font-size:1rem;line-height:1.5;color:#e4eadf}
 .news-reader-source{display:inline-flex;align-items:center;padding:11px 14px;background:#ffdf00;color:#111;border-radius:6px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .news-reader figure{margin:22px 0;min-width:0}
-.news-reader figure img{display:block;width:100%;height:auto;max-height:440px;object-fit:cover;border-radius:8px}
+.news-reader figure img{display:block;width:100%;height:auto;max-height:440px;object-fit:contain;border-radius:8px}
 .news-reader-body{max-width:760px;min-width:0;font-size:1.125rem}
 .news-reader-body p{margin:1em 0}
 .news-reader-kicker{color:#ffdf00;letter-spacing:.06em;font-size:.875rem;font-weight:bold}
