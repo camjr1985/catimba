@@ -53,6 +53,7 @@ function descendants(node){return [node,...node.children.filter(child=>child ins
   setRecordingMode(active){doc.body.classList.toggle('is-recording-mode',active);},
   renderRounds(){},renderGames(){},renderTitlePicks(){},renderBoardResults(){},renderSavedHistory(){},refreshOfficialResults(){},hasUnloadedSavedFixtures:()=>false,
   refreshStandings(){calls.refresh++;},ensureCalendar(){throw Error('Existing BR fixtures must not require a calendar');}});
+ Object.assign(context,await import('./standings-details.js'));
  const functions=[one('element'),between('renderStandings','refreshStandings'),between('navigateCentral','syncPredictionShortcuts'),between('syncPredictionShortcuts','hasUnloadedSavedFixtures'),between('changeCurrentSelection','syncSeasonLabels'),between('syncSeasonLabels','configureCompetitions'),between('configureCompetitions','applyRegionalTableFilter'),app.match(/^function applyRegionalTableFilter\([^\n]*[\s\S]*?\r?\n\}/m)[0]].join('\n');
  vm.runInContext((prefix+'\n'+functions).replace(/^export /gm,'')+'\nglobalThis.qa={fixtures,blankState,navigateCentral,syncPredictionShortcuts,renderStandings};',context);
  const qa=context.qa,state=JSON.parse(JSON.stringify(qa.blankState())),fixture=qa.fixtures.find(game=>game.round==='38'&&game.home==='Flamengo');

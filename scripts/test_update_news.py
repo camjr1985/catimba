@@ -199,7 +199,8 @@ class NewsTests(unittest.TestCase):
         items = [ge_item(number) for number in range(70)]
         for club_id in news.CLUB_IDS:
             for number in range(7):
-                items.append(news.item_from(f"Publicação verificada do clube {club_id} {number}",
+                club_name = news.CLUB_BY_ID[club_id]['name']
+                items.append(news.item_from(f"Publicação verificada do clube {club_name} {number}",
                     f"https://ge.globo.com/futebol/noticia/2026/11/30/{club_id}-{number}.ghtml",
                     "2026-11-30T10:00:00Z", GE, NOW, saved_clubs=[club_id]))
         selected = news.select_items(items)
@@ -219,7 +220,7 @@ class NewsTests(unittest.TestCase):
 
     def test_feed_membership_merges_with_story_path_and_survives_outage(self):
         url = "https://ge.globo.com/futebol/brasileirao-serie-a/noticia/2026/11/30/proximo-jogo.ghtml"
-        payload = rss([("Confronto vale vaga para o próximo torneio", url, "2026-11-30T10:00:00Z")])
+        payload = rss([("Flamengo x Santos: confronto vale vaga para o próximo torneio", url, "2026-11-30T10:00:00Z")])
         feeds = [source for source in news.CLUB_FEEDS if source["clubId"] in {"flamengo", "santos"}]
         def fetcher(source):
             return payload if source.get("clubId") else rss([]) if source["id"] == "ge" else b"[]"
@@ -240,7 +241,57 @@ class NewsTests(unittest.TestCase):
         self.assertEqual(item["clubIds"], [])
         safe = news.item_from(item["title"], item["url"], item["publishedAt"], GE, NOW,
                              saved_clubs=["flamengo", "invalid", {}, "santos"])
-        self.assertEqual(safe["clubIds"], ["flamengo", "santos"])
+        self.assertEqual(safe["clubIds"], ["santos"], 'A saved tag absent from the headline cannot add Flamengo')
+
+    def test_broad_league_tags_and_ex_club_stories_do_not_leak_into_club_filters(self):
+        broad = news.item_from('Classificação do segundo turno: Cruzeiro seguido de Flamengo e Santos',
+            'https://ge.globo.com/gato-mestre/noticia/2026/11/30/classificacao.ghtml', '2026-11-30T10:00:00Z', GE, NOW,
+            saved_clubs=list(news.CLUB_PATHS)[:20])
+        self.assertEqual(broad['clubIds'], [])
+        flamengo = next(source for source in news.CLUB_FEEDS if source['clubId'] == 'flamengo')
+        former = news.item_from('João Gomes, ex-Flamengo, marca na Premier League',
+            'https://ge.globo.com/futebol/futebol-internacional/noticia/2026/11/30/jogo.ghtml', '2026-11-30T10:00:00Z', flamengo, NOW,
+            saved_clubs=['flamengo'])
+        self.assertEqual(former['clubIds'], [])
+        santos = news.item_from('Santos prepara seu próximo jogo',
+            'https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/11/30/jogo.ghtml', '2026-11-30T10:00:00Z', GE, NOW,
+            saved_clubs=['santos', 'flamengo'])
+        self.assertEqual(santos['clubIds'], ['santos'])
+
+    def test_cross_feed_union_is_revalidated_and_general_story_stays_available(self):
+        broad_url = 'https://ge.globo.com/gato-mestre/noticia/2026/11/30/returno.ghtml'
+        story = news.item_from('Cruzeiro, Flamengo e Santos lideram o returno', broad_url, '2026-11-30T10:00:00Z', GE, NOW)
+        selected = news.select_items([{**story, 'clubIds':[club]} for club in ['cruzeiro', 'flamengo', 'santos']])
+        self.assertEqual(len(selected), 1)
+        self.assertEqual(selected[0]['clubIds'], [])
+
+    def test_world_clubs_use_strong_scope_and_stay_in_general_regional_allocation(self):
+        self.assertGreater(len(news.WORLD_CLUB_CATALOG), 100)
+        item = news.item_from('Manchester City enfrenta o Real Madrid',
+            'https://ge.globo.com/futebol/futebol-internacional/noticia/2026/11/30/jogo.ghtml', '2026-11-30T10:00:00Z', GE, NOW)
+        self.assertEqual(set(item['clubIds']), {'world-espn-382', 'world-espn-86'})
+        selected = news.select_items([item])
+        self.assertEqual(len(selected), 1)
+        self.assertEqual(selected[0]['clubIds'], item['clubIds'], 'World tags cannot remove a story from general quota')
+        juventus = news.CLUB_BY_ID['ge-301']
+        brazil = news.item_from('Juventus confirma treinamento', juventus['newsUrl'] + 'noticia/2026/11/30/jogo.ghtml', '2026-11-30T10:00:00Z', GE, NOW, saved_clubs=['world-espn-111'])
+        self.assertEqual(brazil['clubIds'], ['ge-301'])
+
+    def test_world_tags_reject_ex_club_conflicting_qualifier_and_short_alias(self):
+        url = 'https://ge.globo.com/futebol/futebol-internacional/noticia/2026/11/30/jogo.ghtml'
+        for title in ['Ex-Real Madrid, atacante marca no exterior', 'Barcelona de Guayaquil confirma contratação', 'City enfrenta United', 'Everton Ribeiro fala sobre a rodada']:
+            item = news.item_from(title, url, '2026-11-30T10:00:00Z', GE, NOW)
+            self.assertEqual(item['clubIds'], [], title)
+        player = news.item_from('Enner Valencia marca, e Boca Juniors vence', url, '2026-11-30T10:00:00Z', GE, NOW)
+        self.assertEqual(player['clubIds'], ['world-espn-5'])
+
+    def test_only_verified_uppercase_psg_alias_is_an_exception(self):
+        url = 'https://ge.globo.com/futebol/futebol-internacional/noticia/2026/11/30/jogo.ghtml'
+        item = news.item_from('PSG anuncia os relacionados', url, '2026-11-30T10:00:00Z', GE, NOW)
+        self.assertEqual(item['clubIds'], ['world-espn-160'])
+        for title in ['psg anuncia os relacionados', 'Ex-PSG, atacante marca no exterior', 'PSG-SP confirma treinamento']:
+            item = news.item_from(title, url, '2026-11-30T10:00:00Z', GE, NOW)
+            self.assertEqual(item['clubIds'], [], title)
 
     def test_editorial_football_feeds_keep_the_reviewed_publisher_and_schema(self):
         feeds = {source["feed"] for source in news.EDITORIAL_FEEDS}

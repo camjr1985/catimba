@@ -12,6 +12,7 @@ from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
+import unicodedata
 from urllib.error import HTTPError
 from urllib.parse import urlsplit, urlunsplit
 from urllib.request import Request, urlopen
@@ -67,7 +68,90 @@ def load_club_catalog(path=None):
 
 
 CLUB_CATALOG = load_club_catalog()
+def load_world_catalog(path=None):
+    path = path or Path(__file__).resolve().parents[1] / 'world-clubs-data.json'
+    if not path.exists():
+        return []
+    payload = json.loads(path.read_text(encoding='utf-8'))
+    rows = payload.get('clubs') if isinstance(payload, dict) and payload.get('version') == 1 else None
+    if not isinstance(rows, list) or len(rows) > 300:
+        raise ValueError('invalid international club catalogue')
+    ids = set()
+    for row in rows:
+        if not isinstance(row, dict) or not re.fullmatch(r'world-espn-\d{1,20}', str(row.get('id', ''))) or row['id'] != 'world-espn-' + str(row.get('espnId', '')) or row['id'] in ids:
+            raise ValueError('invalid international club identity')
+        ids.add(row['id'])
+    return rows
+
+
+WORLD_CLUB_CATALOG = load_world_catalog()
+WORLD_BY_ID = {row['id']: row for row in WORLD_CLUB_CATALOG}
+CLUB_BY_ID = {row['id']: row for row in [*CLUB_CATALOG, *WORLD_CLUB_CATALOG]}
+
+
+def club_words(value):
+    folded = ''.join(char for char in unicodedata.normalize('NFD', str(value or '')) if not unicodedata.combining(char))
+    return ' '.join(re.sub(r'[^a-z0-9]+', ' ', folded.lower()).split())
+
+
+_alias_owners = {}
+for _club in CLUB_CATALOG:
+    for _name in [_club.get('name'), _club.get('officialName'), _club.get('fullName'), *(_club.get('aliases') or [])]:
+        _alias = club_words(_name)
+        if _alias:
+            _alias_owners.setdefault(_alias, set()).add(_club['id'])
+_club_aliases = {club['id']: sorted({alias for name in [club.get('name'), club.get('officialName'), club.get('fullName'), *(club.get('aliases') or [])]
+                                    if (alias := club_words(name)) and (alias == club_words(club.get('name')) or len(_alias_owners[alias]) == 1)}, key=len, reverse=True)
+                 for club in CLUB_CATALOG}
+
+
+def direct_club_mention(title, club_id, aliases=None):
+    current = club_words(title)
+    aliases = _club_aliases.get(club_id, []) if aliases is None else aliases
+    for alias in aliases:
+        current = re.sub(r'\bex(?: (?:jogador|jogadora|atacante|meia|volante|goleiro|goleira|zagueiro|lateral|tecnico|treinador))?(?: (?:do|da|de))? ' + re.escape(alias) + r'\b', ' ', current)
+    return any(' ' + alias + ' ' in ' ' + current + ' ' for alias in aliases)
+
+
 CLUB_IDS = tuple(dict.fromkeys([*CLUB_PATHS, *(row["id"] for row in CLUB_CATALOG)]))
+KNOWN_CLUB_IDS = set(CLUB_IDS) | set(WORLD_BY_ID)
+_world_name_owners = {}
+for _club in WORLD_CLUB_CATALOG:
+    for _name in [_club.get('name'), _club.get('officialName')]:
+        if _alias := club_words(_name):
+            _world_name_owners.setdefault(_alias, set()).add(_club['id'])
+_world_canonical = {club['id']: sorted({alias for name in [club.get('name'), club.get('officialName')]
+                                      if (alias := club_words(name)) and (' ' in alias or len(alias) >= 6) and len(_world_name_owners[alias]) == 1}, key=len, reverse=True)
+                    for club in WORLD_CLUB_CATALOG}
+_psg_owners = [club for club in WORLD_CLUB_CATALOG if 'PSG' in (club.get('aliases') or [])]
+if len(_psg_owners) == 1 and 'psg' not in _alias_owners and club_words(_psg_owners[0].get('name')) == 'paris saint germain':
+    _world_canonical[_psg_owners[0]['id']].append('psg')
+
+
+def strong_world_path(url):
+    parsed = urlsplit(url)
+    return parsed.hostname == 'ge.globo.com' and bool(re.match(r'^/futebol/(?:futebol-internacional|liga-dos-campeoes|liga-europa|libertadores|sul-americana|mundial-de-clubes)(?:/|$)', parsed.path))
+
+
+def world_club_mention(title, club_id):
+    current = club_words(title)
+    aliases = [alias for alias in _world_canonical.get(club_id, []) if alias != 'psg' or re.search(r'\bPSG\b', str(title or ''))]
+    if not any(' ' + alias + ' ' in ' ' + current + ' ' for alias in aliases):
+        return False
+    if 'barcelona' in aliases and re.search(r'\bbarcelona (?:sc|de guayaquil|de ilheus|ro|sp)\b', current):
+        return False
+    if 'juventus' in aliases and re.search(r'\bjuventus (?:sp|sc|da mooca|de sao paulo|de jaragua|do jaragua)\b', current):
+        return False
+    if 'psg' in aliases and re.search(r'\bpsg (?:sp|rj|sc|academy|de|da|do|del)\b', current):
+        return False
+    allowed = {'o','a','os','as','clube','time','equipe','contra','do','da','no','na','pelo','pela','ao','entre','e','x','versus','apos','sem','com','fc','cf','sc','afc','ac'}
+    subject = ''.join(char for char in unicodedata.normalize('NFD', str(title or '')) if not unicodedata.combining(char))
+    for alias in (name for name in aliases if ' ' not in name):
+        subject = re.sub(r'\b([a-z]+)\s+(' + re.escape(alias) + r')\b', lambda match: match[1] if match[1][:1].isupper() and club_words(match[1]) not in allowed else match[0], subject, flags=re.I)
+        subject = re.sub(r'\b(' + re.escape(alias) + r')\s+([a-z]+)\b', lambda match: match[2] if match[2][:1].isupper() and club_words(match[2]) not in allowed else match[0], subject, flags=re.I)
+    return direct_club_mention(subject, club_id, aliases)
+
+
 _catalog_feeds = {}
 for _row in CLUB_CATALOG:
     _feed = _row.get("newsFeed") or _row.get("feedUrl")
@@ -228,16 +312,36 @@ def wordpress_image(post, source):
     return None, None
 
 
-def club_ids(url, source, saved=None):
-    """Membership is attributed by publisher feed/path, never a name substring."""
+def club_ids(url, source, saved=None, *, title=''):
+    """Club feeds discover stories; only the club path or supported tags attribute them."""
     path_matches = {club_id for club_id, path in CLUB_PATHS.items() if urlsplit(url).path.startswith("/" + path)}
     ids = path_matches if len(path_matches) == 1 else set()
     if source["id"] == "palmeiras":
         ids.add("palmeiras")
-    if source.get("clubId") in CLUB_IDS:
-        ids.add(source["clubId"])
-    if isinstance(saved, list):
-        ids.update(club_id for club_id in saved if isinstance(club_id, str) and club_id in CLUB_IDS)
+    candidates = {club_id for club_id in saved if isinstance(club_id, str) and club_id in KNOWN_CLUB_IDS} if isinstance(saved, list) else set()
+    if source.get('clubId') in CLUB_IDS:
+        candidates.add(source['clubId'])
+    if len(candidates) > 2:
+        return sorted(ids)
+    primary = bool(ids)
+    def base(name):
+        return re.sub(r' (?:ac|al|am|ap|ba|ce|df|es|go|ma|mg|ms|mt|pa|pb|pe|pi|pr|rj|rn|ro|rr|rs|sc|se|sp|to)$', '', club_words(name))
+    for club_id in candidates:
+        club = CLUB_BY_ID.get(club_id, {})
+        if club_id in WORLD_BY_ID:
+            if not primary and strong_world_path(url) and world_club_mention(title, club_id):
+                ids.add(club_id)
+            continue
+        homonym = any(primary.get('uf') != club.get('uf') and base(primary.get('name')) == base(club.get('name'))
+                      for primary_id in ids if (primary := CLUB_BY_ID.get(primary_id)))
+        if homonym and (' ' + base(club.get('name')) + ' ' + str(club.get('uf', '')).lower() + ' ') not in ' ' + club_words(title) + ' ':
+            continue
+        if direct_club_mention(title, club_id):
+            ids.add(club_id)
+    if not primary and strong_world_path(url):
+        world_matches = {club['id'] for club in WORLD_CLUB_CATALOG if world_club_mention(title, club['id'])}
+        if len(world_matches) <= 2 and len(ids | world_matches) <= 2:
+            ids.update(world_matches)
     return sorted(ids)
 
 
@@ -254,7 +358,7 @@ def item_from(title, url, published_at, source, now, *, image=None, credit=None,
             "title": title, "url": url, "sourceId": source["id"], "sourceName": source["name"],
             "publishedAt": iso(date), "topic": topic, "region": region,
             "imageUrl": image, "imageCredit": image_credit(credit) if image else None,
-            "clubIds": club_ids(url, source, saved_clubs),
+            "clubIds": club_ids(url, source, saved_clubs, title=title),
             "sourceBrief": source_brief(brief), "author": image_credit(author)}
 
 
@@ -346,7 +450,8 @@ def select_items(items):
     unique = {}
     for item in items:
         prior = unique.get(item["id"])
-        unique[item["id"]] = {**item, "clubIds": sorted(set(item.get("clubIds", [])) | set(prior.get("clubIds", []) if prior else []))}
+        tags = sorted(set(item.get("clubIds", [])) | set(prior.get("clubIds", []) if prior else []))
+        unique[item["id"]] = {**item, "clubIds": club_ids(item['url'], SOURCE_BY_ID[item['sourceId']], tags, title=item['title'])}
     ordered = sorted(unique.values(), key=lambda item: (item["publishedAt"], item["id"]), reverse=True)
     selected, selected_ids = [], set()
     # Reserve three stories for every covered club before assigning spare slots.
@@ -357,7 +462,9 @@ def select_items(items):
             if item["id"] not in selected_ids:
                 selected.append(item)
                 selected_ids.add(item["id"])
-    general = [item for item in ordered if not item.get("clubIds")]
+    # International club stories share the general regional allocation. They
+    # must not disappear merely because a precise world-club ID was added.
+    general = [item for item in ordered if not any(club_id in CLUB_IDS for club_id in item.get("clubIds", []))]
     # Apply quotas without making sparse regions reduce the general selection.
     general_selected = []
     for region, limit, football_minimum in GENERAL_REGION_QUOTAS:
@@ -436,7 +543,8 @@ def collect(previous=None, fetcher=fetch_source, now=None, *, club_feeds=(), edi
         for item in fresh:
             old = merged.get(item["url"])
             if old:
-                item["clubIds"] = sorted(set(item["clubIds"]) | set(old.get("clubIds", [])))
+                tags = sorted(set(item["clubIds"]) | set(old.get("clubIds", [])))
+                item["clubIds"] = club_ids(item['url'], SOURCE_BY_ID[item['sourceId']], tags, title=item['title'])
                 if old.get("imageUrl"):
                     if not item["imageUrl"]:
                         item["imageUrl"], item["imageCredit"] = old["imageUrl"], old.get("imageCredit")

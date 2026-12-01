@@ -1,4 +1,4 @@
-import {getNewsClub} from './news-clubs.js?v=20261130-todas-series';
+import {getNewsClub} from './news-clubs.js?v=20261201-precisao-1';
 import {safeStorage,requestJSON,copyText} from './news-platform.js?v=20261130-cux';
 import {newsHref} from './news-routing.js?v=20261130-cux';
 

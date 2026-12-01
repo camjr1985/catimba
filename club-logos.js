@@ -1,8 +1,8 @@
-import {NEWS_CLUBS,getNewsClub,findNewsClub} from './news-clubs.js?v=20261130-todas-series';
+import {NEWS_CLUBS,WORLD_NEWS_CLUBS,getNewsClub,findNewsClub} from './news-clubs.js?v=20261201-precisao-1';
 import {CLUB_LOGO_DATA,CLUB_LOGO_COVERAGE} from './club-logo-data.js?v=20261130-escudos';
 
 export {CLUB_LOGO_COVERAGE};
-const known=new Map(NEWS_CLUBS.map(club=>[club.id,club]));
+const known=new Map([...NEWS_CLUBS,...WORLD_NEWS_CLUBS].map(club=>[club.id,club]));
 function resolveClub(value){
   if(typeof value==='string')return getNewsClub(value)||findNewsClub(value);
   if(!value||typeof value!=='object')return null;
@@ -11,7 +11,9 @@ function resolveClub(value){
 /** Only publisher-linked, reviewed sources enter the fallback chain. */
 export function getClubLogoSources(value){
   const club=resolveClub(value);
-  return club&&Object.hasOwn(CLUB_LOGO_DATA,club.id)?[...CLUB_LOGO_DATA[club.id].urls]:[];
+  if(club&&Object.hasOwn(CLUB_LOGO_DATA,club.id))return [...CLUB_LOGO_DATA[club.id].urls];
+  if(club?.id.startsWith('world-espn-'))try{const url=new URL(club.logoUrl);if(url.protocol==='https:'&&url.hostname==='a.espncdn.com'&&!url.username&&!url.password&&!url.port&&!url.search&&!url.hash&&new RegExp(`^/i/teamlogos/soccer/(?:500|500-dark)/${club.espnId}\\.png$`).test(url.pathname))return[url.href];}catch{}
+  return [];
 }
 function initials(name){
   const words=String(name||'Clube').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().match(/[A-Z0-9]+/g)||['CL'];

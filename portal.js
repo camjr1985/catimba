@@ -14,7 +14,7 @@ function showArea(section,{openClubPicker=false}={}){
   const picker=doc.getElementById('club-selection');if(openClubPicker&&section==='tables'&&pendingClub)picker.open=true;
 }
 async function ensureSports(){
-  if(!sportsPromise)sportsPromise=import('./app.js?v=20261130-clubes-1').then(module=>{
+  if(!sportsPromise)sportsPromise=import('./app.js?v=20261201-tabelas-1').then(module=>{
     sports=module;
     module.setSelectedClubContext(pendingClub);
     return module;
