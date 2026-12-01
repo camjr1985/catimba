@@ -2,8 +2,8 @@ name: Palpites compartilhados · interface isolada
 
 on:
   push:
-    branches: [codex/shared-picks-ui-qa-20261201]
-    paths: [qa/shared-picks-development/**, .github/workflows/shared-picks-ui-qa.yml]
+    branches: ['codex/shared-picks-ui-qa-20261201']
+    paths: ['qa/shared-picks-development/**', '.github/workflows/shared-picks-ui-qa.yml']
   workflow_dispatch:
 
 permissions:
@@ -22,8 +22,6 @@ jobs:
       CUX_ARTIFACTS_DIR: ${{ github.workspace }}/shared-ui-artifacts
       CUX_SOURCE_REF: ${{ github.sha }}
       CATIMBA_SOURCE_DIR: ${{ github.workspace }}
-      NODE_PATH: ${{ runner.temp }}/catimba-shared-ui-tools/node_modules
-      PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/catimba-shared-ui-browsers
     steps:
       - uses: actions/checkout@v7
         with:
@@ -36,6 +34,8 @@ jobs:
           node -e 'if(process.platform!=="linux"||process.env.GITHUB_ACTIONS!=="true"||process.env.RUNNER_OS!=="Linux")throw Error("Only isolated Linux Actions is authorized");require("node:fs").mkdirSync(process.env.CUX_ARTIFACTS_DIR,{recursive:true});'
           git rev-parse HEAD > "$CUX_ARTIFACTS_DIR/source-ref.txt"
           find qa/shared-picks-development/core qa/shared-picks-development/ui -type f -print0 | sort -z | xargs -0 sha256sum > "$CUX_ARTIFACTS_DIR/source-sha256.txt"
+          echo "NODE_PATH=$RUNNER_TEMP/catimba-shared-ui-tools/node_modules" >> "$GITHUB_ENV"
+          echo "PLAYWRIGHT_BROWSERS_PATH=$RUNNER_TEMP/catimba-shared-ui-browsers" >> "$GITHUB_ENV"
       - name: Executar contratos sem serviço real
         run: |
           set -o pipefail
