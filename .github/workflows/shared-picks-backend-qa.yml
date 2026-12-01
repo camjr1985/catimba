@@ -1,0 +1,77 @@
+name: Palpites compartilhados · backend isolado
+
+on:
+  push:
+    branches: [codex/shared-picks-qa-20261201]
+    paths:
+      - qa/shared-picks-development/**
+      - .github/workflows/shared-picks-backend-qa.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: catimba-shared-picks-isolated-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  emulator:
+    name: Firestore Rules e adapter · projeto demo
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CI: 'true'
+      FIREBASE_CLI_DISABLE_UPDATE_CHECK: 'true'
+      SHARED_PICKS_DEMO_PROJECT: demo-catimba-shared-picks
+    defaults:
+      run:
+        shell: bash
+        working-directory: qa/shared-picks-development/firebase
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24.22.3'
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Confirmar runner e registrar fonte
+        run: |
+          node -e 'if(process.platform!=="linux"||process.env.GITHUB_ACTIONS!=="true"||process.env.RUNNER_OS!=="Linux")throw Error("Only isolated Linux Actions is authorized");if(process.env.SHARED_PICKS_DEMO_PROJECT!=="demo-catimba-shared-picks")throw Error("Only demo project is authorized");console.log(JSON.stringify({source:process.env.GITHUB_SHA,runner:process.env.RUNNER_OS,node:process.version,project:process.env.SHARED_PICKS_DEMO_PROJECT}));'
+          git rev-parse HEAD > source-ref.txt
+          sha256sum firebase-adapter.js firestore.rules firestore-rules.emulator.test.cjs package.json > source-sha256.txt
+          java -version
+      - name: Instalar dependências fixas somente no runner
+        run: |
+          npm install --ignore-scripts --no-audit --no-fund
+          npm install --prefix "$RUNNER_TEMP/catimba-firebase-cli" --ignore-scripts --no-audit --no-fund firebase-tools@15.37.0
+          npm ls --depth=0 > installed-versions.txt
+          "$RUNNER_TEMP/catimba-firebase-cli/node_modules/.bin/firebase" --version >> installed-versions.txt
+      - name: Exercitar adapter e núcleo sem serviço real
+        run: |
+          node firebase-adapter-qa.cjs 2>&1 | tee adapter-results.log
+          node ../core/shared-picks-core-qa.cjs 2>&1 | tee core-results.log
+      - name: Executar regras no emulador descartável
+        run: |
+          env -u FIREBASE_TOKEN -u GOOGLE_APPLICATION_CREDENTIALS "$RUNNER_TEMP/catimba-firebase-cli/node_modules/.bin/firebase" --non-interactive emulators:exec --project "$SHARED_PICKS_DEMO_PROJECT" --only firestore --config firebase.json "node --test --test-reporter=tap firestore-rules.emulator.test.cjs" 2>&1 | tee rules-results.log
+      - name: Confirmar fontes intactas
+        if: always()
+        run: git diff --exit-code -- . ../core
+      - name: Publicar evidências sem credenciais
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: shared-picks-backend-${{ github.sha }}-${{ github.run_id }}
+          path: |
+            qa/shared-picks-development/firebase/source-ref.txt
+            qa/shared-picks-development/firebase/source-sha256.txt
+            qa/shared-picks-development/firebase/installed-versions.txt
+            qa/shared-picks-development/firebase/package-lock.json
+            qa/shared-picks-development/firebase/*results.log
+            qa/shared-picks-development/firebase/*debug.log
+          if-no-files-found: error
+          retention-days: 14

@@ -1,0 +1,112 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function knownParticipant(id) {
+      return id in ['carlinhos', 'tiba'];
+    }
+    function roomPublished(roomId) {
+      return get(/databases/$(database)/documents/rooms/$(roomId)).data.published == true;
+    }
+    function roomWritable(roomId) {
+      let room = get(/databases/$(database)/documents/rooms/$(roomId)).data;
+      return room.published == true && room.enabled == true && room.schemaVersion == 1;
+    }
+    function ownsParticipant(participantId) {
+      let member = get(/databases/$(database)/documents/privateMembers/$(request.auth.uid)).data;
+      return request.auth != null
+        && member.active == true && member.participantId == participantId;
+    }
+    function validScore(home, away) {
+      return (home == null && away == null)
+        || (home is int && away is int && home >= 0 && home <= 99 && away >= 0 && away <= 99);
+    }
+    function validRecord() {
+      let data = request.resource.data;
+      return data.keys().hasAll(['home', 'away', 'revision', 'mutationId', 'updatedAt'])
+        && data.keys().hasOnly(['home', 'away', 'revision', 'mutationId', 'updatedAt'])
+        && validScore(data.home, data.away)
+        && data.revision is int && data.revision >= 1 && data.revision <= 9007199254740990
+        && data.mutationId is string && data.mutationId.matches('^[a-zA-Z0-9][a-zA-Z0-9_-]{7,127}$')
+        && data.updatedAt is timestamp && data.updatedAt == request.time;
+    }
+    function canWrite(roomId, participantId, matchId) {
+      return knownParticipant(participantId) && ownsParticipant(participantId)
+        && roomWritable(roomId)
+        && exists(/databases/$(database)/documents/rooms/$(roomId)/fixtures/$(matchId))
+        && matchingReceipt(roomId, participantId, matchId)
+        && validRecord();
+    }
+    function matchingReceipt(roomId, participantId, matchId) {
+      let receipt = getAfter(/databases/$(database)/documents/rooms/$(roomId)/mutationReceipts/$(request.auth.uid)/operations/$(request.resource.data.mutationId)).data;
+      return receipt.participantId == participantId && receipt.createdAt == request.time
+        && matchId in receipt.recordIds;
+    }
+    function validReceiptPatch(patch, recordId, roomId, participantId, mutationId) {
+      let row = getAfter(/databases/$(database)/documents/rooms/$(roomId)/predictions/$(participantId)/matches/$(recordId)).data;
+      return patch is map
+        && patch.keys().hasAll(['matchId', 'home', 'away', 'expectedRevision'])
+        && patch.keys().hasOnly(['matchId', 'home', 'away', 'expectedRevision'])
+        && patch.matchId == recordId
+        && validScore(patch.home, patch.away)
+        && patch.expectedRevision is int && patch.expectedRevision >= 0 && patch.expectedRevision < 9007199254740990
+        && row.home == patch.home && row.away == patch.away
+        && row.revision == patch.expectedRevision + 1
+        && row.mutationId == mutationId && row.updatedAt == request.time;
+    }
+    function receiptSlot(data, index, roomId, mutationId) {
+      return index >= data.patches.size()
+        || validReceiptPatch(data.patches[index], data.recordIds[index], roomId, data.participantId, mutationId);
+    }
+    function validReceipt(roomId, mutationId) {
+      let data = request.resource.data;
+      return data.keys().hasAll(['participantId', 'recordIds', 'patches', 'createdAt'])
+        && data.keys().hasOnly(['participantId', 'recordIds', 'patches', 'createdAt'])
+        && knownParticipant(data.participantId)
+        && mutationId.matches('^[a-zA-Z0-9][a-zA-Z0-9_-]{7,127}$')
+        && data.recordIds is list && data.patches is list
+        && data.patches.size() >= 1 && data.patches.size() <= 8
+        && data.recordIds.size() == data.patches.size()
+        && data.recordIds.toSet().size() == data.recordIds.size()
+        && data.createdAt is timestamp && data.createdAt == request.time
+        && receiptSlot(data, 0, roomId, mutationId) && receiptSlot(data, 1, roomId, mutationId)
+        && receiptSlot(data, 2, roomId, mutationId) && receiptSlot(data, 3, roomId, mutationId)
+        && receiptSlot(data, 4, roomId, mutationId) && receiptSlot(data, 5, roomId, mutationId)
+        && receiptSlot(data, 6, roomId, mutationId) && receiptSlot(data, 7, roomId, mutationId);
+    }
+
+    // Private ownership configuration is administrator-only. No owner UID is public.
+    match /privateConfiguration/{document=**} {
+      allow read, write: if false;
+    }
+    match /privateMembers/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow list, create, update, delete: if false;
+    }
+    match /rooms/{roomId} {
+      allow get: if resource.data.published == true;
+      allow list, create, update, delete: if false;
+      match /fixtures/{matchId} {
+        allow get, list: if roomPublished(roomId);
+        allow create, update, delete: if false;
+      }
+      match /mutationReceipts/{uid}/operations/{mutationId} {
+        allow get: if request.auth != null && request.auth.uid == uid;
+        allow list, update, delete: if false;
+        allow create: if request.auth != null && request.auth.uid == uid
+          && ownsParticipant(request.resource.data.participantId) && roomWritable(roomId)
+          && validReceipt(roomId, mutationId);
+      }
+      match /predictions/{participantId}/matches/{matchId} {
+        allow get, list: if knownParticipant(participantId) && roomPublished(roomId);
+        allow create: if canWrite(roomId, participantId, matchId) && request.resource.data.revision == 1;
+        allow update: if canWrite(roomId, participantId, matchId)
+          && resource.data.revision is int
+          && request.resource.data.revision == resource.data.revision + 1;
+        allow delete: if false;
+      }
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
