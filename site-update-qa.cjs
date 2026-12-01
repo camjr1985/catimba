@@ -4,7 +4,9 @@ const fs=require('node:fs');
 const release=JSON.parse(fs.readFileSync('site-version.json','utf8')),entry=fs.readFileSync('index.html','utf8');
 assert.match(release.version,/^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/);
 assert.ok(entry.includes(`name="catimba:version" content="${release.version}"`),'HTML and manifest must declare the same release');
-for(const file of ['portal.js','news.js','site-update.js','news-reader.css','portal.css','site-update.css','site-theme.css'])assert.ok(entry.includes(`${file}?v=${release.version}`),`Entry asset ${file} needs the current release URL`);
+if(release.cssVersion!==undefined)assert.match(release.cssVersion,/^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/);
+if(release.appVersion!==undefined)assert.match(release.appVersion,/^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/);
+for(const file of ['portal.js','news.js','site-update.js','news-reader.css','portal.css','site-update.css','site-theme.css']){const expected=['portal.css','site-theme.css'].includes(file)?release.cssVersion||release.version:release.appVersion||release.version;assert.ok(entry.includes(`${file}?v=${expected}`),`Entry asset ${file} needs its current module or CSS release URL`);}
 const flush=async()=>{for(let turn=0;turn<8;turn++)await Promise.resolve();};
 class Events{
  constructor(){this.listeners=new Map();}
@@ -54,6 +56,7 @@ function fixture({version='20261130-leitura-1',href='https://camjr1985.github.io
   api.destroy();assert.equal(api.notice,null);assert.equal(env.intervals.size,0);assert.equal(env.timeouts.size,0);assert.equal(env.view.listenerCount(),0);assert.equal(env.doc.listenerCount(),0);const requests=env.requests.length;env.advance(60000);await api.check();assert.equal(env.requests.length,requests);assert.equal(env.editor.value,'Palpite e texto ainda em edição');
   console.log('OK version checks are throttled/visible-only; notice is passive; explicit update preserves article, filters and hash; defer and cleanup stay local.');
 
+  if(release.appVersion&&release.appVersion!==release.version){const css=fixture({version:release.appVersion});css.payload(release);const cssApi=mount(css);await cssApi.check();assert.equal(cssApi.notice.dataset.version,release.version);assert.equal(css.navigations.length,0);assert.equal(css.doc.activeElement,css.editor);cssApi.notice.children.find(node=>node.textContent==='Atualizar agora').dispatch('click');assert.equal(new URL(css.navigations[0]).searchParams.get('versao'),release.version);assert.equal(css.editor.value,'Palpite e texto ainda em edição');cssApi.destroy();const current=fixture({version:release.version});current.payload(release);const currentApi=mount(current);await currentApi.check();assert.equal(currentApi.notice,null);currentApi.destroy();console.log('OK CSS-only release notifies the old tab, keeps module URLs stable and does not reload or repeat the notice in a current tab.');}
   for(const payload of [{version:'<script>'},{version:'other/version'},{version:''},{version:'next\n'},{version:'x'.repeat(81)},[],null,{version:42}]){
    const bad=fixture();bad.payload(payload);const inactive=mount(bad);await inactive.check();assert.equal(inactive.notice,null);assert.equal(bad.navigations.length,0);inactive.destroy();
   }

@@ -166,6 +166,22 @@ regularCases.push({ label: 'page reader quiet source', node: attributionLink, pa
 const updateNotice = add('update notice', child(groups.news.body, 'aside', 'site-update-notice'));
 add('update notice primary action', child(updateNotice, 'button'), '--catimba-action', '--catimba-action-text');
 add('update notice dismiss', child(updateNotice, 'button', '', {}, ['last-child']), '--catimba-surface', '--catimba-text');
+// Published Central uses a BUTTON with this link-like class; index also has an anchor.
+const historyNavigation=child(groups.picks.main,'section','central-navigation');
+const historyShortcuts=child(child(historyNavigation,'div','central-predictions'),'div','prediction-shortcuts');
+child(historyShortcuts,'button');
+const historyButton=add('published history button',child(historyNavigation,'button','prediction-history-link'),'--catimba-action','--catimba-action-text');
+add('published history button hover',child(historyNavigation,'button','prediction-history-link',{},['hover']),'--catimba-action-hover','--catimba-action-text');
+const historyFocus=add('published history button focus',child(historyNavigation,'button','prediction-history-link',{},['focus-visible']),'--catimba-action','--catimba-action-text');
+regularCases.push({label:'history anchor stays a text link',node:child(historyNavigation,'a','prediction-history-link'),parentSurface:historyNavigation,color:'--catimba-text',transparent:true});
+const historyFilters=child(child(historyNavigation,'div','central-navigation__filters'),'div','filters');
+const historySelect=child(child(historyFilters,'label'),'select','',{id:'competition-area'});
+const games=child(groups.picks.main,'section','',{id:'games'}),game=child(games,'article');
+const gameTitle=child(game,'h3');
+const guestForm=child(child(groups.picks.main,'section','',{id:'ranking-section'}),'form','inline-form',{id:'guest-form'}),guestInput=child(guestForm,'input','',{id:'guest-name'}),guestButton=child(guestForm,'button','',{type:'submit'});
+const scoreRow=child(game,'div','score-row');
+child(scoreRow,'span');const scoreInputs=child(scoreRow,'span','score-inputs'),scoreTeam=child(scoreInputs,'label','score-team'),scoreField=child(scoreTeam,'input','catimba-score-input'),scoreVersus=child(scoreInputs,'span');
+const officialSource=child(child(game,'p','official-result',{'data-official-match':'brasileirao:2026:cbf:371'}),'a');
 const brand = add('channel inverse', child(groups.news.main, 'a', 'brand-channel'), '--catimba-inverse', '--catimba-inverse-text');
 regularCases.push({ label: 'channel title', node: child(brand, 'strong'), parentSurface: brand, color: '--catimba-inverse-text' });
 const focus = child(groups.tv.main, 'button', '', {}, ['focus-visible']);
@@ -188,7 +204,7 @@ function luminance(value) { return hex(value).map(v => v <= .04045 ? v / 12.92 :
 function contrast(a, b) { const x = luminance(a), y = luminance(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); }
 const alternate = `:root{--catimba-background:#edf0f3;--catimba-surface:#fbfdff;--catimba-surface-alt:#e8edf2;--catimba-text:#18202a;--catimba-muted:#485664;--catimba-border:#7b8795;--catimba-action:#203044;--catimba-action-text:#fff;--catimba-action-hover:#34455d;--catimba-selected:#2c3d53;--catimba-selected-text:#fff;--catimba-selected-muted:#e4edf7;--catimba-disabled:#dde4eb;--catimba-disabled-text:#485664;--catimba-inverse:#1a293b;--catimba-inverse-text:#fff;--catimba-inverse-muted:#e0e7ef;--catimba-focus:#624d00;--catimba-accent:#f7cf35;--catimba-accent-text:#18202a;--catimba-success:#174c30;--catimba-success-surface:#edf7ef;--catimba-warning:#584100;--catimba-warning-surface:#fff2bf;--catimba-error:#862133;--catimba-error-surface:#ffedf1;--catimba-zone-libertadores:#216343;--catimba-zone-libertadores-surface:#e6f4eb;--catimba-zone-sulamericana:#24568e;--catimba-zone-sulamericana-surface:#e8f1fb;--catimba-zone-pending:#67438e;--catimba-zone-pending-surface:#f4eef9;--catimba-zone-relegation:#a32b45;--catimba-zone-relegation-surface:#fdebf0;--catimba-select-indicator:url("fixture-chevron.svg")}`;
 let checks = 0;
-for (const [palette, tail] of [['default', []], ['alternate', rulesFrom(alternate)]]) for (const width of [240, 390, 1280, 3840]) {
+for (const [palette, tail] of [['default', []], ['alternate', rulesFrom(alternate)]]) for (const width of [180, 240, 260, 390, 1280, 3840]) {
   const active = [...rules, ...tail]; const cache = new Map();
   const style = node => cascade(active, node, width, cache);
   for (const test of regularCases) {
@@ -211,6 +227,21 @@ for (const [palette, tail] of [['default', []], ['alternate', rulesFrom(alternat
   }
   assert.equal(style(focus).get('outline'), `3px solid ${style(focus).get('--catimba-focus')}`);
   assert.ok(contrast(style(focus).get('--catimba-focus'), style(focus).get('--catimba-surface')) >= 3, 'Focus needs visible contrast on its surrounding surface');
+  assert.equal(style(historyFocus).get('outline'),`3px solid ${style(historyFocus).get('--catimba-focus')}`);
+  assert.ok(contrast(style(historyFocus).get('--catimba-focus'),style(historyNavigation).get('background-color'))>=3,'History focus needs contrast against the surrounding panel');
+  assert.equal(style(historyButton).get('min-height'),'44px','History action keeps a touch target independent of its text height');
+  assert.equal(style(historySelect).get('font-size'),'1rem','Central selects retain readable text independently of their 14px labels');
+  if(width<=260){assert.equal(style(historyShortcuts).get('grid-template-columns'),'minmax(0,1fr)','Narrow shortcuts use one readable column');assert.equal(style(historyFilters).get('display'),'grid','Narrow filters override the legacy flex layout');assert.equal(style(historyFilters).get('grid-template-columns'),'minmax(0,1fr)','Narrow filters use one full-width column');
+   assert.equal(style(guestForm).get('display'),'flex','The local guest form remains displayed');assert.equal(style(guestForm).get('flex-wrap'),'wrap');
+   for(const node of [guestInput,guestButton]){assert.equal(style(node).get('min-width'),'0','Local guest controls must not retain the 170px floor');assert.equal(style(node).get('max-width'),'100%');assert.equal(style(node).get('width'),'100%');assert.equal(style(node).get('box-sizing'),'border-box');assert.equal(style(node).get('font-size'),'1rem');assert.equal(style(node).get('min-height'),'44px');assert.notEqual(style(node).get('display'),'none');}
+   assert.equal(style(guestForm).get('min-width'),'0');assert.equal(style(guestInput).get('flex'),'1 1 100%');assert.equal(style(guestButton).get('flex'),'0 1 100%');assert.equal(style(guestButton).get('white-space'),'normal');
+   assert.equal(style(gameTitle).get('font-size'),'clamp(1rem,6vw,1.1875rem)');assert.equal(style(gameTitle).get('overflow-wrap'),'anywhere');assert.equal(style(gameTitle).get('word-break'),'normal');assert.equal(style(gameTitle).get('max-width'),'100%');
+   assert.equal(style(game).get('padding'),'8px');assert.equal(style(scoreInputs).get('display'),'grid','Two scores and the separator need independent narrow tracks');assert.equal(style(scoreInputs).get('grid-template-columns'),'minmax(0,1fr) auto minmax(0,1fr)');assert.equal(style(scoreInputs).get('column-gap'),'6px');assert.equal(style(scoreTeam).get('width'),'100%');
+   assert.equal(style(scoreField).get('box-sizing'),'border-box');assert.equal(style(scoreField).get('width'),'100%');assert.equal(style(scoreField).get('min-width'),'0');assert.equal(style(scoreField).get('max-width'),'100%');assert.equal(style(scoreField).get('min-height'),'44px');assert.equal(style(scoreField).get('font-size'),'1.25rem');assert.equal(style(scoreField).get('padding'),'6px 4px');assert.equal(style(scoreVersus).get('margin'),'0');assert.equal(style(scoreVersus).get('min-height'),'44px');
+  }else{assert.equal(style(guestInput).get('min-width'),'170px','The fix stays below the extreme narrow breakpoint');assert.equal(style(gameTitle).get('font-size'),'19px','Desktop/mobile game headings outside the narrow fix are unchanged');}
+  if(width>=601){assert.equal(style(scoreRow).get('display'),'grid','Desktop participant and score controls share adjacent tracks');assert.equal(style(scoreRow).get('grid-template-columns'),'minmax(8rem,10rem) max-content');assert.equal(style(scoreRow).get('column-gap'),'24px');}
+  else{assert.equal(style(scoreRow).get('display'),'flex','Mobile score rows retain their existing flex stack');assert.equal(style(scoreRow).get('flex-wrap'),'wrap');}
+  assert.equal(style(officialSource).get('display'),'inline-block');assert.equal(style(officialSource).get('margin-inline-start'),'.5em','Official source has a visible word gap independent of markup whitespace');assert.equal(style(officialSource).get('max-width'),'calc(100% - .5em)');
   for (const node of [player, matchPlayer]) assert.equal(style(node).get('background-color'), 'transparent', 'Player buttons must not become filled action rectangles');
   const baseline = rules.filter(rule => !themeRules.includes(rule));
   for (const node of [field, disk, matchField, matchDisk]) {
@@ -239,7 +270,7 @@ for (const [label, entryRules, fixture] of [
   }
   checks += 3;
 }
-console.log(`PASS ${checks} color/contrast fixture assertions across 4 widths and 2 palettes; selects, focus and sports artwork preserved.`);
+console.log(`PASS ${checks} color/contrast fixture assertions across 6 widths and 2 palettes; history button/anchor, narrow control declarations, selects, focus and sports artwork preserved.`);
 console.log('Limits: model of the repository selectors/custom properties, not browser rendering, media contrast, geometry or device certification.');
 if (integrationProblems.length) {
   console.log(`PENDING integration: ${integrationProblems.length} entry/template links.\n${integrationProblems.join('\n')}`);
