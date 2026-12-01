@@ -279,6 +279,13 @@ class NewsTests(unittest.TestCase):
 
     def test_world_tags_reject_ex_club_conflicting_qualifier_and_short_alias(self):
         url = 'https://ge.globo.com/futebol/futebol-internacional/noticia/2026/11/30/jogo.ghtml'
+        for title, expected in [('Mercado: Juventus prepara contratação', 'world-espn-111'), ('Champions: Barcelona prepara o próximo jogo', 'world-espn-83'), ('Veja como Juventus chegou à decisão', 'world-espn-111'), ('Como Juventus chegou à decisão', 'world-espn-111')]:
+            item = news.item_from(title, url, '2026-11-30T10:00:00Z', GE, NOW)
+            self.assertEqual(item['clubIds'], [expected], title)
+        como = news.item_from('Como vence Juventus', url, '2026-11-30T10:00:00Z', GE, NOW, saved_clubs=['world-espn-2572'])
+        self.assertEqual(set(como['clubIds']), {'world-espn-2572', 'world-espn-111'})
+        question = news.item_from('Como Juventus chegou à decisão', url, '2026-11-30T10:00:00Z', GE, NOW, saved_clubs=['world-espn-2572'])
+        self.assertEqual(question['clubIds'], ['world-espn-111'])
         for title in ['Ex-Real Madrid, atacante marca no exterior', 'Barcelona de Guayaquil confirma contratação', 'City enfrenta United', 'Everton Ribeiro fala sobre a rodada']:
             item = news.item_from(title, url, '2026-11-30T10:00:00Z', GE, NOW)
             self.assertEqual(item['clubIds'], [], title)

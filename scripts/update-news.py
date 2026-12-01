@@ -133,9 +133,13 @@ def strong_world_path(url):
     return parsed.hostname == 'ge.globo.com' and bool(re.match(r'^/futebol/(?:futebol-internacional|liga-dos-campeoes|liga-europa|libertadores|sul-americana|mundial-de-clubes)(?:/|$)', parsed.path))
 
 
-def world_club_mention(title, club_id):
+def world_club_mention(title, club_id, *, provided=False):
     current = club_words(title)
-    aliases = [alias for alias in _world_canonical.get(club_id, []) if alias != 'psg' or re.search(r'\bPSG\b', str(title or ''))]
+    canonical = list(_world_canonical.get(club_id, []))
+    if provided:
+        club = WORLD_BY_ID[club_id]
+        canonical.extend(alias for name in [club.get('name'), club.get('officialName')] if (alias := club_words(name)) and len(_world_name_owners[alias]) == 1)
+    aliases = [alias for alias in dict.fromkeys(canonical) if alias != 'psg' or re.search(r'\bPSG\b', str(title or ''))]
     if not any(' ' + alias + ' ' in ' ' + current + ' ' for alias in aliases):
         return False
     if 'barcelona' in aliases and re.search(r'\bbarcelona (?:sc|de guayaquil|de ilheus|ro|sp)\b', current):
@@ -147,7 +151,7 @@ def world_club_mention(title, club_id):
     allowed = {'o','a','os','as','clube','time','equipe','contra','do','da','no','na','pelo','pela','ao','entre','e','x','versus','apos','sem','com','fc','cf','sc','afc','ac'}
     subject = ''.join(char for char in unicodedata.normalize('NFD', str(title or '')) if not unicodedata.combining(char))
     for alias in (name for name in aliases if ' ' not in name):
-        subject = re.sub(r'\b([a-z]+)\s+(' + re.escape(alias) + r')\b', lambda match: match[1] if match[1][:1].isupper() and club_words(match[1]) not in allowed else match[0], subject, flags=re.I)
+        subject = re.sub(r'\b([a-z]+)\s+(' + re.escape(alias) + r')\b', lambda match: match[1] if match[1][:1].isupper() and club_words(match[1]) not in allowed and not (club_words(match[1]) == 'como' and not subject[:match.start()].strip()) else match[0], subject, flags=re.I)
         subject = re.sub(r'\b(' + re.escape(alias) + r')\s+([a-z]+)\b', lambda match: match[2] if match[2][:1].isupper() and club_words(match[2]) not in allowed else match[0], subject, flags=re.I)
     return direct_club_mention(subject, club_id, aliases)
 
@@ -329,7 +333,7 @@ def club_ids(url, source, saved=None, *, title=''):
     for club_id in candidates:
         club = CLUB_BY_ID.get(club_id, {})
         if club_id in WORLD_BY_ID:
-            if not primary and strong_world_path(url) and world_club_mention(title, club_id):
+            if not primary and strong_world_path(url) and world_club_mention(title, club_id, provided=True):
                 ids.add(club_id)
             continue
         homonym = any(primary.get('uf') != club.get('uf') and base(primary.get('name')) == base(club.get('name'))

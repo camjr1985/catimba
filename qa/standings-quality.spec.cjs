@@ -34,9 +34,9 @@ function fixtureData() {
     story('qa-geral', 'QA Classificação do segundo turno do futebol brasileiro', 'futebol/brasileirao-serie-a', ordered.map(club => club.id)),
     story('qa-ex-clube', 'QA João Gomes, ex-Flamengo, marca no futebol inglês', 'futebol/futebol-internacional', ['flamengo'], 'mundo'),
     story('qa-confronto', 'QA Flamengo e Santos se enfrentam pelo campeonato', 'futebol/brasileirao-serie-a', ['flamengo', 'santos']),
-    story('qa-juventus', 'QA Juventus prepara sua próxima partida', 'futebol/futebol-internacional', ['world-espn-111'], 'mundo'),
-    story('qa-real-madrid', 'QA Real Madrid apresenta sua preparação', 'futebol/futebol-internacional', ['world-espn-86'], 'mundo'),
-    story('qa-barcelona', 'QA Barcelona define sua preparação', 'futebol/futebol-internacional', ['world-espn-83'], 'mundo'),
+    story('qa-juventus', 'QA: Juventus prepara sua próxima partida', 'futebol/futebol-internacional', ['world-espn-111'], 'mundo'),
+    story('qa-real-madrid', 'QA: Real Madrid apresenta sua preparação', 'futebol/futebol-internacional', ['world-espn-86'], 'mundo'),
+    story('qa-barcelona', 'QA: Barcelona define sua preparação', 'futebol/futebol-internacional', ['world-espn-83'], 'mundo'),
   ];
   return { clubs: ordered, entries, items, standings: { slug: 'bra.1', name: 'Brazilian Serie A', season: { year: 2026 },
     children: [{ name: 'Tabela sintética de QA', standings: { season: 2026, entries } }] },
@@ -94,6 +94,10 @@ test.beforeEach(async ({ browser }, info) => {
 
 test('@qualidade tabela de vinte clubes é compacta, sem cartões pretos e com rolagem somente local', async ({ page }, info) => {
   const data = await install(page); const table = await tables(page);
+  await expect(page.locator('.central-navigation-disclosure')).not.toHaveAttribute('open', '');
+  await expect(page.locator('.standings-options')).not.toHaveAttribute('open', '');
+  const entry = await table.locator('thead').evaluate(el => el.getBoundingClientRect().top);
+  expect(entry, 'A classificação deve aparecer sem percorrer um painel extenso de atalhos').toBeLessThan(900);
   for (const [width, height] of [[240, 900], [320, 568], [390, 844], [768, 900], [1280, 900]]) {
     await page.setViewportSize({ width, height });
     await table.scrollIntoViewIfNeeded();
@@ -122,14 +126,20 @@ test('@qualidade tabela de vinte clubes é compacta, sem cartões pretos e com r
 
 test('@qualidade detalhes da classificação abrem fora da tabela e devolvem foco sem alterar clube ou valores', async ({ page }, info) => {
   const data = await install(page); await page.setViewportSize({ width: 1280, height: 900 }); const table = await tables(page);
-  const opener = table.locator('.standing-details-button').first(), before = await table.locator('tbody').innerText(), url = page.url();
+  // Compare stable identity and statistics. A logo may finish loading and hide its
+  // fallback monogram while the detail panel is open; that is not a data change.
+  const snapshot = () => table.locator('tbody tr').evaluateAll(rows => rows.map(row => ({
+    id: row.dataset.teamId, name: row.dataset.teamName,
+    values: [...row.querySelectorAll('td')].map(cell => cell.textContent.trim()),
+  })));
+  const opener = table.locator('.standing-details-button').first(), before = await snapshot(), url = page.url();
   await opener.click(); const panel = page.locator('#standings .standing-details-panel').filter({ has: page.getByRole('button', { name: 'Voltar à tabela', exact: true }) });
   await expect(panel).toBeVisible(); await expect(panel).toBeFocused(); await expect(opener).toHaveAttribute('aria-expanded', 'true');
   expect(await panel.evaluate(el => el.closest('.standings-scroll') === null)).toBe(true);
   await expect(panel).toContainText('Flamengo'); await evidence(page, info, 'table-detail', { url, text: await panel.innerText() });
   await panel.getByRole('button', { name: 'Voltar à tabela', exact: true }).click();
   await expect(panel).toBeHidden(); await expect(opener).toBeFocused(); await expect(opener).toHaveAttribute('aria-expanded', 'false');
-  expect(await table.locator('tbody').innerText()).toBe(before); expect(page.url()).toBe(url); expect(data.pageErrors).toEqual([]);
+  expect(await snapshot()).toEqual(before); expect(page.url()).toBe(url); expect(data.pageErrors).toEqual([]);
 });
 
 test('@qualidade Flamengo, Santos e Vasco excluem chamada geral e menção ex-clube e preservam confronto pertinente', async ({ page }, info) => {
@@ -217,6 +227,27 @@ test('@qualidade busca Brasil e Mundo distingue Juventus e permite clubes europe
   }
   expect(await page.evaluate(() => localStorage.getItem('catimba:qa:sentinel'))).toBe('untouched');
   expect(data.pageErrors).toEqual([]);
+});
+
+test('@qualidade publicidade conserva hidratação e interação depois dos destaques e ao trocar de área', async ({ page }, info) => {
+  const data = await install(page), hydrationErrors = [];
+  page.on('console', message => { if (message.type() === 'error' && /hydrat|Minified React error|ReactDOM|server rendered/i.test(message.text())) hydrationErrors.push(message.text()); });
+  await page.goto('?secao=news', { waitUntil: 'domcontentloaded' });
+  const slot = page.locator('#brand-ad-slot'), ad = slot.locator('.brand-ad');
+  await expect(slot).toHaveCount(1); await expect(slot).toBeVisible();
+  expect(await slot.evaluate(el => !!(el.compareDocumentPosition(document.querySelector('.news-featured')) & Node.DOCUMENT_POSITION_PRECEDING))).toBe(true);
+  await page.evaluate(() => { window.__qaAdSlot = document.getElementById('brand-ad-slot'); window.__qaAdDetails = window.__qaAdSlot.querySelector('details'); });
+  await ad.locator('summary').click(); await expect(ad.locator('.brand-ad-action')).toHaveText('Fechar formatos');
+  await expect(ad.locator('.brand-ad-formats')).toBeVisible();
+  await ad.locator('summary').click(); await expect(ad.locator('.brand-ad-action')).toHaveText('Ver formatos');
+  await page.locator('.portal-header .site-sections-links').getByRole('link', { name: 'Tabelas', exact: true }).click();
+  await expect(slot).toBeHidden();
+  await page.locator('.portal-header .site-sections-links').getByRole('link', { name: 'Notícias', exact: true }).click();
+  await expect(slot).toBeVisible();
+  expect(await page.evaluate(() => window.__qaAdSlot === document.getElementById('brand-ad-slot') && window.__qaAdDetails === window.__qaAdSlot.querySelector('details'))).toBe(true);
+  await ad.locator('summary').click(); await expect(ad.locator('.brand-ad-action')).toHaveText('Fechar formatos');
+  await noDocumentOverflow(page); await evidence(page, info, 'advertising-after-highlights', { hydrationErrors });
+  expect(hydrationErrors).toEqual([]); expect(data.pageErrors).toEqual([]);
 });
 
 test('@qualidade Mundo expõe país e liga e o atalho Champions troca o recorte anterior pelos trinta e seis participantes', async ({ page }, info) => {

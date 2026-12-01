@@ -16,7 +16,7 @@ import { mountLiveMatch } from './live-match.js?v=20261128-transmissao';
 import { mountBroadcastMode } from './broadcast.js?v=20261130-noticias-tv';
 import { mountXGallery } from './x-gallery.js?v=20261201-tabelas-1';
 import { officialXPosts } from './x-posts.js?v=20261128-torcida';
-import { mountCentralNavigation } from './central-navigation.js?v=20261130-tv';
+import { mountCentralNavigation } from './central-navigation.js?v=20261201-tabelas-1';
 import { fetchChampionshipStandings,renderChampionshipStandings } from './championship-standings.js?v=20261201-tabelas-1';
 import { mountMatchExplorer } from './match-explorer.js?v=20261130-qualidade';
 import { fetchCompetitionCalendar } from './competition-calendar.js?v=20261130-todas-series';
@@ -30,7 +30,7 @@ import { REGIONS as BRAZIL_REGIONS,STATE_NAMES,STATE_REGIONS,resolveTeamRegion,r
 import { getNewsClub,findNewsClub } from './news-clubs.js?v=20261201-precisao-1';
 import {getNewsRoute,navigateArea} from './news-routing.js?v=20261130-cux';
 import {renderPredictionComparison} from './prediction-comparison.js?v=20261130-qualidade';
-import {mountOfficialBorderos} from './borderos-panel.js?v=20261130-todas-series';
+import {mountOfficialBorderos} from './borderos-panel.js?v=20261201-tabelas-1';
 import {createStandingDetails,captureStandingDetails,restoreStandingDetails} from './standings-details.js?v=20261201-tabelas-1';
 
 const $ = id => document.getElementById(id);
@@ -537,17 +537,18 @@ function renderStandings(tables) {
     return cell;
   }
   for(const group of tables) {
+    const supplementary=[];
     if(tables.length>1)$('standings').append(element('h3',group.name||'Grupo'));
     const rows=group.entries.map((entry,i)=>{const stats=Object.fromEntries((entry.stats||[]).map(stat=>[stat.name,stat.value??stat.displayValue]));return{teamId:String(entry.team?.id||''),teamName:entry.team?.displayName||entry.team?.name||'—',rank:Number(stats.rank??i+1),stats};}).sort((a,b)=>a.rank-b.rank);
     const champion=view==='projection'?null:brazilChampion(rows,{season});
     const confirmed=confirmedBrazilDestinations(rows,{season,libertadoresWinner:zoneOptions.libertadoresWinner});
     if(champion){
       const banner=element('div',undefined,'champion-banner');banner.append(element('strong',`🏆 ${champion.teamName} · campeão brasileiro ${season}`),element('p',champion.completed?'Campeonato encerrado.':'Campeão definido; o campeonato ainda tem jogos.'),element('p',champion.explanation));
-      const link=element('a','Conferir a confirmação do título');link.href=champion.sourceUrl;link.target='_blank';link.rel='noopener noreferrer';banner.append(link);$('standings').append(banner);
+      const link=element('a','Conferir a confirmação do título');link.href=champion.sourceUrl;link.target='_blank';link.rel='noopener noreferrer';banner.append(link);supplementary.push(banner);
     }
     if(view!=='projection'){
       const classified=Object.entries(confirmed).filter(([,value])=>value.destinations.length);
-      if(classified.length){const details=element('details',undefined,'qualified-list');details.append(element('summary',`Classificados com vagas já asseguradas · ${classified.length} times`));const table=element('table');const head=element('thead'),tr=element('tr');for(const text of ['Time','Competições confirmadas']){const th=element('th',text);th.scope='col';tr.append(th);}head.append(tr);table.append(head);const body=element('tbody');for(const [team,info] of classified){const row=element('tr');row.append(element('td',team),element('td',info.destinations.join(' · ')));body.append(row);}table.append(body);details.append(table);$('standings').append(details);}
+      if(classified.length){const details=element('details',undefined,'qualified-list');details.append(element('summary',`Classificados com vagas já asseguradas · ${classified.length} times`));const table=element('table');const head=element('thead'),tr=element('tr');for(const text of ['Time','Competições confirmadas']){const th=element('th',text);th.scope='col';tr.append(th);}head.append(tr);table.append(head);const body=element('tbody');for(const [team,info] of classified){const row=element('tr');row.append(element('td',team),element('td',info.destinations.join(' · ')));body.append(row);}table.append(body);details.append(table);supplementary.push(details);}
     }
     const projection=view==='real'?null:projectStandings(rows,{fixtures,predictions:state.predictions,participantId:participant.id,officialResults,season});
     if(projection&&!projection.appliedCount){
@@ -561,7 +562,7 @@ function renderStandings(tables) {
     const details=createStandingDetails(document);
     const table=element('table',undefined,view==='comparison'?'standings-table comparison-table':'standings-table'),caption=element('caption',view==='real'?`Tabela real · Brasileirão Série A ${season}`:`${view==='comparison'?'Comparação com a tabela real':'Simulação dos palpites'} · ${participant.name}`),thead=element('thead'),header=element('tr');
     const labels=view==='comparison'?['Time','Pos. real','Pos. palpite','Pts reais','Pts palpite','Dif. pts','Situação real','Situação do palpite']:['Pos.','Time','Pts','J','V','E','D','SG','Situação'];
-    labels.forEach(h=>{const th=element('th',h);th.scope='col';header.append(th);});thead.append(header);table.append(caption,thead);
+    labels.forEach((h,index)=>{const teamIndex=view==='comparison'?0:1,rankIndex=view==='comparison'?1:0,statusIndex=view==='comparison'?6:8,pointsIndices=view==='comparison'?[3,4]:[2];const className=index===teamIndex?'standings-team':index===rankIndex?'standings-rank':index>=statusIndex?'standings-status':`standings-stat${pointsIndices.includes(index)?' standings-points':''}`;const th=element('th',h,className);th.scope='col';header.append(th);});thead.append(header);table.append(caption,thead);
     const body=element('tbody');
     const displayRows=view==='real'?rows:projectedRows;
     for(const item of displayRows){
@@ -583,7 +584,7 @@ function renderStandings(tables) {
       if(champion?.teamName===teamName){const badge=element('span','🏆','standings-champion-mark');badge.title=`Campeão real do Brasileirão ${season}`;badge.setAttribute('role','img');badge.setAttribute('aria-label',badge.title);teamLine.append(badge);}
       body.append(row);
     }
-    table.append(body);const scroll=element('div',undefined,'table-scroll standings-scroll');scroll.tabIndex=0;scroll.setAttribute('tabindex','0');scroll.setAttribute('role','region');scroll.setAttribute('aria-label',`${caption.textContent}. Deslize para ver todas as colunas.`);scroll.append(table);$('standings').append(scroll,details.element);
+    table.append(body);const scroll=element('div',undefined,'table-scroll standings-scroll');scroll.tabIndex=0;scroll.setAttribute('tabindex','0');scroll.setAttribute('role','region');scroll.setAttribute('aria-label',`${caption.textContent}. Deslize para ver todas as colunas.`);scroll.append(table);$('standings').append(scroll,details.element,...supplementary);
     if(projection){
       const count=projection.appliedCount||0,played=projection.completedCount||0;
       $('comparison-status').textContent=`Simulação de ${participant.name}: ${count} palpite${count===1?'':'s'} aplicado${count===1?'':'s'} nas rodadas 37 e 38.${played?` Em ${played} jogo${played===1?' já realizado, o resultado real foi substituído':'s já realizados, os resultados reais foram substituídos'} pelo palpite nesta cópia.`:''}${projection.pendingCount?` ${projection.pendingCount} jogo${projection.pendingCount===1?' aguarda':'s aguardam'} palpite completo ou dados válidos.`:''}${projection.skippedCount?' Jogos ao vivo ficam fora do cálculo.':''}${!count?' Preencha os placares em “Bora palpitar!” e atualize os resultados.':''}${projection.tied?' * Desempate pendente: confronto direto, cartões ou outros dados não disponíveis; ordem real mantida como referência.':''} Projeção parcial; a tabela real permanece separada.`;

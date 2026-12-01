@@ -24,9 +24,10 @@ await build({
   define: { 'process.env.NODE_ENV': '"production"' },
   legalComments: 'none',
 });
-const { BrandHub } = require(serverPath);
+const { AdvertisingFormats, BrandHub } = require(serverPath);
 const markup = renderToString(React.createElement(BrandHub));
-const island = `<!-- brand:start --><div id="brand-hub" class="brand-hub" data-site-sections="news">${markup}</div><!-- brand:end -->`;
+const advertising = renderToString(React.createElement(AdvertisingFormats));
+const island = `<!-- brand:start --><div id="brand-hub" class="brand-hub" data-site-sections="news">${markup}</div><div id="brand-ad-slot" data-site-sections="news">${advertising}</div><!-- brand:end -->`;
 const indexPath = path.join(root, 'index.html');
 const original = await fs.readFile(indexPath, 'utf8');
 const boundary = /<!-- brand:start -->[\s\S]*?<!-- brand:end -->/;
@@ -59,4 +60,4 @@ for (const file of client.outputFiles) {
     await fs.writeFile(file.path, file.contents);
   }
 }
-console.log(`${check ? 'Checked' : 'Built'} React brand island: static HTML, hydration bundle and legal notices.`);
+console.log(`${check ? 'Checked' : 'Built'} independent React brand and advertising islands: static HTML, hydration bundle and legal notices.`);

@@ -18,7 +18,7 @@ function ChronicleLink({ author, asset, href }) {
   );
 }
 
-function AdvertisingFormats() {
+export function AdvertisingFormats() {
   const [expanded, setExpanded] = useState(false);
   return (
     <details className="brand-ad" open={expanded} onToggle={event => setExpanded(event.currentTarget.open)}>
@@ -58,7 +58,6 @@ export function BrandHub() {
           <span className="brand-channel-watch">Assistir</span>
         </a>
       </div>
-      <AdvertisingFormats />
     </>
   );
 }

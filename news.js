@@ -93,7 +93,7 @@ export function mountNews(container,{clubContainer=null}={}){
   const doc=container.ownerDocument,view=doc.defaultView||globalThis.window||globalThis;
   const make=(tag,text,className)=>{const node=doc.createElement(tag);if(text!==undefined)node.textContent=text;if(className)node.className=className;return node;};
   const root=make('div',undefined,'news-room');
-  const clubArea=make('div',undefined,'news-clubs');clubArea.append(make('p','Busque pelo nome do clube. Os filtros avançados são opcionais.','news-clubs-intro'));
+  const clubArea=make('div',undefined,'news-clubs'),clubIntro=make('p','Busque pelo nome do clube. Os filtros avançados são opcionais.','news-clubs-intro');clubArea.append(clubIntro);
   const clubFilters=make('div',undefined,'news-club-filters');
   const clubFilterDetails=make('details',undefined,'news-club-filter-details');clubFilterDetails.append(make('summary','Filtros avançados'),clubFilters);
   const clubFields=new Map(),clubFieldTitles=new Map();
@@ -145,7 +145,10 @@ export function mountNews(container,{clubContainer=null}={}){
   }
   shortcuts.append(shortcutTitle,shortcutAll,shortcutLinks);
   if(clubContainer)clubContainer.replaceChildren(clubArea);else root.append(clubArea);
-  root.append(coverage,shortcuts,modeBanner,toolbar,status,feedback,updateAvailable,featured,resultHeading,count,list,more,sourceLine,productionLink);container.replaceChildren(root);
+  // The advertisement owns an independent React root. Move its container,
+  // keeping every node managed by that root together and untouched.
+  const adSlot=doc.getElementById?.('brand-ad-slot');
+  root.append(coverage,modeBanner,toolbar,status,feedback,updateAvailable,featured,...(adSlot?[adSlot]:[]),shortcuts,resultHeading,count,list,more,sourceLine,productionLink);container.replaceChildren(root);
   let data=null,limit=6,request=0,selected='',clubId='',pinIds=[],clubPage=0,route=getNewsRoute(view),reader=null,readerId='',readerProduction=false,closingForRoute=false,activeAction='read',pendingSnapshot=null,destroyed=false,hasInteracted=false,lastClubContext=null;
   try{
     selected=safeStorage.getItem(FEATURE_KEY)||'';
@@ -194,6 +197,7 @@ export function mountNews(container,{clubContainer=null}={}){
   function setClubFilterOptions({region:requestedRegion=clubRegion.value,uf:requestedUf=clubUf.value,competition:requestedCompetition=clubCompetition.value}={}){
     setOptions(clubRegion,{'':'Brasil e Mundo',brasil:'Todas as regiões do Brasil',...BRAZIL_REGIONS,mundo:'Clubes de fora do Brasil'},requestedRegion);
     clubScope.value=clubRegion.value==='mundo'?'mundo':clubRegion.value?'brasil':'';const international=clubScope.value==='mundo';clubFields.get(clubRegion).hidden=clubFilterDetails.hidden=international;worldFields.hidden=championsShortcut.hidden=!international;
+    clubIntro.textContent=international?'Ligas de Inglaterra, Espanha, Itália, Alemanha, França, Portugal e Argentina, além dos clubes da Champions League.':'Busque pelo nome do clube. Os filtros avançados são opcionais.';
     if(international!==fieldsInWorld){const fields=[clubFields.get(clubUf),clubFields.get(clubCompetition)];if(international){clubFilters.replaceChildren(...Array.from(clubFilters.children).filter(node=>!fields.includes(node)));worldFields.append(...fields);}else{worldFields.replaceChildren();clubFilters.append(...fields);}fieldsInWorld=international;}
     clubFieldTitles.get(clubUf).textContent=international?'País da liga':'Estado (UF)';clubUf.setAttribute('aria-label',international?'País das ligas dos clubes':'Estado dos clubes nas notícias');clubFieldTitles.get(clubCompetition).textContent=international?'Liga ou competição':'Campeonato / divisão';clubCompetition.setAttribute('aria-label',international?'Liga ou competição internacional':'Campeonato ou divisão dos clubes nas notícias');
     const regionClubs=filterNewsClubs(CLUB_DIRECTORY,{region:clubRegion.value}),ufs=[...new Set(regionClubs.map(club=>club.uf).filter(Boolean))].sort();

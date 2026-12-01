@@ -84,10 +84,13 @@ function descendants(node){return [node,...node.children.filter(child=>child ins
  qa.navigateCentral('brasileirao-tiba');const tibaText=doc.getElementById('standings').textContent;
  assert.match(doc.getElementById('standings-title').textContent,/Tabela dos palpites · Tiba/);assert.notEqual(carlinhosText,tibaText);
  qa.navigateCentral('brasileirao-real');assert.match(doc.getElementById('standings-title').textContent,/Classificação real/);assert.equal(doc.getElementById('comparison-person-label').hidden,true);assert.equal(doc.getElementById('comparison-status').hidden,true);
+ const tableHeaders=()=>descendants(doc.getElementById('standings')).filter(node=>node.tagName==='TH'&&node.scope==='col').map(node=>node.className);
+ assert.deepEqual(tableHeaders(),['standings-rank','standings-team','standings-stat standings-points',...Array(5).fill('standings-stat'),'standings-status'],'Fixed table layout needs column widths on the first row, not only body cells');
  assert.equal(JSON.stringify(saved),originalSaved);assert.equal(JSON.stringify([...storage]),originalStorage);
  console.log('OK saved Carlinhos/Tiba scores produce distinct scenarios and the real table remains separate without mutating predictions');
 
- doc.getElementById('standings-view').value='comparison';qa.syncPredictionShortcuts();assert.ok(allButtons.every(button=>button.getAttribute('aria-pressed')==='false'));
+ doc.getElementById('standings-view').value='comparison';qa.syncPredictionShortcuts();qa.renderStandings(tables);assert.ok(allButtons.every(button=>button.getAttribute('aria-pressed')==='false'));
+ assert.deepEqual(tableHeaders(),['standings-team','standings-rank','standings-stat','standings-stat standings-points','standings-stat standings-points','standings-stat','standings-status','standings-status'],'Comparison defines its distinct first-row widths without changing the saved values');
  doc.getElementById('competition-area').value='Europa';vm.runInContext('configureCompetitions()',context);doc.getElementById('competition').value='premier-league';qa.syncPredictionShortcuts();assert.equal(doc.getElementById('standings-switcher').hidden,true);assert.ok(allButtons.every(button=>button.getAttribute('aria-pressed')==='false'));
  qa.navigateCentral('history');assert.equal(doc.getElementById('saved-history-title').scrolled,true);assert.equal(doc.getElementById('prediction-history-details').open,true);assert.equal(doc.getElementById('competition').value,'brasileirao');assert.equal(doc.getElementById('standings-view').value,'confrontation');assert.equal(new URL(location.href).searchParams.get('secao'),'picks');
  assert.equal(JSON.stringify(saved),originalSaved);assert.equal(JSON.stringify([...storage]),originalStorage);

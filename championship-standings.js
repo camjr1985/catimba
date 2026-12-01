@@ -308,7 +308,7 @@ export function renderChampionshipStandings(container,data){
   if(data?.completed)root.append(make('p','Competição encerrada. O campeão está confirmado pela decisão ou pela classificação final da fonte.','muted'));
   if(data?.finalClassification?.length){
     const table=make('table',undefined,'standings-table championship-table championship-table--final'),head=make('thead'),headers=make('tr');table.append(make('caption',`${data.label} ${data.seasonLabel||data.season} · classificação da final`,'standings-caption'));
-    for(const label of ['Pos.','Time','Fase','Classificação']){const th=make('th',label);th.scope='col';headers.append(th);}head.append(headers);table.append(head);
+    for(const [label,className] of [['Pos.','standings-rank'],['Time','standings-team'],['Fase','standings-phase'],['Classificação','standings-status']]){const th=make('th',label,className);th.scope='col';headers.append(th);}head.append(headers);table.append(head);
     const body=make('tbody');for(const row of data.finalClassification){const tr=make('tr');identify(tr,row);tr.append(make('td',String(row.rank),'standings-rank'),teamCell(row,row.rank===1),make('td',row.stage,'standings-phase'),make('td',row.qualification,'standings-status'));body.append(tr);}table.append(body);
     const scroll=make('div',undefined,'table-scroll standings-scroll');scroll.tabIndex=0;scroll.setAttribute('role','region');scroll.setAttribute('aria-label','Classificação final: deslize ou use as setas para ver todas as colunas');scroll.append(table);root.append(scroll);
   }
@@ -325,7 +325,7 @@ export function renderChampionshipStandings(container,data){
     const phaseUrl=data.officialSnapshot===true?cbfSource(group.sourceUrl,data.competition,data.season):null;
     if(phaseUrl){const link=make('a','Conferir esta fase na CBF');link.href=phaseUrl;link.target='_blank';link.rel='noopener noreferrer';root.append(link);}
     const head=make('thead'),headers=make('tr');
-    for(const [label,title] of [['Pos.','Posição'],['Time','Clube'],['Pts','Pontos'],['J','Jogos'],['V','Vitórias'],['E','Empates'],['D','Derrotas'],['GP','Gols pró'],['GC','Gols contra'],['SG','Saldo de gols'],['Situação','Classificação ou destino informado pela fonte']]){const th=make('th',label,label==='Pts'?'standings-points':label==='Pos.'?'standings-rank':'');th.scope='col';th.title=title;headers.append(th);}head.append(headers);table.append(head);
+    for(const [label,title] of [['Pos.','Posição'],['Time','Clube'],['Pts','Pontos'],['J','Jogos'],['V','Vitórias'],['E','Empates'],['D','Derrotas'],['GP','Gols pró'],['GC','Gols contra'],['SG','Saldo de gols'],['Situação','Classificação ou destino informado pela fonte']]){const className=label==='Pos.'?'standings-rank':label==='Time'?'standings-team':label==='Situação'?'standings-status':`standings-stat${label==='Pts'?' standings-points':''}`;const th=make('th',label,className);th.scope='col';th.title=title;headers.append(th);}head.append(headers);table.append(head);
     const body=make('tbody');
     for(const row of group.rows){
       const tr=make('tr'),destination=row.qualification?(row.qualified||data.completed?'':'Zona: ')+row.qualification:'—';
