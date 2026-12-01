@@ -1,7 +1,7 @@
 import {mountSiteNavigation} from './site-navigation.js?v=20261130-cux';
 import {isNewsRouteClosing,navigateArea,subscribeNewsRoute} from './news-routing.js?v=20261130-cux';
 import {subscribeNewsBroadcastRequests,requestNewsBroadcast} from './news-store.js?v=20261130-noticias-tv';
-import {mountDomainMigrationAdapter} from './domain-migration-adapter.js?v=20261201-migracao-backup-1';
+import {mountDomainMigrationAdapter} from './domain-migration-adapter.js?v=20261201-migracao-backup-2';
 
 const doc=document,view=doc.defaultView||window,allowed=new Set(['news','tables','picks','tv','players','pitches']);
 // Freeze relative assets/fetches at the project root even when history uses article paths.

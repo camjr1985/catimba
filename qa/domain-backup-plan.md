@@ -1,6 +1,6 @@
 # Backup e migração: revisão independente preparada
 
-Estado: preparação de fixtures, harness e casos do módulo estabilizado. Nenhum navegador executado nesta frente. O contrato de UI e o freeze/publicação da fonte ainda estão pendentes.
+Estado: a versão backup1 foi publicada na origem antiga após 153/153 casos no runner isolado (run 46636201212, fonte b0d9c17e8f60549e298d9b0d900ba51609f2719a), revisão independente e conferência HTTP. O delta backup2 de diagnóstico aguarda sua própria execução; os resultados anteriores não certificam esse delta. O perfil real apresentou chaves desconhecidas e permaneceu parcial, sem liberação do domínio.
 
 ## Ambiente e evidência
 
@@ -16,7 +16,7 @@ Estado: preparação de fixtures, harness e casos do módulo estabilizado. Nenhu
 
 `domain-backup-fixtures.cjs` usa contratos já existentes: `catimba:v2`, histórico legado, autosave e before-import, recovery bruto, rascunho editorial, preferências/destaques e posições do campinho; IndexedDB `catimba-predictions`/`snapshots`. Há placares `0`, pares parciais e pares em branco, coordenadas zero, rascunho com acentos/quebras de linha, snapshots atuais/anteriores e um bruto corrompido para recuperação. Chaves e banco de outro projeto têm sentinelas distintas nas duas origens.
 
-## Cenários e critérios aguardando contrato
+## Cenários e critérios
 
 1. Exportar pela UI e importar o arquivo real em B. Readback de LS e IndexedDB preserva valores, tipos, zeros, parciais, rascunhos e snapshots. A permanece intacta. Sentinelas de outros projetos não entram no arquivo nem são modificadas em A/B.
 2. Destino com conteúdo próprio: prévia explicita conflitos. A política padrão não sobrescreve silenciosamente. Alteração concorrente entre prévia e confirmação deve ser detectada. Comparar dados antes/depois.
@@ -26,7 +26,8 @@ Estado: preparação de fixtures, harness e casos do módulo estabilizado. Nenhu
 6. Reimportação não duplica snapshots nem perde registros. Fonte/destino mantêm dados de outros projetos.
 7. Recovery bruto é preservado. Snapshot inválido viaja no envelope e no arquivo incoming de recuperação, sem ser ativado e sem `confirmed:true`. Não confundir preservação arquivada com restauração ativa completa.
 8. UI de exportação/prévia/importação: teclado, foco, cancelamento e layout em 320/390/1280. Não ocultar erro de fonte atrás de uma mensagem de sucesso.
+9. Diagnóstico de chaves desconhecidas: listar somente nomes nos níveis envelope/summary e na UI, sem valores; HTML aparente deve permanecer texto literal, com quebra em 180px. Cópia parcial e arquivo v1 sem diagnóstico continuam legíveis e impedidos de restaurar, sem nenhuma escrita ativa.
 
-## Informações ainda necessárias
+## Execução do delta
 
-Contrato do módulo está em `../docs/domain-backup.md`; não há checksum/assinatura. Seletores/fluxos da UI foram recebidos e o spec foi incluído em `all`: 12 cenários × três motores. A execução aguarda source/harness publicados e SHA liberado pelo root. Sintaxe/preparação não são resultados de navegador.
+Contrato do módulo está em `../docs/domain-backup.md`; não há checksum/assinatura. O spec em `all` mantém 12 cenários × três motores; o diagnóstico amplia dois cenários existentes. A execução backup2 aguarda source/harness publicados e SHA liberado pelo root. Sintaxe/preparação não são resultados de navegador.

@@ -33,6 +33,13 @@ function checkEnvelope(value){
   const statuses={runtime:['prepared','unavailable'],flush:['ok','unavailable'],memory:['ok','unavailable'],localStorage:['ok','unavailable'],predictions:['ok','absent','unavailable'],archives:['ok','absent','unavailable'],consistency:['ok','unavailable']};
   if(!Object.entries(statuses).every(([key,allowed])=>allowed.includes(value.sources[key]))||Object.entries(value.sources).some(([key,status])=>key==='unknown'?status!=='present':!Object.hasOwn(statuses,key)))throw Error('invalid-source-status');
   if(value.complete&&Object.values(value.sources).some(status=>['unavailable','present'].includes(status)))throw Error('inconsistent-completeness');
+  if(Object.hasOwn(value,'unrecognizedLocalStorageKeys')){
+    const names=value.unrecognizedLocalStorageKeys;
+    // Namespace-only validation keeps older diagnostics readable if a future
+    // release recognizes one of these names. Names never become object keys.
+    if(!Array.isArray(names)||names.length>L.entries||new Set(names).size!==names.length||names.some(name=>!validString(name,L.keyLength)||(name!=='catimba'&&!name.startsWith('catimba:'))||name.split(':').some(part=>forbidden.has(part))))throw Error('invalid-unrecognized-storage-keys');
+    if(value.complete&&names.length)throw Error('inconsistent-completeness');
+  }
   if(!Array.isArray(value.localStorage)||value.localStorage.length>L.entries)throw Error('invalid-local-storage');
   const seen=new Set();for(const row of value.localStorage){
     if(!record(row)||!validString(row.key,L.keyLength)||classifyDomainStorageKey(row.key)!=='author'||seen.has(row.key)||!validString(row.value,L.valueBytes)||bytes(row.value)>L.valueBytes)throw Error('invalid-local-storage');
@@ -59,7 +66,7 @@ function countState(raw){
 export function summarizeDomainBackup(backup){
   const saved=backup.localStorage.find(row=>row.key==='catimba:v2')?.value;
   let newsDrafts=0,livePositions=0;for(const row of backup.localStorage){try{if(row.key==='catimba:news-editorial:v1')newsDrafts=Object.keys(safeJSON(row.value)).length;if(row.key.startsWith('catimba:live-pitch-positions:v1:'))livePositions+=Object.keys(safeJSON(row.value).positions||{}).length;}catch{}}
-  return {localKeys:backup.localStorage.length,predictionSnapshots:backup.predictions.records.length,migrationArchives:backup.archives.records.length,...countState(backup.memoryState?.raw||saved||''),newsDrafts,livePositions,localHistoryCopies:backup.localStorage.filter(row=>/^catimba:(?:autosave:|before-import:|before-recovery:|recovery:)/.test(row.key)).length,hasMemoryState:Boolean(backup.memoryState),source:backup.source,createdAt:backup.createdAt};
+  return {localKeys:backup.localStorage.length,predictionSnapshots:backup.predictions.records.length,migrationArchives:backup.archives.records.length,...countState(backup.memoryState?.raw||saved||''),newsDrafts,livePositions,localHistoryCopies:backup.localStorage.filter(row=>/^catimba:(?:autosave:|before-import:|before-recovery:|recovery:)/.test(row.key)).length,hasMemoryState:Boolean(backup.memoryState),unrecognizedLocalStorageKeys:[...(backup.unrecognizedLocalStorageKeys||[])],source:backup.source,createdAt:backup.createdAt};
 }
 function inspect(serialized){try{const backup=parseDomainBackup(serialized);return {ok:true,complete:backup.complete,backup,summary:summarizeDomainBackup(backup)};}catch(error){return fail(error.message||'invalid-backup');}}
 function bounded(promise,timeoutMs){
@@ -158,7 +165,7 @@ export function createDomainBackup({storage,indexedDB=globalThis.indexedDB,store
   const newId=kind=>`${kind}-${Number(now())}-${++sequence}`;
   async function exportBackup(){
     const source=sourceFor(origin);if(!source)return fail('unsupported-origin');
-    const warnings=[],sources={};let memoryState=null,localStorage=[];
+    const warnings=[],sources={};let memoryState=null,localStorage=[],unrecognizedLocalStorageKeys=[];
     try{
       if(typeof prepare!=='function')throw Error('runtime-not-prepared');
       const prepared=await bounded(prepare(),timeoutMs);if(prepared?.ok!==true||prepared.pending!==false)throw Error('pending-fields');
@@ -166,7 +173,7 @@ export function createDomainBackup({storage,indexedDB=globalThis.indexedDB,store
     }catch(error){sources.runtime='unavailable';warnings.push(error.message||'runtime-unavailable');}
     try{if(typeof flush!=='function')throw Error('flush-unavailable');await bounded(flush(),timeoutMs);sources.flush='ok';}catch(error){sources.flush='unavailable';warnings.push(error.message||'flush-unavailable');}
     try{if(typeof getCurrentState!=='function')throw Error('memory-unavailable');const state=getCurrentState();if(!validateState?.(state))throw Error('invalid-memory-state');memoryState={raw:JSON.stringify(state)};sources.memory='ok';}catch(error){sources.memory='unavailable';warnings.push(error.message||'memory-unavailable');}
-    try{const found=readLocal(storage);localStorage=found.entries;sources.localStorage='ok';if(found.unknown.length){sources.unknown='present';warnings.push('unknown-catimba-keys');}}catch(error){sources.localStorage='unavailable';warnings.push(error.message||'local-storage-unavailable');}
+    try{const found=readLocal(storage);localStorage=found.entries;unrecognizedLocalStorageKeys=found.unknown;sources.localStorage='ok';if(found.unknown.length){sources.unknown='present';warnings.push('unknown-catimba-keys');}}catch(error){sources.localStorage='unavailable';warnings.push(error.message||'local-storage-unavailable');}
     const sections={};
     for(const [name,spec] of [['predictions',PREDICTIONS],['archives',ARCHIVES]]){
       try{const result=await bounded(dbs[name].read(),timeoutMs+50);if(!result?.ok)throw Error(`${name}-${result?.reason||'unavailable'}`);sections[name]={...spec,records:result.records.map(row=>JSON.stringify(row))};sources[name]=result.exists===false?'absent':'ok';}
@@ -177,11 +184,12 @@ export function createDomainBackup({storage,indexedDB=globalThis.indexedDB,store
         const checked=await bounded(dbs[name].read(),timeoutMs+50);
         if(!checked?.ok||!same(checked.records.map(row=>JSON.stringify(row)),sections[name].records))throw Error('concurrent-change');
       }
-      if(sources.localStorage!=='ok'||!same(readLocal(storage).entries,localStorage)||memoryState&&JSON.stringify(getCurrentState())!==memoryState.raw)throw Error('concurrent-change');
+      const currentLocal=readLocal(storage);
+      if(sources.localStorage!=='ok'||!same(currentLocal.entries,localStorage)||!same(currentLocal.unknown,unrecognizedLocalStorageKeys)||memoryState&&JSON.stringify(getCurrentState())!==memoryState.raw)throw Error('concurrent-change');
       sources.consistency='ok';
     }catch(error){sources.consistency='unavailable';warnings.push(error.message||'consistency-unavailable');}
     const complete=!Object.values(sources).some(value=>['unavailable','present'].includes(value));
-    const backup={format:DOMAIN_BACKUP_FORMAT,version:1,createdAt:new Date(Number(now())).toISOString(),source,complete,sources,warnings,localStorage,memoryState,...sections};
+    const backup={format:DOMAIN_BACKUP_FORMAT,version:1,createdAt:new Date(Number(now())).toISOString(),source,complete,sources,warnings,localStorage,unrecognizedLocalStorageKeys,memoryState,...sections};
     try{const serialized=JSON.stringify(backup);parseDomainBackup(serialized);return {ok:true,complete,serialized,backup,summary:summarizeDomainBackup(backup),warnings};}
     catch(error){return fail(error.message||'export-failed',{complete:false,warnings});}
   }

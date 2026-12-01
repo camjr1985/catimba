@@ -10,6 +10,8 @@ const sortedRows = rows => [...rows].sort((a, b) => String(a.id).localeCompare(S
 const authorMap = backup => Object.fromEntries(backup.localStorage.map(row => [row.key, row.value]));
 const exportCore = page => page.evaluate(() => globalThis.__domainBackupQA.service.exportBackup());
 const importCore = (page, serialized, options = {}) => page.evaluate(({ serialized, options }) => globalThis.__domainBackupQA.service.importBackup(serialized, options), { serialized, options });
+const unknownNames = ['catimba:unknown-qa:v1', 'catimba:<img src=x onerror=alert(1)>:' + 'registro-longo-'.repeat(35)];
+const unknownValue = 'QA_PRIVATE_UNKNOWN_VALUE_DO_NOT_EXPORT';
 async function setup(page, siteURL, fixture, options = {}) {
   await h.dataPage(page, siteURL); await h.seedOrigin(page, fixture);
   const runtime = await h.coreService(page, { siteURL, ...options }); expect(runtime.stateValid).toBe(true);
@@ -117,6 +119,15 @@ test('@backup fonte negada, timeout, campos pendentes ou memória inválida nunc
   }
   await page.evaluate(() => localStorage.setItem('catimba:unknown-qa:v1', 'formato futuro desconhecido'));
   await h.coreService(page, { siteURL: SOURCE_URL }); const unknown = await exportCore(page); expect(unknown.complete).toBe(false); expect(unknown.warnings).toContain('unknown-catimba-keys');
+  expect(unknown.backup.unrecognizedLocalStorageKeys).toEqual(['catimba:unknown-qa:v1']);
+  expect(unknown.summary.unrecognizedLocalStorageKeys).toEqual(['catimba:unknown-qa:v1']);
+  expect(unknown.serialized).not.toContain('formato futuro desconhecido');
+  const legacy = JSON.parse(unknown.serialized); delete legacy.unrecognizedLocalStorageKeys;
+  const inspected = await page.evaluate(value => globalThis.__domainBackupQA.service.inspectBackup(value), JSON.stringify(legacy));
+  expect(inspected).toMatchObject({ ok: true, complete: false });
+  const beforeImport = await h.readOrigin(page);
+  expect(await importCore(page, JSON.stringify(legacy))).toMatchObject({ ok: false, confirmed: false, reason: 'incomplete-backup' });
+  expect(await h.readOrigin(page)).toEqual(beforeImport);
 });
 
 test('@backup quota injetada desfaz escritas tentadas e conserva arquivos de recuperação e dados independentes', async ({ page }) => {
@@ -274,12 +285,25 @@ test('@backup UI recaptura edição antes de baixar e exige nova ação quando a
   });
   const fresh = await downloadUI(page, panel, info, 'fresh-after-edit'), parsed = JSON.parse(fresh.bytes.toString('utf8'));
   expect(JSON.parse(authorMap(parsed)['catimba:v2']).predictions['brasileirao:2026:cbf:363'].tiba).toEqual([0, 0]); expect(authorMap(parsed)['catimba:news-editorial:v1']).toContain('Rascunho alterado depois de preparar.');
-  await prepareUI(panel); await page.evaluate(() => localStorage.setItem('catimba:unknown-qa:v1', 'nova fonte não reconhecida'));
+  await prepareUI(panel); await page.evaluate(({ names, value }) => { for (const name of names) localStorage.setItem(name, value); }, { names: unknownNames, value: unknownValue });
   await panel.getByRole('button', { name: 'Baixar backup', exact: true }).click(); await page.evaluate(() => globalThis.__domainBackupLastExport);
   await expect(panel.getByRole('button', { name: 'Baixar cópia parcial', exact: true })).toBeVisible(); expect(downloads).toHaveLength(1);
   await expect(panel.locator('.domain-migration__status')).toHaveAttribute('data-state', 'warning');
-  const partial = await downloadUI(page, panel, info, 'explicit-partial', 'Baixar cópia parcial'); expect(JSON.parse(partial.bytes.toString('utf8')).complete).toBe(false);
+  const exportReview = panel.locator('.domain-migration__export .domain-migration__review-keys');
+  await exportReview.locator(':scope > summary').click();
+  await expect(exportReview.locator('code')).toHaveText([...unknownNames].sort());
+  await expect(exportReview.locator('img')).toHaveCount(0);
+  const partial = await downloadUI(page, panel, info, 'explicit-partial', 'Baixar cópia parcial');
+  const partialBackup = JSON.parse(partial.bytes.toString('utf8')); expect(partialBackup.complete).toBe(false);
+  expect(partialBackup.unrecognizedLocalStorageKeys).toEqual([...unknownNames].sort());
+  expect(partial.bytes.toString('utf8')).not.toContain(unknownValue);
+  const beforePartialImport = await h.readOrigin(page);
   await uploadUI(panel, { name: 'catimba-' + 'arquivo-com-nome-muito-longo-'.repeat(12) + '.json', mimeType: 'application/json', buffer: partial.bytes });
+  const importReview = panel.locator('.domain-migration__import .domain-migration__review-keys');
+  await importReview.locator(':scope > summary').click();
+  await expect(importReview.locator('code')).toHaveText([...unknownNames].sort());
+  await expect(importReview.locator('img')).toHaveCount(0);
+  expect(await h.readOrigin(page)).toEqual(beforePartialImport);
   await expect(panel.getByRole('button', { name: 'Restaurar neste navegador', exact: true })).toBeDisabled();
   await expect(panel.locator('.domain-migration__status')).not.toHaveAttribute('data-state', 'success');
   await page.setViewportSize({ width: 180, height: 900 });
@@ -287,6 +311,15 @@ test('@backup UI recaptura edição antes de baixar e exige nova ação quando a
   expect(narrow.scroll).toBeLessThanOrEqual(narrow.client + 1);
   for (const field of await panel.locator('input:visible,select:visible,button:visible').all()) { const r = await field.boundingBox(); expect(r.x).toBeGreaterThanOrEqual(-1); expect(r.x + r.width).toBeLessThanOrEqual(181); }
   await UIEvidence(page, info, 'partial-long-filename-180', panel);
+  for (const code of await importReview.locator('code').all()) { const r = await code.boundingBox(); expect(r.x).toBeGreaterThanOrEqual(-1); expect(r.x + r.width).toBeLessThanOrEqual(181); }
+  const longName = importReview.locator('code').filter({ hasText: unknownNames[1] });
+  await longName.scrollIntoViewIfNeeded();
+  await page.screenshot({ path: path.join(process.env.CUX_ARTIFACTS_DIR, 'visuals', `${info.project.name}-backup-unrecognized-names-180.png`) });
+  delete partialBackup.unrecognizedLocalStorageKeys;
+  await uploadUI(panel, { name: 'partial-v1-without-diagnostics.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(partialBackup)) });
+  await expect(panel.locator('.domain-migration__import .domain-migration__review-keys')).toHaveCount(0);
+  await expect(panel.getByRole('button', { name: 'Restaurar neste navegador', exact: true })).toBeDisabled();
+  expect(await h.readOrigin(page)).toEqual(beforePartialImport);
 });
 
 test('@backup cancelamento não libera download tardio e perfil vazio não é apresentado como resgate confirmado', async ({ page }) => {
