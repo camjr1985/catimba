@@ -195,7 +195,7 @@ body :is(.broadcast-reveal, .live-tv-reveal, .chronicle-button):hover {
   color: var(--catimba-action-text);
   border-color: var(--catimba-action-hover);
 }
-body #main-content :is(a, .prediction-history-link),
+body #main-content a,
 body .news-reader a,
 body .article a,
 body .chronicle-main a {

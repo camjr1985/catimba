@@ -211,3 +211,17 @@ dialog.news-reader.news-reader--page[open]{position:fixed;inset:0;width:100%;max
 /* Percentages use the fixed viewport's containing block, including CSS zoom.
    Viewport units are magnified again by CSS zoom and can hide the close action. */
 @media(max-width:767px){.news-reader.news-reader--page .news-reader-body{font-size:1.125rem}.news-reader.news-reader--page .news-reader-top strong{font-size:.875rem}.news-reader.news-reader--page>figure{margin-top:20px;margin-bottom:24px}}
+
+/* Published picks controls: a link-like button still needs a usable touch target. */
+body:not(.is-broadcast) #main-content .prediction-history-link{display:inline-flex;align-items:center;min-height:44px;max-width:100%;box-sizing:border-box;padding:10px 12px;line-height:1.4;overflow-wrap:normal;word-break:normal}
+body:not(.is-broadcast) #main-content .central-navigation__filters select{font-size:1rem}
+body:not(.is-broadcast) #games [data-official-match]>a{display:inline-block;max-width:calc(100% - .5em);margin-inline-start:.5em;overflow-wrap:break-word}
+@media(min-width:601px){body:not(.is-broadcast) #games .score-row{display:grid;grid-template-columns:minmax(8rem,10rem) max-content;justify-content:start;column-gap:24px}}
+@media(max-width:260px){
+body:not(.is-broadcast) #main-content .central-navigation,body:not(.is-broadcast) #main-content .standings-switcher{padding:10px}
+body:not(.is-broadcast) #main-content .prediction-shortcuts,body:not(.is-broadcast) #main-content .central-navigation__links{grid-template-columns:minmax(0,1fr)}
+body:not(.is-broadcast) #main-content .central-navigation__filters .filters{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+body:not(.is-broadcast) #main-content .central-navigation__filters .filters label{grid-column:1/-1;min-width:0;max-width:100%}
+body:not(.is-broadcast) #main-content .central-navigation__filters select{box-sizing:border-box;min-width:0;max-width:100%;width:100%;padding-inline:8px 34px}
+body:not(.is-broadcast) #main-content .prediction-shortcuts button,body:not(.is-broadcast) #main-content .central-navigation__link{min-height:44px;padding:10px 8px;line-height:1.4;overflow-wrap:normal;word-break:normal}
+}

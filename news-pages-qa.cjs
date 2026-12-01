@@ -6,6 +6,7 @@ const path = require('node:path');
 const { createHash } = require('node:crypto');
 const { pathToFileURL } = require('node:url');
 const { ROOT, INPUT, HTML_MARKER, buildSnapshot, normalizeSourceURL, wordCount } = require('./scripts/build-news-pages.cjs');
+const themeVersion = JSON.parse(fs.readFileSync(path.join(ROOT, 'site-version.json'), 'utf8')).cssVersion || '20261130-leitura-1';
 const decode = value => String(value).replace(/&(?:amp|lt|gt|quot|#39);/g, entity => ({ '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'" }[entity]));
 function attr(tag, name) { return decode(String(tag || '').match(new RegExp(`(?:^|\\s)${name}="([^"]*)"`))?.[1] || ''); }
 function meta(head, name) {
@@ -76,7 +77,7 @@ function clone(value) { return JSON.parse(JSON.stringify(value)); }
     assert.ok(body.indexOf('class="source-link"') > body.indexOf('class="summary"'), 'The source sits after the reading as requested');
     assert.ok(body.includes('<footer class="article-source">'), 'Source attribution remains a distinct footer');
     assert.ok(body.includes('Fonte: '+item.sourceName+' · publicação original'));
-    assert.ok(html.includes('href="../../site-theme.css?v=20261130-leitura-1"'), 'Every generated page uses the shared theme');
+    assert.ok(html.includes(`href="../../site-theme.css?v=${themeVersion}"`), 'Every generated page uses the current shared theme revision');
     const summary = body.match(/<div class="summary"[^>]*>([\s\S]*?)<\/div>/u)?.[1];
     const paragraphs = [...summary.matchAll(/<p>([\s\S]*?)<\/p>/gu)].map(match => decode(match[1]));
     assert.deepEqual(paragraphs, item.paragraphs, 'Preserve every verified original paragraph exactly');
