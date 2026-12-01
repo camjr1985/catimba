@@ -1,4 +1,4 @@
-name: Palpites compartilhados · interface isolada
+name: Palpites compartilhados · interface isolada em container
 
 on:
   push:
@@ -17,11 +17,20 @@ jobs:
   interface:
     name: Interface e integração · Chromium, Firefox, WebKit
     runs-on: ubuntu-24.04
+    # Alternative after observed slow Ubuntu mirror downloads; no hang inferred.
+    # Official OCI index; linux/amd64 resolves to sha256:766137e2d9caad4744187e53cdc89320ba6f2eb57cff097374020944b44dd0a9.
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579
+      options: --ipc=host
+    defaults:
+      run:
+        shell: bash
     timeout-minutes: 25
     env:
       CUX_ARTIFACTS_DIR: ${{ github.workspace }}/shared-ui-artifacts
       CUX_SOURCE_REF: ${{ github.sha }}
       CATIMBA_SOURCE_DIR: ${{ github.workspace }}
+      PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
     steps:
       - uses: actions/checkout@v7
         with:
@@ -35,7 +44,7 @@ jobs:
           git rev-parse HEAD > "$CUX_ARTIFACTS_DIR/source-ref.txt"
           find qa/shared-picks-development/core qa/shared-picks-development/ui -type f -print0 | sort -z | xargs -0 sha256sum > "$CUX_ARTIFACTS_DIR/source-sha256.txt"
           echo "NODE_PATH=$RUNNER_TEMP/catimba-shared-ui-tools/node_modules" >> "$GITHUB_ENV"
-          echo "PLAYWRIGHT_BROWSERS_PATH=$RUNNER_TEMP/catimba-shared-ui-browsers" >> "$GITHUB_ENV"
+          echo "PLAYWRIGHT_BROWSERS_PATH=/ms-playwright" >> "$GITHUB_ENV"
       - name: Executar contratos sem serviço real
         run: |
           set -o pipefail
@@ -43,11 +52,11 @@ jobs:
           for file in qa/shared-picks-development/ui/*-qa.cjs; do
             node "$file" || { status=$?; echo "Contrato Node falhou: $file (exit $status)" >&2; exit "$status"; }
           done 2>&1 | tee "$CUX_ARTIFACTS_DIR/ui-contracts.log"
-      - name: Instalar navegadores exclusivamente no runner descartável
+      - name: Preparar pacote e conferir navegadores da imagem oficial
         timeout-minutes: 10
         run: |
           npm install --prefix "$RUNNER_TEMP/catimba-shared-ui-tools" --no-audit --no-fund --save-exact @playwright/test@1.65.1
-          "$RUNNER_TEMP/catimba-shared-ui-tools/node_modules/.bin/playwright" install --with-deps chromium firefox webkit
+          node -e 'const fs=require("node:fs"),{chromium,firefox,webkit}=require("@playwright/test");for(const [name,engine]of Object.entries({chromium,firefox,webkit})){const file=engine.executablePath();if(!file.startsWith("/ms-playwright/")||!fs.statSync(file).isFile())throw Error("Missing image browser: "+name);fs.accessSync(file,fs.constants.X_OK);console.log(name+" "+file);}' > "$CUX_ARTIFACTS_DIR/browser-executables.txt"
           "$RUNNER_TEMP/catimba-shared-ui-tools/node_modules/.bin/playwright" --version > "$CUX_ARTIFACTS_DIR/playwright-version.txt"
           cp "$RUNNER_TEMP/catimba-shared-ui-tools/package-lock.json" "$CUX_ARTIFACTS_DIR/tools-package-lock.json"
       - name: Exercitar interface e portal candidato sem Auth ou Firebase reais
