@@ -53,6 +53,7 @@ async function geometry(page) {
   return page.evaluate(() => {
     const width = document.documentElement.clientWidth;
     return { width, scrollWidth: document.documentElement.scrollWidth,
+      footerOffenders: [...document.querySelectorAll('footer *')].filter(el => { const r = el.getBoundingClientRect(); return r.width && (r.right > width + 1 || r.left < -1); }).map(el => ({ tag: el.tagName, class: el.className, text: el.textContent.slice(0, 60), right: el.getBoundingClientRect().right })),
       offenders: [...document.querySelectorAll('main *, dialog *')].filter(el => {
         const r = el.getBoundingClientRect();
         return r.width && getComputedStyle(el).visibility !== 'hidden' && (r.right > width + 1 || r.left < -1);
@@ -78,7 +79,7 @@ test('@aceite-futuro reflow na matriz de larguras — falha conhecida em 240px n
     await page.setViewportSize({ width, height: 900 });
     const result = await geometry(page), failed = result.scrollWidth > result.width + 1;
     await evidence(page, info, `overflow-${width}`, result, failed);
-    expect.soft(result.scrollWidth, `documento em ${width}px; ${JSON.stringify(result.offenders)}`).toBeLessThanOrEqual(result.width + 1);
+    expect.soft(result.scrollWidth, `documento em ${width}px; ${JSON.stringify(result.offenders)}; rodapé: ${JSON.stringify(result.footerOffenders)}`).toBeLessThanOrEqual(result.width + 1);
     await expect.soft(headline(page), `chamada em ${width}px`).toBeVisible();
   }
 });

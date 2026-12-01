@@ -181,6 +181,8 @@ body[data-site-section="tables"] #standings-board{margin-top:0}
 body[data-site-section="tables"] #standings-board .board-heading{margin-bottom:12px}
 body[data-site-section="tables"] #standings-board .board-kicker{display:none}
 @media(max-width:359px){body[data-site-section="news"] .editorial-heading{margin-top:8px;padding-top:8px}body[data-site-section="news"] .news-coverage{margin-bottom:8px}body[data-site-section="news"] .news-toolbar{margin-bottom:8px}}
+.portal-footer .footer-wordmark{display:inline-block;min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal}
+@media(max-width:359px){.portal-footer .footer-wordmark{font-size:clamp(1.25rem,12vw,2.5rem)}}
 /* A news destination fills the viewport while its text retains a readable measure. */
 .news-reader.news-reader--page{box-sizing:border-box;min-width:0;background:#fff;color:#111;border:0;border-radius:0;box-shadow:none;padding:0 clamp(16px,4vw,48px) 48px;padding-left:max(clamp(16px,4vw,48px),env(safe-area-inset-left,0px));padding-right:max(clamp(16px,4vw,48px),env(safe-area-inset-right,0px));padding-bottom:max(48px,env(safe-area-inset-bottom,0px));font-family:Arial,Helvetica,sans-serif;overflow-wrap:anywhere;word-wrap:break-word}
 dialog.news-reader.news-reader--page[open]{position:fixed;inset:0;width:100%;max-width:none;height:100%;max-height:100%;min-height:0;margin:0;padding-top:0;padding-left:max(clamp(16px,4vw,48px),env(safe-area-inset-left,0px));padding-right:max(clamp(16px,4vw,48px),env(safe-area-inset-right,0px));padding-bottom:max(48px,env(safe-area-inset-bottom,0px));overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}

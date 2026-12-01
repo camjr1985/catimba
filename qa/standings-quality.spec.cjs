@@ -240,9 +240,9 @@ test('@qualidade publicidade conserva hidratação e interação depois dos dest
   await ad.locator('summary').click(); await expect(ad.locator('.brand-ad-action')).toHaveText('Fechar formatos');
   await expect(ad.locator('.brand-ad-formats')).toBeVisible();
   await ad.locator('summary').click(); await expect(ad.locator('.brand-ad-action')).toHaveText('Ver formatos');
-  await page.locator('.portal-header .site-sections-links').getByRole('link', { name: 'Tabelas', exact: true }).click();
+  await page.locator('.portal-header .site-sections-links').getByRole('link', { name: 'Tabelas do seu clube', exact: true }).click();
   await expect(slot).toBeHidden();
-  await page.locator('.portal-header .site-sections-links').getByRole('link', { name: 'Notícias', exact: true }).click();
+  await page.locator('.portal-header .site-sections-links').getByRole('link', { name: 'Notícias do seu clube', exact: true }).click();
   await expect(slot).toBeVisible();
   expect(await page.evaluate(() => window.__qaAdSlot === document.getElementById('brand-ad-slot') && window.__qaAdDetails === window.__qaAdSlot.querySelector('details'))).toBe(true);
   await ad.locator('summary').click(); await expect(ad.locator('.brand-ad-action')).toHaveText('Fechar formatos');

@@ -66,6 +66,9 @@ async function evidence(page, info, label, panel, data = {}) {
   const directory = path.join(process.env.CUX_ARTIFACTS_DIR, 'visuals'); fs.mkdirSync(directory, { recursive: true });
   await panel.scrollIntoViewIfNeeded();
   await page.screenshot({ path: path.join(directory, `${info.project.name}-borderos-${label}.png`), fullPage: true });
+  // A real viewport capture avoids full-page stitching of offscreen fixed skip links.
+  await panel.locator('.borderos-summary').scrollIntoViewIfNeeded();
+  await page.screenshot({ path: path.join(directory, `${info.project.name}-borderos-${label}-viewport.png`) });
   await f.attach(info, 'borderos-' + label, { sourceRef: process.env.CUX_SOURCE_REF, viewport: page.viewportSize(), ...data });
 }
 async function responsive(page, info, panel, label, data = {}) {
