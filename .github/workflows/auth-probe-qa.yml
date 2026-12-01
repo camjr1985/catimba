@@ -1,0 +1,67 @@
+name: Catimba · primeiro acesso Google isolado
+on:
+  push:
+    branches: ['codex/auth-probe-qa-20261201']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: catimba-auth-probe-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  auth-probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579
+      options: --ipc=host --user 1001
+    defaults:
+      run:
+        shell: bash
+    env:
+      PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24.22.3'
+      - name: Conferir ambiente e fixar fonte
+        run: |
+          echo "CATIMBA_SOURCE_DIR=$PWD" >> "$GITHUB_ENV"
+          echo "CUX_ARTIFACTS_DIR=$PWD/auth-probe-artifacts" >> "$GITHUB_ENV"
+          echo "CATIMBA_AUTH_PROBE_SOURCE_DIR=$PWD" >> "$GITHUB_ENV"
+          echo "NODE_PATH=$RUNNER_TEMP/catimba-auth-probe-tools/node_modules" >> "$GITHUB_ENV"
+          mkdir -p auth-probe-artifacts
+          test "$(id -u)" -eq 1001
+          node -e 'if(process.platform!=="linux"||process.env.GITHUB_ACTIONS!=="true"||process.env.RUNNER_OS!=="Linux"||process.versions.node!=="24.22.3")throw Error("Only pinned isolated Actions Linux is authorized");'
+          git -c safe.directory="$PWD" rev-parse HEAD > auth-probe-artifacts/source-ref.txt
+          sha256sum homologacao-acesso.html homologacao-acesso.js homologacao-acesso-page.js homologacao-acesso.css > auth-probe-artifacts/source-sha256.txt
+          sha256sum app.js index.html portal.js CNAME site-version.json > auth-probe-artifacts/public-base-sha256.txt
+      - name: Contratos Node da página de primeiro acesso
+        run: |
+          set -o pipefail
+          node qa/auth-probe/homologacao-acesso-qa.cjs 2>&1 | tee "$CUX_ARTIFACTS_DIR/node-contracts.log"
+      - name: Preparar pacote e conferir três executáveis
+        timeout-minutes: 10
+        run: |
+          npm install --prefix "$RUNNER_TEMP/catimba-auth-probe-tools" --no-audit --no-fund --save-exact @playwright/test@1.65.1
+          node -e 'const fs=require("node:fs"),{chromium,firefox,webkit}=require("@playwright/test");for(const[name,engine]of Object.entries({chromium,firefox,webkit})){const file=engine.executablePath();if(!file.startsWith("/ms-playwright/")||!fs.statSync(file).isFile())throw Error("Missing browser "+name);fs.accessSync(file,fs.constants.X_OK);console.log(name+" "+file);}' > "$CUX_ARTIFACTS_DIR/browser-executables.txt"
+          cp "$RUNNER_TEMP/catimba-auth-probe-tools/package-lock.json" "$CUX_ARTIFACTS_DIR/tools-package-lock.json"
+      - name: Exercitar nove casos com SDK sintético e rede externa bloqueada
+        run: '"$RUNNER_TEMP/catimba-auth-probe-tools/node_modules/.bin/playwright" test --config qa/auth-probe/auth-probe.config.cjs'
+      - name: Conferir resultados e fontes intactas
+        run: |
+          node -e 'const fs=require("node:fs"),path=require("node:path"),r=JSON.parse(fs.readFileSync(path.join(process.env.CUX_ARTIFACTS_DIR,"results.json"),"utf8")),s=r.stats||{};if(s.expected!==9||s.unexpected!==0||s.skipped!==0||s.flaky!==0)throw Error("All nine Auth-only cases must pass");console.log(JSON.stringify({scope:"Only Auth-only page, synthetic SDK, no real Firebase or Google login",stats:s},null,2));'
+          sha256sum --check "$CUX_ARTIFACTS_DIR/source-sha256.txt"
+          sha256sum --check "$CUX_ARTIFACTS_DIR/public-base-sha256.txt"
+          git -c safe.directory="$PWD" diff --exit-code -- . ':!auth-probe-artifacts'
+      - name: Guardar evidências do recorte isolado
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: auth-probe-${{ github.sha }}-${{ github.run_id }}
+          path: auth-probe-artifacts/
+          if-no-files-found: error
+          retention-days: 14
