@@ -162,13 +162,13 @@ async function visibleAfterFrames(page, panel) {
   expect(bounds).not.toBeNull(); expect(bounds.y).toBeGreaterThanOrEqual(-1); expect(bounds.y + bounds.height).toBeLessThanOrEqual(viewport.height + 1);
 }
 async function footerIntent(page, panel) {
-  const news = page.locator('.portal-header .site-sections-links').getByRole('link', { name: 'Notícias do seu clube', exact: true });
+  const news = page.locator('.portal-header .site-sections-links').getByRole('link', { name: 'Notícias', exact: true });
   await news.click(); await expect(panel).toBeHidden(); await twoFrames(page);
   await page.locator('[data-domain-migration-link]').click(); await expect(panel).toBeVisible(); await visibleAfterFrames(page, panel);
   await panel.locator(':scope > summary').click(); await expect(panel).not.toHaveAttribute('open', '');
   await news.click(); await twoFrames(page);
   await page.evaluate(() => {
-    const news = document.querySelector('.portal-header a[aria-label="Notícias do seu clube"]'); news.focus();
+    const news = document.querySelector('.portal-header a[aria-label="Notícias"]'); news.focus();
     document.querySelector('[data-domain-migration-link]').click(); news.click();
   });
   await twoFrames(page); await expect(page.locator('body')).toHaveAttribute('data-site-section', 'news'); await expect(news).toBeFocused();
@@ -264,7 +264,7 @@ test('@backup adapter real não dá completude a campos de convidado ou composi�
   await prepareUI(panel); await expect(panel.getByRole('button', { name: 'Baixar backup', exact: true })).toBeVisible();
   await expect(panel.locator('.domain-migration__status')).not.toHaveAttribute('data-state', 'success');
   await UIEvidence(page, info, 'pending-fields-cleared', panel);
-  await page.locator('.portal-header .site-sections-links').getByRole('link', { name: 'Notícias do seu clube', exact: true }).click();
+  await page.locator('.portal-header .site-sections-links').getByRole('link', { name: 'Notícias', exact: true }).click();
   await page.locator('.news-room .news-headline').first().click();
   const reader = page.locator('.news-reader--inline'); await expect(reader).toBeVisible();
   await reader.getByRole('button', { name: 'Editar rascunho local', exact: true }).click();
