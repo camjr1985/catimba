@@ -3,7 +3,7 @@ name: Palpites compartilhados · interface isolada
 on:
   push:
     branches: ['codex/shared-picks-ui-qa-20261201']
-    paths: ['qa/shared-picks-development/**', '.github/workflows/shared-picks-ui-qa.yml']
+    paths: ['qa/shared-picks-development/**', 'qa/history-shortcuts.spec.cjs', 'portal.css', 'site-theme.css', 'index.html', 'site-version.json', '.github/workflows/shared-picks-ui-qa.yml']
   workflow_dispatch:
 
 permissions:
