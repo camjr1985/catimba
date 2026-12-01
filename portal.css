@@ -229,4 +229,9 @@ body:not(.is-broadcast) #main-content .inline-form :is(input,button){box-sizing:
 body:not(.is-broadcast) #main-content .inline-form input{flex:1 1 100%}
 body:not(.is-broadcast) #main-content .inline-form button{flex:0 1 100%;white-space:normal;overflow-wrap:normal;word-break:normal}
 body:not(.is-broadcast) #games>article h3{min-width:0;max-width:100%;font-size:clamp(1rem,6vw,1.1875rem);overflow-wrap:anywhere;word-break:normal}
+body:not(.is-broadcast) #predictions-section,body:not(.is-broadcast) #games>article{padding:8px}
+body:not(.is-broadcast) #games .score-inputs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);column-gap:6px;align-items:end;justify-content:normal;box-sizing:border-box;min-width:0;max-width:100%;width:100%}
+body:not(.is-broadcast) #games .score-team{min-width:0;max-width:100%;width:100%}
+body:not(.is-broadcast) #games .score-inputs .catimba-score-input{box-sizing:border-box;min-width:0;max-width:100%;width:100%;min-height:44px;padding:6px 4px;font-size:1.25rem}
+body:not(.is-broadcast) #games .score-inputs>span{display:grid;place-items:center;align-self:end;min-height:44px;margin:0;line-height:1}
 }

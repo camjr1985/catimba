@@ -12,9 +12,9 @@ function reference(source,name){const escaped=name.replace(/\./g,'\\.');const fo
 const moduleURL=relative=>new URL(relative,pathToFileURL(path.join(ROOT,'index.html'))).href;
 const input=JSON.parse(read('news-pages-data.json'));
 (async()=>{
- const release=JSON.parse(read('site-version.json'));assert.equal(input.siteBase,BASE);assert.equal(release.version,VERSION);const cssVersion=release.cssVersion||VERSION;assert.match(cssVersion,/^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/);
+ const release=JSON.parse(read('site-version.json'));assert.equal(input.siteBase,BASE);assert.equal(release.appVersion||release.version,VERSION);assert.match(release.version,/^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/);const cssVersion=release.cssVersion||release.version;assert.match(cssVersion,/^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/);
  assert.match(read('CNAME'),/^catimbafutebol\.com\.br\n?$/,'Pages hostname matches the tested production origin');
- const index=read('index.html');assert.equal(meta(index,'catimba:version'),VERSION);
+ const index=read('index.html');assert.equal(meta(index,'catimba:version'),release.version);
  for(const name of ['portal.js','news.js','site-update.js','news-reader.css','portal.css','site-update.css','site-theme.css']){const expected=['portal.css','site-theme.css'].includes(name)?cssVersion:VERSION;assert.ok(index.includes(`${name}?v=${expected}`),`${name} has a coherent application or CSS release URL`);}
  const topPages=[['index.html',''],['cronica-carlinhos.html','cronica-carlinhos.html'],['cronica-tiba.html','cronica-tiba.html']];
  for(const [name,relative]of topPages){const html=read(name),url=new URL(relative,BASE).href;assert.equal(canonical(html),url);assert.equal(meta(html,'og:url'),url);const image=meta(html,'og:image');if(image){assert.equal(new URL(image).origin,new URL(BASE).origin);assert.ok(new URL(image).pathname.startsWith('/assets/'));}}
