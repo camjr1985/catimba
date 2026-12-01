@@ -13,7 +13,7 @@ function ChronicleLink({ author, asset, href }) {
   return (
     <a className="brand-chronicle" href={href}>
       <img src={`assets/hosts/${asset}-160.webp`} alt="" width="36" height="36" decoding="async" />
-      <span className="brand-chronicle-copy"><strong>Crônica do {author}</strong><span>Em breve</span></span>
+      <span className="brand-chronicle-copy"><strong>Crônica do {author}</strong></span>
     </a>
   );
 }

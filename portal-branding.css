@@ -1,0 +1,70 @@
+/* Lives, channels and host portraits. Load after portal.css and the shared theme.
+   Official channel pictures remain whole; React markup and link identities stay intact. */
+.portal-header .portal-byline{display:block;margin:0 0 4px;color:var(--catimba-muted,#626262);font-size:.625rem;line-height:1.4;letter-spacing:.11em}
+.portal-header .portal-wordmark{max-width:100%;font-size:clamp(1.5rem,5vw,3rem);line-height:1.05}
+.portal-header :is(.portal-wordmark a,a.portal-wordmark){display:inline-flex;align-items:center;gap:9px;min-width:0;max-width:100%;min-height:44px;text-decoration:none;color:var(--catimba-text,#111)}
+.portal-header .portal-symbol{display:block;flex:0 0 38px;width:38px;height:38px;max-width:100%;color:var(--catimba-text,#111)}
+.portal-header .portal-eyebrow{display:block;margin:4px 0 0;color:var(--catimba-muted,#626262);font-size:.5625rem;line-height:1.5;letter-spacing:.1em;overflow-wrap:break-word}
+body #main-content .portal-live-intro{display:grid;gap:7px;min-width:0;margin:0 0 14px;padding:0 0 14px;border:0;border-bottom:1px solid var(--catimba-divider,#ddd);border-radius:0;background:transparent;color:var(--catimba-text,#111)}
+body #main-content .portal-live-intro__kicker{display:flex;align-items:center;gap:7px;margin:0;font:700 .6875rem/1.4 Arial,Helvetica,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--catimba-muted,#626262)}
+body #main-content .portal-live-intro__kicker::before{content:'';flex:0 0 7px;width:7px;height:7px;border-radius:50%;background:var(--catimba-accent,#ffdb00)}
+body #main-content .portal-live-intro h2{max-width:100%;margin:0;font:700 clamp(1.5rem,2.8vw,2.5rem)/1.12 Georgia,'Times New Roman',serif;letter-spacing:-.025em;overflow-wrap:break-word;color:var(--catimba-text,#111)}
+body #main-content .portal-live-intro__schedule{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 16px;min-width:0;margin:2px 0 0;font-size:.8125rem;line-height:1.5;color:var(--catimba-muted,#626262)}
+body #main-content .portal-live-intro__schedule strong{min-width:0;font-size:.875rem;line-height:1.5;font-weight:700;color:var(--catimba-text,#111)}
+body #main-content #brand-hub{margin:0 0 8px}
+body #main-content #brand-hub .brand-channel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px;align-items:stretch;min-width:0}
+body #main-content #brand-hub .brand-primary{display:contents}
+body #main-content #brand-hub .brand-channel--primary{grid-column:1;grid-row:1}
+body #main-content #brand-hub .brand-channel--secondary{grid-column:2;grid-row:1}
+body #main-content #brand-hub .brand-channel{display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:12px;box-sizing:border-box;min-width:0;min-height:88px;margin:0;padding:10px 0;background:transparent;color:var(--catimba-text,#111);border:0;border-bottom:1px solid var(--catimba-divider,#ddd);border-radius:0;text-decoration:none}
+body #main-content #brand-hub .brand-channel:hover{background:transparent;color:var(--catimba-text,#111)}
+body #main-content #brand-hub .brand-channel-logo{display:block;width:56px;height:56px;min-width:0;max-width:100%;margin:0}
+body #main-content #brand-hub .brand-channel-logo img{display:block;width:100%;height:100%;max-width:100%;object-fit:contain;filter:none}
+body #main-content #brand-hub .brand-channel-copy{display:grid;gap:3px;min-width:0;max-width:100%;overflow-wrap:break-word}
+body #main-content #brand-hub .brand-channel-copy .brand-channel-kicker{display:block;color:var(--catimba-muted,#626262);font-size:.625rem;line-height:1.4;letter-spacing:.08em}
+body #main-content #brand-hub .brand-channel strong{color:var(--catimba-text,#111);font-size:1.125rem;line-height:1.2;letter-spacing:-.015em;overflow-wrap:anywhere}
+body #main-content #brand-hub .brand-channel-copy>span:last-child{display:block;color:var(--catimba-muted,#626262);font-size:.75rem;line-height:1.4}
+body #main-content #brand-hub .brand-channel-watch{display:block;min-width:0;max-width:100%;margin:0;color:var(--catimba-text,#111);font-size:.75rem;line-height:1.4;text-decoration:underline;text-underline-offset:3px;overflow-wrap:break-word}
+body #main-content #brand-hub .brand-channel:hover :is(strong,.brand-channel-watch){text-decoration:underline;text-underline-offset:3px}
+body #main-content #brand-hub .brand-chronicles{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;min-width:0;padding:0}
+body #main-content #brand-hub .brand-chronicle{display:flex;align-items:center;gap:12px;box-sizing:border-box;min-width:0;min-height:64px;margin:0;padding:8px 0;color:var(--catimba-text,#111);background:transparent;border:0;border-bottom:1px solid var(--catimba-divider,#ddd);border-radius:0;text-decoration:none}
+body #main-content #brand-hub .brand-chronicle img{display:block;flex:0 0 48px;width:48px;height:48px;max-width:100%;object-fit:contain;border-radius:4px;filter:none}
+body #main-content #brand-hub .brand-chronicle-copy{display:grid;gap:2px;min-width:0;max-width:100%}
+body #main-content #brand-hub .brand-chronicle strong{color:var(--catimba-text,#111);font-size:.9375rem;line-height:1.35;overflow-wrap:break-word}
+body #main-content #brand-hub .brand-chronicle-copy>span{display:block;color:var(--catimba-muted,#626262);font-size:.75rem;line-height:1.4}
+body #main-content #brand-hub .brand-chronicle:hover strong{text-decoration:underline;text-underline-offset:3px}
+body #main-content #brand-hub :is(a,button):focus-visible,.portal-header :is(.portal-wordmark a,a.portal-wordmark):focus-visible{outline:3px solid var(--catimba-focus,#806900);outline-offset:3px}
+body #main-content .portal-live-intro[hidden],body.is-broadcast #main-content .portal-live-intro{display:none}
+@media(max-width:700px){
+ .portal-header .portal-symbol{flex-basis:30px;width:30px;height:30px}
+ body #main-content .portal-live-intro{gap:6px;margin-bottom:8px;padding-bottom:10px}
+ body #main-content .portal-live-intro h2{font-size:1.5rem}
+ body #main-content #brand-hub .brand-channel-grid{gap:6px 12px}
+ body #main-content #brand-hub .brand-channel{grid-template-columns:44px minmax(0,1fr);grid-template-rows:auto auto;gap:3px 8px;align-content:center;min-height:92px;padding:8px 0}
+ body #main-content #brand-hub .brand-channel-logo{grid-column:1;grid-row:1/3;align-self:center;width:44px;height:44px}
+ body #main-content #brand-hub .brand-channel-copy{grid-column:2;grid-row:1;gap:2px}
+ body #main-content #brand-hub .brand-channel-copy .brand-channel-kicker{display:none}
+ body #main-content #brand-hub .brand-channel strong{font-size:.9375rem;line-height:1.25}
+ body #main-content #brand-hub .brand-channel-watch{grid-column:2;grid-row:2;font-size:.6875rem}
+ body #main-content #brand-hub .brand-chronicles{gap:12px}
+ body #main-content #brand-hub .brand-chronicle{gap:8px;min-height:60px;padding:8px 0}
+ body #main-content #brand-hub .brand-chronicle img{flex-basis:44px;width:44px;height:44px}
+ body #main-content #brand-hub .brand-chronicle strong{font-size:.875rem}
+}
+@media(max-width:480px){
+ body #main-content .portal-live-intro__schedule{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 12px}
+ body #main-content .portal-live-intro__schedule>span{grid-column:1/-1}
+}
+@media(max-width:260px){
+ .portal-header .portal-wordmark :is(a,.portal-symbol){gap:6px}
+ .portal-header .portal-symbol{flex-basis:26px;width:26px;height:26px}
+ .portal-header .portal-byline{font-size:.5625rem;letter-spacing:.05em}
+ .portal-header .portal-eyebrow{letter-spacing:.03em}
+ body #main-content .portal-live-intro h2{font-size:1.25rem}
+ body #main-content .portal-live-intro__schedule{grid-template-columns:minmax(0,1fr)}
+ body #main-content #brand-hub .brand-channel-grid{grid-template-columns:minmax(0,1fr)}
+ body #main-content #brand-hub .brand-channel--primary{grid-column:1;grid-row:1}
+ body #main-content #brand-hub .brand-channel--secondary{grid-column:1;grid-row:2}
+ body #main-content #brand-hub .brand-channel{min-height:80px}
+ body #main-content #brand-hub .brand-chronicles{grid-column:1;grid-row:3;grid-template-columns:minmax(0,1fr);gap:0}
+}

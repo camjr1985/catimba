@@ -28,6 +28,7 @@ export function clubCompetitions(club){
   return club?.competition?[{competition:club.competition,season:club.season}]:[];
 }
 export function filterNewsClubs(clubs,{region='',competition='',uf='',query=''}={}){
+  // The regional entry keeps clubs whose city is unknown; it is not an inferred amateur/geographic classification.
   const normalize=value=>searchKey(value).trim().replace(/\s+/g,' '),needle=normalize(query);
   const candidates=clubs.filter(club=>(!region||(region==='interior'||region==='brasil'?!worldClub(club):region==='mundo'?worldClub(club):club.region===region))&&(!competition||clubCompetitions(club).some(row=>row.competition===competition))&&(!uf||(uf.startsWith('world:')?worldClub(club)&&clubCompetitions(club).some(row=>WORLD_COUNTRIES.get(row.competition)?.key===uf.slice(6)):club.uf===uf)));
   if(!needle)return candidates;

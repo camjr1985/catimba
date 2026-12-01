@@ -31,7 +31,7 @@ img{display:block;max-width:100%;height:auto}
 .chronicle-button:hover{background:#353535}
 .chronicle-button:focus-visible{outline-color:var(--ink)}
 .chronicle-author{margin:0;padding:0;border-bottom:1px solid var(--line)}
-.chronicle-author-photo{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center;background:#eee;filter:grayscale(100%)}
+.chronicle-author-photo{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center;background:#eee;filter:none}
 .chronicle-author-photo--carlinhos{object-position:center 42%}
 .chronicle-author figcaption{padding:1.1rem 0 1.25rem}
 .chronicle-author-name{font-family:Georgia,'Times New Roman',serif;display:block;font-size:1.75rem;line-height:1.1;font-weight:400;letter-spacing:-.03em;margin-bottom:.5rem;overflow-wrap:anywhere}

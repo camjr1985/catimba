@@ -57,7 +57,8 @@ function stylesForEntry(filename) {
     'club-finder.css':/^(?:\.club-finder(?:\s|\[|:|\.|$)|body #main-content \.club-finder(?:\s|\[|:|\.|$))/,
     'competition-navigation.css':/^(?:\.competition-navigation(?:\s|,|$)|\.central-navigation-disclosure__table-action$|body\[data-site-section="tables"\] #main-content )/,
     'audience-visible.css':/^body(?:\.is-broadcast|\.is-recording-mode)? #main-content \.portal-audience(?:\s|$)/,
-    'news-editorial.css':/^body\[data-site-section="news"\] #main-content (?:\.news-|:is\(\.news-club-shortcuts-all,\.news-interior-link\))/
+    'news-editorial.css':/^body\[data-site-section="news"\] #main-content (?:\.news-|:is\(\.news-club-shortcuts-all,\.news-interior-link\))/,
+    'portal-branding.css':/^(?:\.portal-header(?:\s|$)|body(?:\.is-broadcast|\.is-recording-mode)? #main-content (?:\.portal-live-|#brand-hub\b|\.brand-))/
   };
   const tableSkin=filename==='index.html'&&tail.length>0&&tail.every(part=>Object.hasOwn(skinScopes,part.name));
   if(tableSkin)for(const part of tail)for(const rule of rulesFrom(part.css))for(const selector of rule.selectors)assert.match(selector,skinScopes[part.name],`The presentation exception must stay scoped in ${part.name}: ${selector}`);
