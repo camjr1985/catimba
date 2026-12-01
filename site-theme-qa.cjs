@@ -177,6 +177,8 @@ regularCases.push({label:'history anchor stays a text link',node:child(historyNa
 const historyFilters=child(child(historyNavigation,'div','central-navigation__filters'),'div','filters');
 const historySelect=child(child(historyFilters,'label'),'select','',{id:'competition-area'});
 const games=child(groups.picks.main,'section','',{id:'games'}),game=child(games,'article');
+const gameTitle=child(game,'h3');
+const guestForm=child(child(groups.picks.main,'section','',{id:'ranking-section'}),'form','inline-form',{id:'guest-form'}),guestInput=child(guestForm,'input','',{id:'guest-name'}),guestButton=child(guestForm,'button','',{type:'submit'});
 const scoreRow=child(game,'div','score-row');
 child(scoreRow,'span');child(scoreRow,'span','score-inputs');
 const officialSource=child(child(game,'p','official-result',{'data-official-match':'brasileirao:2026:cbf:371'}),'a');
@@ -229,7 +231,12 @@ for (const [palette, tail] of [['default', []], ['alternate', rulesFrom(alternat
   assert.ok(contrast(style(historyFocus).get('--catimba-focus'),style(historyNavigation).get('background-color'))>=3,'History focus needs contrast against the surrounding panel');
   assert.equal(style(historyButton).get('min-height'),'44px','History action keeps a touch target independent of its text height');
   assert.equal(style(historySelect).get('font-size'),'1rem','Central selects retain readable text independently of their 14px labels');
-  if(width<=260){assert.equal(style(historyShortcuts).get('grid-template-columns'),'minmax(0,1fr)','Narrow shortcuts use one readable column');assert.equal(style(historyFilters).get('display'),'grid','Narrow filters override the legacy flex layout');assert.equal(style(historyFilters).get('grid-template-columns'),'minmax(0,1fr)','Narrow filters use one full-width column');}
+  if(width<=260){assert.equal(style(historyShortcuts).get('grid-template-columns'),'minmax(0,1fr)','Narrow shortcuts use one readable column');assert.equal(style(historyFilters).get('display'),'grid','Narrow filters override the legacy flex layout');assert.equal(style(historyFilters).get('grid-template-columns'),'minmax(0,1fr)','Narrow filters use one full-width column');
+   assert.equal(style(guestForm).get('display'),'flex','The local guest form remains displayed');assert.equal(style(guestForm).get('flex-wrap'),'wrap');
+   for(const node of [guestInput,guestButton]){assert.equal(style(node).get('min-width'),'0','Local guest controls must not retain the 170px floor');assert.equal(style(node).get('max-width'),'100%');assert.equal(style(node).get('width'),'100%');assert.equal(style(node).get('box-sizing'),'border-box');assert.equal(style(node).get('font-size'),'1rem');assert.equal(style(node).get('min-height'),'44px');assert.notEqual(style(node).get('display'),'none');}
+   assert.equal(style(guestForm).get('min-width'),'0');assert.equal(style(guestInput).get('flex'),'1 1 100%');assert.equal(style(guestButton).get('flex'),'0 1 100%');assert.equal(style(guestButton).get('white-space'),'normal');
+   assert.equal(style(gameTitle).get('font-size'),'clamp(1rem,6vw,1.1875rem)');assert.equal(style(gameTitle).get('overflow-wrap'),'anywhere');assert.equal(style(gameTitle).get('word-break'),'normal');assert.equal(style(gameTitle).get('max-width'),'100%');
+  }else{assert.equal(style(guestInput).get('min-width'),'170px','The fix stays below the extreme narrow breakpoint');assert.equal(style(gameTitle).get('font-size'),'19px','Desktop/mobile game headings outside the narrow fix are unchanged');}
   if(width>=601){assert.equal(style(scoreRow).get('display'),'grid','Desktop participant and score controls share adjacent tracks');assert.equal(style(scoreRow).get('grid-template-columns'),'minmax(8rem,10rem) max-content');assert.equal(style(scoreRow).get('column-gap'),'24px');}
   else{assert.equal(style(scoreRow).get('display'),'flex','Mobile score rows retain their existing flex stack');assert.equal(style(scoreRow).get('flex-wrap'),'wrap');}
   assert.equal(style(officialSource).get('display'),'inline-block');assert.equal(style(officialSource).get('margin-inline-start'),'.5em','Official source has a visible word gap independent of markup whitespace');assert.equal(style(officialSource).get('max-width'),'calc(100% - .5em)');
