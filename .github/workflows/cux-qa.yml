@@ -1,0 +1,110 @@
+name: CUX · QA isolado dos três motores
+
+on:
+  push:
+    branches: ['codex/cux-qa-*']
+    paths: ['qa/**', '.github/workflows/cux-qa.yml']
+  pull_request:
+    branches: [main]
+    paths: ['qa/**', '.github/workflows/cux-qa.yml']
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+    inputs:
+      source_ref:
+        description: 'SHA completo da fonte a testar (vazio: qa/target.json)'
+        type: string
+        default: ''
+      suite:
+        description: 'Sete comportamentos da auditoria ou suite completa'
+        type: choice
+        options: [baseline, perf, visuals, all]
+        default: baseline
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cux-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  isolated-browsers:
+    name: Chromium · Firefox · WebKit / Ubuntu isolado
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CUX_ARTIFACTS_DIR: ${{ github.workspace }}/cux-artifacts
+      CUX_HARNESS_REF: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - name: Checkout exclusivo da suite de QA
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ env.CUX_HARNESS_REF }}
+          path: qa-harness
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Fixar e registar a fonte exata
+        id: target
+        env:
+          INPUT_SOURCE_REF: ${{ inputs.source_ref }}
+          INPUT_SUITE: ${{ inputs.suite }}
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const target = require('./qa-harness/qa/target.json');
+          const sourceRef = process.env.INPUT_SOURCE_REF || target.sourceRef;
+          const suite = process.env.INPUT_SUITE || target.suite;
+          if (!/^[a-f0-9]{40}$/.test(sourceRef)) throw new Error('A fonte deve ser um SHA completo.');
+          if (!['baseline', 'perf', 'visuals', 'all'].includes(suite)) throw new Error('Suite inválida.');
+          if (!/^\d+\.\d+\.\d+$/.test(target.playwrightVersion)) throw new Error('Playwright sem versão fixa.');
+          fs.mkdirSync(process.env.CUX_ARTIFACTS_DIR, { recursive: true });
+          fs.writeFileSync(process.env.CUX_ARTIFACTS_DIR + '/target.json', JSON.stringify({ ...target, sourceRef, suite, harnessRef: process.env.CUX_HARNESS_REF }, null, 2));
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, `source_ref=${sourceRef}\nplaywright_version=${target.playwrightVersion}\n`);
+          fs.appendFileSync(process.env.GITHUB_ENV, `CUX_SOURCE_REF=${sourceRef}\nCUX_PHASE=${target.phase}\nCUX_SUITE=${suite}\nNODE_PATH=${process.env.RUNNER_TEMP}/catimba-cux-tools/node_modules\nPLAYWRIGHT_BROWSERS_PATH=${process.env.RUNNER_TEMP}/catimba-cux-browsers\nCATIMBA_SOURCE_DIR=${process.env.GITHUB_WORKSPACE}/app-source\n`);
+          NODE
+      - name: Checkout separado da fonte (nenhuma modificação)
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ steps.target.outputs.source_ref }}
+          path: app-source
+          persist-credentials: false
+      - name: Instalar a versão fixa exclusivamente no runner descartável
+        env:
+          PLAYWRIGHT_VERSION: ${{ steps.target.outputs.playwright_version }}
+        run: |
+          npm install --prefix "$RUNNER_TEMP/catimba-cux-tools" --no-audit --no-fund --save-exact "@playwright/test@$PLAYWRIGHT_VERSION"
+          "$RUNNER_TEMP/catimba-cux-tools/node_modules/.bin/playwright" install --with-deps chromium firefox webkit
+          "$RUNNER_TEMP/catimba-cux-tools/node_modules/.bin/playwright" --version > "$CUX_ARTIFACTS_DIR/playwright-version.txt"
+          cp "$RUNNER_TEMP/catimba-cux-tools/package-lock.json" "$CUX_ARTIFACTS_DIR/tools-package-lock.json"
+          cat /etc/os-release > "$CUX_ARTIFACTS_DIR/runner-os.txt"
+      - name: Executar os casos reais (falhas do baseline permanecem vermelhas)
+        run: '"$RUNNER_TEMP/catimba-cux-tools/node_modules/.bin/playwright" test --config qa-harness/qa/playwright.config.cjs'
+      - name: Confirmar que a fonte permaneceu intacta
+        if: always()
+        run: git -C app-source diff --exit-code
+      - name: Publicar evidências, relatórios HTML/JSON, traces e screenshots
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: cux-${{ steps.target.outputs.source_ref }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: cux-artifacts/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Publicar também evidência compacta sem os traces grandes
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: cux-summary-${{ steps.target.outputs.source_ref }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            cux-artifacts/evidence.json
+            cux-artifacts/compact.json
+            cux-artifacts/results.json
+            cux-artifacts/target.json
+            cux-artifacts/playwright-version.txt
+            cux-artifacts/runner-os.txt
+            cux-artifacts/perf/
+            cux-artifacts/visuals/
+          if-no-files-found: error
+          retention-days: 30
