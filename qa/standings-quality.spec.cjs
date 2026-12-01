@@ -197,14 +197,16 @@ test('@qualidade busca Brasil e Mundo distingue Juventus e permite clubes europe
   };
   await open();
   const search = panel.getByRole('searchbox', { name: 'Buscar clube', exact: true });
-  const scope = panel.getByRole('combobox', { name: 'Cobertura dos clubes', exact: true });
+  const worldTab = panel.locator('.club-finder__tabs [data-finder-scope="mundo"]');
   const tiles = panel.locator('.news-club-button');
-  await expect(scope).toHaveValue('');
+  await expect(panel.locator('[data-finder-scope="serie-a"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(tiles).toHaveCount(20);
   await search.fill('Juventus'); await expect(tiles).toHaveCount(3);
   const initialIds = await tiles.locator('[data-club-logo]').evaluateAll(nodes => nodes.map(node => node.getAttribute('data-club-logo')).sort());
   expect(initialIds).toEqual(['ge-2588', 'ge-301', 'world-espn-111']);
   await evidence(page, info, 'juventus-brasil-and-world', { ids: initialIds });
-  await scope.selectOption('mundo'); await expect(search).toHaveValue('Juventus'); await expect(tiles).toHaveCount(1);
+  await worldTab.click(); await expect(worldTab).toHaveAttribute('aria-pressed', 'true');
+  await expect(search).toHaveValue(''); await expect(tiles).toHaveCount(20);
   await search.fill('Juventus Itália'); await expect(tiles).toHaveCount(1);
   await expect(tiles.locator('[data-club-logo="world-espn-111"]')).toHaveCount(1);
   await expect(tiles.locator('img')).toHaveAttribute('src', /^https:\/\/a\.espncdn\.com\/i\/teamlogos\/soccer\/500\/111\.png(?:\?.*)?$/);
@@ -218,7 +220,8 @@ test('@qualidade busca Brasil e Mundo distingue Juventus e permite clubes europe
     ['Real Madrid', 'Real Madrid', 'world-espn-86', 'qa-real-madrid'],
     ['Barça', 'Barcelona', 'world-espn-83', 'qa-barcelona'],
   ]) {
-    await open(); await expect(scope).toHaveValue('mundo'); await search.fill(query);
+    await open(); expect(new URL(page.url()).searchParams.get('regiao')).toBe('mundo');
+    await expect(panel.locator('.club-finder')).toHaveAttribute('data-finder-view', 'world'); await search.fill(query);
     const choice = panel.getByRole('button', { name: `Notícias do ${name}`, exact: true });
     await expect(choice).toBeVisible(); await expect(choice.locator(`[data-club-logo="${id}"]`)).toHaveCount(1);
     await choice.click(); await expect.poll(() => new URL(page.url()).searchParams.get('clube')).toBe(id);
@@ -233,6 +236,45 @@ test('@qualidade publicidade conserva hidratação e interação depois dos dest
   const data = await install(page), hydrationErrors = [];
   page.on('console', message => { if (message.type() === 'error' && /hydrat|Minified React error|ReactDOM|server rendered/i.test(message.text())) hydrationErrors.push(message.text()); });
   await page.goto('?secao=news', { waitUntil: 'domcontentloaded' });
+  // Keep branding in this existing interaction case: no additional test count,
+  const brandLinks=page.locator('#brand-hub a.brand-channel, #brand-hub a.brand-chronicle');
+  expect(await brandLinks.evaluateAll(nodes=>nodes.map(node=>node.getAttribute('href')))).toEqual(['https://www.youtube.com/@resenhaesportesmais','https://www.youtube.com/@tibacast','./cronica-carlinhos.html','./cronica-tiba.html']);
+  await brandLinks.first().focus();for(let index=0;index<4;index++){await expect(brandLinks.nth(index)).toBeFocused();if(index<3)await page.keyboard.press('Tab');}
+  // no remote media placeholders for the checked local channel/host assets.
+  const inspectMedia = locator => locator.evaluateAll(images => images.map(image => {
+    const rect = image.getBoundingClientRect(), ancestors = [];
+    for (let node = image; node; node = node.parentElement) ancestors.push({ tag: node.tagName, className: node.getAttribute('class') || '', filter: getComputedStyle(node).filter });
+    return { src: image.currentSrc || image.src, complete: image.complete, naturalWidth: image.naturalWidth,
+      width: rect.width, height: rect.height, objectFit: getComputedStyle(image).objectFit, ancestors };
+  }));
+  for (const [width, height] of [[390, 844], [1280, 900]]) {
+    await page.setViewportSize({ width, height });
+    const logos = page.locator('#brand-hub .brand-channel-logo img'), portraits = page.locator('#brand-hub .brand-chronicle img');
+    await expect(logos).toHaveCount(2); await expect(portraits).toHaveCount(2);
+    await expect.poll(async () => [...await inspectMedia(logos), ...await inspectMedia(portraits)].every(image => image.complete && image.naturalWidth > 0)).toBe(true);
+    const media = { logos: await inspectMedia(logos), portraits: await inspectMedia(portraits) };
+    for (const image of [...media.logos, ...media.portraits]) {
+      expect(new URL(image.src).origin).toBe(ORIGIN); expect(new URL(image.src).pathname).toMatch(/^\/assets\/hosts\/[^/]+\.webp$/);
+      expect(image.width).toBeGreaterThan(0); expect(image.height).toBeGreaterThan(0);
+      for (const ancestor of image.ancestors) expect(ancestor.filter, `${image.src}: ${ancestor.tag}.${ancestor.className}`).toBe('none');
+    }
+    for (const image of media.logos) expect(image.objectFit).toBe('contain');
+    const intro = page.locator('.portal-live-intro'); await expect(intro).toBeVisible();
+    await expect(intro).toContainText('Quartas e sextas'); await expect(intro).toContainText('18h15 do Brasa'); await expect(intro).toContainText('22h15 de Portugal');
+    await expect(page.locator('#brand-hub .brand-chronicle')).toHaveCount(2);
+    for (const card of await page.locator('#brand-hub .brand-chronicle').all()) expect(await card.textContent()).not.toMatch(/Em breve|Em construção/i);
+    const byline = page.locator('.portal-header .portal-byline'), eyebrow = page.locator('.portal-header .portal-eyebrow');
+    await expect(byline).toBeVisible(); await expect(eyebrow).toBeVisible(); await expect(byline).toContainText('CARLINHOS E TIBA');
+    const masthead = await page.locator('.portal-header').evaluate(header => {
+      const byline = header.querySelector('.portal-byline'), eyebrow = header.querySelector('.portal-eyebrow');
+      return { namesBottom: byline.getBoundingClientRect().bottom, eyebrowTop: eyebrow.getBoundingClientRect().top,
+        namesFirst: !!(byline.compareDocumentPosition(eyebrow) & Node.DOCUMENT_POSITION_FOLLOWING) };
+    });
+    expect(masthead.namesFirst).toBe(true); expect(masthead.namesBottom).toBeLessThanOrEqual(masthead.eyebrowTop + 1);
+    const symbol = page.locator('.portal-header img.portal-symbol'); await expect(symbol).toBeVisible();
+    await expect.poll(() => symbol.evaluate(image => image.complete && image.naturalWidth > 0)).toBe(true);
+    await noDocumentOverflow(page); await evidence(page, info, `branding-colors-${width}`, { ...media, masthead, schedule: await intro.innerText(), times: 'Literal user-confirmed display values; no timezone conversion performed.' });
+  }
   const slot = page.locator('#brand-ad-slot'), ad = slot.locator('.brand-ad');
   await expect(slot).toHaveCount(1); await expect(slot).toBeVisible();
   expect(await slot.evaluate(el => !!(el.compareDocumentPosition(document.querySelector('.news-featured')) & Node.DOCUMENT_POSITION_PRECEDING))).toBe(true);
@@ -240,13 +282,24 @@ test('@qualidade publicidade conserva hidratação e interação depois dos dest
   await ad.locator('summary').click(); await expect(ad.locator('.brand-ad-action')).toHaveText('Fechar formatos');
   await expect(ad.locator('.brand-ad-formats')).toBeVisible();
   await ad.locator('summary').click(); await expect(ad.locator('.brand-ad-action')).toHaveText('Ver formatos');
-  await page.locator('.portal-header .site-sections-links').getByRole('link', { name: 'Tabelas do seu clube', exact: true }).click();
+  await page.locator('.portal-header .site-sections-links').getByRole('link', { name: 'Tabelas', exact: true }).click();
   await expect(slot).toBeHidden();
-  await page.locator('.portal-header .site-sections-links').getByRole('link', { name: 'Notícias do seu clube', exact: true }).click();
+  await page.locator('.portal-header .site-sections-links').getByRole('link', { name: 'Notícias', exact: true }).click();
   await expect(slot).toBeVisible();
   expect(await page.evaluate(() => window.__qaAdSlot === document.getElementById('brand-ad-slot') && window.__qaAdDetails === window.__qaAdSlot.querySelector('details'))).toBe(true);
   await ad.locator('summary').click(); await expect(ad.locator('.brand-ad-action')).toHaveText('Fechar formatos');
   await noDocumentOverflow(page); await evidence(page, info, 'advertising-after-highlights', { hydrationErrors });
+  for (const name of ['carlinhos', 'tiba']) {
+    await page.goto(`cronica-${name}.html`, { waitUntil: 'domcontentloaded' });
+    const portrait = page.locator('.chronicle-author-photo'); await expect(portrait).toHaveCount(1);
+    await expect.poll(() => portrait.evaluate(image => image.complete && image.naturalWidth > 0)).toBe(true);
+    for (const [width, height] of [[390, 844], [1280, 900]]) {
+      await page.setViewportSize({ width, height }); const media = await inspectMedia(portrait);
+      expect(media).toHaveLength(1); expect(new URL(media[0].src).origin).toBe(ORIGIN); expect(media[0].width).toBeGreaterThan(0);
+      for (const ancestor of media[0].ancestors) expect(ancestor.filter, `${name}: ${ancestor.tag}.${ancestor.className}`).toBe('none');
+      await noDocumentOverflow(page); await evidence(page, info, `branding-chronicle-${name}-${width}`, { media });
+    }
+  }
   expect(hydrationErrors).toEqual([]); expect(data.pageErrors).toEqual([]);
 });
 
@@ -256,18 +309,23 @@ test('@qualidade Mundo expõe país e liga e o atalho Champions troca o recorte 
   const panel = page.locator('#club-selection');
   const open = async () => { if (!(await panel.evaluate(el => el.open))) await panel.locator(':scope > summary').click(); };
   await open();
-  const scope = panel.getByRole('combobox', { name: 'Cobertura dos clubes', exact: true });
+  const worldTab = panel.locator('.club-finder__tabs [data-finder-scope="mundo"]');
   const search = panel.getByRole('searchbox', { name: 'Buscar clube', exact: true });
-  await scope.selectOption('mundo');
+  await worldTab.click(); await expect(worldTab).toHaveAttribute('aria-pressed', 'true');
+  const advanced = panel.locator('.news-club-filter-details');
+  await advanced.getByText('Mais filtros', { exact: true }).click();
+  await expect(advanced).toHaveJSProperty('open', true);
   const country = panel.getByRole('combobox', { name: 'País das ligas dos clubes', exact: true });
   const league = panel.getByRole('combobox', { name: 'Liga ou competição internacional', exact: true });
   await expect(country).toBeVisible(); await expect(league).toBeVisible();
-  expect(await country.evaluate(el => el.closest('.news-club-filter-details') === null)).toBe(true);
-  expect(await league.evaluate(el => el.closest('.news-club-filter-details') === null)).toBe(true);
+  expect(await country.evaluate(el => !!el.closest('.news-club-filter-details[open]'))).toBe(true);
+  expect(await league.evaluate(el => !!el.closest('.news-club-filter-details[open]'))).toBe(true);
   const countries = await country.locator('option').evaluateAll(nodes => nodes.map(node => node.value));
   for (const value of ['world:italy', 'world:england', 'world:spain', 'world:international']) expect(countries).toContain(value);
-  await search.fill('Juventus'); await country.selectOption('world:italy'); await expect(search).toHaveValue('Juventus');
-  await league.selectOption('serie-a-italiana'); await expect(search).toHaveValue('Juventus');
+  // The text search intentionally spans the complete catalogue. The qualified
+  // name distinguishes Italy from the two Brazilian homonyms verified above.
+  await search.fill('Juventus Itália'); await country.selectOption('world:italy'); await expect(search).toHaveValue('Juventus Itália');
+  await league.selectOption('serie-a-italiana'); await expect(search).toHaveValue('Juventus Itália');
   const tiles = panel.locator('.news-club-button'); await expect(tiles).toHaveCount(1);
   await expect(tiles.locator('[data-club-logo="world-espn-111"]')).toHaveCount(1);
   await panel.getByRole('button', { name: 'Notícias do Juventus', exact: true }).click();
@@ -276,24 +334,23 @@ test('@qualidade Mundo expõe país e liga e o atalho Champions troca o recorte 
   const cards = page.locator('.news-room article.news-card'); await expect(cards).toHaveCount(1);
   expect(await cards.getAttribute('data-news-id')).toBe(data.items.find(item => item.id === 'qa-juventus').url);
   await open(); await expect(country).toHaveValue('world:italy'); await expect(league).toHaveValue('serie-a-italiana');
-  await panel.getByRole('button', { name: 'Champions League', exact: true }).click();
-  await expect(scope).toHaveValue('mundo'); await expect(country).toHaveValue('');
+  await panel.locator('.news-world-champions').click();
+  await expect(worldTab).toHaveAttribute('aria-pressed', 'true'); await expect(country).toHaveValue('');
   await expect(league).toHaveValue('champions-league'); await expect(search).toHaveValue('');
   await expect(panel.locator('.news-club-summary')).toContainText('36 clubes nesta seleção');
   const world = JSON.parse(fs.readFileSync(path.join(process.env.CATIMBA_SOURCE_DIR, 'world-clubs-data.json'), 'utf8'));
   const expected = world.clubs.filter(club => (club.competitions || []).includes('champions-league')).map(club => club.id).sort();
   expect(expected).toHaveLength(36);
-  const observed = [];
-  for (let index = 0; index < 3; index++) {
-    await expect(tiles).toHaveCount(12);
-    await expect(panel.locator('.news-club-pager')).toContainText(`Página ${index + 1} de 3`);
-    observed.push(...await tiles.locator('[data-club-logo]').evaluateAll(nodes => nodes.map(node => node.getAttribute('data-club-logo'))));
-    if (index < 2) await panel.getByRole('button', { name: 'Próximos clubes', exact: true }).click();
-  }
-  expect(observed.sort()).toEqual(expected); expect(new Set(observed).size).toBe(36);
+  await expect(tiles).toHaveCount(20); await expect(panel.locator('.news-club-pager')).toContainText('20 de 36');
+  const firstTwenty = await tiles.locator('[data-club-logo]').evaluateAll(nodes => nodes.map(node => node.getAttribute('data-club-logo')));
+  await panel.getByRole('button', { name: 'Mostrar mais clubes', exact: true }).click();
+  await expect(tiles).toHaveCount(36); await expect(panel.locator('.news-club-pager')).toContainText('36 de 36');
+  await expect(panel.getByRole('button', { name: 'Mostrar mais clubes', exact: true })).toBeDisabled();
+  const observed = await tiles.locator('[data-club-logo]').evaluateAll(nodes => nodes.map(node => node.getAttribute('data-club-logo')));
+  expect(observed.slice(0,20)).toEqual(firstTwenty); expect([...observed].sort()).toEqual(expected); expect(new Set(observed).size).toBe(36);
   for (const [width, height] of [[240, 900], [320, 568], [390, 844], [768, 900], [1280, 900]]) {
-    await page.setViewportSize({ width, height }); await scope.scrollIntoViewIfNeeded();
-    for (const field of [scope, country, league]) {
+    await page.setViewportSize({ width, height }); await country.scrollIntoViewIfNeeded();
+    for (const field of [country, league]) {
       await expect(field).toBeVisible();
       const rect = await field.evaluate(el => { const r = el.getBoundingClientRect(), style = getComputedStyle(el); return { x: r.x, right: r.right, height: r.height, font: parseFloat(style.fontSize) }; });
       expect(rect.x).toBeGreaterThanOrEqual(-1); expect(rect.right).toBeLessThanOrEqual(width + 1);
