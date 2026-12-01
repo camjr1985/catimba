@@ -28,6 +28,7 @@ const warningText=warning=>{
   return 'Há uma pendência na conferência dos dados. A migração ainda não está liberada.';
 };
 const conflictText=key=>key==='catimba:v2'?'Palpites e campinhos':key==='catimba'?'Histórico legado':key?.startsWith('catimba:news-editorial:')?'Rascunhos das notícias':key?.startsWith('catimba:news-featured:')?'Destaques das notícias':key?.startsWith('catimba:news-club:')?'Clube preferido':key?.startsWith('catimba:live-pitch-positions:')?'Posições do campinho ao vivo':'Cópias e registros de recuperação';
+const unrecognizedNames=result=>[result?.summary?.unrecognizedLocalStorageKeys,result?.unrecognizedLocalStorageKeys,result?.backup?.unrecognizedLocalStorageKeys].find(Array.isArray)?.filter(name=>typeof name==='string')||[];
 function originText(value){try{const url=new globalThis.URL(value);return url.origin+(url.pathname==='/'?'/':url.pathname);}catch{return 'Origem não informada';}}
 function dateText(value){const time=Date.parse(value);return Number.isFinite(time)?new Intl.DateTimeFormat('pt-BR',{dateStyle:'short',timeStyle:'short'}).format(time):'Data não informada';}
 
@@ -109,7 +110,7 @@ export function mountDomainMigration(container,{createService,origin,document:pr
     busy=value;busyKind=value?kind:'';root.setAttribute('aria-busy',String(value));
     lockOutside(persistentLock||value&&kind==='import');controls();
   }
-  function preview(target,summary,complete){
+  function preview(target,summary,complete,names=[]){
     target.replaceChildren();target.hidden=false;
     const source=summary?.source;target.append(make('p',`Origem do arquivo: ${originText(source?.origin?(source.origin+(source.path||'/')):null)}`,'domain-migration__origin'),make('p',`Preparado em: ${dateText(summary?.createdAt)}`,'domain-migration__date'));
     const metrics=make('dl',undefined,'domain-migration__metrics');
@@ -118,6 +119,11 @@ export function mountDomainMigration(container,{createService,origin,document:pr
     for(const [key,label,value] of [['predictions','Palpites no estado principal',summary?.predictions],['newsDrafts','Rascunhos guardados',summary?.newsDrafts],['recovery','Cópias de recuperação',recoveries]]){const metric=make('div');metric.dataset.metric=key;metric.append(make('dt',label),make('dd',count(value)));metrics.append(metric);}target.append(metrics);
     const details=make('dl',undefined,'domain-migration__counts');
     for(const [key,label] of [['completePredictions','Palpites completos'],['participants','Participantes'],['lineups','Campinhos'],['teamLineups','Escalações de equipes'],['champions','Palpites de campeão'],['livePositions','Posições do campinho ao vivo'],['localKeys','Registros locais'],['predictionSnapshots','Versões de palpites'],['migrationArchives','Arquivos de migrações anteriores']]){const row=make('div');row.append(make('dt',label),make('dd',count(summary?.[key])));details.append(row);}target.append(details);
+    if(names.length){
+      const review=make('details',undefined,'domain-migration__review-keys'),list=make('ul');
+      review.append(make('summary','Registros a revisar'),make('p','Esses nomes ainda precisam de revisão. A migração continua bloqueada.'));
+      for(const name of names){const item=make('li');item.append(make('code',name));list.append(item);}review.append(list);target.append(review);
+    }
     if(summary?.predictions===0)target.append(make('p','O estado principal deste perfil tem 0 palpites com placar. Isso não comprova resgate dos dados de outro perfil; confira também as cópias de recuperação.','domain-migration__notice'));
     if(!complete)target.append(make('p','Cópia incompleta, somente para recuperação. Ela não libera a troca de domínio.','domain-migration__notice'));
   }
@@ -130,7 +136,7 @@ export function mountDomainMigration(container,{createService,origin,document:pr
       const result=await service.exportBackup();if(disposed||token!==generation)return;
       showWarnings(result?.warnings);
       if(!result?.ok||typeof result.serialized!=='string'){setStatus(reasonText(result?.reason),'error',true);return;}
-      prepared=result;preview(exportPreview,result.summary,result.complete===true);downloadButton.hidden=false;downloadButton.textContent=result.complete===true?'Baixar backup':'Baixar cópia parcial';
+      prepared=result;preview(exportPreview,result.summary,result.complete===true,unrecognizedNames(result));downloadButton.hidden=false;downloadButton.textContent=result.complete===true?'Baixar backup':'Baixar cópia parcial';
       setStatus(result.complete===true?'Leitura concluída deste perfil. Confira a origem e os números antes de baixar.':'Nem todas as fontes puderam ser conferidas. A cópia parcial serve para recuperação; a migração não está liberada.',result.complete===true?'info':'warning',true);
     }catch{if(!disposed&&token===generation)setStatus('Não foi possível preparar o backup. Nenhum download foi solicitado.','error',true);}
     finally{if(!disposed&&token===generation){setBusy(false);cancelButton.hidden=!selection;}}
@@ -152,7 +158,7 @@ export function mountDomainMigration(container,{createService,origin,document:pr
       const service=await getService();if(disposed||token!==generation)return;
       const result=await service.exportBackup();if(disposed||token!==generation)return;showWarnings(result?.warnings);
       if(!result?.ok||typeof result.serialized!=='string'){prepared=null;downloadButton.hidden=true;setStatus(reasonText(result?.reason),'error',true);return;}
-      prepared=result;preview(exportPreview,result.summary,result.complete===true);downloadButton.textContent=result.complete===true?'Baixar backup':'Baixar cópia parcial';
+      prepared=result;preview(exportPreview,result.summary,result.complete===true,unrecognizedNames(result));downloadButton.textContent=result.complete===true?'Baixar backup':'Baixar cópia parcial';
       if(wasComplete!==(result.complete===true)){
         setStatus(result.complete===true?'A nova leitura está completa. Confira os números e solicite o download novamente.':'A nova leitura ficou incompleta. Confira os números; baixar uma cópia parcial exige uma nova ação e não libera a migração.',result.complete===true?'info':'warning',true);return;
       }
@@ -175,7 +181,7 @@ export function mountDomainMigration(container,{createService,origin,document:pr
       const service=await getService();if(disposed||token!==generation)return;
       const result=await service.inspectBackup(serialized);if(disposed||token!==generation)return;
       if(!result?.ok){setStatus('Este arquivo de migração não pôde ser validado. Nenhum dado foi restaurado.','error',true);return;}
-      selection={...result,serialized};preview(importPreview,result.summary,result.complete===true);showWarnings(result.backup?.warnings||result.warnings);
+      selection={...result,serialized};preview(importPreview,result.summary,result.complete===true,unrecognizedNames(result));showWarnings(result.backup?.warnings||result.warnings);
       const stored=result.backup?.localStorage?.find(row=>row.key==='catimba:v2'),memory=result.backup?.memoryState?.raw;
       primaryLabel.hidden=!(typeof memory==='string'&&memory!==stored?.value);
       if(primary.children?.[2])primary.children[2].disabled=!stored;
@@ -191,7 +197,7 @@ export function mountDomainMigration(container,{createService,origin,document:pr
       const service=await getService();if(disposed||token!==generation)return;
       const result=await service.importBackup(serialized,{conflictPolicy:policy,...(primary.value?{primarySource:primary.value}:{}),allowIncomplete:false});
       if(disposed||token!==generation)return;showWarnings(result?.warnings);
-      if(result?.summary)preview(importPreview,result.summary,true);
+      if(result?.summary)preview(importPreview,result.summary,true,unrecognizedNames(result));
       if(result?.ok===true&&result.confirmed===true&&result.needsReview!==true){
         reloadRequired=true;persistentLock=true;reloadButton.hidden=false;reloadButton.textContent='Recarregar com os dados importados';conflictBox.hidden=true;setStatus('Gravação e cópias conferidas. A edição fica bloqueada até recarregar o portal para usar os dados importados.','success',true);return;
       }

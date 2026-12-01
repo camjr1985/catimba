@@ -117,6 +117,27 @@ function fakeIndexedDB({openDelay=0,requestDelay=0}={}){
     assert.equal((await factory(createDomainBackup,{flush:()=>new Promise(()=>{}),timeoutMs:5}).exportBackup()).complete,false);
     const unknown=storage([['catimba:future-author-data','preserve manually']]);assert.equal((await factory(createDomainBackup,{local:unknown}).exportBackup()).complete,false);
   });
+  await test('unknown-key diagnostics export names only, remain incomplete, and cannot activate unknown values',async()=>{
+    const names=['catimba:future-alpha','catimba:future-beta'],local=storage([['catimba:v2',rawState],[names[0],'UNKNOWN-VALUE-SENTINEL-A'],[names[1],'UNKNOWN-VALUE-SENTINEL-B']]),original=[...local.rows],getItem=local.getItem;
+    local.getItem=function(key){assert.ok(!names.includes(key),'unknown values must never be read');return getItem.call(this,key);};
+    const migration=factory(createDomainBackup,{local}),result=await migration.exportBackup();
+    assert.equal(result.ok,true);assert.equal(result.complete,false);assert.equal(result.backup.sources.unknown,'present');assert.deepEqual(result.backup.unrecognizedLocalStorageKeys,names);assert.deepEqual(result.summary.unrecognizedLocalStorageKeys,names);
+    assert.ok(!result.serialized.includes('UNKNOWN-VALUE-SENTINEL'));assert.ok(!result.backup.localStorage.some(row=>names.includes(row.key)));assert.deepEqual([...local.rows],original);
+    const readback=migration.inspectBackup(result.serialized);assert.equal(readback.ok,true);assert.equal(readback.complete,false);assert.deepEqual(readback.backup.unrecognizedLocalStorageKeys,names);assert.deepEqual(readback.summary.unrecognizedLocalStorageKeys,names);
+    const destinationLocal=storage(),destinationStores=stores(),destination=factory(createDomainBackup,{local:destinationLocal,dbs:destinationStores,origin:DESTINATION});
+    assert.equal((await destination.importBackup(result.serialized)).reason,'incomplete-backup');assert.equal(destinationLocal.rows.size,0);assert.equal(destinationStores.archives.rows.length,0);
+    const recovered=await destination.importBackup(result.serialized,{allowIncomplete:true});assert.equal(recovered.confirmed,false);assert.equal(recovered.needsReview,true);assert.ok(names.every(name=>!destinationLocal.rows.has(name)));
+  });
+  await test('optional names diagnostic remains backward compatible with v1 and future recognized names',()=>{
+    const oldFile=clone(cleanBackup);delete oldFile.unrecognizedLocalStorageKeys;assert.equal(parseDomainBackup(JSON.stringify(oldFile)).complete,true);assert.deepEqual(owner.inspectBackup(JSON.stringify(oldFile)).summary.unrecognizedLocalStorageKeys,[]);
+    oldFile.complete=false;oldFile.sources.unknown='present';oldFile.warnings=['unknown-catimba-keys'];assert.equal(parseDomainBackup(JSON.stringify(oldFile)).complete,false);
+    oldFile.unrecognizedLocalStorageKeys=['catimba:v2'];const readback=owner.inspectBackup(JSON.stringify(oldFile));assert.equal(readback.ok,true);assert.deepEqual(readback.summary.unrecognizedLocalStorageKeys,['catimba:v2']);assert.equal(readback.complete,false);
+  });
+  await test('invalid diagnostic names are rejected without writes or a relaxed completion gate',async()=>{
+    const invalid=[null,'catimba:future',{},['other-app:key'],['catimba:future','catimba:future'],['catimba:__proto__'],['catimba:constructor'],['catimba:prototype'],['catimba:'+ 'x'.repeat(3000)],Array.from({length:2001},(_,i)=>`catimba:future-${i}`),[{name:'catimba:future'}]];
+    for(const names of invalid){const file=clone(cleanBackup);file.complete=false;file.sources.unknown='present';file.unrecognizedLocalStorageKeys=names;const local=storage(),dbs=stores(),target=factory(createDomainBackup,{local,dbs,origin:DESTINATION});assert.equal(target.inspectBackup(JSON.stringify(file)).ok,false);assert.equal((await target.importBackup(JSON.stringify(file))).ok,false);assert.equal(local.rows.size,0);assert.equal(dbs.archives.rows.length,0);}
+    const inconsistent=clone(cleanBackup);inconsistent.unrecognizedLocalStorageKeys=['catimba:future'];assert.throws(()=>parseDomainBackup(JSON.stringify(inconsistent)),/inconsistent-completeness/);assert.equal({}.polluted,undefined);
+  });
   await test('changed state during asynchronous export yields incomplete file',async()=>{
     const local=storage([['catimba:v2',rawState]]),dbs=stores(),original=dbs.predictions.read;dbs.predictions.read=async function(){local.setItem('catimba:v2',JSON.stringify(empty()));return original.call(this);};
     assert.equal((await factory(createDomainBackup,{local,dbs}).exportBackup()).complete,false);

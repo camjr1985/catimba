@@ -1,5 +1,5 @@
-import {createDomainBackup} from './domain-backup.js?v=20261201-migracao-backup-1';
-import {mountDomainMigration} from './domain-migration-ui.js?v=20261201-migracao-backup-1';
+import {createDomainBackup} from './domain-backup.js?v=20261201-migracao-backup-2';
+import {mountDomainMigration} from './domain-migration-ui.js?v=20261201-migracao-backup-2';
 
 /** Use the portal's existing motor instance; opening the home never starts it. */
 export function mountDomainMigrationAdapter(container,{loadSports,document:providedDocument,view:providedView,createBackup=createDomainBackup,mountUI=mountDomainMigration}={}){

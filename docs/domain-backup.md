@@ -49,7 +49,7 @@ O módulo não monta UI, não baixa arquivos, não recarrega a página e não di
 - Arquivos de migrações anteriores em `catimba-domain-migration` versão 1, store `archives`.
 - Estado atual em memória, separado do valor salvo para não escolher silenciosamente entre versões.
 
-Caches regeneráveis de notícias, tabelas, calendário, resultados e regulamentos não são migrados. Dados de outras aplicações e o controle de visita/audiência por sessão não são lidos para o arquivo. Uma chave Catimba desconhecida torna o resultado incompleto, em vez de prometer cobertura de um formato futuro. Não há armazenamento persistente separado para o filtro de tópicos; ele pertence à URL/memória da navegação.
+Caches regeneráveis de notícias, tabelas, calendário, resultados e regulamentos não são migrados. Dados de outras aplicações e o controle de visita/audiência por sessão não são lidos para o arquivo. Uma chave Catimba desconhecida torna o resultado incompleto, em vez de prometer cobertura de um formato futuro. O campo opcional `unrecognizedLocalStorageKeys` no arquivo e no `summary` lista somente os nomes desconhecidos encontrados; seus valores não são lidos, exportados ou importados. A UI pode exibir os nomes como texto para diagnóstico, sem inferir a categoria ou liberar a migração. Não há armazenamento persistente separado para o filtro de tópicos; ele pertence à URL/memória da navegação.
 
 Os rascunhos já salvos entram no arquivo; a UI precisa aplicar os ainda abertos. Sem `prepare`, `flush` e estado em memória válido, o arquivo pode ser baixado para recuperação, mas `complete` será falso. Uma fonte indisponível não é tratada como vazia. A leitura de IndexedDB ausente aborta a criação durante `onupgradeneeded`; nenhuma DB é criada só para exportar.
 
@@ -65,6 +65,8 @@ Os rascunhos já salvos entram no arquivo; a UI precisa aplicar os ainda abertos
 - Falha posterior às primeiras escritas: `{ok:false, confirmed:false, reason, rolledBack, recoveryArchiveId, needsReview:true}`. `rolledBack:false` exige revisão a partir dos arquivos preservados; não oferecer falso sucesso/recarregamento automático.
 
 `summary` contém contagens de participantes, palpites preenchidos (zero conta como preenchido), palpites completos, campinhos pessoais, escalações de times, campeões, rascunhos, posições ao vivo, cópias locais, réplicas e arquivos de migração. Contagem zero confirmada não prova que este seja o navegador onde o usuário preencheu os palpites. Confirmar com o usuário antes de liberar DNS se os dados esperados não aparecerem.
+
+`unrecognizedLocalStorageKeys` é opcional para manter a leitura de arquivos v1 anteriores; o `summary` usa uma lista vazia quando o campo não existe. Quando presente, aceita até 2.000 nomes únicos, com até 3.000 caracteres cada, no namespace `catimba`/`catimba:`, sem segmentos reservados de prototype. A validação não depende da classificação atual: uma versão futura pode reconhecer um nome registrado por um arquivo parcial antigo e deve continuar lendo esse diagnóstico. Nomes não vazios não podem acompanhar `complete:true`; `sources.unknown` e os bloqueios de arquivo incompleto permanecem. A lista não é uma ordem de restauração e nunca cria chaves no destino.
 
 ## Segurança de escrita e limites
 

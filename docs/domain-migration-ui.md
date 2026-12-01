@@ -16,6 +16,8 @@ Uma aba que ainda usa a versão anterior não possui os novos hooks de memória.
 
 Os dados e downloads são locais; não são enviados a um servidor pela ferramenta. O formato, limites, categorias, arquivos de segurança e políticas de rollback estão em [domain-backup.md](domain-backup.md).
 
+Quando houver chaves Catimba ainda não reconhecidas, a prévia oferece **Registros a revisar** com seus nomes como texto literal. Os valores dessas chaves não são lidos nem incluídos no arquivo. A cópia continua parcial e a restauração permanece bloqueada. Arquivos v1 anteriores sem o campo opcional `unrecognizedLocalStorageKeys` continuam legíveis. Identificar os nomes não classifica automaticamente os registros como cache nem libera a mudança de domínio.
+
 ## Integração e validação
 
 `domain-migration-adapter.js` injeta o motor existente, seu validador real, snapshot isolado da memória e barreira da recuperação/fila. Não força persistência para esconder divergência entre memória e armazenamento. O módulo independente lê e confere as fontes nativas.
