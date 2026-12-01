@@ -1,0 +1,90 @@
+name: Palpites compartilhados · entrada inativa
+
+on:
+  push:
+    branches: ['codex/shared-picks-config-staging-20261201']
+    paths:
+      - 'qa/shared-picks-development/ui/shared-picks-staging-entry.js'
+      - 'qa/shared-picks-development/ui/shared-picks-staging-entry-qa.cjs'
+      - 'qa/shared-picks-development/ui/shared-picks-staging-config.json'
+      - 'qa/shared-picks-development/ui/shared-picks-disabled.browser.spec.cjs'
+      - '.github/workflows/shared-picks-disabled-qa.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: catimba-shared-picks-disabled-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  disabled-entry:
+    name: Entrada desativada · Chromium, Firefox, WebKit
+    runs-on: ubuntu-24.04
+    # Same official, immutable image as the frozen 66-case UI workflow.
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579
+      options: --ipc=host --user 1001
+    defaults:
+      run:
+        shell: bash
+    timeout-minutes: 25
+    env:
+      CUX_SOURCE_REF: ${{ github.sha }}
+      PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24.22.3'
+      - name: Confirmar runner e registrar fonte publicada intacta
+        run: |
+          export CATIMBA_SOURCE_DIR="$PWD"
+          export CUX_ARTIFACTS_DIR="$PWD/shared-disabled-artifacts"
+          echo "CATIMBA_SOURCE_DIR=$CATIMBA_SOURCE_DIR" >> "$GITHUB_ENV"
+          echo "CUX_ARTIFACTS_DIR=$CUX_ARTIFACTS_DIR" >> "$GITHUB_ENV"
+          node -e 'if(process.platform!=="linux"||process.env.GITHUB_ACTIONS!=="true"||process.env.RUNNER_OS!=="Linux"||process.versions.node!=="24.22.3")throw Error("Only pinned isolated Linux Actions is authorized");require("node:fs").mkdirSync(process.env.CUX_ARTIFACTS_DIR,{recursive:true});'
+          test "$(id -u)" -eq 1001
+          node -e 'const fs=require("node:fs"),path=require("node:path");for(const file of ["qa/shared-picks-development/firebase/firebase-sdk-loader.js","qa/shared-picks-development/firebase/firebase-adapter.js","qa/shared-picks-development/ui/shared-picks-bootstrap-qa.cjs"])if(!fs.statSync(file).isFile())throw Error("Missing static entry QA dependency: "+file);fs.writeFileSync(path.join(process.env.CUX_ARTIFACTS_DIR,"environment.json"),JSON.stringify({platform:process.platform,node:process.versions.node,uid:process.getuid(),runnerOS:process.env.RUNNER_OS},null,2));'
+          git -c safe.directory="$PWD" rev-parse HEAD > "$CUX_ARTIFACTS_DIR/source-ref.txt"
+          sha256sum app.js portal.js CNAME index.html site-version.json > "$CUX_ARTIFACTS_DIR/published-source.sha256"
+          find qa/shared-picks-development/core qa/shared-picks-development/ui qa/shared-picks-development/firebase -type f -print0 | sort -z | xargs -0 sha256sum > "$CUX_ARTIFACTS_DIR/source-sha256.txt"
+          echo "NODE_PATH=$RUNNER_TEMP/catimba-shared-disabled-tools/node_modules" >> "$GITHUB_ENV"
+          echo "PLAYWRIGHT_BROWSERS_PATH=/ms-playwright" >> "$GITHUB_ENV"
+      - name: Executar somente os novos contratos Node da entrada
+        run: |
+          set -o pipefail
+          node qa/shared-picks-development/ui/shared-picks-staging-entry-qa.cjs 2>&1 | tee "$CUX_ARTIFACTS_DIR/staging-entry-contracts.log"
+      - name: Preparar pacote e conferir navegadores da imagem oficial
+        timeout-minutes: 10
+        run: |
+          npm install --prefix "$RUNNER_TEMP/catimba-shared-disabled-tools" --no-audit --no-fund --save-exact @playwright/test@1.65.1
+          node -e 'const fs=require("node:fs"),{chromium,firefox,webkit}=require("@playwright/test");for(const [name,engine]of Object.entries({chromium,firefox,webkit})){const file=engine.executablePath();if(!file.startsWith("/ms-playwright/")||!fs.statSync(file).isFile())throw Error("Missing image browser: "+name);fs.accessSync(file,fs.constants.X_OK);console.log(name+" "+file);}' > "$CUX_ARTIFACTS_DIR/browser-executables.txt"
+          "$RUNNER_TEMP/catimba-shared-disabled-tools/node_modules/.bin/playwright" --version > "$CUX_ARTIFACTS_DIR/playwright-version.txt"
+          node -e 'const fs=require("node:fs"),path=require("node:path");if(fs.readFileSync(path.join(process.env.CUX_ARTIFACTS_DIR,"playwright-version.txt"),"utf8").trim()!=="Version 1.65.1")throw Error("Unexpected Playwright version");'
+          cp "$RUNNER_TEMP/catimba-shared-disabled-tools/package-lock.json" "$CUX_ARTIFACTS_DIR/tools-package-lock.json"
+      - name: Conferir seleção exclusiva de três casos inativos
+        run: |
+          "$RUNNER_TEMP/catimba-shared-disabled-tools/node_modules/.bin/playwright" test --config qa/shared-picks-development/cloud/shared-picks-ui.config.cjs --grep '@staging-disabled' --list --reporter=json > "$CUX_ARTIFACTS_DIR/selected-tests.json"
+          node -e 'const fs=require("node:fs"),path=require("node:path"),r=JSON.parse(fs.readFileSync(path.join(process.env.CUX_ARTIFACTS_DIR,"selected-tests.json"),"utf8"));const walk=s=>[...(s.specs||[]).flatMap(spec=>(spec.tests||[]).map(t=>({title:spec.title,project:t.projectName}))),...(s.suites||[]).flatMap(walk)];const tests=(r.suites||[]).flatMap(walk);if(tests.length!==3||tests.some(t=>!t.title.includes("@staging-disabled"))||JSON.stringify(tests.map(t=>t.project).sort())!==JSON.stringify(["chromium","firefox","webkit"]))throw Error("Expected only three disabled-entry cases");console.log(JSON.stringify({scope:"Only new disabled entry; frozen 66-case baseline not rerun",tests},null,2));'
+      - name: Exercitar somente entrada desativada sem Auth ou Firebase reais
+        run: '"$RUNNER_TEMP/catimba-shared-disabled-tools/node_modules/.bin/playwright" test --config qa/shared-picks-development/cloud/shared-picks-ui.config.cjs --grep "@staging-disabled"'
+      - name: Conferir três resultados sem pular casos
+        run: |
+          node -e 'const fs=require("node:fs"),path=require("node:path"),r=JSON.parse(fs.readFileSync(path.join(process.env.CUX_ARTIFACTS_DIR,"results.json"),"utf8")),s=r.stats||{};if(s.expected!==3||s.unexpected!==0||s.skipped!==0||s.flaky!==0)throw Error("The three disabled-entry cases must all pass");console.log(JSON.stringify({scope:"Three browser cases and only new entry Node contracts; no claim of rerunning 66 browser/192 Node baseline",stats:s},null,2));'
+      - name: Confirmar fontes e arquivos publicados intactos
+        if: always()
+        run: |
+          sha256sum --check "$CUX_ARTIFACTS_DIR/published-source.sha256"
+          git -c safe.directory="$PWD" diff --exit-code -- . ':!shared-disabled-artifacts'
+      - name: Guardar evidências isoladas da entrada inativa
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: shared-picks-disabled-${{ github.sha }}-${{ github.run_id }}
+          path: shared-disabled-artifacts/
+          if-no-files-found: error
+          retention-days: 14
