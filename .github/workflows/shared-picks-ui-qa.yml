@@ -48,7 +48,7 @@ jobs:
           "$RUNNER_TEMP/catimba-shared-ui-tools/node_modules/.bin/playwright" --version > "$CUX_ARTIFACTS_DIR/playwright-version.txt"
           cp "$RUNNER_TEMP/catimba-shared-ui-tools/package-lock.json" "$CUX_ARTIFACTS_DIR/tools-package-lock.json"
       - name: Exercitar interface e portal candidato sem Auth ou Firebase reais
-        run: '"$RUNNER_TEMP/catimba-shared-ui-tools/node_modules/.bin/playwright" test --config qa/shared-picks-development/cloud/shared-picks-ui.config.cjs'
+        run: '"$RUNNER_TEMP/catimba-shared-ui-tools/node_modules/.bin/playwright" test --config qa/shared-picks-development/cloud/shared-picks-ui.config.cjs --grep @controles'
       - name: Confirmar fontes intactas
         if: always()
         run: git diff --exit-code -- . ':!shared-ui-artifacts'

@@ -224,4 +224,9 @@ body:not(.is-broadcast) #main-content .central-navigation__filters .filters{disp
 body:not(.is-broadcast) #main-content .central-navigation__filters .filters label{grid-column:1/-1;min-width:0;max-width:100%}
 body:not(.is-broadcast) #main-content .central-navigation__filters select{box-sizing:border-box;min-width:0;max-width:100%;width:100%;padding-inline:8px 34px}
 body:not(.is-broadcast) #main-content .prediction-shortcuts button,body:not(.is-broadcast) #main-content .central-navigation__link{min-height:44px;padding:10px 8px;line-height:1.4;overflow-wrap:normal;word-break:normal}
+body:not(.is-broadcast) #main-content .inline-form{min-width:0;max-width:100%;flex-wrap:wrap}
+body:not(.is-broadcast) #main-content .inline-form :is(input,button){box-sizing:border-box;min-width:0;max-width:100%;width:100%;min-height:44px;font-size:1rem}
+body:not(.is-broadcast) #main-content .inline-form input{flex:1 1 100%}
+body:not(.is-broadcast) #main-content .inline-form button{flex:0 1 100%;white-space:normal;overflow-wrap:normal;word-break:normal}
+body:not(.is-broadcast) #games>article h3{min-width:0;max-width:100%;font-size:clamp(1rem,6vw,1.1875rem);overflow-wrap:anywhere;word-break:normal}
 }
