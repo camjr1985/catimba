@@ -11,7 +11,7 @@ export async function loadAudienceSnapshot(fetcher=globalThis.fetch){
  const results=await Promise.allSettled(['./audience-data.json',AUDIENCE_URL].map(async url=>{const response=await fetcher(url,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(8000)});if(!response.ok)throw Error('Fonte indisponível');return response.json();}));
  return chooseAudienceSnapshot(results.filter(result=>result.status==='fulfilled').map(result=>result.value));
 }
-export function isAudienceProduction(location){return location?.protocol==='https:'&&location.hostname==='camjr1985.github.io'&&/^\/catimba(?:\/|$)/.test(location.pathname)&&!new URLSearchParams(location.search||'').has('transmissao');}
+export function isAudienceProduction(location){const legacy=location?.hostname==='camjr1985.github.io'&&/^\/catimba(?:\/|$)/.test(location.pathname),custom=['catimbafutebol.com.br','www.catimbafutebol.com.br'].includes(location?.hostname);return location?.protocol==='https:'&&(legacy||custom)&&!new URLSearchParams(location.search||'').has('transmissao');}
 export async function readPublicVisits({fetcher=globalThis.fetch,location=globalThis.location,storage=sessionStorageOrNull()}={}){
  const live=isAudienceProduction(location);
  let recorded=false;try{recorded=Boolean(storage?.getItem(SESSION_KEY));}catch{}

@@ -2,9 +2,9 @@ import {setNewsSnapshot,selectNews,subscribeNews,requestNewsBroadcast} from './n
 import {NEWS_CLUBS,WORLD_NEWS_CLUBS,WORLD_CLUB_CATALOG_META,getNewsClub,inferNewsClubIds} from './news-clubs.js?v=20261201-precisao-1';
 import {REGIONS as BRAZIL_REGIONS,STATE_NAMES} from './football-regions.js?v=20261130-regioes';
 import {COMPETITION_BY_ID} from './competition-config.js?v=20261130-todas-series';
-import {openNewsReader,getNewsDisplay,loadNewsEditorial,subscribeNewsEditorial} from './news-reader.js?v=20261201-tabelas-1';
+import {openNewsReader,getNewsDisplay,loadNewsEditorial,subscribeNewsEditorial} from './news-reader.js?v=20261201-dominio-1';
 import {requestJSON,copyText,safeStorage} from './news-platform.js?v=20261130-cux';
-import {getNewsRoute,newsHref,navigateNews,subscribeNewsRoute,closeNewsRoute,rememberNewsScroll,isNewsRouteClosing} from './news-routing.js?v=20261130-cux';
+import {getNewsRoute,newsHref,navigateNews,subscribeNewsRoute,closeNewsRoute,rememberNewsScroll,isNewsRouteClosing} from './news-routing.js?v=20261201-dominio-1';
 import {createClubLogo} from './club-logos.js?v=20261201-tabelas-1';
 import {HOME_CLUBS,isGeneralNewsHome,isFootballNews,selectHomeHighlights} from './news-home.js?v=20261130-cobertura';
 const NEWS_URL='https://raw.githubusercontent.com/camjr1985/catimba/codex/news-feed/news-data.json';

@@ -1,8 +1,10 @@
 /* Mounted international selection: real catalogue, offline news fixtures. */
 const assert=require('node:assert/strict');
+const routingSpecifier=/['"](\.\/news-routing\.js[^'"]*)['"]/.exec(require('node:fs').readFileSync(require.resolve('./news.js'),'utf8'))?.[1];
+assert.ok(routingSpecifier,'Use the routing singleton imported by the real news entry');
 const {fixture,walk,flush,byClass,button,field,change}=require('./club-selection-qa.cjs');
 (async()=>{
- const {mountNews,CLUB_DIRECTORY,normalizeNews}=await import('./news.js'),{WORLD_NEWS_CLUBS,getNewsClub}=await import('./news-clubs.js?v=20261201-precisao-1'),{getClubLogoSources}=await import('./club-logos.js?v=20261201-tabelas-1'),routes=await import('./news-routing.js?v=20261130-cux');
+ const {mountNews,CLUB_DIRECTORY,normalizeNews}=await import('./news.js'),{WORLD_NEWS_CLUBS,getNewsClub}=await import('./news-clubs.js?v=20261201-precisao-1'),{getClubLogoSources}=await import('./club-logos.js?v=20261201-tabelas-1'),routes=await import(routingSpecifier);
  const original={fetch:global.fetch,document:global.document,setInterval:global.setInterval,clearInterval:global.clearInterval,storage:Object.getOwnPropertyDescriptor(global,'localStorage')};
  const controllers=[],now=new Date().toISOString(),url='https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/01/juventus-fixture.ghtml';
  const payload={version:1,updatedAt:now,items:[{url,title:'QA: Juventus prepara a rodada na fixture de teste',sourceId:'ge',publishedAt:now,region:'mundo',topic:'futebol',clubIds:['world-espn-111']}],sources:[]};

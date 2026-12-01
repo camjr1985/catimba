@@ -1,6 +1,6 @@
 import {getNewsClub} from './news-clubs.js?v=20261201-precisao-1';
 import {safeStorage,requestJSON,copyText} from './news-platform.js?v=20261130-cux';
-import {newsHref} from './news-routing.js?v=20261130-cux';
+import {newsHref} from './news-routing.js?v=20261201-dominio-1';
 
 const KEY='catimba:news-editorial:v1',TTL=900000,listeners=new Set();
 const clean=(value,max=5000)=>typeof value==='string'?value.trim().slice(0,max):'';
@@ -35,7 +35,7 @@ function visible(node){try{return !!node&&node.isConnected!==false&&!node.disabl
 function focus(node){if(!visible(node)||typeof node.focus!=='function')return false;try{node.focus({preventScroll:true});return true;}catch{try{node.focus();return true;}catch{return false;}}}
 function dateText(value){const stamp=Date.parse(value);if(!Number.isFinite(stamp))return '';try{return new Intl.DateTimeFormat('pt-BR',{timeZone:'Europe/Lisbon',dateStyle:'long',timeStyle:'short'}).format(new Date(stamp))+' (Lisboa)';}catch{return new Date(stamp).toISOString();}}
 function plainClick(event){return !event.defaultPrevented&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey&&(event.button===undefined||event.button===0);}
-function internalHref(value,fallback,view){try{const base=new URL(view.location?.href||'https://camjr1985.github.io/catimba/'),url=new URL(value||fallback,base);if(['https:','http:'].includes(url.protocol)&&url.origin===base.origin&&!url.username&&!url.password)return url.href;}catch{}return fallback;}
+function internalHref(value,fallback,view){try{const base=new URL(view.location?.href||'https://catimbafutebol.com.br/'),url=new URL(value||fallback,base);if(['https:','http:'].includes(url.protocol)&&url.origin===base.origin&&!url.username&&!url.password)return url.href;}catch{}return fallback;}
 
 /** A public summary reader; local production tools require production:true. */
 export function openNewsReader(item,{production=false,onHighlight,onBroadcast,onClose,returnFocus,related=[],onNavigateRelated}={}){

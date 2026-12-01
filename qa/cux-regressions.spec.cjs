@@ -240,7 +240,7 @@ test('@CUX12 páginas HTML próprias têm conteúdo e metadados sem JavaScript',
       await expect(page.locator('.source-link')).toHaveAttribute('href', sourceURL);
       expect(await page.locator('script').count()).toBe(0);
       const canonical = await page.locator('link[rel="canonical"]').getAttribute('href');
-      expect(canonical).toBe('https://camjr1985.github.io/catimba/' + articlePath);
+      expect(canonical).toBe('https://catimbafutebol.com.br/' + articlePath);
       await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', canonical);
       const geometry = await page.evaluate(() => ({ width: document.documentElement.clientWidth, scrollWidth: document.documentElement.scrollWidth }));
       expect.soft(geometry.scrollWidth).toBeLessThanOrEqual(geometry.width + 1);
