@@ -26,6 +26,7 @@ const assert=require('node:assert/strict');
  check('unsupported competitions, rooms and duplicate catalog IDs cannot enable editing',()=>{
   for(const change of [i=>i.selection.competition='champions-league',i=>i.selection.season='2027',i=>i.selection.provisioned=false,i=>i.selection.roomId='other-room',i=>i.selection.matchIds=[match,match]]){const input=base();change(input);assert.equal(presentSharedPicks(input).canEdit,false);}
  });
+ check('unprovisioned and empty rounds explicitly report availability without pretending account loading',()=>{for(const change of [i=>i.selection.provisioned=false,i=>i.selection.matchIds=[]]){const input=base();change(input);const view=presentSharedPicks(input);assert.equal(view.model.account.state,'verified');assert.equal(view.model.round.provisioned,false);assert.equal(view.model.sync,null);assert.equal(view.canEdit,false);assert.equal(view.canSave,false);}});
  check('a current completed ACK group plus core saved authorizes confirmed presentation',()=>{
   const input=base();input.core.drafts=[];input.core.saveStatus='saved';Object.assign(input.operation,{phase:'complete',settled:true,coreSaveStatus:'saved',canSaySavedOnline:true,confirmedCount:1,remainingCount:0});
   const view=presentSharedPicks(input);assert.equal(view.model.sync.phase,'confirmed');assert.equal(view.model.sync.ack.serverConfirmed,true);assert.equal(view.model.sync.ack.draftRevision,view.model.sync.draftRevision);

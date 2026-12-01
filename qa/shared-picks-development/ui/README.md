@@ -34,7 +34,8 @@ desabilitada com mensagem de indisponibilidade, sem simular serviço pronto.
   round: {
     id: 'brasileirao:2026:37',
     competitionId: 'brasileirao', season: '2026',
-    label: '37ª rodada', competitionLabel: 'Brasileirão 2026'
+    label: '37ª rodada', competitionLabel: 'Brasileirão 2026',
+    provisioned: true // false explícito informa rodada indisponível e oculta o envio
   },
   sync: {
     identityId: 'carlinhos', sessionId: 'opaque-auth-epoch',

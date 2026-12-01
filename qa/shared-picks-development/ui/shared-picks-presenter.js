@@ -25,7 +25,7 @@ export function presentSharedPicks({auth={},selection={},core={},operation={},ac
  const sameRoom=selectionValid&&core.roomId===selection.roomId;
  const owns=Boolean(verified&&sameRoom&&core.identity?.uid===identity.uid&&core.identity.participantId===identity.participantId);
  const publicView=supported&&sameRoom&&core.hasServerSnapshot===true&&(owns||core.identity===null);
- const model={account,round:{id:roundId,competitionId:text(selection.competition),season:text(selection.season),label:text(selection.label),competitionLabel:text(selection.competitionLabel)},sync:null};
+ const model={account,round:{id:roundId,competitionId:text(selection.competition),season:text(selection.season),label:text(selection.label),competitionLabel:text(selection.competitionLabel),provisioned:supported},sync:null};
  const confirmedPredictions=publicView?copy(core.predictions||{}):{};
  if(!owns||!supported)return{model,confirmedPredictions,ownDrafts:[],canEdit:false,canSave:false,canRetry:false,canRecoverPending:false};
 

@@ -6,7 +6,8 @@ const text=(value,max=500)=>typeof value==='string'?value.slice(0,max):'';
 const key=value=>typeof value==='string'&&value.length>0&&value.length<=200?value:'';
 const revision=value=>typeof value==='string'?(value.length>0&&value.length<=50000?value:''):Number.isSafeInteger(value)&&value>=0?String(value):'';
 const count=value=>Number.isSafeInteger(value)&&value>=0&&value<=10000?value:null;
-const supportedRound=round=>round.competitionId==='brasileirao'&&round.season==='2026';
+const supportedCompetition=round=>round.competitionId==='brasileirao'&&round.season==='2026';
+const supportedRound=round=>supportedCompetition(round)&&round.provisioned!==false;
 const binding=value=>value?JSON.stringify([value.identityId,value.sessionId,value.roundId]):'';
 const accountBinding=account=>account?.state==='verified'?JSON.stringify([account.identityId,account.sessionId]):'';
 const score=value=>Number.isInteger(value)&&value>=0&&value<=99?String(value):'—';
@@ -16,7 +17,7 @@ function normalize(input={}){
   if(!input||typeof input!=='object'||Array.isArray(input))input={};
   const raw=input.account||{},verified=raw.state==='verified'&&raw.serverVerified===true&&Object.hasOwn(IDENTITIES,raw.identityId)&&key(raw.sessionId);
   const account={state:verified?'verified':['signed-out','authorizing','checking','error','unassigned'].includes(raw.state)?raw.state:'unassigned',identityId:verified?raw.identityId:'',sessionId:verified?raw.sessionId:'',email:text(raw.email,250)};
-  const round={id:key(input.round?.id),label:text(input.round?.label,250),competitionLabel:text(input.round?.competitionLabel,250),competitionId:key(input.round?.competitionId),season:String(input.round?.season||'')};
+  const round={id:key(input.round?.id),label:text(input.round?.label,250),competitionLabel:text(input.round?.competitionLabel,250),competitionId:key(input.round?.competitionId),season:String(input.round?.season||''),provisioned:input.round?.provisioned===false?false:undefined};
   const source=input.sync;
   if(!verified||!round.id||!source||source.identityId!==account.identityId||source.sessionId!==account.sessionId||source.roundId!==round.id)return {account,round,sync:null};
   const sync={identityId:account.identityId,sessionId:account.sessionId,roundId:round.id,phase:PHASES.has(source.phase)?source.phase:'error',coreSaveStatus:text(source.coreSaveStatus,50),canSaveCurrentRound:source.canSaveCurrentRound===true,canRetryCurrentRound:source.canRetryCurrentRound===true,pendingVisible:count(source.pendingVisible),pendingOther:count(source.pendingOther),pendingOutsideRound:source.pendingOutsideRound===true,pendingRoundLabel:text(source.pendingRoundLabel,250),draftRevision:revision(source.draftRevision),requestId:key(source.requestId),actionId:key(source.actionId),operationId:key(source.operationId),operationSettled:source.operationSettled===true,localPersisted:source.localPersisted===true,errorCode:text(source.errorCode,100),ack:null,progress:null,conflicts:[],invalidConflicts:false};
@@ -60,7 +61,7 @@ export function mountSharedPicksPanel(container,{onSignIn,onSignOut,onSave,onRet
   const authButton=make('button','Entrar com Google','shared-picks__account-action');authButton.type='button';header.append(titles,authButton);
   const account=make('div',undefined,'shared-picks__account'),identity=make('strong'),email=make('span');account.append(identity,email);
   const status=make('p',undefined,'shared-picks__status');status.setAttribute('role','status');status.setAttribute('aria-live','polite');status.setAttribute('aria-atomic','true');
-  const scope=make('div',undefined,'shared-picks__scope'),roundLabel=make('p'),scopeNote=make('p','O botão salva somente seus palpites da rodada visível.');scope.append(roundLabel,scopeNote);
+  const scope=make('div',undefined,'shared-picks__scope'),roundLabel=make('p'),scopeNote=make('p','Somente seus palpites desta rodada.');scope.append(roundLabel,scopeNote);
   const details=make('div',undefined,'shared-picks__private');
   const metrics=make('dl',undefined,'shared-picks__metrics'),visibleMetric=make('div'),otherMetric=make('div'),visibleCount=make('dd'),otherCount=make('dd');
   visibleMetric.append(make('dt','Pendentes nesta rodada'),visibleCount);otherMetric.append(make('dt','Pendentes em outras rodadas'),otherCount);metrics.append(visibleMetric,otherMetric);
@@ -98,9 +99,10 @@ export function mountSharedPicksPanel(container,{onSignIn,onSignOut,onSave,onRet
   function paint(){
     if(disposed)return;
     const {account:who,round,sync}=current,allowed=authorized(),authBusy=activeAction&&['signin','signout'].includes(activeAction.kind);
+    root.dataset.account=allowed?'verified':who.state;intro.hidden=allowed;
     account.hidden=who.state==='signed-out'&&!authBusy||masked();details.hidden=!allowed||!sync||!supportedRound(round);scope.hidden=!allowed;
     setText(identity,allowed?`Conta confirmada: ${IDENTITIES[who.identityId]}`:who.state==='unassigned'?'Conta sem associação':'');setText(email,who.email);email.hidden=!who.email;
-    setText(roundLabel,`Rodada visível: ${[round.competitionLabel,round.label||'Não informada'].filter(Boolean).join(' · ')}`);
+    setText(roundLabel,[round.label||'Rodada não informada',round.competitionLabel].filter(Boolean).join(' · '));
     const signOut=allowed||['unassigned','checking','error'].includes(who.state)&&!masked();authButton.dataset.action=signOut?'signout':'signin';
     authButton.className=`shared-picks__account-action${signOut?' shared-picks__secondary':''}`;
     setText(intro,allowed?'Você pode salvar apenas os seus palpites.':'Entre com Google e salve somente os seus palpites.');
@@ -116,14 +118,16 @@ export function mountSharedPicksPanel(container,{onSignIn,onSignOut,onSave,onRet
       else if(who.state==='error')showStatus('Não foi possível verificar esta conta.','warning');
       else if(who.state==='unassigned')showStatus('Esta conta ainda não está associada a Carlinhos ou Tiba.','warning');
       else if(allowed&&sync?.pendingOutsideRound)showStatus(pendingRoundMessage(sync),'warning');
-      else if(allowed&&!supportedRound(round))showStatus('O salvamento compartilhado está disponível somente para o Brasileirão 2026.','warning');
+      else if(allowed&&!supportedCompetition(round))showStatus('O salvamento compartilhado está disponível somente para o Brasileirão 2026.','warning');
+      else if(allowed&&round.provisioned===false)showStatus('Esta rodada ainda não está disponível para salvar online. Seus palpites locais continuam guardados.','warning');
       else if(allowed)showStatus('Conferindo os palpites desta conta e desta rodada…','pending');
       else showStatus(typeof callbacks.signin==='function'?'Entre com Google para salvar os seus palpites.':'A entrada compartilhada ainda não está disponível.');
       return;
     }
     setText(visibleCount,sync.pendingVisible===null?'Não informado':String(sync.pendingVisible));setText(otherCount,sync.pendingOther===null?'Não informado':String(sync.pendingOther));
-    setText(outside,sync.pendingOther===null?'As pendências de outras rodadas ainda não foram conferidas.':sync.pendingOther>0?`Há ${sync.pendingOther} pendência${sync.pendingOther===1?'':'s'} em outras rodadas. Abra cada rodada para salvá-las.`:'Não há pendências em outras rodadas.');
-    setText(localNote,sync.localPersisted?'Cópia guardada neste navegador. O envio para a conta é uma confirmação separada.':'A cópia neste navegador ainda não foi confirmada. Mantenha esta página aberta até conferir seus palpites.');
+    outside.hidden=sync.pendingOther===0;
+    setText(outside,sync.pendingOther===null?'As pendências de outras rodadas ainda não foram conferidas.':sync.pendingOther>0?`Há ${sync.pendingOther} pendência${sync.pendingOther===1?'':'s'} em outras rodadas. Abra cada rodada para salvá-las.`:'');
+    setText(localNote,sync.localPersisted?'Cópia guardada neste navegador.':'A cópia neste navegador ainda não foi confirmada. Mantenha esta página aberta até conferir seus palpites.');
     const acknowledged=confirmed(sync),groupAcknowledged=groupConfirmed(sync),waiting=Boolean(activeAction)||sync.phase==='saving'||sync.phase==='retry-pending'||sync.phase==='confirmed'&&!groupAcknowledged||Boolean(sync.operationId)&&!sync.operationSettled;
     progressBox.hidden=!sync.progress||sync.progress.total===0;
     setText(progressText,sync.progress?`${sync.progress.confirmed} de ${sync.progress.total} confirmados · ${sync.progress.pending} pendentes neste envio.`:'');

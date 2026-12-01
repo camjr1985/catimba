@@ -7,7 +7,7 @@ const fixtures=realFixtures?copy(realFixtures):Array.from({length:20},(_,i)=>({i
 const fixtureIds=fixtures.map(row=>row.id);
 const roster=[{id:'carlinhos',name:'Carlinhos'},{id:'tiba',name:'Tiba'}];
 let round='38',selectionRevision=1,authIdentity=null,authStatus='signed-out',prepared=false,signInPrepared=false;
-let sequence=0,policy=null,lease=null,delay=0,loseAck=0,holdRelease=null,sticky=false;
+let sequence=0,policy=null,lease=null,delay=0,loseAck=0,holdRelease=null,holdCall=0,sticky=false;
 const selectionListeners=new Set(),sessionListeners=new Set(),serverListeners=new Set(),records=new Map(),receipts=new Map(),calls=[];
 const inputs=new Map(),outputs=new Map();
 const serverKey='qa-isolated-shared-picks-server';
@@ -67,7 +67,7 @@ const provider={
  async commit(request){
   const sender=copy(authIdentity);calls.push(copy(request));
   if(delay)await new Promise(resolve=>setTimeout(resolve,delay));
-  if(holdRelease===false)await new Promise(resolve=>{holdRelease=resolve;});
+  if(holdRelease===false&&(!holdCall||calls.length===holdCall))await new Promise(resolve=>{holdRelease=resolve;});
   const envelope={serverConfirmed:true,roomId:request.roomId,participantId:request.participantId,mutationId:request.mutationId};
   if(!sender||request.participantId!==sender.participantId)return{ok:false,...envelope,code:'forbidden'};
   if(request.patches.length>4||request.patches.some(row=>!fixtureIds.includes(row.matchId)))return{ok:false,...envelope,code:'invalid'};
@@ -85,7 +85,7 @@ const qa={bridge,ready:false,calls,fixtureIds,
  auth(status,person='carlinhos'){authPublish(status,status==='ready'?{uid:`qa-${person}`,participantId:person}:null);},
  chooseRound(value){if(realHooks)throw Error('Use the real portal selection controls');round=String(value);selectionRevision++;draw();for(const next of selectionListeners)next(selection());},
  remote(person,index,score){const id=fixtureIds[index],key=`${person}/${id}`;records.set(key,{participantId:person,matchId:id,revision:(records.get(key)?.revision||0)+1,score:copy(score)});persistServer();broadcast();},
- setDelay(value){delay=value;},loseAckAt(value){loseAck=value;},hold(){holdRelease=false;},release(){const release=holdRelease;holdRelease=null;if(typeof release==='function')release();},
+ setDelay(value){delay=value;},loseAckAt(value){loseAck=value;},hold(){holdCall=0;holdRelease=false;},holdAt(index){holdCall=index;holdRelease=false;},release(){const release=holdRelease;holdRelease=null;holdCall=0;if(typeof release==='function')release();},
  get signInPrepared(){return signInPrepared;},get policy(){return copy({...policy,canEditCallback:undefined,onDraft:undefined});},get records(){return copy([...records.values()]);},get sticky(){return sticky;}
 };
 await bridge.ready;qa.ready=true;return qa;
