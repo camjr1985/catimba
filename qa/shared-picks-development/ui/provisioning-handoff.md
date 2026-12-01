@@ -1,0 +1,36 @@
+# Integração de palpites compartilhados — briefing para o Dev
+
+Preparação em staging, sem serviço real ativado e sem projeto ou configuração Firebase criados. Fonte validada: **`a5fac76cf2b579e59976fa7f31def04408bf6a0b`**. A [execução final 46687052308](https://github.com/camjr1985/catimba/actions/runs/46687052308) passou **192 contratos Node e 66/66 cenários de navegador**, 22 em cada motor, sem casos ignorados ou instáveis. Dois revisores inspecionaram individualmente **108 capturas de staging**, sem bloqueador observado nesse recorte. Auth e provider são sintéticos; Google e Firebase reais ainda exigem homologação.
+
+A execução usa a imagem oficial Playwright 1.65.1 fixada por digest, Node 24.22.3 e os mesmos cenários e asserts. As tentativas anteriores, incluindo tracing duplicado e dificuldades de preparação do runner, estão preservadas em `cloud/ui-final-validation.json`; resultados entre fontes não foram somados. Os arquivos de produção, o CNAME e os 39 blobs públicos da PR37 permanecem iguais aos aprovados.
+
+## Contrato de montagem
+
+- Usar a sala exata **`brasileirao-2026`**. O catálogo é `bootstrap/fixture-plan.json`: **20 fixtures**, 10 da rodada 37 e 10 da 38. `fixtureIds` vem de `plan.fixtures.map(row => row.canonicalId)`, mantendo os IDs CBF 361–380. Não usar `id` no lugar de `canonicalId`, recortar pelo filtro de busca ou converter silenciosamente para IDs ESPN.
+- Montar `mountSharedPicksExperience(container, options)` uma vez. Opções obrigatórias: `app`, `loadService`, `roomId` e `fixtureIds`. `app` é o namespace retornado pelo **mesmo `sportsPromise` / `ensureSports` do portal**. Reutilizar o roteamento e as consultas de importação atuais; não iniciar outro motor nem importar o candidato de staging como segundo app.
+- `loadService({roomId, fixtureIds})` deve devolver `{session, provider}` e reutilizar uma inicialização singleton. A API existente é `loadPinnedFirebaseSdk()` seguida de `initializeCatimbaFirebase({sdk, firebaseConfig, fixtureIds, timeoutMs: 15000})`. Este briefing não acrescenta um loader.
+- `firebaseConfig` contém somente `apiKey`, `authDomain`, `projectId` e `appId`. Usar `authDomain: <projectId>.firebaseapp.com`. Não embutir tokens administrativos, UIDs e e-mails reais, vínculos privados ou arquivos administrativos no código, na configuração estática ou nos artefatos públicos. A sessão usa o UID recebido do Auth em runtime e consulta o próprio vínculo, conforme o contrato.
+- Fornecer `storage` explicitamente quando disponível; `null` ou omissão significa memória. São opcionais `document`, `canChangeMode` e `invalidatePreparedBackup`. Manter os defaults reais de bridge e store; as injeções `createIntegration` e `createDraftStore` destinam-se aos contratos documentados de teste/integração.
+
+## Comportamento que deve ser preservado
+
+Google só concede autoria após vínculo privado ativo e verificado no servidor para Carlinhos ou Tiba. Preparar persistência antes de habilitar o botão; `session.signIn()` deve continuar na pilha síncrona do clique. `ready`, popup concluído e callbacks de gravação não comprovam identidade ou envio. Troca de conta, erro e logout escondem os dados privados imediatamente.
+
+O provider tem `maxPatches: 4`. Um clique captura os próprios rascunhos existentes da rodada; se algum estiver incompleto, bloqueia o envio. Para 10 palpites completos capturados, envia **4 + 4 + 2**, com progresso confirmado e pendente. A rodada inteira não é uma transação: uma falha posterior preserva os lotes confirmados e o envelope original para retry explícito. Só os recibos e o estado atual do core autorizam a confirmação de salvamento. A tabela compartilhada usa confirmados; rascunhos próprios e histórico local continuam separados.
+
+Quando a entrada no modo compartilhado é permitida, o bootstrap instala readonly antes de aguardar o serviço. Essa instalação ativa o gate sticky do adapter de backup: a cópia atual permanece **parcial**, informa a ausência dos novos rascunhos e não libera restauração completa, inclusive depois de logout ou retorno ao modo local. Se a montagem for bloqueada antes do placeholder, esse sinal ainda não é ativado. Preservar também os gates existentes de registros desconhecidos, operação ocupada, arquivo/preparação antiga, recarga e composição.
+
+“Neste navegador” usa a saída explícita `useLocalMode()`. Só o retorno local confirmado libera o histórico local original, incluindo convidados e outras competições. Logout e `destroy()` continuam readonly. Não copiar dados online para `catimba:v2`, apagar buckets ou salvar automaticamente na reentrada. O core privado retém drafts em memória ao alternar modos, mas isso não garante sobrevivência ao reload ou fechamento da aba.
+
+## Condições restantes para ativação
+
+1. Confirmar a conta administradora e a conta Google do Tiba; essa confirmação ainda não foi recebida. Vínculos reais são registrados privadamente pelo administrador, sem autoinscrição.
+2. Preparar um **ambiente de homologação controlado, separado da UI pública**. Provisionar Spark, Google Auth, domínios autorizados, Firestore e Rules verificadas. O bootstrap administrativo cria 21 documentos condicionais: a sala com `published: false`, `enabled: false`, `schemaVersion: 1` e as 20 fixtures. Nessa fase, a sala e seus dados não permitem leitura nem gravação de cliente; conferir os documentos por readback administrativo, sem sobrescrever dados existentes.
+3. Na homologação, coordenar as fases pelo administrador: primeiro `published: true`, `enabled: false` para validar leitura de cliente sem novos commits; depois `published: true`, `enabled: true` **somente no ambiente controlado**, com os dois UIDs reais vinculados privadamente. Assim testar login, conta desconhecida sem edição, autoria própria, concorrência, receipts após perda de ACK e readback em aparelhos distintos. A gravação fica habilitada nessa fase para executar esses testes; isso não ativa a UI pública.
+4. Com a QA sintética concluída, finalizar os testes reais de homologação e abrir uma nova PR de produção com integração, configuração pública revisada e versionamento coerente dos importadores e assets. A nova integração exige testes da sua fonte efetiva. **Produção e UI pública continuam desligadas para esta feature até aprovação e corte coordenado**; só então coordenar publicação/habilitação da sala e da UI de produção. O portal atual e o fluxo local não são substituídos por esta preparação.
+
+## Alcance da revisão visual
+
+Relatórios: `cloud/independent-ui-final.json` (66 imagens) e `cloud/independent-experience-backup-final.json` (42). Há recortes por scroll e sobreposições fixas; as imagens não certificam a posição de todos os elementos no viewport, todos os valores durante IME ou a geometria do convidado abaixo dos recortes locais. Esses fluxos também têm asserts remotos, sem equivaler a um teste de IME do sistema operacional. Em 180 px, palavras longas podem quebrar; o aviso específico de exclusão dos rascunhos compartilhados fica abaixo do primeiro viewport do backup. São observações P3, registradas para a integração de produção; não houve sobreposição de campos ou confirmação indevida observada nos estados revisados.
+
+Referências locais: `ui/bootstrap.md`, `ui/integration.md`, `ui/backup-gate.md`, `firebase/README.md` e `bootstrap/README.md`.
