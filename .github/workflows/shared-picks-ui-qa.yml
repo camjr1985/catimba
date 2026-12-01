@@ -27,9 +27,7 @@ jobs:
         shell: bash
     timeout-minutes: 25
     env:
-      CUX_ARTIFACTS_DIR: ${{ github.workspace }}/shared-ui-artifacts
       CUX_SOURCE_REF: ${{ github.sha }}
-      CATIMBA_SOURCE_DIR: ${{ github.workspace }}
       PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
     steps:
       - uses: actions/checkout@v7
@@ -40,8 +38,12 @@ jobs:
           node-version: '24.22.3'
       - name: Confirmar runner e registrar fonte
         run: |
+          export CATIMBA_SOURCE_DIR="$PWD"
+          export CUX_ARTIFACTS_DIR="$PWD/shared-ui-artifacts"
+          echo "CATIMBA_SOURCE_DIR=$CATIMBA_SOURCE_DIR" >> "$GITHUB_ENV"
+          echo "CUX_ARTIFACTS_DIR=$CUX_ARTIFACTS_DIR" >> "$GITHUB_ENV"
           node -e 'if(process.platform!=="linux"||process.env.GITHUB_ACTIONS!=="true"||process.env.RUNNER_OS!=="Linux")throw Error("Only isolated Linux Actions is authorized");require("node:fs").mkdirSync(process.env.CUX_ARTIFACTS_DIR,{recursive:true});'
-          git rev-parse HEAD > "$CUX_ARTIFACTS_DIR/source-ref.txt"
+          git -c safe.directory="$PWD" rev-parse HEAD > "$CUX_ARTIFACTS_DIR/source-ref.txt"
           find qa/shared-picks-development/core qa/shared-picks-development/ui -type f -print0 | sort -z | xargs -0 sha256sum > "$CUX_ARTIFACTS_DIR/source-sha256.txt"
           echo "NODE_PATH=$RUNNER_TEMP/catimba-shared-ui-tools/node_modules" >> "$GITHUB_ENV"
           echo "PLAYWRIGHT_BROWSERS_PATH=/ms-playwright" >> "$GITHUB_ENV"
@@ -63,7 +65,7 @@ jobs:
         run: '"$RUNNER_TEMP/catimba-shared-ui-tools/node_modules/.bin/playwright" test --config qa/shared-picks-development/cloud/shared-picks-ui.config.cjs'
       - name: Confirmar fontes intactas
         if: always()
-        run: git diff --exit-code -- . ':!shared-ui-artifacts'
+        run: git -c safe.directory="$PWD" diff --exit-code -- . ':!shared-ui-artifacts'
       - name: Guardar evidências isoladas sem contas reais
         if: always()
         uses: actions/upload-artifact@v7
