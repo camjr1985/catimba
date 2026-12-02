@@ -347,6 +347,11 @@ export function mountNews(container,{clubContainer=null}={}){
     }
     article.append(actions);return article;
   }
+  function placeNodesBefore(nodes,anchor){
+    const children=Array.from(root.children),end=children.indexOf(anchor);
+    if(end>=nodes.length&&nodes.every((node,index)=>children[end-nodes.length+index]===node))return;
+    for(const node of nodes)root.insertBefore(node,anchor);
+  }
   function render({publish=true}={}){
     const focused=root.contains?.(doc.activeElement)?doc.activeElement:null,focusedId=focused?.getAttribute?.('data-news-id'),focusedAction=focused?.getAttribute?.('data-news-action');
     const recent=recentItems(),home=isGeneralNewsHome(filters(),route),filtered=filterNews(recent,{...filters(),production:route.production}),items=home?filtered.filter(isFootballNews):filtered;
@@ -370,8 +375,12 @@ export function mountNews(container,{clubContainer=null}={}){
     featuredHeading.textContent=clubId?`Destaques · ${getNewsClub(clubId).name}`:'Em destaque';
     featuredNote.textContent=manual?'Destaques escolhidos neste navegador para a produção.':home?'Futebol brasileiro e mundial, com fontes e datas.':'Publicações mais recentes das fontes.';
     featuredList.replaceChildren(...featuredItems.map((item,index)=>card(item,{highlight:true,lead:index===0})));featured.hidden=!featuredItems.length;
-    const featuredAnchor=home?status:list,ordered=Array.from(root.children);
-    if(ordered[ordered.indexOf(featuredAnchor)-1]!==featured)root.insertBefore(featured,featuredAnchor);
+    if(home){placeNodesBefore([featured],status);placeNodesBefore([resultHeading,count,list,more],sourceLine);}
+    else {
+      const results=[resultHeading,count,featured,list,more],children=Array.from(root.children);
+      const anchor=children.slice(children.indexOf(toolbar)+1).find(node=>!results.includes(node));
+      placeNodesBefore(results,anchor);
+    }
     const featuredIds=new Set(featuredItems.map(item=>item.id));
     const remaining=items.filter(item=>!featuredIds.has(item.id));
     list.replaceChildren(...remaining.slice(0,Math.max(0,limit-featuredItems.length)).map(item=>card(item)));
