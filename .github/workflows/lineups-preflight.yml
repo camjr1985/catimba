@@ -1,0 +1,35 @@
+name: QA isolado da coleta de escalações
+on:
+  push:
+    branches: [codex/lineups-collector-qa-20261202]
+permissions:
+  contents: read
+concurrency:
+  group: catimba-lineups-preflight
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24.22.3'
+      - name: Validar contratos e interpretar fontes públicas reais
+        run: |
+          mkdir -p output/lineups-preflight
+          git rev-parse HEAD > output/lineups-preflight/source.txt
+          node scripts/test-update-probable-lineups.cjs > output/lineups-preflight/unit.txt
+          node scripts/update-probable-lineups.cjs --input probable-lineups-data.json --output output/lineups-preflight/candidate.json --date 2026-12-02 > output/lineups-preflight/collection.json
+          node scripts/update-probable-lineups.cjs --validate output/lineups-preflight/candidate.json
+          node -e "const fs=require('node:fs');const r=JSON.parse(fs.readFileSync('output/lineups-preflight/collection.json'));if(r.games!==10||r.verified!==20||r.pagesRead<1)throw Error('Cobertura real de hoje não comprovada');"
+          git diff --exit-code
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: lineups-preflight
+          path: output/lineups-preflight/
+          retention-days: 7
