@@ -1,0 +1,102 @@
+name: Portal · contexto das notícias nos três motores
+
+on:
+  push:
+    branches: ['codex/noticias-clube-qa-20261202']
+    paths: ['.github/workflows/news-context-qa.yml', 'qa/news-context-fixtures.cjs', 'qa/news-context-harness.cjs', 'qa/news-context-fake-service.js', 'qa/news-context.config.cjs', 'qa/news-context.spec.cjs', 'qa/preview-server.cjs']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: catimba-news-context-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  news-context:
+    name: Notícias do clube · três casos nos três motores
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579
+      options: --ipc=host --user 1001
+    defaults:
+      run:
+        shell: bash
+    timeout-minutes: 35
+    env:
+      CUX_SOURCE_REF: ${{ github.sha }}
+      CUX_HARNESS_REF: ${{ github.sha }}
+      CUX_RUNTIME_REF: c7c73def2ecab6d894ef6c60dbd09b651a681119
+      CUX_PHASE: news-context
+      CUX_SUITE: news-context
+      PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24.22.3'
+      - name: Confirmar runner, primeiro pai runtime e sete deltas de QA exatos
+        run: |
+          export CATIMBA_SOURCE_DIR="$PWD"
+          export NEWS_CONTEXT_ARTIFACTS_DIR="$PWD/NewsContextArtifacts"
+          export CUX_ARTIFACTS_DIR="$NEWS_CONTEXT_ARTIFACTS_DIR"
+          echo "CATIMBA_SOURCE_DIR=$CATIMBA_SOURCE_DIR" >> "$GITHUB_ENV"
+          echo "NEWS_CONTEXT_ARTIFACTS_DIR=$NEWS_CONTEXT_ARTIFACTS_DIR" >> "$GITHUB_ENV"
+          echo "CUX_ARTIFACTS_DIR=$CUX_ARTIFACTS_DIR" >> "$GITHUB_ENV"
+          node -e 'if(process.platform!=="linux"||process.env.GITHUB_ACTIONS!=="true"||process.env.RUNNER_OS!=="Linux"||process.versions.node!=="24.22.3"||!/^[a-f0-9]{40}$/.test(process.env.CUX_RUNTIME_REF||""))throw Error("Only pinned isolated Linux Actions and an actual runtime SHA are authorized");require("node:fs").mkdirSync(process.env.CUX_ARTIFACTS_DIR,{recursive:true});'
+          test "$(id -u)" -eq 1001
+          git -c safe.directory="$PWD" rev-parse HEAD > "$CUX_ARTIFACTS_DIR/source-ref.txt"
+          git -c safe.directory="$PWD" rev-parse HEAD^ > "$CUX_ARTIFACTS_DIR/runtime-ref.txt"
+          test "$(cat "$CUX_ARTIFACTS_DIR/runtime-ref.txt")" = "$CUX_RUNTIME_REF"
+          git -c safe.directory="$PWD" diff --name-status "$CUX_RUNTIME_REF" HEAD > "$CUX_ARTIFACTS_DIR/qa-delta.txt"
+          node -e 'const fs=require("node:fs"),path=require("node:path"),rows=fs.readFileSync(path.join(process.env.CUX_ARTIFACTS_DIR,"qa-delta.txt"),"utf8").trim().split(/\r?\n/).sort(),expected=["A\t.github/workflows/news-context-qa.yml","A\tqa/news-context-fixtures.cjs","A\tqa/news-context-harness.cjs","A\tqa/news-context-fake-service.js","A\tqa/news-context.config.cjs","A\tqa/news-context.spec.cjs","M\tqa/preview-server.cjs"].sort();if(JSON.stringify(rows)!==JSON.stringify(expected))throw Error("Runtime differs or QA delta is not exactly six additions and the preview MIME change");'
+          sha256sum app.js portal.js index.html site-version.json news.js news-clubs.js news-routing.js news-reader.js news-store.js news-home.js club-logos.js CNAME club-news-context-qa.cjs shared-picks/*.js shared-picks/*.css qa/news-context-fixtures.cjs qa/news-context-harness.cjs qa/news-context-fake-service.js qa/news-context.config.cjs qa/news-context.spec.cjs qa/preview-server.cjs > "$CUX_ARTIFACTS_DIR/source-sha256.txt"
+          echo "NODE_PATH=$RUNNER_TEMP/catimba-news-context-tools/node_modules" >> "$GITHUB_ENV"
+          echo "PLAYWRIGHT_BROWSERS_PATH=/ms-playwright" >> "$GITHUB_ENV"
+      - name: Conferir sintaxe e doze regressões Node sem navegador
+        run: |
+          node --check qa/news-context-fixtures.cjs
+          node --check qa/news-context-harness.cjs
+          node --check qa/news-context-fake-service.js
+          node --check qa/news-context.config.cjs
+          node --check qa/news-context.spec.cjs
+          node --check qa/preview-server.cjs
+          node --check club-news-context-qa.cjs
+          node club-news-context-qa.cjs > "$CUX_ARTIFACTS_DIR/news-context-node.txt"
+          cat "$CUX_ARTIFACTS_DIR/news-context-node.txt"
+          node -e 'const fs=require("node:fs"),path=require("node:path"),text=fs.readFileSync(path.join(process.env.CUX_ARTIFACTS_DIR,"news-context-node.txt"),"utf8");if(!/^12\/12 club news context regressions passed$/m.test(text))throw Error("Expected twelve successful news context Node regressions");'
+      - name: Preparar pacote temporário e conferir navegadores da imagem oficial
+        timeout-minutes: 10
+        run: |
+          npm install --prefix "$RUNNER_TEMP/catimba-news-context-tools" --no-audit --no-fund --save-exact @playwright/test@1.65.1
+          node -e 'const fs=require("node:fs"),{chromium,firefox,webkit}=require("@playwright/test");for(const [name,engine]of Object.entries({chromium,firefox,webkit})){const file=engine.executablePath();if(!file.startsWith("/ms-playwright/")||!fs.statSync(file).isFile())throw Error("Missing image browser: "+name);fs.accessSync(file,fs.constants.X_OK);console.log(name+" "+file);}' > "$CUX_ARTIFACTS_DIR/browser-executables.txt"
+          "$RUNNER_TEMP/catimba-news-context-tools/node_modules/.bin/playwright" --version > "$CUX_ARTIFACTS_DIR/playwright-version.txt"
+          node -e 'const fs=require("node:fs"),path=require("node:path");if(fs.readFileSync(path.join(process.env.CUX_ARTIFACTS_DIR,"playwright-version.txt"),"utf8").trim()!=="Version 1.65.1")throw Error("Unexpected Playwright version");'
+          cp "$RUNNER_TEMP/catimba-news-context-tools/package-lock.json" "$CUX_ARTIFACTS_DIR/tools-package-lock.json"
+      - name: Exigir seleção de três casos e um por motor
+        run: |
+          "$RUNNER_TEMP/catimba-news-context-tools/node_modules/.bin/playwright" test --config qa/news-context.config.cjs --retries=0 --list --reporter=json > "$CUX_ARTIFACTS_DIR/selected-tests.json"
+          node -e 'const fs=require("node:fs"),path=require("node:path"),r=JSON.parse(fs.readFileSync(path.join(process.env.CUX_ARTIFACTS_DIR,"selected-tests.json"),"utf8"));const walk=s=>[...(s.specs||[]).flatMap(spec=>spec.tests||[]),...(s.suites||[]).flatMap(walk)],tests=(r.suites||[]).flatMap(walk),counts=tests.reduce((a,t)=>(a[t.projectName]=(a[t.projectName]||0)+1,a),{});if(tests.length!==3||Object.keys(counts).length!==3||["chromium","firefox","webkit"].some(name=>counts[name]!==1)||tests.some(t=>t.expectedStatus!=="passed"))throw Error("Expected three normal cases, one per engine, without skipped or expected failures");console.log(JSON.stringify({scope:"Actual portal, app and news modules; synthetic old/fresh news editions and guest service; closed external transport; no real Google/Firebase/CounterAPI or pick writes",counts},null,2));'
+      - name: Exercitar cache, contexto do clube, histórico e layout com transportes sintéticos
+        run: '"$RUNNER_TEMP/catimba-news-context-tools/node_modules/.bin/playwright" test --config qa/news-context.config.cjs --retries=0'
+      - name: Exigir três aprovações sem skips, flaky ou retries
+        run: |
+          node -e 'const fs=require("node:fs"),path=require("node:path"),r=JSON.parse(fs.readFileSync(path.join(process.env.CUX_ARTIFACTS_DIR,"results.json"),"utf8")),s=r.stats||{};const walk=suite=>[...(suite.specs||[]).flatMap(spec=>spec.tests||[]),...(suite.suites||[]).flatMap(walk)],tests=(r.suites||[]).flatMap(walk);if(s.expected!==3||s.unexpected!==0||s.skipped!==0||s.flaky!==0||tests.length!==3||tests.some(t=>t.expectedStatus!=="passed"||t.status!=="expected"||t.results?.length!==1||t.results[0].status!=="passed"||t.results[0].retry!==0))throw Error("All three news context cases must pass once without skip, expected failure or retry");console.log(JSON.stringify({scope:"Three focused news context cases; no real Google/Firestore or score writes",stats:s},null,2));'
+      - name: Confirmar hashes e árvore da fonte intactos
+        if: always()
+        run: |
+          sha256sum --check "$CUX_ARTIFACTS_DIR/source-sha256.txt"
+          git -c safe.directory="$PWD" diff --exit-code HEAD -- . ':!NewsContextArtifacts'
+      - name: Guardar capturas, geometria, transporte e traces isolados
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: news-context-${{ github.sha }}-${{ github.run_id }}
+          path: NewsContextArtifacts/
+          if-no-files-found: error
+          retention-days: 14
