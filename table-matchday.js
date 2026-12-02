@@ -79,7 +79,7 @@ export function mountTableMatchday(container, { opener, fetchSchedule = fetchTVS
       const time = matchTimes(game.kickoff); button.append(teams,make('span','table-matchday__game-time',`${time.brazil} BR · ${time.portugal} PT`),make('span','table-matchday__game-state',game.statusText || 'Agendado'));
       button.addEventListener('click',() => choose(game.eventId)); item.append(button); list.append(item);
     }
-    select.value = selection; select.disabled = !games.length; update.disabled = false;
+    select.value = selection; select.disabled = !games.length; update.disabled = Boolean(refreshFlight || detailFlight);
     if (opener) opener.textContent = games.length ? `Jogos de hoje (${games.length}) e campinhos` : 'Jogos de hoje e campinhos';
     renderSelected();
   }
@@ -91,13 +91,14 @@ export function mountTableMatchday(container, { opener, fetchSchedule = fetchTVS
     if (!active() || !disclosure.open || !fixture()) return;
     if (detailFlight) return detailFlight;
     const game = fixture(), token = generation, key = signature();
+    update.disabled = true;
     detailFlight = (async () => {
       const results = await Promise.allSettled([fetchMatch(game,{force}),loadProbables({competition:context.competition,season:String(context.season),date:currentDate(),force})]);
       if (!validRun(token,key) || !disclosure.open || fixtureIdentity(game) !== fixtureIdentity(fixture())) return;
       summary = results[0].status === 'fulfilled' ? results[0].value : null;
       probables = results[1].status === 'fulfilled' ? results[1].value : {dataset:null,stale:true,warning:'Prévias indisponíveis nesta consulta.'};
       renderSelected();
-    })().finally(() => { if (token === generation) detailFlight = null; }); return detailFlight;
+    })().finally(() => { if (token === generation) { detailFlight = null; if (!refreshFlight) update.disabled = false; } }); return detailFlight;
   }
   async function refresh({force = false} = {}) {
     if (!active()) return;
@@ -113,7 +114,7 @@ export function mountTableMatchday(container, { opener, fetchSchedule = fetchTVS
         if (!games.some(game => String(game.eventId) === selectedId)) { selectedId = String(games[0]?.eventId || ''); summary = null; stopPitch(); }
         renderAgenda(); await loadDetail(force);
       } catch { if (validRun(token,key)) { status.textContent = games.length ? 'Não foi possível atualizar a agenda. Mantida a última consulta desta data.' : 'Não foi possível consultar os jogos de hoje. Tente atualizar.'; update.disabled = false; } }
-      finally { if (token === generation) { refreshFlight = null; nextTimers(); } }
+      finally { if (token === generation) { refreshFlight = null; update.disabled = false; nextTimers(); } }
     })(); return refreshFlight;
   }
   function onToggle() { if (opener) opener.setAttribute('aria-expanded',disclosure.open ? 'true' : 'false'); if (disclosure.open) { renderSelected(); loadDetail(); } else { generation++; detailFlight = null; refreshFlight = null; stopPitch(); nextTimers(); } }

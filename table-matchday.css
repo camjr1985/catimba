@@ -41,3 +41,5 @@
 .table-matchday__table-heading>#standings-title{flex:1 1 180px;min-width:0;margin:0;font-size:1.125rem;line-height:1.4;overflow-wrap:break-word}
 .table-matchday__table-heading>.table-matchday__opener{box-sizing:border-box;flex:0 1 136px;min-width:44px;min-height:44px;max-width:100%;margin:0;padding:8px 10px;border:1px solid var(--catimba-border,#aaa);border-radius:6px;background:var(--catimba-surface,#fff);color:var(--catimba-text,#111);font:700 .8125rem/1.35 Arial,Helvetica,sans-serif;white-space:normal;overflow-wrap:break-word;cursor:pointer}
 .table-matchday__table-heading>.table-matchday__opener:focus-visible{outline:3px solid var(--catimba-focus,#806900);outline-offset:3px}
+
+.table-matchday .match-pitches__team{overflow-wrap:anywhere}
