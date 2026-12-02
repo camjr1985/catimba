@@ -79,9 +79,19 @@ for(const {tag,attrs} of tags){
  if(tag==='img')assert(attrs.alt!==undefined,'index.html: imagem sem atributo alt.');
  if(tag==='a'&&attrs.href?.startsWith('#'))assert(tags.some(node=>node.attrs.id===attrs.href.slice(1)),`index.html: âncora sem destino: ${attrs.href}`);
 }
-for(const name of ['carlinhos','resenha','tiba','tibacast'])for(const width of [160,320]){
+for(const name of ['resenha','tibacast'])for(const width of [160,320]){
  const file=path.join(root,'assets','hosts',`${name}-${width}.webp`);
  assert(responsiveImages.has(file),`index.html: variante responsiva do apresentador/canal não está conectada no srcset: assets/hosts/${name}-${width}.webp`);
+}
+// Author portraits are fixed-size chronicle thumbnails at the top. The removed
+// full-size promotional cards were the only homepage users of their srcsets.
+for(const name of ['carlinhos','tiba']){
+ const thumbnail=`assets/hosts/${name}-160.webp`;
+ assert(tags.some(node=>node.tag==='img'&&node.attrs.src===thumbnail),`index.html: miniatura do autor não está conectada: ${thumbnail}`);
+ for(const width of [160,320]){
+  const file=path.join(root,'assets','hosts',`${name}-${width}.webp`);
+  assert(exactFile(file)&&webpDimensions(file)?.width===width,`index.html: retrato local do autor ausente ou com dimensões inválidas: assets/hosts/${name}-${width}.webp`);
+ }
 }
 const page=tags.find(node=>node.tag==='html'),viewport=tags.find(node=>node.tag==='meta'&&node.attrs.name?.toLowerCase()==='viewport');
 assert(/^pt(?:-[a-z]{2})?$/i.test(page?.attrs.lang||''),'index.html: idioma português não declarado em html[lang].');
