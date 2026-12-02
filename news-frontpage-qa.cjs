@@ -1,7 +1,41 @@
 'use strict';
-const assert=require('node:assert/strict'),fs=require('node:fs');
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const h=require('./club-selection-qa.cjs'),{fixture,walk,flush,byClass,button,field}=h;
 const cards=node=>walk(node).filter(node=>(node.className||'').split(' ').includes('news-card'));
+function verifyFrontpageCascade(){
+ const shared=fs.readFileSync(path.join(__dirname,'club-picker-style-qa.cjs'),'utf8'),boundary=shared.indexOf("\nconst index=fs.readFileSync(");
+ assert.ok(boundary>0,'Reuse only the established selector/cascade declarations');
+ const sandbox={require,__dirname,console};vm.runInNewContext(shared.slice(0,boundary)+'\nglobalThis.model={rulesFrom,cascade,element};',sandbox,{timeout:1000});
+ const {rulesFrom,cascade,element}=sandbox.model,index=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
+ const files=[...index.matchAll(/<link\b(?=[^>]*\brel="stylesheet")(?=[^>]*\bhref="([^"]+)")[^>]*>/g)].map(match=>match[1].split('?')[0]);
+ assert.equal(files.filter(name=>name==='news-frontpage.css').length,1);assert.ok(files.includes('news-editorial.css'),'The real legacy editorial stylesheet must participate');assert.ok(files.indexOf('news-frontpage.css')<files.indexOf('site-theme.css'),'Keep the shared palette after the layout stylesheet');
+ const rules=files.flatMap(name=>rulesFrom(fs.readFileSync(path.join(__dirname,name),'utf8'))),baseline=files.filter(name=>name!=='news-frontpage.css').flatMap(name=>rulesFrom(fs.readFileSync(path.join(__dirname,name),'utf8')));
+ const html=element('html'),body=element('body',html,{attrs:{'data-site-section':'news'}}),main=element('main',body,{attrs:{id:'main-content'}}),section=element('section',main,{attrs:{id:'noticias'},classes:'news-section'}),host=element('div',section,{attrs:{id:'news-room'}}),room=element('div',host,{classes:'news-room news-room--ready'});
+ const featured=element('section',room,{classes:'news-featured'}),hero=element('div',featured,{classes:'news-featured-list'}),regional=element('section',room,{classes:'news-regional-edition'}),region=element('section',regional,{classes:'news-region'}),regionalGrid=element('div',region,{classes:'news-region-grid'}),latest=element('div',room,{classes:'news-grid'});
+ function card(parent,{lead=false,highlight=false,portrait=false}={}){
+  const article=element('article',parent,{classes:'news-card news-card--illustrated'+(highlight?' news-card--featured':'')+(lead?' news-card--lead':'')}),kicker=element('p',article,{classes:'news-kicker'}),meta=element('p',article,{classes:'news-meta'}),heading=element(lead?'h3':'h4',article),time=element('time',article),figure=element('figure',article,{classes:'news-picture'+(portrait?' news-picture--portrait':'')}),image=element('img',figure),caption=element('figcaption',figure),preview=element('div',article,{classes:'news-card-reading'}),label=element('p',preview,{classes:'news-card-reading-label'}),summary=element('p',preview,{classes:'news-card-summary'}),commentary=element('section',article,{classes:'news-card-commentary'}),tags=element('div',article,{classes:'news-tags'}),actions=element('div',article,{classes:'news-actions'});
+  return{article,heading,image,summary,figure,preview,children:[kicker,meta,heading,time,figure,preview,commentary,tags,actions]};
+ }
+ const lead=card(hero,{lead:true,highlight:true}),second=card(hero,{highlight:true}),regionalCard=card(regionalGrid),latestCard=card(latest),portrait=card(regionalGrid,{portrait:true});
+ assert.equal(cascade(baseline,hero,1280).get('grid-template-columns'),'minmax(0,2fr) minmax(0,1fr)','Baseline reproduces the unequal lead/sidebar columns');
+ assert.equal(cascade(baseline,second.article,1280).get('grid-column'),'2');assert.equal(cascade(baseline,lead.article,1280).get('grid-row'),'1/span 2');
+ for(const fixture of [second,regionalCard,latestCard])assert.equal(cascade(baseline,fixture.image,1280).get('max-height'),'145px','Baseline must reproduce the observed small photos');
+ assert.equal(cascade(baseline,latestCard.article,1280).get('display'),'grid','Baseline reproduces the illustrated list layout');
+ assert.equal(cascade(baseline,regionalCard.heading,1280).get('order'),'2');assert.equal(cascade(baseline,regionalCard.figure,1280).get('order'),'4');assert.equal(cascade(baseline,regionalCard.preview,1280).get('order'),undefined,'The unnumbered preview defaults before legacy orders 1–8');
+ let checks=0;
+ for(const width of [240,390,1280]){
+  for(const grid of [hero,regionalGrid,latest]){assert.equal(cascade(rules,grid,width).get('grid-template-columns'),width>700?'repeat(2,minmax(0,1fr))':'minmax(0,1fr)','Every actual card grid follows the intended responsive columns');checks++;}
+  for(const fixture of [lead,second,regionalCard,latestCard,portrait]){
+   const style=cascade(rules,fixture.article,width),photo=cascade(rules,fixture.image,width),heading=cascade(rules,fixture.heading,width),text=cascade(rules,fixture.summary,width);
+   assert.equal(style.get('display'),'flex');assert.equal(style.get('flex-direction'),'column');assert.equal(style.get('grid-column'),'auto');assert.equal(style.get('grid-row'),'auto');assert.equal(style.get('grid-template-columns'),'none');
+   assert.equal(photo.get('display'),'block');assert.equal(photo.get('width'),'100%');assert.equal(photo.get('height'),'auto');assert.equal(photo.get('max-height'),'none');assert.equal(photo.get('object-fit'),'contain');assert.equal(photo.get('aspect-ratio'),fixture===portrait?'3/4':'16/10');
+   assert.equal(heading.get('font-size'),width<=700||fixture===regionalCard||fixture===portrait?'1.5rem':'clamp(1.5rem,2.4vw,2rem)');assert.equal(text.get('font-size'),'1rem');
+   for(const child of fixture.children){const flow=cascade(rules,child,width);assert.equal(flow.get('order'),'0','Every direct child retains DOM reading order');assert.equal(flow.get('grid-column'),'auto');assert.equal(flow.get('grid-row'),'auto');}
+   checks++;
+  }
+ }
+ console.log(`OK full index CSS cascade: legacy 145px/sidebar/preview-order defect reproduced, then ${checks} card/grid cases pass at 240/390/1280px. Static declarations do not certify rendered geometry.`);
+}
 (async()=>{
  const original={fetch:global.fetch,document:global.document,setInterval:global.setInterval,clearInterval:global.clearInterval,storage:Object.getOwnPropertyDescriptor(global,'localStorage')},controllers=[];
  try{
@@ -32,7 +66,7 @@ const cards=node=>walk(node).filter(node=>(node.className||'').split(' ').includ
   await reader.loadNewsEditorial({force:true});await flush();assert.equal(byClass(env.doc.body,'news-reader'),page);assert.equal(byClass(page,'news-reader-editor'),editor);assert.equal(body.textContent,previousBody);assert.equal(env.doc.activeElement,draft);assert.equal(draft.value,'UNSAVED_DRAFT_0_<texto>');assert.equal(page.scrollTop,299);
   const offered=button(page,'Ler resumo do Catimba');assert.equal(offered.hidden,false);offered.trigger('click');assert.ok(body.textContent.includes('COMENTÁRIO NOVO'));assert.equal(byClass(page,'news-reader-editor'),editor);assert.equal(draft.value,'UNSAVED_DRAFT_0_<texto>');
   assert.equal(stores.get('catimba:v2'),'KEEP_PRIVATE_PICKS');assert.equal(stores.get('other-project:frontpage'),'KEEP_OTHER_BYTES');
-  const css=fs.readFileSync('news-frontpage.css','utf8');assert.match(css,/grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);assert.match(css,/object-fit:contain/);assert.match(css,/\.news-picture--portrait img/);assert.match(css,/\.news-card:not\(\.news-card--lead\) \.news-picture/);assert.match(css,/@media\(max-width:700px\)/);
+  verifyFrontpageCascade();
   console.log('OK front page: four large headlines, regional coverage, visible attributed previews/comments, portrait handling, club-only pagination, contiguous filtered results and reader drafts preserved. Browser geometry remains a separate check.');
  }finally{for(const controller of controllers)controller.destroy();global.fetch=original.fetch;global.document=original.document;global.setInterval=original.setInterval;global.clearInterval=original.clearInterval;if(original.storage)Object.defineProperty(global,'localStorage',original.storage);else delete global.localStorage;}
 })().catch(error=>{console.error(error);process.exitCode=1;});
