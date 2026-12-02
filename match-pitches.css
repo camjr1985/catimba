@@ -108,7 +108,7 @@
 
 /* Club crests belong to the heading; the players remain glossy, colored disks. */
 .match-pitches__club-identity{display:flex;align-items:center;gap:12px;width:100%;min-width:0}
-.match-pitches__club-identity .match-pitches__club-name{flex:1;min-width:0}
+.match-pitches__club-identity .match-pitches__club-name{flex:1;min-width:0;font-size:clamp(24px,2.2vw,30px)}
 .match-pitches__club-header--right .match-pitches__club-identity{flex-direction:row-reverse}
 .match-pitches__club-crest{position:relative;display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;border-radius:6px;background:#fff;border:1px solid #d5dbe0;box-shadow:0 1px 3px #0003;isolation:isolate}
 .match-pitches__club-crest-fallback{display:grid;place-items:center;width:100%;height:100%;color:#344451;font:700 13px/1 Arial,sans-serif}
