@@ -292,7 +292,10 @@ export function createFirebaseGoogleSession({sdk,auth,db,timeoutMs=15_000}={}){
     if(!prepared)throw failure('auth-not-prepared');
     // Must run synchronously in the click handler, before the first await/microtask.
     // Prepare persistence before enabling the button; never auto-popup after preparation.
-    const popup=sdk.signInWithPopup(auth,new sdk.GoogleAuthProvider());
+    const googleProvider=new sdk.GoogleAuthProvider();
+    if(typeof googleProvider.setCustomParameters!=='function')throw failure('auth-provider-unsupported');
+    googleProvider.setCustomParameters({prompt:'select_account'});
+    const popup=sdk.signInWithPopup(auth,googleProvider);
     await timed(()=>popup,timeoutMs);
     return getIdentity();
   }
