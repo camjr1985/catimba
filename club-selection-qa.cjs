@@ -13,6 +13,7 @@ class Element{
  set textContent(value){for(const node of [...this.children])node.remove();this.ownText=String(value);if(this.tagName==='SELECT')this._value='';}
  get textContent(){return this.ownText+this.children.map(node=>node.textContent).join('');}
  append(...nodes){for(let node of nodes){if(typeof node!=='object'){const text=new Element('#text',this.ownerDocument);text.ownText=String(node);node=text;}node.remove();node.parentElement=this;this.children.push(node);}}
+ insertBefore(node,before){if(node===before)return node;if(!this.children.includes(before))throw Error('Missing reference child');node.remove();const index=this.children.indexOf(before);node.parentElement=this;this.children.splice(index,0,node);return node;}
  replaceChildren(...nodes){this.textContent='';this.append(...nodes);}
  remove(){const removesFocus=this.contains(this.ownerDocument.activeElement);if(this.parentElement)this.parentElement.children=this.parentElement.children.filter(node=>node!==this);this.parentElement=null;if(removesFocus)this.ownerDocument.activeElement=this.ownerDocument.body;}
  contains(node){return this===node||this.children.some(child=>child.contains(node));}
