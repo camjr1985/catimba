@@ -43,3 +43,5 @@
 .table-matchday__table-heading>.table-matchday__opener:focus-visible{outline:3px solid var(--catimba-focus,#806900);outline-offset:3px}
 
 .table-matchday .match-pitches__team{overflow-wrap:anywhere}
+
+.table-matchday .match-pitches__graphic-tools .match-pitches__action{min-width:44px;white-space:normal;overflow-wrap:anywhere}
