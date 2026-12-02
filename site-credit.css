@@ -5,4 +5,6 @@ body .site-credit a:focus-visible{outline:3px solid var(--catimba-focus);outline
 body #main-content :is(#prediction-save-detail,#status,#backup-status,#guest-status){font-size:.8125rem;line-height:1.6;font-weight:400}
 body #main-content .save-bar{padding-top:12px;border-top:1px solid var(--catimba-divider)}
 
-body .site-credit a{width:100%;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere}
+body .site-credit a{width:100%;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere;scroll-margin-bottom:80px}
+body .portal-footer .site-credit a{color:var(--catimba-inverse-text,#fff)}
+body .portal-footer{padding-bottom:max(88px,env(safe-area-inset-bottom,0px))}
