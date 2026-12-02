@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-01T12:48:51.326Z",
+  "updatedAt": "2026-12-02T06:06:01.790Z",
   "visits": {
     "provider": "CounterAPI.com",
     "startedAt": "2026-11-30",
@@ -19,7 +19,7 @@
       "subscriberCountText": "4,42 mil inscritos",
       "approximate": true,
       "checkedAt": "2026-12-01T12:48:51.326Z",
-      "error": null
+      "error": "fetch failed"
     },
     {
       "handle": "tibacast",
@@ -30,7 +30,7 @@
       "subscriberCountText": "15,1 mil inscritos",
       "approximate": true,
       "checkedAt": "2026-12-01T12:48:51.275Z",
-      "error": null
+      "error": "fetch failed"
     }
   ]
 }
