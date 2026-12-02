@@ -242,3 +242,5 @@ body[data-site-section="news"] #main-content .editorial-heading>div{position:abs
 body[data-site-section="news"][data-news-home="false"] #main-content :is(.portal-live-intro,#brand-hub){display:none}
 
 @media(max-width:260px){.portal-header .site-sections-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}.portal-header .site-sections-links a{min-width:0;white-space:nowrap;overflow-wrap:normal;word-break:normal}}
+
+body[data-picks-mode="shared"][data-site-section="picks"]>.central-return{position:static;display:inline-flex;align-items:center;margin:16px}
