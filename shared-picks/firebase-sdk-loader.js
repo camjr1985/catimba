@@ -1,4 +1,4 @@
-import {FIREBASE_SDK_VERSION,createFirebaseSharedPicksProvider,createFirebaseGoogleSession} from './firebase-adapter.js?v=20261202-palpites-1';
+import {FIREBASE_SDK_VERSION,createFirebaseSharedPicksProvider,createFirebaseGoogleSession} from './firebase-adapter.js?v=20261202-google-popup-1';
 
 /** Explicit opt-in; merely importing this file makes no network request. */
 export async function loadPinnedFirebaseSdk(){

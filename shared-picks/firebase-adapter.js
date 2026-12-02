@@ -296,7 +296,7 @@ export function createFirebaseGoogleSession({sdk,auth,db,timeoutMs=15_000}={}){
     if(typeof googleProvider.setCustomParameters!=='function')throw failure('auth-provider-unsupported');
     googleProvider.setCustomParameters({prompt:'select_account'});
     const popup=sdk.signInWithPopup(auth,googleProvider);
-    await timed(()=>popup,timeoutMs);
+    await popup;
     return getIdentity();
   }
   async function signOut(){return timed(()=>sdk.signOut(auth),timeoutMs);}

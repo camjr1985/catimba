@@ -1,5 +1,5 @@
 import {SHARED_PICKS_CONFIG} from './shared-picks-config.js?v=20261202-palpites-1';
-import {loadPinnedFirebaseSdk,initializeCatimbaFirebase} from './firebase-sdk-loader.js?v=20261202-palpites-1';
+import {loadPinnedFirebaseSdk,initializeCatimbaFirebase} from './firebase-sdk-loader.js?v=20261202-google-popup-1';
 
 const failure=code=>Object.assign(new Error(code),{code});
 const methods=(value,names)=>Boolean(value)&&names.every(name=>typeof value[name]==='function');
