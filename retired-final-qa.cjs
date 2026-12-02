@@ -5,6 +5,7 @@ const app=fs.readFileSync('app.js','utf8');
 const prefix=app.replace(/^import .*;\r?\n/gm,'').split('let state=loadState();')[0];
 const one=name=>app.match(new RegExp('^function '+name+'\\([^\\n]*$','m'))[0];
 const between=(name,next)=>app.slice(app.indexOf('function '+name+'('),app.indexOf('function '+next+'('));
+const sharedFunction=name=>{const single=app.match(new RegExp('^function '+name+'\\([^\\n]*\\}\\s*$','m'))?.[0],found=single||app.match(new RegExp('^function '+name+'\\([^\\n]*[\\s\\S]*?\\r?\\n\\}','m'))?.[0];assert.ok(found,'Missing real shared dependency '+name);return found;};
 function all(node){return [node,...node.children.flatMap(child=>typeof child==='string'?[]:all(child))];}
 class Element {
  constructor(tag,doc){this.tagName=tag.toUpperCase();this.ownerDocument=doc;this.children=[];this.parentNode=null;this.attributes=new Map();this.dataset={};this.listeners=new Map();this.value='';this.hidden=false;this.open=false;this.className='';this.ownText='';this.validity={valid:true};this.isConnected=true;this.selectionStart=this.selectionEnd=0;
@@ -39,11 +40,14 @@ const deepFreeze=value=>{if(value&&typeof value==='object'&&!Object.isFrozen(val
  global.localStorage={getItem:key=>storage.get(key)??null,setItem:()=>{throw Error('Rendering must not write private storage.');},removeItem:()=>{throw Error('Rendering must not remove stored records.');}};
  const beforeStorage=JSON.stringify([...storage]);
  const scoreCalls=[];
- const context=vm.createContext({document:doc,console,Intl,URL,automaticScore,mountTitlePicks,
+ // This fixture deliberately tests the local retirement contract. Its scoreRow
+ // double records calls; shared patching still executes the real loop, while
+ // its separate mode notice is outside the retired-final component's scope.
+ const context=vm.createContext({publicSharedOnly:false,sharedPolicy:null,sharedPolicyEpoch:0,sharedVisibleGamesFingerprint:'',sharedSelectionRevision:0,sharedSelectionFingerprint:'',sharedSelectionListeners:new Set(),document:doc,console,Intl,URL,automaticScore,mountTitlePicks,sharedModeNotice(){},
   renderRanking(){},refreshScorePreviews(){},persist(){throw Error('A read-only render must not persist.');},
   scoreRow(game,person){scoreCalls.push([game.id,person.id]);const field=doc.createElement('input');field.dataset.matchId=game.id;return field;},
   matchExplorer:null,titlePicksView:null,scoreControls:new WeakMap(),officialResults:{},lastReplicaSavedAt:''});
- const functions=[one('element'),one('currentFixtures'),one('dateLabel'),one('retiredPrediction'),app.match(/^function renderSaveSummary\([^\n]*[\s\S]*?\r?\n\}/m)[0],
+ const functions=[...['canonicalSharedFixtures','sharedSelection','notifySharedSelection','predictionParticipants','confirmedPredictionSource','publicVisibleFixtures','publicGamesFingerprint','patchSharedPredictionInputs','sharedEditToken'].map(sharedFunction),one('element'),one('currentFixtures'),one('dateLabel'),one('retiredPrediction'),app.match(/^function renderSaveSummary\([^\n]*[\s\S]*?\r?\n\}/m)[0],
   between('renderChampions','renderGames'),between('renderGames','renderPitch'),between('boardFinals','finalResultText'),
   between('finalResultText','renderTitlePicks'),between('renderTitlePicks','boardRoundFixtures'),between('renderOfficialBlocks','renderBoardResults')].join('\n');
  vm.runInContext(prefix+'\n'+functions+'\nglobalThis.qa={fixtures,blankState,retiredPrediction,renderChampions,renderGames,boardFinals,renderTitlePicks};',context);

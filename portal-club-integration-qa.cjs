@@ -4,6 +4,7 @@ const appFunction=name=>{
   const found=appSource.match(new RegExp('^export function '+name+'\\([^\\n]*[\\s\\S]*?\\r?\\n\\}','m'));
   assert.ok(found,`Missing real app function ${name}`);return found[0].replace(/^export /,'');
 };
+const sharedFunction=name=>{const single=appSource.match(new RegExp('^function '+name+'\\([^\\n]*\\}\\s*$','m'))?.[0],found=single||appSource.match(new RegExp('^function '+name+'\\([^\\n]*[\\s\\S]*?\\r?\\n\\}','m'))?.[0];assert.ok(found,'Missing real shared dependency '+name);return found;};
 class Element{
   constructor(){this.dataset={};this.hidden=false;this.value='';this.open=false;this.listeners={};this.classList={contains:()=>false};}
   addEventListener(name,fn){this.listeners[name]=fn;}scrollIntoView(){this.scrolled=true;}focus(){this.focused=true;}
@@ -27,8 +28,10 @@ const flush=async()=>{for(let turn=0;turn<16;turn++)await Promise.resolve();};
       addEventListener(type,fn){if(!listeners.has(type))listeners.set(type,[]);listeners.get(type).push(fn);},
       dispatchEvent(event){for(const fn of [...listeners.get(event.type)||[]]){fn(event);if(event.stopped)break;}return true;}
     };view.document=doc;
-    const engineContext={document:doc,window:view,location:view.location,URL,URLSearchParams,CustomEvent:Event,$:field,siteSection:'tables',siteNavigation:null,selectedClubContext:null,broadcastController:null,getNewsClub,getNewsRoute:routing.getNewsRoute,COMPETITION_BY_ID,configureCompetitions(){},changeCurrentSelection(){refreshes++;},setRecordingMode(){},navigateArea:section=>routing.navigateArea(section,{view})};
-    vm.createContext(engineContext);vm.runInContext(appFunction('setSelectedClubContext')+'\n'+appFunction('activateSiteSection'),engineContext);
+    // This fake lazy engine has no loaded calendar; the real selection observer
+    // still executes against its empty catalogue and current route fields.
+    const engineContext={publicSharedOnly:false,sharedPolicy:null,fixtures:[],sharedSelectionRevision:0,sharedSelectionFingerprint:'',sharedSelectionListeners:new Set(),document:doc,window:view,location:view.location,URL,URLSearchParams,CustomEvent:Event,$:field,siteSection:'tables',siteNavigation:null,selectedClubContext:null,broadcastController:null,getNewsClub,getNewsRoute:routing.getNewsRoute,COMPETITION_BY_ID,configureCompetitions(){},changeCurrentSelection(){refreshes++;},setRecordingMode(){},navigateArea:section=>routing.navigateArea(section,{view})};
+    vm.createContext(engineContext);vm.runInContext(['canonicalSharedFixtures','sharedSelection','notifySharedSelection'].map(sharedFunction).join('\n')+'\n'+appFunction('setSelectedClubContext')+'\n'+appFunction('activateSiteSection'),engineContext);
     const context={document:doc,window:view,URL,URLSearchParams,CustomEvent:Event,COMPETITION_BY_ID,navigateNews:routing.navigateNews,navigateArea:routing.navigateArea,isNewsRouteClosing:routing.isNewsRouteClosing,subscribeNewsRoute:routing.subscribeNewsRoute,mountSiteNavigation:()=>({setActive(){}}),subscribeNewsBroadcastRequests:()=>()=>{},requestNewsBroadcast(){},loadSports(){imports++;return new Promise(resolve=>{releaseImport=resolve;});}};
     vm.createContext(context);
     const executable=portalSource.replace(/^import .*;\r?\n/gm,'').replace(/import\.meta\.url/g,JSON.stringify('https://camjr1985.github.io/catimba/portal.js')).replace(/import\('\.\/app\.js\?[^']+'\)/,'loadSports()');

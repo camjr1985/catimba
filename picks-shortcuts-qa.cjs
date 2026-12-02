@@ -5,6 +5,7 @@ const app=fs.readFileSync('app.js','utf8');
 const prefix=app.replace(/^import .*;\r?\n/gm,'').split('let state=loadState();')[0];
 const one=name=>app.match(new RegExp('^function '+name+'\\([^\\n]*$','m'))[0];
 const between=(name,next)=>app.slice(app.indexOf('function '+name+'('),app.indexOf('function '+next+'(')).replace(/\basync\s*$/,'');
+const sharedFunction=name=>{const single=app.match(new RegExp('^function '+name+'\\([^\\n]*\\}\\s*$','m'))?.[0],found=single||app.match(new RegExp('^function '+name+'\\([^\\n]*[\\s\\S]*?\\r?\\n\\}','m'))?.[0];assert.ok(found,'Missing real shared dependency '+name);return found;};
 const deepFreeze=value=>{if(value&&typeof value==='object'&&!Object.isFrozen(value)){Object.freeze(value);Object.values(value).forEach(deepFreeze);}return value;};
 class Element{
  constructor(tag,doc){this.tagName=tag.toUpperCase();this.ownerDocument=doc;this.children=[];this.attributes={};this.dataset={};this.listeners={};this.style={};this._value='';this.hidden=false;this.ownText='';this.className='';this.scrolled=false;this.classList={contains:name=>this.className.split(/\s+/).includes(name),toggle:(name,active)=>{const values=new Set(this.className.split(/\s+/).filter(Boolean));if(active)values.add(name);else values.delete(name);this.className=[...values].join(' ');}};}
@@ -46,7 +47,9 @@ function descendants(node){return [node,...node.children.filter(child=>child ins
  const calls={selection:0,table:0,refresh:0,exit:0,active:[]};
  const location={href:'https://camjr1985.github.io/catimba/'};
  const routingView={location,history:{replaceState(_state,_title,url){location.href=new URL(url).href;},pushState(_state,_title,url){location.href=new URL(url).href;}},addEventListener(){}};
- const context=vm.createContext({document:doc,console,Intl,URL,localStorage,COMPETITIONS,COMPETITION_BY_ID,STATE_NAMES,STATE_REGIONS,knownFootballCities,competitionSeasonLabel,projectStandings,projectZones,createClubNewsButton,resolveTeamRegion,resolveTeamUF,resolveTeamCity,getNewsClub,findNewsClub,BRAZIL_REGIONS,
+ // Keep the legacy navigation fixture explicit, but execute the actual new
+ // selection observer and data-source helpers rather than swallowing calls.
+ const context=vm.createContext({publicSharedOnly:false,sharedPolicy:null,sharedSelectionRevision:0,sharedSelectionFingerprint:'',sharedSelectionListeners:new Set(),document:doc,console,Intl,URL,localStorage,COMPETITIONS,COMPETITION_BY_ID,STATE_NAMES,STATE_REGIONS,knownFootballCities,competitionSeasonLabel,projectStandings,projectZones,createClubNewsButton,resolveTeamRegion,resolveTeamUF,resolveTeamCity,getNewsClub,findNewsClub,BRAZIL_REGIONS,
   siteSection:'tables',siteNavigation:null,selectedClubContext:null,location,history:routingView.history,navigateArea:section=>navigateArea(section,{view:routingView}),
   brazilChampion:()=>null,confirmedBrazilDestinations:()=>({}),standingsRenderPending:false,
   centralNavigation:{setActive:key=>calls.active.push(key),refresh(){}},broadcastController:{exit(){calls.exit++;}},
@@ -54,7 +57,7 @@ function descendants(node){return [node,...node.children.filter(child=>child ins
   renderRounds(){},renderGames(){},renderTitlePicks(){},renderBoardResults(){},renderSavedHistory(){},refreshOfficialResults(){},hasUnloadedSavedFixtures:()=>false,
   refreshStandings(){calls.refresh++;},ensureCalendar(){throw Error('Existing BR fixtures must not require a calendar');}});
  Object.assign(context,await import('./standings-details.js'));
- const functions=[one('element'),between('renderStandings','refreshStandings'),between('navigateCentral','syncPredictionShortcuts'),between('syncPredictionShortcuts','hasUnloadedSavedFixtures'),between('changeCurrentSelection','syncSeasonLabels'),between('syncSeasonLabels','configureCompetitions'),between('configureCompetitions','applyRegionalTableFilter'),app.match(/^function applyRegionalTableFilter\([^\n]*[\s\S]*?\r?\n\}/m)[0]].join('\n');
+ const functions=[...['canonicalSharedFixtures','sharedSelection','notifySharedSelection','predictionParticipants','confirmedPredictionSource'].map(sharedFunction),one('element'),between('renderStandings','refreshStandings'),between('navigateCentral','syncPredictionShortcuts'),between('syncPredictionShortcuts','hasUnloadedSavedFixtures'),between('changeCurrentSelection','syncSeasonLabels'),between('syncSeasonLabels','configureCompetitions'),between('configureCompetitions','applyRegionalTableFilter'),app.match(/^function applyRegionalTableFilter\([^\n]*[\s\S]*?\r?\n\}/m)[0]].join('\n');
  vm.runInContext((prefix+'\n'+functions).replace(/^export /gm,'')+'\nglobalThis.qa={fixtures,blankState,navigateCentral,syncPredictionShortcuts,renderStandings};',context);
  const qa=context.qa,state=JSON.parse(JSON.stringify(qa.blankState())),fixture=qa.fixtures.find(game=>game.round==='38'&&game.home==='Flamengo');
  const originalState=JSON.stringify(state);context.state=deepFreeze(state);context.officialResults={};context.latestStandingsTables=[];

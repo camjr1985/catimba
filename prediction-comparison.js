@@ -2,7 +2,7 @@ import {projectStandings} from './standings-projection.js?v=20261128-tabela';
 import {createClubNewsButton} from './club-news-link.js?v=20261201-dominio-1';
 
 /** Compares independent copies of the real standings; never changes scores or source rows. */
-export function renderPredictionComparison(container,{tables=[],fixtures=[],predictions={},officialResults={},season='2026'}={}){
+export function renderPredictionComparison(container,{tables=[],fixtures=[],predictions={},officialResults={},season='2026',publicConfirmedOnly=false,hasServerSnapshot=false}={}){
   const doc=container.ownerDocument,make=(tag,text,className)=>{const node=doc.createElement(tag);if(text!==undefined)node.textContent=text;if(className)node.className=className;return node;};
   const root=make('div',undefined,'prediction-confrontation');
   root.append(make('p','A tabela real é a referência. Cada simulação aplica somente os placares completos e os jogos com dados confirmados, sem alterar o resultado oficial.','prediction-confrontation-note'));
@@ -13,7 +13,15 @@ export function renderPredictionComparison(container,{tables=[],fixtures=[],pred
     const columns=make('div',undefined,'prediction-confrontation-columns');
     for(const [index,label] of ['Tabela real','Palpites do Carlinhos','Palpites do Tiba'].entries()){
       const projection=index?projections[index-1]:null,display=projection?.rows||rows;
+      const participantId=index===1?'carlinhos':index===2?'tiba':null;
+      const publishedCount=participantId?fixtures.filter(game=>game.competition==='brasileirao'&&String(game.season)===String(season)&&['37','38'].includes(String(game.round))&&Array.isArray(predictions[game.id]?.[participantId])&&predictions[game.id][participantId].length===2&&predictions[game.id][participantId].every(value=>Number.isInteger(value)&&value>=0&&value<=99)).length:0;
+      const emptyPublic=Boolean(publicConfirmedOnly&&index&&(!hasServerSnapshot||publishedCount===0||!projection.appliedCount));
       const card=make('section',undefined,`prediction-confrontation-card prediction-confrontation-card--${index}`);card.append(make('h4',label));
+      if(emptyPublic){
+        card.append(make('p',hasServerSnapshot?`${publishedCount} palpite${publishedCount===1?' publicado':'s publicados'}.`:'Publicações ainda não disponíveis.','prediction-confrontation-meta'));
+        card.append(make('p',!hasServerSnapshot?'Os palpites publicados ainda não estão disponíveis nesta consulta.':publishedCount===0?`${index===1?'Carlinhos':'Tiba'} ainda não publicou palpites nesta temporada.`:'Há palpites publicados; aguardando dados confirmados para calcular esta projeção.','prediction-confrontation-empty'));
+        columns.append(card);continue;
+      }
       card.append(make('p',index?`${projection.appliedCount} palpite${projection.appliedCount===1?' aplicado':'s aplicados'}. ${projection.pendingCount} aguardando placar ou dados válidos.`:'Classificação informada pela fonte.','prediction-confrontation-meta'));
       const noPicks=index&&!projection.appliedCount,notice=make('p',noPicks?'Sem palpites aplicados: posições e pontos permanecem iguais à referência.':'','prediction-confrontation-empty');if(!noPicks){notice.className+=' prediction-confrontation-placeholder';notice.setAttribute('aria-hidden','true');}card.append(notice);
       const table=make('table'),caption=make('caption',`${label} · Brasileirão ${season}`);table.append(caption);const head=make('thead'),tr=make('tr');for(const title of ['Pos.','Clube','Pts','SG']){const th=make('th',title);th.scope='col';tr.append(th);}head.append(tr);table.append(head);const body=make('tbody');

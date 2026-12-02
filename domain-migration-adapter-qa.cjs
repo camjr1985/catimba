@@ -21,7 +21,9 @@ function realHooks({state=empty(),recovery=Promise.resolve(),queue=Promise.resol
   return{context,hooks:context.hooks,flushes:()=>flushes,writes:()=>writes};
 }
 class Element{
-  constructor(tag='div',{className='',hidden=false,id='',value=''}={}){this.tagName=tag.toUpperCase();this.className=className;this.hidden=hidden;this.id=id;this.value=value;this.isConnected=true;this.open=false;this.focused=false;this.scrolled=null;}
+  constructor(tag='div',{className='',hidden=false,id='',value=''}={}){this.tagName=tag.toUpperCase();this.className=className;this.hidden=hidden;this.id=id;this.value=value;this.isConnected=true;this.open=false;this.focused=false;this.scrolled=null;this.children=[];this.dataset={};this.textContent='';this.parentNode=null;}
+  append(...nodes){for(const node of nodes){node.parentNode=this;this.children.push(node);}}
+  querySelector(selector){return this.children.find(node=>selector==='summary'?node.tagName==='SUMMARY':selector.startsWith('.')&&node.className.split(/\s+/).includes(selector.slice(1)))||null;}
   focus(){this.focused=true;}scrollIntoView(options){this.scrolled=options;}
 }
 function harness(mount,{loadSports,storage={},indexedDB={},origin='https://camjr1985.github.io/catimba/?secao=picks',storageDenied=false,idbDenied=false,backupFactory}={}){
@@ -30,7 +32,7 @@ function harness(mount,{loadSports,storage={},indexedDB={},origin='https://camjr
   const view={location:{href:origin}};
   Object.defineProperty(view,'localStorage',{get(){if(storageDenied)throw Error('storage denied');return storage;}});
   Object.defineProperty(view,'indexedDB',{get(){if(idbDenied)throw Error('IDB denied');return indexedDB;}});
-  const doc={defaultView:view,addEventListener(type,fn,capture){listeners.push({type,fn,capture});},removeEventListener(type,fn,capture){const index=listeners.findIndex(row=>row.type===type&&row.fn===fn&&row.capture===capture);if(index!==-1)listeners.splice(index,1);},
+  const doc={defaultView:view,createElement:tag=>new Element(tag),addEventListener(type,fn,capture){listeners.push({type,fn,capture});},removeEventListener(type,fn,capture){const index=listeners.findIndex(row=>row.type===type&&row.fn===fn&&row.capture===capture);if(index!==-1)listeners.splice(index,1);},
     querySelectorAll(selector){const names=selector.split(',').map(value=>value.trim().replace(/^\./,''));return editors.filter(node=>node.isConnected&&node.className.split(/\s+/).some(name=>names.includes(name)));},
     getElementById(id){return id===guest.id?guest:null;}}
   const container=new Element();container.ownerDocument=doc;
@@ -88,7 +90,7 @@ function harness(mount,{loadSports,storage={},indexedDB={},origin='https://camjr
   console.log('OK blocked LS/IDB getters remain unavailable through the actual backend, producing an incomplete recovery copy with current memory retained.');
 
   const overrideView={location:{href:'https://catimbafutebol.com.br/?secao=picks'},localStorage:{identity:'provided storage'},indexedDB:{identity:'provided IDB'}},overrideListeners=[];
-  const overrideDoc={defaultView:null,addEventListener(...args){overrideListeners.push(args);},removeEventListener(type,fn,capture){const index=overrideListeners.findIndex(row=>row[0]===type&&row[1]===fn&&row[2]===capture);if(index>=0)overrideListeners.splice(index,1);},querySelectorAll:()=>[],getElementById:()=>null};
+  const overrideDoc={defaultView:null,createElement:tag=>new Element(tag),addEventListener(...args){overrideListeners.push(args);},removeEventListener(type,fn,capture){const index=overrideListeners.findIndex(row=>row[0]===type&&row[1]===fn&&row[2]===capture);if(index>=0)overrideListeners.splice(index,1);},querySelectorAll:()=>[],getElementById:()=>null};
   let overrideOptions,overrideUI;const provided=mountDomainMigrationAdapter({ownerDocument:{}},{document:overrideDoc,view:overrideView,loadSports:async()=>({getDomainMigrationHooks:()=>engine.hooks}),createBackup:options=>{overrideOptions=options;return h.service;},mountUI:(_target,options)=>{overrideUI=options;return{element:new Element('details'),destroy(){}};}});
   assert.equal(overrideUI.document,overrideDoc);await overrideUI.createService();assert.equal(overrideOptions.origin,overrideView.location.href);assert.equal(overrideOptions.storage,overrideView.localStorage);assert.equal(overrideOptions.indexedDB,overrideView.indexedDB);provided.destroy();assert.equal(overrideListeners.length,0);
 
@@ -97,6 +99,24 @@ function harness(mount,{loadSports,storage={},indexedDB={},origin='https://camjr
   const noHooks=harness(mountDomainMigrationAdapter,{loadSports:async()=>({getDomainMigrationHooks:()=>({getCurrentState(){}})})});await assert.rejects(noHooks.createService(),/migration-hooks-unavailable/);assert.equal(noHooks.factoryCalls.length,0);
   const loadError=Error('motor unavailable'),unloaded=harness(mountDomainMigrationAdapter,{loadSports:()=>Promise.reject(loadError)});await assert.rejects(unloaded.createService(),error=>error===loadError);assert.equal(unloaded.factoryCalls.length,0);
   console.log('OK recovery/loader failures and unavailable hooks propagate to the UI without constructing a successful backup service.');
+
+  // The actual backup may be complete with legacy data, but the live sticky
+  // shared-authoring flag must make it partial even without a new storage key.
+  let sharedUnsupported=false,sharedWrites=0;
+  const sharedRows=new Map([['catimba:v2',JSON.stringify(engine.context.state)]]),sharedBefore=[...sharedRows];
+  const sharedStorage={get length(){return sharedRows.size;},key:index=>[...sharedRows.keys()][index]??null,getItem:key=>sharedRows.get(key)??null,setItem(){sharedWrites++;throw Error('Export must stay readonly');},removeItem(){sharedWrites++;throw Error('Export must stay readonly');}};
+  const nativeAbsent=()=>({read:async()=>({ok:true,exists:false,records:[]}),append:async()=>{sharedWrites++;throw Error('No import writes');},removeMatching:async()=>{sharedWrites++;throw Error('No import writes');}});
+  const sharedMotor={getDomainMigrationHooks:()=>engine.hooks,getSharedPicksHooks:()=>({getBackupStatus:()=>({sharedAuthoringUnsupported:sharedUnsupported})})};
+  const shared=harness(mountDomainMigrationAdapter,{loadSports:async()=>sharedMotor,storage:sharedStorage,indexedDB:null,backupFactory:options=>createDomainBackup({...options,stores:{predictions:nativeAbsent(),archives:nativeAbsent()}})});
+  const sharedService=await shared.createService(),notice=shared.panel.children.find(node=>node.className==='domain-migration__notice');
+  assert.ok(notice,'The partial-backup notice is mounted in the real adapter');assert.equal(notice.hidden,true);assert.equal(notice.dataset.sharedBackupGate,'available');
+  assert.equal((await sharedService.exportBackup()).complete,true);
+  sharedUnsupported=true;const partialShared=await sharedService.exportBackup();assert.equal(partialShared.ok,true);assert.equal(partialShared.complete,false);
+  assert.deepEqual(shared.factoryCalls[0].prepare(),{ok:false,pending:true});await assert.rejects(shared.factoryCalls[0].flush(),/shared-authoring-backup-unsupported/);
+  assert.equal(notice.hidden,false);assert.equal(notice.dataset.sharedBackupGate,'unsupported');assert.match(notice.textContent,/rascunhos.*compartilhado.*não entram/);assert.match(notice.textContent,/Salvar online não torna o backup completo/);
+  shared.adapter.open();assert.equal((await sharedService.exportBackup()).complete,false,'Reopening the UI cannot clear the current sticky flag');assert.equal(notice.dataset.sharedBackupGate,'unsupported');
+  assert.deepEqual([...sharedRows],sharedBefore);assert.equal(sharedWrites,0);shared.adapter.destroy();
+  console.log('OK live shared-authoring support is rechecked: sticky true keeps the actual backup partial and flush blocked without storage-key tricks or writes.');
 
   h.emit('compositionstart',input);assert.equal(options.prepare().pending,true);assert.equal(h.listeners.length,2);assert.ok(h.listeners.every(row=>row.capture===true));
   h.adapter.destroy();assert.equal(h.listeners.length,0);assert.equal(h.destroyed(),1);assert.deepEqual(options.prepare(),{ok:true,pending:false},'Destroy clears retained composing elements');

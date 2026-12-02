@@ -2,7 +2,7 @@ import {mountSiteNavigation} from './site-navigation.js?v=20261201-navegacao-1';
 import {isNewsRouteClosing,navigateArea,navigateNews,subscribeNewsRoute} from './news-routing.js?v=20261201-navegacao-1';
 import {COMPETITION_BY_ID} from './competition-config.js?v=20261130-todas-series';
 import {subscribeNewsBroadcastRequests,requestNewsBroadcast} from './news-store.js?v=20261130-noticias-tv';
-import {mountDomainMigrationAdapter} from './domain-migration-adapter.js?v=20261201-migracao-backup-2';
+import {mountDomainMigrationAdapter} from './domain-migration-adapter.js?v=20261202-palpites-1';
 
 const doc=document,view=doc.defaultView||window,allowed=new Set(['news','tables','picks','tv','players','pitches']);
 // Freeze relative assets/fetches at the project root even when history uses article paths.
@@ -15,7 +15,7 @@ function showArea(section){
   doc.body.dataset.siteSection=section;navigation.setActive(section);
 }
 async function ensureSports(){
-  if(!sportsPromise)sportsPromise=import('./app.js?v=20261201-navegacao-1').then(module=>{
+  if(!sportsPromise)sportsPromise=import('./app.js?v=20261202-palpites-1').then(module=>{
     sports=module;
     module.setSelectedClubContext(pendingClub);
     return module;
@@ -135,3 +135,18 @@ stopBroadcastBroker=subscribeNewsBroadcastRequests(async id=>{
   stopBroadcastBroker();
   try{await ensureSports();requestNewsBroadcast(id);}catch{}
 });
+
+// The account entry reuses the portal's only motor promise; no second app is created.
+let integratedPicksTask=null;
+function prepareIntegratedPicks(){
+ const headerContainer=doc.getElementById('account-access'),panelContainer=doc.getElementById('shared-picks-panel');
+ if(!headerContainer||!panelContainer||doc.body?.dataset?.picksMode!=='shared')return Promise.resolve(null);
+ if(integratedPicksTask)return integratedPicksTask;
+ integratedPicksTask=Promise.all([ensureSports(),import('./shared-picks/shared-picks-entry.js?v=20261202-palpites-1'),import('./shared-picks/shared-picks-service.js?v=20261202-palpites-1'),import('./shared-picks/shared-picks-config.js?v=20261202-palpites-1')]).then(([app,entry,service,settings])=>{
+  const config=settings.SHARED_PICKS_CONFIG;let storage=null;try{storage=view.localStorage;}catch{}
+  return entry.mountIntegratedSharedPicks({app,loadService:service.loadIntegratedSharedService,roomId:config.roomId,fixtureIds:[...config.fixtureIds],headerContainer,panelContainer,storage});
+ }).catch(()=>{integratedPicksTask=null;headerContainer.replaceChildren();const retry=doc.createElement('button');retry.type='button';retry.className='catimba-shared-account__button';retry.textContent='Tentar entrar';retry.setAttribute('aria-label','Tentar preparar entrada com Google');retry.addEventListener('click',()=>{retry.disabled=true;void prepareIntegratedPicks();});headerContainer.append(retry);return null;});
+ return integratedPicksTask;
+}
+// Prepare outside the click stack. The Google popup still requires a later explicit click.
+void prepareIntegratedPicks();
