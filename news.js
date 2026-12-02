@@ -13,6 +13,8 @@ const SOURCES={ge:{name:'ge',hosts:['ge.globo.com']},palmeiras:{name:'Palmeiras 
 const REGIONS={brasil:'Brasil','america-do-sul':'América do Sul',mundo:'Mundo'};
 const TOPICS={palmeiras:'Futebol',futebol:'Futebol',esportes:'Outros esportes'};
 const WEEK=7*24*60*60*1000;
+const NORMALIZATION_REVISION=2;
+const snapshotRevision=data=>Number.isInteger(data?.normalizationRevision)&&data.normalizationRevision>=0&&data.normalizationRevision<=NORMALIZATION_REVISION?data.normalizationRevision:0;
 export const MAX_NEWS_ITEMS=1800;
 export const MAX_NEWS_BYTES=4_000_000;
 const CLUB_PAGE_SIZE=20;
@@ -22,6 +24,29 @@ const WORLD_COUNTRIES=new Map(WORLD_COMPETITIONS.map(row=>[row.competition,row.c
 const worldClub=club=>club?.id?.startsWith('world-espn-')===true;
 const clubLocation=club=>worldClub(club)?[typeof club.countryLabel==='string'?club.countryLabel:typeof club.country==='string'?club.country:club.memberships?.[0]?.label||'Internacional',club.city].filter(Boolean).join(' · '):[club.uf,club.city].filter(Boolean).join(' · ');
 const searchKey=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const topicWords=value=>searchKey(value).replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');
+const organizationOwners=new Map();
+for(const club of NEWS_CLUBS)for(const value of [club.name,club.officialName,club.fullName,...(club.aliases||[])]){
+  const name=topicWords(value);if(name.split(' ').length<2||!/(?:^| )(?:club|clube|futebol|esporte)(?: |$)/.test(name))continue;
+  if(!organizationOwners.has(name))organizationOwners.set(name,new Set());organizationOwners.get(name).add(club.id);
+}
+function normalizedTopic(raw,url){
+  const original=Object.hasOwn(TOPICS,raw.topic)?raw.topic:'esportes';
+  if(raw.sourceId!=='ge'||url.hostname!=='ge.globo.com')return original;
+  const path=url.pathname.toLowerCase(),title=topicWords(raw.title);
+  if(/\/(?:basquete|futsal|volei|voleibol|futebol-americano|natacao|handebol|judo|boxe|mma|ufc|combate|ginastica(?:-(?:artistica|ritmica))?|atletismo|tenis|surfe|surf|skate)(?:\/|$)/.test(path))return 'esportes';
+  if(original!=='esportes')return original;
+  if(/(?:^| )(?:basquete|basquetebol|futsal|volei|voleibol|futebol americano|natacao|handebol|judo|boxe|mma|ufc|ginastica|atletismo|tenis|surfe|surf|skate)(?: |$)/.test(title))return original;
+  if(/\/(?:futebol|futebol-feminino)(?:\/|$)/.test(path))return 'futebol';
+  const uf=/^\/([a-z]{2})\/(?:[^/]+\/)*noticia\//.exec(path)?.[1]?.toUpperCase();
+  const ids=[...new Set(Array.isArray(raw.clubIds)?raw.clubIds:[])],clubs=ids.map(getNewsClub);
+  if(!uf||!Object.hasOwn(STATE_NAMES,uf)||!ids.length||ids.length>2||clubs.some(club=>!club||worldClub(club)||club.uf!==uf))return original;
+  const supported=inferNewsClubIds({...raw,url:url.href,topic:'futebol'});
+  if(!supported.length)return original;
+  const organization=[...organizationOwners].some(([name,owners])=>owners.size===1&&supported.includes([...owners][0])&&` ${title} `.includes(` ${name} `));
+  const football=/(?:^| )(?:cbf|brasileirao)(?: |$)|(?:^| )copa do brasil(?: |$)|(?:^| )serie [abcd](?: |$)/.test(title);
+  return organization||football?'futebol':original;
+}
 export function clubCompetitions(club){
   if(Array.isArray(club?.memberships))return club.memberships.map(row=>typeof row==='string'?{competition:row}:row).filter(row=>row?.competition);
   if(Array.isArray(club?.competitions))return club.competitions.map(row=>typeof row==='string'?{competition:row}:row).filter(row=>row?.competition);
@@ -48,7 +73,7 @@ export function newsImageUrl(value,sourceId){
 }
 
 /** Public headlines only: require an attributed publisher, a safe link and a recent date. */
-export function normalizeNews(payload,{now=Date.now()}={}){
+export function normalizeNews(payload,{now=Date.now(),fromCache=false}={}){
   if(payload?.version!==1||!Array.isArray(payload.items)||payload.items.length>MAX_NEWS_ITEMS
     ||!Number.isFinite(Date.parse(payload.updatedAt))||Date.parse(payload.updatedAt)>now+300000)throw Error('Seleção de notícias inválida.');
   if(new TextEncoder().encode(JSON.stringify(payload)).byteLength>MAX_NEWS_BYTES)throw Error('Seleção de notícias inválida.');
@@ -61,7 +86,7 @@ export function normalizeNews(payload,{now=Date.now()}={}){
     try{url=new URL(raw.url);if(url.protocol!=='https:'||!source.hosts.includes(url.hostname)||url.port||url.username||url.password)continue;url.hash='';url.search='';}catch{continue;}
     if(seen.has(url.href))continue;seen.add(url.href);
     const item={id:url.href,title:raw.title.trim(),url:url.href,sourceId:raw.sourceId,sourceName:source.name,
-      publishedAt:new Date(published).toISOString(),topic:Object.hasOwn(TOPICS,raw.topic)?raw.topic:'esportes',region:Object.hasOwn(REGIONS,raw.region)?raw.region:'mundo',
+      publishedAt:new Date(published).toISOString(),topic:normalizedTopic(raw,url),region:Object.hasOwn(REGIONS,raw.region)?raw.region:'mundo',
       imageUrl:newsImageUrl(raw.imageUrl,raw.sourceId),imageCredit:typeof raw.imageCredit==='string'?raw.imageCredit.trim().slice(0,250):null,
       sourceBrief:typeof raw.sourceBrief==='string'?raw.sourceBrief.trim().split(/\s+/).slice(0,25).join(' ').slice(0,500):null,
       author:typeof raw.author==='string'?raw.author.trim().slice(0,160):null};
@@ -69,13 +94,13 @@ export function normalizeNews(payload,{now=Date.now()}={}){
   }
   items.sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt));
   const clubFeeds=[...new Map((Array.isArray(payload.clubFeeds)?payload.clubFeeds:[]).filter(feed=>getNewsClub(feed?.clubId)).map(feed=>[feed.clubId,{clubId:feed.clubId,available:feed.available===true}])).values()];
-  return {version:1,updatedAt:new Date(payload.updatedAt).toISOString(),items:items.slice(0,MAX_NEWS_ITEMS),maxItems:[60,180,900,MAX_NEWS_ITEMS].includes(payload.maxItems)?payload.maxItems:60,clubFeeds,
+  return {version:1,normalizationRevision:fromCache===true?snapshotRevision(payload):NORMALIZATION_REVISION,updatedAt:new Date(payload.updatedAt).toISOString(),items:items.slice(0,MAX_NEWS_ITEMS),maxItems:[60,180,900,MAX_NEWS_ITEMS].includes(payload.maxItems)?payload.maxItems:60,clubFeeds,
     sources:(Array.isArray(payload.sources)?payload.sources:[]).filter(s=>Object.hasOwn(SOURCES,s?.id)).map(s=>({id:s.id,name:SOURCES[s.id].name,lastSuccessAt:s.lastSuccessAt,error:typeof s.error==='string'?s.error.slice(0,250):''}))};
 }
 
 /** Eligible snapshots are reconciled by publication freshness, never by feed count. */
 export function chooseNewsSnapshot(choices){
-  const now=Date.now();return [...choices].filter(data=>data&&Array.isArray(data.items)&&Number.isFinite(Date.parse(data.updatedAt))&&Date.parse(data.updatedAt)<=now+300000&&Date.parse(data.updatedAt)>=now-WEEK).sort((a,b)=>Date.parse(b.updatedAt)-Date.parse(a.updatedAt)||(b.items?.length||0)-(a.items?.length||0))[0]||null;
+  const now=Date.now();return [...choices].filter(data=>data&&Array.isArray(data.items)&&Number.isFinite(Date.parse(data.updatedAt))&&Date.parse(data.updatedAt)<=now+300000&&Date.parse(data.updatedAt)>=now-WEEK).sort((a,b)=>Date.parse(b.updatedAt)-Date.parse(a.updatedAt)||snapshotRevision(b)-snapshotRevision(a)||(b.items?.length||0)-(a.items?.length||0))[0]||null;
 }
 
 export function filterNews(items,{region='',topic='',query='',clubId='',clubRegion='',clubCompetition='',clubUf='',production=false}={}){
@@ -322,6 +347,11 @@ export function mountNews(container,{clubContainer=null}={}){
     }
     article.append(actions);return article;
   }
+  function placeNodesBefore(nodes,anchor){
+    const children=Array.from(root.children),end=children.indexOf(anchor);
+    if(end>=nodes.length&&nodes.every((node,index)=>children[end-nodes.length+index]===node))return;
+    for(const node of nodes)root.insertBefore(node,anchor);
+  }
   function render({publish=true}={}){
     const focused=root.contains?.(doc.activeElement)?doc.activeElement:null,focusedId=focused?.getAttribute?.('data-news-id'),focusedAction=focused?.getAttribute?.('data-news-action');
     const recent=recentItems(),home=isGeneralNewsHome(filters(),route),filtered=filterNews(recent,{...filters(),production:route.production}),items=home?filtered.filter(isFootballNews):filtered;
@@ -345,6 +375,12 @@ export function mountNews(container,{clubContainer=null}={}){
     featuredHeading.textContent=clubId?`Destaques · ${getNewsClub(clubId).name}`:'Em destaque';
     featuredNote.textContent=manual?'Destaques escolhidos neste navegador para a produção.':home?'Futebol brasileiro e mundial, com fontes e datas.':'Publicações mais recentes das fontes.';
     featuredList.replaceChildren(...featuredItems.map((item,index)=>card(item,{highlight:true,lead:index===0})));featured.hidden=!featuredItems.length;
+    if(home){placeNodesBefore([featured],status);placeNodesBefore([resultHeading,count,list,more],sourceLine);}
+    else {
+      const results=[resultHeading,count,featured,list,more],children=Array.from(root.children);
+      const anchor=children.slice(children.indexOf(toolbar)+1).find(node=>!results.includes(node));
+      placeNodesBefore(results,anchor);
+    }
     const featuredIds=new Set(featuredItems.map(item=>item.id));
     const remaining=items.filter(item=>!featuredIds.has(item.id));
     list.replaceChildren(...remaining.slice(0,Math.max(0,limit-featuredItems.length)).map(item=>card(item)));
@@ -363,7 +399,8 @@ export function mountNews(container,{clubContainer=null}={}){
       const candidate=await readNews(url);if(destroyed||id!==request)return;successes++;
       const latest=chooseNewsSnapshot([data,pendingSnapshot,candidate]);
       if(latest&&latest!==data){
-        if(data?.items.length&&(Number(view.scrollY)>120||hasInteracted||reader)){pendingSnapshot=latest;updateAvailable.hidden=false;}
+        const normalizationUpgrade=data&&Date.parse(latest.updatedAt)>=Date.parse(data.updatedAt)&&snapshotRevision(latest)>snapshotRevision(data);
+        if(!normalizationUpgrade&&data?.items.length&&(Number(view.scrollY)>120||hasInteracted||reader)){pendingSnapshot=latest;updateAvailable.hidden=false;}
         else {data=latest;pendingSnapshot=null;updateAvailable.hidden=true;safeStorage.setItem(CACHE_KEY,JSON.stringify(data));render();syncReader();}
       }
       if(data)status.textContent=`Seleção de ${date(data.updatedAt)} (Lisboa) · verificando outras fontes…`;
@@ -413,7 +450,7 @@ export function mountNews(container,{clubContainer=null}={}){
   const onClubRequest=event=>{const id=event?.detail?.clubId;if(getNewsClub(id)&&chooseClub(id)){emitDocument('catimba:navigate',{section:'news'});dismissClubPicker();}};doc.addEventListener?.('catimba:club-news',onClubRequest);
   const onNewsEdited=()=>render();doc.addEventListener?.('catimba:news-edited',onNewsEdited);
   const unsubscribe=subscribeNews(next=>{if(data&&next.selectedId&&next.selectedId!==selected){selected=next.selectedId;if(route.production)safeStorage.setItem(FEATURE_KEY,selected);render({publish:false});}});
-  try{const cached=normalizeNews(JSON.parse(safeStorage.getItem(CACHE_KEY)||'null'));data=chooseNewsSnapshot([cached]);if(data)status.textContent=`Cópia guardada de ${date(data.updatedAt)} (Lisboa) · procurando atualização…`;}catch{}
+  try{const cached=normalizeNews(JSON.parse(safeStorage.getItem(CACHE_KEY)||'null'),{fromCache:true});data=chooseNewsSnapshot([cached]);if(data)status.textContent=`Cópia guardada de ${date(data.updatedAt)} (Lisboa) · procurando atualização…`;}catch{}
   const unsubscribeRoute=subscribeNewsRoute(applyRoute,{view});
   const unsubscribeEditorial=subscribeNewsEditorial(()=>{if(!destroyed)render();});void loadNewsEditorial().catch(()=>{});
   const timer=setInterval(()=>{if(!doc.hidden)void update();},15*60*1000);

@@ -10,6 +10,7 @@ class Element {
   set textContent(text){this.ownText=String(text);this.children=[];}
   get textContent(){return this.ownText+this.children.map(child=>typeof child==='string'?child:child.textContent).join('');}
   append(...children){this.children.push(...children);}
+  insertBefore(node,before){if(node===before)return node;const existing=this.children.indexOf(node);if(existing>=0)this.children.splice(existing,1);const index=this.children.indexOf(before);assert.ok(index>=0,'Reference child belongs to parent');this.children.splice(index,0,node);return node;}
   replaceChildren(...children){this.ownText='';this.children=[...children];}
   setAttribute(name,value){this.attributes[name]=String(value);}
   addEventListener(name,listener){this.listeners[name]=listener;}
@@ -56,7 +57,7 @@ function descendants(node){return [node,...node.children.filter(child=>typeof ch
 
  const duplicate=normalizeNews(payload([first,{...first,url:first.url+'?utm_source=copy#fragment'}]),{now:NOW});
  assert.equal(duplicate.items.length,1);assert.equal(duplicate.items[0].url,first.url);
- const inherited=normalizeNews(payload([{...first,topic:'__proto__',region:'toString'}]),{now:NOW});
+ const inherited=normalizeNews(payload([{...first,url:'https://ge.globo.com/esportes/noticia/inherited-topic-fixture.ghtml',topic:'__proto__',region:'toString'}]),{now:NOW});
  assert.equal(inherited.items[0].topic,'esportes');assert.equal(inherited.items[0].region,'mundo');
  const spoof=normalizeNews(payload([{...first,sourceName:'Fake publisher'}]),{now:NOW});assert.equal(spoof.items[0].sourceName,'ge');
  console.log('OK canonical deduplication and publisher labels controlled by the source registry');
