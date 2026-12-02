@@ -101,6 +101,7 @@ ${HTML_MARKER}
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="index,follow,max-image-preview:large">
   <title>${e(item.title)} | Resumo do Catimba</title>
   <meta name="description" content="${e(description)}">
   <meta name="author" content="Catimba">
@@ -194,6 +195,8 @@ function main(argv = process.argv.slice(2)) {
       fs.writeFileSync(filename, content, 'utf8');
     }
   }
+  const searchIndex = require('./build-search-index.cjs');
+  searchIndex.main(argv);
   console.log(`${argv.includes('--check') ? 'Checked' : 'Built'} ${snapshot.pages.length} standalone articles; ${input.provenance.excludedUrls.length} editorial records absent from current feed; feed ${input.provenance.feed.sha}, editorial ${input.provenance.editorial.sha}.`);
 }
 
