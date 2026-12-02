@@ -240,3 +240,5 @@ body:not(.is-broadcast) #games .score-inputs>span{display:grid;place-items:cente
 body[data-site-section="news"] #main-content .editorial-heading{margin:0;padding:0;border:0;min-height:0}
 body[data-site-section="news"] #main-content .editorial-heading>div{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 body[data-site-section="news"][data-news-home="false"] #main-content :is(.portal-live-intro,#brand-hub){display:none}
+
+@media(max-width:260px){.portal-header .site-sections-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}.portal-header .site-sections-links a{min-width:0;white-space:nowrap;overflow-wrap:normal;word-break:normal}}

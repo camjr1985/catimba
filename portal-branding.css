@@ -1,8 +1,10 @@
 /* Lives, channels and host portraits. Load after portal.css and the shared theme.
    Official channel pictures remain whole; React markup and link identities stay intact. */
 .portal-header .portal-byline{display:block;margin:0 0 4px;color:var(--catimba-muted,#626262);font-size:.625rem;line-height:1.4;letter-spacing:.11em}
-.portal-header .portal-wordmark{max-width:100%;font-size:clamp(1.5rem,5vw,3rem);line-height:1.05}
-.portal-header :is(.portal-wordmark a,a.portal-wordmark){display:inline-flex;align-items:center;gap:9px;min-width:0;max-width:100%;min-height:44px;text-decoration:none;color:var(--catimba-text,#111)}
+.portal-header .portal-brand-row>div{flex:0 0 auto;min-width:max-content;max-width:100%}
+.portal-header .portal-wordmark{min-width:max-content;max-width:100%;font-size:clamp(1.5rem,5vw,3rem);line-height:1.05;white-space:nowrap;overflow-wrap:normal;word-break:normal}
+/* Anonymous flex text must keep the word intact beside the symbol and dot. */
+.portal-header :is(.portal-wordmark a,a.portal-wordmark){display:inline-flex;flex:0 0 auto;flex-wrap:nowrap;align-items:center;gap:9px;width:max-content;min-width:max-content;max-width:100%;min-height:44px;white-space:nowrap;overflow-wrap:normal;word-break:normal;text-decoration:none;color:var(--catimba-text,#111)}
 .portal-header .portal-symbol{display:block;flex:0 0 38px;width:38px;height:38px;max-width:100%;color:var(--catimba-text,#111)}
 .portal-header .portal-eyebrow{display:block;margin:4px 0 0;color:var(--catimba-muted,#626262);font-size:.5625rem;line-height:1.5;letter-spacing:.1em;overflow-wrap:break-word}
 body #main-content .portal-live-intro{display:grid;gap:7px;min-width:0;margin:0 0 14px;padding:0 0 14px;border:0;border-bottom:1px solid var(--catimba-divider,#ddd);border-radius:0;background:transparent;color:var(--catimba-text,#111)}
