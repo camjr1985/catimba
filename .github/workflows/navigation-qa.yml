@@ -1,0 +1,93 @@
+name: Portal · confirmação final do catálogo
+
+on:
+  push:
+    branches: ['codex/navegacao-qa-20261201']
+    paths: ['qa/navigation-quality.spec.cjs', 'qa/navigation-quality.config.cjs', 'qa/navigation-fixtures.cjs', 'qa/news-image-fit.spec.cjs', 'qa/standings-quality.spec.cjs', 'qa/club-theme.spec.cjs', 'qa/domain-backup.spec.cjs', 'qa/domain-metadata.spec.cjs', 'qa/preview-server.cjs', '.github/workflows/navigation-qa.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: catimba-navigation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  image-fit:
+    name: Navegação e fotos · três casos nos três motores
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579
+      options: --ipc=host --user 1001
+    defaults:
+      run:
+        shell: bash
+    timeout-minutes: 40
+    env:
+      CUX_SOURCE_REF: ${{ github.sha }}
+      CUX_RUNTIME_REF: b71715d80c7d67eec1b3cc1c7f19fa09983fa463
+      PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24.22.3'
+      - name: Confirmar runner, fonte runtime e apenas dez alterações de QA
+        run: |
+          export CATIMBA_SOURCE_DIR="$PWD"
+          export CUX_ARTIFACTS_DIR="$PWD/navigation-artifacts"
+          echo "CATIMBA_SOURCE_DIR=$CATIMBA_SOURCE_DIR" >> "$GITHUB_ENV"
+          echo "CUX_ARTIFACTS_DIR=$CUX_ARTIFACTS_DIR" >> "$GITHUB_ENV"
+          node -e 'if(process.platform!=="linux"||process.env.GITHUB_ACTIONS!=="true"||process.env.RUNNER_OS!=="Linux"||process.versions.node!=="24.22.3")throw Error("Only pinned isolated Linux Actions is authorized");require("node:fs").mkdirSync(process.env.CUX_ARTIFACTS_DIR,{recursive:true});'
+          test "$(id -u)" -eq 1001
+          git -c safe.directory="$PWD" rev-parse HEAD > "$CUX_ARTIFACTS_DIR/source-ref.txt"
+          git -c safe.directory="$PWD" rev-parse HEAD^ > "$CUX_ARTIFACTS_DIR/runtime-ref.txt"
+          test "$(cat "$CUX_ARTIFACTS_DIR/runtime-ref.txt")" = "$CUX_RUNTIME_REF"
+          git -c safe.directory="$PWD" diff --name-status "$CUX_RUNTIME_REF" HEAD > "$CUX_ARTIFACTS_DIR/qa-delta.txt"
+          node -e 'const fs=require("node:fs"),path=require("node:path"),rows=fs.readFileSync(path.join(process.env.CUX_ARTIFACTS_DIR,"qa-delta.txt"),"utf8").trim().split(/\r?\n/).sort(),expected=["A\t.github/workflows/navigation-qa.yml","A\tqa/navigation-quality.config.cjs","A\tqa/navigation-quality.spec.cjs","A\tqa/navigation-fixtures.cjs","A\tqa/news-image-fit.spec.cjs","M\tqa/standings-quality.spec.cjs","M\tqa/club-theme.spec.cjs","M\tqa/domain-backup.spec.cjs","M\tqa/domain-metadata.spec.cjs","M\tqa/preview-server.cjs"].sort();if(JSON.stringify(rows)!==JSON.stringify(expected))throw Error("Runtime differs or QA delta is not exactly the ten approved QA changes");'
+          sha256sum news.css portal.css news-reader.css app.js news-routing.js prediction-comparison.js title-picks.js central-navigation.js site-navigation.js CNAME index.html site-version.json news.js title-picks.css standings-ui.css club-finder.css competition-navigation.css portal-branding.css qa/navigation-quality.spec.cjs qa/navigation-quality.config.cjs qa/navigation-fixtures.cjs qa/news-image-fit.spec.cjs qa/standings-quality.spec.cjs qa/club-theme.spec.cjs qa/domain-backup.spec.cjs qa/domain-metadata.spec.cjs qa/preview-server.cjs > "$CUX_ARTIFACTS_DIR/source-sha256.txt"
+          echo "NODE_PATH=$RUNNER_TEMP/catimba-navigation-tools/node_modules" >> "$GITHUB_ENV"
+          echo "PLAYWRIGHT_BROWSERS_PATH=/ms-playwright" >> "$GITHUB_ENV"
+      - name: Conferir somente sintaxe da nova QA
+        run: |
+          node --check qa/navigation-quality.spec.cjs
+          node --check qa/navigation-fixtures.cjs
+          node --check qa/news-image-fit.spec.cjs
+          node --check qa/navigation-quality.config.cjs
+          node --check qa/domain-metadata.spec.cjs
+          node --check qa/preview-server.cjs
+      - name: Preparar pacote e conferir a imagem oficial
+        timeout-minutes: 10
+        run: |
+          npm install --prefix "$RUNNER_TEMP/catimba-navigation-tools" --no-audit --no-fund --save-exact @playwright/test@1.65.1
+          node -e 'const fs=require("node:fs"),{chromium,firefox,webkit}=require("@playwright/test");for(const [name,engine]of Object.entries({chromium,firefox,webkit})){const file=engine.executablePath();if(!file.startsWith("/ms-playwright/")||!fs.statSync(file).isFile())throw Error("Missing image browser: "+name);fs.accessSync(file,fs.constants.X_OK);console.log(name+" "+file);}' > "$CUX_ARTIFACTS_DIR/browser-executables.txt"
+          "$RUNNER_TEMP/catimba-navigation-tools/node_modules/.bin/playwright" --version > "$CUX_ARTIFACTS_DIR/playwright-version.txt"
+          node -e 'const fs=require("node:fs"),path=require("node:path");if(fs.readFileSync(path.join(process.env.CUX_ARTIFACTS_DIR,"playwright-version.txt"),"utf8").trim()!=="Version 1.65.1")throw Error("Unexpected Playwright version");'
+          cp "$RUNNER_TEMP/catimba-navigation-tools/package-lock.json" "$CUX_ARTIFACTS_DIR/tools-package-lock.json"
+      - name: Conferir seleção de três casos e um por motor
+        run: |
+          "$RUNNER_TEMP/catimba-navigation-tools/node_modules/.bin/playwright" test --config qa/navigation-quality.config.cjs qa/navigation-quality.spec.cjs --grep "clubes começam" --list --reporter=json > "$CUX_ARTIFACTS_DIR/selected-tests.json"
+          node -e 'const fs=require("node:fs"),path=require("node:path"),r=JSON.parse(fs.readFileSync(path.join(process.env.CUX_ARTIFACTS_DIR,"selected-tests.json"),"utf8"));const walk=s=>[...(s.specs||[]).flatMap(spec=>spec.tests||[]),...(s.suites||[]).flatMap(walk)],tests=(r.suites||[]).flatMap(walk),counts=tests.reduce((a,t)=>(a[t.projectName]=(a[t.projectName]||0)+1,a),{});if(tests.length!==3||Object.keys(counts).length!==3||["chromium","firefox","webkit"].some(name=>counts[name]!==1))throw Error("Expected three cases, one per engine");console.log(JSON.stringify({scope:"Club catalogue only; 3 cases; production shared-picks remains disabled",counts},null,2));'
+      - name: Exercitar fotos sintéticas, leitura e transmissão reais
+        run: '"$RUNNER_TEMP/catimba-navigation-tools/node_modules/.bin/playwright" test --config qa/navigation-quality.config.cjs qa/navigation-quality.spec.cjs --grep "clubes começam"'
+      - name: Exigir três resultados aprovados sem skips
+        run: |
+          node -e 'const fs=require("node:fs"),path=require("node:path"),r=JSON.parse(fs.readFileSync(path.join(process.env.CUX_ARTIFACTS_DIR,"results.json"),"utf8")),s=r.stats||{};if(s.expected!==3||s.unexpected!==0||s.skipped!==0||s.flaky!==0)throw Error("All three navigation and image cases must pass");console.log(JSON.stringify({scope:"Two hundred and one navigation and image cases",stats:s},null,2));'
+      - name: Confirmar fontes intactas
+        if: always()
+        run: |
+          sha256sum --check "$CUX_ARTIFACTS_DIR/source-sha256.txt"
+          git -c safe.directory="$PWD" diff --exit-code -- . ':!navigation-artifacts'
+      - name: Guardar PNGs, amostras de pintura, geometria e traces
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: navigation-${{ github.sha }}-${{ github.run_id }}
+          path: navigation-artifacts/
+          if-no-files-found: error
+          retention-days: 14
