@@ -9,7 +9,7 @@ on:
       - 'scripts/test_update_news.py'
       - 'club-catalog-data.json'
   schedule:
-    - cron: '17,47 * * * *'
+    - cron: '17 */2 * * *'
   workflow_dispatch:
 
 permissions:
