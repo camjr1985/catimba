@@ -1,0 +1,97 @@
+name: Portal · diagnóstico sanitizado de acesso
+
+on:
+  push:
+    branches: ['codex/acesso-diagnostico-qa-20261202']
+    paths: ['.github/workflows/acesso-diagnostico-qa.yml', 'qa/integrated-fake-service.js', 'qa/integrated-portal-harness.cjs', 'qa/integrated-portal.spec.cjs', 'qa/integrated-portal.config.cjs', 'qa/preview-server.cjs']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: catimba-integrated-picks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  integrated-portal:
+    name: Palpites integrados · três casos nos três motores
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579
+      options: --ipc=host --user 1001
+    defaults:
+      run:
+        shell: bash
+    timeout-minutes: 35
+    env:
+      CUX_SOURCE_REF: ${{ github.sha }}
+      CUX_HARNESS_REF: ${{ github.sha }}
+      CUX_RUNTIME_REF: 5bcef9411d37ea0f2d860268f5daf0ba12b04810
+      CUX_PHASE: integrated-portal
+      CUX_SUITE: integrated-picks
+      PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24.22.3'
+      - name: Confirmar runner, primeiro pai runtime e seis deltas de QA exatos
+        run: |
+          export CATIMBA_SOURCE_DIR="$PWD"
+          export PICKS_ARTIFACTS_DIR="$PWD/PicksArtifacts"
+          export CUX_ARTIFACTS_DIR="$PICKS_ARTIFACTS_DIR"
+          echo "CATIMBA_SOURCE_DIR=$CATIMBA_SOURCE_DIR" >> "$GITHUB_ENV"
+          echo "PICKS_ARTIFACTS_DIR=$PICKS_ARTIFACTS_DIR" >> "$GITHUB_ENV"
+          echo "CUX_ARTIFACTS_DIR=$CUX_ARTIFACTS_DIR" >> "$GITHUB_ENV"
+          node -e 'if(process.platform!=="linux"||process.env.GITHUB_ACTIONS!=="true"||process.env.RUNNER_OS!=="Linux"||process.versions.node!=="24.22.3"||!/^[a-f0-9]{40}$/.test(process.env.CUX_RUNTIME_REF||""))throw Error("Only pinned isolated Linux Actions and an actual runtime SHA are authorized");require("node:fs").mkdirSync(process.env.CUX_ARTIFACTS_DIR,{recursive:true});'
+          test "$(id -u)" -eq 1001
+          git -c safe.directory="$PWD" rev-parse HEAD > "$CUX_ARTIFACTS_DIR/source-ref.txt"
+          git -c safe.directory="$PWD" rev-parse HEAD^ > "$CUX_ARTIFACTS_DIR/runtime-ref.txt"
+          test "$(cat "$CUX_ARTIFACTS_DIR/runtime-ref.txt")" = "$CUX_RUNTIME_REF"
+          git -c safe.directory="$PWD" diff --name-status "$CUX_RUNTIME_REF" HEAD > "$CUX_ARTIFACTS_DIR/qa-delta.txt"
+          node -e 'const fs=require("node:fs"),path=require("node:path"),rows=fs.readFileSync(path.join(process.env.CUX_ARTIFACTS_DIR,"qa-delta.txt"),"utf8").trim().split(/\r?\n/).sort(),expected=["A\t.github/workflows/acesso-diagnostico-qa.yml","A\tqa/integrated-fake-service.js","A\tqa/integrated-portal-harness.cjs","A\tqa/integrated-portal.spec.cjs","A\tqa/integrated-portal.config.cjs","M\tqa/preview-server.cjs"].sort();if(JSON.stringify(rows)!==JSON.stringify(expected))throw Error("Runtime differs or QA delta is not exactly five additions and the preview MIME change");'
+          sha256sum app.js portal.js index.html site-version.json domain-migration-adapter.js prediction-comparison.js CNAME shared-picks/*.js shared-picks/*.css qa/integrated-fake-service.js qa/integrated-portal-harness.cjs qa/integrated-portal.spec.cjs qa/integrated-portal.config.cjs qa/preview-server.cjs > "$CUX_ARTIFACTS_DIR/source-sha256.txt"
+          echo "NODE_PATH=$RUNNER_TEMP/catimba-integrated-tools/node_modules" >> "$GITHUB_ENV"
+          echo "PLAYWRIGHT_BROWSERS_PATH=/ms-playwright" >> "$GITHUB_ENV"
+      - name: Conferir somente a sintaxe do harness e preview
+        run: |
+          node --check qa/integrated-fake-service.js
+          node --check qa/integrated-portal-harness.cjs
+          node --check qa/integrated-portal.spec.cjs
+          node --check qa/integrated-portal.config.cjs
+          node --check qa/preview-server.cjs
+      - name: Preparar pacote temporário e conferir navegadores da imagem oficial
+        timeout-minutes: 10
+        run: |
+          npm install --prefix "$RUNNER_TEMP/catimba-integrated-tools" --no-audit --no-fund --save-exact @playwright/test@1.65.1
+          node -e 'const fs=require("node:fs"),{chromium,firefox,webkit}=require("@playwright/test");for(const [name,engine]of Object.entries({chromium,firefox,webkit})){const file=engine.executablePath();if(!file.startsWith("/ms-playwright/")||!fs.statSync(file).isFile())throw Error("Missing image browser: "+name);fs.accessSync(file,fs.constants.X_OK);console.log(name+" "+file);}' > "$CUX_ARTIFACTS_DIR/browser-executables.txt"
+          "$RUNNER_TEMP/catimba-integrated-tools/node_modules/.bin/playwright" --version > "$CUX_ARTIFACTS_DIR/playwright-version.txt"
+          node -e 'const fs=require("node:fs"),path=require("node:path");if(fs.readFileSync(path.join(process.env.CUX_ARTIFACTS_DIR,"playwright-version.txt"),"utf8").trim()!=="Version 1.65.1")throw Error("Unexpected Playwright version");'
+          cp "$RUNNER_TEMP/catimba-integrated-tools/package-lock.json" "$CUX_ARTIFACTS_DIR/tools-package-lock.json"
+      - name: Exigir seleção de três casos e um por motor
+        run: |
+          "$RUNNER_TEMP/catimba-integrated-tools/node_modules/.bin/playwright" test --config qa/integrated-portal.config.cjs --retries=0 --grep "diagnóstico de acesso registra somente código sanitizado" --list --reporter=json > "$CUX_ARTIFACTS_DIR/selected-tests.json"
+          node -e 'const fs=require("node:fs"),path=require("node:path"),r=JSON.parse(fs.readFileSync(path.join(process.env.CUX_ARTIFACTS_DIR,"selected-tests.json"),"utf8"));const walk=s=>[...(s.specs||[]).flatMap(spec=>spec.tests||[]),...(s.suites||[]).flatMap(walk)],tests=(r.suites||[]).flatMap(walk),counts=tests.reduce((a,t)=>(a[t.projectName]=(a[t.projectName]||0)+1,a),{});if(tests.length!==3||Object.keys(counts).length!==3||["chromium","firefox","webkit"].some(name=>counts[name]!==1)||tests.some(t=>t.expectedStatus!=="passed"))throw Error("Expected three normal cases, one per engine, without skipped or expected failures");console.log(JSON.stringify({scope:"Actual integrated portal; only synthetic service seam; no real Google/Firebase/CounterAPI",counts},null,2));'
+      - name: Exercitar o portal real com sessão e provider sintéticos isolados
+        run: '"$RUNNER_TEMP/catimba-integrated-tools/node_modules/.bin/playwright" test --config qa/integrated-portal.config.cjs --retries=0 --grep "diagnóstico de acesso registra somente código sanitizado"'
+      - name: Exigir três aprovações sem skips, flaky ou retries
+        run: |
+          node -e 'const fs=require("node:fs"),path=require("node:path"),r=JSON.parse(fs.readFileSync(path.join(process.env.CUX_ARTIFACTS_DIR,"results.json"),"utf8")),s=r.stats||{};const walk=suite=>[...(suite.specs||[]).flatMap(spec=>spec.tests||[]),...(suite.suites||[]).flatMap(walk)],tests=(r.suites||[]).flatMap(walk);if(s.expected!==3||s.unexpected!==0||s.skipped!==0||s.flaky!==0||tests.length!==3||tests.some(t=>t.expectedStatus!=="passed"||t.status!=="expected"||t.results?.length!==1||t.results[0].status!=="passed"||t.results[0].retry!==0))throw Error("All three integrated cases must pass once without skip, expected failure or retry");console.log(JSON.stringify({scope:"Three integrated portal cases; real Google/Firestore remains outside this run",stats:s},null,2));'
+      - name: Confirmar hashes e árvore da fonte intactos
+        if: always()
+        run: |
+          sha256sum --check "$CUX_ARTIFACTS_DIR/source-sha256.txt"
+          git -c safe.directory="$PWD" diff --exit-code HEAD -- . ':!PicksArtifacts'
+      - name: Guardar capturas, geometria, transporte e traces isolados
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: integrated-picks-${{ github.sha }}-${{ github.run_id }}
+          path: PicksArtifacts/
+          if-no-files-found: error
+          retention-days: 14
