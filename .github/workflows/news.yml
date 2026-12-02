@@ -9,6 +9,10 @@ on:
       - 'scripts/test_update_news.py'
       - 'scripts/build-reading-edition.cjs'
       - 'reading-edition-qa.cjs'
+      - 'news-impact.js'
+      - 'news-curation-data.json'
+      - 'scripts/retain-impact-news.cjs'
+      - 'impact-retention-qa.cjs'
       - 'club-catalog-data.json'
   schedule:
     - cron: '17 */2 * * *'
@@ -90,8 +94,11 @@ jobs:
         run: |
           python scripts/test_update_news.py
           node reading-edition-qa.cjs
+          node impact-retention-qa.cjs
       - name: Coletar manchetes dos últimos sete dias
         run: python scripts/update-news.py
+      - name: Preservar notícias relevantes dentro da semana, sem alterar suas datas
+        run: node scripts/retain-impact-news.cjs
       - name: Preparar a leitura com extratos atribuídos, sem IA
         run: |
           node scripts/build-reading-edition.cjs

@@ -1,4 +1,5 @@
 import {NEWS_CLUBS} from './news-clubs.js?v=20261201-dominio-1';
+import {getNewsImpact,scoreNewsImpact,impactEventKey,newsSourceKey} from './news-impact.js?v=20261202-capa-editorial-1';
 
 export const HOME_CLUBS=Object.freeze(NEWS_CLUBS.filter(club=>(club.memberships||[]).some(row=>row.competition==='brasileirao'&&String(row.season||club.season)==='2026')));
 const homeClubIds=new Set(HOME_CLUBS.map(club=>club.id));
@@ -32,4 +33,84 @@ export function selectHomeHighlights(items,{limit=3}={}){
   const preferred=football.filter(item=>nationalFootball(item)||item.region==='mundo'||item.region==='america-do-sul');
   while(selected.length<limit&&(pick(preferred)||pick(football))){}
   return selected;
+}
+
+const clubById=new Map(NEWS_CLUBS.map(club=>[club.id,club]));
+const foldCity=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
+const capitalCities=new Set(['São Luís','Teresina','Fortaleza','Natal','João Pessoa','Recife','Maceió','Aracaju','Salvador','Belo Horizonte','Vitória','Rio de Janeiro','São Paulo','Curitiba','Florianópolis','Porto Alegre','Brasília','Goiânia','Cuiabá','Campo Grande','Palmas','Belém','Manaus','Macapá','Boa Vista','Porto Velho','Rio Branco'].map(foldCity));
+const regionalSource=club=>[club.newsUrl,club.newsFeed].some(value=>{try{return /\/(?:[a-z-]+-regiao|[a-z-]+-e-regiao|tem-esporte|zona-da-mata|triangulo-mineiro|sul-de-minas|norte-noroeste|serra-lagos-norte|sul-e-costa-verde)\//.test(new URL(value).pathname);}catch{return false;}});
+const regionSpecs=Object.freeze([
+ {id:'rio',label:'Rio de Janeiro',limit:4,preferred:['flamengo','vasco','fluminense','botafogo'],accept:club=>club.uf==='RJ'},
+ {id:'minas',label:'Minas Gerais',limit:2,preferred:['cruzeiro','atletico-mg'],accept:club=>club.uf==='MG'},
+ {id:'sao-paulo',label:'São Paulo',limit:2,preferredByRank:['palmeiras','corinthians','sao-paulo','santos'],accept:club=>club.uf==='SP'},
+ {id:'sul',label:'Sul',limit:2,preferred:['gremio','internacional'],accept:club=>['PR','SC','RS'].includes(club.uf)},
+ {id:'nordeste',label:'Nordeste',limit:2,accept:club=>['MA','PI','CE','RN','PB','PE','AL','SE','BA'].includes(club.uf)},
+ {id:'interior',label:'Interior e amador',limit:2,accept:(club,item)=>!homeClubIds.has(club.id)&&(Boolean(club.city)&&!capitalCities.has(foldCity(club.city))||regionalSource(club)||/\b(?:amador|amadora)\b/i.test(item?.title||''))}
+]);
+function canonical(item){return newsSourceKey(item)||String(item?.id||'');}
+function clubsOf(item){return [...new Set((item?.clubIds||[]).filter(id=>clubById.has(id)))];}
+function boundedLimit(value,fallback){return Number.isFinite(Number(value))?Math.max(0,Math.min(20,Math.floor(Number(value)))):fallback;}
+/** Coverage relevance is distinct from severity: established national clubs have
+ * a broader audience; local serious events remain available in regional rows. */
+export function scoreNewsSelection(item,options){return scoreNewsImpact(item,options)+(clubsOf(item).some(id=>homeClubIds.has(id))?22:0);}
+/** Preserve every current filtered item; only ordering changes here. */
+export function rankNewsImpact(items,{now=Date.now()}={}){
+ return (Array.isArray(items)?items:[]).filter(item=>getNewsImpact(item,{now}).current).map((item,index)=>({item,index,score:scoreNewsSelection(item,{now})})).sort((a,b)=>b.score-a.score||Date.parse(b.item.publishedAt)-Date.parse(a.item.publishedAt)||a.index-b.index).map(row=>row.item);
+}
+function representatives(items,{now,editorialUrls}){
+ const own=editorialUrls instanceof Set?editorialUrls:new Set(editorialUrls||[]),groups=new Map(),eventAnchors=[];
+ const ranked=rankNewsImpact(items,{now});
+ for(const item of ranked){const info=getNewsImpact(item,{now}),key=impactEventKey(item);if(info.importance>=80&&!info.lowPriority&&/^(?:death|antidoping):/.test(key)){const person=key.slice(key.indexOf(':')+1);if(person.length>=4)eventAnchors.push({key,person,kind:info.kind});}}
+ const foldText=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ for(const item of ranked){
+  let event=impactEventKey(item);
+  // A memorial/follow-up can omit the severe verb from its headline. Collapse
+  // it only when the SAME person appears in its supplied brief and headline or
+  // URL, and an assertive current primary event exists in this edition.
+  if(event.startsWith('article:')&&typeof item.sourceBrief==='string'){
+   const briefInfo=getNewsImpact({...item,title:item.sourceBrief},{now});
+   const text=foldText(item.sourceBrief),identity=foldText(item.title)+' '+foldText(item.url);
+   const linked=eventAnchors.find(anchor=>anchor.kind===briefInfo.kind&&text.includes(anchor.person)&&identity.includes(anchor.person));
+   if(linked)event=linked.key;
+  }
+  const prior=groups.get(event);
+  if(!prior){groups.set(event,item);continue;}
+  const ownItem=own.has(canonical(item)),ownPrior=own.has(canonical(prior));
+  // An authored original takes precedence only within the SAME event. It can
+  // never turn a routine training post into an important national headline.
+  const info=getNewsImpact(item,{now}),priorInfo=getNewsImpact(prior,{now});
+  if(priorInfo.lowPriority&&!info.lowPriority||info.lowPriority===priorInfo.lowPriority&&(ownItem&&!ownPrior||ownItem===ownPrior&&Boolean(item.imageUrl)>Boolean(prior.imageUrl)&&info.score>=priorInfo.score-12))groups.set(event,item);
+ }
+ return rankNewsImpact([...groups.values()],{now});
+}
+/** Four leading events, without monopolising the page with one club. */
+export function selectImpactHighlights(items,{now=Date.now(),limit=4,editorialUrls=new Set(),diversifyClubs=true}={}){
+ const ranked=representatives((Array.isArray(items)?items:[]).filter(isFootballNews),{now,editorialUrls}),size=boundedLimit(limit,4),selected=[],seen=new Set(),clubs=new Set();
+ const fresh=ranked.filter(item=>Date.parse(item.publishedAt)>=Number(now)-72*3600000),pool=fresh.length>=size?fresh:ranked;
+ const available=pool.filter(item=>!getNewsImpact(item,{now}).lowPriority);
+ for(const item of available){
+  if(selected.length>=size)break;const key=canonical(item),ids=clubsOf(item);if(!key||seen.has(key)||diversifyClubs&&ids.some(id=>clubs.has(id)))continue;
+  selected.push(item);seen.add(key);for(const id of ids)clubs.add(id);
+ }
+ return selected;
+}
+/** Regional coverage uses verified club IDs and the catalogue, never title guesses. */
+export function selectHomeEdition(items,{now=Date.now(),limit=4,editorialUrls=new Set()}={}){
+ const ranked=representatives((Array.isArray(items)?items:[]).filter(isFootballNews),{now,editorialUrls}),highlights=selectImpactHighlights(ranked,{now,limit,editorialUrls}),seen=new Set(highlights.map(canonical)),events=new Set(highlights.map(impactEventKey)),clubCounts=new Map();
+ for(const item of highlights)for(const id of clubsOf(item))clubCounts.set(id,(clubCounts.get(id)||0)+1);
+ const regions=[];
+ // Reserve actual interior coverage before a state-wide slot consumes it.
+ // The final display order remains Rio, Minas, SP, Sul, Nordeste, Interior.
+ for(const spec of [...regionSpecs].sort((a,b)=>Number(b.id==='interior')-Number(a.id==='interior'))){
+  const selected=[],localClubs=new Set();
+  const canTake=item=>{const key=canonical(item),event=impactEventKey(item),ids=clubsOf(item),matching=ids.filter(id=>spec.accept(clubById.get(id),item));return selected.length<spec.limit&&Boolean(key)&&!seen.has(key)&&!events.has(event)&&matching.length>0&&matching.some(id=>!localClubs.has(id))&&!ids.some(id=>(clubCounts.get(id)||0)>=2)&&!getNewsImpact(item,{now}).lowPriority;};
+  const take=item=>{if(!item||!canTake(item))return;const ids=clubsOf(item);selected.push(item);seen.add(canonical(item));events.add(impactEventKey(item));for(const id of ids.filter(id=>spec.accept(clubById.get(id),item)))localClubs.add(id);for(const id of ids)clubCounts.set(id,(clubCounts.get(id)||0)+1);};
+  const mainFirst=[...ranked].sort((a,b)=>Number(getNewsImpact(a,{now}).minor)-Number(getNewsImpact(b,{now}).minor));
+  for(const id of spec.preferred||[]){if(localClubs.has(id))continue;take(mainFirst.find(item=>clubsOf(item).includes(id)&&canTake(item)));}
+  for(const item of mainFirst.filter(item=>clubsOf(item).some(id=>(spec.preferredByRank||[]).includes(id))))take(item);
+  for(const item of ranked)take(item);
+  if(selected.length)regions.push({id:spec.id,label:spec.label,items:selected});
+ }
+ regions.sort((a,b)=>regionSpecs.findIndex(spec=>spec.id===a.id)-regionSpecs.findIndex(spec=>spec.id===b.id));
+ return{highlights,regions};
 }

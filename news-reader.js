@@ -20,7 +20,7 @@ function normalizeEditorial(payload){
     const url=sourceKey(raw?.url);if(!url)continue;
     const own=!has(raw,'kind')&&!has(raw,'generatedBy')&&Array.isArray(raw.paragraphs)&&raw.paragraphs.length>0&&raw.paragraphs.length<=6&&raw.paragraphs.every(paragraph=>typeof paragraph==='string'&&paragraph.trim()&&paragraph.length<=2000),excerpt=raw.kind==='source-excerpt'&&raw.generatedBy==='catimba-source-excerpt-v1'&&Object.keys(raw).every(key=>['url','kind','generatedBy','excerpt'].includes(key))&&typeof raw.excerpt==='string'&&raw.excerpt.trim()&&raw.excerpt.length<=500&&raw.excerpt.trim().split(/\s+/u).length<=25&&!/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/u.test(raw.excerpt)&&!/<\/?[a-z][^>]*>/iu.test(raw.excerpt);
     if(!own&&!excerpt)continue;
-    const next=Object.freeze({url,kind:own?'catimba-summary':'source-excerpt',checkedAt:own?clean(raw.checkedAt,100):'',paragraphs:Object.freeze(own?raw.paragraphs.map(paragraph=>paragraph.trim()):[raw.excerpt.trim()]),context:own?clean(raw.context,2000):''});
+    const next=Object.freeze({url,kind:own?'catimba-summary':'source-excerpt',checkedAt:own?clean(raw.checkedAt,100):'',paragraphs:Object.freeze(own?raw.paragraphs.map(paragraph=>paragraph.trim()):[raw.excerpt.trim()]),context:own?clean(raw.context,2000):'',commentary:own?clean(raw.commentary,2000):''});
     if(!items.has(url)||next.kind==='catimba-summary'&&items.get(url).kind!=='catimba-summary')items.set(url,next);
   }
   return {stamp,items:Object.freeze([...items.values()])};
@@ -65,13 +65,14 @@ export function openNewsReader(item,{production=false,onHighlight,onBroadcast,on
   const updateRegion=make('div',undefined,'news-reader-update-available'),updateStatus=make('p',undefined,'news-reader-update-status'),update=make('button',undefined,'news-reader-update');update.type='button';update.hidden=true;updateStatus.hidden=true;updateStatus.setAttribute('role','status');updateRegion.append(updateStatus,update);
   const attribution=make('footer',undefined,'news-reader-attribution'),source=make('a',`Fonte: ${clean(item.sourceName,100)||'publicação identificada'} · publicação original`,'news-reader-source'),editorialCredit=make('p',undefined,'news-reader-meta');source.href=sourceURL;source.target='_blank';source.rel='noopener noreferrer';source.setAttribute('aria-label',`Fonte: ${clean(item.sourceName,100)||'publicação identificada'} · publicação original (abre em nova aba)`);editorialCredit.hidden=true;attribution.append(source,editorialCredit);current.append(attribution);
   let closed=false,shown=null,pending=null;
-  const signature=record=>JSON.stringify([record?.kind,record?.paragraphs,record?.context]);
+  const signature=record=>JSON.stringify([record?.kind,record?.paragraphs,record?.context,record?.commentary]);
   function renderReading(editorial){
     shown=editorial||null;pending=null;body.replaceChildren();update.hidden=true;updateStatus.hidden=true;editorialCredit.hidden=true;
     if(editorial){
       const own=editorial.kind==='catimba-summary';contentKind.textContent=own?'Resumo do Catimba':'Leitura rápida';body.append(make('p',own?'Resumo do Catimba':'Extrato da fonte','news-reader-kicker'));
       for(const paragraph of editorial.paragraphs)body.append(make('p',paragraph));
       if(own&&editorial.context)body.append(make('h3','Contexto para acompanhar'),make('p',editorial.context));
+      if(own&&editorial.commentary){const commentary=make('section',undefined,'news-reader-commentary');commentary.append(make('h3','Na resenha do Catimba'),make('p',editorial.commentary));body.append(commentary);}
       editorialCredit.textContent=own?`Síntese própria baseada na publicação de ${clean(item.sourceName,100)||'fonte identificada'}.${editorial.checkedAt?` Conferida em ${editorial.checkedAt}.`:''}`:'Extrato disponibilizado pela fonte e organizado para leitura no Catimba. A reportagem completa está na publicação original.';editorialCredit.hidden=false;
     }else{
       contentKind.textContent='Leitura rápida';if(brief){body.append(make('p','Extrato da fonte','news-reader-kicker'),make('p',brief,'news-reader-brief'));editorialCredit.textContent='Extrato disponibilizado pela fonte e organizado para leitura no Catimba. A reportagem completa está na publicação original.';editorialCredit.hidden=false;}availability.hidden=Boolean(brief);body.append(availability);
