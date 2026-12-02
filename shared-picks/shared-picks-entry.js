@@ -1,4 +1,4 @@
-import {createSharedPicksIntegration} from './shared-picks-integration.js?v=20261202-palpites-1';
+import {createSharedPicksIntegration} from './shared-picks-integration.js?v=20261202-acesso-diagnostico-1';
 import {createSharedPicksDraftStore} from './shared-picks-draft-store.js?v=20261202-palpites-1';
 import {mountSharedPicksPanel} from './shared-picks-ui.js?v=20261202-palpites-1';
 

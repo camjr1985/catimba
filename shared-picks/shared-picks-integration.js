@@ -8,6 +8,18 @@ const canonical=id=>typeof id==='string'&&/^brasileirao:2026:(?:cbf|espn):\d{1,2
 const score=value=>Array.isArray(value)&&value.length===2&&value.every(n=>n===null||Number.isInteger(n)&&n>=0&&n<=99);
 const validIdentity=value=>value&&typeof value.uid==='string'&&value.uid.length>0&&value.uid.length<=128&&value.uid.trim()===value.uid&&!/[\u0000-\u001f\u007f]/.test(value.uid)&&['carlinhos','tiba'].includes(value.participantId);
 const failure=code=>Object.assign(new Error(code),{code});
+const authDiagnosticCodes=new Set(['auth/popup-blocked','auth/popup-closed-by-user','auth/cancelled-popup-request','auth/network-request-failed','auth/unauthorized-domain','auth/operation-not-allowed','auth/invalid-api-key','auth/app-not-authorized','auth/invalid-credential','auth/user-disabled','auth/web-storage-unsupported','auth/internal-error','auth/too-many-requests','auth/operation-not-supported-in-this-environment','permission-denied','unauthenticated','unavailable','deadline-exceeded','failed-precondition','resource-exhausted','internal','cancelled','firestore/permission-denied','firestore/unauthenticated','firestore/unavailable','forbidden','auth-required','auth-observer-failed','invalid-unsubscribe','session-changed','provider-timeout','unconfirmed-identity','auth-not-prepared','invalid-auth-observer']);
+const authDiagnosticNames=new Set(['Error','TypeError','FirebaseError','FirebaseSharedPicksError']);
+const authDiagnosticContexts=new Set(['signin','identity-observer','signout']);
+function warnAuthFailure(context,error){
+ try{
+  if(!authDiagnosticContexts.has(context))return;
+  let code='unknown',name='Error';
+  try{const value=error?.code;if(typeof value==='string'&&authDiagnosticCodes.has(value))code=value;}catch{}
+  try{const value=error?.name;if(typeof value==='string'&&authDiagnosticNames.has(value))name=value;}catch{}
+  console.warn('[Catimba acesso]',context,code,name);
+ }catch{}
+}
 let bridgeSerial=0;
 
 /** SDK-free session/core/controller/presenter bridge. The appHooks must be from the existing app instance. */
@@ -95,9 +107,9 @@ export function createSharedPicksIntegration({appHooks,session,provider,fixtureI
   const attempt={};popup=attempt;dropObserver();barrier('authorizing');
   if(destroyed){popup=null;return Promise.reject(failure('destroyed'));}
   if(!leaseActive||popup!==attempt){popup=null;barrier('error');return Promise.reject(failure('policy-replaced'));}
-  let result;try{result=session.signIn();}catch(error){popup=null;barrier('error');return Promise.reject(error);}
+  let result;try{result=session.signIn();}catch(error){warnAuthFailure('signin',error);popup=null;barrier('error');return Promise.reject(error);}
   // The popup call above ran directly in the click stack. Its return value never grants a role.
-  return Promise.resolve(result).then(value=>{if(!destroyed&&popup===attempt){popup=null;watchIdentity();}return value;},error=>{if(!destroyed&&popup===attempt){popup=null;barrier('error');}throw error;});
+  return Promise.resolve(result).then(value=>{if(!destroyed&&popup===attempt){popup=null;watchIdentity();}return value;},error=>{if(!destroyed&&popup===attempt){warnAuthFailure('signin',error);popup=null;barrier('error');}throw error;});
  }
  function onSignOut(payload,expected,panelId){
   if(!callbackContext(expected,panelId))return Promise.reject(failure('stale-context'));
@@ -105,8 +117,8 @@ export function createSharedPicksIntegration({appHooks,session,provider,fixtureI
   const attempt={};signout=attempt;popup=null;dropObserver();barrier('checking');
   if(destroyed){signout=null;return Promise.reject(failure('destroyed'));}
   if(!leaseActive||signout!==attempt){signout=null;barrier('error');return Promise.reject(failure('policy-replaced'));}
-  let result;try{result=session.signOut();}catch(error){signout=null;barrier('error');return Promise.reject(error);}
-  return Promise.resolve(result).then(value=>{if(!destroyed&&signout===attempt){signout=null;watchIdentity();}return value;},error=>{if(!destroyed&&signout===attempt){signout=null;barrier('error');}throw error;});
+  let result;try{result=session.signOut();}catch(error){warnAuthFailure('signout',error);signout=null;barrier('error');return Promise.reject(error);}
+  return Promise.resolve(result).then(value=>{if(!destroyed&&signout===attempt){signout=null;watchIdentity();}return value;},error=>{if(!destroyed&&signout===attempt){warnAuthFailure('signout',error);signout=null;barrier('error');}throw error;});
  }
  function mountCurrentPanel(){
   const key=JSON.stringify([contextId(),signInReady]);if(panel&&key===panelKey)return;panel?.destroy();panelKey=key;const expected=contextId(),panelId=++panelEpoch;
@@ -128,16 +140,16 @@ export function createSharedPicksIntegration({appHooks,session,provider,fixtureI
    if(identity===null){if(auth.state!=='unassigned')barrier('signed-out');else render();return;}
    if(!validIdentity(identity)){errored=true;barrier('error');return;}
    barrier('checking');auth={state:'verified',identity:{uid:identity.uid,participantId:identity.participantId},serverVerified:true,sessionId:`shared-auth-${instance}-${++authEpoch}`};advance();render();
-   let task;try{task=client.setIdentity(auth.identity);}catch{barrier('error');return;}const sessionId=auth.sessionId;
-   Promise.resolve(task).then(()=>{if(!destroyed&&sessionId===auth.sessionId)render();},()=>{if(!destroyed&&sessionId===auth.sessionId)barrier('error');});
-  },error=>{if(destroyed||epoch!==observerEpoch)return;errored=true;barrier('error');},value=>{
+   let task;try{task=client.setIdentity(auth.identity);}catch(error){warnAuthFailure('identity-observer',error);barrier('error');return;}const sessionId=auth.sessionId;
+   Promise.resolve(task).then(()=>{if(!destroyed&&sessionId===auth.sessionId)render();},error=>{if(!destroyed&&sessionId===auth.sessionId){warnAuthFailure('identity-observer',error);barrier('error');}});
+  },error=>{if(destroyed||epoch!==observerEpoch)return;warnAuthFailure('identity-observer',error);errored=true;barrier('error');},value=>{
    if(destroyed||epoch!==observerEpoch)return;
    if(value?.status==='ready'){render();return;} // Informational only: next(identity) is the proof.
    if(value?.status==='checking'){errored=false;barrier('checking');}
    else if(value?.status==='unassigned'){errored=false;barrier('unassigned');}
    else if(value?.status==='signed-out'){errored=false;barrier('signed-out');}
    else{errored=true;barrier('error');}
-  });if(typeof stop!=='function')throw failure('invalid-auth-observer');if(epoch===observerEpoch)observerStop=stop;else stop();}catch{if(!destroyed&&epoch===observerEpoch)barrier('error');}
+  });if(typeof stop!=='function')throw failure('invalid-auth-observer');if(epoch===observerEpoch)observerStop=stop;else stop();}catch(error){if(!destroyed&&epoch===observerEpoch){warnAuthFailure('identity-observer',error);barrier('error');}}
  }
  function prepareSignIn(){
   if(destroyed)return Promise.resolve({ok:false,code:'destroyed'});if(prepareTask)return prepareTask;
