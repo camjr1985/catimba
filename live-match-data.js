@@ -217,7 +217,11 @@ function normalizeSummary(payload,fixture,config) {
   const side=(person,name)=>({name,score:active?numberValue(person.score,{integer:true}):null,
     ...(active&&numberValue(person.shootoutScore??person.shootOutScore,{integer:true})!==null
       ?{shootoutScore:numberValue(person.shootoutScore??person.shootOutScore,{integer:true})}:{})});
-  return {fixtureId:fixture.id,state,completed:state==='post'&&type.completed===true,
+  return {fixtureId:fixture.id,
+    sourceIdentity:{eventId:config.eventId,season:String(header.season.year),kickoff:new Date(game.date).toISOString(),
+      homeTeamId:String(home.team?.id??home.id??''),awayTeamId:String(away.team?.id??away.id??''),
+      homeAwayValid:home.homeAway==='home'&&away.homeAway==='away'},
+    state,completed:state==='post'&&type.completed===true,
     home:side(home,fixture.home),away:side(away,fixture.away),
     clock:active&&typeof status.displayClock==='string'?status.displayClock.slice(0,24):'',
     period:active&&Number.isInteger(status.period)&&status.period>=0&&status.period<=10?status.period:null,

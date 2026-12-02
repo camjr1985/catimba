@@ -60,6 +60,7 @@ function stylesForEntry(filename) {
     'news-editorial.css':/^body\[data-site-section="news"\] #main-content (?:\.news-|:is\(\.news-club-shortcuts-all,\.news-interior-link\))/,
     'shared-picks-ui.css':/^\.shared-picks(?:\b|__)/,
     'shared-picks-entry.css':/^(?:\.catimba-shared-(?:account|editor)(?:[-_ .:#\[]|$)|\.portal-header \.portal-brand-row>\.catimba-shared-account-slot$)/,
+    'table-matchday.css':/^\.table-matchday(?:\b|__|[- .:#\[])/,
     'portal-branding.css':/^(?:\.portal-header(?:\s|$)|body(?:\.is-broadcast|\.is-recording-mode)? #main-content (?:\.portal-live-|#brand-hub\b|\.brand-))/
   };
   const tableSkin=filename==='index.html'&&tail.length>0&&tail.every(part=>Object.hasOwn(skinScopes,part.name));

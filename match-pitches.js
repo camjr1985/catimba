@@ -56,6 +56,22 @@ function validEdit(value, playerCount) {
   });
 }
 
+// Layouts retain the source roster exactly. They cannot introduce a substitution,
+// rename a player, change a sector or change the formation declared by the source.
+function validLayout(value, original) {
+  return validEdit(value, original.players.length) && value.formation === original.formation
+    && value.players.every((player, index) => {
+      const source = original.players[index];
+      return player.name === source.name && player.position === source.position && player.row === source.row;
+    });
+}
+
+function sourceStatus(team) {
+  const players = Array.isArray(team.players) ? team.players : [];
+  const complete = players.length === 11 && validEdit({ players }, 11);
+  return complete && ['confirmed', 'probable'].includes(team.status) ? team.status : 'unavailable';
+}
+
 function customFormation(players) {
   if (players.some(player => Number.isFinite(player.x) && Number.isFinite(player.y))) return 'Personalizada (posições livres)';
   const counts = [0, 0, 0, 0];
@@ -67,10 +83,19 @@ function customFormation(players) {
 export function mountMatchPitches(container, teams = [], options = {}) {
   const instance = ++matchPitchInstance;
   const wrapper = create('div', 'match-pitches');
-  const people = Array.isArray(options.participants) ? options.participants.filter(person => person && typeof person.id === 'string') : [];
+  const layoutOnly = options.layoutOnly === true;
+  const people = !layoutOnly && Array.isArray(options.participants) ? options.participants.filter(person => person && typeof person.id === 'string') : [];
   const canEdit = people.length > 0 && typeof options.onSave === 'function';
+  const canMove = layoutOnly || canEdit;
   const edits = new Map();
   const history = new Map();
+  const listeners = new Set();
+  const renderListeners = new Set();
+  const frames = new Set();
+  const cancelDrags = new Set();
+  let destroyed = false;
+  let activeDrags = 0;
+  let reportedInteraction = false;
   let busy = false;
   let expandedView = false;
   let suppressPlayerClickUntil = 0;
@@ -78,6 +103,28 @@ export function mountMatchPitches(container, teams = [], options = {}) {
   let closeExpandedView = async () => {};
   let selectedId = people.some(person => person.id === options.selectedParticipantId)
     ? options.selectedParticipantId : people[0]?.id;
+
+  function isInteracting() { return !destroyed && (busy || activeDrags > 0 || expandedView); }
+  function reportInteraction() {
+    const value = isInteracting();
+    if (value === reportedInteraction) return;
+    reportedInteraction = value;
+    try { options.onInteractionChange?.(value); } catch {}
+  }
+  function listen(node, type, handler, settings, persistent = false) {
+    const guarded = event => { if (!destroyed) return handler(event); };
+    node.addEventListener(type, guarded, settings);
+    const registry = persistent ? listeners : renderListeners;
+    const remove = () => { node.removeEventListener(type, guarded, settings); registry.delete(remove); };
+    registry.add(remove);
+  }
+  function clearRenderedEvents() {
+    for (const cancel of [...cancelDrags]) cancel();
+    cancelDrags.clear();
+    for (const remove of [...renderListeners]) remove();
+    for (const id of frames) cancelAnimationFrame(id);
+    frames.clear();
+  }
 
   const toolbar = create('div', 'match-pitches__toolbar');
   const participantLabel = create('label', 'match-pitches__control');
@@ -92,18 +139,19 @@ export function mountMatchPitches(container, teams = [], options = {}) {
   participantSelect.disabled = !people.length;
   participantLabel.append(participantSelect);
   if (people.length) toolbar.append(participantLabel);
-  toolbar.append(create('p', 'match-pitches__instructions', canEdit
+  toolbar.append(create('p', 'match-pitches__instructions', layoutOnly
+    ? 'Ajuste visual neste navegador: arraste os botões ou use as setas do teclado para mover. Nomes e escalação da fonte são preservados.' : canEdit
     ? 'Segure e arraste um jogador para mover no campo; a posição é salva ao soltar. Clique ou toque sem arrastar para substituir e editar. Cada participante tem seus próprios campinhos.'
     : 'Toque em um botão para ver o jogador e a posição.'));
   const board = create('div', 'match-pitches__board');
   const panels = create('div', 'match-pitches__panels');
   wrapper.append(toolbar, board, panels);
-  wrapper.addEventListener('click', event => {
+  listen(wrapper, 'click', event => {
     if (event.detail !== 0 && performance.now() < suppressPlayerClickUntil
       && event.target.closest('.match-pitches__button')) {
       event.preventDefault(); event.stopImmediatePropagation();
     }
-  }, true);
+  }, true, true);
 
   function selectedPerson() { return people.find(person => person.id === selectedId); }
   function stateKey(teamName) { return JSON.stringify([selectedId || '', teamName]); }
@@ -111,9 +159,9 @@ export function mountMatchPitches(container, teams = [], options = {}) {
   function getLineup(team) {
     const key = stateKey(team.name);
     if (!edits.has(key)) {
-      const saved = options.edits?.[selectedId]?.[team.name];
-      const original = { players: clonePlayers(team.players || []), formation: team.formation || 'A confirmar' };
-      edits.set(key, validEdit(saved, original.players.length)
+      const saved = layoutOnly ? options.layoutEdits?.[team.name] : options.edits?.[selectedId]?.[team.name];
+      const original = { players: clonePlayers(layoutOnly && sourceStatus(team) === 'unavailable' ? [] : team.players || []), formation: team.formation || 'A confirmar' };
+      edits.set(key, (layoutOnly ? validLayout(saved, original) : validEdit(saved, original.players.length))
         ? { players: clonePlayers(saved.players), formation: typeof saved.formation === 'string' ? saved.formation : customFormation(saved.players) }
         : original);
     }
@@ -126,7 +174,7 @@ export function mountMatchPitches(container, teams = [], options = {}) {
 
   function squadPool(team, lineup) {
     const pool = new Map();
-    [...(team.players || []), ...(team.bench || [])].forEach(player => {
+    [...(layoutOnly ? [] : team.players || []), ...(team.bench || [])].forEach(player => {
       if (player && typeof player.name === 'string') pool.set(nameKey(player.name), player);
     });
     const current = new Set(lineup.players.map(player => nameKey(player.name)));
@@ -134,28 +182,38 @@ export function mountMatchPitches(container, teams = [], options = {}) {
   }
 
   async function persist(team, candidate, feedback, mode = 'edit') {
-    if (busy || !canEdit) return false;
+    if (destroyed || busy || !canMove) return false;
+    if (layoutOnly && !validLayout(candidate, getLineup(team))) return false;
     const key = stateKey(team.name);
     const participantId = selectedId;
     const previous = cloneLineup(getLineup(team));
     busy = true;
+    reportInteraction();
     participantSelect.disabled = true;
     wrapper.querySelectorAll('button').forEach(button => { button.disabled = true; });
-    feedback.textContent = 'Salvando campinho…';
+    feedback.textContent = layoutOnly ? 'Guardando ajuste visual…' : 'Salvando campinho…';
     if (mode === 'drag') board.querySelector('.match-pitches__graphic-tools-status').textContent = 'Salvando posição…';
     try {
-      const saved = await options.onSave(participantId, team.name, cloneLineup(candidate));
+      const saved = layoutOnly
+        ? await options.onLayoutSave?.(team.name, cloneLineup(candidate))
+        : await options.onSave(participantId, team.name, cloneLineup(candidate));
+      if (destroyed) return false;
       if (saved === false) throw new Error('Persistence failed');
       if (!history.has(key)) history.set(key, []);
       const changes = history.get(key);
       if (mode === 'undo') changes.pop();
       else { changes.push(previous); if (changes.length > 20) changes.shift(); }
       edits.set(key, cloneLineup(candidate));
-      boardMessage = mode === 'drag' ? 'Posição salva para ' + selectedPerson().name + '.' : '';
-      renderSections({ teamName: team.name, message: mode === 'undo' ? 'Alteração desfeita e salva.' : 'Campinho salvo para ' + selectedPerson().name + '.' });
+      const message = layoutOnly
+        ? typeof options.onLayoutSave === 'function' ? 'Ajuste visual salvo neste navegador.' : 'Ajuste visual mantido nesta sessão.'
+        : mode === 'undo' ? 'Alteração desfeita e salva.' : 'Campinho salvo para ' + selectedPerson().name + '.';
+      boardMessage = layoutOnly ? message : mode === 'drag' ? 'Posição salva para ' + selectedPerson().name + '.' : '';
+      renderSections({ teamName: team.name, message });
       return true;
     } catch {
-      feedback.textContent = mode === 'drag'
+      if (destroyed) return false;
+      feedback.textContent = layoutOnly
+        ? 'Não foi possível guardar o ajuste visual neste navegador. A posição permanece apenas nesta sessão.' : mode === 'drag'
         ? 'Não foi possível salvar a posição. Arraste novamente para tentar salvar.'
         : 'Não foi possível salvar. Suas alterações no formulário continuam disponíveis; tente aplicar novamente.';
       if (mode === 'drag') {
@@ -166,10 +224,13 @@ export function mountMatchPitches(container, teams = [], options = {}) {
       return false;
     } finally {
       busy = false;
-      participantSelect.disabled = !people.length;
-      wrapper.querySelectorAll('button').forEach(button => {
-        button.disabled = button.dataset.unavailable === 'true';
-      });
+      if (!destroyed) {
+        participantSelect.disabled = !people.length;
+        wrapper.querySelectorAll('button').forEach(button => {
+          button.disabled = button.dataset.unavailable === 'true';
+        });
+      }
+      reportInteraction();
     }
   }
 
@@ -185,8 +246,12 @@ export function mountMatchPitches(container, teams = [], options = {}) {
     coach.append(create('strong', '', 'Treinador: '), document.createTextNode(team.coach || 'A confirmar'));
     const formation = create('p', 'match-pitches__meta');
     formation.append(create('strong', '', 'Formação: '), document.createTextNode(lineup.formation));
-    const confirmed = team.confirmed === true || team.status === 'confirmed';
-    const note = create('p', 'match-pitches__note', personalized
+    const status = layoutOnly ? sourceStatus(team) : null;
+    const confirmed = layoutOnly ? status === 'confirmed' : team.confirmed === true || team.status === 'confirmed';
+    const note = create('p', 'match-pitches__note', layoutOnly
+      ? confirmed ? 'Escalação inicial confirmada pela fonte indicada.'
+        : status === 'probable' ? 'Escalação provável. Os titulares podem mudar até a confirmação oficial.'
+          : 'Escalação não informada para este jogo.' : personalized
       ? `Escalação personalizada de ${selectedPerson()?.name || 'participante'}. A fonte abaixo se refere à escalação original.`
       : confirmed ? 'Escalação confirmada pela fonte indicada.'
         : 'Escalação provável. Os titulares podem mudar até a confirmação oficial.');
@@ -194,10 +259,26 @@ export function mountMatchPitches(container, teams = [], options = {}) {
     const link = sourceLink(team);
     if (link) sources.append(link); else sources.append(document.createTextNode('Fonte a confirmar.'));
     if (team.asOf) sources.append(document.createTextNode(` · Apurado em ${team.asOf}`));
+    if (layoutOnly && confirmed && typeof team.fetchedAt === 'string' && Number.isFinite(Date.parse(team.fetchedAt))) {
+      sources.append(document.createTextNode(` · Consultado em ${new Date(team.fetchedAt).toISOString()} (UTC)`));
+    }
     section.append(heading, coach, formation, note, sources);
 
+    if (layoutOnly) {
+      const notes = create('ul', 'match-pitches__bench-list');
+      (team.players || []).forEach(player => {
+        if (Array.isArray(player.alternatives) && player.alternatives.length) {
+          notes.append(create('li', '', `${player.name}: alternativa${player.alternatives.length > 1 ? 's' : ''} — ${player.alternatives.join(' / ')}.`));
+        }
+      });
+      (Array.isArray(team.notes) ? team.notes : []).forEach(text => {
+        if (typeof text === 'string' && text.trim()) notes.append(create('li', '', text));
+      });
+      if (notes.children.length) section.append(notes);
+    }
+
     const feedback = create('p', 'match-pitches__status', update?.teamName === team.name
-      ? update.message : canEdit ? 'Escolha um jogador no campo para editar.' : 'Toque em um botão para ver o jogador e a posição.');
+      ? update.message : layoutOnly ? 'Ajuste visual neste navegador. Toque para ver o jogador; use as setas para mover o botão.' : canEdit ? 'Escolha um jogador no campo para editar.' : 'Toque em um botão para ver o jogador e a posição.');
     feedback.id = `match-pitches-status-${instance}-${teamIndex}`;
     feedback.setAttribute('role', 'status');
     feedback.setAttribute('aria-live', 'polite');
@@ -209,7 +290,7 @@ export function mountMatchPitches(container, teams = [], options = {}) {
       const actions = create('div', 'match-pitches__team-actions');
       const restore = create('button', 'match-pitches__action', confirmed ? 'Restaurar escalação original' : 'Restaurar provável');
       restore.type = 'button';
-      restore.addEventListener('click', () => {
+      listen(restore, 'click', () => {
         void persist(team, { players: clonePlayers(team.players || []), formation: team.formation || 'A confirmar' }, feedback);
       });
       const undo = create('button', 'match-pitches__action match-pitches__action--secondary', 'Desfazer alteração');
@@ -217,7 +298,7 @@ export function mountMatchPitches(container, teams = [], options = {}) {
       const changes = history.get(stateKey(team.name)) || [];
       undo.disabled = !changes.length;
       undo.dataset.unavailable = String(!changes.length);
-      undo.addEventListener('click', () => {
+      listen(undo, 'click', () => {
         const latest = history.get(stateKey(team.name))?.at(-1);
         if (latest) void persist(team, cloneLineup(latest), feedback, 'undo');
       });
@@ -226,7 +307,7 @@ export function mountMatchPitches(container, teams = [], options = {}) {
     }
 
     function openEditor(playerIndex) {
-      if (busy || !canEdit) return;
+      if (destroyed || busy || !canEdit) return;
       const player = lineup.players[playerIndex];
       editor.replaceChildren();
       editor.hidden = false;
@@ -275,11 +356,11 @@ export function mountMatchPitches(container, teams = [], options = {}) {
       const formActions = create('div', 'match-pitches__team-actions');
       const apply = create('button', 'match-pitches__action', 'Aplicar no campinho'); apply.type = 'submit';
       const cancel = create('button', 'match-pitches__action match-pitches__action--secondary', 'Fechar'); cancel.type = 'button';
-      cancel.addEventListener('click', () => { editor.hidden = true; });
+      listen(cancel, 'click', () => { editor.hidden = true; });
       formActions.append(apply, cancel);
       form.append(chooseLabel, nameLabel, positionLabel, rowLabel, formStatus, formActions);
 
-      choose.addEventListener('change', () => {
+      listen(choose, 'change', () => {
         if (choose.value === 'custom') { nameInput.focus(); return; }
         const replacement = choose.value === 'current' ? player : available[Number(choose.value.slice(8))];
         if (replacement) {
@@ -287,8 +368,8 @@ export function mountMatchPitches(container, teams = [], options = {}) {
           positionInput.value = replacement.position || player.position;
         }
       });
-      nameInput.addEventListener('input', () => { choose.value = 'custom'; });
-      form.addEventListener('submit', event => {
+      listen(nameInput, 'input', () => { choose.value = 'custom'; });
+      listen(form, 'submit', event => {
         event.preventDefault();
         if (busy) return;
         const name = nameInput.value.trim().replace(/\s+/g, ' ');
@@ -315,7 +396,7 @@ export function mountMatchPitches(container, teams = [], options = {}) {
       swapLabel.append(swapSelect);
       const swapButton = create('button', 'match-pitches__action match-pitches__action--secondary', 'Trocar posições');
       swapButton.type = 'button';
-      swapButton.addEventListener('click', () => {
+      listen(swapButton, 'click', () => {
         if (busy || !swapSelect.value) return;
         const otherIndex = Number(swapSelect.value);
         const next = clonePlayers(lineup.players);
@@ -348,33 +429,34 @@ export function mountMatchPitches(container, teams = [], options = {}) {
         const place = defaultPosition(teamIndex, player.index, lineup);
         placePlayer(item, place.x, place.y);
         const button = create('button', 'match-pitches__button'); button.type = 'button';
-        button.setAttribute('aria-label', `${player.name}, ${player.position}. ${canEdit ? 'Editar jogador' : 'Ver jogador'} de ${teamName}.`);
+        button.setAttribute('aria-label', `${player.name}, ${player.position}. ${layoutOnly ? 'Ver jogador; setas movem apenas o botão' : canEdit ? 'Editar jogador' : 'Ver jogador'} de ${teamName}.`);
+        if (layoutOnly) button.setAttribute('aria-keyshortcuts', 'ArrowLeft ArrowRight ArrowUp ArrowDown');
         button.setAttribute('aria-controls', canEdit ? editor.id : feedback.id);
         const disk = create('span', `match-pitches__disk${rowIndex === 0 ? ' match-pitches__disk--goalkeeper' : ''}`); disk.setAttribute('aria-hidden', 'true');
         button.append(disk, create('span', 'match-pitches__player-name', player.name), create('span', 'match-pitches__position', player.position));
-        button.addEventListener('click', async () => {
+        listen(button, 'click', async () => {
           feedback.textContent = `${teamName} — ${player.name}: ${player.position}.`;
           if (canEdit) {
             await closeExpandedView();
             openEditor(player.index);
           }
         });
-        if (canEdit) enableDrag(button, item, team, teamIndex, player.index, lineup, feedback);
+        if (canMove) enableDrag(button, item, team, teamIndex, player.index, lineup, feedback);
         item.append(button); field.append(item);
       });
     });
-    if (!lineup.players.length) field.append(create('p', 'match-pitches__empty', 'Aguardando a escalação.'));
+    if (!lineup.players.length) field.append(create('p', 'match-pitches__empty', layoutOnly ? 'Escalação não informada para este jogo.' : 'Aguardando a escalação.'));
     section.append(feedback, editor);
 
     const pool = squadPool(team, lineup);
     const available = pool.filter(player => player.available !== false);
     const unavailable = pool.filter(player => player.available === false);
     const bench = create('details', 'match-pitches__bench');
-    bench.append(create('summary', '', `Reservas disponíveis (${available.length})`));
+    bench.append(create('summary', '', layoutOnly && !available.length && !unavailable.length ? 'Reservas não informados' : `Reservas disponíveis (${available.length})`));
     const benchList = create('ul', 'match-pitches__bench-list');
     available.forEach(player => { benchList.append(create('li', '', `${player.name} · ${player.position || 'Posição a confirmar'}${player.status ? ` · ${player.status}` : ''}`)); });
     if (available.length) bench.append(benchList);
-    else bench.append(create('p', '', 'Nenhum reserva disponível cadastrado.'));
+    else bench.append(create('p', '', layoutOnly ? 'A fonte não informou o banco de reservas.' : 'Nenhum reserva disponível cadastrado.'));
     if (unavailable.length) {
       bench.append(create('h4', '', 'Indisponíveis'));
       const unavailableList = create('ul', 'match-pitches__bench-list');
@@ -413,10 +495,23 @@ export function mountMatchPitches(container, teams = [], options = {}) {
 
   function enableDrag(button, item, team, teamIndex, playerIndex, lineup, feedback) {
     let drag = null;
+    function cancelDrag() {
+      if (!drag) return;
+      const previous = drag; drag = null;
+      activeDrags--;
+      item.classList.remove('match-pitches__player--dragging');
+      item.parentElement?.classList.remove('match-pitches__half--dragging');
+      wrapper.classList.remove('match-pitches--dragging');
+      item.style.setProperty('--player-x', previous.originalX);
+      item.style.setProperty('--player-y', previous.originalY);
+      try { if (button.hasPointerCapture(previous.pointerId)) button.releasePointerCapture(previous.pointerId); } catch {}
+      reportInteraction();
+    }
+    cancelDrags.add(cancelDrag);
     button.draggable = false;
-    button.addEventListener('dragstart', event => event.preventDefault());
-    button.addEventListener('pointerdown', event => {
-      if (busy || drag || !event.isPrimary || (event.pointerType === 'mouse' && event.button !== 0)) return;
+    listen(button, 'dragstart', event => event.preventDefault());
+    listen(button, 'pointerdown', event => {
+      if (busy || drag || (layoutOnly && activeDrags > 0) || !event.isPrimary || (event.pointerType === 'mouse' && event.button !== 0)) return;
       const pitch = item.closest('.match-pitches__field');
       const box = item.getBoundingClientRect();
       drag = { pointerId: event.pointerId, pitch, startX: event.clientX, startY: event.clientY,
@@ -424,9 +519,9 @@ export function mountMatchPitches(container, teams = [], options = {}) {
         centerX: box.left + box.width / 2, centerY: box.top + box.height / 2,
         originalX: item.style.getPropertyValue('--player-x'), originalY: item.style.getPropertyValue('--player-y'),
         moved: false, next: null };
-      try { button.setPointerCapture(event.pointerId); } catch { drag = null; }
+      try { button.setPointerCapture(event.pointerId); activeDrags++; reportInteraction(); } catch { drag = null; }
     });
-    button.addEventListener('pointermove', event => {
+    listen(button, 'pointermove', event => {
       if (!drag || event.pointerId !== drag.pointerId) return;
       if (!drag.moved && Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY) < 5) return;
       drag.moved = true;
@@ -445,24 +540,45 @@ export function mountMatchPitches(container, teams = [], options = {}) {
     const finish = (event, cancelled) => {
       if (!drag || event.pointerId !== drag.pointerId) return;
       const finished = drag; drag = null;
+      activeDrags--;
       item.classList.remove('match-pitches__player--dragging');
       item.parentElement.classList.remove('match-pitches__half--dragging');
       wrapper.classList.remove('match-pitches--dragging');
       try { if (button.hasPointerCapture(event.pointerId)) button.releasePointerCapture(event.pointerId); } catch {}
-      if (!finished.moved) return;
+      if (!finished.moved) { reportInteraction(); return; }
       suppressPlayerClickUntil = performance.now() + 450;
       if (cancelled || selectedId !== finished.participantId || !finished.next) {
         item.style.setProperty('--player-x', finished.originalX);
         item.style.setProperty('--player-y', finished.originalY);
+        reportInteraction();
         return;
       }
       const next = clonePlayers(lineup.players);
       next[playerIndex] = { ...next[playerIndex], ...finished.next };
-      void persist(team, { players: next, formation: customFormation(next) }, feedback, 'drag');
+      void persist(team, { players: next, formation: layoutOnly ? lineup.formation : customFormation(next) }, feedback, 'drag');
+      reportInteraction();
     };
-    button.addEventListener('pointerup', event => finish(event, false));
-    button.addEventListener('pointercancel', event => finish(event, true));
-    button.addEventListener('lostpointercapture', event => finish(event, true));
+    listen(button, 'pointerup', event => finish(event, false));
+    listen(button, 'pointercancel', event => finish(event, true));
+    listen(button, 'lostpointercapture', event => finish(event, true));
+    if (layoutOnly) listen(button, 'keydown', event => {
+      const direction = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[event.key];
+      if (!direction || busy || activeDrags > 0) return;
+      event.preventDefault();
+      const pitch = item.closest('.match-pitches__field');
+      const box = item.getBoundingClientRect();
+      const current = fieldPosition(item);
+      const step = event.shiftKey ? 5 : 2;
+      const marginX = 50 * box.width / pitch.clientWidth;
+      const marginY = 50 * box.height / pitch.clientHeight;
+      const next = clonePlayers(lineup.players);
+      next[playerIndex] = { ...next[playerIndex],
+        x: Number(Math.max(marginX, Math.min(100 - marginX, current.x + direction[0] * step)).toFixed(4)),
+        y: Number(Math.max(marginY, Math.min(100 - marginY, current.y + direction[1] * step)).toFixed(4)) };
+      void persist(team, { players: next, formation: lineup.formation }, feedback, 'drag').then(() => {
+        if (!destroyed) board.querySelector(`[data-team-index="${teamIndex}"][data-player-index="${playerIndex}"]`)?.querySelector('button')?.focus();
+      });
+    });
   }
 
   function renderBoard(rendered) {
@@ -481,8 +597,10 @@ export function mountMatchPitches(container, teams = [], options = {}) {
       graphic.removeAttribute('aria-modal');
       graphic.removeAttribute('aria-label');
       fullscreen.textContent = 'Ampliar campinho';
+      reportInteraction();
     };
     const expandOverlay = () => {
+      if (destroyed) return;
       expandedView = true;
       graphic.classList.add('match-pitches__graphic--expanded');
       graphic.setAttribute('role', 'dialog');
@@ -490,8 +608,9 @@ export function mountMatchPitches(container, teams = [], options = {}) {
       graphic.setAttribute('aria-label', 'Campinho ampliado');
       fullscreen.textContent = 'Fechar ampliação';
       fullscreen.focus();
+      reportInteraction();
     };
-    fullscreen.addEventListener('click', async () => {
+    listen(fullscreen, 'click', async () => {
       if (document.fullscreenElement === graphic || graphic.classList.contains('match-pitches__graphic--expanded')) {
         await closeExpandedView();
         fullscreen.focus();
@@ -500,16 +619,22 @@ export function mountMatchPitches(container, teams = [], options = {}) {
       try {
         if (typeof graphic.requestFullscreen !== 'function') { expandOverlay(); return; }
         await graphic.requestFullscreen();
+        if (destroyed || !graphic.isConnected) {
+          if (document.fullscreenElement === graphic) { try { await document.exitFullscreen(); } catch {} }
+          return;
+        }
         if (document.fullscreenElement === graphic) { expandedView = true; fullscreen.textContent = 'Fechar ampliação'; }
         else expandOverlay();
+        reportInteraction();
       } catch { expandOverlay(); }
     });
-    graphic.addEventListener('fullscreenchange', () => {
+    listen(graphic, 'fullscreenchange', () => {
       if (!graphic.isConnected) return;
       expandedView = document.fullscreenElement === graphic || graphic.classList.contains('match-pitches__graphic--expanded');
       fullscreen.textContent = document.fullscreenElement === graphic || graphic.classList.contains('match-pitches__graphic--expanded') ? 'Fechar ampliação' : 'Ampliar campinho';
+      reportInteraction();
     });
-    graphic.addEventListener('keydown', async event => {
+    listen(graphic, 'keydown', async event => {
       if (!graphic.classList.contains('match-pitches__graphic--expanded')) return;
       if (event.key === 'Escape') {
         event.preventDefault();
@@ -540,11 +665,15 @@ export function mountMatchPitches(container, teams = [], options = {}) {
     };
     const meta = create('div', 'match-pitches__match-meta');
     const personalized = rendered.some(item => isPersonalized(item.team, item.lineup));
-    meta.append(create('strong', 'match-pitches__badge', personalized ? 'NOSSAS ESCALAÇÕES' : 'ESCALAÇÕES PROVÁVEIS'));
+    const statuses = layoutOnly ? teams.map(sourceStatus) : [];
+    const sourceBadge = statuses.length && statuses.every(status => status === 'confirmed') ? 'ESCALAÇÕES INICIAIS CONFIRMADAS'
+      : statuses.length && statuses.every(status => status === 'probable') ? 'ESCALAÇÕES PROVÁVEIS'
+        : statuses.every(status => status === 'unavailable') ? 'ESCALAÇÕES INDISPONÍVEIS' : 'ESCALAÇÕES · STATUS POR TIME';
+    meta.append(create('strong', 'match-pitches__badge', layoutOnly ? sourceBadge : personalized ? 'NOSSAS ESCALAÇÕES' : 'ESCALAÇÕES PROVÁVEIS'));
     meta.append(create('span', 'match-pitches__versus', '×'));
     meta.append(create('span', 'match-pitches__competition', options.competitionLabel || 'FUTEBOL DE BOTÃO · CATIMBA'));
     if (options.kickoffLabel) meta.append(create('span', 'match-pitches__kickoff', options.kickoffLabel));
-    const owner = create('span', 'match-pitches__owner', selectedPerson()?.name || '\u00a0');
+    const owner = create('span', 'match-pitches__owner', layoutOnly ? 'AJUSTE VISUAL NESTE NAVEGADOR' : selectedPerson()?.name || '\u00a0');
     owner.title = selectedPerson()?.name || '';
     meta.append(owner);
     banner.append(teamHeader(rendered[0], 'left'), meta, teamHeader(rendered[1], 'right'));
@@ -568,24 +697,40 @@ export function mountMatchPitches(container, teams = [], options = {}) {
     graphic.append(tools, scroll);
     board.replaceChildren(graphic);
     graphic.querySelectorAll('.match-pitches__player').forEach(item => {
-      requestAnimationFrame(() => { if (item.isConnected) item.style.setProperty('--player-half-height', `${item.offsetHeight / 2}px`); });
+      const id = requestAnimationFrame(() => {
+        frames.delete(id);
+        if (!destroyed && item.isConnected) item.style.setProperty('--player-half-height', `${item.offsetHeight / 2}px`);
+      });
+      frames.add(id);
     });
     if (expandedView) expandOverlay();
   }
 
   function renderSections(update) {
+    if (destroyed) return;
+    clearRenderedEvents();
     const rendered = teams.map((team, index) => renderTeam(team, index, update));
     panels.replaceChildren(...rendered.map(item => item.section));
     renderBoard(rendered);
   }
 
-  participantSelect.addEventListener('change', () => {
+  listen(participantSelect, 'change', () => {
     if (busy) return;
     selectedId = participantSelect.value;
     boardMessage = '';
     wrapper.classList.remove('match-pitches--dragging');
     renderSections();
-  });
+  }, undefined, true);
+  wrapper.isInteracting = isInteracting;
+  wrapper.destroy = () => {
+    if (destroyed) return;
+    destroyed = true;
+    clearRenderedEvents();
+    for (const remove of [...listeners]) remove();
+    void closeExpandedView();
+    wrapper.remove();
+    reportInteraction();
+  };
   container.replaceChildren(wrapper);
   renderSections();
   return wrapper;
