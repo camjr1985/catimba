@@ -192,10 +192,12 @@ const defaultPixels=value=>{assert.match(value||'',/^\d*\.?\d+(?:px|rem)$/,'Expe
 for(const width of [240,320,390,768,1280]){
  const style=node=>cascade(rules,node,width),coverage=style(shortcuts.coverage),rail=style(shortcuts.rail);
  assert.equal(coverage.get('flex-wrap'),'wrap',`Coverage links must wrap at ${width}px`);
- assert.equal(style(shortcuts.shortcuts).get('grid-template-columns'),'minmax(0,1fr) auto','The rail header needs a shrinkable title track');
- assert.equal(rail.get('overflow-x'),'auto',`Club shortcuts need manual local scrolling at ${width}px`);
+ assert.match(style(shortcuts.shortcuts).get('grid-template-columns'),/^minmax\(0,1fr\)(?: auto)*$/,'The shortcut header needs a shrinkable title track');
+ assert.equal(rail.get('display'),'grid',`Club shortcuts use a wrapping crest grid at ${width}px`);
+ assert.equal(rail.get('grid-template-columns'),'repeat(auto-fit,minmax(44px,1fr))','Every crest keeps a reachable 44px track');
+ assert.equal(rail.get('overflow-x'),'visible',`No horizontal club rail at ${width}px`);
  assert.equal(rail.get('min-width'),'0');assert.equal(rail.get('max-width'),'100%');
- assert.equal(style(shortcuts.name).get('white-space'),'normal');assert.equal(style(shortcuts.name).get('overflow-wrap'),'anywhere');
+ assert.equal(style(shortcuts.name).get('position'),'absolute');assert.equal(style(shortcuts.name).get('width'),'1px');assert.equal(style(shortcuts.name).get('white-space'),'nowrap','The full name stays in the accessible link while the grid displays its crest');
  for(const control of [shortcuts.coverageLink,shortcuts.clubLink,shortcuts.all]){
   const controlStyle=style(control);assert.ok(defaultPixels(controlStyle.get('min-height'))>=44,'Navigation targets need at least 44px height');
   assert.ok(defaultPixels(controlStyle.get('font-size'))>=14,'Navigation names need at least 14px at the default root size');
@@ -204,9 +206,9 @@ for(const width of [240,320,390,768,1280]){
   assert.ok((Math.max(ring,surface)+.05)/(Math.min(ring,surface)+.05)>=3,'Focus ring needs at least 3:1 contrast against the surrounding surface');
  }
  for(const selected of [shortcuts.coverageLink,shortcuts.clubLink]){
-  const selectedStyle=style(selected),bg=luminance(rgb(selectedStyle.get('background-color'))),fg=luminance(rgb(selectedStyle.get('color')));
+  const selectedStyle=style(selected),background=selectedStyle.get('background-color'),bg=luminance(rgb(background==='transparent'?selectedStyle.get('--catimba-background'):background)),fg=luminance(rgb(selectedStyle.get('color')));
   assert.ok((Math.max(bg,fg)+.05)/(Math.min(bg,fg)+.05)>=4.5,'Active navigation needs readable foreground/background contrast');
  }
 }
-console.log('OK coverage wraps, club shortcuts scroll locally, names wrap, targets are 44px or larger, and active/focus states are readable at 240–1280px.');
+console.log('OK coverage wraps, club crests form a non-scrolling grid, names remain accessible, targets are 44px or larger, and active/focus states are readable at 240–1280px.');
 console.log('Club-picker CSS regression passed. Actual geometry remains a separate browser check.');

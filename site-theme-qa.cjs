@@ -52,8 +52,16 @@ function stylesForEntry(filename) {
   const colorParts = parts.filter(part => part.name !== '<inline>' || rulesFrom(part.css).some(rule => rule.declarations.some(declaration => colorProperty.test(declaration.property))));
   const links = parts.filter(part => part.name === 'site-theme.css');
   const themeIndex=colorParts.findIndex(part=>part.name==='site-theme.css'),tail=colorParts.slice(themeIndex+1);
-  const tableSkin=filename==='index.html'&&tail.length===1&&tail[0].name==='standings-ui.css';
-  if(tableSkin)for(const rule of rulesFrom(tail[0].css))for(const selector of rule.selectors)assert.ok(selector.startsWith('body #main-content #standings'),`The table presentation exception must stay scoped: ${selector}`);
+  const skinScopes={
+    'standings-ui.css':/^body #main-content (?:#standings(?:\s|$)|\.prediction-confrontation(?:[-\s.]|$)|#comparison-status(?:\s|$))/,
+    'club-finder.css':/^(?:\.club-finder(?:\s|\[|:|\.|$)|body #main-content \.club-finder(?:\s|\[|:|\.|$))/,
+    'competition-navigation.css':/^(?:\.competition-navigation(?:\s|,|$)|\.central-navigation-disclosure__table-action$|body\[data-site-section="tables"\] #main-content )/,
+    'audience-visible.css':/^body(?:\.is-broadcast|\.is-recording-mode)? #main-content \.portal-audience(?:\s|$)/,
+    'news-editorial.css':/^body\[data-site-section="news"\] #main-content (?:\.news-|:is\(\.news-club-shortcuts-all,\.news-interior-link\))/,
+    'portal-branding.css':/^(?:\.portal-header(?:\s|$)|body(?:\.is-broadcast|\.is-recording-mode)? #main-content (?:\.portal-live-|#brand-hub\b|\.brand-))/
+  };
+  const tableSkin=filename==='index.html'&&tail.length>0&&tail.every(part=>Object.hasOwn(skinScopes,part.name));
+  if(tableSkin)for(const part of tail)for(const rule of rulesFrom(part.css))for(const selector of rule.selectors)assert.match(selector,skinScopes[part.name],`The presentation exception must stay scoped in ${part.name}: ${selector}`);
   if (links.length !== 1 || colorParts.at(-1)?.name !== 'site-theme.css'&&!tableSkin) {
     integrationProblems.push(`${filename}: site-theme.css must be the final color stylesheet/style block, exactly once`);
   }
@@ -126,10 +134,16 @@ for (const selected of [false, true]) {
   regularCases.push({ label: `reserve number ${selected}`, node: child(reserve, 'span', 'live-pitch__reserve-number'), parentSurface: reserve, color: selected ? '--catimba-selected-text' : '--catimba-text' });
 }
 const newsActions = child(groups.news.main, 'div', 'news-actions');
+const editorialCard=child(groups.news.main,'article','news-card'),editorialActions=child(editorialCard,'div','news-actions');
+regularCases.push({label:'editorial read link',node:child(editorialActions,'a','news-read'),parentSurface:groups.news.body,color:'--catimba-text',transparent:true});
+regularCases.push({label:'editorial share action',node:child(editorialActions,'button'),parentSurface:groups.news.body,color:'--catimba-muted',transparent:true});
+const visibleAudience=child(child(groups.news.main,'aside','portal-audience'),'div','audience-strip');
+const visibleAudienceCard=child(visibleAudience,'a','audience-card audience-card--youtube');
+for(const[name,color]of[['audience-label','--catimba-muted'],['audience-value','--catimba-text'],['audience-note','--catimba-muted']])regularCases.push({label:'visible '+name,node:child(visibleAudienceCard,'span',name),parentSurface:groups.news.body,color});
 add('news read primary link', child(newsActions, 'a', 'news-read'), '--catimba-action', '--catimba-action-text');
 add('news read primary hover', child(newsActions, 'a', 'news-read', {}, ['hover']), '--catimba-action-hover', '--catimba-action-text');
 add('TV status', child(groups.tv.main, 'p', 'live-tv-status'), '--catimba-surface', '--catimba-muted');
-add('comparison status', child(groups.tables.main, 'p', '', { id: 'comparison-status' }));
+add('comparison status', child(groups.tables.main, 'p', '', { id: 'comparison-status' }), '--catimba-surface-alt', '--catimba-muted');
 add('classification details', child(groups.tables.main, 'details', 'qualified-list'));
 add('storage audit', child(groups.tables.main, 'details', '', { id: 'storage-audit' }));
 add('prediction update actions', child(groups.tables.main, 'div', 'prediction-update-links'));

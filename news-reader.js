@@ -1,6 +1,6 @@
 import {getNewsClub} from './news-clubs.js?v=20261201-dominio-1';
 import {safeStorage,requestJSON,copyText} from './news-platform.js?v=20261130-cux';
-import {newsHref} from './news-routing.js?v=20261201-dominio-1';
+import {newsHref} from './news-routing.js?v=20261201-navegacao-1';
 
 const KEY='catimba:news-editorial:v1',TTL=900000,listeners=new Set();
 const clean=(value,max=5000)=>typeof value==='string'?value.trim().slice(0,max):'';

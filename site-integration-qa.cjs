@@ -14,7 +14,8 @@ const freeze=value=>{if(value&&typeof value==='object'){Object.values(value).for
  const nav=mountSiteNavigation(menu,{onSelect:section=>events.push(section)});nav.setActive('news');
  const controls=walk(menu),links=controls.filter(node=>node.tagName==='A');
  assert.deepEqual(links.map(node=>node.href),['?secao=news','?secao=tables','?secao=picks','?secao=tv'],'all navigation destinations remain useful real links');
- assert.equal(links.find(node=>node.attributes['aria-current']==='page').attributes['aria-label'],'Notícias do seu clube');
+ assert.equal(links.find(node=>node.attributes['aria-current']==='page').attributes['aria-label'],'Notícias');
+ assert.equal(links.find(node=>node.dataset.siteArea==='tables').attributes['aria-label'],'Tabelas');
  const event={button:0,preventDefault(){this.prevented=true;}};
  links.find(node=>node.textContent==='Palpites').listeners.click(event);assert.equal(event.prevented,true);
  links.find(node=>node.dataset.siteArea==='tv').listeners.click({button:0,preventDefault(){}});assert.deepEqual(events,['picks','tv']);

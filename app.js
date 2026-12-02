@@ -1,7 +1,7 @@
 import { mountPitch } from './campinho.js';
 import { mountMatchPitches } from './match-pitches.js?v=20261127-arraste';
 import { finalLineups } from './lineups.js';
-import { mountTitlePicks } from './title-picks.js?v=20261130-noticias-tv';
+import { mountTitlePicks } from './title-picks.js?v=20261201-navegacao-1';
 import { fetchMatchResults,canonicalTeamKey } from './match-results.js?v=20261130-todas-series';
 import { automaticScore,scorePredictions } from './prediction-scoring.js?v=20261128-automatico';
 import { startAutoRefresh } from './auto-refresh.js?v=20261128-transmissao';
@@ -16,7 +16,7 @@ import { mountLiveMatch } from './live-match.js?v=20261128-transmissao';
 import { mountBroadcastMode } from './broadcast.js?v=20261130-noticias-tv';
 import { mountXGallery } from './x-gallery.js?v=20261201-tabelas-1';
 import { officialXPosts } from './x-posts.js?v=20261128-torcida';
-import { mountCentralNavigation } from './central-navigation.js?v=20261201-tabelas-1';
+import { mountCentralNavigation } from './central-navigation.js?v=20261201-navegacao-1';
 import { fetchChampionshipStandings,renderChampionshipStandings } from './championship-standings.js?v=20261201-dominio-1';
 import { mountMatchExplorer } from './match-explorer.js?v=20261130-qualidade';
 import { fetchCompetitionCalendar } from './competition-calendar.js?v=20261130-todas-series';
@@ -28,8 +28,8 @@ import { getOfficialFootballLinks } from './official-football-sources.js?v=20261
 import { mountChronicles } from './chronicles.js?v=20261130-todas-series';
 import { REGIONS as BRAZIL_REGIONS,STATE_NAMES,STATE_REGIONS,resolveTeamRegion,resolveTeamUF,resolveTeamCity,knownFootballCities,loadOfficialTeamRegions } from './football-regions.js?v=20261130-regioes';
 import { getNewsClub,findNewsClub } from './news-clubs.js?v=20261201-dominio-1';
-import {getNewsRoute,navigateArea} from './news-routing.js?v=20261201-dominio-1';
-import {renderPredictionComparison} from './prediction-comparison.js?v=20261201-dominio-1';
+import {getNewsRoute,navigateArea} from './news-routing.js?v=20261201-navegacao-1';
+import {renderPredictionComparison} from './prediction-comparison.js?v=20261201-navegacao-1';
 import {mountOfficialBorderos} from './borderos-panel.js?v=20261201-dominio-1';
 import {createStandingDetails,captureStandingDetails,restoreStandingDetails} from './standings-details.js?v=20261201-tabelas-1';
 

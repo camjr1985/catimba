@@ -13,7 +13,7 @@ function ChronicleLink({ author, asset, href }) {
   return (
     <a className="brand-chronicle" href={href}>
       <img src={`assets/hosts/${asset}-160.webp`} alt="" width="36" height="36" decoding="async" />
-      <span className="brand-chronicle-copy"><strong>Crônica do {author}</strong><span>Em breve</span></span>
+      <span className="brand-chronicle-copy"><strong>Crônica do {author}</strong></span>
     </a>
   );
 }
@@ -47,16 +47,16 @@ export function BrandHub() {
             <span className="brand-channel-copy"><span className="brand-channel-kicker">Canal principal</span><strong>Resenha Esporte Mais</strong><span>Com Carlinhos</span></span>
             <span className="brand-channel-watch">Assistir</span>
           </a>
-          <div className="brand-chronicles" aria-label="Nossas crônicas">
-            <ChronicleLink author="Carlinhos" asset="carlinhos" href="./cronica-carlinhos.html" />
-            <ChronicleLink author="Tiba" asset="tiba" href="./cronica-tiba.html" />
-          </div>
         </div>
         <a className="brand-channel brand-channel--secondary" href="https://www.youtube.com/@tibacast" target="_blank" rel="noopener noreferrer" aria-label="TibaCast no YouTube (abre em nova aba)">
           <ChannelLogo name="TibaCast" asset="tibacast" />
           <span className="brand-channel-copy"><span className="brand-channel-kicker">A conversa continua</span><strong>TibaCast</strong><span>Com Tiba</span></span>
           <span className="brand-channel-watch">Assistir</span>
         </a>
+        <div className="brand-chronicles" aria-label="Nossas crônicas">
+          <ChronicleLink author="Carlinhos" asset="carlinhos" href="./cronica-carlinhos.html" />
+          <ChronicleLink author="Tiba" asset="tiba" href="./cronica-tiba.html" />
+        </div>
       </div>
     </>
   );

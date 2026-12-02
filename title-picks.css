@@ -52,3 +52,21 @@ body.is-recording-mode .title-picks__official{padding:9px 12px}
 body.is-recording-mode .title-picks__kickoff{margin:2px 0}
 @media(max-width:480px){.title-picks__grid{grid-template-columns:minmax(0,1fr)}.title-picks__choices{grid-template-columns:minmax(0,1fr)}.title-picks__competition{min-height:0}.title-picks__choice{gap:3px}.title-picks__choices{gap:9px}.title-picks .title-picks__card{padding:12px}body.is-recording-mode .title-picks__choices{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .title-picks__scores{grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr))}.title-picks .title-picks__goal{width:76px;min-height:50px;padding:10px;font-size:22px}.title-picks__score-match{align-items:start;gap:8px}.title-picks__versus{margin-bottom:14px}.title-picks__team-score .score-input-error{text-align:center}.title-picks__final-pick{padding:10px}.title-picks__team-name{min-height:2.6em}body.is-recording-mode .title-picks__scores{grid-template-columns:repeat(2,minmax(0,1fr))}body.is-recording-mode .title-picks__team-name{min-height:0}
+
+/* Each tournament gets enough horizontal room for the native select's text and
+   arrow. Do not divide a narrow participant card into three tiny controls. */
+body #main-content .title-picks{min-width:0;max-width:100%}
+body #main-content .title-picks__grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:16px}
+body #main-content .title-picks__choices{grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:12px;align-items:start;min-width:0}
+body #main-content .title-picks__choice{box-sizing:border-box;width:100%;min-width:0;max-width:100%;gap:6px}
+body #main-content .title-picks__competition{min-height:0;line-height:1.4;overflow-wrap:anywhere}
+body #main-content .title-picks .title-picks__select{box-sizing:border-box;width:100%;min-width:0;max-width:100%;min-height:48px;margin:0;padding:10px 40px 10px 12px;font:16px/1.4 Arial,Helvetica,sans-serif}
+body #main-content .title-picks .title-picks__select:disabled{color:var(--catimba-muted,#626262);opacity:1}
+body #main-content .title-picks__source{display:inline-flex;align-items:center;min-height:44px;max-width:100%;overflow-wrap:anywhere}
+body #main-content .title-picks :is(.title-picks__select,.title-picks__goal,.title-picks__source):focus-visible{outline:3px solid var(--catimba-focus,#806900);outline-offset:3px}
+@media(max-width:480px){
+body #main-content .title-picks__grid{grid-template-columns:minmax(0,1fr)}
+body #main-content .title-picks__choices{grid-template-columns:minmax(0,1fr)}
+body #main-content .title-picks .title-picks__card{padding:10px}
+body:not(.is-recording-mode) #main-content .title-picks__champion[data-has-pick="true"]{display:block;color:var(--catimba-muted,#626262);font:400 .875rem/1.5 Arial,Helvetica,sans-serif;overflow-wrap:anywhere}
+}

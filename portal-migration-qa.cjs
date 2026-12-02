@@ -13,7 +13,7 @@ class Element{
   scrollIntoView(options){this.scrollOptions=options;this.ownerDocument.log.push('scroll:'+this.id);this.ownerDocument.viewport=this.id;}
 }
 (async()=>{
-  const routing=await import('./news-routing.js');
+  const routing=await import('./news-routing.js'),{COMPETITION_BY_ID}=await import('./competition-config.js');
   function harness({url='https://camjr1985.github.io/catimba/?secao=news',raf=true}={}){
     let address=new URL(url),motorLoads=0,reloads=0,opens=0;const frames=[],log=[],editors=[],nodes=new Map(),eventListeners=new Map(),load=deferred(),historyWrites=[];
     const doc={log,activeElement:null,viewport:'initial',body:{dataset:{}},createElement(tag){const node=new Element(tag);node.ownerDocument=this;return node;},
@@ -27,13 +27,13 @@ class Element{
     if(raf)view.requestAnimationFrame=callback=>{frames.push(callback);return frames.length;};doc.defaultView=view;
     const navigationCalls=[],motor={setSelectedClubContext(){},activateSiteSection(section){log.push('activate:'+section);}};
     const context={doc,view,URLSearchParams,Set,Array,Promise,allowed:new Set(['news','tables','picks','tv','players','pitches']),generation:0,activeArea:null,activatedArea:null,activatedClubId:'',activatedBroadcast:false,
-      pendingClub:null,pendingCompetition:null,pendingBordero:null,sports:null,sportsPromise:null,navigation:{setActive(section){log.push('area:'+section);}},
+      pendingClub:null,pendingCompetition:null,pendingBordero:null,sports:null,sportsPromise:null,activatedTableKey:'',COMPETITION_BY_ID,navigateNews:routing.navigateNews,navigation:{setActive(section){log.push('area:'+section);}},
       loadMotor(){motorLoads++;return load.promise;},
       navigateArea(section,options){navigationCalls.push(section);return routing.navigateArea(section,options);},
       migrationPanel:{open(){opens++;const summary=doc.getElementById('migration-summary');summary.focus();summary.scrollIntoView({block:'start'});doc.getElementById('migration-panel').open=true;log.push('migration:open');}},CustomEvent:class{constructor(type,options){this.type=type;this.detail=options?.detail;}}};
     vm.createContext(context);
     const ensure=extract('ensureSports').replace(/import\('\.\/app\.js\?[^']+'\)/,'loadMotor()');
-    vm.runInContext([extract('showArea'),ensure,extract('applyRoute'),extract('openMigration')].join('\n'),context);
+    vm.runInContext([extract('showArea'),ensure,extract('validTableDetail'),extract('tableAlreadySelected'),extract('applyRoute'),extract('openMigration')].join('\n'),context);
     const unsubscribe=routing.subscribeNewsRoute(context.applyRoute,{view});
     function editor({hidden=false,submit=true}={}){const form=doc.createElement('form');form.className='news-reader-editor';form.hidden=hidden;const title=doc.createElement('input'),text=doc.createElement('textarea'),author=doc.createElement('select');title.value='Chamada ainda não salva';text.value='Rascunho com zero 0, acentuação e <texto> privado 🟨';author.value='Tiba';form.append(title,text,author);if(submit){const save=doc.createElement('button');save.type='submit';save.textContent='Salvar rascunho neste navegador';form.append(save);}editors.push(form);return{form,title,text,author,save:form.querySelector('button[type="submit"]')};}
     return{context,doc,view,frames,log,navigationCalls,historyWrites,editors,editor,get opens(){return opens;},get motorLoads(){return motorLoads;},get reloads(){return reloads;},

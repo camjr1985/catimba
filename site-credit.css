@@ -1,0 +1,6 @@
+body .site-credit{grid-column:1/-1;margin:12px 0 0;font:400 .8125rem/1.5 Arial,Helvetica,sans-serif;overflow-wrap:anywhere}
+body .site-credit a{display:inline-flex;align-items:center;min-height:44px;max-width:100%;text-underline-offset:3px;font-weight:500}
+body .site-credit a:focus-visible{outline:3px solid var(--catimba-focus);outline-offset:3px}
+/* Small inline messages leave the scores as the visual focus. */
+body #main-content :is(#prediction-save-detail,#status,#backup-status,#guest-status){font-size:.8125rem;line-height:1.6;font-weight:400}
+body #main-content .save-bar{padding-top:12px;border-top:1px solid var(--catimba-divider)}

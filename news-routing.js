@@ -1,6 +1,6 @@
 import {getNewsPagePath} from './news-page-index.js?v=20261130-cux';
 const FALLBACK='https://catimbafutebol.com.br/';
-const KEYS={section:'secao',article:'noticia',clubId:'clube',query:'busca',clubRegion:'regiao',clubUf:'uf',clubCompetition:'competicao',region:'editoria',topic:'assunto',production:'producao'};
+const KEYS={section:'secao',article:'noticia',clubId:'clube',query:'busca',clubRegion:'regiao',clubUf:'uf',clubCompetition:'competicao',tableCompetition:'tabela',tableSeason:'ano-tabela',region:'editoria',topic:'assunto',production:'producao'};
 const channels=new WeakMap(),virtualURLs=new WeakMap();
 const browser=view=>view||globalThis.window||globalThis;
 function currentURL(view){try{return new URL(virtualURLs.get(view)||view.location?.href||`${FALLBACK}${view.location?.search||''}`);}catch{return new URL(FALLBACK);}}

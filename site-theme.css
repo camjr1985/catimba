@@ -570,3 +570,14 @@ body #main-content .match-pitches__club-name { text-shadow: none; }
 body #main-content :is(.live-pitch__scroll, .match-pitches__scroll) {
   scrollbar-color: var(--catimba-action) var(--catimba-surface-alt);
 }
+
+/* Authorship credit follows the same palette on the portal and all articles. */
+body .site-credit {
+  color: var(--catimba-muted);
+}
+body .site-credit a {
+  color: var(--catimba-text);
+}
+body .site-credit a:focus-visible {
+  outline-color: var(--catimba-focus);
+}

@@ -1,0 +1,22 @@
+{
+  "name": "Catimba · Carlinhos e Tiba",
+  "short_name": "Catimba",
+  "lang": "pt-BR",
+  "start_url": "./?secao=news",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#f6f6f6",
+  "theme_color": "#111111",
+  "icons": [
+    {
+      "src": "assets/catimba-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/catimba-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

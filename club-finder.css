@@ -1,0 +1,41 @@
+/* Club discovery only. Load after the shared theme; official crest colors stay intact. */
+.club-finder{min-width:0;max-width:100%}
+body #main-content .club-finder .news-club-grid>.empty{grid-column:1/-1;min-width:0;margin:6px 0;padding:14px;color:var(--catimba-muted,#626262);font-size:.875rem;line-height:1.5;overflow-wrap:anywhere}
+body #main-content .club-finder{padding:0;background:transparent;border:0;color:var(--catimba-text,#111)}
+body #main-content .club-finder .news-clubs-intro{margin:0 0 10px;font-size:.875rem;line-height:1.45;color:var(--catimba-muted,#626262)}
+body #main-content .club-finder .news-club-search{display:block;width:100%;margin:0 0 10px;font-size:.875rem;color:var(--catimba-text,#111)}
+body #main-content .club-finder .news-club-search input{display:block;width:100%;min-width:0;max-width:100%;min-height:46px;margin:5px 0 0;padding:10px 12px;border:1px solid var(--catimba-border,#aaa);border-radius:8px;background:var(--catimba-surface,#fff);color:var(--catimba-text,#111);font:inherit;font-size:1rem}
+body #main-content .club-finder .club-finder__tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;min-width:0}
+body #main-content .club-finder :is(.club-finder__tab,.club-finder__chip){box-sizing:border-box;min-width:44px;min-height:44px;max-width:100%;margin:0;padding:9px 13px;border:1px solid var(--catimba-border,#aaa);border-radius:999px;background:var(--catimba-surface,#fff);color:var(--catimba-text,#111);font:inherit;font-size:.875rem;font-weight:600;line-height:1.3;white-space:normal;overflow-wrap:anywhere;cursor:pointer}
+body #main-content .club-finder :is(.club-finder__tab,.club-finder__chip):hover{background:var(--catimba-surface-alt,#f0f0f0)}
+body #main-content .club-finder :is(.club-finder__tab,.club-finder__chip)[aria-pressed="true"]{background:var(--catimba-selected,#111);color:var(--catimba-selected-text,#fff);border-color:var(--catimba-selected,#111)}
+body #main-content .club-finder :is(button,input,select,summary,.news-club-grid):focus-visible{outline:3px solid var(--catimba-focus,#806900);outline-offset:3px}
+body #main-content .club-finder .news-club-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:6px;min-width:0;max-width:100%;max-height:none;overflow:visible;padding:0;margin:0}
+body #main-content .club-finder .news-club-button{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;min-width:0;min-height:76px;margin:0;padding:8px 5px;border:1px solid var(--catimba-divider,#ddd);border-radius:8px;background:var(--catimba-surface,#fff);color:var(--catimba-text,#111);text-align:center;white-space:normal;overflow-wrap:anywhere}
+body #main-content .club-finder .news-club-button:hover{background:var(--catimba-surface-alt,#f0f0f0);border-color:var(--catimba-border,#aaa)}
+body #main-content .club-finder .news-club-button[aria-pressed="true"]{background:var(--catimba-selected,#111);color:var(--catimba-selected-text,#fff);border-color:var(--catimba-selected,#111)}
+body #main-content .club-finder .news-club-button>span{display:block;min-width:0;max-width:100%;font-size:.75rem;font-weight:600;line-height:1.25;color:inherit}
+body #main-content .club-finder .news-club-button small{display:none}
+body #main-content .club-finder[data-finder-query="true"] .news-club-button small,body #main-content .club-finder[data-finder-view="world"] .news-club-button small{display:block;margin-top:3px;font-size:.6875rem;font-weight:400;line-height:1.3;color:inherit}
+body #main-content .club-finder .news-club-button :is(img,[data-club-logo]){width:28px;height:28px;min-width:28px;max-width:28px;max-height:28px;flex:0 0 28px;object-fit:contain;background:transparent}
+body #main-content .club-finder .news-club-summary{margin:4px 0 10px;color:var(--catimba-muted,#626262);font-size:.75rem;line-height:1.4}
+body #main-content .club-finder :is(.club-finder__quick,.news-club-filter-details){margin:0 0 8px;padding:0;border:0;border-radius:0;background:transparent;color:var(--catimba-text,#111)}
+body #main-content .club-finder :is(.club-finder__quick,.news-club-filter-details)>summary{min-height:44px;box-sizing:border-box;max-width:100%;padding:11px 0;font-size:.8125rem;font-weight:600;line-height:1.4;overflow-wrap:anywhere;cursor:pointer;color:var(--catimba-text,#111);background:transparent;border:0}
+body #main-content .club-finder .club-finder__quick-body{display:flex;flex-wrap:wrap;gap:6px;padding:0 0 10px;min-width:0}
+body #main-content .club-finder .club-finder__quick:not([open]) .club-finder__quick-body{display:none}
+body #main-content .club-finder .news-world-champions{margin:0 0 8px}
+body #main-content .club-finder :is(.news-club-filters,.news-world-filters){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;padding:4px 0 12px;margin:0;min-width:0;border:0;background:transparent}
+body #main-content .club-finder :is(.news-club-filters,.news-world-filters) label{min-width:0;max-width:100%;font-size:.8125rem;color:var(--catimba-text,#111)}
+body #main-content .club-finder :is(.news-club-filters,.news-world-filters) select{display:block;width:100%;min-width:0;max-width:100%;min-height:44px;margin-top:5px;color:var(--catimba-text,#111);background-color:var(--catimba-surface,#fff);border-color:var(--catimba-border,#aaa)}
+body #main-content .club-finder .news-club-filter-details:not([open]) :is(.news-club-filters,.news-world-filters){display:none}
+body #main-content .club-finder .news-selected-club{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 10px;padding:10px;border:1px solid var(--catimba-divider,#ddd);border-radius:8px;background:var(--catimba-surface-alt,#f0f0f0);color:var(--catimba-text,#111)}
+body #main-content .club-finder .news-selected-club>strong{font-size:.9375rem;color:inherit}
+body #main-content .club-finder .news-selected-club>span{font-size:.75rem;color:var(--catimba-muted,#626262);overflow-wrap:anywhere}
+body #main-content .club-finder .news-selected-club>img{width:28px;height:28px;flex:0 0 28px;object-fit:contain}
+body #main-content .club-finder .news-selected-club button{flex:0 1 auto;width:auto;min-width:44px;min-height:44px;max-width:100%;margin:0;padding:8px 10px;border:1px solid var(--catimba-border,#aaa);border-radius:6px;background:var(--catimba-surface,#fff);color:var(--catimba-text,#111);font-size:.75rem;line-height:1.35;white-space:normal;overflow-wrap:anywhere}
+body #main-content .club-finder .news-club-pager{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:10px 0 0;padding:0}
+body #main-content .club-finder .news-club-pager span{flex:0 1 auto;order:0;font-size:.75rem;color:var(--catimba-muted,#626262)}
+body #main-content .club-finder .news-club-pager .club-finder__more{flex:0 1 auto;min-width:44px;min-height:44px;max-width:100%;margin:0;padding:9px 12px;border:1px solid var(--catimba-border,#aaa);border-radius:6px;background:var(--catimba-surface,#fff);color:var(--catimba-text,#111);font-size:.8125rem;line-height:1.3;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:600px){body #main-content .club-finder .news-club-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,104px),1fr))}body #main-content .club-finder .news-club-button{min-height:76px;padding:7px 3px}body #main-content .club-finder .news-club-button>span{font-size:.6875rem}}
+@media(max-width:340px){body #main-content .club-finder .news-club-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,104px),1fr))}body #main-content .club-finder .club-finder__tab{flex:1 1 calc(50% - 6px);padding:9px 8px}body #main-content .club-finder .news-selected-club>span{flex-basis:100%}}
+@media(max-width:220px){body #main-content .club-finder .news-club-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,104px),1fr))}body #main-content .club-finder .news-selected-club button{flex:1 1 100%}}

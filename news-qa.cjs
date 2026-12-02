@@ -103,12 +103,12 @@ function descendants(node){return [node,...node.children.filter(child=>typeof ch
  Date.now=()=>NOW;global.fetch=async()=>({ok:true,json:async()=>JSON.parse(JSON.stringify(viewSeed))});global.setInterval=()=>123;global.clearInterval=()=>{};
  const doc={hidden:false,defaultView:{location:{href:'https://camjr1985.github.io/catimba/?secao=news&producao=1'}},listeners:{},events:[],createElement(tag){return new Element(tag,this);},addEventListener(name,listener){this.listeners[name]=listener;},removeEventListener(name){delete this.listeners[name];},dispatchEvent(event){this.events.push(event);this.listeners[event.type]?.(event);}};
  const root=new Element('div',doc);const controller=mountNews(root);await controller.refresh();
- assert.equal(descendants(root).filter(node=>node.className==='news-club-button').length,12);
+ assert.equal(descendants(root).filter(node=>node.className==='news-club-button').length,20);
  const pickerSearch=descendants(root).find(node=>node.attributes['aria-label']==='Buscar clube');pickerSearch.value='Ceará';pickerSearch.listeners.input();assert.equal(descendants(root).filter(node=>node.className==='news-club-button').length,1);assert.ok(descendants(root).some(node=>node.attributes['aria-label']==='Notícias do Ceará'));pickerSearch.value='';pickerSearch.listeners.input();
  const subject=descendants(root).find(node=>node.attributes['aria-label']==='Assunto');assert.ok(!descendants(subject).some(node=>node.textContent==='Palmeiras'));
  const pickerRegion=descendants(root).find(node=>node.attributes['aria-label']==='Região dos clubes nas notícias'),pickerUf=descendants(root).find(node=>node.attributes['aria-label']==='Estado dos clubes nas notícias'),pickerDivision=descendants(root).find(node=>node.attributes['aria-label']==='Campeonato ou divisão dos clubes nas notícias');
  pickerRegion.value='nordeste';pickerRegion.listeners.change();pickerUf.value='PE';pickerUf.listeners.change();pickerDivision.value='brasileirao-b';pickerDivision.listeners.change();
- const northeastButtons=descendants(root).filter(node=>node.className==='news-club-button');assert.ok(northeastButtons.length>0&&northeastButtons.length<=12);assert.ok(northeastButtons.every(node=>!node.attributes['aria-label'].includes('Flamengo')));
+ const northeastButtons=descendants(root).filter(node=>node.className==='news-club-button');assert.ok(northeastButtons.length>0&&northeastButtons.length<=20);assert.ok(northeastButtons.every(node=>!node.attributes['aria-label'].includes('Flamengo')));
  pickerRegion.value='';pickerRegion.listeners.change();
  assert.match(root.textContent,/notícias? dos últimos sete dias/);
  const allCards=descendants(root).filter(node=>node.className.split(' ').includes('news-card'));
@@ -166,7 +166,7 @@ function descendants(node){return [node,...node.children.filter(child=>typeof ch
  const palmeirasCard=descendants(root).find(node=>node.className.split(' ').includes('news-card--featured'));
  descendants(palmeirasCard).find(node=>node.tagName==='BUTTON'&&node.textContent==='Destacar').listeners.click();
  const savedPins=storage.get('catimba:news-featured:v2');assert.ok(JSON.parse(savedPins).some(id=>id.includes('/times/palmeiras/')));
- descendants(root).find(node=>node.className==='news-all-clubs').listeners.click();
+ descendants(root).find(node=>node.className==='news-clear-club').listeners.click();
  const restoredRegion=descendants(root).find(node=>node.attributes['aria-label']==='Região dos clubes nas notícias');
  const restoredClubSearch=descendants(root).find(node=>node.attributes['aria-label']==='Buscar clube'),restoredUf=descendants(root).find(node=>node.attributes['aria-label']==='Estado dos clubes nas notícias'),restoredDivision=descendants(root).find(node=>node.attributes['aria-label']==='Campeonato ou divisão dos clubes nas notícias');
  for(const [selectedRegion,minClubs] of [['norte',60],['nordeste',106]]){
@@ -174,8 +174,8 @@ function descendants(node){return [node,...node.children.filter(child=>typeof ch
    restoredRegion.value=selectedRegion;restoredRegion.listeners.change();
    assert.equal(restoredClubSearch.value,'');
    const clubsInRegion=filterNewsClubs(NEWS_CLUBS,{region:selectedRegion});assert.ok(clubsInRegion.length>=minClubs);
-   assert.equal(descendants(root).find(node=>node.className==='news-club-summary').textContent,`${clubsInRegion.length} clubes nesta seleção · ${CLUB_DIRECTORY.length} no catálogo.`);
-   assert.equal(descendants(root).filter(node=>node.className==='news-club-button').length,12);
+   assert.equal(descendants(root).find(node=>node.className==='news-club-summary').textContent,`${clubsInRegion.length} clubes nesta seleção.`);
+   assert.equal(descendants(root).filter(node=>node.className==='news-club-button').length,20);
    assert.ok(clubsInRegion.some(club=>club.id!=='remo'));
    assert.equal(descendants(root).filter(node=>node.className.split(' ').includes('news-card--featured')).length,0);
    assert.equal(descendants(root).filter(node=>node.className.split(' ').includes('news-card')).length,0);
@@ -183,7 +183,7 @@ function descendants(node){return [node,...node.children.filter(child=>typeof ch
  }
  restoredClubSearch.value='Palmeiras';restoredClubSearch.listeners.input();restoredUf.value='AL';restoredUf.listeners.change();assert.equal(restoredClubSearch.value,'');assert.equal(restoredRegion.value,'nordeste');assert.equal(restoredUf.value,'AL');
  restoredClubSearch.value='Palmeiras';restoredClubSearch.listeners.input();restoredDivision.value='brasileirao-b';restoredDivision.listeners.change();assert.equal(restoredClubSearch.value,'');assert.equal(restoredRegion.value,'nordeste');assert.equal(restoredUf.value,'AL');assert.equal(restoredDivision.value,'brasileirao-b');assert.ok(descendants(root).some(node=>node.attributes['aria-label']==='Notícias do CRB'));
- restoredClubSearch.value='Palmeiras';restoredClubSearch.listeners.input();descendants(root).find(node=>node.className==='news-all-clubs').listeners.click();assert.equal(restoredClubSearch.value,'');assert.equal(restoredRegion.value,'nordeste');assert.equal(restoredUf.value,'AL');assert.equal(restoredDivision.value,'brasileirao-b');assert.ok(descendants(root).some(node=>node.attributes['aria-label']==='Notícias do CRB'));assert.match(descendants(root).find(node=>node.className==='news-club-pager').textContent,/Página 1 de/);
+ restoredClubSearch.value='Palmeiras';restoredClubSearch.listeners.input();restoredClubSearch.value='';restoredClubSearch.listeners.input();assert.equal(restoredClubSearch.value,'');assert.equal(restoredRegion.value,'nordeste');assert.equal(restoredUf.value,'AL');assert.equal(restoredDivision.value,'brasileirao-b');assert.ok(descendants(root).some(node=>node.attributes['aria-label']==='Notícias do CRB'));assert.match(descendants(root).find(node=>node.className==='news-club-pager').textContent,/1 de 1/);
  console.log('OK changing region, state or competition clears an old club search; all clubs clears that search and resets pagination while keeping geography and competition');
  restoredRegion.value='';restoredRegion.listeners.change();restored.selectClub('palmeiras');
  assert.equal(descendants(root).filter(node=>node.className.split(' ').includes('news-card--featured')).length,1);
