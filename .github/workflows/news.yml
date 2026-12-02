@@ -7,6 +7,8 @@ on:
       - '.github/workflows/news.yml'
       - 'scripts/update-news.py'
       - 'scripts/test_update_news.py'
+      - 'scripts/build-reading-edition.cjs'
+      - 'reading-edition-qa.cjs'
       - 'club-catalog-data.json'
   schedule:
     - cron: '17 */2 * * *'
@@ -33,62 +35,119 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.13'
-      - name: Conferir o coletor
-        run: python scripts/test_update_news.py
-      - name: Recuperar últimas notícias válidas
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24.22.3'
+      - name: Recuperar a edição imutável antes da coleta
         uses: actions/github-script@v9
         with:
           script: |
             const fs = require('node:fs');
+            const nodePath = require('node:path');
+            const {createHash} = require('node:crypto');
+            const {TextDecoder} = require('node:util');
+            const {validateNews, validateEditorial} = require(nodePath.resolve('scripts/build-reading-edition.cjs'));
+            const branch = 'codex/news-feed', directory = 'output/news-feed-baseline', limit = 4000000;
+            const paths = ['news-data.json', 'news-editorial-data.json'];
+            const validSha = value => typeof value === 'string' && /^[a-f0-9]{40}$/.test(value);
+            const baseline = {version:1, branch, branchExists:true, head:null, tree:null, files:{}};
             try {
-              const {data} = await github.rest.repos.getContent({...context.repo, path:'news-data.json', ref:'codex/news-feed'});
-              if (data.type !== 'file' || !Number.isInteger(data.size) || data.size > 4000000) throw new Error('Formato inválido.');
-              // The Contents API omits file content above 1 MB; the Git blob API
-              // still returns base64 for our bounded 4 MB data file.
-              const encoded = data.encoding === 'base64' ? data : (await github.rest.git.getBlob({...context.repo, file_sha:data.sha})).data;
-              if (encoded.encoding !== 'base64' || encoded.size > 4000000) throw new Error('Conteúdo inválido.');
-              const bytes = Buffer.from(encoded.content, 'base64');
-              if (bytes.length > 4000000) throw new Error('Seleção excessiva.');
-              const text = bytes.toString('utf8');
-              if (JSON.parse(text).version !== 1) throw new Error('Versão inválida.');
-              fs.writeFileSync('news-data.json', text);
+              const {data} = await github.rest.git.getRef({...context.repo, ref:`heads/${branch}`});
+              if (!validSha(data.object?.sha)) throw new Error('Ref de notícias inválida.');
+              baseline.head = data.object.sha;
             } catch (error) {
               if (error.status !== 404) throw error;
-              core.info('Primeira coleta: usando a seleção inicial do site.');
+              baseline.branchExists = false;
+              baseline.head = context.sha;
+              core.info('Primeira coleta: usando a edição da main desta execução.');
             }
+            if (!validSha(baseline.head)) throw new Error('Commit de origem inválido.');
+            const {data:commit} = await github.rest.git.getCommit({...context.repo, commit_sha:baseline.head});
+            if (commit.sha !== baseline.head || !validSha(commit.tree?.sha)) throw new Error('Árvore de origem inválida.');
+            baseline.tree = commit.tree.sha;
+            fs.mkdirSync(directory, {recursive:true});
+            for (const path of paths) {
+              // Both files come from the SAME immutable commit, never a moving ref.
+              const {data} = await github.rest.repos.getContent({...context.repo, path, ref:baseline.head});
+              if (data.type !== 'file' || !Number.isInteger(data.size) || data.size <= 0 || data.size > limit || !validSha(data.sha)) throw new Error('Arquivo remoto inválido.');
+              const encoded = data.encoding === 'base64' ? data : (await github.rest.git.getBlob({...context.repo, file_sha:data.sha})).data;
+              if (encoded.encoding !== 'base64' || encoded.size !== data.size || typeof encoded.content !== 'string' || encoded.content.length > 8 * Math.ceil(limit / 3)) throw new Error('Envelope remoto inválido.');
+              const base64 = encoded.content.replace(/\s/g, '');
+              if (base64.length > 4 * Math.ceil(limit / 3) || base64.length % 4 !== 0 || /[^A-Za-z0-9+/=]/.test(base64)) throw new Error('Base64 remoto inválido.');
+              const bytes = Buffer.from(base64, 'base64');
+              if (bytes.length !== data.size || bytes.toString('base64') !== base64) throw new Error('Bytes remotos inválidos.');
+              const sha = createHash('sha1').update(Buffer.from(`blob ${bytes.length}\0`)).update(bytes).digest('hex');
+              if (sha !== data.sha) throw new Error('Hash remoto divergente.');
+              const text = new TextDecoder('utf-8', {fatal:true}).decode(bytes);
+              const payload = JSON.parse(text);
+              if (path === 'news-data.json') validateNews(payload); else validateEditorial(payload);
+              baseline.files[path] = sha;
+              fs.writeFileSync(path, bytes);
+              fs.writeFileSync(`${directory}/${path}`, bytes);
+            }
+            fs.writeFileSync(`${directory}/baseline.json`, JSON.stringify(baseline));
+      - name: Conferir o coletor e a preservação da edição
+        run: |
+          python scripts/test_update_news.py
+          node reading-edition-qa.cjs
       - name: Coletar manchetes dos últimos sete dias
         run: python scripts/update-news.py
-      - name: Publicar somente os dados na branch de notícias
+      - name: Preparar a leitura com extratos atribuídos, sem IA
+        run: |
+          node scripts/build-reading-edition.cjs
+          node scripts/build-reading-edition.cjs --check
+      - name: Publicar atomicamente os dois arquivos de notícias
         uses: actions/github-script@v9
         with:
           script: |
             const fs = require('node:fs');
-            const branch = 'codex/news-feed', path = 'news-data.json';
-            const text = fs.readFileSync(path, 'utf8');
-            const news = JSON.parse(text);
-            if (news.version !== 1 || news.maxItems !== 1800 || !Array.isArray(news.items) || news.items.length > 1800 || Buffer.byteLength(text,'utf8') > 4000000) throw new Error('Seleção inválida.');
-            try {
-              await github.rest.git.getRef({...context.repo, ref:`heads/${branch}`});
-            } catch (error) {
-              if (error.status !== 404) throw error;
-              await github.rest.git.createRef({...context.repo, ref:`refs/heads/${branch}`, sha:context.sha});
-            }
-            let sha;
-            try {
-              const {data} = await github.rest.repos.getContent({...context.repo, path, ref:branch});
-              if (data.type !== 'file' || !Number.isInteger(data.size) || data.size > 4000000) throw new Error('Arquivo remoto inválido.');
-              const encoded = data.encoding === 'base64' ? data : (await github.rest.git.getBlob({...context.repo, file_sha:data.sha})).data;
-              if (encoded.encoding !== 'base64' || encoded.size > 4000000) throw new Error('Conteúdo remoto inválido.');
-              const bytes = Buffer.from(encoded.content, 'base64');
-              if (bytes.length > 4000000) throw new Error('Arquivo remoto excessivo.');
-              if (bytes.toString('utf8') === text) {
-                core.info('Seleção já publicada.');
-                return;
+            const nodePath = require('node:path');
+            const {createHash} = require('node:crypto');
+            const {buildEdition, validateNews, readJSON, serialize} = require(nodePath.resolve('scripts/build-reading-edition.cjs'));
+            const branch = 'codex/news-feed', directory = 'output/news-feed-baseline';
+            const paths = ['news-data.json', 'news-editorial-data.json'];
+            const validSha = value => typeof value === 'string' && /^[a-f0-9]{40}$/.test(value);
+            const baseline = JSON.parse(fs.readFileSync(`${directory}/baseline.json`, 'utf8'));
+            if (baseline.version !== 1 || baseline.branch !== branch || typeof baseline.branchExists !== 'boolean' || !validSha(baseline.head) || !validSha(baseline.tree) || !baseline.files || paths.some(path => !validSha(baseline.files[path]))) throw new Error('Origem de publicação inválida.');
+            const news = validateNews(readJSON('news-data.json'));
+            const originalEditorial = readJSON(`${directory}/news-editorial-data.json`);
+            const expected = serialize(buildEdition(news, originalEditorial));
+            const texts = new Map(paths.map(path => [path, fs.readFileSync(path, 'utf8')]));
+            if (texts.get('news-editorial-data.json') !== expected) throw new Error('A edição não preserva os textos próprios da origem.');
+            const shaFor = text => {const bytes = Buffer.from(text, 'utf8'); return createHash('sha1').update(Buffer.from(`blob ${bytes.length}\0`)).update(bytes).digest('hex');};
+            for (const text of texts.values()) if (!text || Buffer.byteLength(text, 'utf8') > 4000000) throw new Error('Arquivo de publicação excessivo.');
+            async function assertOriginalHead() {
+              try {
+                const {data} = await github.rest.git.getRef({...context.repo, ref:`heads/${branch}`});
+                if (!baseline.branchExists || data.object?.sha !== baseline.head) throw new Error('A edição remota mudou. Publicação cancelada sem sobrescrever.');
+              } catch (error) {
+                if (error.status === 404 && !baseline.branchExists) return;
+                throw error;
               }
-              sha = data.sha;
-            } catch (error) {
-              if (error.status !== 404) throw error;
             }
-            await github.rest.repos.createOrUpdateFileContents({...context.repo, branch, path, sha,
-              message:'Atualizar manchetes públicas da semana', content:Buffer.from(text, 'utf8').toString('base64')});
-            core.info(`${news.items.length} manchetes publicadas na branch de notícias.`);
+            await assertOriginalHead();
+            if (baseline.branchExists && paths.every(path => shaFor(texts.get(path)) === baseline.files[path])) {
+              core.info('Edição já publicada, sem novo commit.');
+              return;
+            }
+            const treeEntries = [];
+            for (const path of paths) {
+              const text = texts.get(path), expectedSha = shaFor(text);
+              const {data:blob} = await github.rest.git.createBlob({...context.repo, content:Buffer.from(text, 'utf8').toString('base64'), encoding:'base64'});
+              if (blob.sha !== expectedSha) throw new Error('Blob de publicação divergente.');
+              treeEntries.push({path, mode:'100644', type:'blob', sha:blob.sha});
+            }
+            // Only these two data paths change; all other paths retain H's tree.
+            const {data:tree} = await github.rest.git.createTree({...context.repo, base_tree:baseline.tree, tree:treeEntries});
+            if (!validSha(tree.sha)) throw new Error('Árvore de publicação inválida.');
+            const {data:commit} = await github.rest.git.createCommit({...context.repo, message:'Atualizar manchetes e leitura atribuída sem IA', tree:tree.sha, parents:[baseline.head]});
+            if (!validSha(commit.sha) || commit.tree?.sha !== tree.sha || commit.parents?.length !== 1 || commit.parents[0].sha !== baseline.head) throw new Error('Commit de publicação inválido.');
+            await assertOriginalHead();
+            if (baseline.branchExists) {
+              await github.rest.git.updateRef({...context.repo, ref:`heads/${branch}`, sha:commit.sha, force:false});
+            } else {
+              await github.rest.git.createRef({...context.repo, ref:`refs/heads/${branch}`, sha:commit.sha});
+            }
+            const {data:published} = await github.rest.git.getRef({...context.repo, ref:`heads/${branch}`});
+            if (published.object?.sha !== commit.sha) throw new Error('Confirmação da publicação divergente.');
+            core.info(`${news.items.length} manchetes e edição de leitura publicadas juntas. Sem IA.`);
