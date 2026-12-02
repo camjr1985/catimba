@@ -59,17 +59,29 @@ test('@domínio notícias, leitor, compartilhamento e artigo direto funcionam na
     await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', APEX);
     const assets = await publicAssets(page, base);
     await h.appState(page, base); // Derives the motor URI from the actual portal singleton.
-    // Visit counting starts even while the visual audience panel stays closed.
+    // Visit counting and three public cards start before the explanatory
+    // disclosure is opened. Every attempted request is intercepted and aborted.
     // Every attempted request is intercepted and aborted before real transport.
-    const audience = page.locator('#audience-disclosure');
-    await expect(audience).not.toHaveAttribute('open', '');
+    const audience = page.locator('.portal-audience'), explanation = page.locator('#audience-disclosure');
+    await expect(explanation).not.toHaveAttribute('open', '');
+    await expect(page.locator('#audience-room')).toHaveCount(1);
+    await expect(audience.locator('.audience-card')).toHaveCount(3);
+    for (const card of await audience.locator('.audience-card').all()) await expect(card).toBeVisible();
+    await expect(explanation.locator('.audience-card')).toHaveCount(0);
     await expect.poll(() => counterRows().length).toBeGreaterThan(counterStart);
     expect(increments(counterRows().slice(counterStart))).toHaveLength(1);
-    await audience.locator(':scope > summary').click(); await expect(audience).toHaveAttribute('open', '');
-    await expect(audience.locator('.audience-card')).toHaveCount(3);
     await expect(audience.locator('.audience-card--visits .audience-value')).toHaveText('Indisponível');
+    const requestsBeforeExplanation = counterRows().length;
+    await screenshot(page, info, label + '-audience-visible-390');
+    await explanation.locator(':scope > summary').click(); await expect(explanation).toHaveAttribute('open', '');
+    await expect(explanation).toContainText('não representa pessoas únicas');
+    await expect(explanation.getByRole('link', { name: 'Ver visitas e inscritos dos canais', exact: true })).toHaveAttribute('href', '#audience-room');
+    await expect(audience.locator('.audience-card')).toHaveCount(3);
     expect(increments(counterRows().slice(counterStart))).toHaveLength(1);
-    await audience.locator(':scope > summary').click();
+    await explanation.locator(':scope > summary').click();
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    expect(counterRows()).toHaveLength(requestsBeforeExplanation);
+    await expect(audience.locator('.audience-card')).toHaveCount(3);
     const routeURL = new URL(routingRef, base).href;
     await page.evaluate(async ({ routeURL, article }) => {
       const routes = await import(routeURL); globalThis.__metadataRoutes = routes; globalThis.__metadataRouteEvents = [];
@@ -111,7 +123,12 @@ test('@domínio notícias, leitor, compartilhamento e artigo direto funcionam na
     expect(wordmark.text).toBe('CATIMBA'); expect(wordmark.height).toBeLessThanOrEqual(wordmark.lineHeight + 1);
     expect(wordmark.left).toBeGreaterThanOrEqual(0); expect(wordmark.right).toBeLessThanOrEqual(page.viewportSize().width);
     const links = await page.locator('.primary-nav a, .site-footer a').evaluateAll(nodes => nodes.map(node => ({ href: node.href, raw: node.getAttribute('href') })));
-    for (const link of links) { expect(link.raw.startsWith('../../')).toBe(true); expect(new URL(link.href).origin).toBe(new URL(base).origin); expect(new URL(link.href).pathname).toBe(new URL(base).pathname); }
+    for (const link of links) {
+      if(link.href==='https://digitalagiletechnology.com/'){
+        expect(link.raw).toBe('https://digitalagiletechnology.com/');
+        const credit=page.locator('.site-credit a');await expect(credit).toHaveAttribute('target','_blank');await expect(credit).toHaveAttribute('rel',/noopener/);await expect(credit).toHaveAttribute('rel',/noreferrer/);
+      }else{expect(link.raw.startsWith('../../')).toBe(true);expect(new URL(link.href).origin).toBe(new URL(base).origin);expect(new URL(link.href).pathname).toBe(new URL(base).pathname);}
+    }
     await screenshot(page, info, label + '-article-390');
     await page.locator('.site-footer').getByRole('link', { name: 'Voltar às notícias', exact: true }).click();
     await expect(page.locator('.news-room .news-headline').first()).toHaveText(TITLE);
@@ -122,12 +139,17 @@ test('@domínio notícias, leitor, compartilhamento e artigo direto funcionam na
     expect(final.predictions).toEqual(before.predictions); expect(final.archives).toEqual(before.archives); expect(final.unrelated).toEqual(before.unrelated);
     const singletonURIs = Object.fromEntries(['app.js', 'news-routing.js'].map(name => [name, [...new Set(moduleRequests.filter(value => new URL(value).origin === new URL(base).origin && new URL(value).pathname.endsWith('/' + name)))]]));
     expect(singletonURIs['app.js']).toEqual([new URL(appRef, base).href]); expect(singletonURIs['news-routing.js']).toEqual([routeURL]);
-    observations.push({ label, origin: new URL(base).origin, canonical: APEX, shareURL: shared.href, directURL, assets, singletonURIs, privateDataUnchanged: true, closedPanelCountStarted: true, sessionIncrements: increments(counterRows().slice(counterStart)).length });
+    observations.push({ label, origin: new URL(base).origin, canonical: APEX, shareURL: shared.href, directURL, assets, singletonURIs, privateDataUnchanged: true, initialVisibleAudienceCards: 3, closedExplanationCountStarted: true, explanationDidNotRemountCounter: true, abortedCounterValue: 'Indisponível', sessionIncrements: increments(counterRows().slice(counterStart)).length });
   }
   const beforeBroadcast = counterRows().length;
   await page.goto(WWW_URL + '?secao=news&transmissao=1', { waitUntil: 'domcontentloaded' }); await h.appState(page, WWW_URL);
   const guards = await page.evaluate(async url => { const { isAudienceProduction } = await import(url); await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))); return { broadcast: isAudienceProduction(location), preview: isAudienceProduction(new URL('http://127.0.0.1:8765/')) }; }, new URL(audienceRef, WWW_URL).href);
-  expect(guards).toEqual({ broadcast: false, preview: false }); expect(counterRows()).toHaveLength(beforeBroadcast);
+  expect(guards).toEqual({ broadcast: false, preview: false });
+  // The visible audience mounts immediately. Broadcast may read the public
+  // counter, but must never increment it or switch its historical namespace.
+  const broadcastRequests=counterRows().slice(beforeBroadcast);
+  expect(increments(broadcastRequests)).toHaveLength(0);
+  for(const request of broadcastRequests)expect(new URL(request.url).searchParams.get('readOnly')).toBe('true');
   expect(assetErrors).toEqual([]);
   const counterRequests = transport.blocked.filter(row => new URL(row.url).hostname === 'counterapi.com'); expect(counterRequests.length).toBeGreaterThan(0);
   for (const request of counterRequests) expect(new URL(request.url).pathname).toBe('/api/camjr1985.github.io/view/catimba-visits-since-20261130');
