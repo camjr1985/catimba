@@ -126,7 +126,7 @@ function descendants(node){return [node,...node.children.filter(child=>typeof ch
  const expectedId=new URL(descendants(cards[0]).find(node=>node.tagName==='A')?.href).searchParams.get('noticia');
  transmit.listeners.click();assert.equal(requests.at(-1),expectedId);assert.equal(store.getNewsSnapshot().selectedId,expectedId);unsubscribe();
  console.log('OK illustrated headline/source, image failure fallback, broadcast selection and absence of a manual update button');
- const spotlight=descendants(cards[0]).find(node=>node.tagName==='BUTTON'&&node.textContent==='Destacar');spotlight.listeners.click();
+ const firstPin=descendants(root).find(node=>node.attributes?.['data-news-id']===viewSeed.items[3].url&&node.tagName==='ARTICLE');assert.ok(firstPin);const spotlight=descendants(firstPin).find(node=>node.tagName==='BUTTON'&&node.textContent==='Destacar');spotlight.listeners.click();
  assert.ok(storage.get('catimba:news-featured:v1'));
  let pins=descendants(root).filter(node=>node.className.split(' ').includes('news-card--featured'));assert.equal(pins.length,1);
  const second=descendants(root).filter(node=>node.className.split(' ').includes('news-card')&&!node.className.split(' ').includes('news-card--featured'))[1];
@@ -134,8 +134,8 @@ function descendants(node){return [node,...node.children.filter(child=>typeof ch
  pins=descendants(root).filter(node=>node.className.split(' ').includes('news-card--featured'));assert.equal(pins.length,2);assert.equal(JSON.parse(storage.get('catimba:news-featured:v2')).length,2);
  controller.selectClub(NEWS_CLUBS.find(club=>club.name==='Ceará').id);assert.match(root.textContent,/A fonte disponibilizou 0 notícias recentes nos últimos sete dias/);assert.equal(descendants(root).filter(node=>node.className.split(' ').includes('news-card')).length,0);
  assert.equal(controller.selectClub('flamengo'),true);
- let currentCards=descendants(root).filter(node=>node.className.split(' ').includes('news-card'));assert.equal(currentCards.length,3);
- assert.match(root.textContent,/Últimas do Flamengo/);assert.match(root.textContent,/Mostrando 3 notícias para acompanhar/);
+ let currentCards=descendants(root).filter(node=>node.className.split(' ').includes('news-card'));assert.equal(currentCards.length,4);
+ assert.match(root.textContent,/Últimas do Flamengo/);assert.match(root.textContent,/Mostrando 4 notícias para acompanhar/);
  const chosen=descendants(root).find(node=>node.attributes['aria-label']==='Notícias do Flamengo');assert.equal(chosen.attributes['aria-pressed'],'true');
  const chosenLogo=descendants(chosen).find(node=>node.attributes['data-club-logo']==='flamengo'),chosenImage=descendants(chosenLogo).find(node=>node.tagName==='IMG'),logoSources=getClubLogoSources('flamengo');
  assert.equal(chosenImage.src,logoSources[0]);assert.equal(chosenLogo.attributes['data-logo-state'],'loading');
@@ -146,8 +146,8 @@ function descendants(node){return [node,...node.children.filter(child=>typeof ch
  descendants(root).find(node=>node.tagName==='BUTTON'&&node.textContent==='Ver notícias').listeners.click();assert.deepEqual(doc.events.at(-1).detail,{section:'news'});
  doc.listeners['catimba:club-news']({detail:{clubId:'palmeiras'}});assert.match(root.textContent,/Últimas do Palmeiras/);assert.equal(storage.get('catimba:news-club:v1'),'palmeiras');
  assert.equal(controller.selectClub('not-a-club'),false);assert.match(root.textContent,/Últimas do Palmeiras/);
- currentCards=descendants(root).filter(node=>node.className.split(' ').includes('news-card'));assert.equal(currentCards.length,3);assert.equal(descendants(root).filter(node=>node.className.split(' ').includes('news-card--featured')).length,3);assert.match(root.textContent,/MANCHETE/);assert.equal(JSON.parse(storage.get('catimba:news-featured:v2')).length,2);
- console.log('OK paginated club picker, internal reading, table/news navigation, automatic three club stories and private highlights scoped without deleting saved picks');
+ currentCards=descendants(root).filter(node=>node.className.split(' ').includes('news-card'));assert.equal(currentCards.length,4);assert.equal(descendants(root).filter(node=>node.className.split(' ').includes('news-card--featured')).length,4);assert.match(root.textContent,/MANCHETE/);assert.equal(JSON.parse(storage.get('catimba:news-featured:v2')).length,2);
+ console.log('OK paginated club picker, internal reading, table/news navigation, automatic four club stories and private highlights scoped without deleting saved picks');
  for(const [key,value] of privateSnapshot)assert.equal(storage.get(key),value);
  assert.deepEqual([...storage.keys()].filter(key=>!privateSnapshot.some(([old])=>old===key)).sort(),['catimba:news-club:v1','catimba:news-featured:v1','catimba:news-featured:v2','catimba:news:v1']);
  const editedId=viewSeed.items[4].url;storage.set('catimba:news-editorial:v1',JSON.stringify({[editedId]:{title:'Chamada própria da resenha',text:'Comentário local conferido por Tiba.',author:'Tiba',updatedAt:new Date(NOW).toISOString()}}));doc.listeners['catimba:news-edited']({detail:{id:editedId}});
@@ -157,7 +157,7 @@ function descendants(node){return [node,...node.children.filter(child=>typeof ch
  controller.destroy();
  const linkedId=viewSeed.items[2].url;doc.defaultView={location:{href:`https://camjr1985.github.io/catimba/?secao=news&producao=1&clube=palmeiras&transmissao=1&cena=noticias&noticia=${encodeURIComponent(linkedId)}`,search:`?transmissao=1&cena=noticias&noticia=${encodeURIComponent(linkedId)}`}};
  const restored=mountNews(root);await restored.refresh();
- assert.match(root.textContent,/Últimas do Palmeiras/);assert.equal(descendants(root).filter(node=>node.className.split(' ').includes('news-card--featured')).length,3);
+ assert.match(root.textContent,/Últimas do Palmeiras/);assert.equal(descendants(root).filter(node=>node.className.split(' ').includes('news-card--featured')).length,4);
  assert.ok(!descendants(root).some(node=>node.tagName==='BUTTON'&&node.textContent==='Retirar destaque'));
  assert.ok(store.getNewsSnapshot().items.some(item=>item.id===linkedId));
  assert.equal(store.getNewsSnapshot().items.length,7); // 4 Palmeiras, 2 pinned Flamengo, 1 requested Flamengo.

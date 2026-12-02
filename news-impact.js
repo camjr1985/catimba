@@ -1,0 +1,69 @@
+// Deterministic editorial relevance, not search traffic or a claim of popularity.
+// No network, storage, generated prose or AI is used by this shared classifier.
+const DAY=86400000,WINDOW=7*DAY,SKEW=300000;
+const fold=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const plain=value=>fold(value).replace(/[’']/g,'').replace(/[^a-z0-9 -]+/g,' ').replace(/\s+/g,' ').trim();
+const has=(text,pattern)=>pattern.test(text);
+const clock=value=>Number.isFinite(Number(value))?Number(value):Date.now();
+export function newsSourceKey(item){try{const u=new URL(item?.url);if(u.protocol!=='https:'||u.username||u.password||u.port)return '';u.search='';u.hash='';return u.href;}catch{return '';}}
+function flags(item){
+ const title=plain(item?.title),brief=plain(item?.sourceBrief),politics=has(title,/\b(?:bolsonaro|bolsonarismo|lula|governo federal|presidente da republica|eleicoes presidenciais|campanha eleitoral)\b/);
+ const actor=subject(item,'market'),actorPosition=actor?brief.indexOf(actor):-1,rolePrefix=/^(?:novo |nova |o |a |ex-)?(?:diretor(?: executivo| de futebol)?|executivo(?: de futebol)?|dirigente|presidente|vice-presidente)\b/;
+ const offFieldRole=actorPosition>0&&actorPosition<120&&rolePrefix.test(brief)&&!has(brief.slice(0,actorPosition),/\b(?:disse|afirma|afirmou|relata|confirma|anuncia|avalia)\b/);
+ const corporate=offFieldRole||has(title,/\b(?:balancete|balanco financeiro|orcamento|superavit|faturamento|conselho deliberativo|estatuto|eleicao|patrocinador|reestruturacao|estruturar o futebol|estrutura do futebol|montagem da diretoria|recuperacao judicial|dividas?|manter investimento|investimento financeiro|projeto comunidade|fundacao)\b/)||has(title,/\bcargo\b/)&&!has(title,/\b(?:tecnico|treinador|comando)\b/);
+ const retrospective=has(title,/\b(?:ha (?:\d+|dez|vinte|trinta) anos|aniversario (?:da |de )?(?:morte|falecimento)|relembre|homenagens?|homenageia|homenageiam|lamenta|lamentam|reagem?|repercussao|repercute|repercutem|repercutiu|se despede de|se despedem de)\b/);
+ const background=has(title,/^(?:conheca|entenda|saiba)\b|\b(?:ainda suspenso|teve apelido inspirado|curiosidade|cartola|cartoleiro|fantasy|dicas de apostas)\b/);
+ const minor=has(title,/\b(?:feminino|feminina|femininas|femininos|sub-?\d{2}|categorias de base|futebol de base|futebol amador)\b/);
+ const denial=has(title,/\b(?:boato|boatos|fake news|noticia falsa|noticias falsas|desmente|desmentiu|nega|negou|descarta|descartou|desmentido)\b/);
+ const death=has(title,/\b(?:morre|morreu|falece|faleceu|morto|morta|obito|morte|falecimento)\b/)&&!denial&&!has(title,/\b(?:nao|nunca) (?:morreu|morre|faleceu|esta mort[oa])\b|\bmorre(?:u)? (?:na praia|de (?:amor|amores|rir|inveja))\b|\bgrupo da morte\b/);
+ const antidoping=has(title,/\b(?:antidoping|doping)\b/)&&has(title,/\b(?:positiv[oa]|flagrad[oa]|detectad[oa]|resultado analitico adverso|julgamento|notificad[oa])\b/)&&!denial&&!has(title,/\b(?:nao|nunca|sem)\b.{0,32}\b(?:doping|antidoping|positivo|flagrado)\b/);
+ const uncertain=has(title,/\b(?:pode|podera|poderia|possivel|possibilidade|especulacao|rumor|rumores|sondagem|sonda|interesse|interessa|mapeia|risco de|teme)\b/);
+ const sanction=has(title,/\b(?:punido|punida|punicao confirmada|perde pontos|suspensao aplicada|suspenso por|banido|condenado|transfer bans?)\b/)&&!denial&&(!uncertain||has(title,/\b(?:sofre|sofreu|recebe|recebeu)\b.{0,35}\b(?:punicao|transfer bans?)\b/))&&!has(title,/\b(?:nao|sem)\b.{0,24}\b(?:punicao|suspensao|perde pontos|transfer ban)\b/);
+ const injury=has(title,/\b(?:rompe (?:o |os )?(?:ligamento|tendao)|ruptura|fratura|lesao grave|fora da temporada|sera operado|passa por cirurgia)\b/)&&!denial&&!uncertain;
+ const decisive=has(title,/\b(?:(?:e|foi|se torna|se sagra|esta) (?:o |a )?(?:campea|campeao|rebaixado|rebaixada|eliminado|eliminada)|conquista (?:o )?titulo|garante (?:o )?titulo|rebaixamento confirmado|eliminacao confirmada)\b/)&&!denial&&!uncertain;
+ const qualification=has(title,/\b(?:garante vaga|se classifica|vai a final|avanca a final|finalista)\b/)&&!denial&&!uncertain;
+ const titleStakes=has(title,/\b(?:decide (?:o )?futuro|garantir (?:a )?permanencia|libertadores ou serie b|pode perder pontos|risco de rebaixamento)\b|\b(?:ultima rodada|rodada final)\b.{0,70}\b(?:rebaixamento|permanencia|vaga|libertadores|titulo)\b/)&&has(title,/\b(?:brasileirao|serie a|serie b|libertadores|rebaixamento|permanencia|pontos|rodada)\b/);
+ const suppliedStakes=has(title,/\b(?:milagre|cumprir tabela|ultima rodada|rodada final|reta final)\b/)&&has(brief,/\b(?:vaga direta|vaga na|classificacao|permanencia|rebaixamento|queda para serie b|tudo ou nada|define (?:o )?(?:proprio )?futuro|precisa vencer)\b/);
+ const stakes=(titleStakes||suppliedStakes)&&((item?.clubIds||[]).length>0||has(title,/\b(?:brasileirao|serie a|serie b|libertadores)\b/));
+ const market=has(title,/\b(?:contrata|contratacao|acerta|assina com|anuncia reforco|fecha com|renova|renovacao)\b/);
+ const result=has(title,/\b(?:vence|venceu|derrotou|derrota (?:o|a)|goleia|goleou|empata|empatou|artilheiros?|artilharias?|recorde de gols|estabelece recorde|ultima meta|top 10 mundial)\b/);
+ let kind='routine',importance=20;
+ if(death){kind='death';importance=100;}
+ else if(antidoping){kind='antidoping';importance=98;}
+ else if(sanction){kind='sanction';importance=90;}
+ else if(injury){kind='injury';importance=84;}
+ else if(decisive){kind='decisive';importance=82;}
+ else if(stakes){kind='stakes';importance=78;}
+ else if(qualification){kind='qualification';importance=65;}
+ else if(market){kind='market';importance=uncertain||denial?35:74;}
+ else if(result){kind='performance';importance=52;}
+ return{title,kind,importance,politics,corporate,retrospective,background,minor,denial};
+}
+export function getNewsImpact(item,{now=Date.now()}={}){
+ const at=clock(now),stamp=Date.parse(item?.publishedAt),current=Number.isFinite(stamp)&&stamp>=at-WINDOW&&stamp<=at+SKEW,info=flags(item);
+ const football=item?.topic==='futebol'||item?.topic==='palmeiras';
+ const ageHours=current?Math.max(0,(at-stamp)/3600000):Infinity;
+ const stalePreview=info.kind==='stakes'&&ageHours>48,corporateOnly=info.corporate&&info.importance<78,backgroundOnly=info.background&&info.kind!=='stakes',lowPriority=info.politics||corporateOnly||info.retrospective||backgroundOnly||stalePreview;
+ const score=current?info.importance+(football?12:0)+((item?.clubIds||[]).length?4:0)-Math.min(75,ageHours*.45)-(info.minor?27:0)-(info.politics?120:0)-(corporateOnly?40:0)-(info.retrospective?32:0)-(backgroundOnly?28:0)-(stalePreview?50:0):-Infinity;
+ return{score,importance:info.importance,kind:info.kind,current,lowPriority,minor:info.minor};
+}
+export function scoreNewsImpact(item,options){return getNewsImpact(item,options).score;}
+/** Retention is based on severity, while ordering also decays with age. */
+export function isImportantImpact(item,options){const info=getNewsImpact(item,options);return ['futebol','palmeiras'].includes(item?.topic)&&info.current&&info.importance>=80&&!info.lowPriority;}
+const namesToSkip=new Set('segundo ge imprensa internacional nacional brasil futebol brasileiro brasileira clube jogadores jogador atacante atleta idolo tecnico morre morreu morte morto falece falecido obito caso antidoping doping positivo palmeiras flamengo fluminense botafogo vasco gama sao paulo santos corinthians cruzeiro atletico gremio inter bahia vitoria remo coritiba chapecoense mirassol bragantino libertadores conmebol fifa uefa copa brasileirao boston city torcedores homenagens relembre recorde veja ex'.split(' '));
+function subject(item,kind){
+ const title=String(item?.title||''),noun=kind==='death'?'(?:morte|falecimento|óbito|obito)':'(?:doping|antidoping)';
+ const name='[A-ZÁÉÍÓÚÂÊÔÃÕÇ][\\p{L}’-]+(?:\\s+(?:(?:da|de|do|dos|das)\\s+)?[A-ZÁÉÍÓÚÂÊÔÃÕÇ][\\p{L}’-]+){0,3}';
+ const after=new RegExp('\\b'+noun+'\\s+d[eo]\\s+('+name+')','u').exec(title)?.[1]||(kind==='death'?new RegExp('(?:^|\\s)(?:Morre|Morreu|Falece|Faleceu)\\s+('+name+')','u').exec(title)?.[1]:'');
+ if(after&&!namesToSkip.has(plain(after)))return plain(after);
+ const names=(title.match(/\b[A-ZÁÉÍÓÚÂÊÔÃÕÇ][\p{L}’-]+/gu)||[]).map(plain).filter(name=>name&&!namesToSkip.has(name));
+ return names[0]||'';
+}
+/** Group follow-up coverage of one identified severe event, not all club news. */
+export function impactEventKey(item){
+ const info=flags(item),key=newsSourceKey(item)||String(item?.id||'');
+ if(['death','antidoping','sanction','injury'].includes(info.kind)){
+  const person=subject(item,info.kind);if(person)return info.kind+':'+person;
+ }
+ return 'article:'+key;
+}
