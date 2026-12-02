@@ -1,0 +1,26 @@
+/* Portal account entry. Load after the existing shared-picks component stylesheet. */
+.portal-header .portal-brand-row>.catimba-shared-account-slot{flex:0 1 auto;min-width:0;max-width:100%}
+.catimba-shared-account-slot,.catimba-shared-editor-slot{min-width:0;max-width:100%}
+.catimba-shared-account{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:4px 10px;min-width:0;max-width:100%;color:var(--catimba-text,#111);font:inherit}
+.catimba-shared-account__name{font-size:.8125rem;line-height:1.4;overflow-wrap:normal;word-break:normal}
+.catimba-shared-account__button{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;max-width:100%;margin:0;padding:8px 10px;border:1px solid var(--catimba-border,#aaa);border-radius:4px;background:var(--catimba-surface,#fff);color:var(--catimba-text,#111);font:600 .875rem/1.3 Arial,Helvetica,sans-serif;white-space:normal;overflow-wrap:break-word;cursor:pointer}
+.catimba-shared-account__button:hover{background:var(--catimba-surface-alt,#f0f0f0)}
+.catimba-shared-account__button:disabled{background:var(--catimba-surface-alt,#f0f0f0);color:var(--catimba-muted,#626262);cursor:default}
+.catimba-shared-account__button:focus-visible{outline:3px solid var(--catimba-focus,#806900);outline-offset:3px}
+.catimba-shared-account__status,.catimba-shared-account__loading{display:block;max-width:100%;color:var(--catimba-muted,#626262);font:.75rem/1.4 Arial,Helvetica,sans-serif;overflow-wrap:break-word}
+.catimba-shared-account__status{flex-basis:100%;text-align:right}
+.catimba-shared-editor{display:grid;gap:8px;min-width:0;max-width:100%;margin:12px 0;padding:12px 0;border-top:1px solid var(--catimba-divider,#ddd);color:var(--catimba-text,#111)}
+.catimba-shared-editor__title{margin:0;font:700 1rem/1.4 Arial,Helvetica,sans-serif}
+.catimba-shared-editor .shared-picks{padding:0;border:0;border-radius:0;background:transparent}
+.catimba-shared-editor .shared-picks__status{margin:4px 0;padding:4px 0;border:0;background:transparent;color:var(--catimba-muted,#626262);font-size:.8125rem;font-weight:400}
+.catimba-shared-editor .shared-picks__status[data-state="confirmed"]{color:var(--catimba-text,#111);font-weight:700;background:transparent}
+.catimba-shared-editor .shared-picks__metrics{gap:4px 16px;margin:8px 0}
+.catimba-shared-editor .shared-picks__metrics>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;padding:0;border:0;background:transparent}
+.catimba-shared-editor .shared-picks__metrics dd{margin:0;font-size:1rem}
+.catimba-shared-editor .shared-picks__scope{margin-top:4px;padding-top:4px}
+.catimba-shared-editor .shared-picks__progress{margin:8px 0}
+.catimba-shared-editor .shared-picks__progress progress{height:6px}
+.catimba-shared-editor .shared-picks__actions{margin-top:8px}
+.catimba-shared-account[hidden],.catimba-shared-editor[hidden],.catimba-shared-account [hidden],.catimba-shared-editor [hidden],.catimba-shared-account__loading[hidden]{display:none}
+@media(max-width:639px){.catimba-shared-account{gap:4px 8px}.catimba-shared-editor .shared-picks__actions>button{flex:1 1 150px}}
+@media(max-width:260px){.portal-header .portal-brand-row>.catimba-shared-account-slot{flex:1 1 100%}.catimba-shared-account{justify-content:flex-start}.catimba-shared-account__status{text-align:left}.catimba-shared-editor .shared-picks__metrics{grid-template-columns:minmax(0,1fr)}}

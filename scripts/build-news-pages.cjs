@@ -116,7 +116,7 @@ ${HTML_MARKER}
   <meta name="twitter:card" content="summary">
   <link rel="stylesheet" href="../../news-article.css?v=20261201-dominio-1">
   <link rel="stylesheet" href="../../site-credit.css?v=20261201-navegacao-1">
-  <link rel="stylesheet" href="../../site-theme.css?v=20261201-navegacao-1">
+  <link rel="stylesheet" href="../../site-theme.css?v=20261202-palpites-1">
   <link rel="icon" type="image/svg+xml" sizes="any" href="../../favicon.svg">
   <link rel="icon" type="image/x-icon" sizes="32x32" href="../../favicon.ico">
   <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">

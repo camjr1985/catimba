@@ -29,7 +29,7 @@ import { mountChronicles } from './chronicles.js?v=20261130-todas-series';
 import { REGIONS as BRAZIL_REGIONS,STATE_NAMES,STATE_REGIONS,resolveTeamRegion,resolveTeamUF,resolveTeamCity,knownFootballCities,loadOfficialTeamRegions } from './football-regions.js?v=20261130-regioes';
 import { getNewsClub,findNewsClub } from './news-clubs.js?v=20261201-dominio-1';
 import {getNewsRoute,navigateArea} from './news-routing.js?v=20261201-navegacao-1';
-import {renderPredictionComparison} from './prediction-comparison.js?v=20261201-navegacao-1';
+import {renderPredictionComparison} from './prediction-comparison.js?v=20261202-palpites-1';
 import {mountOfficialBorderos} from './borderos-panel.js?v=20261201-dominio-1';
 import {createStandingDetails,captureStandingDetails,restoreStandingDetails} from './standings-details.js?v=20261201-tabelas-1';
 
@@ -197,12 +197,149 @@ async function refreshLiveMatch(options={}) {
   finally{liveMatchView?.setLoading(false);}
 }
 const scoreControls=new WeakMap();
+/* Shared-picks hooks: isolated presentation policy; no SDK, save or state-v2 setter. */
+let publicSharedOnly=document.body?.getAttribute?.('data-picks-mode')==='shared';
+let sharedVisibleGamesFingerprint='';
+let sharedPolicy=null,sharedPolicyEpoch=0,sharedSelectionRevision=0,sharedSelectionFingerprint='',sharedDerivedFingerprint='',sharedModeWasActive=false,sharedAuthoringUnsupported=false;
+const sharedSelectionListeners=new Set(),sharedComposing=new Set(),sharedReadouts=new WeakMap(),sharedRowNotes=new WeakMap();
+const sharedPeople=Object.freeze([{id:'carlinhos',name:'Carlinhos'},{id:'tiba',name:'Tiba'}]);
+const cloneShared=value=>JSON.parse(JSON.stringify(value));
+function canonicalSharedFixtures(){
+  const seen=new Set();return fixtures.filter(game=>{
+    if(game.archived||typeof game.id!=='string'||game.id.length>200||game.id.startsWith('legacy:')||!game.id.startsWith(`${game.competition}:${game.season}:`)||seen.has(game.id))return false;
+    seen.add(game.id);return true;
+  }).map(game=>Object.fromEntries(['id','competition','season','round','home','away','stadium','kickoff','eventId','sourceUrl'].filter(key=>game[key]!==undefined).map(key=>[key,game[key]])));
+}
+function sharedSelection(){
+  const competition=$('competition').value,season=$('season').value,round=$('round').value;
+  const selected=canonicalSharedFixtures().filter(game=>game.competition===competition&&game.season===season&&game.round===round);
+  return {revision:sharedSelectionRevision,competition,season,round,matchIds:selected.map(game=>game.id),fixtures:selected};
+}
+function notifySharedSelection(){
+  const value=sharedSelection(),fingerprint=JSON.stringify([value.competition,value.season,value.round,value.matchIds,canonicalSharedFixtures().map(game=>[game.id,game.competition,game.season,game.round])]);
+  if(fingerprint===sharedSelectionFingerprint)return;
+  sharedSelectionFingerprint=fingerprint;sharedSelectionRevision++;
+  for(const listener of [...sharedSelectionListeners]){try{listener(sharedSelection());}catch{}}
+}
+function sharedEditToken(){return `${sharedPolicyEpoch}/${sharedSelectionRevision}/${sharedPolicy?.view.contextId||''}/${sharedPolicy?.view.status||'local'}/${sharedPolicy?.view.participantId||''}`;}
+function predictionParticipants(){return sharedPolicy||publicSharedOnly?sharedPeople:state.participants;}
+function confirmedPredictionSource(){return sharedPolicy?sharedPolicy.view.confirmedPredictions:publicSharedOnly?{}:state.predictions;}
+function publicAuthoringActive(){return Boolean(publicSharedOnly&&sharedPolicy?.view.status==='verified'&&sharedPolicy.view.canEdit&&sharedPeople.some(person=>person.id===sharedPolicy.view.participantId));}
+function hasPublicPrediction(game,participantId){return completePair(confirmedPredictionSource()[game.id]?.[participantId]);}
+function publicVisibleFixtures(all=currentFixtures()){return !publicSharedOnly?all:all.filter(game=>supportedSharedGame(game)&&(publicAuthoringActive()||sharedPeople.some(person=>hasPublicPrediction(game,person.id))));}
+function publicGamesFingerprint(){return JSON.stringify(publicVisibleFixtures().map(game=>game.id));}
+function publicConfirmedCount(participantId,{season='2026',round}={}){return canonicalSharedFixtures().filter(game=>game.competition==='brasileirao'&&String(game.season)===String(season)&&(!round||String(game.round)===String(round))&&hasPublicPrediction(game,participantId)).length;}
+function supportedSharedGame(game){return Boolean(game&&!game.archived&&game.competition==='brasileirao'&&game.season==='2026'&&/^brasileirao:2026:(?:cbf|espn):\d+$/.test(game.id)&&sharedPolicy?.fixtureIds.has(game.id));}
+function sharedCanEdit(participantId,matchId,token=sharedEditToken()){
+  const policy=sharedPolicy,game=fixtures.find(value=>value.id===matchId),selection=sharedSelection();
+  if(!policy||token!==sharedEditToken()||policy.view.status!=='verified'||!policy.view.canEdit||policy.view.participantId!==participantId||!supportedSharedGame(game)||!selection.matchIds.includes(matchId)||typeof policy.canEdit!=='function'||typeof policy.onDraft!=='function')return false;
+  try{const allowed=policy.canEdit({participantId,matchId,contextId:policy.view.contextId,selection})===true;return allowed&&sharedPolicy===policy&&token===sharedEditToken()&&policy.view.status==='verified'&&policy.view.canEdit&&policy.view.participantId===participantId;}catch{return false;}
+}
+function displayedPredictionPair(gameId,participantId){
+  if(!sharedPolicy)return publicSharedOnly?[null,null]:state.predictions[gameId]?.[participantId]||[null,null];
+  const view=sharedPolicy.view,own=view.status==='verified'&&view.participantId===participantId&&view.ownDrafts.has(gameId);
+  return own?view.ownDrafts.get(gameId):view.confirmedPredictions[gameId]?.[participantId]||[null,null];
+}
+function writePredictionScore(participantId,matchId,index,value,token){
+  if(token!==sharedEditToken()||![0,1].includes(index)||!validScore(value))return false;
+  const game=fixtures.find(item=>item.id===matchId);if(!game||!sharedSelection().matchIds.includes(matchId))return false;
+  if(sharedPolicy){
+    if(!sharedCanEdit(participantId,matchId,token))return false;
+    const policy=sharedPolicy,score=[...displayedPredictionPair(matchId,participantId)];score[index]=value;
+    let result;try{result=policy.onDraft({participantId,matchId,score,contextId:policy.view.contextId,selection:sharedSelection()});}catch{return false;}
+    if(result&&typeof result.then==='function'){void result.catch?.(()=>{});return false;}
+    return sharedPolicy===policy&&token===sharedEditToken()&&(result===true||result?.ok===true);
+  }
+  if(publicSharedOnly||!state.participants.some(person=>person.id===participantId))return false;
+  state.predictions[matchId]??={};state.predictions[matchId][participantId]??=[null,null];state.predictions[matchId][participantId][index]=value;return persist();
+}
+function bindGameScoreControl(input,game,participant){
+  const token=sharedEditToken();
+  const control=enhanceScoreInput(input,{onValue:value=>{
+    const local=!publicSharedOnly&&!sharedPolicy&&token===sharedEditToken();
+    if(!writePredictionScore(participant.id,game.id,Number(input.dataset.scoreIndex),value,token)&&!local){patchSharedPredictionInputs({forceInput:input});return;}
+    if(!sharedPolicy)titlePicksView?.setScore(participant.id,game.id,Number(input.dataset.scoreIndex),value);
+  },onCommit:()=>{patchSharedPredictionInputs();refreshScorePreviews();},onNext:()=>{if(!sharedPolicy||sharedCanEdit(participant.id,game.id,token))nextGameScore(input);}});
+  scoreControls.set(input,control);input.dataset.sharedEditToken=token;return control;
+}
+function sharedModeNotice(){
+  let notice=$('shared-picks-app-mode');
+  if(!notice){notice=element('p',undefined,'muted');notice.id='shared-picks-app-mode';notice.setAttribute('role','status');$('games').parentNode.insertBefore(notice,$('games'));}
+  notice.hidden=publicSharedOnly||!sharedPolicy;
+  if(sharedPolicy&&!publicSharedOnly)notice.textContent=sharedSelection().competition==='brasileirao'&&sharedSelection().season==='2026'?'Modo compartilhado: edite somente seus rascunhos. Tabelas e ranking usam apenas palpites confirmados da sala. Histórico, campeões, convidados, exportações e campinhos continuam locais.':'Compartilhamento disponível somente no Brasileirão 2026. Para editar outras competições, volte explicitamente ao modo local.';
+  const help=$('predictions-section')?.querySelector('.entry-help');
+  if(help){if(help.dataset.localText===undefined)help.dataset.localText=help.textContent;help.hidden=publicSharedOnly&&!publicAuthoringActive();help.textContent=publicSharedOnly?'Edite seus placares e use “Salvar meus palpites” para publicar.':sharedPolicy?'Digitar cria somente seu rascunho. Use “Salvar meus palpites” para pedir o envio da rodada.':help.dataset.localText;}
+  for(const id of ['save','title-picks','guest-form'])if($(id))$(id).hidden=Boolean(sharedPolicy)||publicSharedOnly;
+  if(publicSharedOnly){
+    for(const id of ['prediction-history-details','storage-audit','saved-history','history-recovery-status','history-warnings','export','import','check-storage','recording-mode','champion-section','final-preview','pitch','match-pitches'])if($(id))$(id).hidden=true;
+    $('status').textContent='';
+    const heading=$('games-title');if(heading)heading.textContent=publicAuthoringActive()?'Meus palpites':'Palpites publicados';
+    for(const button of document.querySelectorAll?.('[data-edit-prediction-round]')||[])button.hidden=!publicAuthoringActive();
+  }else if(sharedPolicy)$('status').textContent='O salvamento local é separado do envio dos palpites compartilhados.';
+  else if(sharedModeWasActive)$('status').textContent='Modo local: os dados deste navegador ficam separados da sala compartilhada.';
+  sharedModeWasActive=Boolean(sharedPolicy);
+  const history=$('saved-history-title');if(history){if(history.dataset.localText===undefined)history.dataset.localText=history.textContent;history.hidden=publicSharedOnly;history.textContent=sharedPolicy?'Histórico local deste navegador · não compartilhado':history.dataset.localText;}
+}
+function patchSharedPredictionInputs({resetControls=false,forceInput=null}={}){
+  for(const input of $('games').querySelectorAll('input')){
+    const game=fixtures.find(item=>item.id===input.dataset.matchId),participant=(sharedPolicy||publicSharedOnly?sharedPeople:state.participants).find(person=>person.id===input.dataset.participantId);if(!game||!participant){if(sharedPolicy||publicSharedOnly){scoreControls.get(input)?.cancel();sharedComposing.delete(input);input.value='';input.disabled=true;input.readOnly=true;input.hidden=true;input.closest('.score-row')?.remove();}continue;}
+    const index=Number(input.dataset.scoreIndex),pair=displayedPredictionPair(game.id,participant.id),editable=sharedPolicy?sharedCanEdit(participant.id,game.id):!publicSharedOnly&&state.participants.some(person=>person.id===participant.id);
+    let readout=sharedReadouts.get(input);
+    if(!readout){readout=element('output');input.parentNode.append(readout);sharedReadouts.set(input,readout);}
+    const ownDraft=sharedPolicy?.view.status==='verified'&&sharedPolicy.view.participantId===participant.id&&sharedPolicy.view.ownDrafts.has(game.id);
+    const row=input.closest('.score-row');
+    if(row){row.hidden=Boolean(sharedPolicy||publicSharedOnly)&&(!sharedPeople.some(person=>person.id===participant.id)||publicSharedOnly&&!publicAuthoringActive()&&!hasPublicPrediction(game,participant.id));const name=row.children[0];if(sharedPolicy||publicSharedOnly){name.textContent=participant.name;input.setAttribute('aria-label',`${participant.name}: ${index?game.away:game.home} (${game.round==='final'?'final':roundLabel(game)})`);}let note=sharedRowNotes.get(row);if(!note){note=element('small',undefined,'muted');note.style.display='block';name.append(note);sharedRowNotes.set(row,note);}if(note.parentNode!==name)name.append(note);note.hidden=!sharedPolicy;note.textContent=sharedPolicy?(!supportedSharedGame(game)?'Fora do catálogo compartilhado':ownDraft?'Meu rascunho · não enviado':sharedPolicy.view.participantId===participant.id&&editable?'Meu palpite · editar cria rascunho':hasPublicPrediction(game,participant.id)?'Confirmado na sala':'Sem palpite confirmado'):'';}
+    readout.textContent=pair[index]===null||pair[index]===undefined?'—':String(pair[index]);readout.setAttribute('aria-label',`${participant.name}: ${index?game.away:game.home} · ${ownDraft?'rascunho próprio, não confirmado':hasPublicPrediction(game,participant.id)?'placar confirmado da sala':'sem palpite publicado'}`);readout.title=ownDraft?'Rascunho próprio · não confirmado':hasPublicPrediction(game,participant.id)?'Somente leitura · confirmado na sala':'Sem palpite publicado';
+    input.disabled=Boolean(sharedPolicy||publicSharedOnly)&&!editable;input.readOnly=Boolean(sharedPolicy||publicSharedOnly)&&!editable;input.hidden=Boolean(sharedPolicy||publicSharedOnly)&&!editable;readout.hidden=!sharedPolicy&&!publicSharedOnly||editable;
+    const reset=resetControls||input.dataset.sharedEditToken!==sharedEditToken();
+    if(reset){scoreControls.get(input)?.cancel();input.value='';sharedComposing.delete(input);bindGameScoreControl(input,game,participant);}
+    if(!reset&&input!==forceInput&&editable&&(document.activeElement===input||sharedComposing.has(input)))continue;
+    const value=pair[index]??null;
+    if(!scoreControls.get(input)?.setValue(value)&&(!editable||input===forceInput||reset)){input.value=value===null?'':String(value);}
+  }
+  sharedModeNotice();
+}
+function normalizeSharedPolicyView(value={}){
+  if(!value||typeof value!=='object')value={};
+  const statuses=['signed-out','authorizing','checking','error','unassigned','verified'],contextId=typeof value.contextId==='string'?value.contextId:'',status=statuses.includes(value.status)?value.status:'error';
+  const verified=status==='verified'&&['carlinhos','tiba'].includes(value.participantId)&&Boolean(contextId);
+  const confirmed=Object.create(null),drafts=new Map();
+  if(value.hasServerSnapshot===true&&isRecord(value.confirmedPredictions))for(const [matchId,picks]of Object.entries(value.confirmedPredictions))if(sharedPolicy.fixtureIds.has(matchId)&&isRecord(picks)){
+    for(const id of ['carlinhos','tiba']){const score=picks[id];if(validPair(score)&&(completePair(score)||score.every(goal=>goal===null))){confirmed[matchId]??={};confirmed[matchId][id]=[...score];}}
+  }
+  if(verified&&Array.isArray(value.ownDrafts))for(const draft of value.ownDrafts)if(sharedPolicy.fixtureIds.has(draft?.matchId)&&validPair(draft.score))drafts.set(draft.matchId,[...draft.score]);
+  return {contextId,status:status==='verified'&&!verified?'checking':status,participantId:verified?value.participantId:'',canEdit:verified&&value.canEdit===true,hasServerSnapshot:value.hasServerSnapshot===true,confirmedPredictions:confirmed,ownDrafts:drafts};
+}
+function refreshSharedDerived({force=false,peopleChanged=false}={}){
+  const selected=sharedSelection(),fingerprint=JSON.stringify([Boolean(sharedPolicy),selected.competition,selected.season,selected.round,predictionParticipants(),confirmedPredictionSource()]);
+  renderSaveSummary();if(!force&&fingerprint===sharedDerivedFingerprint)return;
+  sharedDerivedFingerprint=fingerprint;renderRanking();renderBoardResults();if(peopleChanged)renderComparisonPeople();requestStandingsRender();
+}
+export function getSharedPicksHooks(){
+  return Object.freeze({
+    getSelection(){return cloneShared(sharedSelection());},
+    getBackupStatus(){return Object.freeze({sharedAuthoringUnsupported});},
+    getPublicModeStatus(){const selected=sharedSelection();return Object.freeze({publicSharedOnly,hasServerSnapshot:sharedPolicy?.view.hasServerSnapshot===true,status:sharedPolicy?.view.status||'checking',participantId:publicAuthoringActive()?sharedPolicy.view.participantId:'',round:selected.round,confirmedCounts:Object.freeze(Object.fromEntries(sharedPeople.map(person=>[person.id,publicConfirmedCount(person.id,{season:selected.season,round:selected.round})])))});},
+    getCanonicalFixtures({competition,season}={}){return cloneShared(canonicalSharedFixtures().filter(game=>(!competition||game.competition===competition)&&(!season||game.season===season)));},
+    subscribeSelection(listener){if(typeof listener!=='function')throw TypeError('Selection listener required');sharedSelectionListeners.add(listener);try{listener(cloneShared(sharedSelection()));}catch{}return ()=>sharedSelectionListeners.delete(listener);},
+    installSharedPolicy({fixtureIds=[],canEdit,onDraft,publicSharedOnly:strictPublic=false}={}){
+      if(!Array.isArray(fixtureIds)||fixtureIds.length>10000||new Set(fixtureIds).size!==fixtureIds.length||fixtureIds.some(id=>typeof id!=='string'||id.length>200||!/^brasileirao:2026:(?:cbf|espn):\d+$/.test(id)))throw TypeError('Canonical provisioned fixture IDs required');
+      if(strictPublic===true)publicSharedOnly=true;
+      sharedAuthoringUnsupported=true;
+      const lease=Object.freeze({epoch:++sharedPolicyEpoch});sharedPolicy={lease,fixtureIds:new Set(fixtureIds),canEdit,onDraft,view:{contextId:'',status:'checking',participantId:'',canEdit:false,hasServerSnapshot:false,confirmedPredictions:{},ownDrafts:new Map()}};if(publicSharedOnly)renderGames();else patchSharedPredictionInputs({resetControls:true});refreshSharedDerived({force:true,peopleChanged:true});return lease;
+    },
+    updateSharedPolicy(lease,value){if(!sharedPolicy||lease!==sharedPolicy.lease)return false;const before=sharedEditToken();sharedPolicy.view=normalizeSharedPolicyView(value);if(publicSharedOnly&&sharedVisibleGamesFingerprint!==publicGamesFingerprint())renderGames();else patchSharedPredictionInputs({resetControls:before!==sharedEditToken()});refreshSharedDerived();return true;},
+    removeSharedPolicy(lease){if(publicSharedOnly||!sharedPolicy||lease!==sharedPolicy.lease)return false;sharedPolicy=null;sharedPolicyEpoch++;renderGames();renderTitlePicks();refreshSharedDerived({force:true,peopleChanged:true});return true;}
+  });
+}
+document.addEventListener('compositionstart',event=>{if(event.target?.dataset?.matchId)sharedComposing.add(event.target);},true);
+document.addEventListener('compositionend',event=>{sharedComposing.delete(event.target);},true);
 let scorePreviewTimer;
 let standingsRenderPending=false;
 function requestStandingsRender() {
   if($('competition').value!=='brasileirao'||$('standings-season').value==='2025')return;
   if(!latestStandingsTables.length)return;
-  if(document.activeElement?.classList.contains('catimba-score-input')){standingsRenderPending=true;return;}
+  if(document.activeElement?.classList.contains('catimba-score-input')||sharedComposing.size){standingsRenderPending=true;return;}
   renderStandings(latestStandingsTables);
 }
 function refreshScorePreviews() {
@@ -210,7 +347,8 @@ function refreshScorePreviews() {
   scorePreviewTimer=setTimeout(()=>{
     // Keep editing steady while derived tables above the form are refreshed.
     // The new values are saved immediately; previews wait until focus leaves scores.
-    if(document.activeElement?.classList.contains('catimba-score-input'))return;
+    if(document.activeElement?.classList.contains('catimba-score-input')||sharedComposing.size)return;
+    patchSharedPredictionInputs();
     if(pendingLiveMatch)applyLiveMatch(pendingLiveMatch);
     if(officialViewsPending)applyOfficialViews();
     else{renderRanking();renderBoardResults();renderSavedHistory();}
@@ -218,7 +356,7 @@ function refreshScorePreviews() {
   },120);
 }
 function nextGameScore(input) {
-  const candidates=[...$('games').querySelectorAll('input')].filter(field=>field.dataset.participantId===input.dataset.participantId);
+  const candidates=[...$('games').querySelectorAll('input')].filter(field=>field.dataset.participantId===input.dataset.participantId&&!field.disabled&&!field.hidden);
   const next=candidates[candidates.indexOf(input)+1];
   if(next)next.focus();else input.blur();
 }
@@ -229,6 +367,7 @@ function syncLegacyFixture() {
 }
 syncLegacyFixture();
 function persist(message='Salvo automaticamente neste navegador.') {
+  if(publicSharedOnly)return false;
   const saved=predictionStorage.writeState(state);
   if(saved.ok){state=saved.state;$('status').textContent=message;renderSaveSummary();return true;}
   $('status').textContent=saved.reason==='conflict'?'Outra aba alterou este histórico. Seus campos continuam abertos; exporte-os antes de recarregar para conferir as versões.':'A gravação não foi confirmada. Seus campos continuam abertos; use Exportar histórico para guardar os valores.';
@@ -236,6 +375,8 @@ function persist(message='Salvo automaticamente neste navegador.') {
 }
 function renderSaveSummary(){
   const target=$('prediction-save-detail');if(!target)return;
+  if(sharedPolicy&&!publicSharedOnly){const selected=sharedSelection(),confirmed=confirmedPredictionSource();target.textContent=`Modo compartilhado · ${selected.matchIds.filter(id=>sharedPeople.some(person=>completePair(confirmed[id]?.[person.id]))).length} partidas desta rodada com palpite confirmado na sala. Rascunhos próprios não entram na tabela antes de confirmação.`;return;}
+  if(publicSharedOnly){const selected=sharedSelection();target.textContent=sharedPolicy?.view.hasServerSnapshot===true?sharedPeople.map(person=>person.name+': '+((count)=>count+' '+(count===1?'palpite publicado':'palpites publicados'))(publicConfirmedCount(person.id,{season:selected.season,round:selected.round}))+' nesta rodada').join(' · '):'Os palpites publicados ainda não estão disponíveis nesta consulta.';return;}
   const games=fixtures.filter(game=>game.competition==='brasileirao'&&game.season==='2026'&&['37','38'].includes(game.round));
   const counts=['carlinhos','tiba'].map(id=>`${id==='carlinhos'?'Carlinhos':'Tiba'}: ${games.filter(game=>completePair(state.predictions[game.id]?.[id])).length}/${games.length} palpites completos`);
   target.textContent=`Rodadas 37 e 38 · ${counts.join(' · ')}.${state.updatedAt?` Última gravação: ${dateLabel(state.updatedAt,'Europe/Lisbon')} (Lisboa).${lastReplicaSavedAt===state.updatedAt?' Cópia adicional confirmada neste navegador.':''}`:''}`;
@@ -245,7 +386,7 @@ async function restoreAdditionalPredictions(){
   const recovered=recoverMissing(state,loaded.sources);
   if(recovered.changed&&validateState(recovered.state)){
     const result=predictionStorage.writeState(recovered.state);
-    if(result.ok){state=result.state;$('history-recovery-status').textContent=`${recovered.recoveredCount} registros recuperados da cópia adicional deste navegador.`;syncLegacyFixture();if(!document.activeElement?.classList.contains('catimba-score-input')){renderGames();renderPitch();renderMatchPitches();renderTitlePicks();}else for(const input of $('games').querySelectorAll('input')){if(input===document.activeElement)continue;const value=state.predictions[input.dataset.matchId]?.[input.dataset.participantId]?.[Number(input.dataset.scoreIndex)]??null;scoreControls.get(input)?.setValue(value);titlePicksView?.setScore(input.dataset.participantId,input.dataset.matchId,Number(input.dataset.scoreIndex),value);}renderComparisonPeople();if(latestStandingsTables.length)requestStandingsRender();}
+    if(result.ok){state=result.state;$('history-recovery-status').textContent=`${recovered.recoveredCount} registros recuperados da cópia adicional deste navegador.`;syncLegacyFixture();if(!document.activeElement?.classList.contains('catimba-score-input')){renderGames();renderPitch();renderMatchPitches();renderTitlePicks();}else if(sharedPolicy)patchSharedPredictionInputs();else for(const input of $('games').querySelectorAll('input')){if(input===document.activeElement)continue;const value=state.predictions[input.dataset.matchId]?.[input.dataset.participantId]?.[Number(input.dataset.scoreIndex)]??null;scoreControls.get(input)?.setValue(value);titlePicksView?.setScore(input.dataset.participantId,input.dataset.matchId,Number(input.dataset.scoreIndex),value);}renderComparisonPeople();if(latestStandingsTables.length)requestStandingsRender();}
   }
   renderSavedHistory();renderSaveSummary();
 }
@@ -277,8 +418,11 @@ function renderRounds() {
   centralNavigation?.refresh();
 }
 function renderRanking() {
-  const {totals,countedMatches,pendingMatches,cachedMatches}=scorePredictions(state.participants,fixtures,state.predictions,officialResults);
-  $('ranking').replaceChildren(...totals.map(p=>{const item=element('div',p.name,'ranking-item');item.append(element('strong',`${p.points} pts`));return item;}));
+  const rankingFixtures=sharedPolicy?fixtures.filter(supportedSharedGame):fixtures;
+  const {totals,countedMatches,pendingMatches,cachedMatches}=scorePredictions(predictionParticipants(),rankingFixtures,confirmedPredictionSource(),officialResults);
+  const visibleTotals=publicSharedOnly?totals.filter(person=>publicConfirmedCount(person.id)>0):totals;
+  $('ranking').replaceChildren(...visibleTotals.map(p=>{const item=element('div',p.name,'ranking-item');item.append(element('strong',`${p.points} pts`));return item;}));
+  if(publicSharedOnly&&!visibleTotals.length){$('ranking').append(element('p','Ainda não há palpites publicados para pontuar.','empty'));$('ranking-status').textContent='';return;}
   $('ranking-status').textContent=`Pontuação automática: ${countedMatches} jogo${countedMatches===1?'':'s'} com placar de 90 minutos confirmado.${pendingMatches?` ${pendingMatches} partida${pendingMatches===1?' concluída aguarda':'s concluídas aguardam'} a confirmação dos 90 minutos na fonte.`:''}${cachedMatches?` ${cachedMatches} resultado${cachedMatches===1?' vem':'s vêm'} da última cópia guardada.`:''}`;
 }
 function scoreRow(game,participant) {
@@ -286,7 +430,7 @@ function scoreRow(game,participant) {
   const who=participant.name;
   label.append(element('span',who));
   const inputs=element('span',undefined,'score-inputs');
-  const pair=state.predictions[game.id]?.[participant.id];
+  const pair=displayedPredictionPair(game.id,participant.id);
   [game.home,game.away].forEach((team,i)=>{
     if(i) inputs.append(element('span','×'));
     const goalLabel=element('label',undefined,'score-team');goalLabel.append(element('span',team,'score-team-name'));
@@ -294,13 +438,7 @@ function scoreRow(game,participant) {
     input.dataset.matchId=game.id;input.dataset.participantId=participant.id;input.dataset.scoreIndex=String(i);
     input.setAttribute('aria-label',`${who}: ${team} (${game.round==='final'?'final':roundLabel(game)})`);
     goalLabel.append(input);inputs.append(goalLabel);
-    const control=enhanceScoreInput(input,{onValue:value=>{
-      state.predictions[game.id]??={};
-      const target=state.predictions[game.id][participant.id]??=[null,null];
-      target[i]=value;persist();
-      titlePicksView?.setScore(participant.id,game.id,i,value);
-    },onCommit:refreshScorePreviews,onNext:()=>nextGameScore(input)});
-    scoreControls.set(input,control);
+    bindGameScoreControl(input,game,participant);
   });
   label.append(inputs);return label;
 }
@@ -309,11 +447,14 @@ function retiredPrediction(game){return game.competition==='libertadores'&&game.
 function renderChampions() {
   $('champion-section').hidden=true;
   $('champion-picks').replaceChildren();
-  $('final-preview').hidden=false;
+  $('final-preview').hidden=publicSharedOnly;
 }
 function renderGames() {
+  notifySharedSelection();
   const all=currentFixtures(),query=normal($('search').value);
-  const games=all.filter(g=>normal(`${g.home} ${g.away}`).includes(query));
+  const visible=publicVisibleFixtures(all),games=visible.filter(g=>normal(`${g.home} ${g.away}`).includes(query));
+  sharedVisibleGamesFingerprint=publicGamesFingerprint();
+  if(publicSharedOnly)for(const input of $('games').querySelectorAll('input')){scoreControls.get(input)?.cancel();sharedComposing.delete(input);input.value='';input.disabled=true;input.readOnly=true;}
   $('games').replaceChildren();$('fixture-info').replaceChildren();
   if(all.length) {
     const dynamic=all.some(game=>!fixedFixtureIds.has(game.id));
@@ -321,7 +462,7 @@ function renderGames() {
     if(all[0].archived) $('fixture-info').textContent='Arquivo dos palpites da versão anterior. Este confronto provisório não pertence à tabela oficial da 37ª rodada e não entra na pontuação.';
     else { $('fixture-info').append(source,document.createTextNode(dynamic?' · Horários abaixo em Brasília e Lisboa.':' · Conferido em 27/11/2026. Horários abaixo em Brasília e Lisboa.')); }
   } else $('fixture-info').textContent=`${names[$('competition').value]} ${$('season').value}: os jogos ainda não foram cadastrados e conferidos no Catimba. O calendário será incluído após a conferência da fonte oficial.`;
-  $('count').textContent=all.length?`${games.length} de ${all.length} jogo${all.length===1?'':'s'} · ${new Set(all.flatMap(game=>[game.home,game.away])).size} times na seleção`:'Aguardando jogos conferidos';
+  $('count').textContent=publicSharedOnly&&!publicAuthoringActive()?`${games.length} ${games.length===1?'partida com palpite publicado':'partidas com palpites publicados'} nesta rodada`:all.length?`${games.length} de ${all.length} jogo${all.length===1?'':'s'} · ${new Set(all.flatMap(game=>[game.home,game.away])).size} times na seleção`:'Aguardando jogos conferidos';
   for(const game of games) {
     const article=element('article');article.dataset.matchId=game.id;article.append(element('h3',`${game.home} × ${game.away}`));
     const content=retiredPrediction(game)?element('details',undefined,'retired-final-details'):article;
@@ -329,19 +470,22 @@ function renderGames() {
     content.append(element('p',game.kickoff?`${dateLabel(game.kickoff,'America/Sao_Paulo')} (Brasília) · ${dateLabel(game.kickoff,'Europe/Lisbon')} (Lisboa) · ${game.stadium}`:game.stadium,'match-meta'));
     const actual=element('div',undefined,'official-result');actual.dataset.officialMatch=game.id;content.append(actual);
     if(retiredPrediction(game)){content.append(element('p','Os palpites já registrados continuam guardados neste navegador.','muted'));const openFinal=element('button','Ver campinhos e estatísticas da final');openFinal.type='button';openFinal.addEventListener('click',()=>navigateCentral('final'));content.append(openFinal);}
-    else state.participants.forEach(p=>content.append(scoreRow(game,p)));
-    const previous=state.results[game.id];
-    if(validPair(previous)&&previous.some(value=>value!==null))content.append(element('p',`Resultado informado anteriormente: ${previous[0]??'—'} × ${previous[1]??'—'}`,'previous-result'));
+    else predictionParticipants().forEach(p=>content.append(scoreRow(game,p)));
+    const previous=publicSharedOnly?undefined:state.results[game.id];
+    if(validPair(previous)&&previous.some(value=>value!==null))content.append(element('p',`${sharedPolicy?'Resultado local informado anteriormente':'Resultado informado anteriormente'}: ${previous[0]??'—'} × ${previous[1]??'—'}`,'previous-result'));
     $('games').append(article);
   }
-  if(!games.length) $('games').append(element('p',all.length?'Nenhum jogo encontrado. Tente outro nome de time.':'Assim que os confrontos forem conferidos, os campos para palpitar aparecerão aqui.','empty'));
+  if(!games.length) $('games').append(element('p',publicSharedOnly?query&&visible.length?'Nenhum palpite publicado corresponde à busca.':sharedPolicy?.view.hasServerSnapshot===true?'Ainda não há palpites publicados nesta rodada.':'Os palpites publicados ainda não estão disponíveis nesta consulta.':all.length?'Nenhum jogo encontrado. Tente outro nome de time.':'Assim que os confrontos forem conferidos, os campos para palpitar aparecerão aqui.','empty'));
   renderChampions();renderRanking();renderOfficialBlocks();
   renderSaveSummary();
+  patchSharedPredictionInputs();
   matchExplorer?.updateFixtures(currentFixtures());
 }
-function renderPitch() { mountPitch($('pitch'),{participants:state.participants,lineups:state.lineups,onSave:(id,lineup)=>{state.lineups[id]=lineup;return persist('Campinho salvo neste navegador.');}}); }
+function renderPitch() { if(publicSharedOnly){$('pitch').hidden=true;return;}mountPitch($('pitch'),{participants:state.participants,lineups:state.lineups,onSave:(id,lineup)=>{if(publicSharedOnly)return false;state.lineups[id]=lineup;return persist('Campinho salvo neste navegador.');}}); }
 function renderMatchPitches() {
+  if(publicSharedOnly){$('match-pitches').hidden=true;return;}
   mountMatchPitches($('match-pitches'),finalLineups,{competitionLabel:'FINAL · LIBERTADORES 2026',kickoffLabel:'CENTENÁRIO · 28/11 · 17H BR | 20H PT',participants:state.participants,edits:state.teamLineups,onSave:(id,team,lineup)=>{
+    if(publicSharedOnly)return false;
     const candidate={...state,teamLineups:{...state.teamLineups,[id]:{...state.teamLineups[id],[team]:lineup}}};
     if(!validateState(candidate))return false;
     state.teamLineups[id]??={};state.teamLineups[id][team]=lineup;return persist('Escalação da final salva neste navegador.');
@@ -358,7 +502,7 @@ function boardFinals() {
   return fixtures.filter(game=>game.round==='final'&&game.season===$('standings-season').value).map(game=>({
     id:game.id,title:names[game.competition],home:game.home,away:game.away,
     kickoffText:`${dateLabel(game.kickoff,'America/Sao_Paulo')} (Brasília) · ${dateLabel(game.kickoff,'Europe/Lisbon')} (Lisboa)`,
-    predictions:state.predictions[game.id]||{},predictionClosed:retiredPrediction(game),
+    predictions:confirmedPredictionSource()[game.id]||{},predictionClosed:retiredPrediction(game),
     officialText:finalResultText(officialResults[game.id]),
     winnerText:officialResults[game.id]?.winnerText||'',
     officialScore:automaticScore(officialResults[game.id])||[null,null],
@@ -375,6 +519,8 @@ function finalResultText(actual) {
   return actual.regulationStale?`${text} · confirmação dos 90 minutos na última cópia guardada`:text;
 }
 function renderTitlePicks() {
+  if(publicSharedOnly){$('title-picks').hidden=true;return;}
+  const editToken=sharedEditToken();
   const season=$('standings-season').value;
   const competitions=[
     {key:`brasileirao:${season}`,label:'Brasileirão',teams:season==='2026'?brazilTeams2026:[]},
@@ -384,29 +530,35 @@ function renderTitlePicks() {
   titlePicksView=mountTitlePicks($('title-picks'),{season,participants:state.participants,competitions,finals:boardFinals(),
     onCommit:refreshScorePreviews,
     onPick:(id,key,value)=>{
+      if(publicSharedOnly||sharedPolicy||editToken!==sharedEditToken())return false;
       if(key==='libertadores:2026'){state.champions[id]=value;renderChampions();}
       else{state.tournamentChampions[key]??={};state.tournamentChampions[key][id]=value;}
       return persist('Palpite de campeão salvo neste navegador.');
     },
     onScore:(id,matchId,index,value)=>{
+      if(publicSharedOnly||sharedPolicy||editToken!==sharedEditToken()||!state.participants.some(person=>person.id===id)||!fixtures.some(game=>game.id===matchId&&game.round==='final')||![0,1].includes(index)||!validScore(value))return false;
       state.predictions[matchId]??={};state.predictions[matchId][id]??=[null,null];state.predictions[matchId][id][index]=value;
       for(const input of $('games').querySelectorAll('input'))if(input.dataset.matchId===matchId&&input.dataset.participantId===id&&Number(input.dataset.scoreIndex)===index)scoreControls.get(input)?.setValue(value);
       refreshScorePreviews();return persist('Palpite de placar salvo neste navegador.');
     }
   });
+  if(sharedPolicy)$('title-picks').hidden=true;
 }
 function boardRoundFixtures() {
   const competition=$('competition').value;
   return fixtures.filter(game=>game.competition===competition&&game.season===$('standings-season').value&&game.round===(competition==='brasileirao'&&game.season==='2026'?$('board-round').value:$('round').value));
 }
 function renderComparisonPeople() {
+  const people=predictionParticipants();
   const selected=$('comparison-person').value;
-  $('comparison-person').replaceChildren(...state.participants.map(person=>{const option=element('option',person.name);option.value=person.id;return option;}));
-  $('comparison-person').value=state.participants.some(person=>person.id===selected)?selected:state.participants[0].id;
+  $('comparison-person').replaceChildren(...people.map(person=>{const option=element('option',person.name);option.value=person.id;return option;}));
+  $('comparison-person').value=people.some(person=>person.id===selected)?selected:people[0].id;
 }
 function renderSavedHistory() {
+  if(publicSharedOnly){$('saved-history').hidden=true;return;}
   const rows=buildHistoryRows(fixtures,state,historySources);
   mountSavedHistory($('saved-history'),{rows,participants:state.participants,officialResults,onOpen:id=>{
+    if(publicSharedOnly)return;
     const game=fixtures.find(item=>item.id===id);if(!game)return;
     $('competition').value=game.competition;$('season').value=game.season;
     $('search').value='';changeCurrentSelection({round:game.round});
@@ -436,7 +588,7 @@ function renderBoardResults() {
     const actual=officialResults[game.id];
     card.append(element('p',actual?.officialText||`${dateLabel(game.kickoff,'America/Sao_Paulo')} (Brasília) · aguardando consulta`));
     const score=automaticScore(actual);
-    for(const person of state.participants){const pick=state.predictions[game.id]?.[person.id];if(!completePair(pick))continue;const exact=score&&pick[0]===score[0]&&pick[1]===score[1];card.append(element('p',`${person.name}: ${pick[0]} × ${pick[1]}${score?(exact?' · acertou o placar':' · placar diferente do real'):''}`,'board-pick'));}
+    for(const person of predictionParticipants()){const pick=confirmedPredictionSource()[game.id]?.[person.id];if(!completePair(pick))continue;const exact=score&&pick[0]===score[0]&&pick[1]===score[1];card.append(element('p',`${person.name}: ${pick[0]} × ${pick[1]}${score?(exact?' · acertou o placar':' · placar diferente do real'):''}`,'board-pick'));}
     if(actual?.stale)card.append(element('p','Cópia guardada da última consulta.','muted'));
     if(actual?.sourceUrl){const link=element('a','Conferir resultado');link.href=actual.sourceUrl;link.target='_blank';link.rel='noopener noreferrer';card.append(link);}
     $('board-results').append(card);
@@ -457,7 +609,7 @@ async function refreshOfficialResults({force=false}={}) {
   applyOfficialViews();
 }
 function applyOfficialViews() {
-  if(document.activeElement?.classList.contains('catimba-score-input')){officialViewsPending=true;return;}
+  if(document.activeElement?.classList.contains('catimba-score-input')||sharedComposing.size){officialViewsPending=true;return;}
   officialViewsPending=false;
   matchExplorer?.updateResults(officialResults);
   renderOfficialBlocks();renderBoardResults();renderRanking();renderSavedHistory();titlePicksView?.updateOfficialResults(boardFinals());
@@ -465,6 +617,7 @@ function applyOfficialViews() {
   requestStandingsRender();
 }
 function setRecordingMode(enabled) {
+  if(publicSharedOnly)return false;
   document.body.classList.toggle('is-recording-mode',enabled);$('recording-mode').setAttribute('aria-pressed',String(enabled));
   $('recording-mode').textContent=enabled?'Sair da gravação':'Modo gravação';
   if(enabled)$('standings-board').scrollIntoView({block:'start',behavior:'instant'});
@@ -472,7 +625,7 @@ function setRecordingMode(enabled) {
 $('recording-mode').onclick=()=>setRecordingMode(!document.body.classList.contains('is-recording-mode'));
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&document.body.classList.contains('is-recording-mode'))setRecordingMode(false);});
 $('guest-form').onsubmit=event=>{
-  event.preventDefault();const name=$('guest-name').value.trim().replace(/\s+/g,' ');
+  event.preventDefault();if(publicSharedOnly||sharedPolicy)return false;const name=$('guest-name').value.trim().replace(/\s+/g,' ');
   if(!name||state.participants.some(p=>normal(p.name)===normal(name))) { $('guest-status').textContent='Digite um nome diferente dos participantes já cadastrados.';return; }
   if(state.participants.length>=100) {$('guest-status').textContent='Limite de 100 participantes atingido.';return;}
   state.participants.push({id:`guest-${crypto.randomUUID()}`,name});const saved=persist();$('guest-name').value='';$('guest-status').textContent=saved?`${name} entrou no Catimba. Já pode palpitar e montar seu campinho.`:`${name} foi adicionado, mas não foi possível salvar. Exporte uma cópia.`;renderGames();renderPitch();renderMatchPitches();renderTitlePicks();renderComparisonPeople();renderSavedHistory();if(latestStandingsTables.length)renderStandings(latestStandingsTables);
@@ -480,15 +633,18 @@ $('guest-form').onsubmit=event=>{
 $('search').oninput=renderGames;
 $('round').onchange=()=>{renderGames();renderBoardResults();centralNavigation?.refresh();refreshOfficialResults();};
 $('competition').onchange=$('season').onchange=()=>changeCurrentSelection();
-$('save').onclick=()=>persist('Palpites e campinhos salvos neste navegador.');
+$('save').onclick=()=>!publicSharedOnly&&!sharedPolicy&&persist('Palpites e campinhos salvos neste navegador.');
 $('export').onclick=()=>{
+  if(publicSharedOnly)return false;
   const url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));const anchor=element('a');anchor.href=url;anchor.download=`catimba-${new Date().toISOString().slice(0,10)}.json`;anchor.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('backup-status').textContent='Histórico exportado com palpites, campeões, convidados e campinhos.';
 };
 $('import').onchange=async()=>{
+  if(publicSharedOnly)return false;
   const file=$('import').files[0];if(!file)return;
   try {
     if(file.size>5_000_000)throw new Error('large');
-    let imported=JSON.parse(await file.text());
+    const serialized=await file.text();if(publicSharedOnly)return false;
+    let imported=JSON.parse(serialized);
     if(isRecord(imported)&&imported.version===undefined&&Object.keys(imported).length&&Object.entries(imported).every(([key,values])=>/^\d+-\d+$/.test(key)&&Array.isArray(values)&&values.length===6&&values.every(validScore)))imported=migrateLegacy(imported);
     if(!validateState(imported))throw new Error('format');
     imported.teamLineups??={};
@@ -516,10 +672,11 @@ function renderStandings(tables) {
   if(view==='confrontation'){
     syncPredictionShortcuts();$('comparison-person-label').hidden=true;$('comparison-status').hidden=true;$('zone-legend').replaceChildren();
     $('standings-title').textContent='Confronto de tabelas · Real × Carlinhos × Tiba';
-    renderPredictionComparison($('standings'),{tables,fixtures,predictions:state.predictions,officialResults,season});
-    $('zone-explanation').textContent='Simulações independentes das rodadas 37 e 38 do Brasileirão. Sem placares completos e dados válidos, a simulação mantém a referência real.';applyRegionalTableFilter();return;
+    renderPredictionComparison($('standings'),{tables,fixtures,predictions:confirmedPredictionSource(),officialResults,season,publicConfirmedOnly:publicSharedOnly,hasServerSnapshot:sharedPolicy?.view.hasServerSnapshot===true});
+    $('zone-explanation').textContent=publicSharedOnly?'Comparações das rodadas 37 e 38 com os palpites publicados. Sem palpite confirmado ou dados para projetar, a coluna permanece vazia.':'Simulações independentes das rodadas 37 e 38 do Brasileirão. Sem placares completos e dados válidos, a simulação mantém a referência real.';applyRegionalTableFilter();return;
   }
-  const participant=state.participants.find(person=>person.id===$('comparison-person').value)||state.participants[0];
+  const participant=predictionParticipants().find(person=>person.id===$('comparison-person').value)||predictionParticipants()[0];
+  if(publicSharedOnly&&view!=='real'&&(!sharedPolicy?.view.hasServerSnapshot||!publicConfirmedCount(participant.id,{season}))){$('comparison-person-label').hidden=true;$('comparison-status').hidden=true;$('zone-legend').replaceChildren();$('standings-title').textContent=`Palpites publicados de ${participant.name} · ${season}`;$('standings').append(element('p',sharedPolicy?.view.hasServerSnapshot?`${participant.name} ainda não publicou palpites nesta temporada.`:'Os palpites publicados ainda não estão disponíveis nesta consulta.','empty'));$('zone-explanation').textContent='A tabela real permanece disponível na área Tabelas.';return;}
   syncPredictionShortcuts();
   $('comparison-person-label').hidden=view==='real';
   $('comparison-status').hidden=view==='real';
@@ -550,12 +707,13 @@ function renderStandings(tables) {
       const classified=Object.entries(confirmed).filter(([,value])=>value.destinations.length);
       if(classified.length){const details=element('details',undefined,'qualified-list');details.append(element('summary',`Classificados com vagas já asseguradas · ${classified.length} times`));const table=element('table');const head=element('thead'),tr=element('tr');for(const text of ['Time','Competições confirmadas']){const th=element('th',text);th.scope='col';tr.append(th);}head.append(tr);table.append(head);const body=element('tbody');for(const [team,info] of classified){const row=element('tr');row.append(element('td',team),element('td',info.destinations.join(' · ')));body.append(row);}table.append(body);details.append(table);supplementary.push(details);}
     }
-    const projection=view==='real'?null:projectStandings(rows,{fixtures,predictions:state.predictions,participantId:participant.id,officialResults,season});
+    const projection=view==='real'?null:projectStandings(rows,{fixtures,predictions:confirmedPredictionSource(),participantId:participant.id,officialResults,season});
+    if(publicSharedOnly&&projection&&!projection.appliedCount){const published=publicConfirmedCount(participant.id,{season});$('standings').append(element('p',published?`${published} ${published===1?'palpite publicado':'palpites publicados'} de ${participant.name}; aguardando dados confirmados para calcular esta projeção.`:`${participant.name} ainda não publicou palpites nesta temporada.`,'empty'));continue;}
     if(projection&&!projection.appliedCount){
-      const completedPicks=fixtures.filter(game=>game.competition==='brasileirao'&&game.season===season&&['37','38'].includes(game.round)&&completePair(state.predictions[game.id]?.[participant.id])).length;
+      const completedPicks=fixtures.filter(game=>game.competition==='brasileirao'&&game.season===season&&['37','38'].includes(game.round)&&completePair(confirmedPredictionSource()[game.id]?.[participant.id])).length;
       const notice=element('div',undefined,'prediction-table-notice');
-      notice.append(element('strong',completedPicks?'Aguardando dados para aplicar os palpites.':`Nenhum placar completo de ${participant.name} foi encontrado para as rodadas 37 e 38 neste navegador.`),element('p','Enquanto nenhum palpite for aplicado, as posições e os pontos abaixo permanecem iguais aos da tabela real.'));
-      const link=element('a','Conferir os palpites guardados');link.href='#saved-history-title';notice.append(link);$('standings').append(notice);
+      notice.append(element('strong',completedPicks?'Aguardando dados para aplicar os palpites.':`Nenhum placar completo de ${participant.name} foi encontrado para as rodadas 37 e 38 ${sharedPolicy?'na sala compartilhada':'neste navegador'}.`),element('p','Enquanto nenhum palpite for aplicado, as posições e os pontos abaixo permanecem iguais aos da tabela real.'));
+      const link=element('a',sharedPolicy?'Conferir meus palpites compartilhados':'Conferir os palpites guardados');link.href=sharedPolicy?'#predictions-section':'#saved-history-title';notice.append(link);$('standings').append(notice);
     }
     const projectedRows=projection?.rows||rows;
     const realZones=projectZones(rows,zoneOptions),predictedZones=projectZones(projectedRows,zoneOptions);
@@ -650,6 +808,9 @@ $('standings-season').onchange=()=>{$('season').value=$('standings-season').valu
 $('board-round').onchange=()=>{renderBoardResults();refreshOfficialResults();};
 $('standings-view').onchange=()=>{if(latestStandingsTables.length)renderStandings(latestStandingsTables);else $('comparison-person-label').hidden=$('standings-view').value==='real';};
 $('comparison-person').onchange=()=>{if(latestStandingsTables.length)renderStandings(latestStandingsTables);};
+// The portal's static mode attribute selects a readonly startup, never an identity.
+// This placeholder is installed before the first games/standings render and before any SDK wait.
+if(publicSharedOnly)getSharedPicksHooks().installSharedPolicy({fixtureIds:canonicalSharedFixtures().filter(game=>game.competition==='brasileirao'&&game.season==='2026'&&/^brasileirao:2026:(?:cbf|espn):\d+$/.test(game.id)).map(game=>game.id),publicSharedOnly:true,canEdit:()=>false,onDraft:()=>false});
 configureCompetitions();
 const initialSectionParams=new URLSearchParams(location.search),initialLegacySection=!initialSectionParams.has('secao')?({'#predictions-section':'picks','#central-navigation':'tables','#pitch':'pitches','#players-section':'players'}[location.hash]):null;
 activateSiteSection(initialSectionParams.get('tv')==='1'?'tv':initialLegacySection||initialClubRoute.section,{scroll:false,refresh:false,preserveBroadcast:true,updateHistory:false});
@@ -752,6 +913,7 @@ export function activateSiteSection(section,{scroll=true,preserveStandings=false
   $('board-title').textContent=section==='picks'?'Confronto de palpites':'Tabelas e classificação';
   if(!preserveBroadcast&&updateHistory)navigateArea(section);
   if(scroll)(section==='news'?$('noticias'):section==='picks'?$('standings-board'):section==='tv'?$('live-tv-section'):$('clubs-section')).scrollIntoView({block:'start',behavior:'instant'});
+  notifySharedSelection();
 }
 document.addEventListener('click',event=>{if(event.target.closest?.('a[href="#saved-history-title"]')){$('prediction-history-details').open=true;activateSiteSection('picks',{preserveStandings:true,refresh:false,scroll:false});}});
 function syncPredictionShortcuts(){
