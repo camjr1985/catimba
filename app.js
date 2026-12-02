@@ -272,6 +272,15 @@ function sharedModeNotice(){
   for(const id of ['save','title-picks','guest-form'])if($(id))$(id).hidden=Boolean(sharedPolicy)||publicSharedOnly;
   if(publicSharedOnly){
     for(const id of ['prediction-history-details','storage-audit','saved-history','history-recovery-status','history-warnings','export','import','check-storage','recording-mode','champion-section','final-preview','pitch','match-pitches'])if($(id))$(id).hidden=true;
+    const storageInfo=$('prediction-storage-info');if(storageInfo)storageInfo.textContent='Os palpites confirmados ficam disponíveis no site. Para publicar os seus, entre com a conta Google autorizada e use “Salvar meus palpites”. Rascunhos ainda não enviados ficam neste navegador.';
+    const howTitle=$('how-title');if(howTitle)howTitle.textContent='Como acompanhar os palpites';
+    const howSteps=$('how-picks-steps');if(howSteps&&!howSteps.dataset.sharedCopy){howSteps.replaceChildren(...[
+      'Consulte os palpites publicados do Carlinhos e do Tiba nas rodadas 37 e 38 do Brasileirão 2026.',
+      'Compare a classificação real com as projeções calculadas a partir dos palpites publicados. Sem palpite confirmado, a coluna do participante permanece vazia.',
+      'Carlinhos e Tiba podem entrar com Google para editar somente a própria coluna. Zero é um placar válido.',
+      'Use “Salvar meus palpites” e aguarde a confirmação. O rascunho deste navegador só fica público depois do envio confirmado.'
+    ].map(text=>element('li',text)));howSteps.dataset.sharedCopy='true';}
+    const localHistoryActions=$('local-history-actions');if(localHistoryActions)localHistoryActions.hidden=true;
     $('status').textContent='';
     const heading=$('games-title');if(heading)heading.textContent=publicAuthoringActive()?'Meus palpites':'Palpites publicados';
     for(const button of document.querySelectorAll?.('[data-edit-prediction-round]')||[])button.hidden=!publicAuthoringActive();

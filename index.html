@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="catimba:version" content="20261202-google-popup-1">
+  <meta name="catimba:version" content="20261202-palpites-ajuda-1">
   <title>Catimba | Notícias, futebol e resenha de Carlinhos e Tiba</title>
   <meta name="description" content="Notícias do futebol com fonte, resumos e a resenha de Carlinhos e Tiba. Acompanhe seu clube, campeonatos, tabelas e palpites.">
   <link rel="canonical" href="https://catimbafutebol.com.br/">
@@ -166,7 +166,7 @@
         <p class="muted">Opções do Palmeiras: <a href="https://ge.globo.com/google/amp/futebol/times/palmeiras/noticia/2026/11/25/palmeiras-chega-a-montevideu-para-a-final-da-libertadores-veja-relacionados.ghtml" target="_blank" rel="noopener noreferrer">jogadores que viajaram</a> · <a href="https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/11/27/abel-vai-cortar-cinco-jogadores-do-palmeiras-da-final-e-paulinho-puxa-fila.ghtm" target="_blank" rel="noopener noreferrer">cortes previstos pela imprensa</a>. Paulinho e Baltasar Rodríguez aparecem como indisponíveis para a final.</p>
       </section>
       <div class="save-bar"><button id="save" type="button">Salvar palpites</button><span id="status" role="status" aria-live="polite">Seus palpites são salvos automaticamente.</span></div>
-      <p class="muted">Os palpites, convidados e campinhos ficam neste navegador. Exporte uma cópia para guardar ou levar a outro aparelho.</p>
+      <p class="muted" id="prediction-storage-info">Os palpites, convidados e campinhos ficam neste navegador. Exporte uma cópia para guardar ou levar a outro aparelho.</p>
     </section>
 
     <section data-site-sections="picks" id="chronicles-section" aria-labelledby="chronicles-heading" hidden><p class="board-kicker">A NOSSA RESENHA TAMBÉM VIRA TEXTO</p><h2 id="chronicles-heading">Crônicas da semana</h2><p>Crônica do Caminho e Crônica do Título. As datas e a periodicidade serão definidas por nós.</p><div id="chronicles-room" class="chronicles-room"></div></section>
@@ -179,7 +179,7 @@
 
     <section aria-labelledby="how-title" data-site-sections="picks" hidden>
       <h2 id="how-title">Como jogar no Catimba</h2>
-      <ol>
+      <ol id="how-picks-steps">
         <li>Escolha o campeonato, a temporada e a rodada. A 38ª rodada já abre com os dez jogos.</li>
         <li>Preencha os placares do Carlinhos, do Tiba e dos convidados. Zero é um placar válido; deixe em branco se ainda não decidiu.</li>
         <li>No painel acima, escolha “Comparar real × palpites” e o participante para confrontar posições, pontos e zonas. A simulação considera os palpites das rodadas 37 e 38 que tenham dados válidos na fonte.</li>
@@ -189,7 +189,7 @@
         <li>Os resultados são buscados automaticamente a cada minuto com a aba visível. Quando o placar dos 90 minutos for confirmado pela fonte, a pontuação será calculada sozinha. A classificação é consultada a cada três minutos.</li>
       </ol>
       <p class="muted">Na final, o placar vale pelos 90 minutos e acréscimos. A escolha do campeão considera também eventual prorrogação e pênaltis.</p>
-      <div class="backup-actions"><button type="button" id="export">Exportar histórico</button><label class="file-label" for="import">Restaurar histórico</label><input type="file" id="import" accept="application/json,.json"></div>
+      <div class="backup-actions" id="local-history-actions"><button type="button" id="export">Exportar histórico</button><label class="file-label" for="import">Restaurar histórico</label><input type="file" id="import" accept="application/json,.json"></div>
       <p id="backup-status" role="status"></p>
     </section>
     <section data-site-sections="picks" id="domain-migration" aria-label="Backup para mudança de domínio" hidden><div id="domain-migration-room"></div></section>
@@ -221,7 +221,7 @@
   </main>
   <footer class="portal-footer"><div><a class="footer-wordmark" href="?secao=news">CATIMBA<span aria-hidden="true">.</span></a><p>Futebol com informação.<br>Resenha com personalidade.</p></div><nav aria-label="Mais do Catimba"><a href="cronica-carlinhos.html">Crônica do Carlinhos</a><a href="cronica-tiba.html">Crônica do Tiba</a><a href="https://www.youtube.com/@resenhaesportesmais" target="_blank" rel="noopener noreferrer">Resenha Esporte Mais</a><a href="https://www.youtube.com/@tibacast" target="_blank" rel="noopener noreferrer">TibaCast</a></nav><details class="brand-audience-disclosure" id="audience-disclosure"><summary><span>Catimba em números</span><span class="brand-audience-hint">Visitas e canais</span></summary><p>Contagem pública por sessão de navegador; não representa pessoas únicas.</p><a href="#audience-room">Ver visitas e inscritos dos canais</a></details><p class="footer-signature">DO CARLINHOS E TIBA</p><p class="site-credit">Tecnologia e desenvolvimento © 2026 <a href="https://digitalagiletechnology.com/" target="_blank" rel="noopener noreferrer">Digital Agile Technology<span class="sr-only"> (abre em nova aba)</span></a></p></footer>
   <a href="#site-sections-menu" class="central-return">Áreas e menu</a>
-  <script type="module" src="portal.js?v=20261202-google-popup-1"></script>
+  <script type="module" src="portal.js?v=20261202-palpites-ajuda-1"></script>
   <script type="module" src="site-update.js?v=20261201-dominio-1"></script>
   <script type="module" src="news.js?v=20261201-navegacao-1"></script>
   <script type="module" src="assets/ui/brand.js?v=20261201-navegacao-1"></script>

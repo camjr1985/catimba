@@ -2,7 +2,7 @@ import {mountSiteNavigation} from './site-navigation.js?v=20261201-navegacao-1';
 import {isNewsRouteClosing,navigateArea,navigateNews,subscribeNewsRoute} from './news-routing.js?v=20261201-navegacao-1';
 import {COMPETITION_BY_ID} from './competition-config.js?v=20261130-todas-series';
 import {subscribeNewsBroadcastRequests,requestNewsBroadcast} from './news-store.js?v=20261130-noticias-tv';
-import {mountDomainMigrationAdapter} from './domain-migration-adapter.js?v=20261202-palpites-1';
+import {mountDomainMigrationAdapter} from './domain-migration-adapter.js?v=20261202-palpites-ajuda-1';
 
 const doc=document,view=doc.defaultView||window,allowed=new Set(['news','tables','picks','tv','players','pitches']);
 // Freeze relative assets/fetches at the project root even when history uses article paths.
@@ -15,7 +15,7 @@ function showArea(section){
   doc.body.dataset.siteSection=section;navigation.setActive(section);
 }
 async function ensureSports(){
-  if(!sportsPromise)sportsPromise=import('./app.js?v=20261202-palpites-1').then(module=>{
+  if(!sportsPromise)sportsPromise=import('./app.js?v=20261202-palpites-ajuda-1').then(module=>{
     sports=module;
     module.setSelectedClubContext(pendingClub);
     return module;
@@ -101,7 +101,7 @@ doc.querySelector('[data-portal-search]')?.addEventListener('click',()=>{
 const migrationRoom=doc.getElementById('domain-migration-room');
 const migrationPanel=migrationRoom?mountDomainMigrationAdapter(migrationRoom,{loadSports:ensureSports,document:doc,view}):null;
 if(migrationPanel&&!doc.querySelector('[data-domain-migration-link]')){
-  const link=doc.createElement('a');link.href='?secao=picks#domain-migration';link.textContent='Backup para novo domínio';link.setAttribute('data-domain-migration-link','');
+  const link=doc.createElement('a');link.href='?secao=picks#domain-migration';link.textContent=doc.body?.dataset?.picksMode==='shared'?'Dados deste navegador':'Backup para novo domínio';link.setAttribute('data-domain-migration-link','');
   doc.querySelector('.portal-footer nav')?.append(link);
 }
 async function openMigration(){

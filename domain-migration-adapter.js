@@ -58,7 +58,14 @@ export function mountDomainMigrationAdapter(container,{loadSports,document:provi
       },getCurrentState:()=>hooks.getCurrentState(),validateState:value=>hooks.validateState(value)});
   }
   const ui=mountUI(container,{createService,origin:view.location.href,document:doc});
-  sharedNotice=doc.createElement('p');sharedNotice.className='domain-migration__notice';sharedNotice.hidden=true;
+  const sharedPresentation=doc.body?.dataset?.picksMode==='shared';
+  if(sharedPresentation){
+    const content=ui.element.querySelector('.domain-migration__content'),summary=ui.element.querySelector('summary'),heading=content?.querySelector('h3'),paragraphs=Array.from(content?.children||[]).filter(node=>node.tagName==='P');
+    if(summary)summary.textContent='Dados deste navegador';if(heading)heading.textContent='Cópia dos dados locais';
+    if(paragraphs[0])paragraphs[0].textContent='O histórico local deste navegador é separado dos palpites publicados. Os novos rascunhos do modo compartilhado ainda não entram nesta cópia.';
+    if(paragraphs[1])paragraphs[1].textContent='Conclua edições abertas antes de preparar uma cópia local. O arquivo não será confirmado como backup completo dos palpites compartilhados.';
+  }
+  sharedNotice=doc.createElement('p');sharedNotice.className='domain-migration__notice';sharedNotice.hidden=!sharedPresentation;
   sharedNotice.dataset.sharedBackupGate='unchecked';sharedNotice.textContent=sharedCopy;
   (ui.element.querySelector('.domain-migration__content')||ui.element).append(sharedNotice);
   if(lastMotor)sharedBackupGate(lastMotor);
