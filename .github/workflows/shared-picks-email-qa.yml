@@ -1,0 +1,79 @@
+name: Catimba · autorização Google por e-mail no servidor
+on:
+  push:
+    branches: ['codex/shared-picks-email-qa-20261202']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: catimba-shared-email-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  emulator:
+    name: Rules Google e adapter · somente projeto demo
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+        working-directory: qa/shared-picks-development/firebase
+    env:
+      CI: 'true'
+      FIREBASE_CLI_DISABLE_UPDATE_CHECK: 'true'
+      SHARED_PICKS_DEMO_PROJECT: demo-catimba-shared-picks
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24.22.3'
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Confirmar runner, projeto demo e fonte
+        run: |
+          set -euo pipefail
+          node -e 'if(process.platform!=="linux"||process.env.GITHUB_ACTIONS!=="true"||process.env.RUNNER_OS!=="Linux"||process.versions.node!=="24.22.3"||process.env.SHARED_PICKS_DEMO_PROJECT!=="demo-catimba-shared-picks")throw Error("Only pinned isolated demo runner is authorized");console.log(JSON.stringify({source:process.env.GITHUB_SHA,runner:process.env.RUNNER_OS,node:process.version,project:process.env.SHARED_PICKS_DEMO_PROJECT}));'
+          git rev-parse HEAD > source-ref.txt
+          sha256sum firebase-adapter.js firestore.rules firestore-rules.emulator.test.cjs firebase-adapter-qa.cjs package.json ../core/shared-picks-core.js > source-sha256.txt
+          java -version
+      - name: Instalar dependências fixas apenas no runner
+        run: |
+          set -euo pipefail
+          npm install --ignore-scripts --no-audit --no-fund
+          npm install --prefix "$RUNNER_TEMP/catimba-email-firebase-cli" --ignore-scripts --no-audit --no-fund --save-exact firebase-tools@15.37.0
+          npm ls --depth=0 > installed-versions.txt
+          "$RUNNER_TEMP/catimba-email-firebase-cli/node_modules/.bin/firebase" --version >> installed-versions.txt
+      - name: Executar contratos do adapter e core
+        run: |
+          set -euo pipefail
+          node firebase-adapter-qa.cjs 2>&1 | tee adapter-results.log
+          node ../core/shared-picks-core-qa.cjs 2>&1 | tee core-results.log
+          node -e 'const fs=require("node:fs");if(!fs.readFileSync("adapter-results.log","utf8").includes("52/52 Firebase adapter cases passed (synthetic SDK).")||!fs.readFileSync("core-results.log","utf8").includes("Shared picks core: 42/42 synthetic Node scenarios passed."))throw Error("Expected 52 adapter and 42 core cases");'
+      - name: Exercitar as regras no Firestore descartável
+        run: |
+          set -euo pipefail
+          env -u FIREBASE_TOKEN -u GOOGLE_APPLICATION_CREDENTIALS "$RUNNER_TEMP/catimba-email-firebase-cli/node_modules/.bin/firebase" --non-interactive emulators:exec --project "$SHARED_PICKS_DEMO_PROJECT" --only firestore --config firebase.json "node --test --test-reporter=tap firestore-rules.emulator.test.cjs" 2>&1 | tee rules-results.log
+          node -e 'const s=require("node:fs").readFileSync("rules-results.log","utf8");for(const[k,v]of Object.entries({tests:40,pass:40,fail:0,cancelled:0,skipped:0,todo:0}))if(!new RegExp("^# "+k+" "+v+"$","m").test(s))throw Error("Expected 40 complete real Rules cases: "+k);'
+      - name: Conferir fontes intactas
+        if: always()
+        run: |
+          set -euo pipefail
+          sha256sum --check source-sha256.txt
+          git diff --exit-code -- . ../core
+      - name: Guardar evidências sem credenciais
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: shared-email-backend-${{ github.sha }}-${{ github.run_id }}
+          path: |
+            qa/shared-picks-development/firebase/source-ref.txt
+            qa/shared-picks-development/firebase/source-sha256.txt
+            qa/shared-picks-development/firebase/installed-versions.txt
+            qa/shared-picks-development/firebase/package-lock.json
+            qa/shared-picks-development/firebase/*results.log
+            qa/shared-picks-development/firebase/*debug.log
+          if-no-files-found: error
+          retention-days: 14

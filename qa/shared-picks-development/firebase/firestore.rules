@@ -11,10 +11,26 @@ service cloud.firestore {
       let room = get(/databases/$(database)/documents/rooms/$(roomId)).data;
       return room.published == true && room.enabled == true && room.schemaVersion == 1;
     }
-    function ownsParticipant(participantId) {
-      let member = get(/databases/$(database)/documents/privateMembers/$(request.auth.uid)).data;
+    // Firebase validates the token; no client-supplied identity field grants ownership.
+    function googleIdentity() {
       return request.auth != null
-        && member.active == true && member.participantId == participantId;
+        && request.auth.token.email is string
+        && request.auth.token.email.size() <= 254
+        && request.auth.token.email.matches('^[A-Za-z0-9][A-Za-z0-9._%+-]{0,63}@[A-Za-z0-9][A-Za-z0-9.-]*\\.[A-Za-z]{2,63}$')
+        && request.auth.token.email_verified == true
+        && request.auth.token.firebase.sign_in_provider == 'google.com'
+        && (!('tenant' in request.auth.token.firebase) || request.auth.token.firebase.tenant == '');
+    }
+    function emailMemberOwns(participantId, email) {
+      let member = get(/databases/$(database)/documents/privateGoogleMembers/$(email)).data;
+      return member.keys().hasAll(['participantId', 'active'])
+        && member.keys().hasOnly(['participantId', 'active'])
+        && member.active == true && knownParticipant(member.participantId)
+        && member.participantId == participantId;
+    }
+    function ownsParticipant(participantId) {
+      return googleIdentity()
+        && emailMemberOwns(participantId, request.auth.token.email.lower());
     }
     function validScore(home, away) {
       return (home == null && away == null)
@@ -72,12 +88,12 @@ service cloud.firestore {
         && receiptSlot(data, 2, roomId, mutationId) && receiptSlot(data, 3, roomId, mutationId);
     }
 
-    // Private ownership configuration is administrator-only. No owner UID is public.
+    // Private ownership configuration is administrator-only; no account email is public.
     match /privateConfiguration/{document=**} {
       allow read, write: if false;
     }
-    match /privateMembers/{uid} {
-      allow get: if request.auth != null && request.auth.uid == uid;
+    match /privateGoogleMembers/{email} {
+      allow get: if googleIdentity() && request.auth.token.email.lower() == email;
       allow list, create, update, delete: if false;
     }
     match /rooms/{roomId} {
@@ -88,7 +104,7 @@ service cloud.firestore {
         allow create, update, delete: if false;
       }
       match /mutationReceipts/{uid}/operations/{mutationId} {
-        allow get: if request.auth != null && request.auth.uid == uid;
+        allow get: if googleIdentity() && request.auth.uid == uid;
         allow list, update, delete: if false;
         allow create: if request.auth != null && request.auth.uid == uid
           && ownsParticipant(request.resource.data.participantId) && roomWritable(roomId)

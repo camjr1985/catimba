@@ -20,6 +20,47 @@ const sameScore=(a,b)=>a[0]===b[0]&&a[1]===b[1];
 const clone=value=>JSON.parse(JSON.stringify(value));
 const serverSnapshot=snapshot=>snapshot?.metadata?.fromCache===false&&snapshot.metadata.hasPendingWrites===false;
 const recordKey=row=>`${row.participantId}/${row.matchId}`;
+// Case normalization only: never collapse dots, plus aliases or different domains.
+const googleEmail=value=>typeof value==='string'&&value.length<=254&&/^[A-Za-z0-9][A-Za-z0-9._%+-]{0,63}@[A-Za-z0-9][A-Za-z0-9.-]*\.[A-Za-z]{2,63}$/.test(value)?value.toLowerCase():null;
+const firebaseUid=value=>typeof value==='string'&&/^[A-Za-z0-9_-]{1,128}$/.test(value)&&!['constructor','prototype','__proto__'].includes(value);
+function googleUser(user){
+  if(!user)throw failure('auth-required');
+  const email=googleEmail(user.email),providers=user.providerData;
+  if(!firebaseUid(user.uid)||!email||user.emailVerified!==true||(user.tenantId!=null&&user.tenantId!=='')
+    ||!Array.isArray(providers)||providers.filter(row=>row?.providerId==='google.com'&&googleEmail(row.email)===email).length!==1)throw failure('forbidden');
+  return {uid:user.uid,email,user,fingerprint:JSON.stringify([user.uid,email,user.emailVerified,user.tenantId??null,
+    providers.map(row=>[row?.providerId??null,row?.email??null])])};
+}
+function checkedClaims(result,context){
+  // Client-decoded claims are a preflight/barrier only. Firestore Rules independently
+  // authorize the signed token. Never inspect, export or retain result.token.
+  const claims=result?.claims;
+  if(!object(claims)||claims.sub!==context.uid||googleEmail(claims.email)!==context.email||claims.email_verified!==true
+    ||claims.firebase?.sign_in_provider!=='google.com'||(own(claims.firebase,'tenant')&&claims.firebase.tenant!==''))throw failure('forbidden');
+}
+function authFence(sdk,auth){
+  let generation=0,active=true,fault=null,resolveInitial,rejectInitial;
+  const initial=new Promise((resolve,reject)=>{resolveInitial=resolve;rejectInitial=reject;});
+  initial.catch(()=>{});
+  const stop=sdk.onIdTokenChanged(auth,()=>{if(active){++generation;resolveInitial();}},error=>{
+    if(active){++generation;fault=error||failure('auth-observer-failed');rejectInitial(fault);}
+  });
+  if(typeof stop!=='function')throw failure('invalid-unsubscribe');
+  function assertCurrent(context){
+    if(!active||fault||generation!==context.generation||auth.currentUser!==context.user)throw failure('session-changed');
+    let current;try{current=googleUser(auth.currentUser);}catch{throw failure('session-changed');}
+    if(current.fingerprint!==context.fingerprint)throw failure('session-changed');
+  }
+  async function capture(){
+    await initial;
+    if(fault)throw fault;
+    if(!auth.currentUser)return null;
+    const context={...googleUser(auth.currentUser),generation};
+    const result=await sdk.getIdTokenResult(context.user);
+    assertCurrent(context);checkedClaims(result,context);return context;
+  }
+  return {capture,assertCurrent,stop(){if(active){active=false;++generation;try{stop();}catch{}}}};
+}
 
 export class FirebaseSharedPicksError extends Error{
   constructor(code){super(code);this.name='FirebaseSharedPicksError';this.code=code;}
@@ -33,10 +74,14 @@ function timed(operation,timeoutMs){
 function optionsValid(sdk,methods,timeoutMs){
   if(!sdk||methods.some(name=>typeof sdk[name]!=='function')||!Number.isFinite(timeoutMs)||timeoutMs<1||timeoutMs>120_000)throw TypeError('Invalid Firebase adapter dependencies.');
 }
-function checkedBinding(snapshot,uid){
-  if(!snapshot.exists())throw failure('forbidden');
+function checkedBinding(snapshot,uid,{allowUnassigned=false}={}){
+  if(!snapshot.exists()){
+    if(allowUnassigned)return null;
+    throw failure('forbidden');
+  }
   const data=snapshot.data();
-  if(!exact(data,['participantId','active'])||data.active!==true||!participant(data.participantId))throw failure('forbidden');
+  if(!exact(data,['participantId','active'])||typeof data.active!=='boolean'||!participant(data.participantId))throw failure('forbidden');
+  if(!data.active){if(allowUnassigned)return null;throw failure('forbidden');}
   return {uid,participantId:data.participantId};
 }
 
@@ -46,12 +91,12 @@ function checkedBinding(snapshot,uid){
  * commit is one atomic transaction of <=4 own records, never silently chunked.
  */
 export function createFirebaseSharedPicksProvider({sdk,db,auth,fixtureIds,timeoutMs=15_000}={}){
-  optionsValid(sdk,['doc','collection','getDocFromServer','getDocsFromServer','onSnapshot','runTransaction','serverTimestamp','Timestamp'],timeoutMs);
+  optionsValid(sdk,['doc','collection','getDocFromServer','getDocsFromServer','onSnapshot','runTransaction','serverTimestamp','Timestamp','getIdTokenResult','onIdTokenChanged'],timeoutMs);
   if(!db||!auth||typeof auth.authStateReady!=='function'||!Array.isArray(fixtureIds)||!fixtureIds.length||fixtureIds.length>10_000
     ||Array.from(fixtureIds).some(id=>!fixtureId(id))||new Set(fixtureIds).size!==fixtureIds.length)throw TypeError('Invalid Firebase provider options.');
   const fixtures=new Set(fixtureIds),states=new Map();
   const roomRef=id=>sdk.doc(db,'rooms',id);
-  const memberRef=uid=>sdk.doc(db,'privateMembers',uid);
+  const memberRef=email=>sdk.doc(db,'privateGoogleMembers',email);
   const rowsRef=(id,person)=>sdk.collection(db,'rooms',id,'predictions',person,'matches');
   const rowRef=(id,person,match)=>sdk.doc(db,'rooms',id,'predictions',person,'matches',match);
   const receiptRef=(id,uid,operation)=>sdk.doc(db,'rooms',id,'mutationReceipts',uid,'operations',operation);
@@ -155,27 +200,34 @@ export function createFirebaseSharedPicksProvider({sdk,db,auth,fixtureIds,timeou
   async function commit(input){
     const request=checkedRequest(input),envelope={serverConfirmed:true,roomId:request.roomId,participantId:request.participantId,mutationId:request.mutationId};
     const denied=code=>({ok:false,...envelope,code});
+    let active=true,fence;
     return timed(async()=>{
       await auth.authStateReady();
-      const uid=auth.currentUser?.uid;
-      if(typeof uid!=='string'||!uid.length)throw failure('auth-required');
+      if(!active)throw failure('provider-timeout');
+      fence=authFence(sdk,auth);
+      try{
+      const context=await fence.capture();
+      if(!context)throw failure('auth-required');
+      const {uid,email}=context;
       let result;
       try{
         result=await sdk.runTransaction(db,async transaction=>{
+          fence.assertCurrent(context);
           const receipt=await transaction.get(receiptRef(request.roomId,uid,request.mutationId));
-          if(auth.currentUser?.uid!==uid)throw failure('session-changed');
+          const binding=await transaction.get(memberRef(email));
+          fence.assertCurrent(context);
+          // Revalidate ownership even for a lost-ACK replay; receipt namespaces stay UID.
+          let identity;try{identity=checkedBinding(binding,uid);}catch{return {code:'forbidden'};}
+          if(identity.participantId!==request.participantId)return {code:'forbidden'};
           if(receipt.exists()){
             const records=readReceipt(receipt,request);
             return records?{records}:{code:'invalid'};
           }
           // All reads occur before even one write, including a retry by Firestore.
           const room=await transaction.get(roomRef(request.roomId));
-          const binding=await transaction.get(memberRef(uid));
           const before=await Promise.all(request.patches.map(patch=>transaction.get(rowRef(request.roomId,request.participantId,patch.matchId))));
-          if(auth.currentUser?.uid!==uid)throw failure('session-changed');
+          fence.assertCurrent(context);
           try{checkRoom(room,{write:true});}catch(error){if(error.code==='closed')return {code:'closed'};throw error;}
-          let identity;try{identity=checkedBinding(binding,uid);}catch{return {code:'forbidden'};}
-          if(identity.participantId!==request.participantId)return {code:'forbidden'};
           const plans=request.patches.map((patch,index)=>{
             const existing=before[index].exists()?parseRecord(before[index],request.participantId):null;
             return {patch,existing};
@@ -194,22 +246,26 @@ export function createFirebaseSharedPicksProvider({sdk,db,auth,fixtureIds,timeou
         if(error?.code==='permission-denied'||error?.code==='firestore/permission-denied')return denied('forbidden');
         throw error;
       }
-      if(auth.currentUser?.uid!==uid)throw failure('session-changed');
-      if(result.code==='conflict')return {ok:false,...envelope,code:'conflict',snapshot:await load({roomId:request.roomId})};
+      fence.assertCurrent(context);
+      if(result.code==='conflict'){
+        const current=await load({roomId:request.roomId});fence.assertCurrent(context);
+        return {ok:false,...envelope,code:'conflict',snapshot:current};
+      }
       if(result.code)return denied(result.code);
       // runTransaction's fulfilled Promise is the server acknowledgement, not a local listener echo.
       return {ok:true,...envelope,records:result.records};
-    },timeoutMs);
+      }finally{fence.stop();}
+    },timeoutMs).finally(()=>{active=false;fence?.stop();});
   }
   return Object.freeze({load,subscribe,commit,maxPatches:FIREBASE_MAX_PATCHES});
 }
 
 /** Google session management never deletes/rewrites local predictions or assigns participants. */
 export function createFirebaseGoogleSession({sdk,auth,db,timeoutMs=15_000}={}){
-  optionsValid(sdk,['doc','getDocFromServer','setPersistence','onAuthStateChanged','signInWithPopup','GoogleAuthProvider','signOut'],timeoutMs);
+  optionsValid(sdk,['doc','getDocFromServer','setPersistence','onIdTokenChanged','getIdTokenResult','signInWithPopup','GoogleAuthProvider','signOut'],timeoutMs);
   if(!auth||!db||typeof auth.authStateReady!=='function'||!sdk.browserLocalPersistence)throw TypeError('Invalid Firebase session options.');
   let preparation=null,prepared=false;
-  function getSignInStatus(){return {status:prepared?'ready':preparation?'preparing':'unprepared',canSignIn:prepared};}
+  function getSignInStatus(){return {status:prepared?'ready':preparation?'preparing':'unprepared',canSignIn:prepared,connected:!!auth.currentUser};}
   function prepareSignIn(){
     if(prepared)return Promise.resolve();
     if(!preparation)preparation=timed(()=>sdk.setPersistence(auth,sdk.browserLocalPersistence),timeoutMs)
@@ -217,15 +273,20 @@ export function createFirebaseGoogleSession({sdk,auth,db,timeoutMs=15_000}={}){
     return preparation;
   }
   async function getIdentity(){
+    let active=true,fence;
     return timed(async()=>{
       await auth.authStateReady();
-      const uid=auth.currentUser?.uid;
-      if(!uid)return null;
-      const binding=await sdk.getDocFromServer(sdk.doc(db,'privateMembers',uid));
-      if(auth.currentUser?.uid!==uid)throw failure('session-changed');
-      if(!serverSnapshot(binding))throw failure('unconfirmed-identity');
-      return checkedBinding(binding,uid);
-    },timeoutMs);
+      if(!active)throw failure('provider-timeout');
+      fence=authFence(sdk,auth);
+      try{
+        const context=await fence.capture();
+        if(!context)return null;
+        const binding=await sdk.getDocFromServer(sdk.doc(db,'privateGoogleMembers',context.email));
+        fence.assertCurrent(context);
+        if(!serverSnapshot(binding))throw failure('unconfirmed-identity');
+        return checkedBinding(binding,context.uid,{allowUnassigned:true});
+      }finally{fence.stop();}
+    },timeoutMs).finally(()=>{active=false;fence?.stop();});
   }
   async function signIn(){
     if(!prepared)throw failure('auth-not-prepared');
@@ -240,7 +301,7 @@ export function createFirebaseGoogleSession({sdk,auth,db,timeoutMs=15_000}={}){
     if(typeof next!=='function'||typeof onError!=='function'||typeof onStatus!=='function')throw TypeError('Invalid auth observer.');
     let active=true,generation=0;
     const status=value=>{try{onStatus({status:value});}catch{/* UI status observer cannot prevent the account barrier. */}};
-    const unsubscribe=sdk.onAuthStateChanged(auth,async user=>{
+    const unsubscribe=sdk.onIdTokenChanged(auth,async user=>{
       const token=++generation;
       if(!active)return;
       const expectedUid=user?.uid||null;
@@ -249,7 +310,10 @@ export function createFirebaseGoogleSession({sdk,auth,db,timeoutMs=15_000}={}){
       if(!expectedUid){try{next(null);}catch{}return;}
       try{
         const identity=await getIdentity();
-        if(active&&token===generation&&identity?.uid===expectedUid&&auth.currentUser?.uid===expectedUid){status('ready');next(identity);}
+        if(active&&token===generation&&auth.currentUser?.uid===expectedUid){
+          if(identity===null){status('unassigned');next(null);}
+          else if(identity.uid===expectedUid){status('ready');next(identity);}
+        }
       }catch(error){if(active&&token===generation){status('error');onError(error);}}
     },error=>{if(active){++generation;status('error');onError(error);}});
     return ()=>{active=false;++generation;unsubscribe();};
