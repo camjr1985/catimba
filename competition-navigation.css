@@ -46,3 +46,17 @@ body[data-site-section="tables"] #main-content .central-navigation__selection{ma
 @media(max-width:700px){body[data-site-section="tables"] #main-content .competition-navigation__primary{grid-template-columns:repeat(2,minmax(0,1fr))}body[data-site-section="tables"] #main-content .competition-navigation__chip{grid-template-columns:24px minmax(0,1fr);gap:8px;padding:9px}body[data-site-section="tables"] #main-content .competition-navigation__chip .competition-navigation__icon{width:24px;height:24px}}
 @media(max-width:600px){body[data-site-section="tables"] #main-content .competition-navigation__results{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:260px){body[data-site-section="tables"] #main-content .competition-navigation__primary{grid-template-columns:minmax(0,1fr)}body[data-site-section="tables"] #main-content .competition-navigation__category{flex-basis:100%}body[data-site-section="tables"] #main-content .competition-navigation__catalog-body{padding-inline:8px}body[data-site-section="tables"] #main-content .competition-navigation__result{padding:9px 8px}body[data-site-section="tables"] #main-content .competition-navigation__search{padding-inline:8px}}
+
+/* Compact competition shortcuts leave the classification in the first mobile view. */
+@media(max-width:700px){
+  body[data-site-section="tables"] #main-content .competition-navigation{gap:8px;margin-bottom:8px}
+  body[data-site-section="tables"] #main-content .competition-navigation__primary{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  body[data-site-section="tables"] #main-content .competition-navigation__chip{grid-template-columns:18px minmax(0,1fr);gap:5px;min-height:52px;padding:6px;font-size:.8125rem;line-height:1.3}
+  body[data-site-section="tables"] #main-content .competition-navigation__chip .competition-navigation__icon{width:18px;height:18px}
+  body[data-site-section="tables"] #main-content .competition-navigation__chip .competition-navigation__table-action{display:none}
+}
+@media(max-width:359px){
+  body[data-site-section="tables"] #main-content .competition-navigation__primary{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body[data-site-section="tables"] #main-content .competition-navigation__chip{grid-template-columns:minmax(0,1fr);font-size:.8125rem;text-align:center}
+  body[data-site-section="tables"] #main-content .competition-navigation__chip .competition-navigation__icon{display:none}
+}

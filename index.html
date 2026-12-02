@@ -39,7 +39,7 @@
   <link rel="stylesheet" href="site-theme.css?v=20261202-palpites-1">
   <link rel="stylesheet" href="standings-ui.css?v=20261202-palpites-1">
   <link rel="stylesheet" href="club-finder.css?v=20261202-palpites-1">
-  <link rel="stylesheet" href="competition-navigation.css?v=20261202-palpites-1">
+  <link rel="stylesheet" href="competition-navigation.css?v=20261202-jogos-hoje-1">
   <link rel="stylesheet" href="audience-visible.css?v=20261202-palpites-1">
   <link rel="stylesheet" href="news-editorial.css?v=20261202-palpites-1">
   <link rel="stylesheet" href="portal-branding.css?v=20261202-palpites-1">
@@ -67,13 +67,13 @@
     <div id="central-navigation" data-site-sections="tables picks" hidden></div>
     <div id="shared-picks-panel" class="catimba-shared-editor-slot" data-site-sections="picks" hidden></div>
     <section data-site-sections="tables picks" id="standings-board" aria-labelledby="board-title" hidden>
-      <div class="board-heading"><div><p class="board-kicker">NA MESA DO CATIMBA</p><h2 id="board-title">Tabelas e classificação</h2></div><button type="button" class="table-matchday__opener screen-only" id="table-matchday-open" hidden>Jogos de hoje</button></div>
+      <div class="board-heading"><div><p class="board-kicker">NA MESA DO CATIMBA</p><h2 id="board-title">Tabelas e classificação</h2></div></div>
 
-      <h3 id="standings-title">Classificação do Brasileirão Série A</h3>
+      <div class="table-matchday__table-heading"><h3 id="standings-title">Classificação do Brasileirão Série A</h3><button type="button" class="table-matchday__opener screen-only" id="table-matchday-open" hidden>Jogos de hoje</button></div>
       <p id="standings-status" role="status">Consultando a classificação…</p>
       <p id="comparison-status" class="muted" role="status" hidden></p>
-      <div id="zone-legend" class="zone-legend"></div>
       <div id="standings" class="standings-region" role="region" aria-label="Classificação e detalhes dos clubes"></div>
+      <div id="zone-legend" class="zone-legend"></div>
       <p id="zone-explanation" class="muted"></p>
       <p id="standings-region-status" class="muted" role="status"></p>
       <p class="muted" id="standings-source"></p>
