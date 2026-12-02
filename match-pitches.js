@@ -23,11 +23,50 @@ function nameKey(name) {
   return String(name).normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().replace(/\s+/g, ' ').toLocaleLowerCase('pt-BR');
 }
 
+const clubClasses = new Map(Object.entries({
+  'athletico-pr': ['Athletico-PR', 'Athletico Paranaense', 'Atlético Paranaense'],
+  'atletico-mg': ['Atlético-MG', 'Atlético Mineiro', 'Clube Atlético Mineiro'],
+  bahia: ['Bahia', 'EC Bahia', 'Esporte Clube Bahia'],
+  botafogo: ['Botafogo', 'Botafogo FR', 'Botafogo de Futebol e Regatas'],
+  chapecoense: ['Chapecoense', 'AC Chapecoense', 'Associação Chapecoense de Futebol'],
+  corinthians: ['Corinthians', 'SC Corinthians Paulista', 'Sport Club Corinthians Paulista'],
+  coritiba: ['Coritiba', 'Coritiba FC'],
+  cruzeiro: ['Cruzeiro', 'Cruzeiro EC'],
+  flamengo: ['Flamengo', 'CR Flamengo', 'Clube de Regatas do Flamengo'],
+  fluminense: ['Fluminense', 'Fluminense FC'],
+  gremio: ['Grêmio', 'Grêmio FBPA', 'Grêmio Porto Alegrense'],
+  internacional: ['Internacional', 'SC Internacional', 'Sport Club Internacional'],
+  mirassol: ['Mirassol', 'Mirassol FC'],
+  palmeiras: ['Palmeiras', 'SE Palmeiras', 'Sociedade Esportiva Palmeiras'],
+  'red-bull-bragantino': ['Red Bull Bragantino', 'RB Bragantino', 'Bragantino'],
+  remo: ['Remo', 'Clube do Remo'],
+  santos: ['Santos', 'Santos FC'],
+  'sao-paulo': ['São Paulo', 'São Paulo FC'],
+  vasco: ['Vasco', 'Vasco da Gama', 'CR Vasco da Gama', 'Clube de Regatas Vasco da Gama'],
+  vitoria: ['Vitória', 'EC Vitória', 'Esporte Clube Vitória'],
+  estudiantes: ['Estudiantes', 'Estudiantes de La Plata', 'Club Estudiantes de La Plata']
+}).flatMap(([club, aliases]) => aliases.map(alias => [nameKey(alias).replace(/[^a-z0-9]/g, ''), club])));
+
 function clubClass(name) {
-  const value = nameKey(name);
-  if (value.includes('palmeiras')) return ' match-pitches__team--palmeiras';
-  if (value.includes('estudiantes')) return ' match-pitches__team--estudiantes';
-  return '';
+  const club = clubClasses.get(nameKey(name).replace(/[^a-z0-9]/g, ''));
+  return club ? ` match-pitches__team--${club}` : '';
+}
+
+// Badge metadata is visual only. It never enters a player or a saved layout.
+function clubLogoUrl(team) {
+  try {
+    if (typeof team?.logoUrl !== 'string' || !/^https:\/\/a\.espncdn\.com\//i.test(team.logoUrl) || team.logoUrl !== team.logoUrl.trim()) return null;
+    const url = new URL(team.logoUrl);
+    const id = /^\/i\/teamlogos\/soccer\/(?:500|500-dark)\/([1-9]\d{0,24})\.png$/.exec(url.pathname)?.[1];
+    if (url.protocol !== 'https:' || url.hostname !== 'a.espncdn.com' || url.username || url.password || url.port || url.search || url.hash || !id) return null;
+    if (team.espnId !== undefined && String(team.espnId) !== id) return null;
+    return url.href;
+  } catch { return null; }
+}
+
+function clubInitials(name) {
+  const words = String(name || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().match(/[A-Z0-9]+/g) || ['CL'];
+  return words.length === 1 ? words[0].slice(0, 3) : words.slice(0, 3).map(word => word[0]).join('');
 }
 
 function clonePlayers(players) {
@@ -659,7 +698,21 @@ export function mountMatchPitches(container, teams = [], options = {}) {
     const banner = create('div', 'match-pitches__banner');
     const teamHeader = (item, side) => {
       const header = create('div', `match-pitches__club-header match-pitches__club-header--${side}`);
-      header.append(create('strong', 'match-pitches__club-name', item?.team.name || 'Time a confirmar'));
+      const name = create('strong', 'match-pitches__club-name', item?.team.name || 'Time a confirmar');
+      const logoUrl = clubLogoUrl(item?.team);
+      if (logoUrl) {
+        const identity = create('div', 'match-pitches__club-identity');
+        const crest = create('span', 'match-pitches__club-crest');
+        crest.setAttribute('aria-hidden', 'true'); crest.setAttribute('data-logo-state', 'loading');
+        const fallback = create('span', 'match-pitches__club-crest-fallback', clubInitials(item.team.name));
+        fallback.setAttribute('aria-hidden', 'true');
+        const image = create('img', 'match-pitches__club-crest-image');
+        image.alt = ''; image.width = 48; image.height = 48; image.draggable = false; image.decoding = 'async';
+        listen(image, 'load', () => { fallback.hidden = true; image.hidden = false; crest.setAttribute('data-logo-state', 'loaded'); });
+        listen(image, 'error', () => { image.hidden = true; fallback.hidden = false; crest.setAttribute('data-logo-state', 'fallback'); crest.title = `Escudo indisponível · ${item.team.name}`; });
+        crest.append(fallback, image); identity.append(crest, name); header.append(identity);
+        image.src = logoUrl;
+      } else header.append(name);
       if (item) header.append(create('span', 'match-pitches__club-coach', `${item.lineup.formation} · Téc. ${item.team.coach || 'A confirmar'}`));
       return header;
     };

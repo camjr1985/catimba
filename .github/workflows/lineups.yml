@@ -8,6 +8,7 @@ on:
       - 'scripts/update-probable-lineups.cjs'
       - 'scripts/test-update-probable-lineups.cjs'
       - 'probable-lineups-data.json'
+      - 'club-catalog-data.json'
   schedule:
     - cron: '8,38 * * * *'
   workflow_dispatch:

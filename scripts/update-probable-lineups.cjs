@@ -3,12 +3,49 @@ const fs=require('node:fs');
 const MAX_BYTES=2_000_000;
 const aliases=[['Athletico-PR','Athletico','Atletico-PR'],['Atlético-MG','Atletico-MG'],['Bahia'],['Botafogo'],['Red Bull Bragantino','Bragantino','RB Bragantino'],['Chapecoense'],['Corinthians'],['Coritiba'],['Cruzeiro'],['Flamengo'],['Fluminense'],['Grêmio','Gremio'],['Internacional','Inter'],['Mirassol'],['Palmeiras'],['Remo'],['Santos'],['São Paulo','Sao Paulo'],['Vasco da Gama','Vasco'],['Vitória','Vitoria']];
 const key=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
-const teamName=s=>aliases.find(group=>group.some(name=>key(name)===key(s)))?.[0]||null;
 const plainObject=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const iso=x=>typeof x==='string'&&Number.isFinite(Date.parse(x));
 const validDate=s=>/^20\d{2}-\d{2}-\d{2}$/.test(s||'')&&new Date(s+'T12:00:00Z').toISOString().slice(0,10)===s;
 const brazilDate=(value=Date.now())=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(value));
 const safeText=(s,max=150)=>typeof s==='string'&&s.trim().length>0&&s.length<=max&&!/[<>\u0000-\u0008]/.test(s);
+function validateClubCatalog(data){
+  if(!plainObject(data)||data.version!==1||!iso(data.updatedAt)||!Array.isArray(data.clubs)||!data.clubs.length||data.clubs.length>2000||Buffer.byteLength(JSON.stringify(data))>MAX_BYTES)throw Error('Catálogo de clubes inválido.');
+  const ids=new Set(),espnIds=new Set();
+  for(const club of data.clubs){
+    if(!plainObject(club)||!safeText(club.id,80)||!key(club.id)||ids.has(club.id)||!safeText(club.name,150)||!key(club.name)||!Array.isArray(club.aliases)||club.aliases.length>40||!club.aliases.every(x=>safeText(x,150)&&key(x)))throw Error('Clube do catálogo inválido.');
+    ids.add(club.id);
+    if(club.espnId!==undefined&&club.espnId!==null){if(typeof club.espnId!=='string'||!/^\d{1,25}$/.test(club.espnId)||espnIds.has(club.espnId))throw Error('Identificador ESPN do catálogo inválido.');espnIds.add(club.espnId);}
+  }
+  return true;
+}
+function createClubRegistry(catalog){
+  validateClubCatalog(catalog);
+  // Keep the already published twenty names stable. Other homonyms do not
+  // acquire their reserved aliases; every additional alias must be unique.
+  const profiles=aliases.map(names=>({name:names[0],names:[...names],espnId:null,catalogId:null})),reserved=new Map();
+  for(const profile of profiles)for(const name of profile.names)reserved.set(key(name),profile);
+  for(const club of catalog.clubs){
+    const legacyName=aliases.find(names=>key(names[0])===key(club.name))?.[0];let profile=legacyName?profiles.find(p=>p.name===legacyName):null;
+    if(profile){if(profile.catalogId)throw Error('Clube canônico legado ambíguo.');profile.catalogId=club.id;profile.espnId=club.espnId==null?null:String(club.espnId);profile.names.push(club.name,...club.aliases);}
+    else {profile={name:club.name,names:[club.name,...club.aliases],espnId:club.espnId==null?null:String(club.espnId),catalogId:club.id,uf:typeof club.uf==='string'&&/^[A-Z]{2}$/.test(club.uf)?club.uf:null};profiles.push(profile);}
+  }
+  const canonicalOwners=new Map(),owners=new Map();
+  for(const profile of profiles){const k=key(profile.name);if(!canonicalOwners.has(k))canonicalOwners.set(k,new Set());canonicalOwners.get(k).add(profile);}
+  for(const profile of profiles)for(const name of profile.names){const k=key(name);if(reserved.has(k)&&reserved.get(k)!==profile)continue;if(!owners.has(k))owners.set(k,new Set());owners.get(k).add(profile);}
+  const eligible=new Set();
+  for(const profile of profiles){
+    if(canonicalOwners.get(key(profile.name)).size!==1)continue;
+    const unique=name=>owners.get(key(name))?.size===1&&owners.get(key(name)).has(profile);
+    if(!unique(profile.name)){const qualified=profile.names.find(name=>unique(name)&&profile.uf&&/[- (]([A-Z]{2})\)?$/i.exec(name)?.[1].toUpperCase()===profile.uf);if(!qualified)continue;profile.name=qualified;}
+    eligible.add(profile);
+  }
+  const lookup=new Map(),accepted=new Map();
+  for(const [k,candidates]of owners){if(candidates.size!==1)continue;const profile=[...candidates][0];if(!eligible.has(profile))continue;lookup.set(k,profile);if(!accepted.has(profile))accepted.set(profile,[]);accepted.get(profile).push(profile.names.find(name=>key(name)===k));}
+  return Object.freeze({teamName:s=>lookup.get(key(s))?.name||null,espnId:s=>lookup.get(key(s))?.espnId||null,aliasesFor:s=>[...(accepted.get(lookup.get(key(s)))||[])]});
+}
+function loadClubRegistry(){const path=require('node:path').resolve(__dirname,'..','club-catalog-data.json');if(fs.statSync(path).size>MAX_BYTES)throw Error('Catálogo excessivo.');return createClubRegistry(JSON.parse(fs.readFileSync(path,'utf8')));}
+const clubRegistry=loadClubRegistry();
+const teamName=s=>clubRegistry.teamName(s);
 function safeSource(s){try{const u=new URL(s);return u.protocol==='https:'&&u.hostname==='ge.globo.com'&&!u.port&&!u.username&&!u.password&&u.pathname.endsWith('.ghtml')&&!u.search&&!u.hash;}catch{return false;}}
 function validateSnapshot(data){
   if(!plainObject(data)||data.version!==1||!iso(data.updatedAt)||data.competition!=='brasileirao'||!/^20\d{2}$/.test(data.season)||!Array.isArray(data.matches)||data.matches.length>100)throw Error('Snapshot inválido.');
@@ -16,6 +53,7 @@ function validateSnapshot(data){
   for(const m of data.matches){
     const identity=JSON.stringify([m.matchDate,m.home,m.away]);
     if(!plainObject(m)||m.competition!=='brasileirao'||m.season!==data.season||!validDate(m.matchDate)||!iso(m.kickoff)||brazilDate(m.kickoff)!==m.matchDate||!/^\d{1,25}$/.test(m.eventId||'')||!safeText(m.round,60)||teamName(m.home)!==m.home||teamName(m.away)!==m.away||m.home===m.away||seen.has(identity)||!Array.isArray(m.teams)||m.teams.length!==2)throw Error('Confronto inválido.');
+    if((m.homeTeamId!==undefined||m.awayTeamId!==undefined)&&(typeof m.homeTeamId!=='string'||typeof m.awayTeamId!=='string'||!/^\d{1,25}$/.test(m.homeTeamId)||!/^\d{1,25}$/.test(m.awayTeamId)||m.homeTeamId===m.awayTeamId||(clubRegistry.espnId(m.home)&&clubRegistry.espnId(m.home)!==m.homeTeamId)||(clubRegistry.espnId(m.away)&&clubRegistry.espnId(m.away)!==m.awayTeamId)))throw Error('Identidade dos clubes inválida.');
     seen.add(identity);
     for(let i=0;i<2;i++){
       const t=m.teams[i];
@@ -98,26 +136,30 @@ function pageRecords(page){
   }
   return records;
 }
-function schedule(payload,date){
+function schedule(payload,date,warnings=[]){
   if(!validDate(date)||!payload?.leagues?.some(x=>x.slug==='bra.1')||!Array.isArray(payload.events)||payload.events.length>100)throw Error('Agenda inválida.');
   const result=[],seen=new Set();
   for(const e of payload.events){
     if(!/^\d{1,25}$/.test(e.id||'')||seen.has(e.id)||String(e.season?.year)!==date.slice(0,4)||!iso(e.date)||brazilDate(e.date)!==date)continue;
     const contests=e.competitions?.filter(x=>String(x.id)===String(e.id)&&x.competitors?.length===2);if(contests?.length!==1)continue;
     const c=contests[0],h=c.competitors.filter(x=>x.homeAway==='home'),a=c.competitors.filter(x=>x.homeAway==='away');if(h.length!==1||a.length!==1)continue;
-    const home=teamName(h[0].team?.displayName),away=teamName(a[0].team?.displayName);if(!home||!away||home===away||!/^\d+$/.test(String(h[0].team?.id))||!/^\d+$/.test(String(a[0].team?.id))||h[0].team.id===a[0].team.id)continue;
-    seen.add(e.id);result.push({competition:'brasileirao',season:date.slice(0,4),eventId:String(e.id),round:String(e.week?.number||''),matchDate:date,kickoff:new Date(e.date).toISOString(),home,away});
+    const homeTeamId=String(h[0].team?.id||''),awayTeamId=String(a[0].team?.id||'');if(!/^\d{1,25}$/.test(homeTeamId)||!/^\d{1,25}$/.test(awayTeamId)||homeTeamId===awayTeamId)continue;
+    const home=teamName(h[0].team?.displayName),away=teamName(a[0].team?.displayName);
+    if(!home||!away){warnings.push('Cobertura da agenda: confronto '+e.id+' tem clube desconhecido ou nome ambíguo no catálogo.');continue;}
+    if(home===away)continue;
+    if((clubRegistry.espnId(home)&&clubRegistry.espnId(home)!==homeTeamId)||(clubRegistry.espnId(away)&&clubRegistry.espnId(away)!==awayTeamId)){warnings.push('Cobertura da agenda: identificador ESPN divergente no confronto '+e.id+'.');continue;}
+    seen.add(e.id);result.push({competition:'brasileirao',season:date.slice(0,4),eventId:String(e.id),round:String(e.week?.number||''),matchDate:date,kickoff:new Date(e.date).toISOString(),home,away,homeTeamId,awayTeamId});
   }
   return result;
 }
 function hasMatchContext(page,m){
   if(brazilDate(page.published)!==m.matchDate&&brazilDate(page.published)!==new Date(Date.parse(m.matchDate+'T12:00:00Z')-86400000).toISOString().slice(0,10))return false;
-  const body=page.blocks.map(x=>x.text).join('\n'),day=m.matchDate.slice(8)+'/'+m.matchDate.slice(5,7);
-  const pairIn=s=>aliases.find(g=>g[0]===m.home).some(h=>aliases.find(g=>g[0]===m.away).some(a=>key(s).includes(key(h+' x '+a))));
+  const body=page.blocks.map(x=>x.text).join('\n'),day=m.matchDate.slice(8)+'/'+m.matchDate.slice(5,7),homeAliases=clubRegistry.aliasesFor(m.home),awayAliases=clubRegistry.aliasesFor(m.away);
+  const pairIn=s=>homeAliases.some(h=>awayAliases.some(a=>key(s).includes(key(h+' x '+a))));
   const pair=pairIn(body)||pairIn(page.title);
   if(!pair||!(/Brasileir|Campeonato Brasileiro|S[eé]rie A|Cartola/i.test(body+' '+page.title))||new Date(page.published).getUTCFullYear()!==Number(m.season))return false;
   if(pairIn(page.title)){
-    const intro=page.blocks.find(b=>aliases.find(g=>g[0]===m.home).some(n=>key(b.text).includes(key(n)))&&aliases.find(g=>g[0]===m.away).some(n=>key(b.text).includes(key(n))))?.text||page.blocks.slice(0,3).filter(b=>!/Time prov[aá]vel|T[eé]cnico\s*:/i.test(b.text)).map(b=>b.text).join(' ');
+    const intro=page.blocks.find(b=>homeAliases.some(n=>key(b.text).includes(key(n)))&&awayAliases.some(n=>key(b.text).includes(key(n))))?.text||page.blocks.slice(0,3).filter(b=>!/Time prov[aá]vel|T[eé]cnico\s*:/i.test(b.text)).map(b=>b.text).join(' ');
     const dates=[...intro.matchAll(/\b(\d{1,2})\/(\d{2})(?:\/(20\d{2}))?\b/g)].map(x=>x[1].padStart(2,'0')+'/'+x[2]);
     if(dates.length&&!dates.includes(day))return false;
     if(/amanh[ãa]/i.test(intro)&&brazilDate(page.published)===m.matchDate)return false;
@@ -134,7 +176,7 @@ function hasMatchContext(page,m){
     if(pairIn(block.text)){
       const folded=block.text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
       let pairAt=-1;
-      for(const h of aliases.find(g=>g[0]===m.home))for(const a of aliases.find(g=>g[0]===m.away)){
+      for(const h of homeAliases)for(const a of awayAliases){
         const wanted=(h+' x '+a).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
         const at=folded.indexOf(wanted);if(at>=0&&(pairAt<0||at<pairAt))pairAt=at;
       }
@@ -199,8 +241,8 @@ async function get(url,kind,fetchImpl=fetch){
 }
 async function collect(previous,{date=brazilDate(),news=null,fetchImpl=fetch,now=Date.now()}={}){
   validateSnapshot(previous);if(!validDate(date))throw Error('Data inválida.');const warnings=[];
-  let games;try{games=schedule(await get('https://site.api.espn.com/apis/site/v2/sports/soccer/bra.1/scoreboard?dates='+date.replaceAll('-','')+'&limit=100','json',fetchImpl),date);}catch(e){return {snapshot:previous,changes:0,verified:0,warnings:['Agenda indisponível: '+e.message]};}
-  if(!games.length)return {snapshot:previous,changes:0,verified:0,warnings:['Sem jogos identificados hoje; cópia anterior preservada com suas datas.']};
+  let games;try{games=schedule(await get('https://site.api.espn.com/apis/site/v2/sports/soccer/bra.1/scoreboard?dates='+date.replaceAll('-','')+'&limit=100','json',fetchImpl),date,warnings);}catch(e){return {snapshot:previous,changes:0,verified:0,warnings:['Agenda indisponível: '+e.message]};}
+  if(!games.length)return {snapshot:previous,changes:0,verified:0,warnings:warnings.length?warnings:['Sem jogos identificados hoje; cópia anterior preservada com suas datas.']};
   if(!news)try{news=await get('https://raw.githubusercontent.com/camjr1985/catimba/codex/news-feed/news-data.json','json',fetchImpl);}catch{warnings.push('Feed de notícias indisponível.');}
   const sources=candidateSources(previous,news,date),pages=[];let cursor=0;
   await Promise.all(Array.from({length:Math.min(4,sources.length)},async()=>{while(cursor<sources.length){const url=sources[cursor++];try{pages.push(article(await get(url,'html',fetchImpl),url,now));}catch(e){warnings.push(url+' · '+e.message);}}}));
@@ -216,5 +258,5 @@ async function main(args=process.argv.slice(2)){
   fs.writeFileSync(output,JSON.stringify(result.snapshot,null,2)+'\n');
   console.log(JSON.stringify({changes:result.changes,verified:result.verified,pagesRead:result.pagesRead||0,games:result.games||0,updatedAt:result.snapshot.updatedAt,warnings:result.warnings}));
 }
-module.exports={validateSnapshot,article,pageRecords,parseXI,schedule,hasMatchContext,mergeSnapshot,candidateSources,collect,brazilDate,teamName};
+module.exports={validateClubCatalog,createClubRegistry,validateSnapshot,article,pageRecords,parseXI,schedule,hasMatchContext,mergeSnapshot,candidateSources,collect,brazilDate,teamName};
 if(require.main===module)main().catch(e=>{console.error(e.message);process.exitCode=1;});

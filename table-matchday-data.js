@@ -28,6 +28,8 @@ export function validateProbableDataset(dataset) {
   if (!dataset || dataset.version !== 1 || !iso(dataset.updatedAt) || dataset.competition !== 'brasileirao' || !/^20\d{2}$/.test(String(dataset.season)) || !Array.isArray(dataset.matches) || dataset.matches.length > 100) throw Error('invalid-probables');
   const ids = new Set(), pairs = new Set();
   for (const match of dataset.matches) {
+    const hasHomeId = Object.hasOwn(match,'homeTeamId'), hasAwayId = Object.hasOwn(match,'awayTeamId');
+    if (hasHomeId !== hasAwayId || (hasHomeId && (!/^\d{1,25}$/.test(String(match.homeTeamId)) || !/^\d{1,25}$/.test(String(match.awayTeamId)) || String(match.homeTeamId) === String(match.awayTeamId)))) throw Error('invalid-probables');
     const pair = JSON.stringify([match.matchDate,teamKey(match.home),teamKey(match.away)]);
     if (match.competition !== dataset.competition || String(match.season) !== String(dataset.season) || !/^\d{1,25}$/.test(String(match.eventId)) || ids.has(String(match.eventId)) || pairs.has(pair) || !validDate(match.matchDate) || !iso(match.kickoff) || brazilDate(match.kickoff) !== match.matchDate || !clean(match.home) || !clean(match.away) || teamKey(match.home) === teamKey(match.away) || !Array.isArray(match.teams) || match.teams.length !== 2 || !match.teams.every(validTeam) || teamKey(match.teams[0].name) !== teamKey(match.home) || teamKey(match.teams[1].name) !== teamKey(match.away)) throw Error('invalid-probables');
     ids.add(String(match.eventId)); pairs.add(pair);
@@ -36,7 +38,9 @@ export function validateProbableDataset(dataset) {
 }
 export function joinProbableMatch(dataset, fixture, date = brazilDate(fixture?.kickoff)) {
   if (!dataset || dataset.competition !== fixture?.competition || String(dataset.season) !== String(fixture.season) || brazilDate(fixture.kickoff) !== date) return null;
-  const matches = dataset.matches.filter(match => String(match.eventId) === String(fixture.eventId) && match.competition === fixture.competition && String(match.season) === String(fixture.season) && match.matchDate === date && Date.parse(match.kickoff) === Date.parse(fixture.kickoff) && teamKey(match.home) === teamKey(fixture.home) && teamKey(match.away) === teamKey(fixture.away));
+  const matches = dataset.matches.filter(match => String(match.eventId) === String(fixture.eventId) && match.competition === fixture.competition && String(match.season) === String(fixture.season) && match.matchDate === date && Date.parse(match.kickoff) === Date.parse(fixture.kickoff) && (Object.hasOwn(match,'homeTeamId') || Object.hasOwn(match,'awayTeamId')
+    ? /^\d{1,25}$/.test(String(match.homeTeamId)) && /^\d{1,25}$/.test(String(match.awayTeamId)) && String(match.homeTeamId) !== String(match.awayTeamId) && String(match.homeTeamId) === String(fixture.homeTeam?.id) && String(match.awayTeamId) === String(fixture.awayTeam?.id)
+    : teamKey(match.home) === teamKey(fixture.home) && teamKey(match.away) === teamKey(fixture.away)));
   return matches.length === 1 ? matches[0] : null;
 }
 function confirmedSide(summary, fixture, side) {

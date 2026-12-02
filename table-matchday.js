@@ -1,7 +1,7 @@
 import { fetchTVSchedule, tvBrazilDate } from './live-tv-data.js?v=20261130-todas-series';
 import { fetchLiveMatch } from './live-match-data.js?v=20261202-jogos-hoje-1';
-import { mountMatchPitches } from './match-pitches.js?v=20261202-jogos-hoje-1';
-import { loadProbableLineups, selectMatchLineups, matchTimes, readLayout, saveLayout, brazilDate } from './table-matchday-data.js?v=20261202-jogos-hoje-1';
+import { mountMatchPitches } from './match-pitches.js?v=20261202-identidade-campinhos-1';
+import { loadProbableLineups, selectMatchLineups, matchTimes, readLayout, saveLayout, brazilDate } from './table-matchday-data.js?v=20261202-identidade-campinhos-1';
 
 const make = (tag, cls, text) => { const node = document.createElement(tag); if (cls) node.className = cls; if (text !== undefined) node.textContent = text; return node; };
 const safeLogo = value => { try { const url = new URL(value); return url.protocol === 'https:' && url.hostname === 'a.espncdn.com' && /^\/i\/teamlogos\/soccer\//.test(url.pathname) && !url.username && !url.password ? url.href : null; } catch { return null; } };
@@ -46,7 +46,8 @@ export function mountTableMatchday(container, { opener, fetchSchedule = fetchTVS
   }
   function showPitch(teams, game, token, key) {
     if (!validRun(token,key) || !disclosure.open || !game || fixtureIdentity(game) !== fixtureIdentity(fixture())) return;
-    const pitchKey = JSON.stringify([game.eventId,game.kickoff,teams.map(({fetchedAt,...team}) => team)]);
+    const visualTeams = teams.map((team,index) => { const side = game[index === 0 ? 'homeTeam' : 'awayTeam']; return {...team,logoUrl:safeLogo(side?.logoUrl),espnId:String(side?.espnId || side?.id || '')}; });
+    const pitchKey = JSON.stringify([game.eventId,game.kickoff,visualTeams.map(({fetchedAt,...team}) => team)]);
     if (pitchKey === renderedPitchKey) return;
     if (pitch?.isInteracting?.()) { pendingPitch = {teams,game,token,key}; return; }
     stopPitch(); renderedPitchKey = pitchKey;
@@ -54,7 +55,7 @@ export function mountTableMatchday(container, { opener, fetchSchedule = fetchTVS
     if (!available.length) { pitchHost.append(make('p','table-matchday__empty','Escalações ainda não informadas para este jogo. A agenda continuará sendo atualizada.')); return; }
     const layoutEdits = {};
     available.forEach(team => { const saved = readLayout(storageForLayout(),game,team); if (saved) layoutEdits[team.name] = saved; });
-    pitch = mountPitch(pitchHost,teams,{layoutOnly:true,layoutEdits,competitionLabel:'BRASILEIRÃO · SÉRIE A',kickoffLabel:`${matchTimes(game.kickoff).brazil} BR · ${matchTimes(game.kickoff).portugal} PT`,
+    pitch = mountPitch(pitchHost,visualTeams,{layoutOnly:true,layoutEdits,competitionLabel:'BRASILEIRÃO · SÉRIE A',kickoffLabel:`${matchTimes(game.kickoff).brazil} BR · ${matchTimes(game.kickoff).portugal} PT`,
       onLayoutSave(teamName,lineup) { if (!active() || !disclosure.open || fixtureIdentity(game) !== fixtureIdentity(fixture())) return false; const team = available.find(item => item.name === teamName); return Boolean(team && saveLayout(storageForLayout(),game,team,lineup)); },
       onInteractionChange(interacting) { if (!interacting && pendingPitch) { const pending = pendingPitch; pendingPitch = null; queueMicrotask(() => showPitch(pending.teams,pending.game,pending.token,pending.key)); } }
     });
