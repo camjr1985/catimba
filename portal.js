@@ -142,7 +142,7 @@ function prepareIntegratedPicks(){
  const headerContainer=doc.getElementById('account-access'),panelContainer=doc.getElementById('shared-picks-panel');
  if(!headerContainer||!panelContainer||doc.body?.dataset?.picksMode!=='shared')return Promise.resolve(null);
  if(integratedPicksTask)return integratedPicksTask;
- integratedPicksTask=Promise.all([ensureSports(),import('./shared-picks/shared-picks-entry.js?v=20261202-acesso-diagnostico-1'),import('./shared-picks/shared-picks-service.js?v=20261202-palpites-1'),import('./shared-picks/shared-picks-config.js?v=20261202-palpites-1')]).then(([app,entry,service,settings])=>{
+ integratedPicksTask=Promise.all([ensureSports(),import('./shared-picks/shared-picks-entry.js?v=20261202-acesso-diagnostico-1'),import('./shared-picks/shared-picks-service.js?v=20261202-google-popup-1'),import('./shared-picks/shared-picks-config.js?v=20261202-palpites-1')]).then(([app,entry,service,settings])=>{
   const config=settings.SHARED_PICKS_CONFIG;let storage=null;try{storage=view.localStorage;}catch{}
   return entry.mountIntegratedSharedPicks({app,loadService:service.loadIntegratedSharedService,roomId:config.roomId,fixtureIds:[...config.fixtureIds],headerContainer,panelContainer,storage});
  }).catch(()=>{integratedPicksTask=null;headerContainer.replaceChildren();const retry=doc.createElement('button');retry.type='button';retry.className='catimba-shared-account__button';retry.textContent='Tentar entrar';retry.setAttribute('aria-label','Tentar preparar entrada com Google');retry.addEventListener('click',()=>{retry.disabled=true;void prepareIntegratedPicks();});headerContainer.append(retry);return null;});
