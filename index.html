@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="catimba:version" content="20261202-palpites-ajuda-1">
+  <meta name="catimba:version" content="20261202-jogos-hoje-1">
   <title>Catimba | Notícias, futebol e resenha de Carlinhos e Tiba</title>
   <meta name="description" content="Notícias do futebol com fonte, resumos e a resenha de Carlinhos e Tiba. Acompanhe seu clube, campeonatos, tabelas e palpites.">
   <link rel="canonical" href="https://catimbafutebol.com.br/">
@@ -34,11 +34,12 @@
   <link rel="stylesheet" href="site-update.css?v=20261201-dominio-1">
   <link rel="stylesheet" href="borderos-summary.css?v=20261202-palpites-1">
   <link rel="stylesheet" href="domain-migration-ui.css?v=20261202-palpites-1">
-  <link rel="stylesheet" href="site-credit.css?v=20261202-palpites-1">
+  <link rel="stylesheet" href="site-credit.css?v=20261202-jogos-hoje-1">
+  <link rel="stylesheet" href="table-matchday.css?v=20261202-jogos-hoje-1">
   <link rel="stylesheet" href="site-theme.css?v=20261202-palpites-1">
   <link rel="stylesheet" href="standings-ui.css?v=20261202-palpites-1">
   <link rel="stylesheet" href="club-finder.css?v=20261202-palpites-1">
-  <link rel="stylesheet" href="competition-navigation.css?v=20261202-palpites-1">
+  <link rel="stylesheet" href="competition-navigation.css?v=20261202-jogos-hoje-1">
   <link rel="stylesheet" href="audience-visible.css?v=20261202-palpites-1">
   <link rel="stylesheet" href="news-editorial.css?v=20261202-palpites-1">
   <link rel="stylesheet" href="portal-branding.css?v=20261202-palpites-1">
@@ -68,14 +69,15 @@
     <section data-site-sections="tables picks" id="standings-board" aria-labelledby="board-title" hidden>
       <div class="board-heading"><div><p class="board-kicker">NA MESA DO CATIMBA</p><h2 id="board-title">Tabelas e classificação</h2></div></div>
 
-      <h3 id="standings-title">Classificação do Brasileirão Série A</h3>
+      <div class="table-matchday__table-heading"><h3 id="standings-title">Classificação do Brasileirão Série A</h3><button type="button" class="table-matchday__opener screen-only" id="table-matchday-open" hidden>Jogos de hoje</button></div>
       <p id="standings-status" role="status">Consultando a classificação…</p>
       <p id="comparison-status" class="muted" role="status" hidden></p>
-      <div id="zone-legend" class="zone-legend"></div>
       <div id="standings" class="standings-region" role="region" aria-label="Classificação e detalhes dos clubes"></div>
+      <div id="zone-legend" class="zone-legend"></div>
       <p id="zone-explanation" class="muted"></p>
       <p id="standings-region-status" class="muted" role="status"></p>
       <p class="muted" id="standings-source"></p>
+      <div id="table-matchday-room" hidden></div>
       <details class="standings-options screen-only"><summary>Comparar tabelas e ver palpites</summary>
       <div id="standings-switcher" class="standings-switcher screen-only">
         <p class="prediction-shortcuts__label">Brasileirão 2026 · escolha a tabela</p>
@@ -219,9 +221,9 @@
       </div></div></details>
     <noscript><style>#news-room{min-height:0}.portal-search,#club-selection{display:none}</style><section class="portal-noscript"><h2>Futebol, informação e resenha</h2><p>A seleção interativa precisa de JavaScript. Você pode acompanhar as publicações no <a href="https://ge.globo.com/">ge</a> e os canais <a href="https://www.youtube.com/@resenhaesportesmais">Resenha Esporte Mais</a> e <a href="https://www.youtube.com/@tibacast">Tibacast</a>.</p></section></noscript>
   </main>
-  <footer class="portal-footer"><div><a class="footer-wordmark" href="?secao=news">CATIMBA<span aria-hidden="true">.</span></a><p>Futebol com informação.<br>Resenha com personalidade.</p></div><nav aria-label="Mais do Catimba"><a href="cronica-carlinhos.html">Crônica do Carlinhos</a><a href="cronica-tiba.html">Crônica do Tiba</a><a href="https://www.youtube.com/@resenhaesportesmais" target="_blank" rel="noopener noreferrer">Resenha Esporte Mais</a><a href="https://www.youtube.com/@tibacast" target="_blank" rel="noopener noreferrer">TibaCast</a></nav><details class="brand-audience-disclosure" id="audience-disclosure"><summary><span>Catimba em números</span><span class="brand-audience-hint">Visitas e canais</span></summary><p>Contagem pública por sessão de navegador; não representa pessoas únicas.</p><a href="#audience-room">Ver visitas e inscritos dos canais</a></details><p class="footer-signature">DO CARLINHOS E TIBA</p><p class="site-credit">Tecnologia e desenvolvimento © 2026 <a href="https://digitalagiletechnology.com/" target="_blank" rel="noopener noreferrer">Digital Agile Technology<span class="sr-only"> (abre em nova aba)</span></a></p></footer>
+  <footer class="portal-footer"><div><a class="footer-wordmark" href="?secao=news">CATIMBA<span aria-hidden="true">.</span></a><p>Futebol com informação.<br>Resenha com personalidade.</p></div><nav aria-label="Mais do Catimba"><a href="cronica-carlinhos.html">Crônica do Carlinhos</a><a href="cronica-tiba.html">Crônica do Tiba</a><a href="https://www.youtube.com/@resenhaesportesmais" target="_blank" rel="noopener noreferrer">Resenha Esporte Mais</a><a href="https://www.youtube.com/@tibacast" target="_blank" rel="noopener noreferrer">TibaCast</a></nav><details class="brand-audience-disclosure" id="audience-disclosure"><summary><span>Catimba em números</span><span class="brand-audience-hint">Visitas e canais</span></summary><p>Contagem pública por sessão de navegador; não representa pessoas únicas.</p><a href="#audience-room">Ver visitas e inscritos dos canais</a></details><p class="footer-signature">DO CARLINHOS E TIBA</p><p class="site-credit"><a href="https://digitalagiletechnology.com/" target="_blank" rel="noopener noreferrer">© 2026 Digital Agile Technology · Carlos Alexandre Marques Junior</a></p></footer>
   <a href="#site-sections-menu" class="central-return">Áreas e menu</a>
-  <script type="module" src="portal.js?v=20261202-palpites-ajuda-1"></script>
+  <script type="module" src="portal.js?v=20261202-jogos-hoje-1"></script>
   <script type="module" src="site-update.js?v=20261201-dominio-1"></script>
   <script type="module" src="news.js?v=20261201-navegacao-1"></script>
   <script type="module" src="assets/ui/brand.js?v=20261201-navegacao-1"></script>

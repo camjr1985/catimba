@@ -1,0 +1,181 @@
+name: Atualizar escalações prováveis do Catimba
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/lineups.yml'
+      - 'scripts/update-probable-lineups.cjs'
+      - 'scripts/test-update-probable-lineups.cjs'
+      - 'probable-lineups-data.json'
+  schedule:
+    - cron: '8,38 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: catimba-sportslineups
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24.22.3'
+      - name: Conferir o coletor
+        run: node scripts/test-update-probable-lineups.cjs
+      - name: Recuperar a base imutável antes da coleta
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const fs = require('node:fs');
+            const nodePath = require('node:path');
+            const {createHash} = require('node:crypto');
+            const {TextDecoder} = require('node:util');
+            const {validateSnapshot} = require(nodePath.resolve('scripts/update-probable-lineups.cjs'));
+            const dir = 'output/probable-lineups';
+            const branch = 'codex/sports-lineups-feed';
+            const snapshotPath = 'probable-lineups-data.json';
+            const maxSnapshot = 2000000, maxNews = 4000000;
+            fs.mkdirSync(dir, {recursive:true});
+
+            function decodeJson(bytes, limit, label) {
+              if (!Buffer.isBuffer(bytes) || bytes.length === 0 || bytes.length > limit) throw new Error(`${label}: tamanho inválido.`);
+              const text = new TextDecoder('utf-8', {fatal:true}).decode(bytes);
+              const parsed = JSON.parse(text);
+              if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed) || parsed.version !== 1) throw new Error(`${label}: versão inválida.`);
+              return {bytes, text, parsed};
+            }
+            async function readRemote(path, ref, limit, label) {
+              const {data} = await github.rest.repos.getContent({...context.repo, path, ref});
+              if (data.type !== 'file' || !Number.isInteger(data.size) || data.size <= 0 || data.size > limit || !/^[a-f0-9]{40}$/.test(data.sha)) throw new Error(`${label}: arquivo remoto inválido.`);
+              const encoded = data.encoding === 'base64' ? data : (await github.rest.git.getBlob({...context.repo, file_sha:data.sha})).data;
+              if (encoded.encoding !== 'base64' || !Number.isInteger(encoded.size) || encoded.size !== data.size || typeof encoded.content !== 'string') throw new Error(`${label}: envelope inválido.`);
+              if (encoded.content.length > 8 * Math.ceil(limit / 3)) throw new Error(`${label}: base64 excessivo.`);
+              const base64 = encoded.content.replace(/\s/g, '');
+              if (base64.length > 4 * Math.ceil(limit / 3) || base64.length % 4 !== 0 || /[^A-Za-z0-9+/=]/.test(base64)) throw new Error(`${label}: base64 inválido.`);
+              const bytes = Buffer.from(base64, 'base64');
+              if (bytes.length !== data.size || bytes.toString('base64') !== base64) throw new Error(`${label}: bytes inválidos.`);
+              const blobSha = createHash('sha1').update(Buffer.from(`blob ${bytes.length}\0`)).update(bytes).digest('hex');
+              if (blobSha !== data.sha) throw new Error(`${label}: hash divergente.`);
+              return {...decodeJson(bytes, limit, label), sha:data.sha};
+            }
+            function readSeed(path, limit, label) {
+              return decodeJson(fs.readFileSync(path), limit, label);
+            }
+            function checkSnapshot(value) {
+              if (validateSnapshot(value) !== true) throw new Error('Snapshot inválido.');
+            }
+            const baseline = {version:1, branch, path:snapshotPath, branchExists:false, head:null, tree:null, snapshotSha:null, seedSha:null};
+            let snapshot;
+            try {
+              const {data} = await github.rest.git.getRef({...context.repo, ref:`heads/${branch}`});
+              if (!/^[a-f0-9]{40}$/.test(data.object?.sha)) throw new Error('Ref de escalações inválida.');
+              baseline.branchExists = true;
+              baseline.head = data.object.sha;
+            } catch (error) {
+              if (error.status !== 404) throw error;
+            }
+            const baseCommitSha = baseline.head ?? context.sha;
+            const {data:baseCommit} = await github.rest.git.getCommit({...context.repo, commit_sha:baseCommitSha});
+            if (baseCommit.sha !== baseCommitSha || !/^[a-f0-9]{40}$/.test(baseCommit.tree?.sha)) throw new Error('Árvore de base inválida.');
+            baseline.tree = baseCommit.tree.sha;
+            if (baseline.branchExists) {
+              try {
+                snapshot = await readRemote(snapshotPath, baseline.head, maxSnapshot, 'Escalações');
+                baseline.snapshotSha = snapshot.sha;
+              } catch (error) {
+                if (error.status !== 404) throw error;
+                core.info('Snapshot ausente: usando a semente da main desta execução.');
+              }
+            }
+            snapshot ??= readSeed(snapshotPath, maxSnapshot, 'Semente de escalações');
+            checkSnapshot(snapshot.parsed);
+            if (!baseline.branchExists) baseline.seedSha = createHash('sha1').update(Buffer.from(`blob ${snapshot.bytes.length}\0`)).update(snapshot.bytes).digest('hex');
+            fs.writeFileSync(`${dir}/input.json`, snapshot.bytes);
+            baseline.inputBase64 = snapshot.bytes.toString('base64');
+            fs.writeFileSync(`${dir}/baseline.json`, JSON.stringify(baseline));
+
+            let news;
+            try {
+              const {data} = await github.rest.git.getRef({...context.repo, ref:'heads/codex/news-feed'});
+              if (!/^[a-f0-9]{40}$/.test(data.object?.sha)) throw new Error('Ref de notícias inválida.');
+              news = await readRemote('news-data.json', data.object.sha, maxNews, 'Notícias');
+            } catch (error) {
+              const temporary = [408, 429, 500, 502, 503, 504].includes(error.status) || ['ETIMEDOUT', 'ECONNRESET', 'EAI_AGAIN'].includes(error.code);
+              if (error.status !== 404 && !temporary) throw error;
+              core.warning('Feed de notícias indisponível: usando a semente real da main, sem criar notícias.');
+              news = readSeed('news-data.json', maxNews, 'Semente de notícias');
+            }
+            if (!Array.isArray(news.parsed.items)) throw new Error('Seleção de notícias inválida.');
+            fs.writeFileSync(`${dir}/news.json`, news.bytes);
+      - name: Coletar e validar a candidata
+        run: |
+          node scripts/update-probable-lineups.cjs --input output/probable-lineups/input.json --output output/probable-lineups/candidate.json --news output/probable-lineups/news.json
+          node scripts/update-probable-lineups.cjs --validate output/probable-lineups/candidate.json
+      - name: Publicar somente o snapshot com proteção de concorrência
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const fs = require('node:fs');
+            const nodePath = require('node:path');
+            const {createHash} = require('node:crypto');
+            const {TextDecoder} = require('node:util');
+            const {validateSnapshot} = require(nodePath.resolve('scripts/update-probable-lineups.cjs'));
+            const dir = 'output/probable-lineups';
+            const branch = 'codex/sports-lineups-feed', path = 'probable-lineups-data.json';
+            const baseline = JSON.parse(fs.readFileSync(`${dir}/baseline.json`, 'utf8'));
+            if (baseline.version !== 1 || baseline.branch !== branch || baseline.path !== path || !/^[a-f0-9]{40}$/.test(baseline.tree) || typeof baseline.branchExists !== 'boolean' || (baseline.branchExists ? !/^[a-f0-9]{40}$/.test(baseline.head) : baseline.head !== null) || (baseline.snapshotSha !== null && !/^[a-f0-9]{40}$/.test(baseline.snapshotSha)) || (baseline.branchExists ? baseline.seedSha !== null : !/^[a-f0-9]{40}$/.test(baseline.seedSha))) throw new Error('Base de publicação inválida.');
+            const bytes = fs.readFileSync(`${dir}/candidate.json`);
+            if (bytes.length === 0 || bytes.length > 2000000) throw new Error('Candidata excessiva ou vazia.');
+            const parsed = JSON.parse(new TextDecoder('utf-8', {fatal:true}).decode(bytes));
+            if (parsed.version !== 1 || validateSnapshot(parsed) !== true) throw new Error('Candidata inválida.');
+            let currentHead = null;
+            try {
+              const {data} = await github.rest.git.getRef({...context.repo, ref:`heads/${branch}`});
+              currentHead = data.object?.sha;
+              if (!/^[a-f0-9]{40}$/.test(currentHead)) throw new Error('Ref atual inválida.');
+            } catch (error) {
+              if (error.status !== 404) throw error;
+            }
+            if (currentHead !== baseline.head) throw new Error('A branch mudou desde antes da coleta; publicação cancelada, sem retry ou force.');
+            const previousBytes = Buffer.from(baseline.inputBase64, 'base64');
+            if (baseline.snapshotSha !== null && bytes.equals(previousBytes)) {
+              core.info('Escalações idênticas à versão publicada; nenhuma escrita.');
+              return;
+            }
+            if (!baseline.branchExists) {
+              await github.rest.git.createRef({...context.repo, ref:`refs/heads/${branch}`, sha:context.sha});
+              currentHead = context.sha;
+              if (bytes.equals(previousBytes)) {
+                core.info('Branch criada com a semente já idêntica à candidata; nenhuma atualização de arquivo.');
+                return;
+              }
+            }
+            // Audit the original ref again, then create a sibling-safe commit
+            // from ONLY the pre-collection tree and parent. updateRef(force:false)
+            // rejects a concurrent advance atomically; no new base or retry.
+            const {data:latest} = await github.rest.git.getRef({...context.repo, ref:`heads/${branch}`});
+            if (latest.object?.sha !== currentHead) throw new Error('A branch mudou antes da escrita; publicação cancelada.');
+            const expectedBlob = createHash('sha1').update(Buffer.from(`blob ${bytes.length}\0`)).update(bytes).digest('hex');
+            const {data:blob} = await github.rest.git.createBlob({...context.repo, content:bytes.toString('base64'), encoding:'base64'});
+            if (blob.sha !== expectedBlob) throw new Error('Hash do blob divergente.');
+            const {data:tree} = await github.rest.git.createTree({...context.repo, base_tree:baseline.tree,
+              tree:[{path, mode:'100644', type:'blob', sha:blob.sha}]});
+            if (!/^[a-f0-9]{40}$/.test(tree.sha)) throw new Error('Árvore candidata inválida.');
+            const {data:commit} = await github.rest.git.createCommit({...context.repo,
+              message:'Atualizar escalações prováveis públicas', tree:tree.sha, parents:[currentHead]});
+            if (!/^[a-f0-9]{40}$/.test(commit.sha)) throw new Error('Commit candidato inválido.');
+            await github.rest.git.updateRef({...context.repo, ref:`heads/${branch}`, sha:commit.sha, force:false});
+            core.info('Snapshot publicado somente na branch de escalações.');

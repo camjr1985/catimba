@@ -1,5 +1,5 @@
 import { mountPitch } from './campinho.js';
-import { mountMatchPitches } from './match-pitches.js?v=20261127-arraste';
+import { mountMatchPitches } from './match-pitches.js?v=20261202-jogos-hoje-1';
 import { finalLineups } from './lineups.js';
 import { mountTitlePicks } from './title-picks.js?v=20261201-navegacao-1';
 import { fetchMatchResults,canonicalTeamKey } from './match-results.js?v=20261130-todas-series';
@@ -11,19 +11,21 @@ import { enhanceScoreInput } from './score-input.js?v=20261128-digitacao';
 import { readSavedSources,recoverMissing,buildHistoryRows } from './history-data.js?v=20261130-seguro';
 import { createPredictionStorage } from './prediction-storage.js?v=20261130-seguro';
 import { mountSavedHistory } from './saved-history.js?v=20261130-seguro';
-import { fetchLiveMatch } from './live-match-data.js?v=20261130-todas-series';
+import { fetchLiveMatch } from './live-match-data.js?v=20261202-jogos-hoje-1';
 import { mountLiveMatch } from './live-match.js?v=20261128-transmissao';
 import { mountBroadcastMode } from './broadcast.js?v=20261130-noticias-tv';
 import { mountXGallery } from './x-gallery.js?v=20261201-tabelas-1';
 import { officialXPosts } from './x-posts.js?v=20261128-torcida';
 import { mountCentralNavigation } from './central-navigation.js?v=20261201-navegacao-1';
 import { fetchChampionshipStandings,renderChampionshipStandings } from './championship-standings.js?v=20261201-dominio-1';
-import { mountMatchExplorer } from './match-explorer.js?v=20261130-qualidade';
+import { mountMatchExplorer } from './match-explorer.js?v=20261202-jogos-hoje-1';
 import { fetchCompetitionCalendar } from './competition-calendar.js?v=20261130-todas-series';
 import { COMPETITIONS,COMPETITION_BY_ID,competitionSeasonLabel } from './competition-config.js?v=20261130-todas-series';
 import { brazilChampion,confirmedBrazilDestinations } from './brazil-honours.js?v=20261130-mundo';
 import { createClubNewsButton } from './club-news-link.js?v=20261201-dominio-1';
 import { mountLiveTV } from './live-tv.js?v=20261201-dominio-1';
+import { tvBrazilDate } from './live-tv-data.js?v=20261130-todas-series';
+import { mountTableMatchday } from './table-matchday.js?v=20261202-jogos-hoje-1';
 import { getOfficialFootballLinks } from './official-football-sources.js?v=20261130-todas-series';
 import { mountChronicles } from './chronicles.js?v=20261130-todas-series';
 import { REGIONS as BRAZIL_REGIONS,STATE_NAMES,STATE_REGIONS,resolveTeamRegion,resolveTeamUF,resolveTeamCity,knownFootballCities,loadOfficialTeamRegions } from './football-regions.js?v=20261130-regioes';
@@ -180,6 +182,7 @@ let autoRefreshController=null,officialViewsPending=false;
 let liveMatchView=null,liveMatchRefresh=null,pendingLiveMatch=null;
 let centralNavigation=null,broadcastController=null,matchExplorer=null,calendarRequest=0,archiveWasOpen=false;
 let siteSection='tables',siteNavigation=null,selectedClubContext=null;
+let tableMatchdayController=null;
 const initialClubRoute=getNewsRoute(document.defaultView||window);
 setSelectedClubContext({clubId:initialClubRoute.clubId,competition:initialClubRoute.clubCompetition});
 function applyLiveMatch(data) {
@@ -815,12 +818,14 @@ async function refreshStandings({reset=false}={}) {
 $('refresh-standings').onclick=()=>autoRefreshController?.refresh();
 $('standings-season').onchange=()=>{$('season').value=$('standings-season').value;changeCurrentSelection();};
 $('board-round').onchange=()=>{renderBoardResults();refreshOfficialResults();};
-$('standings-view').onchange=()=>{if(latestStandingsTables.length)renderStandings(latestStandingsTables);else $('comparison-person-label').hidden=$('standings-view').value==='real';};
+$('standings-view').onchange=()=>{if(latestStandingsTables.length)renderStandings(latestStandingsTables);else $('comparison-person-label').hidden=$('standings-view').value==='real';syncTableMatchdayContext();};
 $('comparison-person').onchange=()=>{if(latestStandingsTables.length)renderStandings(latestStandingsTables);};
 // The portal's static mode attribute selects a readonly startup, never an identity.
 // This placeholder is installed before the first games/standings render and before any SDK wait.
 if(publicSharedOnly)getSharedPicksHooks().installSharedPolicy({fixtureIds:canonicalSharedFixtures().filter(game=>game.competition==='brasileirao'&&game.season==='2026'&&/^brasileirao:2026:(?:cbf|espn):\d+$/.test(game.id)).map(game=>game.id),publicSharedOnly:true,canEdit:()=>false,onDraft:()=>false});
 configureCompetitions();
+tableMatchdayController=mountTableMatchday($('table-matchday-room'),{opener:$('table-matchday-open')});
+document.addEventListener('visibilitychange',syncTableMatchdayContext);
 const initialSectionParams=new URLSearchParams(location.search),initialLegacySection=!initialSectionParams.has('secao')?({'#predictions-section':'picks','#central-navigation':'tables','#pitch':'pitches','#players-section':'players'}[location.hash]):null;
 activateSiteSection(initialSectionParams.get('tv')==='1'?'tv':initialLegacySection||initialClubRoute.section,{scroll:false,refresh:false,preserveBroadcast:true,updateHistory:false});
 renderOriginalLineups();renderMatchPitches();
@@ -923,8 +928,12 @@ export function activateSiteSection(section,{scroll=true,preserveStandings=false
   if(!preserveBroadcast&&updateHistory)navigateArea(section);
   if(scroll)(section==='news'?$('noticias'):section==='picks'?$('standings-board'):section==='tv'?$('live-tv-section'):$('clubs-section')).scrollIntoView({block:'start',behavior:'instant'});
   notifySharedSelection();
+  syncTableMatchdayContext();
 }
 document.addEventListener('click',event=>{if(event.target.closest?.('a[href="#saved-history-title"]')){$('prediction-history-details').open=true;activateSiteSection('picks',{preserveStandings:true,refresh:false,scroll:false});}});
+function syncTableMatchdayContext(){
+  tableMatchdayController?.setContext({active:siteSection==='tables'&&$('standings-view').value==='real'&&!document.hidden,competition:$('competition').value,season:$('standings-season').value,date:tvBrazilDate()});
+}
 function syncPredictionShortcuts(){
   const eligible=$('competition').value==='brasileirao'&&$('season').value==='2026';
   $('standings-switcher').hidden=!eligible;
@@ -939,6 +948,7 @@ function hasUnloadedSavedFixtures(){
 function changeCurrentSelection({round}={}){
   syncSeasonLabels();
   $('standings-season').value=$('season').value;
+  syncTableMatchdayContext();
   renderRounds();
   if(round&&[...$('round').options].some(option=>option.value===round))$('round').value=round;
   renderGames();renderTitlePicks();renderBoardResults();renderSavedHistory();

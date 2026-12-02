@@ -50,7 +50,7 @@ function descendants(node){return [node,...node.children.filter(child=>child ins
  // Keep the legacy navigation fixture explicit, but execute the actual new
  // selection observer and data-source helpers rather than swallowing calls.
  const context=vm.createContext({publicSharedOnly:false,sharedPolicy:null,sharedSelectionRevision:0,sharedSelectionFingerprint:'',sharedSelectionListeners:new Set(),document:doc,console,Intl,URL,localStorage,COMPETITIONS,COMPETITION_BY_ID,STATE_NAMES,STATE_REGIONS,knownFootballCities,competitionSeasonLabel,projectStandings,projectZones,createClubNewsButton,resolveTeamRegion,resolveTeamUF,resolveTeamCity,getNewsClub,findNewsClub,BRAZIL_REGIONS,
-  siteSection:'tables',siteNavigation:null,selectedClubContext:null,location,history:routingView.history,navigateArea:section=>navigateArea(section,{view:routingView}),
+  siteSection:'tables',siteNavigation:null,tableMatchdayController:null,selectedClubContext:null,location,history:routingView.history,navigateArea:section=>navigateArea(section,{view:routingView}),
   brazilChampion:()=>null,confirmedBrazilDestinations:()=>({}),standingsRenderPending:false,
   centralNavigation:{setActive:key=>calls.active.push(key),refresh(){}},broadcastController:{exit(){calls.exit++;}},
   setRecordingMode(active){doc.body.classList.toggle('is-recording-mode',active);},
