@@ -86,8 +86,8 @@ test('score rendering, persistence, auth-facing hooks and legacy campinhos funct
 });
 test('module graph changes only the three compatible imports and adds the date helper and new panel',()=>{
   const imports=text=>[...text.matchAll(/^import .* from '([^']+)';/gm)].map(match=>match[1]);
-  const expected=imports(base).map(value=>value.replace('./match-pitches.js?v=20261127-arraste','./match-pitches.js?v=20261202-jogos-hoje-1').replace('./live-match-data.js?v=20261130-todas-series','./live-match-data.js?v=20261202-jogos-hoje-1').replace('./match-explorer.js?v=20261130-qualidade','./match-explorer.js?v=20261202-jogos-hoje-1'));
-  const actual=imports(source);assert.deepEqual(actual.filter(value=>!['./live-tv-data.js?v=20261130-todas-series','./table-matchday.js?v=20261202-jogos-hoje-1'].includes(value)),expected);
-  assert.equal(actual.filter(value=>value==='./live-tv-data.js?v=20261130-todas-series').length,1);assert.equal(actual.filter(value=>value==='./table-matchday.js?v=20261202-jogos-hoje-1').length,1);
+  const expected=imports(base).map(value=>value.replace('./match-pitches.js?v=20261127-arraste','./match-pitches.js?v=20261202-identidade-campinhos-1').replace('./live-match-data.js?v=20261130-todas-series','./live-match-data.js?v=20261202-jogos-hoje-1').replace('./match-explorer.js?v=20261130-qualidade','./match-explorer.js?v=20261202-jogos-hoje-1'));
+  const actual=imports(source);assert.deepEqual(actual.filter(value=>!['./live-tv-data.js?v=20261130-todas-series','./table-matchday.js?v=20261202-identidade-campinhos-1'].includes(value)),expected);
+  assert.equal(actual.filter(value=>value==='./live-tv-data.js?v=20261130-todas-series').length,1);assert.equal(actual.filter(value=>value==='./table-matchday.js?v=20261202-identidade-campinhos-1').length,1);
 });
 console.log(`${assertions}/${assertions} app matchday integration checks passed; no browser, network or real storage used.`);

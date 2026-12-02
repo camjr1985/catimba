@@ -1,5 +1,5 @@
 import { mountPitch } from './campinho.js';
-import { mountMatchPitches } from './match-pitches.js?v=20261202-jogos-hoje-1';
+import { mountMatchPitches } from './match-pitches.js?v=20261202-identidade-campinhos-1';
 import { finalLineups } from './lineups.js';
 import { mountTitlePicks } from './title-picks.js?v=20261201-navegacao-1';
 import { fetchMatchResults,canonicalTeamKey } from './match-results.js?v=20261130-todas-series';
@@ -25,7 +25,7 @@ import { brazilChampion,confirmedBrazilDestinations } from './brazil-honours.js?
 import { createClubNewsButton } from './club-news-link.js?v=20261201-dominio-1';
 import { mountLiveTV } from './live-tv.js?v=20261201-dominio-1';
 import { tvBrazilDate } from './live-tv-data.js?v=20261130-todas-series';
-import { mountTableMatchday } from './table-matchday.js?v=20261202-jogos-hoje-1';
+import { mountTableMatchday } from './table-matchday.js?v=20261202-identidade-campinhos-1';
 import { getOfficialFootballLinks } from './official-football-sources.js?v=20261130-todas-series';
 import { mountChronicles } from './chronicles.js?v=20261130-todas-series';
 import { REGIONS as BRAZIL_REGIONS,STATE_NAMES,STATE_REGIONS,resolveTeamRegion,resolveTeamUF,resolveTeamCity,knownFootballCities,loadOfficialTeamRegions } from './football-regions.js?v=20261130-regioes';

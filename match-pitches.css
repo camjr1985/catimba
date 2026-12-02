@@ -1,4 +1,4 @@
-.match-pitches{--disk-primary:#263e75;--disk-secondary:#fff;display:grid;gap:1rem;margin:1rem 0;min-width:0;color:#fff}
+.match-pitches{--disk-primary:#98a5ad;--disk-secondary:#e9eef2;display:grid;gap:1rem;margin:1rem 0;min-width:0;color:#fff}
 .match-pitches__toolbar,.match-pitches__board,.match-pitches__panels{min-width:0}
 .match-pitches__instructions{margin:.6rem 0 0;color:#e8e8e8;line-height:1.5}
 .match-pitches__graphic{min-width:0;background:#101b14;border:1px solid #6d8b71;border-radius:2px;padding:0 0 14px}
@@ -105,3 +105,39 @@
 .match-pitches__banner{height:156px;min-height:156px;box-sizing:border-box}
 .match-pitches__club-coach{height:2.6em;min-height:2.6em;overflow:hidden}
 .match-pitches__owner{display:block;width:100%;height:1.2em;min-height:1.2em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Club crests belong to the heading; the players remain glossy, colored disks. */
+.match-pitches__club-identity{display:flex;align-items:center;gap:12px;width:100%;min-width:0}
+.match-pitches__club-identity .match-pitches__club-name{flex:1;min-width:0}
+.match-pitches__club-header--right .match-pitches__club-identity{flex-direction:row-reverse}
+.match-pitches__club-crest{position:relative;display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;border-radius:6px;background:#fff;border:1px solid #d5dbe0;box-shadow:0 1px 3px #0003;isolation:isolate}
+.match-pitches__club-crest-fallback{display:grid;place-items:center;width:100%;height:100%;color:#344451;font:700 13px/1 Arial,sans-serif}
+.match-pitches__club-crest-image{position:absolute;inset:2px;display:block;width:42px;height:42px;object-fit:contain;filter:none;opacity:0;pointer-events:none}
+.match-pitches__club-crest[data-logo-state="loaded"] .match-pitches__club-crest-image{opacity:1}
+.match-pitches__club-crest [hidden]{display:none}
+.match-pitches__half{--disk-pattern:linear-gradient(0deg,var(--disk-primary),var(--disk-primary))}
+.match-pitches__team--athletico-pr{--disk-primary:#cf2337;--disk-secondary:#111;--disk-pattern:repeating-linear-gradient(90deg,#cf2337 0,#cf2337 7px,#111 7px,#111 14px)}
+.match-pitches__team--atletico-mg{--disk-primary:#171717;--disk-secondary:#fff;--disk-pattern:repeating-linear-gradient(90deg,#171717 0,#171717 7px,#fff 7px,#fff 14px)}
+.match-pitches__team--bahia{--disk-primary:#1761af;--disk-secondary:#fff;--disk-pattern:repeating-linear-gradient(90deg,#1761af 0,#1761af 5px,#fff 5px,#fff 7px,#d42532 7px,#d42532 12px,#fff 12px,#fff 14px)}
+.match-pitches__team--botafogo{--disk-primary:#151515;--disk-secondary:#fff;--disk-pattern:repeating-linear-gradient(90deg,#151515 0,#151515 7px,#fff 7px,#fff 14px)}
+.match-pitches__team--chapecoense{--disk-primary:#147a36;--disk-secondary:#fff}
+.match-pitches__team--corinthians{--disk-primary:#f5f5f5;--disk-secondary:#171717}
+.match-pitches__team--coritiba{--disk-primary:#fff;--disk-secondary:#176b3e;--disk-pattern:linear-gradient(0deg,#fff 0,#fff 31%,#176b3e 31%,#176b3e 42%,#fff 42%,#fff 50%,#176b3e 50%,#176b3e 61%,#fff 61%)}
+.match-pitches__team--cruzeiro{--disk-primary:#1556b8;--disk-secondary:#fff}
+.match-pitches__team--flamengo{--disk-primary:#c91e2d;--disk-secondary:#111;--disk-pattern:repeating-linear-gradient(0deg,#c91e2d 0,#c91e2d 7px,#111 7px,#111 14px)}
+.match-pitches__team--fluminense{--disk-primary:#821f35;--disk-secondary:#fff;--disk-pattern:repeating-linear-gradient(90deg,#821f35 0,#821f35 5px,#fff 5px,#fff 7px,#12613e 7px,#12613e 12px,#fff 12px,#fff 14px)}
+.match-pitches__team--gremio{--disk-primary:#289bd1;--disk-secondary:#fff;--disk-pattern:repeating-linear-gradient(90deg,#289bd1 0,#289bd1 5px,#fff 5px,#fff 7px,#161616 7px,#161616 12px,#fff 12px,#fff 14px)}
+.match-pitches__team--internacional{--disk-primary:#cf2537;--disk-secondary:#fff}
+.match-pitches__team--mirassol{--disk-primary:#f1cb25;--disk-secondary:#17713c}
+.match-pitches__team--palmeiras{--disk-primary:#006437;--disk-secondary:#eaffef}
+.match-pitches__team--red-bull-bragantino{--disk-primary:#f5f5f5;--disk-secondary:#ce2435;--disk-pattern:linear-gradient(0deg,#f5f5f5 0,#f5f5f5 41%,#171717 41%,#171717 46%,#ce2435 46%,#ce2435 56%,#f5f5f5 56%)}
+.match-pitches__team--remo{--disk-primary:#14233d;--disk-secondary:#fff}
+.match-pitches__team--santos{--disk-primary:#fafafa;--disk-secondary:#171717}
+.match-pitches__team--sao-paulo{--disk-primary:#fff;--disk-secondary:#171717;--disk-pattern:linear-gradient(0deg,#fff 0,#fff 33%,#171717 33%,#171717 45%,#fff 45%,#fff 51%,#cf2435 51%,#cf2435 63%,#fff 63%)}
+.match-pitches__team--vasco{--disk-primary:#171717;--disk-secondary:#fff;--disk-pattern:linear-gradient(135deg,#171717 0,#171717 41%,#fff 41%,#fff 58%,#171717 58%)}
+.match-pitches__team--vitoria{--disk-primary:#c91e2d;--disk-secondary:#111;--disk-pattern:repeating-linear-gradient(0deg,#c91e2d 0,#c91e2d 7px,#111 7px,#111 14px)}
+.match-pitches__team--estudiantes{--disk-primary:#c51d2c;--disk-secondary:#fff;--disk-pattern:repeating-linear-gradient(90deg,#c51d2c 0,#c51d2c 7px,#fff 7px,#fff 14px)}
+.match-pitches__half .match-pitches__disk{background-color:var(--disk-primary);background-image:radial-gradient(ellipse at 30% 20%,#ffffffe6 0,#ffffff70 13%,#ffffff12 35%,transparent 55%),linear-gradient(145deg,#ffffff45 0,transparent 46%,#00000045 100%),var(--disk-pattern);border-color:var(--disk-secondary);box-shadow:0 0 0 1px #eff4f7,0 0 0 3px #14211e,0 3px 0 3px #111a,0 6px 7px #000a,inset 0 0 0 1px #ffffff90,inset 0 -3px 4px #0005}
+.match-pitches__half .match-pitches__disk--goalkeeper{--disk-primary:#e8aa26;--disk-secondary:#503605;--disk-pattern:linear-gradient(0deg,#e8aa26,#e8aa26)}
+.match-pitches__half--right .match-pitches__disk--goalkeeper{--disk-primary:#45515f;--disk-secondary:#dce4ec;--disk-pattern:linear-gradient(0deg,#45515f,#45515f)}
+.match-pitches__team--mirassol.match-pitches__half--left .match-pitches__disk--goalkeeper{--disk-primary:#45515f;--disk-secondary:#dce4ec;--disk-pattern:linear-gradient(0deg,#45515f,#45515f)}
