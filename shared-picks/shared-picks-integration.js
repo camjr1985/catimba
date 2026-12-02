@@ -95,9 +95,9 @@ export function createSharedPicksIntegration({appHooks,session,provider,fixtureI
   const attempt={};popup=attempt;dropObserver();barrier('authorizing');
   if(destroyed){popup=null;return Promise.reject(failure('destroyed'));}
   if(!leaseActive||popup!==attempt){popup=null;barrier('error');return Promise.reject(failure('policy-replaced'));}
-  let result;try{result=session.signIn();}catch(error){popup=null;barrier(error?.code==='forbidden'?'unassigned':'error');return Promise.reject(error);}
+  let result;try{result=session.signIn();}catch(error){popup=null;barrier('error');return Promise.reject(error);}
   // The popup call above ran directly in the click stack. Its return value never grants a role.
-  return Promise.resolve(result).then(value=>{if(!destroyed&&popup===attempt){popup=null;watchIdentity();}return value;},error=>{if(!destroyed&&popup===attempt){popup=null;barrier(error?.code==='forbidden'?'unassigned':'error');}throw error;});
+  return Promise.resolve(result).then(value=>{if(!destroyed&&popup===attempt){popup=null;watchIdentity();}return value;},error=>{if(!destroyed&&popup===attempt){popup=null;barrier('error');}throw error;});
  }
  function onSignOut(payload,expected,panelId){
   if(!callbackContext(expected,panelId))return Promise.reject(failure('stale-context'));
@@ -130,7 +130,7 @@ export function createSharedPicksIntegration({appHooks,session,provider,fixtureI
    barrier('checking');auth={state:'verified',identity:{uid:identity.uid,participantId:identity.participantId},serverVerified:true,sessionId:`shared-auth-${instance}-${++authEpoch}`};advance();render();
    let task;try{task=client.setIdentity(auth.identity);}catch{barrier('error');return;}const sessionId=auth.sessionId;
    Promise.resolve(task).then(()=>{if(!destroyed&&sessionId===auth.sessionId)render();},()=>{if(!destroyed&&sessionId===auth.sessionId)barrier('error');});
-  },error=>{if(destroyed||epoch!==observerEpoch)return;errored=true;barrier(error?.code==='forbidden'?'unassigned':'error');},value=>{
+  },error=>{if(destroyed||epoch!==observerEpoch)return;errored=true;barrier('error');},value=>{
    if(destroyed||epoch!==observerEpoch)return;
    if(value?.status==='ready'){render();return;} // Informational only: next(identity) is the proof.
    if(value?.status==='checking'){errored=false;barrier('checking');}

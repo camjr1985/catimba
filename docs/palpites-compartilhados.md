@@ -1,6 +1,6 @@
 # Palpites compartilhados do Catimba
 
-Candidato de integração sobre o portal publicado no merge `2578fbba64b0a821b0b51750eeb832edf41c840c`. O serviço público permanece desativado na configuração desta fonte até concluir os gates de servidor, navegadores e ativação coordenada. Não é uma confirmação de login ou salvamento real.
+Candidato de integração sobre o portal publicado no merge `2578fbba64b0a821b0b51750eeb832edf41c840c`. Esta fonte já usa o valor final de ativação para a QA isolada com serviço sintético. Ela permanece fora do site público até concluir os gates de servidor, navegadores e ativação coordenada. Não é uma confirmação de login ou salvamento real.
 
 A entrada Google fica no cabeçalho do próprio portal. O visitante lê os palpites confirmados da sala e a comparação com a classificação real. Quem não publicou palpites conserva um estado vazio, sem receber uma cópia da tabela real como previsão. A conta autorizada edita somente a própria coluna; nomes selecionados no navegador não concedem permissão.
 
