@@ -42,7 +42,7 @@ function clone(value) { return JSON.parse(JSON.stringify(value)); }
     assert.match(html, /<html lang="pt-BR">/u);
     assert.ok(!/<(?:dialog|iframe|form|input|textarea)\b/iu.test(html), 'Standalone public reading requires no app, modal or editor');
     const scripts = [...html.matchAll(/<script\b[^>]*>[\s\S]*?<\/script>/giu)].map(match => match[0]);
-    assert.deepEqual(scripts, ['<script type="module" src="../../analytics.js?v=20261203-medicao-1"></script>'], 'Only the optional, consent-controlled measurement module may accompany standalone reading');
+    assert.deepEqual(scripts, ['<script type="module" src="../../analytics.js?v=20261203-medicao-2"></script>'], 'Only the optional, consent-controlled measurement module may accompany standalone reading');
     assert.equal((html.match(/<script\b/giu)||[]).length, 1, 'No additional or unclosed script tag is allowed');
     const measurementArticle = html.match(/<article\b[^>]*>/u)?.[0];
     assert.equal(attr(measurementArticle, 'data-analytics-article-id'), page.key);

@@ -243,7 +243,7 @@ test('@CUX12 páginas HTML próprias têm conteúdo e metadados sem JavaScript',
       const scripts = page.locator('script');
       await expect(scripts).toHaveCount(1);
       await expect(scripts).toHaveAttribute('type', 'module');
-      await expect(scripts).toHaveAttribute('src', '../../analytics.js?v=20261203-medicao-1');
+      await expect(scripts).toHaveAttribute('src', '../../analytics.js?v=20261203-medicao-2');
       expect(await scripts.textContent()).toBe('');
       const canonical = await page.locator('link[rel="canonical"]').getAttribute('href');
       expect(canonical).toBe('https://catimbafutebol.com.br/' + articlePath);

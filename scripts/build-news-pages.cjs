@@ -105,7 +105,7 @@ ${HTML_MARKER}
   <meta name="robots" content="index,follow,max-image-preview:large">
   <title>${e(item.title)} | Resumo do Catimba</title>
   <link rel="stylesheet" href="../../analytics.css?v=20261203-medicao-1">
-  <script type="module" src="../../analytics.js?v=20261203-medicao-1"></script>
+  <script type="module" src="../../analytics.js?v=20261203-medicao-2"></script>
   <meta name="description" content="${e(description)}">
   <meta name="author" content="Catimba">
   <link rel="canonical" href="${e(canonical)}">

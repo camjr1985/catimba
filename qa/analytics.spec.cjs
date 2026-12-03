@@ -56,6 +56,7 @@ test('@medição consentimento controla carregamento, URLs limpas e páginas vir
   await page.locator('[data-measurement-accept]').click();
   await expect.poll(() => eventCount(page, 'page_view')).toBe(1);
   expect(fixture.tags).toHaveLength(1);
+  expect(await page.evaluate(() => globalThis.dataLayer.every(row => Object.prototype.toString.call(row) === '[object Arguments]'))).toBe(true);
   await routeTo(page, { query: CANARY });
   await routeTo(page, { query: '', clubId: 'flamengo' });
   expect(await eventCount(page, 'page_view')).toBe(1);
@@ -115,7 +116,7 @@ for (const query of ['medicao=equipe', 'producao=1', 'transmissao=1', 'cena=noti
     const fixture = await install(context, { accepted: true });
     await page.goto(APEX + '?' + query);
     // Import resolves only after the actual optional bootstrap has executed.
-    await page.evaluate(() => import(new URL('analytics.js?v=20261203-medicao-1', document.baseURI).href));
+    await page.evaluate(() => import(new URL('analytics.js?v=20261203-medicao-2', document.baseURI).href));
     expect(fixture.tags).toHaveLength(0);
     expect(await events(page)).toEqual([]);
   });
