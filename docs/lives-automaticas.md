@@ -9,3 +9,5 @@ O coletor lê somente a interface pública da aba de transmissões dos dois cana
 O job publica somente `catimba-live-data.json` na branch `codex/catimba-live-feed`, com origem imutável, verificação de integridade e atualização sem força. Não altera as notícias, autenticação ou palpites. Cada consulta tem sua própria data UTC, preservada no navegador.
 
 A página consulta os dois arquivos públicos uma vez por minuto enquanto a área está visível. O estado confirmado vale por até oito minutos. Dados antigos, desconhecidos ou contraditórios ocultam o destaque. O link sai também quando uma consulta mais recente deixa de confirmar a transmissão. Ao trocar de área, a consulta é cancelada; não há reprodução automática ou gravação no armazenamento do visitante.
+
+Sem uma confirmação atual, o acesso destacado “Acompanhar as lives do Catimba” continua disponível e abre a rota pública de transmissões do canal. Esse botão não afirma que há uma live no ar. Quando a confirmação chega, o link específico da live substitui esse acesso, sem duplicar os botões.
