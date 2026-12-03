@@ -3,6 +3,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { createHash } = require('node:crypto');
+const { formatNewsPublication, newsImageAttribution } = require('../news-time.js');
 
 const ROOT = path.resolve(__dirname, '..');
 const INPUT = path.join(ROOT, 'news-pages-data.json');
@@ -30,8 +31,8 @@ function siteURL(value) {
   if (url.protocol !== 'https:' || url.username || url.password || url.search || url.hash || !url.pathname.endsWith('/')) throw new Error('siteBase must be an absolute HTTPS root ending in /');
   return url.href;
 }
-function formatDate(value) {
-  return new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long', timeStyle: 'short', timeZone: 'America/Sao_Paulo' }).format(new Date(value));
+function formatDate(value, item) {
+  return formatNewsPublication({ ...item, publishedAt: value }, { dateStyle: 'long' });
 }
 function descriptionFor(item) {
   const prefix = 'Resumo do Catimba: ';
@@ -93,7 +94,7 @@ function renderPage(item, related, base) {
   const description = descriptionFor(item);
   const e = escapeHTML;
   const author = item.author || 'Não informada no feed da fonte.';
-  const image = item.imageUrl ? `\n    <figure><img src="${e(item.imageUrl)}" alt="Imagem da publicação original no ${e(item.sourceName)}" loading="lazy" decoding="async"><figcaption>Crédito da imagem: ${e(item.imageCredit)}</figcaption></figure>` : '';
+  const image = item.imageUrl ? `\n    <figure><img src="${e(item.imageUrl)}" alt="Imagem da publicação original no ${e(item.sourceName)}" loading="lazy" decoding="async"><figcaption>${e(newsImageAttribution(item))} · Publicação: ${e(formatDate(item.publishedAt, item))}</figcaption></figure>` : '';
   const ogImage = item.imageUrl ? `\n  <meta property="og:image" content="${e(item.imageUrl)}">\n  <meta property="og:image:alt" content="Imagem da publicação original no ${e(item.sourceName)}">` : '';
   return `<!doctype html>
 ${HTML_MARKER}
@@ -139,7 +140,7 @@ ${HTML_MARKER}
         <p class="subtitle">Resumo do Catimba · síntese baseada em ${e(item.sourceName)}</p>
         <dl class="attribution">
           <div><dt>Fonte da reportagem</dt><dd>${e(item.sourceName)}</dd></div>
-          <div><dt>Publicação na fonte</dt><dd><time datetime="${e(item.publishedAt)}">${e(formatDate(item.publishedAt))}</time> (Brasília)</dd></div>
+          <div><dt>Publicação na fonte</dt><dd><time datetime="${e(item.publishedAt)}">${e(formatDate(item.publishedAt, item))}</time></dd></div>
           <div><dt>Autoria na fonte</dt><dd>${e(author)}</dd></div>
           <div><dt>Síntese do Catimba</dt><dd>Conferida em ${e(item.checkedAt)}</dd></div>
         </dl>

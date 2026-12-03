@@ -10,8 +10,13 @@ on:
       - 'scripts/build-reading-edition.cjs'
       - 'reading-edition-qa.cjs'
       - 'news-impact.js'
+      - 'news-home.js'
+      - 'news-time.js'
+      - 'news-time-qa.cjs'
+      - 'news-context-qa.cjs'
       - 'news-curation-data.json'
       - 'scripts/retain-impact-news.cjs'
+      - 'scripts/enrich-news-context.cjs'
       - 'impact-retention-qa.cjs'
       - 'club-catalog-data.json'
   schedule:
@@ -95,10 +100,14 @@ jobs:
           python scripts/test_update_news.py
           node reading-edition-qa.cjs
           node impact-retention-qa.cjs
+          node news-time-qa.cjs
+          node news-context-qa.cjs
       - name: Coletar manchetes dos últimos sete dias
         run: python scripts/update-news.py
       - name: Preservar notícias relevantes dentro da semana, sem alterar suas datas
         run: node scripts/retain-impact-news.cjs
+      - name: Configurar os horários de publicação por origem, sem alterar o instante UTC
+        run: node scripts/enrich-news-context.cjs
       - name: Preparar a leitura com extratos atribuídos, sem IA
         run: |
           node scripts/build-reading-edition.cjs

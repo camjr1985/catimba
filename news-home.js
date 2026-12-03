@@ -1,5 +1,5 @@
 import {NEWS_CLUBS} from './news-clubs.js?v=20261201-dominio-1';
-import {getNewsImpact,scoreNewsImpact,impactEventKey,newsSourceKey} from './news-impact.js?v=20261202-capa-editorial-1';
+import {getNewsImpact,scoreNewsImpact,impactEventKey,newsSourceKey,validateImpactHold} from './news-impact.js?v=20261202-contexto-noticias-1';
 
 export const HOME_CLUBS=Object.freeze(NEWS_CLUBS.filter(club=>(club.memberships||[]).some(row=>row.competition==='brasileirao'&&String(row.season||club.season)==='2026')));
 const homeClubIds=new Set(HOME_CLUBS.map(club=>club.id));
@@ -75,6 +75,9 @@ function representatives(items,{now,editorialUrls}){
   }
   const prior=groups.get(event);
   if(!prior){groups.set(event,item);continue;}
+  const held=validateImpactHold(item,{now,activeOnly:true}),heldPrior=validateImpactHold(prior,{now,activeOnly:true});
+  if(Boolean(held)!==Boolean(heldPrior)){if(held)groups.set(event,item);continue;}
+  if(held&&heldPrior&&held.startedAt!==heldPrior.startedAt){if(held.startedAt<heldPrior.startedAt)groups.set(event,item);continue;}
   const ownItem=own.has(canonical(item)),ownPrior=own.has(canonical(prior));
   // An authored original takes precedence only within the SAME event. It can
   // never turn a routine training post into an important national headline.
@@ -88,8 +91,15 @@ export function selectImpactHighlights(items,{now=Date.now(),limit=4,editorialUr
  const ranked=representatives((Array.isArray(items)?items:[]).filter(isFootballNews),{now,editorialUrls}),size=boundedLimit(limit,4),selected=[],seen=new Set(),clubs=new Set();
  const fresh=ranked.filter(item=>Date.parse(item.publishedAt)>=Number(now)-72*3600000),pool=fresh.length>=size?fresh:ranked;
  const available=pool.filter(item=>!getNewsImpact(item,{now}).lowPriority);
+ // At most two existing severe stories cross editions. The other slots keep
+ // following the current relevance order, including new breaking events.
+ const held=ranked.filter(item=>validateImpactHold(item,{now,activeOnly:true})).sort((a,b)=>Date.parse(a.impactStartedAt)-Date.parse(b.impactStartedAt));
+ for(const item of held){
+  if(selected.length>=Math.min(2,size))break;const key=canonical(item),ids=clubsOf(item);if(!key||seen.has(key)||ids.some(id=>clubs.has(id)))continue;
+  selected.push(item);seen.add(key);for(const id of ids)clubs.add(id);
+ }
  for(const item of available){
-  if(selected.length>=size)break;const key=canonical(item),ids=clubsOf(item);if(!key||seen.has(key)||diversifyClubs&&ids.some(id=>clubs.has(id)))continue;
+  if(selected.length>=size)break;const key=canonical(item),ids=clubsOf(item);if(!key||seen.has(key)||validateImpactHold(item,{now,activeOnly:true})||diversifyClubs&&ids.some(id=>clubs.has(id)))continue;
   selected.push(item);seen.add(key);for(const id of ids)clubs.add(id);
  }
  return selected;

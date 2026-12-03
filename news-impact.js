@@ -50,6 +50,23 @@ export function getNewsImpact(item,{now=Date.now()}={}){
 export function scoreNewsImpact(item,options){return getNewsImpact(item,options).score;}
 /** Retention is based on severity, while ordering also decays with age. */
 export function isImportantImpact(item,options){const info=getNewsImpact(item,options);return ['futebol','palmeiras'].includes(item?.topic)&&info.current&&info.importance>=80&&!info.lowPriority;}
+const IMPACT_HOLD=48*3600000;
+function holdTimestamp(value){
+ if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/.test(value))return NaN;
+ const stamp=Date.parse(value);return Number.isFinite(stamp)&&new Date(stamp).toISOString().replace('.000Z','Z')===value.replace('.000Z','Z')?stamp:NaN;
+}
+/** Hold timestamps describe the first selection, never the latest collection.
+ * Expired timestamps remain readable history. A zero-length interval is closed
+ * history after a source correction; it can never reserve a headline slot. */
+export function validateImpactHold(item,{now=Date.now(),activeOnly=false}={}){
+ const at=Number(now),published=holdTimestamp(item?.publishedAt),started=holdTimestamp(item?.impactStartedAt),until=holdTimestamp(item?.impactUntil);
+ if(!Number.isFinite(at)||!newsSourceKey(item)||![published,started,until].every(Number.isFinite)||published>started||started>at+SKEW||until<started||until>started+IMPACT_HOLD||until>published+WINDOW||!isImportantImpact(item,{now:at})||activeOnly&&(until<=at||until===started))return null;
+ return{startedAt:new Date(started).toISOString(),until:new Date(until).toISOString()};
+}
+/** Copy only validated public metadata; this helper never starts or extends it. */
+export function getImpactHoldMetadata(item,options){
+ const hold=validateImpactHold(item,options);return hold?{impactStartedAt:hold.startedAt,impactUntil:hold.until}:{};
+}
 const namesToSkip=new Set('segundo ge imprensa internacional nacional brasil futebol brasileiro brasileira clube jogadores jogador atacante atleta idolo tecnico morre morreu morte morto falece falecido obito caso antidoping doping positivo palmeiras flamengo fluminense botafogo vasco gama sao paulo santos corinthians cruzeiro atletico gremio inter bahia vitoria remo coritiba chapecoense mirassol bragantino libertadores conmebol fifa uefa copa brasileirao boston city torcedores homenagens relembre recorde veja ex'.split(' '));
 function subject(item,kind){
  const title=String(item?.title||''),noun=kind==='death'?'(?:morte|falecimento|óbito|obito)':'(?:doping|antidoping)';

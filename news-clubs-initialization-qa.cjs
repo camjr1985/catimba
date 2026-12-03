@@ -43,7 +43,7 @@ const importLocal=reference=>import(new URL(reference,pathToFileURL(path.join(RO
  while(queue.length){const url=queue.shift(),relative=url.pathname.slice(1);if(seen.has(relative))continue;seen.add(relative);assert.ok(fs.existsSync(path.join(ROOT,relative)),`Module exists: ${relative}`);if(changed.has(relative))assert.equal(url.searchParams.get('v'),versionFor(relative),`Fresh entry URI for ${relative}`);const text=read(relative);
   for(const match of text.matchAll(/(?:\bfrom\s*|\bimport\s*\(\s*|\bimport\s*)['"](\.\.?\/[^'"]+)['"]/g)){const dependency=new URL(match[1],url),target=dependency.pathname.slice(1);if(!target.endsWith('.js'))continue;if(changed.has(target)){assert.equal(dependency.searchParams.get('v'),versionFor(target),`${relative} must load corrected ${target}`);cacheEdges++;}if(target==='news-clubs.js')facadeParents.add(relative);queue.push(dependency);}
  }
- assert.deepEqual([...facadeParents].sort(),['app.js','borderos-panel.js','club-logos.js','club-news-link.js','news-home.js','news-reader.js','news.js']);
- console.log(`PASS cache graph: all 7 direct facade importers and ${cacheEdges} affected entry/dependency references use the exact manifest version; the facade singleton remains ${VERSION}.`);
+ assert.deepEqual([...facadeParents].sort(),['app.js','borderos-panel.js','club-logos.js','club-news-link.js','news-home.js','news-reader.js','news-time.js','news.js']);
+ console.log(`PASS cache graph: all 8 direct facade importers and ${cacheEdges} affected entry/dependency references use the exact manifest version; the facade singleton remains ${VERSION}.`);
  console.log('Node-only verification. Confirming the Firefox engine failure is resolved requires the isolated remote rerun.');
 })().catch(error=>{console.error(error);process.exitCode=1;});
