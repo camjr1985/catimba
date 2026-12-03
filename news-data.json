@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-03T12:26:37Z",
+  "updatedAt": "2026-12-03T12:47:49Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-03T12:26:37Z",
+      "lastSuccessAt": "2026-12-03T12:47:49Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-03T12:26:37Z",
+      "lastSuccessAt": "2026-12-03T12:47:49Z",
       "error": null
     }
   ],
@@ -1767,6 +1767,23 @@
     }
   ],
   "items": [
+    {
+      "id": "a8d29a4b23db6571585c",
+      "title": "Max Verstappen anuncia que será pai pela segunda vez com Kelly Piquet",
+      "url": "https://ge.globo.com/motor/formula-1/noticia/2026/12/03/max-verstappen-anuncia-que-sera-pai-pela-segunda-vez-com-kelly-piquet.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-03T12:32:28Z",
+      "topic": "esportes",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/YJ57uwP3EdhSkDo0a5_p-Clw5kM=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/Y/v/YrSHIKToSZPBhSJfglJw/maxverstappen1-1796290264-4043896628208615454-43904777.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Confira o calendário de 2027 da Fórmula 1 O tetracampeão Max Verstappen e a internacionalista Kelly Piquet, filha do tricampeão mundial Nelson Piquet, anunciaram nesta",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
     {
       "id": "0d3591a8738ac30e5786",
       "title": "Central contrata volante ex-Náutico e Mirassol",
@@ -4369,23 +4386,6 @@
       "author": null,
       "displayTimeZone": "Europe/Lisbon",
       "displayTimeZoneLabel": "Lisboa"
-    },
-    {
-      "id": "2afbcff054dd322e7f3a",
-      "title": "Ginástica rítmica: Brasil aposta em clássico imortalizado por Frank Sinatra como nova música em 2027",
-      "url": "https://ge.globo.com/ginastica-ritmica/noticia/2026/12/02/ginastica-ritmica-brasil-aposta-em-classico-imortalizado-por-frank-sinatra-como-nova-musica-em-2027.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-02T23:18:31Z",
-      "topic": "esportes",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/q-pqZhMGpkL1iKtOAWMathMC174=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/j/A/ikUFESTBOsoAnkrD1ryQ/whatsapp-image-2026-12-02-at-20.24.15.jpeg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Camila Ferezin, da ginástica rítmica, recebe prêmio de melhor treinadora no PBO O conjunto do Brasil da ginástica rítmica revelou uma nova música para a",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
     },
     {
       "id": "3638daa1d82620a73f0b",
@@ -11602,44 +11602,6 @@
         "cbf-20380"
       ],
       "sourceBrief": "Independência bate Santa Cruz-AC nos pênaltis e conquista título inédito do Acreano Sub-20 O técnico Kinho Brito avaliou como desafiador o grupo do Independência-AC na",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "8d2d52a911e64f53229e",
-      "title": "De contrato renovado, Kleina pode se tornar segundo técnico com mais jogos pela Ponte Preta",
-      "url": "https://ge.globo.com/sp/campinas-e-regiao/futebol/times/ponte-preta/noticia/2026/11/26/de-contrato-renovado-kleina-pode-se-tornar-segundo-tecnico-com-mais-jogos-pela-ponte-preta.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-11-26T12:31:44Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/k9FfnpOPCiRxVu1ZfJnf6vgyduo=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/Q/g/qZ463qSZANmBiVbicIjQ/55536471323-a020d4f97e-k.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20037"
-      ],
-      "sourceBrief": "Ponte Preta e Kleina chegam a acordo pra renovação de contrato O Boletim Informativo Diário (BID) da CBF oficializou a renovação de contrato de Gilson",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "104c42438b15716cf079",
-      "title": "\"Rei do Acesso\": Pedro Manta chega à nona marca histórica e desabafa sobre sacrifícios no futebol",
-      "url": "https://ge.globo.com/pe/petrolina-regiao/futebol/times/petrolina/noticia/2026/11/26/petrolina-classificado-pernambucano-pedro-manta-rei-do-acesso.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-11-26T12:27:21Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/fGw0_jyM73tUEp1zll_IC-oVgxI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/q/u/AUeXzeQq6s6sZVzyMGtA/dsc-9013.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "ge-2890"
-      ],
-      "sourceBrief": "Pedro Manta celebra classificação do Petrolina no Pernambucano O Petrolina garantiu, com uma rodada de antecedência, a classificação para a segunda fase do Campeonato Pernambucano,",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
