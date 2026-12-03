@@ -1,6 +1,6 @@
 # Notícias automáticas sem IA
 
-O workflow `.github/workflows/news.yml` mantém a coleta a cada duas horas, no minuto 17 (`17 */2 * * *`, UTC), além do disparo manual e do disparo após alterações no coletor. O GitHub pode atrasar execuções agendadas. Não é necessário manter um computador, o console ou uma conversa do Codex abertos.
+O workflow `.github/workflows/news.yml` mantém a coleta a cada 20 minutos, nos minutos 17, 37 e 57 de cada hora (`17,37,57 * * * *`, UTC), além do disparo manual e do disparo após alterações no coletor. O GitHub pode atrasar execuções agendadas. Não é necessário manter um computador, o console ou uma conversa do Codex abertos.
 
 A rotina executa o coletor Python existente e o gerador Node local. Não utiliza modelos de IA, serviços de inferência, APIs pagas de texto ou automações do Codex. Usa apenas as fontes públicas já admitidas pelo coletor e o `GITHUB_TOKEN` do próprio workflow para publicar os dados. O job não solicita outros segredos. A execução deve usar o runner padrão do repositório, sem contratar runner ou serviço adicional.
 

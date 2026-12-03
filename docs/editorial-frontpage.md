@@ -8,9 +8,9 @@ Os cards mostram `Resumo do Catimba` somente para texto próprio. Trechos curtos
 
 Nesta edição, foram apuradas e redigidas dez sínteses novas e doze comentários pontuais. Os campos e parágrafos dos 193 resumos anteriores foram preservados. Os textos distinguem risco de punição aplicada, hipótese de contratação anunciada e cenário pré-jogo de resultado confirmado. Não foi habilitada uma rotina de IA para escrever novas análises.
 
-## Atualização a cada duas horas
+## Atualização a cada 20 minutos
 
-O workflow de notícias mantém `17 */2 * * *`, UTC. Depois do coletor Python, executa `scripts/retain-impact-news.cjs`, seguido de `scripts/build-reading-edition.cjs`. A classificação compartilhada em `news-impact.js` não usa rede, IA ou serviço de tendências.
+O workflow de notícias mantém `17,37,57 * * * *`, UTC. Depois do coletor Python, executa `scripts/retain-impact-news.cjs`, seguido de `scripts/build-reading-edition.cjs`. A classificação compartilhada em `news-impact.js` não usa rede, IA ou serviço de tendências.
 
 A retenção recupera matérias de grande impacto da cópia imutável anterior, desde que ainda estejam dentro da janela de sete dias. `news-curation-data.json` também permite recuperar uma publicação verificada que tenha saído do RSS. Cada entrada possui validade limitada e conserva a data original; não transforma uma reportagem antiga em notícia recém-publicada. Fotos de curadoria só substituem uma imagem ausente ou sem crédito, sempre junto do crédito pareado e sem alterar título ou data atualizados pela fonte.
 

@@ -1,6 +1,6 @@
 # Horário, fonte e continuidade das notícias
 
-O workflow `news.yml` mantém a coleta de duas em duas horas e prepara a leitura sem modelo de IA ou API paga. Os resumos próprios e os comentários já escritos permanecem intactos. Notícias sem texto próprio continuam identificadas como extratos da publicação original; o script não cria opinião atribuída aos apresentadores.
+O workflow `news.yml` mantém a coleta a cada 20 minutos e prepara a leitura sem modelo de IA ou API paga. Os resumos próprios e os comentários já escritos permanecem intactos. Notícias sem texto próprio continuam identificadas como extratos da publicação original; o script não cria opinião atribuída aos apresentadores.
 
 ## Horário de publicação
 

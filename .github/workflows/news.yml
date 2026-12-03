@@ -21,7 +21,7 @@ on:
       - 'impact-retention-qa.cjs'
       - 'club-catalog-data.json'
   schedule:
-    - cron: '17 */2 * * *'
+    - cron: '17,37,57 * * * *'
   workflow_dispatch:
 
 permissions:
