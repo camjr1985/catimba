@@ -20,7 +20,7 @@ export function createGoogleTransport({view,document:doc,measurementId,campaign=
    view['ga-disable-'+measurementId]=false;
    if(!initialized){
     view.dataLayer=view.dataLayer||[];
-    if(typeof view.gtag!=='function')view.gtag=function(){view.dataLayer.push(Array.from(arguments));};
+    if(typeof view.gtag!=='function')view.gtag=function(){view.dataLayer.push(arguments);};
     command('consent','default',DENIED);
     command('set',{page_location:context.page_location,page_referrer:context.referrer||'',page_title:context.page_title,allow_google_signals:false,allow_ad_personalization_signals:false});
     command('consent','update',{...DENIED,analytics_storage:'granted'});
