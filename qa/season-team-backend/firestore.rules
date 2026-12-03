@@ -89,17 +89,14 @@ service cloud.firestore {
     }
 
     // Championship XI: separate documents, no changes to score/receipt contracts.
-    function seasonText(value, maximum, optional) {
-      return value is string && value.size() <= maximum
-        && ((optional && value == '') || (value.size() >= 1
-          && value.matches('^[^[:space:]](.*[^[:space:]])?$')
-          && !value.matches('.*[\\x00-\\x1F\\x7F<>].*')
-          && !value.matches('.*  .*')));
-    }
     function seasonPlayer(player) {
-      return player is map && player.keys().hasAll(['name', 'club'])
-        && player.keys().hasOnly(['name', 'club'])
-        && seasonText(player.name, 60, false) && seasonText(player.club, 80, true);
+      // Access/type checks require both fields; hasOnly rejects every extra key.
+      // One full-match regex per field covers trimming, controls and single spaces.
+      return player is map && player.keys().hasOnly(['name', 'club'])
+        && player.name is string && player.name.size() <= 60
+        && player.name.matches('^[^[:space:]\\x00-\\x1F\\x7F<>]+( [^[:space:]\\x00-\\x1F\\x7F<>]+)*$')
+        && player.club is string && player.club.size() <= 80
+        && player.club.matches('^([^[:space:]\\x00-\\x1F\\x7F<>]+( [^[:space:]\\x00-\\x1F\\x7F<>]+)*)?$');
     }
     function seasonPlayers(players) {
       return players is list && players.size() == 11
@@ -114,8 +111,7 @@ service cloud.firestore {
     }
     function validSeasonTeam() {
       let data = request.resource.data;
-      return data.keys().hasAll(['schemaVersion', 'formation', 'players', 'revision', 'mutationId', 'updatedAt'])
-        && data.keys().hasOnly(['schemaVersion', 'formation', 'players', 'revision', 'mutationId', 'updatedAt'])
+      return data.keys().hasOnly(['schemaVersion', 'formation', 'players', 'revision', 'mutationId', 'updatedAt'])
         && data.schemaVersion == 1 && data.formation in ['4-3-3', '4-4-2', '3-5-2']
         && seasonPlayers(data.players)
         && data.revision is int && data.revision >= 1 && data.revision <= 9007199254740990

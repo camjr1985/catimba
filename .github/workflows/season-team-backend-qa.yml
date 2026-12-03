@@ -52,7 +52,7 @@ jobs:
         run: |
           set -euo pipefail
           env -u FIREBASE_TOKEN -u GOOGLE_APPLICATION_CREDENTIALS "$RUNNER_TEMP/catimba-season-firebase/node_modules/.bin/firebase" --non-interactive emulators:exec --project "$SHARED_PICKS_DEMO_PROJECT" --only firestore --config firebase.json "node --test --test-reporter=tap firestore-rules.emulator.test.cjs && node --test --test-reporter=tap firestore-season-teams.emulator.test.cjs" 2>&1 | tee rules-results.log
-          node -e 'const s=require("node:fs").readFileSync("rules-results.log","utf8");for(const n of [40,20])if(!new RegExp("^# pass "+n+"$","m").test(s)||!new RegExp("^# tests "+n+"$","m").test(s))throw Error("Missing complete Rules suite: "+n);if(/maximum of 1000|^# (fail|cancelled|skipped|todo) [1-9]/im.test(s))throw Error("Incomplete or over-budget Rules run");'
+          node -e 'const s=require("node:fs").readFileSync("rules-results.log","utf8");for(const n of [40,21])if(!new RegExp("^# pass "+n+"$","m").test(s)||!new RegExp("^# tests "+n+"$","m").test(s))throw Error("Missing complete Rules suite: "+n);if(/maximum of 1000|^# (fail|cancelled|skipped|todo) [1-9]/im.test(s))throw Error("Incomplete or over-budget Rules run");'
       - name: Conferir fontes intactas
         if: always()
         run: |
