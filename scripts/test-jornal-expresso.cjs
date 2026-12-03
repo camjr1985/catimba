@@ -195,7 +195,9 @@ test('consent, login e desafio não são aceitos como shell público',() => {
 });
 test('canonical disponível no shell deve corresponder ao mesmo vídeo',() => {
   assert.equal(m.verifyWatch(publicShell(`<link rel="canonical" href="${m.videoUrls(newer.id).watchUrl}">`),newer,NOW),'public-shell');
-  for(const extra of [`<link rel="canonical" href="${m.videoUrls(video.id).watchUrl}">`,`<link rel="canonical" href="https://evil.example/">`,`<link rel="canonical" href="${m.videoUrls(newer.id).watchUrl}"><link rel="canonical" href="${m.videoUrls(newer.id).watchUrl}">`]) rejects(()=>m.verifyWatch(publicShell(extra),newer,NOW),'watch-identity-mismatch');
+  assert.equal(m.verifyWatch(publicShell('<link rel="canonical" href="undefined">'),newer,NOW),'public-shell');
+  for(const extra of [`<link rel="canonical" href="${m.videoUrls(video.id).watchUrl}">`,`<link rel="canonical" href="https://evil.example/">`,`<link rel="canonical" href="${m.videoUrls(newer.id).watchUrl}"><link rel="canonical" href="${m.videoUrls(newer.id).watchUrl}">`,'<link rel="canonical" href="undefinedx">','<link rel="canonical" href="Undefined">','<link rel="canonical" href="null">','<link rel="canonical" href=" undefined ">','<link rel="canonical" href="">','<link rel="canonical">','<link rel="canonical" href="undefined"><link rel="canonical" href="undefined">']) rejects(()=>m.verifyWatch(publicShell(extra),newer,NOW),'watch-identity-mismatch');
+  rejects(()=>m.verifyWatch(publicShell(watch(video)+'<link rel="canonical" href="undefined">'),newer,NOW),'watch-identity-mismatch');
 });
 test('publicação futura continua recusada antes de qualquer shell ou oEmbed',async() => {
   const future={...newer,publishedAt:'2026-12-03T19:00:00.000Z'},previous=snapshot(),f=fake({rows:[future],watchBody:publicShell()}),result=await m.collect({previous,fetcher:f.fetcher,now:NOW});assert.equal(result.changed,false);assert.equal(result.reason,'no-journal');assert.equal(result.snapshot,previous);assert.equal(f.calls.length,1);

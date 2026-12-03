@@ -159,7 +159,7 @@ function verifyWatch(html, video, now) {
       if (/accounts\.google\.|consent\.google\.|(?:^|\/)(?:signin|login|sorry|challenge|consent)(?:[/?#]|$)/i.test(action)) fail('watch-interstitial');
     }
     const canonical = [...visibleHtml.matchAll(/<link\b[^>]*>/gi)].map(match => htmlAttributes(match[0])).filter(attrs => String(attrs.rel || '').toLowerCase().split(/\s+/).includes('canonical'));
-    if (canonical.length > 1 || canonical.length === 1 && canonical[0].href !== videoUrls(video.id).watchUrl) fail('watch-identity-mismatch');
+    if (canonical.length > 1 || canonical.length === 1 && ![videoUrls(video.id).watchUrl,'undefined'].includes(canonical[0].href)) fail('watch-identity-mismatch');
     return 'public-shell';
   }
   function one(key, required = true) { const rows = [...new Set(meta.get(key) || [])]; if (rows.length !== 1) { if (!rows.length && !required) return null; fail('invalid-watch-meta'); } return rows[0]; }
