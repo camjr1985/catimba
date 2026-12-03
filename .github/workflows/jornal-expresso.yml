@@ -1,0 +1,116 @@
+name: Atualizar Jornal Expresso do Resenha
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: catimba-jornal-expresso-feed
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.repository == 'camjr1985/catimba' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Conferir o coletor sem rede
+        run: node scripts/test-jornal-expresso.cjs
+      - name: Recuperar o último jornal de uma origem imutável
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const fs = require('node:fs'), path = require('node:path');
+            const {createHash} = require('node:crypto'), {TextDecoder} = require('node:util');
+            const {validateSnapshot} = require(path.resolve('scripts/update-jornal-expresso.cjs'));
+            const branch = 'codex/jornal-expresso-feed', file = 'jornal-expresso-data.json';
+            const directory = 'output/jornal-feed-baseline', validSha = x => typeof x === 'string' && /^[a-f0-9]{40}$/.test(x);
+            const {data:repo} = await github.rest.repos.get(context.repo);
+            if (context.repo.owner !== 'camjr1985' || context.repo.repo !== 'catimba' || context.ref !== 'refs/heads/main' || repo.private !== false) throw new Error('Exige o repositório público e a main autorizados.');
+            const baseline = {version:1, branch, branchExists:true, head:null, tree:null, file:null};
+            try {
+              const {data} = await github.rest.git.getRef({...context.repo, ref:`heads/${branch}`});
+              baseline.head = data.object?.sha;
+            } catch (error) {
+              if (error.status !== 404) throw error;
+              baseline.branchExists = false; baseline.head = context.sha;
+            }
+            if (!validSha(baseline.head)) throw new Error('Origem do jornal inválida.');
+            const {data:commit} = await github.rest.git.getCommit({...context.repo, commit_sha:baseline.head});
+            if (commit.sha !== baseline.head || !validSha(commit.tree?.sha)) throw new Error('Árvore de origem inválida.');
+            baseline.tree = commit.tree.sha;
+            const {data} = await github.rest.repos.getContent({...context.repo, path:file, ref:baseline.head});
+            if (data.type !== 'file' || data.encoding !== 'base64' || !Number.isInteger(data.size) || data.size <= 0 || data.size > 16000 || !validSha(data.sha)) throw new Error('Snapshot remoto inválido.');
+            const encoded = data.content.replace(/\s/g,''), bytes = Buffer.from(encoded,'base64');
+            if (bytes.length !== data.size || bytes.toString('base64') !== encoded) throw new Error('Envelope remoto inválido.');
+            const sha = createHash('sha1').update(Buffer.from(`blob ${bytes.length}\0`)).update(bytes).digest('hex');
+            if (sha !== data.sha) throw new Error('Hash do jornal divergente.');
+            validateSnapshot(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes)));
+            baseline.file = sha;
+            fs.mkdirSync(directory,{recursive:true});
+            fs.writeFileSync(file,bytes);
+            fs.writeFileSync(`${directory}/snapshot.json`,bytes);
+            fs.writeFileSync(`${directory}/baseline.json`,JSON.stringify(baseline));
+      - name: Buscar a edição pública mais recente, sem IA
+        run: |
+          node scripts/update-jornal-expresso.cjs --input jornal-expresso-data.json --output output/jornal-feed-baseline/candidate.json --report output/jornal-feed-baseline/collection.json
+          node scripts/update-jornal-expresso.cjs --validate output/jornal-feed-baseline/candidate.json
+      - name: Publicar somente o snapshot do jornal com confirmação
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const fs = require('node:fs'), path = require('node:path');
+            const {createHash} = require('node:crypto');
+            const {validateSnapshot} = require(path.resolve('scripts/update-jornal-expresso.cjs'));
+            const branch = 'codex/jornal-expresso-feed', file = 'jornal-expresso-data.json', directory = 'output/jornal-feed-baseline';
+            const validSha = x => typeof x === 'string' && /^[a-f0-9]{40}$/.test(x);
+            const baseline = JSON.parse(fs.readFileSync(`${directory}/baseline.json`,'utf8'));
+            if (baseline.version !== 1 || baseline.branch !== branch || typeof baseline.branchExists !== 'boolean' || !validSha(baseline.head) || !validSha(baseline.tree) || !validSha(baseline.file)) throw new Error('Origem da publicação inválida.');
+            const text = fs.readFileSync(`${directory}/candidate.json`,'utf8'), snapshot = JSON.parse(text), previous = JSON.parse(fs.readFileSync(`${directory}/snapshot.json`,'utf8'));
+            validateSnapshot(snapshot); validateSnapshot(previous);
+            if (!text || Buffer.byteLength(text,'utf8') > 16000 || Date.parse(snapshot.video.publishedAt) < Date.parse(previous.video.publishedAt) || (snapshot.video.id !== previous.video.id && snapshot.video.publishedAt === previous.video.publishedAt)) throw new Error('A edição não pode retroceder ou trocar identidade sem publicação mais recente.');
+            const collection = JSON.parse(fs.readFileSync(`${directory}/collection.json`,'utf8'));
+            if (typeof collection.reason !== 'string' || !/^[a-z-]{1,60}$/.test(collection.reason) || collection.videoId !== snapshot.video.id) throw new Error('Relatório de coleta divergente.');
+            const shaFor = value => {const bytes=Buffer.from(value,'utf8');return createHash('sha1').update(Buffer.from(`blob ${bytes.length}\0`)).update(bytes).digest('hex');};
+            const expected = shaFor(text);
+            async function assertOriginalHead() {
+              try {
+                const {data} = await github.rest.git.getRef({...context.repo,ref:`heads/${branch}`});
+                if (!baseline.branchExists || data.object?.sha !== baseline.head) throw new Error('Origem alterada: publicação cancelada sem sobrescrever.');
+              } catch (error) {if (error.status === 404 && !baseline.branchExists) return;throw error;}
+            }
+            await assertOriginalHead();
+            let publishedHead = baseline.head;
+            if (!baseline.branchExists || expected !== baseline.file) {
+              const {data:blob} = await github.rest.git.createBlob({...context.repo,content:Buffer.from(text,'utf8').toString('base64'),encoding:'base64'});
+              if (blob.sha !== expected) throw new Error('Blob divergente.');
+              const {data:tree} = await github.rest.git.createTree({...context.repo,base_tree:baseline.tree,tree:[{path:file,mode:'100644',type:'blob',sha:blob.sha}]});
+              if (!validSha(tree.sha)) throw new Error('Árvore divergente.');
+              const {data:commit} = await github.rest.git.createCommit({...context.repo,message:'Atualizar edição pública do Jornal Expresso sem IA',tree:tree.sha,parents:[baseline.head]});
+              if (!validSha(commit.sha) || commit.tree?.sha !== tree.sha || commit.parents?.length !== 1 || commit.parents[0].sha !== baseline.head) throw new Error('Commit divergente.');
+              await assertOriginalHead();
+              if (baseline.branchExists) await github.rest.git.updateRef({...context.repo,ref:`heads/${branch}`,sha:commit.sha,force:false});
+              else await github.rest.git.createRef({...context.repo,ref:`refs/heads/${branch}`,sha:commit.sha});
+              publishedHead = commit.sha;
+            }
+            const {data:ref} = await github.rest.git.getRef({...context.repo,ref:`heads/${branch}`});
+            if (ref.object?.sha !== publishedHead) throw new Error('Confirmação da referência divergente.');
+            const {data:readback} = await github.rest.repos.getContent({...context.repo,path:file,ref:publishedHead});
+            if (readback.sha !== expected || readback.encoding !== 'base64' || Buffer.from(readback.content,'base64').toString('utf8') !== text) throw new Error('Confirmação do conteúdo divergente.');
+            core.info(`Jornal confirmado: ${snapshot.video.id}, publicado em ${snapshot.video.publishedAt}. Sem IA.`);
+            if (!['updated','unchanged'].includes(collection.reason)) core.warning(`Consulta: ${collection.reason}. Última cópia válida preservada.`);
+            await core.summary.addHeading('Jornal Expresso do Resenha').addTable([
+              [{data:'Vídeo',header:true},{data:'Publicação original',header:true},{data:'Resultado',header:true},{data:'Consulta',header:true}],
+              [snapshot.video.id,snapshot.video.publishedAt,expected===baseline.file?'Última edição válida mantida':'Nova edição publicada',collection.reason]
+            ]).write();

@@ -21,6 +21,10 @@ on:
       - 'scripts/enrich-news-context.cjs'
       - 'impact-retention-qa.cjs'
       - 'club-catalog-data.json'
+      - '.github/workflows/jornal-expresso.yml'
+      - 'scripts/update-jornal-expresso.cjs'
+      - 'scripts/test-jornal-expresso.cjs'
+      - 'jornal-expresso-data.json'
   workflow_call:
   workflow_dispatch:
 
@@ -32,6 +36,12 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  jornal:
+    name: Jornal Expresso mais recente do canal
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    uses: ./.github/workflows/jornal-expresso.yml
   update:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
