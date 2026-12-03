@@ -1,0 +1,56 @@
+name: Conferir lives do Catimba
+
+on:
+  schedule:
+    - cron: '2-59/5 * * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/live-highlight.yml'
+      - 'scripts/update-catimba-live.cjs'
+      - 'scripts/test-update-catimba-live.cjs'
+      - 'scripts/publish-catimba-live.cjs'
+      - 'scripts/test-publish-catimba-live.cjs'
+      - 'catimba-live-data.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: catimba-live-feed
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.repository == 'camjr1985/catimba' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24.22.3'
+      - name: Conferir os sinais de live e a publicação isolada
+        run: |
+          node scripts/test-update-catimba-live.cjs
+          node scripts/test-publish-catimba-live.cjs
+      - name: Conferir os canais e publicar somente o estado público das lives
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const fs = require('node:fs'), path = require('node:path');
+            const {collectSnapshot,validateSnapshot} = require(path.resolve('scripts/update-catimba-live.cjs'));
+            const {refreshAndPublish} = require(path.resolve('scripts/publish-catimba-live.cjs'));
+            const {snapshot,report} = await refreshAndPublish({github,context,core,collectSnapshot,validateSnapshot});
+            fs.mkdirSync('output/catimba-live',{recursive:true});
+            fs.writeFileSync('output/catimba-live/data.json',JSON.stringify(snapshot,null,2)+'\n');
+            fs.writeFileSync('output/catimba-live/publication.json',JSON.stringify(report,null,2)+'\n');
+            await core.summary.addHeading('Lives do Catimba').addTable([
+              [{data:'Canal',header:true},{data:'Estado confirmado',header:true},{data:'Vídeo',header:true}],
+              ...report.statuses.map(row=>[row.channelId,row.status,row.videoId||'—'])
+            ]).addRaw('Consulta pública sem IA. O destaque expira se a confirmação deixar de ser atual.').write();
