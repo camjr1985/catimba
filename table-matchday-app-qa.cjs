@@ -84,9 +84,9 @@ test('route/view/visibility context changes preserve the focused partial score a
 test('score rendering, persistence, auth-facing hooks and legacy campinhos functions are byte-identical to the published app',()=>{
   for(const name of ['validateState','persist','renderGames','renderStandings','getSharedPicksHooks','getDomainMigrationHooks','renderMatchPitches','applyLiveMatch'])assert.equal(extract(source,name),extract(base,name),name);
 });
-test('module graph changes only the three compatible imports and adds the date helper and new panel',()=>{
+test('module graph changes only the permitted query revisions and adds the date helper and new panel',()=>{
   const imports=text=>[...text.matchAll(/^import .* from '([^']+)';/gm)].map(match=>match[1]);
-  const expected=imports(base).map(value=>value.replace('./match-pitches.js?v=20261127-arraste','./match-pitches.js?v=20261202-identidade-campinhos-1').replace('./live-match-data.js?v=20261130-todas-series','./live-match-data.js?v=20261202-jogos-hoje-1').replace('./match-explorer.js?v=20261130-qualidade','./match-explorer.js?v=20261202-jogos-hoje-1'));
+  const expected=imports(base).map(value=>value.replace('./match-pitches.js?v=20261127-arraste','./match-pitches.js?v=20261202-identidade-campinhos-1').replace('./live-match-data.js?v=20261130-todas-series','./live-match-data.js?v=20261202-jogos-hoje-1').replace('./match-explorer.js?v=20261130-qualidade','./match-explorer.js?v=20261202-jogos-hoje-1').replace('./broadcast.js?v=20261130-noticias-tv','./broadcast.js?v=20261203-resenha-1').replace('./live-tv.js?v=20261201-dominio-1','./live-tv.js?v=20261203-resenha-1'));
   const actual=imports(source);assert.deepEqual(actual.filter(value=>!['./live-tv-data.js?v=20261130-todas-series','./table-matchday.js?v=20261202-identidade-campinhos-1'].includes(value)),expected);
   assert.equal(actual.filter(value=>value==='./live-tv-data.js?v=20261130-todas-series').length,1);assert.equal(actual.filter(value=>value==='./table-matchday.js?v=20261202-identidade-campinhos-1').length,1);
 });
