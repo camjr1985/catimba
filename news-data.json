@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-03T09:09:36Z",
+  "updatedAt": "2026-12-03T10:15:04Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-03T09:09:36Z",
+      "lastSuccessAt": "2026-12-03T10:15:04Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-03T09:09:36Z",
+      "lastSuccessAt": "2026-12-03T10:15:04Z",
       "error": null
     }
   ],
@@ -1767,6 +1767,42 @@
     }
   ],
   "items": [
+    {
+      "id": "7e3eed3fe699aad9f95f",
+      "title": "Jornal exalta Neymar e diz que Botafogo está \"à deriva\" após rebaixamento",
+      "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/03/jornal-exalta-neymar-e-diz-que-botafogo-esta-a-deriva-apos-rebaixamento.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-03T09:56:35Z",
+      "topic": "futebol",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/RFmVosZ603_7XLZ3JS2ra_ZcKSI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/3/H/Yrfgz9RLSTkUane8QtMw/rib5036.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Santos 4 x 0 Botafogo | Gols | 38ª rodada | Brasileirão 2026 A queda do Botafogo para a Série B repercutiu na imprensa internacional.",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
+      "id": "49c402288670c4c28349",
+      "title": "Sem a presença de torcedores, Botafogo desembarca discretamente no Rio após rebaixamento",
+      "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/03/sem-torcedores-botafogo-desembarca-discretamente-no-rio-apos-rebaixamento.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-03T09:29:34Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/6Ezsf8F_kxwyN9L0a54j-Ntd_rs=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/8/u/TVBZHcSPOqBB1TwB73zA/whatsapp-image-2026-12-03-at-06.39.48.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "botafogo"
+      ],
+      "sourceBrief": "Santos x Botafogo - Melhores Momentos q Parte da delegação do Botafogo desembarcou discretamente no Rio de Janeiro após a derrota por 4 a 0",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
     {
       "id": "589b7ebdd1560a8e057a",
       "title": "Com orçamento reduzido, Botafogo conta com vendas de jogadores mais valorizados do elenco",
@@ -6281,23 +6317,6 @@
         "world-espn-86"
       ],
       "sourceBrief": "Real Madrid 1 x 2 Alavés | Melhores momentos | 14ª rodada | Campeonato Espanhol 2026 Escalar Vini Jr. e Yan Diomande juntos no time",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
-    },
-    {
-      "id": "8f6f4576fbdcb73ccded",
-      "title": "Özil destaca obsessão de Cristiano Ronaldo por gols e brinca: \"Comigo, teria chegado aos mil há três anos\"",
-      "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/02/ozil-destaca-obsessao-de-cristiano-ronaldo-por-gols-e-brinca-comigo-teria-chegado-aos-mil-ha-tres-anos.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-02T09:26:38Z",
-      "topic": "futebol",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/wPeqzbClhUvnEJ1wV1wpHVotYis=/s.glbimg.com/es/ge/f/original/2016/11/11/gettyimages-105981410_SivYKhn.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Real Madrid 1 x 2 Alavés | Melhores momentos | 14ª rodada | Campeonato Espanhol 2026 Ex-companheiro de Cristiano Ronaldo no Real Madrid, Özil se",
       "author": null,
       "displayTimeZone": "Europe/Lisbon",
       "displayTimeZoneLabel": "Lisboa"
