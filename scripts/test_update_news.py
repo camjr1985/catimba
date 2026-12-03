@@ -2,6 +2,7 @@ import importlib.util
 import json
 from pathlib import Path
 import unittest
+from unittest.mock import patch
 from datetime import datetime, timedelta, timezone
 from xml.sax.saxutils import escape
 
@@ -387,6 +388,299 @@ class NewsTests(unittest.TestCase):
         preserved = news.collect(collected, unavailable, NOW)
         self.assertEqual(preserved["items"], collected["items"])
         self.assertEqual(preserved["sources"][0]["lastSuccessAt"], collected["sources"][0]["lastSuccessAt"])
+
+
+def priority_item(number, title, *, club="flamengo", cup=False, date="2026-11-30T10:00:00Z"):
+    path = "futebol/copa-do-brasil/" if cup else news.CLUB_PATHS.get(club, "futebol/")
+    return news.item_from(title, f"https://ge.globo.com/{path}noticia/2026/11/30/priority-{number}.ghtml", date, GE, NOW)
+
+
+def article_html(item, *, image="https://s2-ge.glbimg.com/photos/final.jpg", caption="Equipe comemora — Foto: Fotógrafo / Agência", description="Final da Copa do Brasil terá os dois clubes em campo no domingo.", structured=None, canonical=None, title=None, published=None, figure_image=None):
+    attr = lambda value: escape(str(value), {'"': "&quot;"})
+    title = title or item["title"]
+    published = published or item["publishedAt"]
+    ld = f'<script type="application/ld+json">{json.dumps(structured)}</script>' if structured is not None else ""
+    return ('<html><head><link rel="canonical" href="' + attr(canonical or item["url"]) + '">'
+            '<meta property="og:title" content="' + attr(title + " | Ge") + '">'
+            '<meta property="og:description" content="' + attr(description) + '">'
+            '<meta property="og:image" content="' + attr(image) + '">'
+            '<meta itemprop="datePublished" content="' + attr(published) + '">' + ld + '</head><body>'
+            '<h1 class="content-head__title">' + escape(title) + '</h1>'
+            '<div itemscope itemtype="https://schema.org/VideoObject"><meta itemprop="datePublished" content="2020-01-01T10:00:00Z"></div>'
+            '<figure><img src="' + attr(figure_image or image) + '"><figcaption>' + escape(caption) + '</figcaption></figure>'
+            '<p>Article body must never become a summary, credit or stored field.</p></body></html>').encode()
+
+
+class PostroundTests(unittest.TestCase):
+    def test_cup_topic_feed_is_configured_without_new_publisher(self):
+        self.assertIn("https://pox.globo.com/rss/ge/futebol/copa-do-brasil/", [row["feed"] for row in news.EDITORIAL_FEEDS])
+        self.assertEqual({row["id"] for row in news.EDITORIAL_FEEDS}, {"ge"})
+
+    def test_only_recent_assertive_football_headlines_receive_reservations(self):
+        for title in ["Flamengo é campeão brasileiro", "Campeão brasileiro, Flamengo celebra conquista", "Inter é rebaixado para a Série B em 2027", "Botafogo cai para a Série B", "Inter repete trauma de 2016 e é rebaixado", "Campeão de novo com o Flamengo, atacante celebra"]:
+            with self.subTest(title=title):
+                self.assertEqual(news.priority_category(priority_item(1, title), NOW), "postround")
+        for title in ["Flamengo pode ser campeão", "Flamengo não é campeão brasileiro", "Inter não foi rebaixado", "Botafogo escapa do rebaixamento", "Inter evita queda para a Série B", "Relembre: Flamengo é campeão em 2019", "Flamengo é campeão brasileiro em 2027", "Flamengo sub-17 é campeão", "Flamengo feminino é campeão", "Aniversário do título: Flamengo é campeão de 2019", "Flamengo é campeão brasileiro?", "Inter corre risco de ser rebaixado", "Não há rebaixados ainda", "Inter foi rebaixado há dez anos", "Flamengo é vice-campeão brasileiro", "Botafogo vai à Série B caso perca"]:
+            with self.subTest(title=title):
+                self.assertIsNone(news.priority_category(priority_item(1, title), NOW))
+        self.assertIsNone(news.priority_category(priority_item(1, "Flamengo é campeão", date="2026-11-26T10:00:00Z"), NOW))
+
+    def test_old_important_story_survives_six_newer_routines_without_erasing_club_minima(self):
+        champion = priority_item(100, "Flamengo é campeão brasileiro", date="2026-11-28T10:00:00Z")
+        routines = [priority_item(number, "Flamengo prepara os próximos treinos") for number in range(10)]
+        others = [priority_item(200 + number, "Bahia prepara os próximos treinos", club="bahia") for number in range(10)]
+        selected = news.select_items([champion, *routines, *others, champion], now=NOW)
+        self.assertIn(champion["id"], {row["id"] for row in selected})
+        self.assertEqual(len(selected), len({row["id"] for row in selected}))
+        self.assertGreaterEqual(sum("bahia" in row["clubIds"] for row in selected), 3)
+        self.assertEqual(next(row["publishedAt"] for row in selected if row["id"] == champion["id"]), champion["publishedAt"])
+
+    def test_priority_reservations_are_bounded_and_do_not_reserve_all_one_club(self):
+        facts = [priority_item(number, "Clube é campeão brasileiro", cup=True) for number in range(30)]
+        previews = [priority_item(100 + number, "Final da Copa do Brasil: onde assistir", cup=True) for number in range(30)]
+        chosen = news.priority_items([*facts, *previews], NOW)
+        self.assertEqual(sum(news.priority_category(item, NOW) == "postround" for item in chosen), 12)
+        self.assertEqual(sum(news.priority_category(item, NOW) == "cup-preview" for item in chosen), 4)
+        same_club = [priority_item(number, "Flamengo é campeão brasileiro") for number in range(30)]
+        self.assertEqual(len(news.priority_items(same_club, NOW)), 2)
+
+    def test_jsonld_image_identity_and_credit_are_bound_to_the_exact_article(self):
+        item = priority_item(1, "Flamengo é campeão brasileiro")
+        image = {"@type": "ImageObject", "url": "https://s2-ge.glbimg.com/real.jpg", "width": 1200, "height": 800, "creditText": "Agência da fotografia"}
+        article = {"@type": "NewsArticle", "headline": item["title"], "datePublished": item["publishedAt"], "mainEntityOfPage": {"@id": item["url"]}, "image": image, "author": {"name": "Repórter não é crédito fotográfico"}}
+        self.assertEqual(news.article_image(article_html(item, structured=article), item), (image["url"], image["creditText"]))
+        for field, value in [("headline", "Outra notícia de futebol"), ("datePublished", "2026-11-20T10:00:00Z"), ("mainEntityOfPage", "https://ge.globo.com/futebol/noticia/2026/11/30/outra.ghtml")]:
+            changed = {**article, field: value}
+            # Also remove the independent valid OG proof in this probe.
+            raw = article_html(item, structured=changed, title="Outra manchete de futebol", published="2020-01-01T10:00:00Z")
+            self.assertEqual(news.article_image(raw, item), (None, None))
+
+    def test_ge_og_uses_first_article_date_and_only_its_image_caption(self):
+        item = priority_item(1, "Botafogo é rebaixado para a Série B", club="botafogo")
+        raw = article_html(item)
+        self.assertEqual(news.article_image(raw, item), ("https://s2-ge.glbimg.com/photos/final.jpg", "Fotógrafo / Agência"))
+        other_figure = article_html(item, figure_image="https://s2-ge.glbimg.com/other.jpg")
+        self.assertEqual(news.article_image(other_figure, item), ("https://s2-ge.glbimg.com/photos/final.jpg", None))
+        for changed in [article_html(item, canonical=item["url"].replace("priority-1", "other")), article_html(item, title="Outra notícia de futebol"), article_html(item, published="2020-01-01T10:00:00Z")]:
+            self.assertEqual(news.article_image(changed, item), (None, None))
+
+    def test_ge_amp_resize_caption_matches_the_full_underlying_photo_not_its_basename(self):
+        item = priority_item(1, "Botafogo é rebaixado para a Série B", club="botafogo")
+        origin = "i.s3.glbimg.com/v1/AUTH_publisher/internal_photos/bs/2026/A/B/unique/photo.jpg"
+        og = "https://s2-ge.glbimg.com/signature/3000x0/https://" + origin
+        resize = "https://s2-ge.glbimg.com/other/640x0/" + origin
+        raw = article_html(item, image=og, figure_image=resize).replace(b"<img ", b"<amp-img ").replace(b"><figcaption>", b"></amp-img><figcaption>")
+        self.assertEqual(news.article_image(raw, item), (og, "Fotógrafo / Agência"))
+        unrelated = raw.replace(resize.encode(), resize.replace("unique/photo", "different/photo").encode())
+        self.assertEqual(news.article_image(unrelated, item), (og, None))
+        # A publisher can use a shorter OG headline while its H1 is the RSS
+        # headline. Matching either EXACT same-article headline is sufficient.
+        shortened = raw.replace((item["title"] + " | Ge").encode(), b"Botafogo cai para a Segunda Divisao | Ge")
+        self.assertEqual(news.article_image(shortened, item), (og, "Fotógrafo / Agência"))
+
+    def test_image_placeholder_and_foreign_host_never_become_cover_photos(self):
+        item = priority_item(1, "Flamengo é campeão brasileiro")
+        for image in ["https://s2-ge.glbimg.com/staticshare.png", "https://s2-ge.glbimg.com/default.jpg", "https://s2-ge.glbimg.com/placeholder.jpg", "https://evil.test/photo.jpg", "https://s2-ge.glbimg.com.evil.test/photo.jpg"]:
+            self.assertEqual(news.article_image(article_html(item, image=image), item), (None, None))
+        self.assertEqual(news.article_image(article_html(item, image="https://s2-ge.glbimg.com/photo.jfif"), item)[0], "https://s2-ge.glbimg.com/photo.jfif")
+
+    def test_image_metadata_author_is_never_used_as_photo_credit(self):
+        item = priority_item(1, "Flamengo é campeão brasileiro")
+        base = {"@type": "NewsArticle", "headline": item["title"], "datePublished": item["publishedAt"], "image": {"@type": "ImageObject", "url": "https://s2-ge.glbimg.com/photo.jpg"}, "author": {"name": "Nome do repórter"}}
+        self.assertEqual(news.article_image(article_html(item, structured=base), item), ("https://s2-ge.glbimg.com/photo.jpg", None))
+        holder = {**base, "image": {**base["image"], "copyrightHolder": {"name": "Agência proprietária"}}}
+        self.assertEqual(news.article_image(article_html(item, structured=holder), item)[1], "Agência proprietária")
+        caption = {**base, "image": {**base["image"], "caption": "Time campeão — Foto: Agência vinculada"}}
+        self.assertEqual(news.article_image(article_html(item, structured=caption), item)[1], "Agência vinculada")
+
+    def test_enrichment_preserves_original_facts_and_handles_timeout_without_leaking(self):
+        item = priority_item(1, "Flamengo é campeão brasileiro")
+        original = dict(item)
+        enriched = news.enrich_priority_images([item], lambda url: article_html(item), NOW)[0]
+        self.assertEqual({key: value for key, value in enriched.items() if key not in {"imageUrl", "imageCredit"}}, {key: value for key, value in original.items() if key not in {"imageUrl", "imageCredit"}})
+        self.assertEqual(item, original)
+        def timeout(url):
+            raise TimeoutError("private debug details")
+        self.assertEqual(news.enrich_priority_images([item], timeout, NOW), [original])
+        existing = {**item, "imageUrl": "https://s2-ge.glbimg.com/existing.jpg", "imageCredit": "Original"}
+        self.assertEqual(news.enrich_priority_images([existing], lambda url: self.fail("No request for an existing photo"), NOW), [existing])
+
+    def test_cup_index_discovery_rejects_foreign_tracking_stale_future_and_caps_at_eight(self):
+        valid = [priority_item(number, "Final da Copa do Brasil: onde assistir", cup=True)["url"] for number in range(20)]
+        bad = [valid[0].replace("ge.globo.com", "evil.test"), valid[0] + "?secret=x", valid[0] + "#section", valid[0].replace("2026/11/30", "2026/11/10"), valid[0].replace("2026/11/30", "2026/12/02"), valid[0].replace("https://", "https://user@")]
+        index = ("<html>" + "".join('<a href="' + escape(url) + '">notícia</a>' for url in [*bad, *valid, *valid]) + "</html>").encode()
+        links = news.cup_article_links(index, NOW)
+        self.assertEqual(len(links), 8)
+        self.assertTrue(set(links).issubset(valid))
+        self.assertEqual(len(links), len(set(links)))
+
+    def test_cup_article_outside_rss_is_discovered_with_its_original_date(self):
+        item = priority_item(1, "Ingressos para a final da Copa do Brasil estão esgotados", cup=True)
+        index = ('<a href="' + item["url"] + '">Final</a>').encode()
+        rss_fetch = lambda source: b"[]" if source["id"] == "palmeiras" else rss([])
+        calls = []
+        def article_fetch(url):
+            calls.append(url)
+            return article_html(item, image="https://s2-ge.glbimg.com/arena.jfif")
+        collected = news.collect(None, rss_fetch, NOW, image_fetcher=article_fetch, cup_index_fetcher=lambda url: index)
+        self.assertEqual(len(collected["items"]), 1)
+        fresh = collected["items"][0]
+        self.assertEqual(fresh["url"], item["url"])
+        self.assertEqual(fresh["publishedAt"], item["publishedAt"])
+        self.assertEqual(fresh["imageUrl"], "https://s2-ge.glbimg.com/arena.jfif")
+        self.assertLessEqual(len(fresh["sourceBrief"].split()), 25)
+        self.assertNotIn("Article body", fresh["sourceBrief"])
+        self.assertEqual(calls, [item["url"]])
+        self.assertEqual(set(collected), {"version", "updatedAt", "windowDays", "maxItems", "sources", "clubFeeds", "items"})
+
+    def test_cup_discovery_requires_its_own_cup_text_identity_date_and_not_a_game_placeholder(self):
+        item = priority_item(1, "Final da Copa do Brasil: confira os ingressos", cup=True)
+        self.assertIsNone(news.cup_item_from_article(article_html(item, title="Mixto monta elenco para estadual", description="Clube prepara a próxima temporada"), item["url"], NOW))
+        self.assertIsNone(news.cup_item_from_article(article_html(item, title="Grêmio x Palmeiras ao vivo", description="Acompanhe o tempo real", image="https://s2-ge.glbimg.com/staticshare.png"), item["url"], NOW))
+        self.assertIsNone(news.cup_item_from_article(article_html(item, published="2026-11-01T10:00:00Z"), item["url"], NOW))
+        self.assertIsNone(news.cup_item_from_article(article_html(item, canonical=item["url"].replace("priority-1", "other")), item["url"], NOW))
+        fresh = news.cup_item_from_article(article_html(item, image="https://s2-ge.glbimg.com/staticshare.png"), item["url"], NOW)
+        self.assertIsNone(fresh["imageUrl"])
+
+    def test_shared_article_budget_cache_and_failure_are_bounded_without_network(self):
+        calls = []
+        def fake(url):
+            calls.append(url)
+            return b"<html>metadata</html>"
+        fetch = news.bounded_article_fetcher(fake)
+        for number in range(16):
+            self.assertEqual(fetch(str(number)), b"<html>metadata</html>")
+        self.assertEqual(fetch("0"), b"<html>metadata</html>")
+        with self.assertRaises(ValueError):
+            fetch("extra")
+        self.assertEqual(len(calls), 16)
+        bad = news.bounded_article_fetcher(lambda url: b"x" * (news.ARTICLE_MAX_BYTES + 1))
+        for _ in range(2):
+            with self.assertRaises(ValueError):
+                bad("same")
+
+    def test_default_collect_remains_offline_injectable_and_index_timeout_preserves_previous(self):
+        old = priority_item(1, "Flamengo é campeão brasileiro")
+        rss_fetch = lambda source: b"[]" if source["id"] == "palmeiras" else rss([])
+        previous = {"version": 1, "items": [old]}
+        self.assertEqual(news.collect(previous, rss_fetch, NOW)["items"], [old])
+        def timeout(url):
+            raise TimeoutError("sensitive network details")
+        result = news.collect(previous, rss_fetch, NOW, image_fetcher=timeout, cup_index_fetcher=timeout)
+        self.assertEqual(result["items"], [old])
+        self.assertNotIn("sensitive network details", json.dumps(result))
+        self.assertIn("Parte dos feeds", result["sources"][0]["error"])
+
+    def test_exact_html_transport_has_eight_second_timeout_size_cap_and_rejects_redirects(self):
+        item = priority_item(1, "Flamengo é campeão brasileiro")
+        requests, handlers = [], []
+        class Response:
+            def __init__(self, url):
+                self.url = url
+            def __enter__(self):
+                return self
+            def __exit__(self, *args):
+                return False
+            def read(self, limit):
+                self_limit.assertEqual(limit, news.ARTICLE_MAX_BYTES + 1)
+                return b"<html>metadata</html>"
+        class Opener:
+            def open(self, request, timeout):
+                requests.append(request.full_url)
+                self_limit.assertEqual(timeout, 8)
+                return Response(request.full_url)
+        self_limit = self
+        def opener(*args):
+            handlers.extend(args)
+            return Opener()
+        with patch.object(news, "build_opener", side_effect=opener):
+            self.assertEqual(news.fetch_article_metadata(item["url"]), b"<html>metadata</html>")
+            self.assertEqual(news.fetch_cup_index(), b"<html>metadata</html>")
+            for url in ["https://evil.test/article.ghtml", "https://ge.globo.com:444/futebol/noticia/2026/11/30/article.ghtml", item["url"] + "?secret=x"]:
+                with self.assertRaises(ValueError):
+                    news.fetch_article_metadata(url)
+            with self.assertRaises(ValueError):
+                handlers[0].redirect_request(news.Request(item["url"]), None, 302, "Found", {}, "http://127.0.0.1/private")
+            with self.assertRaises(ValueError):
+                handlers[1].redirect_request(news.Request(news.CUP_TOPIC_URL), None, 302, "Found", {}, item["url"])
+        self.assertEqual(requests, [item["url"], news.CUP_TOPIC_URL])
+
+    def test_discovery_and_image_enrichment_share_sixteen_attempts_and_four_workers(self):
+        import time
+        from threading import Lock
+        facts = [priority_item(number, "Clube é campeão brasileiro", cup=True) for number in range(12)]
+        cups = [priority_item(100 + number, "Final da Copa do Brasil: ingressos disponíveis", cup=True) for number in range(20)]
+        by_url = {item["url"]: item for item in [*facts, *cups]}
+        index = ("".join('<a href="' + item["url"] + '">Final</a>' for item in cups)).encode()
+        data = rss([(item["title"], item["url"], item["publishedAt"]) for item in facts])
+        feed = lambda source: b"[]" if source["id"] == "palmeiras" else data
+        calls, active, maximum, lock = [], 0, 0, Lock()
+        def article(url):
+            nonlocal active, maximum
+            with lock:
+                calls.append(url)
+                active += 1
+                maximum = max(maximum, active)
+            try:
+                time.sleep(.005)
+                item = by_url[url]
+                return article_html(item, image="https://s2-ge.glbimg.com/staticshare.png" if item in cups else "https://s2-ge.glbimg.com/photo.jpg")
+            finally:
+                with lock:
+                    active -= 1
+        result = news.collect(None, feed, NOW, image_fetcher=article, cup_index_fetcher=lambda url: index)
+        self.assertEqual(len(calls), 16)
+        self.assertEqual(len(calls), len(set(calls)))
+        self.assertLessEqual(maximum, 4)
+        self.assertEqual(sum(url in {item["url"] for item in cups} for url in calls), 8)
+        self.assertEqual(len(result["items"]), len({item["id"] for item in result["items"]}))
+        self.assertLessEqual(len(json.dumps(result).encode()), news.MAX_BYTES)
+
+    def test_completed_team_celebration_requires_the_same_brief_and_enriches_its_missing_photo(self):
+        item = priority_item(1, "Análise: Flamengo festeja com a torcida, mas se vê cercado de incertezas")
+        item["sourceBrief"] = "Maracanã vive clima de celebração pelo décimo título"
+        self.assertEqual(news.priority_category(item, NOW), "postround")
+        self.assertIn(item["id"], {row["id"] for row in news.priority_items([item], NOW)})
+        calls = []
+        def image_fetcher(url):
+            calls.append(url)
+            return article_html(item)
+        enriched = news.enrich_priority_images([item], image_fetcher, NOW)[0]
+        self.assertEqual(calls, [item["url"]])
+        self.assertEqual(enriched["imageUrl"], "https://s2-ge.glbimg.com/photos/final.jpg")
+        self.assertEqual(enriched["publishedAt"], item["publishedAt"])
+        rss_lead = "Leonardo Jardim confirma que não continua no Flamengo Depois de comemorar no Nubank Parque e em festas particulares, o Flamengo enfim conseguiu celebrar o título"
+        self.assertEqual(len(rss_lead.split()), 25)
+        actual_rss_item = {**item, "sourceBrief": rss_lead}
+        self.assertEqual(news.priority_category(actual_rss_item, NOW), "postround")
+        self.assertEqual(news.enrich_priority_images([actual_rss_item], image_fetcher, NOW)[0]["imageUrl"], enriched["imageUrl"])
+        for changed in [
+            {**item, "sourceBrief": "Não há celebração pelo décimo título"},
+            {**item, "sourceBrief": "A festa pelo décimo título será realizada amanhã"},
+            {**item, "sourceBrief": "A torcida aguarda novidades sobre o elenco"},
+            {**item, "title": "Bruno Henrique festeja com a torcida e avalia aposentadoria"},
+            {**item, "sourceBrief": rss_lead.replace("enfim conseguiu", "não conseguiu")},
+            {**item, "sourceBrief": "A torcida acompanha a festa pelo título de 2025"},
+        ]:
+            with self.subTest(changed=changed):
+                self.assertIsNone(news.priority_category(changed, NOW))
+                self.assertEqual(news.enrich_priority_images([changed], lambda url: self.fail("No request for a rejected celebration"), NOW), [changed])
+
+    def test_decisao_club_name_is_not_a_cup_match_phase(self):
+        title = "Decisão Goiana garante vaga inédita na disputa da Copa do Brasil"
+        item = priority_item(1, title, cup=True)
+        self.assertIsNone(news.priority_category(item, NOW))
+        raw = article_html(item, description="Clube assegurou participação na próxima edição da Copa do Brasil")
+        self.assertIsNone(news.cup_item_from_article(raw, item["url"], NOW))
+        for title in [
+            "Final da Copa do Brasil: ingressos esgotados",
+            "Semifinal da Copa do Brasil terá duelo no domingo",
+            "Grêmio e Palmeiras decidem a Copa do Brasil",
+            "Duelo decisivo pela Copa do Brasil movimenta domingo",
+            "Decisão da Copa do Brasil terá estádio cheio",
+        ]:
+            with self.subTest(title=title):
+                self.assertEqual(news.priority_category(priority_item(1, title, cup=True), NOW), "cup-preview")
 
 
 if __name__ == "__main__":

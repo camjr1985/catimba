@@ -10,6 +10,7 @@ on:
       - 'scripts/build-reading-edition.cjs'
       - 'reading-edition-qa.cjs'
       - 'news-impact.js'
+      - 'postround-news-qa.cjs'
       - 'news-home.js'
       - 'news-time.js'
       - 'news-time-qa.cjs'
@@ -102,6 +103,7 @@ jobs:
           node impact-retention-qa.cjs
           node news-time-qa.cjs
           node news-context-qa.cjs
+          node postround-news-qa.cjs
       - name: Coletar manchetes dos últimos sete dias
         run: python scripts/update-news.py
       - name: Preservar notícias relevantes dentro da semana, sem alterar suas datas
