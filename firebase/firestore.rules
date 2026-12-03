@@ -1,0 +1,167 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function knownParticipant(id) {
+      return id in ['carlinhos', 'tiba'];
+    }
+    function roomPublished(roomId) {
+      return get(/databases/$(database)/documents/rooms/$(roomId)).data.published == true;
+    }
+    function roomWritable(roomId) {
+      let room = get(/databases/$(database)/documents/rooms/$(roomId)).data;
+      return room.published == true && room.enabled == true && room.schemaVersion == 1;
+    }
+    // Firebase validates the token; no client-supplied identity field grants ownership.
+    function googleIdentity() {
+      return request.auth != null
+        && request.auth.token.email is string
+        && request.auth.token.email.size() <= 254
+        && request.auth.token.email.matches('^[A-Za-z0-9][A-Za-z0-9._%+-]{0,63}@[A-Za-z0-9][A-Za-z0-9.-]*\\.[A-Za-z]{2,63}$')
+        && request.auth.token.email_verified == true
+        && request.auth.token.firebase.sign_in_provider == 'google.com'
+        && (!('tenant' in request.auth.token.firebase) || request.auth.token.firebase.tenant == '');
+    }
+    function emailMemberOwns(participantId, email) {
+      let member = get(/databases/$(database)/documents/privateGoogleMembers/$(email)).data;
+      return member.keys().hasAll(['participantId', 'active'])
+        && member.keys().hasOnly(['participantId', 'active'])
+        && member.active == true && knownParticipant(member.participantId)
+        && member.participantId == participantId;
+    }
+    function ownsParticipant(participantId) {
+      return googleIdentity()
+        && emailMemberOwns(participantId, request.auth.token.email.lower());
+    }
+    function validScore(home, away) {
+      return (home == null && away == null)
+        || (home is int && away is int && home >= 0 && home <= 99 && away >= 0 && away <= 99);
+    }
+    function validRecord() {
+      let data = request.resource.data;
+      return data.keys().hasAll(['home', 'away', 'revision', 'mutationId', 'updatedAt'])
+        && data.keys().hasOnly(['home', 'away', 'revision', 'mutationId', 'updatedAt'])
+        && validScore(data.home, data.away)
+        && data.revision is int && data.revision >= 1 && data.revision <= 9007199254740990
+        && data.mutationId is string && data.mutationId.matches('^[a-zA-Z0-9][a-zA-Z0-9_-]{7,127}$')
+        && data.updatedAt is timestamp && data.updatedAt == request.time;
+    }
+    function canWrite(roomId, participantId, matchId) {
+      return knownParticipant(participantId) && ownsParticipant(participantId)
+        && roomWritable(roomId)
+        && exists(/databases/$(database)/documents/rooms/$(roomId)/fixtures/$(matchId))
+        && matchingReceipt(roomId, participantId, matchId)
+        && validRecord();
+    }
+    function matchingReceipt(roomId, participantId, matchId) {
+      let receipt = getAfter(/databases/$(database)/documents/rooms/$(roomId)/mutationReceipts/$(request.auth.uid)/operations/$(request.resource.data.mutationId)).data;
+      return receipt.participantId == participantId && receipt.createdAt == request.time
+        && matchId in receipt.recordIds;
+    }
+    function validReceiptPatch(patch, recordId, roomId, participantId, mutationId) {
+      let row = getAfter(/databases/$(database)/documents/rooms/$(roomId)/predictions/$(participantId)/matches/$(recordId)).data;
+      return patch is map
+        && patch.keys().hasAll(['matchId', 'home', 'away', 'expectedRevision'])
+        && patch.keys().hasOnly(['matchId', 'home', 'away', 'expectedRevision'])
+        && patch.matchId == recordId
+        && validScore(patch.home, patch.away)
+        && patch.expectedRevision is int && patch.expectedRevision >= 0 && patch.expectedRevision < 9007199254740990
+        && row.home == patch.home && row.away == patch.away
+        && row.revision == patch.expectedRevision + 1
+        && row.mutationId == mutationId && row.updatedAt == request.time;
+    }
+    function receiptSlot(data, index, roomId, mutationId) {
+      return index >= data.patches.size()
+        || validReceiptPatch(data.patches[index], data.recordIds[index], roomId, data.participantId, mutationId);
+    }
+    function validReceipt(roomId, mutationId) {
+      let data = request.resource.data;
+      return data.keys().hasAll(['participantId', 'recordIds', 'patches', 'createdAt'])
+        && data.keys().hasOnly(['participantId', 'recordIds', 'patches', 'createdAt'])
+        && knownParticipant(data.participantId)
+        && mutationId.matches('^[a-zA-Z0-9][a-zA-Z0-9_-]{7,127}$')
+        && data.recordIds is list && data.patches is list
+        && data.patches.size() >= 1 && data.patches.size() <= 4
+        && data.recordIds.size() == data.patches.size()
+        && data.recordIds.toSet().size() == data.recordIds.size()
+        && data.createdAt is timestamp && data.createdAt == request.time
+        && receiptSlot(data, 0, roomId, mutationId) && receiptSlot(data, 1, roomId, mutationId)
+        && receiptSlot(data, 2, roomId, mutationId) && receiptSlot(data, 3, roomId, mutationId);
+    }
+
+    // Championship XI: separate documents, no changes to score/receipt contracts.
+    function seasonPlayer(player) {
+      // Access/type checks require both fields; hasOnly rejects every extra key.
+      // One full-match regex per field covers trimming, controls and single spaces.
+      return player is map && player.keys().hasOnly(['name', 'club'])
+        && player.name is string && player.name.size() <= 60
+        && player.name.matches('^[^[:space:]\\x00-\\x1F\\x7F<>]+( [^[:space:]\\x00-\\x1F\\x7F<>]+)*$')
+        && player.club is string && player.club.size() <= 80
+        && player.club.matches('^([^[:space:]\\x00-\\x1F\\x7F<>]+( [^[:space:]\\x00-\\x1F\\x7F<>]+)*)?$');
+    }
+    function seasonPlayers(players) {
+      return players is list && players.size() == 11
+        && seasonPlayer(players[0]) && seasonPlayer(players[1]) && seasonPlayer(players[2])
+        && seasonPlayer(players[3]) && seasonPlayer(players[4]) && seasonPlayer(players[5])
+        && seasonPlayer(players[6]) && seasonPlayer(players[7]) && seasonPlayer(players[8])
+        && seasonPlayer(players[9]) && seasonPlayer(players[10])
+        && [players[0].name.lower(), players[1].name.lower(), players[2].name.lower(),
+            players[3].name.lower(), players[4].name.lower(), players[5].name.lower(),
+            players[6].name.lower(), players[7].name.lower(), players[8].name.lower(),
+            players[9].name.lower(), players[10].name.lower()].toSet().size() == 11;
+    }
+    function validSeasonTeam() {
+      let data = request.resource.data;
+      return data.keys().hasOnly(['schemaVersion', 'formation', 'players', 'revision', 'mutationId', 'updatedAt'])
+        && data.schemaVersion == 1 && data.formation in ['4-3-3', '4-4-2', '3-5-2']
+        && seasonPlayers(data.players)
+        && data.revision is int && data.revision >= 1 && data.revision <= 9007199254740990
+        && data.mutationId is string && data.mutationId.matches('^[a-zA-Z0-9][a-zA-Z0-9_-]{7,127}$')
+        && data.updatedAt is timestamp && data.updatedAt == request.time;
+    }
+
+    // Private ownership configuration is administrator-only; no account email is public.
+    match /privateConfiguration/{document=**} {
+      allow read, write: if false;
+    }
+    match /privateGoogleMembers/{email} {
+      allow get: if googleIdentity() && request.auth.token.email.lower() == email;
+      allow list, create, update, delete: if false;
+    }
+    match /rooms/{roomId} {
+      allow get: if resource.data.published == true;
+      allow list, create, update, delete: if false;
+      match /fixtures/{matchId} {
+        allow get, list: if roomPublished(roomId);
+        allow create, update, delete: if false;
+      }
+      match /mutationReceipts/{uid}/operations/{mutationId} {
+        allow get: if googleIdentity() && request.auth.uid == uid;
+        allow list, update, delete: if false;
+        allow create: if request.auth != null && request.auth.uid == uid
+          && ownsParticipant(request.resource.data.participantId) && roomWritable(roomId)
+          && validReceipt(roomId, mutationId);
+      }
+      match /seasonTeams/{participantId} {
+        allow get: if roomId == 'brasileirao-2026' && knownParticipant(participantId) && roomPublished(roomId);
+        allow list, delete: if false;
+        allow create: if roomId == 'brasileirao-2026' && knownParticipant(participantId)
+          && ownsParticipant(participantId) && roomWritable(roomId) && validSeasonTeam()
+          && request.resource.data.revision == 1;
+        allow update: if roomId == 'brasileirao-2026' && knownParticipant(participantId)
+          && ownsParticipant(participantId) && roomWritable(roomId) && validSeasonTeam()
+          && resource.data.revision is int && request.resource.data.revision == resource.data.revision + 1;
+      }
+      match /predictions/{participantId}/matches/{matchId} {
+        allow get, list: if knownParticipant(participantId) && roomPublished(roomId);
+        allow create: if canWrite(roomId, participantId, matchId) && request.resource.data.revision == 1;
+        allow update: if canWrite(roomId, participantId, matchId)
+          && resource.data.revision is int
+          && request.resource.data.revision == resource.data.revision + 1;
+        allow delete: if false;
+      }
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
