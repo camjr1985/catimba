@@ -1,0 +1,15 @@
+name: Agenda de notícias do Catimba
+
+on:
+  schedule:
+    - cron: '17,37,57 * * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    uses: ./.github/workflows/news.yml
