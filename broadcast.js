@@ -26,7 +26,7 @@ export function mountBroadcastMode({panel,gallery,onChange,onNavigate}={}) {
     const name=make('div','broadcast-brand__name','CATIMBA');
     name.append(make('span','broadcast-brand__subtitle','DO CARLINHOS E TIBA'));
     const podcasts=make('div','broadcast-brand__podcasts');
-    for(const [source,alt,text] of [['assets/logo-resenha.png','Logo do Resenha Esporte+','RESENHA ESPORTE+'],['assets/logo-tiba-cast.png','Logo do Tiba Cast','TIBA CAST']]){
+    for(const [source,alt,text] of [['assets/logo-resenha.png?v=20261203-resenha-1','Logo do Resenha Esporte+','RESENHA ESPORTE+'],['assets/logo-tiba-cast.png','Logo do Tiba Cast','TIBA CAST']]){
       const podcast=make('div','broadcast-brand__podcast'),image=make('img','');
       image.src=source;image.alt=alt;image.width=48;image.height=48;
       podcast.append(image,make('span','',text));podcasts.append(podcast);

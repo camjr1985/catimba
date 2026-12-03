@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 
 function ChannelLogo({ name, asset }) {
+  const revision = asset === 'resenha' ? '?v=20261203-resenha-1' : '';
   return (
     <picture className="brand-channel-logo">
-      <source type="image/webp" srcSet={`assets/hosts/${asset}-160.webp 160w, assets/hosts/${asset}-320.webp 320w`} sizes="52px" />
-      <img src={`assets/hosts/${asset}-160.webp`} alt={name} width="52" height="52" decoding="async" />
+      <source type="image/webp" srcSet={`assets/hosts/${asset}-160.webp${revision} 160w, assets/hosts/${asset}-320.webp${revision} 320w`} sizes="52px" />
+      <img src={`assets/hosts/${asset}-160.webp${revision}`} alt={name} width="52" height="52" decoding="async" />
     </picture>
   );
 }
