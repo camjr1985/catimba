@@ -156,9 +156,14 @@ const publicShell = extra => `<!doctype html><html><head><title> - YouTube</titl
 test('shell público oficial é reconhecido explicitamente sem inventar data',() => {
   assert.equal(m.verifyWatch(publicShell(),newer,NOW),'public-shell');
   assert.equal(m.verifyWatch(publicShell().replace(' - YouTube','YouTube'),newer,NOW),'public-shell');
+  const description='Enjoy the videos and music you love, upload original content, and share it all with friends, family, and the world on YouTube.';
+  const exactPlatform=`<meta name="title" content=""><meta name="description" content="${description}">`;
+  assert.equal(m.verifyWatch(publicShell(exactPlatform),newer,NOW),'public-shell');
+  for(const changed of [exactPlatform.replace('videos','films'),exactPlatform.replace('name="title" content=""','name="title" content="Wrong video"'),exactPlatform.replace('name="description"','itemprop="description"'),exactPlatform.replace('name="title"','property="title"'),exactPlatform.replace('name="title" content=""','name="title"'),exactPlatform + '<meta name="description" content="Different video">']) assert.throws(()=>m.verifyWatch(publicShell(changed),newer,NOW));
 });
 test('shell sem SEO só atualiza após Atom, oEmbed do canal e HEAD válidos',async() => {
-  const f=fake({rows:[newer],watchBody:publicShell()}),result=await m.collect({previous:snapshot(),fetcher:f.fetcher,now:NOW});
+  const platform='<meta name="title" content=""><meta name="description" content="Enjoy the videos and music you love, upload original content, and share it all with friends, family, and the world on YouTube.">';
+  const f=fake({rows:[newer],watchBody:publicShell(platform)}),result=await m.collect({previous:snapshot(),fetcher:f.fetcher,now:NOW});
   assert.equal(result.changed,true);assert.equal(result.watchMode,'public-shell');assert.equal(result.snapshot.video.publishedAt,newer.publishedAt);assert.equal(result.snapshot.video.id,newer.id);assert.equal(f.calls.length,4);assert.deepEqual(f.calls.map(x=>x.method),['GET','GET','GET','HEAD']);
 });
 test('shell repetido mantém a mesma edição e updatedAt',async() => {

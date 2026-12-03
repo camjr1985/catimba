@@ -10,6 +10,7 @@ const CHANNEL_PAGE = `https://www.youtube.com/channel/${CHANNEL_ID}`;
 const FEED_URL = `https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`;
 const MAX_SNAPSHOT = 16000, MAX_FEED = 1000000, MAX_WATCH = 8000000;
 const VIDEO_ID = /^[A-Za-z0-9_-]{11}$/;
+const YOUTUBE_PLATFORM_DESCRIPTION = 'Enjoy the videos and music you love, upload original content, and share it all with friends, family, and the world on YouTube.';
 const ISO_Z = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/;
 const SOURCE_DATE = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.(\d{1,3}))?(Z|[+-]\d{2}:\d{2})$/;
 
@@ -128,10 +129,11 @@ function verifyWatch(html, video, now) {
   if (typeof html !== 'string' || Buffer.byteLength(html) > MAX_WATCH) fail('invalid-watch-size');
   const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)];
   const publicHtml = html.replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi, '');
-  const meta = new Map(); let hasItemprop = false;
+  const meta = new Map(), metaRecords = []; let hasItemprop = false;
   for (const match of publicHtml.matchAll(/<meta\b[^>]*>/gi)) {
     const a = htmlAttributes(match[0]), key = a.property || a.itemprop || a.name;
     if (a.itemprop) hasItemprop = true;
+    if (key) metaRecords.push({attrs:a,key});
     if (!key || a.content === undefined) continue;
     if (!meta.has(key)) meta.set(key, []); meta.get(key).push(a.content);
   }
@@ -139,7 +141,12 @@ function verifyWatch(html, video, now) {
   // exact watch URL returns 200, but that POP publishes no server-rendered
   // video metadata. Do not invent dates from it or read internal player APIs.
   // Atom + official oEmbed + thumbnail HEAD remain mandatory downstream.
-  const selectedMetadata = hasItemprop || [...meta.keys()].some(key => /^(?:og|twitter):/i.test(key) || ['name','title','description','videoid','channelid','identifier','url','image','datepublished','uploaddate','startdate','enddate','islivebroadcast'].includes(key.toLowerCase()));
+  const selectedMetadata = hasItemprop || metaRecords.some(({attrs,key}) => {
+    // Exact, observed platform defaults are not video SEO. This exception is
+    // only considered by the generic-title/no-JSON-LD shell path below.
+    if (!attrs.property && !attrs.itemprop && (attrs.name === 'title' && attrs.content === '' || attrs.name === 'description' && attrs.content === YOUTUBE_PLATFORM_DESCRIPTION)) return false;
+    return /^(?:og|twitter):/i.test(key) || ['name','title','description','videoid','channelid','identifier','url','image','datepublished','uploaddate','startdate','enddate','islivebroadcast'].includes(key.toLowerCase());
+  });
   const hasJsonLd = scripts.some(script => (htmlAttributes(`<script${script[1]}>`).type || '').toLowerCase() === 'application/ld+json');
   const titles = [...publicHtml.matchAll(/<title\b[^>]*>([\s\S]*?)<\/title\s*>/gi)];
   const genericTitle = titles.length === 1 && /^(?:-\s*)?YouTube$/.test(titles[0][1].trim());
