@@ -128,9 +128,10 @@ function verifyWatch(html, video, now) {
   if (typeof html !== 'string' || Buffer.byteLength(html) > MAX_WATCH) fail('invalid-watch-size');
   const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)];
   const publicHtml = html.replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi, '');
-  const meta = new Map();
+  const meta = new Map(); let hasItemprop = false;
   for (const match of publicHtml.matchAll(/<meta\b[^>]*>/gi)) {
     const a = htmlAttributes(match[0]), key = a.property || a.itemprop || a.name;
+    if (a.itemprop) hasItemprop = true;
     if (!key || a.content === undefined) continue;
     if (!meta.has(key)) meta.set(key, []); meta.get(key).push(a.content);
   }
@@ -138,7 +139,7 @@ function verifyWatch(html, video, now) {
   // exact watch URL returns 200, but that POP publishes no server-rendered
   // video metadata. Do not invent dates from it or read internal player APIs.
   // Atom + official oEmbed + thumbnail HEAD remain mandatory downstream.
-  const selectedMetadata = [...meta.keys()].some(key => /^og:/i.test(key) || ['datepublished','uploaddate','startdate','enddate','islivebroadcast'].includes(key.toLowerCase()));
+  const selectedMetadata = hasItemprop || [...meta.keys()].some(key => /^(?:og|twitter):/i.test(key) || ['name','title','description','videoid','channelid','identifier','url','image','datepublished','uploaddate','startdate','enddate','islivebroadcast'].includes(key.toLowerCase()));
   const hasJsonLd = scripts.some(script => (htmlAttributes(`<script${script[1]}>`).type || '').toLowerCase() === 'application/ld+json');
   const titles = [...publicHtml.matchAll(/<title\b[^>]*>([\s\S]*?)<\/title\s*>/gi)];
   const genericTitle = titles.length === 1 && /^(?:-\s*)?YouTube$/.test(titles[0][1].trim());
