@@ -199,7 +199,7 @@ function rig(options = {}) {
   };
 }
 test('workflow mantém cron20min, branch/main guard e concorrência sem cancelamento', () => {
-  assert.match(workflow, /cron: '17,37,57 \* \* \* \*'/);
+  assert.match(workflow, /cron: '17\/20 \* \* \* \*'/);
   assert.match(workflow, /if: github\.ref == 'refs\/heads\/main'/);
   assert.match(workflow, /group: catimba-news-feed\s+cancel-in-progress: false/);
   assert.doesNotMatch(workflow, /models:|OPENAI|ANTHROPIC|force:true|createOrUpdateFileContents/);
