@@ -40,7 +40,18 @@ function clone(value) { return JSON.parse(JSON.stringify(value)); }
     assert.ok(html.includes(HTML_MARKER));
     assert.ok(/^<!doctype html>/u.test(html));
     assert.match(html, /<html lang="pt-BR">/u);
-    assert.ok(!/<(?:script|dialog|iframe|form|input|textarea)\b/iu.test(html), 'Standalone public reading requires no app, modal, editor or scripts');
+    assert.ok(!/<(?:dialog|iframe|form|input|textarea)\b/iu.test(html), 'Standalone public reading requires no app, modal or editor');
+    const scripts = [...html.matchAll(/<script\b[^>]*>[\s\S]*?<\/script>/giu)].map(match => match[0]);
+    assert.deepEqual(scripts, ['<script type="module" src="../../analytics.js?v=20261203-medicao-1"></script>'], 'Only the optional, consent-controlled measurement module may accompany standalone reading');
+    assert.equal((html.match(/<script\b/giu)||[]).length, 1, 'No additional or unclosed script tag is allowed');
+    const measurementArticle = html.match(/<article\b[^>]*>/u)?.[0];
+    assert.equal(attr(measurementArticle, 'data-analytics-article-id'), page.key);
+    assert.equal(attr(measurementArticle, 'data-analytics-article-title'), item.title);
+    assert.equal(attr(measurementArticle, 'data-analytics-source-name'), item.sourceName);
+    assert.equal(attr(measurementArticle, 'data-analytics-content-kind'), 'catimba-summary');
+    assert.equal(attr(measurementArticle, 'data-analytics-page-path'), '/'+page.path);
+    assert.equal(attr(measurementArticle, 'data-analytics-readable'), 'true');
+    assert.ok(html.includes('href="../../analytics.css?v=20261203-medicao-1"'));
     assert.ok(!/localStorage|sessionStorage|document\.cookie|producao=|production:|catimba:news-editorial|catimba:picks/iu.test(html), 'No production or personal state is embedded');
     assert.ok(!/\bon(?:click|load|error)\s*=/iu.test(html));
     assert.equal(page.key, createHash('sha256').update(page.url).digest('hex').slice(0, 16));
@@ -130,5 +141,5 @@ function clone(value) { return JSON.parse(JSON.stringify(value)); }
   const escapedPage = buildSnapshot(unsafeTitle).pages.find(page => page.url === unsafeTitle.items[0].url).html;
   assert.ok(escapedPage.includes('&lt;img src=x onerror=alert(1)&gt; &amp; &quot;teste&quot;'));
   assert.ok(!escapedPage.includes('<img src=x'));
-  console.log(`PASS ${pages.length} standalone HTML pages: verified remote intersection, exact own summaries, canonical/OG metadata, source/date/credit, working root/related links, no JS/private state. Static layout contracts checked; browser geometry remains a separate remote QA.`);
+  console.log(`PASS ${pages.length} standalone HTML pages: verified remote intersection, exact own summaries, canonical/OG metadata, source/date/credit, working root/related links, readable without JS/private state, and only the optional consent-controlled measurement module. Static layout contracts checked; browser geometry remains a separate remote QA.`);
 })().catch(error => { console.error(error); process.exitCode = 1; });

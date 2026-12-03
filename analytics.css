@@ -1,0 +1,59 @@
+/* Optional audience measurement: reading remains available with either choice. */
+.catimba-measurement-panel[hidden],
+.catimba-measurement-status[hidden]{display:none!important}
+.catimba-measurement-panel{
+  position:fixed;
+  z-index:1200;
+  inset:auto max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
+  width:auto;
+  max-width:540px;
+  max-height:calc(100dvh - 24px);
+  overflow:auto;
+  box-sizing:border-box;
+  padding:18px;
+  border:1px solid #6e6e6e;
+  border-radius:12px;
+  background:#fff;
+  color:#181818;
+  box-shadow:0 6px 32px #0003;
+  font:400 14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  overflow-wrap:anywhere;
+}
+.catimba-measurement-panel h2,
+.catimba-measurement-panel h3{margin:0 0 8px;font-size:17px;line-height:1.3;color:inherit}
+.catimba-measurement-panel p{margin:0 0 12px;color:inherit}
+.catimba-measurement-panel a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.catimba-measurement-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.catimba-measurement-actions button,
+.catimba-measurement-preferences{
+  box-sizing:border-box;
+  min-height:44px;
+  max-width:100%;
+  padding:10px 16px;
+  border:1px solid #555;
+  border-radius:7px;
+  background:#fff;
+  color:#181818;
+  font:600 14px/1.35 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  cursor:pointer;
+}
+.catimba-measurement-actions button{flex:1 1 100px}
+.catimba-measurement-actions button:hover,
+.catimba-measurement-preferences:hover{background:#eee}
+.catimba-measurement-actions button:focus-visible,
+.catimba-measurement-preferences:focus-visible,
+.catimba-measurement-panel a:focus-visible{outline:3px solid #005fcc;outline-offset:3px}
+.catimba-measurement-preferences{margin:8px 0;font-weight:500;vertical-align:middle}
+.catimba-measurement-status{font:400 13px/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
+@media(max-width:359px){
+  .catimba-measurement-panel{padding:14px}
+  .catimba-measurement-actions{gap:6px}
+}
+@media(prefers-reduced-motion:reduce){
+  .catimba-measurement-panel{scroll-behavior:auto}
+}
+@media print{
+  .catimba-measurement-panel,.catimba-measurement-preferences,.catimba-measurement-status{display:none!important}
+}
