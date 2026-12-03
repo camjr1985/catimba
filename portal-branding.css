@@ -90,4 +90,4 @@ body #main-content .portal-live-intro__watch:focus-visible{outline:3px solid var
 body #main-content .portal-live-intro__watch[hidden],body #main-content .portal-live-intro__current[hidden]{display:none}
 
 /* Keep an entry to the channel available without claiming it is currently live. */
-body #main-content [data-live-highlight-watch]:not([hidden]) ~ [data-live-highlight-fallback]{display:none}
+body #main-content .portal-live-intro [data-live-highlight-watch]:not([hidden]) ~ [data-live-highlight-fallback]{display:none}
