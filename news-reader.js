@@ -1,6 +1,7 @@
 import {getNewsClub} from './news-clubs.js?v=20261201-dominio-1';
 import {safeStorage,requestJSON,copyText} from './news-platform.js?v=20261130-cux';
 import {newsHref} from './news-routing.js?v=20261201-navegacao-1';
+import {getNewsPagePath} from './news-page-index.js?v=20261130-cux';
 import {formatNewsPublication,newsImageAttribution} from './news-time.js?v=20261202-contexto-noticias-1';
 
 const KEY='catimba:news-editorial:v1',TTL=900000,listeners=new Set();
@@ -64,7 +65,19 @@ export function openNewsReader(item,{production=false,onHighlight,onBroadcast,on
   const availability=make('p','As informações desta notícia ainda não estão disponíveis para leitura no Catimba.','news-reader-availability');
   const updateRegion=make('div',undefined,'news-reader-update-available'),updateStatus=make('p',undefined,'news-reader-update-status'),update=make('button',undefined,'news-reader-update');update.type='button';update.hidden=true;updateStatus.hidden=true;updateStatus.setAttribute('role','status');updateRegion.append(updateStatus,update);
   const attribution=make('footer',undefined,'news-reader-attribution'),source=make('a',`Fonte: ${clean(item.sourceName,100)||'publicação identificada'} · publicação original`,'news-reader-source'),editorialCredit=make('p',undefined,'news-reader-meta');source.href=sourceURL;source.target='_blank';source.rel='noopener noreferrer';source.setAttribute('aria-label',`Fonte: ${clean(item.sourceName,100)||'publicação identificada'} · publicação original (abre em nova aba)`);editorialCredit.hidden=true;attribution.append(source,editorialCredit);current.append(attribution);
-  let closed=false,shown=null,pending=null;
+  let closed=false,shown=null,pending=null,measurementMounted=false,measurementAnnounced=false;
+  const measurementPath=getNewsPagePath(item),measurementId=measurementPath.match(/^noticias\/([a-f0-9]{16})\/$/u)?.[1]||'';
+  function measurementEvent(name,detail){
+    // Measurement is optional: blocked scripts or unavailable CustomEvent must never stop reading.
+    if(production)return;try{const EventType=view.CustomEvent||globalThis.CustomEvent;if(typeof EventType==='function')doc.dispatchEvent(new EventType(name,{detail}));}catch{}
+  }
+  function refreshMeasurement(){
+    if(production)return;
+    const readable=Boolean(shown?.paragraphs?.some(paragraph=>paragraph.trim())||brief),kind=shown?.kind||(brief?'source-excerpt':'unavailable');
+    Object.assign(current.dataset,{analyticsArticleId:measurementId,analyticsArticleTitle:clean(item.title,350),analyticsSourceName:clean(item.sourceName,100),analyticsContentKind:kind,analyticsPagePath:measurementId?'/'+measurementPath:'',analyticsReadable:String(readable)});
+    // A missing excerpt is not a read. If text later becomes available, announce this entry once.
+    if(measurementMounted&&readable&&!measurementAnnounced){measurementAnnounced=true;measurementEvent('catimba:analytics-article-open',{element:current,articleId:measurementId,articleTitle:clean(item.title,350),sourceName:clean(item.sourceName,100),contentKind:kind,pagePath:measurementId?'/'+measurementPath:'',readable});}
+  }
   const signature=record=>JSON.stringify([record?.kind,record?.paragraphs,record?.context,record?.commentary]);
   function renderReading(editorial){
     shown=editorial||null;pending=null;body.replaceChildren();update.hidden=true;updateStatus.hidden=true;editorialCredit.hidden=true;
@@ -78,6 +91,7 @@ export function openNewsReader(item,{production=false,onHighlight,onBroadcast,on
     }else{
       contentKind.textContent='Leitura rápida';if(brief){body.append(make('p','Extrato da fonte','news-reader-kicker'));if(publication)body.append(make('p',`Notícia: ${publication}`,'news-reader-meta'));body.append(make('p',brief,'news-reader-brief'));editorialCredit.textContent='Extrato disponibilizado pela fonte e organizado para leitura no Catimba. A reportagem completa está na publicação original.';editorialCredit.hidden=false;}availability.hidden=Boolean(brief);body.append(availability);
     }
+    refreshMeasurement();
   }
   function offerReading(){
     if(closed)return;const next=getNewsEditorial(item);if(!next||shown?.kind==='catimba-summary'&&next.kind!=='catimba-summary')return;
@@ -124,6 +138,7 @@ export function openNewsReader(item,{production=false,onHighlight,onBroadcast,on
   }
   function finish({restoreFocus=true,reason='programmatic'}={}){
     if(closed)return;closed=true;unsubscribe();doc.removeEventListener?.('keydown',onKey);
+    if(measurementMounted)measurementEvent('catimba:analytics-article-close',{element:current});
     if(opened?.element===current)opened=null;try{if(native)current.close();}catch{}current.remove();
     try{onClose?.({reason});}catch{}
     if(restoreFocus){restore();Promise.resolve().then(()=>{if(doc.activeElement===doc.body||doc.activeElement?.isConnected===false)restore();});}
@@ -132,5 +147,6 @@ export function openNewsReader(item,{production=false,onHighlight,onBroadcast,on
   close.addEventListener('click',()=>finish({reason:'close-button'}));current.addEventListener('cancel',event=>{event.preventDefault();finish({reason:'escape'});});doc.addEventListener?.('keydown',onKey);doc.body.append(current);
   if(native){try{current.showModal();close.focus?.();}catch{native=false;const inline=make('section');inline.className='news-reader news-reader--page news-reader--inline';inline.dataset.newsId=newsId;inline.setAttribute('role','region');inline.setAttribute('aria-labelledby',heading.id);inline.setAttribute('tabindex','-1');while(current.firstChild)inline.append(current.firstChild);current.remove();current=inline;doc.body.append(current);}}
   if(!native){current.setAttribute('data-reader-mode','inline');heading.focus?.();current.scrollIntoView?.({block:'start'});}
+  measurementMounted=true;refreshMeasurement();
   const api={element:current,close:finish};opened=api;return api;
 }

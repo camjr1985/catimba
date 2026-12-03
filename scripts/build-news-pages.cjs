@@ -104,6 +104,8 @@ ${HTML_MARKER}
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <title>${e(item.title)} | Resumo do Catimba</title>
+  <link rel="stylesheet" href="../../analytics.css?v=20261203-medicao-1">
+  <script type="module" src="../../analytics.js?v=20261203-medicao-1"></script>
   <meta name="description" content="${e(description)}">
   <meta name="author" content="Catimba">
   <link rel="canonical" href="${e(canonical)}">
@@ -133,7 +135,7 @@ ${HTML_MARKER}
   </div></header>
   <main class="shell" id="conteudo" tabindex="-1">
     <nav class="breadcrumbs" aria-label="Você está em"><a href="../../?secao=news">Notícias</a> <span aria-hidden="true">/</span> Resumo do Catimba</nav>
-    <article class="article" aria-labelledby="article-title" data-source-url="${e(item.url)}">
+    <article class="article" aria-labelledby="article-title" data-source-url="${e(item.url)}" data-analytics-article-id="${e(item.key)}" data-analytics-article-title="${e(item.title)}" data-analytics-source-name="${e(item.sourceName)}" data-analytics-content-kind="catimba-summary" data-analytics-page-path="/${e(item.path)}" data-analytics-readable="true">
       <header>
         <p class="kicker">Futebol com fonte</p>
         <h1 id="article-title">${e(item.title)}</h1>
