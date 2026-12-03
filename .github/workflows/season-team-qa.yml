@@ -1,0 +1,147 @@
+name: Seleção do campeonato · interface isolada e fonte oficial
+
+on:
+  push:
+    branches: ['codex/season-team-qa-20261203']
+    paths: ['.github/workflows/season-team-qa.yml', 'qa/season-team-*.cjs', 'qa/season-team-fake-service.js']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: catimba-season-team-qa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  synthetic-ui:
+    name: Interface real com serviço sintético · nove casos
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579
+      options: --ipc=host --user 1001
+    defaults:
+      run:
+        shell: bash
+    timeout-minutes: 30
+    env:
+      CUX_SOURCE_REF: ${{ github.sha }}
+      CUX_RUNTIME_REF: 502ca8d19b5c712c3e3ef6213c948207fd2456a6
+      PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24.22.3'
+      - name: Exigir runner isolado, primeiro pai runtime e nove adições de QA
+        run: |
+          export CATIMBA_SOURCE_DIR="$PWD"
+          export CUX_ARTIFACTS_DIR="$PWD/SeasonTeamArtifacts"
+          echo "CATIMBA_SOURCE_DIR=$CATIMBA_SOURCE_DIR" >> "$GITHUB_ENV"
+          echo "CUX_ARTIFACTS_DIR=$CUX_ARTIFACTS_DIR" >> "$GITHUB_ENV"
+          node -e 'if(process.platform!=="linux"||process.env.GITHUB_ACTIONS!=="true"||process.env.RUNNER_OS!=="Linux"||process.versions.node!=="24.22.3"||!/^[a-f0-9]{40}$/.test(process.env.CUX_RUNTIME_REF||""))throw Error("Only pinned isolated Linux Actions and an actual runtime SHA are authorized");require("node:fs").mkdirSync(process.env.CUX_ARTIFACTS_DIR,{recursive:true});'
+          test "$(id -u)" -eq 1001
+          git -c safe.directory="$PWD" rev-parse HEAD > "$CUX_ARTIFACTS_DIR/source-ref.txt"
+          git -c safe.directory="$PWD" rev-parse HEAD^ > "$CUX_ARTIFACTS_DIR/runtime-ref.txt"
+          test "$(cat "$CUX_ARTIFACTS_DIR/runtime-ref.txt")" = "$CUX_RUNTIME_REF"
+          git -c safe.directory="$PWD" diff --name-status "$CUX_RUNTIME_REF" HEAD > "$CUX_ARTIFACTS_DIR/qa-delta.txt"
+          node -e 'const fs=require("node:fs"),path=require("node:path"),actual=fs.readFileSync(path.join(process.env.CUX_ARTIFACTS_DIR,"qa-delta.txt"),"utf8").trim().split(/\r?\n/).sort(),expected=[".github/workflows/season-team-qa.yml","qa/season-team-fixtures.cjs","qa/season-team-harness.cjs","qa/season-team-fake-service.js","qa/season-team.config.cjs","qa/season-team.spec.cjs","qa/season-team-widget.config.cjs","qa/season-team-widget.spec.cjs","qa/season-team-preview.cjs"].map(file=>"A\t"+file).sort();if(JSON.stringify(actual)!==JSON.stringify(expected))throw Error("QA source must be exactly nine additions over the frozen runtime");'
+          git -c safe.directory="$PWD" ls-files -z | xargs -0 sha256sum > "$CUX_ARTIFACTS_DIR/source-sha256.txt"
+          echo "NODE_PATH=$RUNNER_TEMP/catimba-season-team-tools/node_modules" >> "$GITHUB_ENV"
+      - name: Sintaxe do harness, sem navegador local
+        run: |
+          for file in qa/season-team*.cjs qa/season-team-fake-service.js; do node --check "$file"; done
+          node season-team-qa.cjs > "$CUX_ARTIFACTS_DIR/season-team-node.txt"
+          cat "$CUX_ARTIFACTS_DIR/season-team-node.txt"
+      - name: Conferir versão e navegadores da imagem oficial
+        timeout-minutes: 10
+        run: |
+          npm install --prefix "$RUNNER_TEMP/catimba-season-team-tools" --no-audit --no-fund --save-exact @playwright/test@1.65.1
+          node -e 'const fs=require("node:fs"),{chromium,firefox,webkit}=require("@playwright/test");for(const [name,engine]of Object.entries({chromium,firefox,webkit})){const file=engine.executablePath();if(!file.startsWith("/ms-playwright/")||!fs.statSync(file).isFile())throw Error("Missing image browser: "+name);fs.accessSync(file,fs.constants.X_OK);console.log(name+" "+file);}' > "$CUX_ARTIFACTS_DIR/browser-executables.txt"
+          "$RUNNER_TEMP/catimba-season-team-tools/node_modules/.bin/playwright" --version > "$CUX_ARTIFACTS_DIR/playwright-version.txt"
+          node -e 'const fs=require("node:fs"),path=require("node:path");if(fs.readFileSync(path.join(process.env.CUX_ARTIFACTS_DIR,"playwright-version.txt"),"utf8").trim()!=="Version 1.65.1")throw Error("Unexpected Playwright version");'
+          cp "$RUNNER_TEMP/catimba-season-team-tools/package-lock.json" "$CUX_ARTIFACTS_DIR/tools-package-lock.json"
+      - name: Exigir nove casos normais, três por motor
+        run: |
+          "$RUNNER_TEMP/catimba-season-team-tools/node_modules/.bin/playwright" test --config qa/season-team.config.cjs --list --reporter=json > "$CUX_ARTIFACTS_DIR/selected-tests.json"
+          node -e 'const fs=require("node:fs"),path=require("node:path"),r=JSON.parse(fs.readFileSync(path.join(process.env.CUX_ARTIFACTS_DIR,"selected-tests.json"),"utf8")),walk=s=>[...(s.specs||[]).flatMap(spec=>spec.tests||[]),...(s.suites||[]).flatMap(walk)],tests=(r.suites||[]).flatMap(walk),counts=tests.reduce((a,t)=>(a[t.projectName]=(a[t.projectName]||0)+1,a),{});if(tests.length!==9||Object.keys(counts).length!==3||["chromium","firefox","webkit"].some(name=>counts[name]!==3)||tests.some(t=>t.expectedStatus!=="passed"))throw Error("Expected nine normal cases and three per browser");console.log(JSON.stringify({scope:"Actual page/controller with synthetic session/provider; no production Firebase or Google sign-in",counts}));'
+      - name: Visitante, coluna própria, ACK, falha, Auth switch, formação e teclado
+        run: '"$RUNNER_TEMP/catimba-season-team-tools/node_modules/.bin/playwright" test --config qa/season-team.config.cjs --retries=0'
+      - name: Exigir nove aprovações sem skips, flaky ou retry
+        run: |
+          node -e 'const fs=require("node:fs"),path=require("node:path"),r=JSON.parse(fs.readFileSync(path.join(process.env.CUX_ARTIFACTS_DIR,"synthetic/results.json"),"utf8")),s=r.stats||{},walk=x=>[...(x.specs||[]).flatMap(spec=>spec.tests||[]),...(x.suites||[]).flatMap(walk)],tests=(r.suites||[]).flatMap(walk);if(s.expected!==9||s.unexpected!==0||s.skipped!==0||s.flaky!==0||tests.length!==9||tests.some(t=>t.expectedStatus!=="passed"||t.status!=="expected"||t.results?.length!==1||t.results[0].status!=="passed"||t.results[0].retry!==0))throw Error("All nine UI cases must pass once");'
+      - name: Conferir fonte intacta
+        if: always()
+        run: |
+          sha256sum --check "$CUX_ARTIFACTS_DIR/source-sha256.txt"
+          git -c safe.directory="$PWD" diff --exit-code HEAD -- . ':!SeasonTeamArtifacts'
+      - name: Guardar capturas, estado sintético e traces
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: season-team-synthetic-${{ github.sha }}-${{ github.run_id }}
+          path: SeasonTeamArtifacts/
+          if-no-files-found: error
+          retention-days: 14
+
+  official-widget-real:
+    name: Sofascore oficial · probe de rede real em Chromium
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579
+      options: --ipc=host --user 1001
+    defaults:
+      run:
+        shell: bash
+    timeout-minutes: 15
+    env:
+      CUX_SOURCE_REF: ${{ github.sha }}
+      CUX_RUNTIME_REF: 502ca8d19b5c712c3e3ef6213c948207fd2456a6
+      PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24.22.3'
+      - name: Exigir runner e runtime congelados
+        run: |
+          export CATIMBA_SOURCE_DIR="$PWD"
+          export CUX_ARTIFACTS_DIR="$PWD/SeasonTeamWidgetArtifacts"
+          echo "CATIMBA_SOURCE_DIR=$CATIMBA_SOURCE_DIR" >> "$GITHUB_ENV"
+          echo "CUX_ARTIFACTS_DIR=$CUX_ARTIFACTS_DIR" >> "$GITHUB_ENV"
+          node -e 'if(process.platform!=="linux"||process.env.GITHUB_ACTIONS!=="true"||process.env.RUNNER_OS!=="Linux"||process.versions.node!=="24.22.3"||!/^[a-f0-9]{40}$/.test(process.env.CUX_RUNTIME_REF||""))throw Error("Only frozen isolated Linux Actions allowed");require("node:fs").mkdirSync(process.env.CUX_ARTIFACTS_DIR,{recursive:true});'
+          test "$(id -u)" -eq 1001
+          test "$(git -c safe.directory="$PWD" rev-parse HEAD^)" = "$CUX_RUNTIME_REF"
+          git -c safe.directory="$PWD" ls-files -z | xargs -0 sha256sum > "$CUX_ARTIFACTS_DIR/source-sha256.txt"
+          echo "NODE_PATH=$RUNNER_TEMP/catimba-widget-tools/node_modules" >> "$GITHUB_ENV"
+      - name: Preparar somente Chromium da imagem oficial
+        timeout-minutes: 8
+        run: |
+          npm install --prefix "$RUNNER_TEMP/catimba-widget-tools" --no-audit --no-fund --save-exact @playwright/test@1.65.1
+          node -e 'const fs=require("node:fs"),{chromium}=require("@playwright/test"),file=chromium.executablePath();if(!file.startsWith("/ms-playwright/")||!fs.statSync(file).isFile())throw Error("Missing pinned Chromium");'
+      - name: Uma leitura normal do iframe oficial, sem interceptação ou contorno
+        run: |
+          "$RUNNER_TEMP/catimba-widget-tools/node_modules/.bin/playwright" test --config qa/season-team-widget.config.cjs --list --reporter=json > "$CUX_ARTIFACTS_DIR/selected-widget.json"
+          node -e 'const fs=require("node:fs"),path=require("node:path"),r=JSON.parse(fs.readFileSync(path.join(process.env.CUX_ARTIFACTS_DIR,"selected-widget.json"),"utf8")),walk=s=>[...(s.specs||[]).flatMap(spec=>spec.tests||[]),...(s.suites||[]).flatMap(walk)],tests=(r.suites||[]).flatMap(walk);if(tests.length!==1||tests[0].projectName!=="chromium-real-widget"||tests[0].expectedStatus!=="passed")throw Error("Expected one ordinary real-widget probe");'
+          "$RUNNER_TEMP/catimba-widget-tools/node_modules/.bin/playwright" test --config qa/season-team-widget.config.cjs --retries=0
+      - name: Confirmar fonte intacta
+        if: always()
+        run: |
+          sha256sum --check "$CUX_ARTIFACTS_DIR/source-sha256.txt"
+          git -c safe.directory="$PWD" diff --exit-code HEAD -- . ':!SeasonTeamWidgetArtifacts'
+      - name: Guardar resposta, disponibilidade objetiva e PNGs oficiais
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: season-team-widget-real-${{ github.sha }}-${{ github.run_id }}
+          path: SeasonTeamWidgetArtifacts/
+          if-no-files-found: error
+          retention-days: 14
