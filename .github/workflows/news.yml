@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/news.yml'
+      - '.github/workflows/news-schedule.yml'
       - 'scripts/update-news.py'
       - 'scripts/test_update_news.py'
       - 'scripts/build-reading-edition.cjs'
@@ -20,8 +21,7 @@ on:
       - 'scripts/enrich-news-context.cjs'
       - 'impact-retention-qa.cjs'
       - 'club-catalog-data.json'
-  schedule:
-    - cron: '17/20 * * * *'
+  workflow_call:
   workflow_dispatch:
 
 permissions:

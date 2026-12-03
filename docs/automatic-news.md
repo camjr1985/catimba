@@ -1,6 +1,8 @@
 # Notícias automáticas sem IA
 
-O workflow `.github/workflows/news.yml` mantém a coleta a cada 20 minutos, nos minutos 17, 37 e 57 de cada hora (`17,37,57 * * * *`, UTC), além do disparo manual e do disparo após alterações no coletor. O GitHub pode atrasar execuções agendadas. Não é necessário manter um computador, o console ou uma conversa do Codex abertos.
+A única entrada agendada de notícias é `.github/workflows/news-schedule.yml`: a cada 20 minutos, nos minutos 17, 37 e 57 de cada hora (`17,37,57 * * * *`, UTC). Seu job chama `.github/workflows/news.yml` por um caminho local, usando o motor do mesmo commit, sem copiar os passos de coleta ou publicação. O GitHub pode atrasar execuções agendadas. Não é necessário manter um computador, o console ou uma conversa do Codex abertos.
+
+O motor `news.yml` aceita `workflow_call` e conserva os disparos manual e por alterações no coletor. A agenda não possui passos próprios, `secrets: inherit` ou grupo de concorrência. A permissão de escrita fica no job que chama o motor; o grupo único `catimba-news-feed`, sem cancelamento, permanece no motor e serializa coleta e publicação de todos os acionamentos. Alterações na nova agenda também acionam a validação e coleta existentes por `push`.
 
 A rotina executa o coletor Python existente e o gerador Node local. Não utiliza modelos de IA, serviços de inferência, APIs pagas de texto ou automações do Codex. Usa apenas as fontes públicas já admitidas pelo coletor e o `GITHUB_TOKEN` do próprio workflow para publicar os dados. O job não solicita outros segredos. A execução deve usar o runner padrão do repositório, sem contratar runner ou serviço adicional.
 

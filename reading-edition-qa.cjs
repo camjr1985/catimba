@@ -199,7 +199,17 @@ function rig(options = {}) {
   };
 }
 test('workflow mantém cron20min, branch/main guard e concorrência sem cancelamento', () => {
-  assert.match(workflow, /cron: '17\/20 \* \* \* \*'/);
+  const scheduleWorkflow=fs.readFileSync(path.join(root,'.github/workflows/news-schedule.yml'),'utf8').replace(/\r\n/g,'\n');
+  assert.equal(scheduleWorkflow.match(/^on:\n([\s\S]*?)\n\npermissions:/m)?.[1],"  schedule:\n    - cron: '17,37,57 * * * *'");
+  assert.equal(((workflow+'\n'+scheduleWorkflow).match(/^\s*-\s*cron:/gm)||[]).length,1);
+  assert.doesNotMatch(workflow,/^\s*schedule:/m);
+  assert.match(workflow,/^  workflow_call:\s*$/m);
+  assert.ok(workflow.includes("      - '.github/workflows/news-schedule.yml'"));
+  assert.match(scheduleWorkflow,/^permissions:\n  contents: read$/m);
+  assert.match(scheduleWorkflow,/^jobs:\n  update:\n    if: github\.ref == 'refs\/heads\/main'\n    permissions:\n      contents: write\n    uses: \.\/\.github\/workflows\/news\.yml\n?$/m);
+  assert.equal((scheduleWorkflow.match(/^\s*uses:/gm)||[]).length,1);
+  assert.doesNotMatch(scheduleWorkflow,/^\s*(?:push|workflow_dispatch|workflow_call|steps|concurrency|secrets):/m);
+  assert.equal((workflow.match(/^concurrency:/gm)||[]).length,1);
   assert.match(workflow, /if: github\.ref == 'refs\/heads\/main'/);
   assert.match(workflow, /group: catimba-news-feed\s+cancel-in-progress: false/);
   assert.doesNotMatch(workflow, /models:|OPENAI|ANTHROPIC|force:true|createOrUpdateFileContents/);
