@@ -2,9 +2,9 @@
 
 ## Estado da ativação
 
-A integração foi preparada para uma propriedade GA4 exclusiva do Catimba. O ID em `analytics-config.js` deve corresponder a um fluxo Web de `https://catimbafutebol.com.br/`. Um ID vazio mantém a coleta desativada. Não reutilizar IDs de outros projetos.
+Propriedade GA4 **Catimba Futebol**, ID **566971937**, conta **405468558**; fluxo Web **16467273700**, medição **G-DLMPGXX8ZF**. Criados pela sessão interna em 03/12/2026, com fuso America/Sao_Paulo e moeda BRL. As seis dimensões de evento e a métrica de tempo em segundos foram cadastradas; a medição otimizada foi desativada. O ID em `analytics-config.js` deve corresponder a um fluxo Web de `https://catimbafutebol.com.br/`. Um ID vazio mantém a coleta desativada. Não reutilizar IDs de outros projetos.
 
-A criação do fluxo, as definições personalizadas e a confirmação de recebimento devem ser concluídas pela sessão interna antes de considerar a medição ativa. Testes com transporte simulado não comprovam recebimento no Google Analytics.
+A publicação do código e a confirmação de recebimento devem ser concluídas antes de considerar a medição ativa. Testes com transporte simulado não comprovam recebimento no Google Analytics.
 
 ## Configuração da propriedade
 
