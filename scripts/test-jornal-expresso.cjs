@@ -23,7 +23,7 @@ function watch(v = video, extra = '') {
 function oembed(v = video, extra = {}) {
   return {type:'video',provider_name:'YouTube',provider_url:'https://www.youtube.com/',author_url:m.CHANNEL_URL,title:v.title,html:`<iframe src="https://www.youtube.com/embed/${v.id}?feature=oembed"></iframe>`,...extra};
 }
-function fake({rows = [video],xml = feed(rows),watchBody,embedded,posterType = 'image/jpeg',posterStatus = 200,errorAt} = {}) {
+function fake({rows = [video],xml = feed(rows),watchBody,watchType = 'text/html; charset=utf-8',embedded,posterType = 'image/jpeg',posterStatus = 200,errorAt} = {}) {
   const calls = [];
   const fetcher = async (url,{method}) => {
     calls.push({url,method});
@@ -33,7 +33,7 @@ function fake({rows = [video],xml = feed(rows),watchBody,embedded,posterType = '
     const v = rows.find(row => typeof row === 'object' && row.id === id) || video;
     if (method === 'HEAD') return {status:posterStatus,headers:{'content-type':posterType},body:''};
     if (url.includes('/oembed?')) return {status:200,body:JSON.stringify(embedded || oembed(v))};
-    return {status:200,body:watchBody ?? watch(v)};
+    return {status:200,headers:{'content-type':watchType},body:watchBody ?? watch(v)};
   };
   return {fetcher,calls};
 }
@@ -150,6 +150,56 @@ test('nenhum request para host externo ou API interna',async() => {
 test('limite JSON e decodificação UTF8 estrita',() => {
   assert.throws(()=>m.jsonSnapshot(Buffer.alloc(16001),{now:NOW}));assert.throws(()=>m.jsonSnapshot(Buffer.from([0xff,0xff]),{now:NOW}));
   assert.throws(()=>m.jsonSnapshot(Buffer.from(JSON.stringify({...snapshot(),unexpected:true})),{now:NOW}));
+});
+
+const publicShell = extra => `<!doctype html><html><head><title> - YouTube</title><meta name="viewport" content="width=device-width">${extra || ''}</head><body><main id="content"></main></body></html>`;
+test('shell público oficial é reconhecido explicitamente sem inventar data',() => {
+  assert.equal(m.verifyWatch(publicShell(),newer,NOW),'public-shell');
+  assert.equal(m.verifyWatch(publicShell().replace(' - YouTube','YouTube'),newer,NOW),'public-shell');
+});
+test('shell sem SEO só atualiza após Atom, oEmbed do canal e HEAD válidos',async() => {
+  const f=fake({rows:[newer],watchBody:publicShell()}),result=await m.collect({previous:snapshot(),fetcher:f.fetcher,now:NOW});
+  assert.equal(result.changed,true);assert.equal(result.watchMode,'public-shell');assert.equal(result.snapshot.video.publishedAt,newer.publishedAt);assert.equal(result.snapshot.video.id,newer.id);assert.equal(f.calls.length,4);assert.deepEqual(f.calls.map(x=>x.method),['GET','GET','GET','HEAD']);
+});
+test('shell repetido mantém a mesma edição e updatedAt',async() => {
+  const previous=snapshot(),f=fake({watchBody:publicShell()}),result=await m.collect({previous,fetcher:f.fetcher,now:NOW});assert.equal(result.changed,false);assert.equal(result.reason,'unchanged');assert.equal(result.watchMode,'public-shell');assert.equal(result.snapshot,previous);
+});
+test('shell não dispensa oEmbed, identidade, embed ou fotografia',async() => {
+  for(const options of [{embedded:oembed(newer,{author_url:'https://www.youtube.com/@other'})},{embedded:oembed(newer,{title:'Outro Jornal Expresso'})},{embedded:oembed(newer,{html:'<iframe src="https://evil.example/"></iframe>'})},{posterStatus:404},{posterType:'text/html'}]) {
+    const previous=snapshot(),f=fake({rows:[newer],watchBody:publicShell(),...options}),result=await m.collect({previous,fetcher:f.fetcher,now:NOW});assert.equal(result.changed,false);assert.equal(result.snapshot,previous);
+  }
+});
+test('shell exige resposta de documento HTML',async() => {
+  const previous=snapshot(),f=fake({rows:[newer],watchBody:publicShell(),watchType:'application/json'}),result=await m.collect({previous,fetcher:f.fetcher,now:NOW});assert.equal(result.changed,false);assert.equal(result.reason,'invalid-watch-meta');assert.equal(result.snapshot,previous);
+});
+test('SEO parcial jamais cai no reconhecimento de shell',() => {
+  for(const extra of [`<meta property="og:url" content="${m.videoUrls(newer.id).watchUrl}">`,'<meta property="og:type" content="video.other">',`<meta itemprop="datePublished" content="${newer.publishedAt}">`,'<meta itemprop="startDate" content="2026-12-03T19:00:00Z">','<meta itemprop="endDate" content="2026-12-03T19:00:00Z">']) assert.throws(()=>m.verifyWatch(publicShell(extra),newer,NOW));
+});
+test('JSON-LD presente ou malformado nunca é ignorado como shell',() => {
+  for(const extra of ['<script type="application/ld+json">{}</script>','<script type="application/ld+json">INVALID</script>','<script type="application/ld+json">{"@type":"BroadcastEvent","isLiveBroadcast":true,"startDate":"2026-12-03T19:00:00Z"}</script>']) assert.throws(()=>m.verifyWatch(publicShell(extra),newer,NOW));
+});
+test('metadados existentes seguem rígidos mesmo com título genérico de página',() => {
+  for(const extra of [watch(video),watch(newer).replaceAll(newer.publishedAt,video.publishedAt),watch(newer,'<meta itemprop="startDate" content="2026-12-03T19:00:00Z">')]) assert.throws(()=>m.verifyWatch(publicShell(extra),newer,NOW));
+});
+test('página genérica de outra origem editorial não se torna shell YouTube',() => {
+  for(const title of ['Login - YouTube','Before you continue to YouTube','Video unavailable','Error','Outra página','YouTube | Login']) assert.throws(()=>m.verifyWatch(publicShell().replace(' - YouTube',title),newer,NOW));
+  assert.throws(()=>m.verifyWatch(publicShell('<title>YouTube</title>'),newer,NOW));
+});
+test('consent, login e desafio não são aceitos como shell público',() => {
+  for(const extra of ['<form action="https://accounts.google.com/ServiceLogin"></form>','<form action="https://consent.google.com/save"></form>','<form action="/signin"></form>','<form action="/sorry/index"></form>','<p>Before you continue to YouTube</p>','<p>Sign in to confirm you’re not a bot</p>','<p>Our systems have detected unusual traffic</p>','<p>Confirme que você não é um robô</p>','<div class="g-recaptcha"></div>']) rejects(()=>m.verifyWatch(publicShell(extra),newer,NOW),'watch-interstitial');
+});
+test('canonical disponível no shell deve corresponder ao mesmo vídeo',() => {
+  assert.equal(m.verifyWatch(publicShell(`<link rel="canonical" href="${m.videoUrls(newer.id).watchUrl}">`),newer,NOW),'public-shell');
+  for(const extra of [`<link rel="canonical" href="${m.videoUrls(video.id).watchUrl}">`,`<link rel="canonical" href="https://evil.example/">`,`<link rel="canonical" href="${m.videoUrls(newer.id).watchUrl}"><link rel="canonical" href="${m.videoUrls(newer.id).watchUrl}">`]) rejects(()=>m.verifyWatch(publicShell(extra),newer,NOW),'watch-identity-mismatch');
+});
+test('publicação futura continua recusada antes de qualquer shell ou oEmbed',async() => {
+  const future={...newer,publishedAt:'2026-12-03T19:00:00.000Z'},previous=snapshot(),f=fake({rows:[future],watchBody:publicShell()}),result=await m.collect({previous,fetcher:f.fetcher,now:NOW});assert.equal(result.changed,false);assert.equal(result.reason,'no-journal');assert.equal(result.snapshot,previous);assert.equal(f.calls.length,1);
+});
+test('falha real de metadados preserva cópia e não finge verificação completa',async() => {
+  const previous=snapshot(),f=fake({rows:[newer],watchBody:'<html><title>Before you continue to YouTube</title></html>'}),result=await m.collect({previous,fetcher:f.fetcher,now:NOW});assert.equal(result.changed,false);assert.equal(result.reason,'invalid-watch-meta');assert.equal(result.watchMode,'not-checked');assert.equal(result.snapshot,previous);
+});
+test('caminho com SEO completo distingue verificação de metadados do shell',async() => {
+  const f=fake(),result=await m.collect({previous:snapshot(),fetcher:f.fetcher,now:NOW});assert.equal(result.reason,'unchanged');assert.equal(result.watchMode,'metadata');
 });
 
 (async() => {

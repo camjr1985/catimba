@@ -134,6 +134,26 @@ function verifyWatch(html, video, now) {
     if (!key || a.content === undefined) continue;
     if (!meta.has(key)) meta.set(key, []); meta.get(key).push(a.content);
   }
+  // Some official watch responses are a generic public YouTube shell: the
+  // exact watch URL returns 200, but that POP publishes no server-rendered
+  // video metadata. Do not invent dates from it or read internal player APIs.
+  // Atom + official oEmbed + thumbnail HEAD remain mandatory downstream.
+  const selectedMetadata = [...meta.keys()].some(key => /^og:/i.test(key) || ['datepublished','uploaddate','startdate','enddate','islivebroadcast'].includes(key.toLowerCase()));
+  const hasJsonLd = scripts.some(script => (htmlAttributes(`<script${script[1]}>`).type || '').toLowerCase() === 'application/ld+json');
+  const titles = [...publicHtml.matchAll(/<title\b[^>]*>([\s\S]*?)<\/title\s*>/gi)];
+  const genericTitle = titles.length === 1 && /^(?:-\s*)?YouTube$/.test(titles[0][1].trim());
+  if (!selectedMetadata && !hasJsonLd && genericTitle) {
+    const visibleHtml = publicHtml.replace(/<style\b[^>]*>[\s\S]*?<\/style\s*>/gi,'').replace(/<!--[\s\S]*?-->/g,'');
+    const visibleText = visibleHtml.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ');
+    if (/before you continue|unusual traffic|our systems have detected|sign in to confirm|confirm (?:that )?you(?:'|’)?re not a bot|verify (?:that )?you are human|antes de continuar|tráfego incomum|confirme que voc[eê] n[aã]o [eé] um rob[oô]|fazer login para confirmar|\bg-recaptcha\b|\bcaptcha-challenge\b/i.test(visibleText + ' ' + visibleHtml)) fail('watch-interstitial');
+    for (const form of visibleHtml.matchAll(/<form\b[^>]*>/gi)) {
+      const action = htmlAttributes(form[0]).action || '';
+      if (/accounts\.google\.|consent\.google\.|(?:^|\/)(?:signin|login|sorry|challenge|consent)(?:[/?#]|$)/i.test(action)) fail('watch-interstitial');
+    }
+    const canonical = [...visibleHtml.matchAll(/<link\b[^>]*>/gi)].map(match => htmlAttributes(match[0])).filter(attrs => String(attrs.rel || '').toLowerCase().split(/\s+/).includes('canonical'));
+    if (canonical.length > 1 || canonical.length === 1 && canonical[0].href !== videoUrls(video.id).watchUrl) fail('watch-identity-mismatch');
+    return 'public-shell';
+  }
   function one(key, required = true) { const rows = [...new Set(meta.get(key) || [])]; if (rows.length !== 1) { if (!rows.length && !required) return null; fail('invalid-watch-meta'); } return rows[0]; }
   if (one('og:url') !== videoUrls(video.id).watchUrl || titleKey(one('og:title')) !== titleKey(video.title)) fail('watch-identity-mismatch');
   const dates = ['datePublished','uploadDate'].map(key => one(key,false)).filter(Boolean).map(sourceDate);
@@ -207,22 +227,23 @@ async function fetchChecked(fetcher,url,method = 'GET') {
 }
 async function verifyCandidate(video,fetcher,now) {
   const watch = await fetchChecked(fetcher,videoUrls(video.id).watchUrl);
-  verifyWatch(watch.body,video,now);
+  const watchMode = verifyWatch(watch.body,video,now) === 'public-shell' ? 'public-shell' : 'metadata';
+  if (watchMode === 'public-shell' && !/^text\/html(?:\s*;|$)/i.test(String(watch.headers?.['content-type'] || ''))) fail('invalid-watch-meta');
   const embedded = await fetchChecked(fetcher,oembedUrl(video.id));
   if (Buffer.byteLength(embedded.body) > 100000) fail('invalid-oembed-size');
   let data; try { data = JSON.parse(embedded.body); } catch { fail('invalid-oembed'); }
   verifyOembed(data,video);
   const poster = await fetchChecked(fetcher,videoUrls(video.id).thumbnailUrl,'HEAD');
   if (!/^image\/jpeg(?:\s*;|$)/i.test(String(poster.headers?.['content-type'] || ''))) fail('invalid-poster');
-  return true;
+  return watchMode;
 }
-const REASONS = new Set(['unchanged','updated','no-journal','older-edition','ambiguous-edition','publication-date-changed','invalid-feed-xml','invalid-feed-namespace','invalid-feed-fields','invalid-feed-link','invalid-feed-entry','invalid-feed-size','invalid-feed-attributes','invalid-feed-complexity','invalid-xml-entity','wrong-channel','source-unavailable','source-url-not-allowed','invalid-date','invalid-watch-size','invalid-watch-meta','watch-identity-mismatch','watch-date-mismatch','upcoming-video','unverified-live-start','invalid-watch-live','invalid-watch-jsonld','invalid-oembed','invalid-oembed-size','invalid-oembed-html','wrong-oembed-channel','invalid-poster']);
+const REASONS = new Set(['unchanged','updated','no-journal','older-edition','ambiguous-edition','publication-date-changed','invalid-feed-xml','invalid-feed-namespace','invalid-feed-fields','invalid-feed-link','invalid-feed-entry','invalid-feed-size','invalid-feed-attributes','invalid-feed-complexity','invalid-xml-entity','wrong-channel','source-unavailable','source-url-not-allowed','invalid-date','invalid-watch-size','invalid-watch-meta','watch-interstitial','watch-identity-mismatch','watch-date-mismatch','upcoming-video','unverified-live-start','invalid-watch-live','invalid-watch-jsonld','invalid-oembed','invalid-oembed-size','invalid-oembed-html','wrong-oembed-channel','invalid-poster']);
 function safeReason(error) { return REASONS.has(error?.code) ? error.code : 'source-unavailable'; }
 async function collect({previous = null,fetcher = fetchOfficial,now = Date.now()} = {}) {
   const instant = clock(now);
   if (previous !== null) validateSnapshot(previous,{now:instant});
-  let eligible = 0;
-  const keep = reason => ({snapshot:previous,changed:false,reason,eligible});
+  let eligible = 0, watchMode = 'not-checked';
+  const keep = reason => ({snapshot:previous,changed:false,reason,eligible,watchMode});
   try {
     const response = await fetchChecked(fetcher,FEED_URL);
     const journals = parseFeed(response.body).filter(v => isJournalTitle(v.title) && Date.parse(v.publishedAt) <= instant).sort((a,b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt) || a.id.localeCompare(b.id));
@@ -238,12 +259,12 @@ async function collect({previous = null,fetcher = fetchOfficial,now = Date.now()
     }
     // Verify even an unchanged entry: a successful collection is not assumed
     // from a cached id alone. Failure always retains the last valid edition.
-    await verifyCandidate(latest,fetcher,instant);
+    watchMode = await verifyCandidate(latest,fetcher,instant);
     const video = {...latest,...videoUrls(latest.id)};
     if (previous && ['id','title','publishedAt','watchUrl','thumbnailUrl'].every(key => previous.video[key] === video[key])) return keep('unchanged');
     const snapshot = {version:1,channelId:CHANNEL_ID,channelUrl:CHANNEL_URL,updatedAt:new Date(instant).toISOString(),video};
     validateSnapshot(snapshot,{now:instant});
-    return {snapshot,changed:true,reason:'updated',eligible};
+    return {snapshot,changed:true,reason:'updated',eligible,watchMode};
   } catch (error) {
     if (previous === null) fail(safeReason(error));
     return keep(safeReason(error));
@@ -259,7 +280,7 @@ async function main(args) {
   const output = result.changed ? Buffer.from(JSON.stringify(result.snapshot,null,2) + '\n') : input;
   jsonSnapshot(output);
   fs.writeFileSync(parsed['--output'],output);
-  const report = {checkedAt:new Date().toISOString(),changed:result.changed,reason:result.reason,eligible:result.eligible,videoId:result.snapshot.video.id,publishedAt:result.snapshot.video.publishedAt,updatedAt:result.snapshot.updatedAt,usedAI:false,downloadedVideo:false};
+  const report = {checkedAt:new Date().toISOString(),changed:result.changed,reason:result.reason,eligible:result.eligible,watchMode:result.watchMode,videoId:result.snapshot.video.id,publishedAt:result.snapshot.video.publishedAt,updatedAt:result.snapshot.updatedAt,usedAI:false,downloadedVideo:false};
   fs.writeFileSync(parsed['--report'],JSON.stringify(report,null,2) + '\n');
   process.stdout.write(JSON.stringify(report) + '\n');
 }
