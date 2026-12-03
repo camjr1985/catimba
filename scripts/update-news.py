@@ -12,10 +12,11 @@ from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
+from threading import Lock
 import unicodedata
 from urllib.error import HTTPError
-from urllib.parse import urlsplit, urlunsplit
-from urllib.request import Request, urlopen
+from urllib.parse import urljoin, urlsplit, urlunsplit
+from urllib.request import HTTPRedirectHandler, Request, build_opener, urlopen
 import xml.etree.ElementTree as ET
 
 UTC = timezone.utc
@@ -25,6 +26,11 @@ GENERAL_ITEMS = 60
 MIN_CLUB_ITEMS = 3
 CLUB_ITEMS = 6
 MAX_BYTES = 4_000_000
+POSTROUND_ITEMS = 12
+CUP_PREVIEW_ITEMS = 4
+PRIORITY_HOURS = 72
+ARTICLE_MAX_BYTES = 2_000_000
+CUP_TOPIC_URL = "https://ge.globo.com/futebol/copa-do-brasil/"
 SOURCES = (
     {"id": "ge", "name": "ge", "url": "https://ge.globo.com/",
      "feed": "https://pox.globo.com/rss/ge/", "kind": "rss", "hosts": {"ge.globo.com"}},
@@ -38,7 +44,8 @@ SOURCE_BY_ID = {source["id"]: source for source in SOURCES}
 # They retain the same reviewed publisher identity and item schema.
 EDITORIAL_FEEDS = tuple({**SOURCE_BY_ID["ge"], "feed": "https://pox.globo.com/rss/ge/" + path}
                         for path in ("futebol/", "futebol/brasileirao-serie-a/",
-                                     "futebol/futebol-internacional/", "futebol/libertadores/"))
+                                     "futebol/futebol-internacional/", "futebol/libertadores/",
+                                     "futebol/copa-do-brasil/"))
 GENERAL_REGION_QUOTAS = (("brasil", 24, 18), ("america-do-sul", 12, 9), ("mundo", 24, 18))
 # These are the publisher's actual regional feeds. The short national paths for
 # clubs such as Santos and Grêmio are obsolete feeds with articles from 2018.
@@ -241,7 +248,7 @@ def image_url(value, source):
         url = urlsplit(html.unescape(value))
         if (url.scheme != "https" or url.username or url.password or url.port
                 or url.hostname not in IMAGE_HOSTS[source["id"]]
-                or not re.search(r"\.(?:jpe?g|png|webp|gif|avif)$", url.path, re.I)):
+                or not re.search(r"\.(?:jpe?g|jfif|png|webp|gif|avif)$", url.path, re.I)):
             return None
     except ValueError:
         return None
@@ -450,7 +457,392 @@ def fetch_source(source):
         return data
 
 
-def select_items(items):
+def cup_decisive_context(text):
+    # A club can be named "Decisão". The isolated noun is not a match phase.
+    return bool(re.search(r"\b(?:final|finais|semifinal|semifinais|quartas de final|decidem|duelo decisivo)\b|\bdecisao (?:da|desta|na|pela) (?:copa do brasil|competicao)\b|\bdecide (?:a|o) (?:final|titulo|vaga na final)\b", text))
+
+
+def completed_team_title_celebration(item, title):
+    """A team celebrates with supporters AND its supplied brief confirms a title."""
+    verb = re.search(r"\b(?:festeja|celebra|comemora)\b", title)
+    brief = item.get("sourceBrief")
+    if not verb or not isinstance(brief, str) or not 1 <= len(brief.split()) <= 25:
+        return False
+    actor = re.sub(r"^analise ", "", title[:verb.start()].strip())
+    if not any(actor in _club_aliases.get(club_id, []) for club_id in item.get("clubIds", [])):
+        return False
+    if not re.search(r"\b(?:com (?:a |sua )?torcida|com (?:os )?torcedores|no maracana)\b", title[verb.end():]):
+        return False
+    text = club_words(brief)
+    if re.search(r"\b(?:nao|nunca) (?:enfim )?(?:conseguiu|consegue|pode|vai) (?:celebrar|comemorar|festejar)\b|\b(?:nao|nunca) (?:ha |houve |havera )?(?:a )?(?:celebracao|festa|titulo|conquista)\b|\bsem (?:o |a )?(?:titulo|conquista|celebracao|festa)\b|\b(?:sera|ocorrera|acontecera|amanha|futura|futuro|relembra|homenagem|aniversario)\b|\b(?:vai|ira|pretende|planeja|prepara|projeta|promete) (?:festejar|celebrar|comemorar|fazer|organizar)\b", text):
+        return False
+    prior_title = re.search(r"\b(?:titulo|taca|brasileirao) (?:de |do )?((?:19|20)\d{2})\b", text)
+    published = parse_date(item.get("publishedAt"))
+    if prior_title and published and int(prior_title[1]) < published.year:
+        return False
+    ordinal = r"(?:primeiro|segundo|terceiro|quarto|quinto|sexto|setimo|oitavo|nono|decimo(?: (?:primeiro|segundo|terceiro|quarto|quinto|sexto|setimo|oitavo|nono))?|vigesimo|trigesimo|\d+)"
+    return bool(re.search(r"\b(?:celebracao|festa) pelo (?:" + ordinal + r" )?titulo\b|\bconseguiu (?:celebrar|comemorar|festejar) (?:o|seu) titulo\b", text))
+
+
+def priority_category(item, now=None):
+    """Conservative collection reservation only; the shared JS ranks the edition.
+
+    This does not certify results, infer a winner from a score, or rewrite a
+    headline. Only recent assertive publisher headlines receive spare slots.
+    """
+    now = now or datetime.now(UTC)
+    date = parse_date(item.get("publishedAt"))
+    if (item.get("topic") not in {"futebol", "palmeiras"} or item.get("region") != "brasil"
+            or date is None or not now - timedelta(hours=PRIORITY_HOURS) <= date <= now + timedelta(minutes=5)):
+        return None
+    title = club_words(item.get("title"))
+    if "?" in str(item.get("title", "")):
+        return None
+    if re.search(r"\b(?:pode|podera|poderia|possivel|possibilidade|talvez|rumor|rumores|boato|boatos|desmente|nega|relembre|relembra|feminino|feminina|sub ?\d{2}|categorias de base|futebol de base|amador|amadora)\b|\b(?:homenagem|aniversario) (?:da|do|de) (?:queda|rebaixamento|titulo|conquista)\b", title):
+        return None
+    if re.search(r"\b(?:nao|nunca) (?:e|foi|esta|sera|se tornou|se sagra)? ?(?:o |a )?(?:campeao|campea|rebaixado|rebaixada|cai|caiu)\b|\b(?:escapa|escapou|evita|evitou|livra|livrou)\b.{0,30}\b(?:queda|rebaixamento|serie b)\b", title):
+        return None
+    historical = re.search(r"\b(?:campeao|campea|titulo|rebaixado|rebaixamento)\b.{0,22}\b((?:19|20)\d{2})\b", title)
+    if historical and int(historical[1]) < now.year:
+        return None
+    champion = re.search(r"\b(?:e|foi|se torna|se sagra|esta|termina) (?:o |a )?(?:(?:bi|tri|tetra|penta|hexa|hepta|octa|enea|deca))?campe(?:ao|a)\b|\bcampe(?:ao|a) (?:brasileiro|brasileira|do brasileirao|da serie [ab]|de novo|novamente)\b|\b(?:conquista|conquistou|garante|garantiu) (?:o |seu )?(?:titulo|brasileirao)\b", title)
+    relegated = re.search(r"\brebaixad[oa]s?\b|\b(?:rebaixamento|queda) (?:confirmad[oa]|decretad[oa])\b|\b(?:cai|caiu|vai|cairam) (?:para |pra |a )?(?:a )?serie b\b", title)
+    if (champion or relegated) and re.search(r"\b(?:risco|caso|depende|precisa|ainda nao|nao ha|sera campeao|sera campea|sera rebaixado|sera rebaixada|vice campeao|vice campea)\b|\bha (?:\d+|dez|vinte|trinta) anos\b", title):
+        return None
+    if champion and historical and int(historical[1]) > now.year:
+        return None
+    if champion or relegated or completed_team_title_celebration(item, title):
+        return "postround"
+    cup = "copa do brasil" in title or "/copa-do-brasil/" in str(item.get("url", ""))
+    if cup and cup_decisive_context(title):
+        return "cup-preview"
+    return None
+
+
+def priority_items(items, now=None):
+    """At most twelve post-round and four Cup items, at most two per club/type."""
+    ordered = sorted(items, key=lambda item: (item["publishedAt"], item["id"]), reverse=True)
+    result, seen, counts = [], set(), {}
+    for kind, limit in (("postround", POSTROUND_ITEMS), ("cup-preview", CUP_PREVIEW_ITEMS)):
+        taken = 0
+        for item in ordered:
+            if taken >= limit:
+                break
+            if item["id"] in seen or priority_category(item, now) != kind:
+                continue
+            clubs = item.get("clubIds") or []
+            if any(counts.get((kind, club), 0) >= 2 for club in clubs):
+                continue
+            result.append(item)
+            seen.add(item["id"])
+            taken += 1
+            for club in clubs:
+                counts[kind, club] = counts.get((kind, club), 0) + 1
+    return result
+
+
+def image_reference(value):
+    """The same ge photo across its publisher CDN's different resize URLs."""
+    value = image_url(value, SOURCE_BY_ID["ge"])
+    if not value:
+        return None
+    origin = re.search(r"(?:^|/)(?:https?://)?i\.s3\.glbimg\.com(/v1/[A-Za-z0-9_]+/internal_photos/bs/[^?#]+)$", urlsplit(value).path)
+    return ("ge-internal-photo", origin[1]) if origin else ("url", value)
+
+
+class ArticleImageMetadata(HTMLParser):
+    """Keep only identity/date/image metadata and image-bound figure captions."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.head = False
+        self.canonicals, self.og_urls, self.og_titles, self.og_images, self.og_descriptions = [], [], [], [], []
+        self.publication = None
+        self.json_scripts, self.script = [], None
+        self.stack, self.figures, self.figure, self.caption = [], [], None, False
+        self.headline, self.in_headline = [], False
+
+    def handle_starttag(self, tag, attributes):
+        tag, attrs = tag.lower(), dict(attributes)
+        if tag == "head":
+            self.head = True
+        if tag == "h1" and not self.headline and ("content-head__title" in attrs.get("class", "").split() or attrs.get("itemprop") == "headline"):
+            self.in_headline = True
+        video = (self.stack[-1][1] if self.stack else False) or "VideoObject" in attrs.get("itemtype", "")
+        if tag not in {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}:
+            self.stack.append((tag, video))
+        if self.head and tag == "link" and "canonical" in attrs.get("rel", "").lower().split():
+            self.canonicals.append(attrs.get("href"))
+        if self.head and tag == "meta":
+            target = {"og:url": self.og_urls, "og:title": self.og_titles, "og:image": self.og_images, "og:description": self.og_descriptions}.get(attrs.get("property", "").lower())
+            if target is not None:
+                target.append(attrs.get("content"))
+        if not video and self.publication is None and attrs.get("itemprop", "").lower() == "datepublished" and tag in {"meta", "time"}:
+            self.publication = attrs.get("content") or attrs.get("datetime")
+        if tag == "script" and attrs.get("type", "").split(";", 1)[0].lower() == "application/ld+json" and len(self.json_scripts) < 16:
+            self.script = []
+        if tag == "figure" and len(self.figures) < 100:
+            self.figure = {"images": set(), "caption": []}
+        if self.figure is not None:
+            if tag == "figcaption":
+                self.caption = True
+            if tag in {"img", "amp-img", "source"}:
+                values = [attrs.get("src"), attrs.get("data-src")]
+                for name in ("srcset", "data-srcset"):
+                    values.extend(part.strip().split()[0] for part in attrs.get(name, "")[:8000].split(",") if part.strip())
+                for raw in values:
+                    if value := image_reference(raw):
+                        self.figure["images"].add(value)
+
+    def handle_endtag(self, tag):
+        tag = tag.lower()
+        if tag == "head":
+            self.head = False
+        if tag == "h1":
+            self.in_headline = False
+        if tag == "script" and self.script is not None:
+            self.json_scripts.append("".join(self.script))
+            self.script = None
+        if tag == "figcaption":
+            self.caption = False
+        if tag == "figure" and self.figure is not None:
+            self.figures.append(self.figure)
+            self.figure, self.caption = None, False
+        for index in range(len(self.stack) - 1, -1, -1):
+            if self.stack[index][0] == tag:
+                del self.stack[index:]
+                break
+
+    def handle_data(self, value):
+        if self.in_headline and sum(map(len, self.headline)) < 500:
+            self.headline.append(value[:500])
+        if self.script is not None and sum(map(len, self.script)) < 500_000:
+            self.script.append(value[:500_000 - sum(map(len, self.script))])
+        if self.caption and self.figure is not None and sum(map(len, self.figure["caption"])) < 2000:
+            self.figure["caption"].append(value[:2000])
+
+
+def article_image(data, item):
+    """An exact article's image; never another story, generic share art or author."""
+    source = SOURCE_BY_ID["ge"]
+    canonical = canonical_url(item.get("url"), source)
+    if item.get("sourceId") != "ge" or not canonical or not isinstance(data, bytes) or len(data) > ARTICLE_MAX_BYTES:
+        return None, None
+    parser = ArticleImageMetadata()
+    try:
+        parser.feed(data.decode("utf-8-sig", errors="strict"))
+    except (UnicodeError, ValueError):
+        return None, None
+    if not parser.canonicals or any(canonical_url(value, source) != canonical for value in parser.canonicals + parser.og_urls):
+        return None, None
+    same_title = lambda value: bool(clean_title(value)) and club_words(re.sub(r"\s*\|\s*(?:ge|ge\.globo\.com)\s*$", "", clean_title(value), flags=re.I)) == club_words(item.get("title"))
+    same_date = lambda value: (date := parse_date(value)) is not None and abs((date - parse_date(item["publishedAt"])).total_seconds()) <= 60
+    articles = []
+    def visit(value, depth=0):
+        if depth > 10 or len(articles) > 30:
+            return
+        if isinstance(value, list):
+            for child in value[:100]:
+                visit(child, depth + 1)
+        elif isinstance(value, dict):
+            types = value.get("@type", [])
+            types = [types] if isinstance(types, str) else types
+            if isinstance(types, list) and any(str(kind).rsplit("/", 1)[-1] in {"NewsArticle", "ReportageNewsArticle"} for kind in types):
+                articles.append(value)
+            visit(value.get("@graph"), depth + 1)
+    for script in parser.json_scripts:
+        try:
+            visit(json.loads(script))
+        except (ValueError, RecursionError):
+            pass
+    verified = []
+    for article in articles:
+        identity = article.get("mainEntityOfPage") or article.get("url")
+        if isinstance(identity, dict):
+            identity = identity.get("@id") or identity.get("url")
+        if identity and canonical_url(identity, source) != canonical:
+            continue
+        if same_title(article.get("headline")) and same_date(article.get("datePublished")):
+            verified.append(article)
+    # ge also publishes article identity in OG and its FIRST article date meta.
+    # Later dates belonging to videos are ignored, as are dateModified values.
+    visible_headline = "".join(parser.headline)
+    title_verified = same_title(visible_headline) or bool(parser.og_titles) and all(same_title(title) for title in parser.og_titles)
+    og_verified = title_verified and same_date(parser.publication)
+    if not verified and not og_verified:
+        return None, None
+    def acceptable(value):
+        url = image_url(value, source)
+        if url and not re.search(r"(?:^|[/_.-])(?:placeholder|staticshare|default|no[-_]?image|sem[-_]?(?:foto|imagem)|logo[-_]?(?:ge|globo))(?:[/_.-]|$)", urlsplit(url).path, re.I):
+            return url
+        return None
+    for article in verified:
+        values = article.get("image", [])
+        for value in values if isinstance(values, list) else [values]:
+            meta = value if isinstance(value, dict) else {}
+            candidate = acceptable(meta.get("contentUrl") or meta.get("url") if meta else value)
+            if not candidate or not substantial_image(meta.get("width"), meta.get("height")):
+                continue
+            holder = meta.get("copyrightHolder")
+            holder = holder.get("name") if isinstance(holder, dict) else holder
+            credit = image_credit(meta.get("creditText")) or image_credit(holder)
+            caption = meta.get("caption")
+            match = re.search(r"(?:Foto|Cr[eé]dito|Imagem)\s*:\s*(.+)", caption, re.I) if isinstance(caption, str) else None
+            return candidate, credit or (image_credit(match[1]) if match else None)
+    if og_verified:
+        for value in parser.og_images:
+            if candidate := acceptable(value):
+                for figure in parser.figures:
+                    if image_reference(candidate) in figure["images"]:
+                        match = re.search(r"(?:Foto|Cr[eé]dito|Imagem)\s*:\s*(.+)", " ".join(figure["caption"]), re.I)
+                        if match:
+                            return candidate, image_credit(match[1])
+                return candidate, None
+    return None, None
+
+
+def _fetch_exact_html(url, *, topic=False):
+    canonical = CUP_TOPIC_URL if topic and url == CUP_TOPIC_URL else canonical_url(url, SOURCE_BY_ID["ge"]) if not topic else None
+    if not canonical or canonical != url:
+        raise ValueError("invalid article URL")
+    class SameArticleRedirect(HTTPRedirectHandler):
+        def redirect_request(self, request, response, code, message, headers, new_url):
+            if (new_url if topic else canonical_url(new_url, SOURCE_BY_ID["ge"])) != canonical:
+                raise ValueError("different article redirect")
+            return super().redirect_request(request, response, code, message, headers, new_url)
+    request = Request(url, headers={"User-Agent": "CatimbaNews/1.0 (+https://catimbafutebol.com.br/)", "Accept": "text/html"})
+    with build_opener(SameArticleRedirect()).open(request, timeout=8) as response:
+        if (response.url if topic else canonical_url(response.url, SOURCE_BY_ID["ge"])) != canonical:
+            raise ValueError("different article response")
+        data = response.read(ARTICLE_MAX_BYTES + 1)
+        if len(data) > ARTICLE_MAX_BYTES:
+            raise ValueError("large article metadata response")
+        return data
+
+
+def fetch_article_metadata(url):
+    return _fetch_exact_html(url)
+
+
+def fetch_cup_index(url=CUP_TOPIC_URL):
+    return _fetch_exact_html(url, topic=True)
+
+
+class CupLinks(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.links = []
+
+    def handle_starttag(self, tag, attributes):
+        if tag.lower() == "a" and len(self.links) < 2000:
+            href = dict(attributes).get("href")
+            if isinstance(href, str):
+                self.links.append(href)
+
+
+def cup_article_links(data, now):
+    if not isinstance(data, bytes) or len(data) > ARTICLE_MAX_BYTES:
+        return []
+    parser = CupLinks()
+    try:
+        parser.feed(data.decode("utf-8-sig", errors="strict"))
+    except (UnicodeError, ValueError):
+        return []
+    links = {}
+    for href in parser.links:
+        if any(ord(char) < 32 or char.isspace() for char in href):
+            continue
+        absolute = urljoin(CUP_TOPIC_URL, href)
+        try:
+            split = urlsplit(absolute)
+            canonical = canonical_url(absolute, SOURCE_BY_ID["ge"])
+            date_match = re.search(r"/noticia/(\d{4})/(\d{2})/(\d{2})/", split.path)
+            if not canonical or split.query or split.fragment or not date_match:
+                continue
+            date = datetime(*(int(value) for value in date_match.groups()), tzinfo=UTC).date()
+            if not (now - timedelta(days=WINDOW_DAYS)).date() <= date <= now.date():
+                continue
+        except (ValueError, TypeError):
+            continue
+        links[canonical] = date
+    return sorted(links, key=lambda url: ("/copa-do-brasil/" in url, links[url], url), reverse=True)[:8]
+
+
+def cup_item_from_article(data, url, now):
+    if not isinstance(data, bytes) or len(data) > ARTICLE_MAX_BYTES:
+        return None
+    parser = ArticleImageMetadata()
+    try:
+        parser.feed(data.decode("utf-8-sig", errors="strict"))
+    except (UnicodeError, ValueError):
+        return None
+    if not parser.canonicals or any(canonical_url(value, SOURCE_BY_ID["ge"]) != url for value in parser.canonicals + parser.og_urls):
+        return None
+    title = "".join(parser.headline) or (parser.og_titles[0] if parser.og_titles else None)
+    title = re.sub(r"\s*\|\s*(?:ge|ge\.globo\.com)\s*$", "", title, flags=re.I) if isinstance(title, str) else None
+    description = parser.og_descriptions[0] if parser.og_descriptions else None
+    # A topic page is discovery, never proof that every linked story is a Cup
+    # preview. Require the exact article's own title/description to say so.
+    context = club_words(str(title or "") + " " + str(description or ""))
+    if "copa do brasil" not in context or not cup_decisive_context(context):
+        return None
+    item = item_from(title, url, parser.publication, SOURCE_BY_ID["ge"], now, brief=description)
+    if not item or priority_category(item, now) not in {"postround", "cup-preview"}:
+        return None
+    image, credit = article_image(data, item)
+    return {**item, "imageUrl": image, "imageCredit": credit}
+
+
+def discover_cup_news(data, fetcher, now):
+    def discover(url):
+        try:
+            return cup_item_from_article(fetcher(url), url, now)
+        except Exception:
+            return None
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        return [item for item in pool.map(discover, cup_article_links(data, now)) if item is not None]
+
+
+def bounded_article_fetcher(fetcher):
+    """Share at most sixteen attempts and RAM-only responses across both stages."""
+    cache, attempted, lock = {}, set(), Lock()
+    def fetch(url):
+        with lock:
+            if url in cache:
+                value = cache[url]
+                if isinstance(value, Exception):
+                    raise value
+                return value
+            if url in attempted or len(attempted) >= 16:
+                raise ValueError("article request budget reached")
+            attempted.add(url)
+        try:
+            value = fetcher(url)
+            if not isinstance(value, bytes) or len(value) > ARTICLE_MAX_BYTES:
+                raise ValueError("invalid article metadata response")
+        except Exception as error:
+            with lock:
+                cache[url] = error
+            raise
+        with lock:
+            cache[url] = value
+        return value
+    return fetch
+
+
+def enrich_priority_images(items, fetcher, now=None):
+    candidates = [item for item in priority_items(items, now) if item.get("sourceId") == "ge" and not item.get("imageUrl")][:16]
+    def enrich(item):
+        try:
+            image, credit = article_image(fetcher(item["url"]), item)
+            return item["id"], {**item, "imageUrl": image, "imageCredit": credit} if image else item
+        except Exception:
+            return item["id"], item
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        changed = dict(pool.map(enrich, candidates))
+    return [changed.get(item["id"], item) for item in items]
+
+
+def select_items(items, *, now=None):
     unique = {}
     for item in items:
         prior = unique.get(item["id"])
@@ -466,6 +858,12 @@ def select_items(items):
             if item["id"] not in selected_ids:
                 selected.append(item)
                 selected_ids.add(item["id"])
+    # Reserve verified-headline candidates after EVERY club's minimum. These
+    # spare slots protect post-round facts from later routine training posts.
+    for item in priority_items(ordered, now):
+        if item["id"] not in selected_ids and len(selected) < MAX_ITEMS:
+            selected.append(item)
+            selected_ids.add(item["id"])
     # International club stories share the general regional allocation. They
     # must not disappear merely because a precise world-club ID was added.
     general = [item for item in ordered if not any(club_id in CLUB_IDS for club_id in item.get("clubIds", []))]
@@ -485,7 +883,7 @@ def select_items(items):
     general_selected.extend(spare_football[:football_missing])
     seen_general.update(item["id"] for item in general_selected)
     general_selected.extend(item for item in general if item["id"] not in seen_general)
-    selected.extend(general_selected[:GENERAL_ITEMS])
+    selected.extend([item for item in general_selected if item["id"] not in selected_ids][:max(0, min(GENERAL_ITEMS, MAX_ITEMS - len(selected)))])
     selected_ids.update(item["id"] for item in selected)
     for position in range(MIN_CLUB_ITEMS, CLUB_ITEMS):
         for club_id in CLUB_IDS:
@@ -499,7 +897,7 @@ def select_items(items):
     return sorted(selected[:MAX_ITEMS], key=lambda item: (item["publishedAt"], item["id"]), reverse=True)
 
 
-def collect(previous=None, fetcher=fetch_source, now=None, *, club_feeds=(), editorial_feeds=EDITORIAL_FEEDS):
+def collect(previous=None, fetcher=fetch_source, now=None, *, club_feeds=(), editorial_feeds=EDITORIAL_FEEDS, image_fetcher=None, cup_index_fetcher=None):
     now = (now or datetime.now(UTC)).astimezone(UTC)
     previous = previous if isinstance(previous, dict) and previous.get("version") == 1 else {}
     source_rows = previous.get("sources") if isinstance(previous.get("sources"), list) else []
@@ -555,6 +953,26 @@ def collect(previous=None, fetcher=fetch_source, now=None, *, club_feeds=(), edi
                     elif item["imageUrl"] == old["imageUrl"] and not item["imageCredit"]:
                         item["imageCredit"] = old.get("imageCredit")
             merged[item["url"]] = item
+    # Optional bounded HTML discovery is enabled by the CLI, not implicitly by
+    # tests/embedders. Responses stay in RAM; no article body is persisted.
+    article_fetcher = bounded_article_fetcher(image_fetcher) if image_fetcher is not None else None
+    if cup_index_fetcher is not None and article_fetcher is not None:
+        try:
+            discovered = discover_cup_news(cup_index_fetcher(CUP_TOPIC_URL), article_fetcher, now)
+            publisher_statuses["ge"].append({"lastSuccessAt": iso(now), "error": None})
+        except Exception:
+            discovered = []
+            publisher_statuses["ge"].append({"lastSuccessAt": None, "error": "O índice da Copa do Brasil não pôde ser atualizado. Últimas manchetes válidas preservadas."})
+        for item in discovered:
+            prior = merged.get(item["url"])
+            if prior is not None:
+                # The RSS facts win. Use HTML only for a matching article image.
+                if (not prior.get("imageUrl") and item.get("imageUrl") and club_words(prior["title"]) == club_words(item["title"])
+                        and prior["publishedAt"] == item["publishedAt"]):
+                    prior = {**prior, "imageUrl": item["imageUrl"], "imageCredit": item.get("imageCredit")}
+                merged[item["url"]] = prior
+            else:
+                merged[item["url"]] = item
     # Several feeds belong to ge, but the public status contract remains one
     # row per reviewed publisher. A partial outage must not erase good feeds.
     for source in SOURCES:
@@ -564,7 +982,9 @@ def collect(previous=None, fetcher=fetch_source, now=None, *, club_feeds=(), edi
         status.update(lastSuccessAt=max((row["lastSuccessAt"] for row in rows if row["lastSuccessAt"]), default=None),
                       error=(errors[0] if len(errors) == len(rows) else "Parte dos feeds desta fonte não pôde ser atualizada. Últimas manchetes válidas preservadas.") if errors else None)
         statuses.append(status)
-    selected = select_items(list(merged.values()))
+    selected = select_items(list(merged.values()), now=now)
+    if article_fetcher is not None:
+        selected = enrich_priority_images(selected, article_fetcher, now)
     return {"version": 1, "updatedAt": iso(now), "windowDays": WINDOW_DAYS, "maxItems": MAX_ITEMS,
             "sources": statuses, "clubFeeds": feed_statuses, "items": selected}
 
@@ -579,7 +999,7 @@ def main():
             previous = json.loads(args.output.read_text(encoding="utf-8"))
         except (ValueError, OSError):
             pass
-    result = collect(previous, club_feeds=CLUB_FEEDS)
+    result = collect(previous, club_feeds=CLUB_FEEDS, image_fetcher=fetch_article_metadata, cup_index_fetcher=fetch_cup_index)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     temporary = args.output.with_suffix(args.output.suffix + ".tmp")
     serialized = json.dumps(result, ensure_ascii=False, indent=2) + "\n"
