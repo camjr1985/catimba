@@ -1,0 +1,95 @@
+name: Portal · capa após a rodada
+
+on:
+  push:
+    branches: ['codex/postround-news-qa-20261203']
+    paths: ['.github/workflows/postround-news-qa.yml', 'qa/postround-news-harness.cjs', 'qa/postround-news-fake-service.js', 'qa/postround-news.config.cjs', 'qa/postround-news.spec.cjs', 'qa/postround-news-fixtures.json', 'qa/postround-news-preview-server.cjs']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: catimba-postround-news-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  postround-news:
+    name: Pós-rodada · três casos nos três motores
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579
+      options: --ipc=host --user 1001
+    defaults:
+      run:
+        shell: bash
+    timeout-minutes: 20
+    env:
+      CUX_SOURCE_REF: ${{ github.sha }}
+      CUX_HARNESS_REF: ${{ github.sha }}
+      CUX_RUNTIME_REF: 38063814cc30c319bddc8e4130439dfac08489bf
+      CUX_PHASE: postround-news
+      CUX_SUITE: postround-news
+      PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24.22.3'
+      - name: Confirmar runner, primeiro pai runtime e sete adições de QA
+        run: |
+          export CATIMBA_SOURCE_DIR="$PWD"
+          export CUX_ARTIFACTS_DIR="$PWD/PostRoundNewsArtifacts"
+          echo "CATIMBA_SOURCE_DIR=$CATIMBA_SOURCE_DIR" >> "$GITHUB_ENV"
+          echo "CUX_ARTIFACTS_DIR=$CUX_ARTIFACTS_DIR" >> "$GITHUB_ENV"
+          node -e 'if(process.platform!=="linux"||process.env.GITHUB_ACTIONS!=="true"||process.env.RUNNER_OS!=="Linux"||process.versions.node!=="24.22.3"||!/^[a-f0-9]{40}$/.test(process.env.CUX_RUNTIME_REF||""))throw Error("Only pinned isolated Linux Actions and an actual runtime SHA are authorized");require("node:fs").mkdirSync(process.env.CUX_ARTIFACTS_DIR,{recursive:true});'
+          test "$(id -u)" -eq 1001
+          git -c safe.directory="$PWD" rev-parse HEAD > "$CUX_ARTIFACTS_DIR/source-ref.txt"
+          git -c safe.directory="$PWD" rev-parse HEAD^ > "$CUX_ARTIFACTS_DIR/runtime-ref.txt"
+          test "$(cat "$CUX_ARTIFACTS_DIR/runtime-ref.txt")" = "$CUX_RUNTIME_REF"
+          git -c safe.directory="$PWD" diff --name-status "$CUX_RUNTIME_REF" HEAD > "$CUX_ARTIFACTS_DIR/qa-delta.txt"
+          node -e 'const fs=require("node:fs"),path=require("node:path"),rows=fs.readFileSync(path.join(process.env.CUX_ARTIFACTS_DIR,"qa-delta.txt"),"utf8").trim().split(/\r?\n/).sort(),expected=[".github/workflows/postround-news-qa.yml","qa/postround-news-harness.cjs","qa/postround-news-fake-service.js","qa/postround-news.config.cjs","qa/postround-news.spec.cjs","qa/postround-news-fixtures.json","qa/postround-news-preview-server.cjs"].map(p=>"A\t"+p).sort();if(JSON.stringify(rows)!==JSON.stringify(expected))throw Error("Runtime differs or QA delta is not exactly seven additions");'
+          sha256sum app.js portal.js index.html site-version.json news.js news-home.js news-impact.js news-time.js news-reader.js news-frontpage.css news-reader.css news-data.json news-editorial-data.json shared-picks/*.js qa/postround-news* > "$CUX_ARTIFACTS_DIR/source-sha256.txt"
+          echo "NODE_PATH=$RUNNER_TEMP/catimba-postround-news-tools/node_modules" >> "$GITHUB_ENV"
+      - name: Conferir sintaxe sem executar navegador local
+        run: |
+          node --check qa/postround-news-harness.cjs
+          node --check qa/postround-news-fake-service.js
+          node --check qa/postround-news.config.cjs
+          node --check qa/postround-news.spec.cjs
+          node --check qa/postround-news-preview-server.cjs
+          node -e 'const fs=require("node:fs"),r=JSON.parse(fs.readFileSync("qa/postround-news-fixtures.json","utf8"));if(r.version!==1||r.news.items.length!==8||r.realURLs.length!==4||r.holdProof.length!==2||r.routines.length!==2||r.clock!=="2026-12-03T08:00:00.000Z")throw Error("Invalid post-round fixture set");for(const item of r.editorial.items)if(item.kind==="source-excerpt"&&(item.excerpt.split(/\s+/u).length>25||Object.keys(item).sort().join(",")!=="excerpt,generatedBy,kind,url"))throw Error("Invalid attributed excerpt");console.log(JSON.stringify({clock:r.clock,real:r.realURLs.length,holds:r.holdProof.length,routines:r.routines.length,provenance:r.provenance}));' > "$CUX_ARTIFACTS_DIR/fixture-check.json"
+      - name: Preparar ferramentas temporárias e conferir os navegadores da imagem
+        timeout-minutes: 10
+        run: |
+          npm install --prefix "$RUNNER_TEMP/catimba-postround-news-tools" --no-audit --no-fund --save-exact @playwright/test@1.65.1
+          node -e 'const fs=require("node:fs"),{chromium,firefox,webkit}=require("@playwright/test");for(const [name,engine]of Object.entries({chromium,firefox,webkit})){const file=engine.executablePath();if(!file.startsWith("/ms-playwright/")||!fs.statSync(file).isFile())throw Error("Missing image browser: "+name);fs.accessSync(file,fs.constants.X_OK);console.log(name+" "+file);}' > "$CUX_ARTIFACTS_DIR/browser-executables.txt"
+          "$RUNNER_TEMP/catimba-postround-news-tools/node_modules/.bin/playwright" --version > "$CUX_ARTIFACTS_DIR/playwright-version.txt"
+          node -e 'const fs=require("node:fs"),path=require("node:path");if(fs.readFileSync(path.join(process.env.CUX_ARTIFACTS_DIR,"playwright-version.txt"),"utf8").trim()!=="Version 1.65.1")throw Error("Unexpected Playwright version");'
+          cp "$RUNNER_TEMP/catimba-postround-news-tools/package-lock.json" "$CUX_ARTIFACTS_DIR/tools-package-lock.json"
+      - name: Exigir seleção de três casos e um por motor
+        run: |
+          "$RUNNER_TEMP/catimba-postround-news-tools/node_modules/.bin/playwright" test --config qa/postround-news.config.cjs --retries=0 --list --reporter=json > "$CUX_ARTIFACTS_DIR/selected-tests.json"
+          node -e 'const fs=require("node:fs"),path=require("node:path"),r=JSON.parse(fs.readFileSync(path.join(process.env.CUX_ARTIFACTS_DIR,"selected-tests.json"),"utf8"));const walk=s=>[...(s.specs||[]).flatMap(spec=>spec.tests||[]),...(s.suites||[]).flatMap(walk)],tests=(r.suites||[]).flatMap(walk),counts=tests.reduce((a,t)=>(a[t.projectName]=(a[t.projectName]||0)+1,a),{});if(tests.length!==3||Object.keys(counts).length!==3||["chromium","firefox","webkit"].some(name=>counts[name]!==1)||tests.some(t=>t.expectedStatus!=="passed"))throw Error("Expected three normal cases, one per engine");console.log(JSON.stringify({scope:"Actual news cover with four real reports and six approved source-image URLs; old holds unchanged; synthetic guest service and no writes",counts},null,2));'
+      - name: Conferir fatos, capa, fontes e fotos após a rodada sem escrita externa
+        run: '"$RUNNER_TEMP/catimba-postround-news-tools/node_modules/.bin/playwright" test --config qa/postround-news.config.cjs --retries=0'
+      - name: Exigir três aprovações sem skips, flaky ou retries
+        run: |
+          node -e 'const fs=require("node:fs"),path=require("node:path"),r=JSON.parse(fs.readFileSync(path.join(process.env.CUX_ARTIFACTS_DIR,"results.json"),"utf8")),s=r.stats||{};const walk=suite=>[...(suite.specs||[]).flatMap(spec=>spec.tests||[]),...(suite.suites||[]).flatMap(walk)],tests=(r.suites||[]).flatMap(walk);if(s.expected!==3||s.unexpected!==0||s.skipped!==0||s.flaky!==0||tests.length!==3||tests.some(t=>t.expectedStatus!=="passed"||t.status!=="expected"||t.results?.length!==1||t.results[0].status!=="passed"||t.results[0].retry!==0))throw Error("All three post-round cases must pass once");console.log(JSON.stringify({stats:s},null,2));'
+      - name: Confirmar arquivos da fonte intactos
+        if: always()
+        run: |
+          sha256sum --check "$CUX_ARTIFACTS_DIR/source-sha256.txt"
+          git -c safe.directory="$PWD" diff --exit-code HEAD -- . ':!PostRoundNewsArtifacts'
+      - name: Guardar capturas, bytes, geometria e transporte
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: postround-news-${{ github.sha }}-${{ github.run_id }}
+          path: PostRoundNewsArtifacts/
+          if-no-files-found: error
+          retention-days: 14
