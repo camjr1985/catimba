@@ -199,9 +199,9 @@ export function mountNews(container,{clubContainer=null}={}){
   // The advertisement owns an independent React root. Move its container,
   // keeping every node managed by that root together and untouched.
   const adSlot=doc.getElementById?.('brand-ad-slot');
-  const picker=clubPicker(),audiencePanel=doc.getElementById?.('audience-room')?.parentElement;
+  const picker=clubPicker();
   picker?.addEventListener?.('toggle',()=>openClubs.setAttribute('aria-expanded',String(picker.open)));
-  root.append(coverage,modeBanner,featured,regionalEdition,status,feedback,updateAvailable,...(picker?[picker]:[]),toolbar,...(audiencePanel?[audiencePanel]:[]),...(adSlot?[adSlot]:[]),shortcuts,resultHeading,count,list,more,sourceLine,productionLink);container.replaceChildren(root);
+  root.append(coverage,modeBanner,featured,regionalEdition,status,feedback,updateAvailable,...(picker?[picker]:[]),toolbar,...(adSlot?[adSlot]:[]),shortcuts,resultHeading,count,list,more,sourceLine,productionLink);container.replaceChildren(root);
   let data=null,limit=6,request=0,selected='',clubId='',pinIds=[],clubPage=0,finderBrowseAll=false,route=getNewsRoute(view),reader=null,readerId='',readerProduction=false,closingForRoute=false,activeAction='read',pendingSnapshot=null,destroyed=false,hasInteracted=false,lastClubContext=null;
   try{
     selected=safeStorage.getItem(FEATURE_KEY)||'';
