@@ -79,3 +79,9 @@ body #main-content .portal-live-intro[hidden],body.is-broadcast #main-content .p
  body #main-content #brand-hub .brand-channel{min-height:56px}
  body #main-content #brand-hub .brand-chronicles{grid-column:1;grid-row:3;grid-template-columns:minmax(0,1fr);gap:0}
 }
+
+/* Current Catimba broadcast link. YouTube owns the live/replay state. */
+body #main-content .portal-live-intro__current{margin:3px 0;max-width:70ch;font-size:.9375rem;line-height:1.45;overflow-wrap:anywhere;color:var(--catimba-text,#111)}
+body #main-content .portal-live-intro__watch{display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;width:fit-content;max-width:100%;min-height:44px;margin:3px 0 5px;padding:10px 16px;border:1px solid var(--catimba-accent-text,#111);border-radius:4px;background:var(--catimba-accent,#ffdb00);color:var(--catimba-accent-text,#111);font:700 .9375rem/1.35 Arial,Helvetica,sans-serif;text-decoration:none;overflow-wrap:anywhere}
+body #main-content .portal-live-intro__watch:hover{text-decoration:underline;text-underline-offset:3px}
+body #main-content .portal-live-intro__watch:focus-visible{outline:3px solid var(--catimba-focus,#806900);outline-offset:3px}
