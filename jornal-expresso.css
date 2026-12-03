@@ -1,0 +1,43 @@
+/* Dedicated Resenha highlight. Only this section receives the navy/green palette. */
+body #main-content #jornal-expresso{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);align-items:center;gap:22px;box-sizing:border-box;min-width:0;margin:16px 0 20px;padding:16px;border:1px solid #101f3b;border-left:5px solid #b6ef37;border-radius:4px;background:#101f3b;color:#fff}
+body #main-content #jornal-expresso [hidden],body #main-content #jornal-expresso[hidden],body.is-broadcast #main-content #jornal-expresso{display:none!important}
+body #main-content #jornal-expresso .jornal-expresso__media{position:relative;display:grid;place-items:center;min-width:0;width:100%;aspect-ratio:16/9;margin:0;background:#081324;border:1px solid #54708d;border-radius:3px}
+body #main-content #jornal-expresso .jornal-expresso__poster{display:block;width:100%;height:auto;max-width:100%;aspect-ratio:16/9;object-fit:contain;filter:none;border-radius:2px;margin:0}
+body #main-content #jornal-expresso .jornal-expresso__copy{display:grid;align-content:center;gap:8px;min-width:0;max-width:100%;margin:0}
+body #main-content #jornal-expresso .jornal-expresso__kicker{margin:0;color:#b6ef37;font:700 .875rem/1.35 Arial,Helvetica,sans-serif;letter-spacing:.055em;overflow-wrap:anywhere}
+body #main-content #jornal-expresso h2{margin:0;color:#fff;font:700 clamp(1.375rem,2.1vw,1.875rem)/1.12 Georgia,'Times New Roman',serif;letter-spacing:-.02em;overflow-wrap:break-word}
+body #main-content #jornal-expresso h2::after{display:none;content:none}
+body #main-content #jornal-expresso .jornal-expresso__headline{margin:0;color:#f2f6fa;font:400 1rem/1.4 Arial,Helvetica,sans-serif;overflow-wrap:break-word}
+body #main-content #jornal-expresso .jornal-expresso__play{position:absolute;inset:auto 0 0;display:flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;min-width:0;min-height:44px;width:100%;margin:0;padding:9px 10px;border:0;border-top:1px solid #b6ef37;border-radius:0 0 2px 2px;background:#101f3bf5;color:#fff;font:700 .875rem/1.25 Arial,Helvetica,sans-serif;text-align:center;cursor:pointer}
+body #main-content #jornal-expresso .jornal-expresso__play:hover{background:#1d365c;color:#fff}
+body #main-content #jornal-expresso .jornal-expresso__play-icon{color:#b6ef37;font-size:1rem;line-height:1;flex:0 0 auto}
+body #main-content #jornal-expresso .jornal-expresso__play span:last-child{min-width:0;overflow-wrap:break-word}
+body #main-content #jornal-expresso .jornal-expresso__actions{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;min-width:0;margin:0}
+body #main-content #jornal-expresso :is(.jornal-expresso__youtube,.jornal-expresso__close){display:inline-flex;align-items:center;box-sizing:border-box;min-width:0;max-width:100%;min-height:44px;margin:0;padding:8px 0;border:0;border-radius:0;background:transparent;color:#b6ef37;font:700 .875rem/1.35 Arial,Helvetica,sans-serif;text-align:left;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere;cursor:pointer}
+body #main-content #jornal-expresso :is(.jornal-expresso__youtube,.jornal-expresso__close):hover{background:transparent;color:#fff}
+body #main-content #jornal-expresso :is(a,button,iframe):focus-visible{outline:3px solid #b6ef37;outline-offset:3px}
+body #main-content #jornal-expresso .jornal-expresso__status{margin:0;color:#f2f6fa;font:400 .875rem/1.4 Arial,Helvetica,sans-serif;overflow-wrap:break-word}
+body #main-content #jornal-expresso .jornal-expresso__frame{display:block;width:100%;height:100%;aspect-ratio:16/9;min-width:200px;min-height:200px;margin:0;border:0;border-radius:2px;background:#000}
+body #main-content #jornal-expresso[data-jornal-expresso-loaded="true"]{grid-template-columns:minmax(0,1fr);align-items:start}
+body #main-content #jornal-expresso[data-jornal-expresso-loaded="true"] .jornal-expresso__copy{grid-column:1;grid-row:1}
+body #main-content #jornal-expresso[data-jornal-expresso-loaded="true"] .jornal-expresso__media{grid-column:1;grid-row:2;width:100%;min-height:200px;max-width:900px;justify-self:center}
+@media(max-width:700px){
+ body #main-content #jornal-expresso{grid-template-columns:112px minmax(0,1fr);gap:12px;margin:10px 0 14px;padding:12px;border-left-width:4px;align-items:center}
+ body #main-content #jornal-expresso .jornal-expresso__copy{gap:5px}
+ body #main-content #jornal-expresso .jornal-expresso__kicker{display:none}
+ body #main-content #jornal-expresso h2{font-size:1.25rem;line-height:1.12}
+ body #main-content #jornal-expresso .jornal-expresso__headline{font-size:1rem;line-height:1.35}
+ body #main-content #jornal-expresso .jornal-expresso__play{position:absolute;inset:0;min-height:44px;padding:7px 5px;border:0;border-radius:2px;background:#081324b8;gap:5px}
+ body #main-content #jornal-expresso .jornal-expresso__play:hover{background:#101f3be6}
+ body #main-content #jornal-expresso .jornal-expresso__play-icon{font-size:.875rem}
+ body #main-content #jornal-expresso :is(.jornal-expresso__youtube,.jornal-expresso__close){padding:6px 0}
+ body #main-content #jornal-expresso[data-jornal-expresso-loaded="true"]{grid-template-columns:minmax(0,1fr)}
+ body #main-content #jornal-expresso[data-jornal-expresso-loaded="true"] .jornal-expresso__kicker{display:block}
+}
+@media(max-width:359px){
+ body #main-content #jornal-expresso{grid-template-columns:92px minmax(0,1fr);gap:9px;padding:10px}
+ body #main-content #jornal-expresso h2{font-size:1.125rem}
+ body #main-content #jornal-expresso .jornal-expresso__play{padding:5px 3px;gap:4px}
+ body #main-content #jornal-expresso .jornal-expresso__play-icon{font-size:.75rem}
+}
+@media(max-width:279px){body #main-content #jornal-expresso{grid-template-columns:76px minmax(0,1fr);gap:8px;padding:8px}body #main-content #jornal-expresso .jornal-expresso__play{font-size:.875rem;gap:3px}body #main-content #jornal-expresso .jornal-expresso__play-icon{display:none}}

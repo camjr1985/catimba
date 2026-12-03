@@ -61,6 +61,7 @@ function stylesForEntry(filename) {
     'shared-picks-ui.css':/^\.shared-picks(?:\b|__)/,
     'shared-picks-entry.css':/^(?:\.catimba-shared-(?:account|editor)(?:[-_ .:#\[]|$)|\.portal-header \.portal-brand-row>\.catimba-shared-account-slot$)/,
     'table-matchday.css':/^\.table-matchday(?:\b|__|[- .:#\[])/,
+    'jornal-expresso.css':/^body(?:\.is-broadcast)? #main-content #jornal-expresso(?:\b|[ .:#\[])/,
     'portal-branding.css':/^(?:\.portal-header(?:\s|$)|body(?:\.is-broadcast|\.is-recording-mode)? #main-content (?:\.portal-live-|#brand-hub\b|\.brand-))/
   };
   const tableSkin=filename==='index.html'&&tail.length>0&&tail.every(part=>Object.hasOwn(skinScopes,part.name));
