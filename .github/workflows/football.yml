@@ -18,18 +18,30 @@ on:
       - 'uefa-reports-data.json'
   schedule:
     - cron: '41 * * * *'
+    - cron: '1,6,11,16,21,26,31,36,46,51,56 * * * *'
   workflow_dispatch:
+    inputs:
+      live_only:
+        description: 'Conferir somente as lives, sem executar as coletas de tabelas'
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: read
 
 concurrency:
-  group: catimba-football-feed
+  group: ${{ ((github.event_name == 'schedule' && github.event.schedule == '1,6,11,16,21,26,31,36,46,51,56 * * * *') || (github.event_name == 'workflow_dispatch' && toJSON(inputs.live_only) == 'true')) && 'catimba-live-caller-football' || 'catimba-football-feed' }}
   cancel-in-progress: false
 
 jobs:
+  live:
+    if: github.repository == 'camjr1985/catimba' && github.ref == 'refs/heads/main' && ((github.event_name == 'schedule' && (github.event.schedule == '41 * * * *' || github.event.schedule == '1,6,11,16,21,26,31,36,46,51,56 * * * *')) || (github.event_name == 'workflow_dispatch' && toJSON(inputs.live_only) == 'true'))
+    uses: ./.github/workflows/live-highlight.yml
+    permissions:
+      contents: write
   update:
-    if: github.ref == 'refs/heads/main'
+    if: github.repository == 'camjr1985/catimba' && github.ref == 'refs/heads/main' && ((github.event_name == 'schedule' && github.event.schedule == '41 * * * *') || github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && toJSON(inputs.live_only) != 'true'))
     runs-on: ubuntu-latest
     timeout-minutes: 12
     permissions:

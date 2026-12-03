@@ -1,8 +1,7 @@
 name: Conferir lives do Catimba
 
 on:
-  schedule:
-    - cron: '2/5 * * * *'
+  workflow_call:
   push:
     branches: [main]
     paths:
