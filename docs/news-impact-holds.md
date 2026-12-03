@@ -1,6 +1,6 @@
 # Permanência de destaques entre edições
 
-A coleta de duas em duas horas pode manter até duas pautas graves na capa por 48 horas contadas da primeira seleção pelo job. As outras duas vagas seguem a ordem de relevância da edição corrente. Isso não transforma toda notícia grave em destaque fixo e não renova o prazo a cada coleta.
+A coleta a cada 20 minutos pode manter até duas pautas graves na capa por 48 horas contadas da primeira seleção pelo job. As outras duas vagas seguem a ordem de relevância da edição corrente. Isso não transforma toda notícia grave em destaque fixo e não renova o prazo a cada coleta.
 
 Uma nova permanência exige futebol, importância de pelo menos 80, classificação atual sem negação ou baixa prioridade e publicação com até 48 horas de idade. O job escolhe no máximo duas pautas, sem repetir o mesmo acontecimento ou clube. Uma permanência válida de edição anterior tem precedência sobre uma nova escolha. Notícias que já trazem histórico expirado ou encerrado não são armadas novamente.
 

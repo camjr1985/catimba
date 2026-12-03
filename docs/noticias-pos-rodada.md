@@ -1,6 +1,6 @@
 # Cobertura do pós-rodada
 
-O workflow existente `news.yml` continua programado em `17 */2 * * *` (UTC), sem IA ou console aberto. Ele coleta matérias publicadas, preserva a edição anterior de forma imutável, aplica relevância, ajusta a exibição dos fusos e publica os dois JSONs juntos com proteção contra uma atualização concorrente. O horário programado não é uma garantia de execução pontual da plataforma.
+O workflow existente `news.yml` continua programado em `17,37,57 * * * *` (UTC), sem IA ou console aberto. Ele coleta matérias publicadas, preserva a edição anterior de forma imutável, aplica relevância, ajusta a exibição dos fusos e publica os dois JSONs juntos com proteção contra uma atualização concorrente. O horário programado não é uma garantia de execução pontual da plataforma.
 
 ## Critério editorial
 

@@ -198,8 +198,8 @@ function rig(options = {}) {
     publish:() => publish(requireMock, github, context, core)
   };
 }
-test('workflow mantém cron2h, branch/main guard e concorrência sem cancelamento', () => {
-  assert.match(workflow, /cron: '17 \*\/2 \* \* \*'/);
+test('workflow mantém cron20min, branch/main guard e concorrência sem cancelamento', () => {
+  assert.match(workflow, /cron: '17,37,57 \* \* \* \*'/);
   assert.match(workflow, /if: github\.ref == 'refs\/heads\/main'/);
   assert.match(workflow, /group: catimba-news-feed\s+cancel-in-progress: false/);
   assert.doesNotMatch(workflow, /models:|OPENAI|ANTHROPIC|force:true|createOrUpdateFileContents/);
