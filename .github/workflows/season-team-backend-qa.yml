@@ -1,0 +1,71 @@
+name: Seleção do campeonato · regras isoladas
+on:
+  push:
+    branches: ['codex/season-team-backend-qa-20261203']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: catimba-season-backend-qa
+  cancel-in-progress: true
+jobs:
+  emulator:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+        working-directory: qa/season-team-backend
+    env:
+      CI: 'true'
+      FIREBASE_CLI_DISABLE_UPDATE_CHECK: 'true'
+      SHARED_PICKS_DEMO_PROJECT: demo-catimba-season-teams
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24.22.3'
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Confirmar fonte e ambiente isolado
+        run: |
+          set -euo pipefail
+          node -e 'if(process.platform!=="linux"||process.env.GITHUB_ACTIONS!=="true"||process.env.RUNNER_OS!=="Linux"||process.env.SHARED_PICKS_DEMO_PROJECT!=="demo-catimba-season-teams")throw Error("Only isolated demo is allowed");'
+          git rev-parse HEAD > source-ref.txt
+          sha256sum *.js *.cjs *.json firestore.rules > source-sha256.txt
+      - name: Instalar dependências fixas no runner
+        run: |
+          set -euo pipefail
+          npm install --ignore-scripts --no-audit --no-fund
+          npm install --prefix "$RUNNER_TEMP/catimba-season-firebase" --ignore-scripts --no-audit --no-fund --save-exact firebase-tools@15.37.0
+          npm ls --depth=0 > installed-versions.txt
+      - name: Contrato do novo provider
+        run: |
+          set -euo pipefail
+          node season-team-provider-qa.cjs 2>&1 | tee provider-results.log
+          grep -F 'Season team provider: 25/25 synthetic Node cases passed.' provider-results.log
+      - name: Regras anteriores e nova seleção no emulador
+        run: |
+          set -euo pipefail
+          env -u FIREBASE_TOKEN -u GOOGLE_APPLICATION_CREDENTIALS "$RUNNER_TEMP/catimba-season-firebase/node_modules/.bin/firebase" --non-interactive emulators:exec --project "$SHARED_PICKS_DEMO_PROJECT" --only firestore --config firebase.json "node --test --test-reporter=tap firestore-rules.emulator.test.cjs && node --test --test-reporter=tap firestore-season-teams.emulator.test.cjs" 2>&1 | tee rules-results.log
+          node -e 'const s=require("node:fs").readFileSync("rules-results.log","utf8");for(const n of [40,20])if(!new RegExp("^# pass "+n+"$","m").test(s)||!new RegExp("^# tests "+n+"$","m").test(s))throw Error("Missing complete Rules suite: "+n);if(/maximum of 1000|^# (fail|cancelled|skipped|todo) [1-9]/im.test(s))throw Error("Incomplete or over-budget Rules run");'
+      - name: Conferir fontes intactas
+        if: always()
+        run: |
+          sha256sum --check source-sha256.txt
+          git diff --exit-code -- .
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: season-team-backend
+          path: |
+            qa/season-team-backend/source-ref.txt
+            qa/season-team-backend/source-sha256.txt
+            qa/season-team-backend/installed-versions.txt
+            qa/season-team-backend/*results.log
+          if-no-files-found: error
+          retention-days: 14
