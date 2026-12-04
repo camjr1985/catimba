@@ -41,3 +41,12 @@ body #main-content #jornal-expresso[data-jornal-expresso-loaded="true"] .jornal-
  body #main-content #jornal-expresso .jornal-expresso__play-icon{font-size:.75rem}
 }
 @media(max-width:279px){body #main-content #jornal-expresso{grid-template-columns:76px minmax(0,1fr);gap:8px;padding:8px}body #main-content #jornal-expresso .jornal-expresso__play{font-size:.875rem;gap:3px}body #main-content #jornal-expresso .jornal-expresso__play-icon{display:none}}
+
+/* Spotify access stays separate from the automatically refreshed YouTube headline. */
+body #main-content #jornal-expresso .jornal-expresso__spotify{grid-column:1/-1;display:grid;gap:8px;min-width:0;padding-top:14px;border-top:1px solid #54708d}
+body #main-content #jornal-expresso .jornal-expresso__spotify-kicker{margin:0;color:#b6ef37;font:700 1rem/1.35 Arial,Helvetica,sans-serif;overflow-wrap:break-word}
+body #main-content #jornal-expresso .jornal-expresso__spotify-edition{margin:0;color:#f2f6fa;font:400 .9375rem/1.45 Arial,Helvetica,sans-serif;overflow-wrap:break-word}
+body #main-content #jornal-expresso :is(.jornal-expresso__spotify-link,.jornal-expresso__spotify-follow){display:inline-flex;align-items:center;gap:7px;box-sizing:border-box;min-width:0;max-width:100%;min-height:44px;margin:0;padding:10px 12px;border:1px solid #b6ef37;border-radius:3px;color:#b6ef37;font:700 .875rem/1.35 Arial,Helvetica,sans-serif;text-decoration:none;overflow-wrap:anywhere}
+body #main-content #jornal-expresso .jornal-expresso__spotify-link{background:#b6ef37;color:#081324}
+body #main-content #jornal-expresso :is(.jornal-expresso__spotify-link,.jornal-expresso__spotify-follow):hover{background:#fff;border-color:#fff;color:#081324}
+@media(max-width:359px){body #main-content #jornal-expresso .jornal-expresso__spotify .jornal-expresso__actions{align-items:stretch;gap:8px}body #main-content #jornal-expresso :is(.jornal-expresso__spotify-link,.jornal-expresso__spotify-follow){width:100%;justify-content:center;text-align:center}}
