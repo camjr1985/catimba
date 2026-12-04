@@ -74,13 +74,14 @@ class NewsTests(unittest.TestCase):
 
     def test_limit_prevents_featured_team_from_dominating_other_sports(self):
         selected = news.select_items([ge_item(i, "palmeiras") for i in range(80)] + [ge_item(i) for i in range(80)])
-        self.assertEqual(len(selected), 66)
-        self.assertEqual(sum(item["topic"] == "palmeiras" for item in selected), 6)
-        self.assertEqual(len({item["id"] for item in selected}), 66)
+        self.assertEqual(len(selected), 88)
+        self.assertEqual((news.CLUB_ITEMS, news.GENERAL_ITEMS), (8, 80))
+        self.assertEqual(sum(item["topic"] == "palmeiras" for item in selected), 8)
+        self.assertEqual(len({item["id"] for item in selected}), 88)
 
     def test_allocation_fills_unused_slots_without_inventing_items(self):
         selected = news.select_items([ge_item(i) for i in range(90)] + [ge_item(200, "palmeiras")])
-        self.assertEqual(len(selected), 61)
+        self.assertEqual(len(selected), 81)
         self.assertEqual(sum(item["topic"] == "palmeiras" for item in selected), 1)
         self.assertEqual(news.select_items([]), [])
 
@@ -181,8 +182,8 @@ class NewsTests(unittest.TestCase):
         self.assertEqual(len(selected), min(news.MAX_ITEMS, len(news.CLUB_PATHS) * news.CLUB_ITEMS + news.GENERAL_ITEMS))
         for club_id in news.CLUB_PATHS:
             self.assertGreaterEqual(sum(club_id in item["clubIds"] for item in selected), 3)
-            self.assertLessEqual(sum(club_id in item["clubIds"] for item in selected), 6)
-        self.assertEqual(sum(not item["clubIds"] for item in selected), 60)
+            self.assertLessEqual(sum(club_id in item["clubIds"] for item in selected), news.CLUB_ITEMS)
+        self.assertEqual(sum(not item["clubIds"] for item in selected), news.GENERAL_ITEMS)
 
     def test_shared_catalogue_feed_coverage_includes_lower_divisions_and_northeast(self):
         by_id = {row["id"]: row for row in news.CLUB_CATALOG}
@@ -197,7 +198,7 @@ class NewsTests(unittest.TestCase):
             self.assertTrue(configured[club["id"]]["feed"].startswith("https://pox.globo.com/rss/ge/"))
 
     def test_expanded_catalogue_preserves_three_per_club_before_global_cap(self):
-        items = [ge_item(number) for number in range(70)]
+        items = [ge_item(number) for number in range(100)]
         for club_id in news.CLUB_IDS:
             for number in range(7):
                 club_name = news.CLUB_BY_ID[club_id]['name']
@@ -344,7 +345,7 @@ class NewsTests(unittest.TestCase):
     def test_sparse_football_does_not_leave_empty_region_slots(self):
         items = [news.item_from(f"Notícia recente de automobilismo {number}",
                  f"https://ge.globo.com/motor/formula-1/noticia/2026/11/30/corrida-{number}.ghtml",
-                 "2026-11-30T10:00:00Z", GE, NOW) for number in range(70)]
+                 "2026-11-30T10:00:00Z", GE, NOW) for number in range(100)]
         football = news.item_from("Campeonato internacional tem novo líder",
                     "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/11/30/lider.ghtml",
                     "2026-11-29T10:00:00Z", GE, NOW)
@@ -361,8 +362,8 @@ class NewsTests(unittest.TestCase):
                     "2026-11-29T10:00:00Z" if "futebol" in path else "2026-11-30T10:00:00Z", GE, NOW))
         selected = news.select_items(items)
         self.assertEqual(len(selected), news.GENERAL_ITEMS)
-        self.assertEqual(sum(item["topic"] == "futebol" for item in selected), 45)
-        self.assertEqual(sum(item["topic"] == "esportes" for item in selected), 15)
+        self.assertEqual(sum(item["topic"] == "futebol" for item in selected), 60)
+        self.assertEqual(sum(item["topic"] == "esportes" for item in selected), 20)
 
     def test_extra_editorial_feeds_deduplicate_and_survive_partial_outage(self):
         domestic_url = "https://ge.globo.com/futebol/brasileirao-serie-a/noticia/2026/11/30/rodada.ghtml"

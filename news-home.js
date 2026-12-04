@@ -1,5 +1,5 @@
 import {NEWS_CLUBS} from './news-clubs.js?v=20261201-dominio-1';
-import {getNewsImpact,scoreNewsImpact,impactEventKey,newsSourceKey,validateImpactHold} from './news-impact.js?v=20261203-posrodada-1';
+import {getNewsImpact,scoreNewsImpact,impactEventKey,newsSourceKey,validateImpactHold} from './news-impact.js?v=20261204-temas-1';
 
 export const HOME_CLUBS=Object.freeze(NEWS_CLUBS.filter(club=>(club.memberships||[]).some(row=>row.competition==='brasileirao'&&String(row.season||club.season)==='2026')));
 const homeClubIds=new Set(HOME_CLUBS.map(club=>club.id));
@@ -140,6 +140,9 @@ export function selectImpactHighlights(items,{now=Date.now(),limit=4,editorialUr
  const eventOf=item=>postRoundEventKey(item,{now:at})||impactEventKey(item);
  const take=item=>{const key=canonical(item),event=eventOf(item),ids=highlightClubIds(item);if(!key||seen.has(key)||events.has(event)||diversifyClubs&&ids.some(id=>clubs.has(id)))return false;selected.push(item);seen.add(key);events.add(event);for(const id of ids)clubs.add(id);return true;};
  const eligible=ranked.filter(item=>!getNewsImpact(item,{now:at}).lowPriority);
+ // Keep urgent facts prominent; otherwise prefer the freshest four-hour desk.
+ const freshnessBand=item=>{const info=getNewsImpact(item,{now:at}),age=(at-Date.parse(item.publishedAt))/3600000;return info.importance>=84?-1:age<=4?0:age<=8?1:2;};
+ eligible.sort((a,b)=>freshnessBand(a)-freshnessBand(b)||scoreNewsSelection(b,{now:at})-scoreNewsSelection(a,{now:at})||Date.parse(b.publishedAt)-Date.parse(a.publishedAt));
  for(const item of eligible){if(selected.length===3)break;if(Date.parse(item.publishedAt)>=recentBoundary)take(item);}
  // Keep one or two recent events at the front even when coverage is sparse.
  // Only an edition with no recent event keeps the established order exactly.
