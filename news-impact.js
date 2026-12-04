@@ -70,7 +70,9 @@ function flags(item){
  const titleStakes=has(title,/\b(?:decide (?:o )?futuro|garantir (?:a )?permanencia|libertadores ou serie b|pode perder pontos|risco de rebaixamento)\b|\b(?:ultima rodada|rodada final)\b.{0,70}\b(?:rebaixamento|permanencia|vaga|libertadores|titulo)\b/)&&has(title,/\b(?:brasileirao|serie a|serie b|libertadores|rebaixamento|permanencia|pontos|rodada)\b/);
  const suppliedStakes=has(title,/\b(?:milagre|cumprir tabela|ultima rodada|rodada final|reta final)\b/)&&has(brief,/\b(?:vaga direta|vaga na|classificacao|permanencia|rebaixamento|queda para serie b|tudo ou nada|define (?:o )?(?:proprio )?futuro|precisa vencer)\b/);
  const stakes=(titleStakes||suppliedStakes)&&((item?.clubIds||[]).length>0||has(title,/\b(?:brasileirao|serie a|serie b|libertadores)\b/));
- const market=has(title,/\b(?:contrata|contratacao|acerta|assina com|anuncia reforco|fecha com|renova|renovacao)\b/);
+ const departure=has(title,/\b(?:rescinde|rescisao|dispensa|vendido|empresta|emprestimo|nao permanece|nao fica)\b/)&&has(title,/\b(?:contrato|jogador|atleta|goleiro|atacante|volante|zagueiro|lateral|meia|temporada|mercado|20\d{2})\b/)&&!has(title,/\b(?:presidente|diretor|dirigente|executivo|conselheiro)\b|\bnao fica (?:sem|quieto|parado|atras)\b/);
+ const marketSpeculative=has(title,/\b(?:tenta|encaminha|negocia|negociacao|sonda|sondagem|sondagens|interesse|interessa|oferecido|mira|pretende contratar|quer contratar)\b/);
+ const market=departure||marketSpeculative||has(title,/\b(?:contrata|contratacao|acerta|assina com|anuncia reforco|fecha com|renova|renovacao)\b/);
  const result=has(title,/\b(?:vence|venceu|derrotou|derrota (?:o|a)|goleia|goleou|empata|empatou|artilheiros?|artilharias?|recorde de gols|estabelece recorde|ultima meta|top 10 mundial)\b/);
  let kind='routine',importance=20;
  if(death){kind='death';importance=100;}
@@ -80,7 +82,7 @@ function flags(item){
  else if(decisive){kind='decisive';importance=82;}
  else if(stakes||postRoundKind==='cup-preview'){kind='stakes';importance=78;}
  else if(qualification){kind='qualification';importance=65;}
- else if(market){kind='market';importance=uncertain||denial?35:74;}
+ else if(market){kind='market';importance=uncertain||marketSpeculative||denial?35:74;}
  else if(result){kind='performance';importance=52;}
  return{title,kind,importance,politics,corporate,retrospective,background,minor,denial,postRoundKind};
 }

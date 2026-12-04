@@ -22,9 +22,9 @@ import xml.etree.ElementTree as ET
 UTC = timezone.utc
 WINDOW_DAYS = 7
 MAX_ITEMS = 1800
-GENERAL_ITEMS = 60
+GENERAL_ITEMS = 80
 MIN_CLUB_ITEMS = 3
-CLUB_ITEMS = 6
+CLUB_ITEMS = 8
 MAX_BYTES = 4_000_000
 POSTROUND_ITEMS = 12
 CUP_PREVIEW_ITEMS = 4
@@ -46,7 +46,7 @@ EDITORIAL_FEEDS = tuple({**SOURCE_BY_ID["ge"], "feed": "https://pox.globo.com/rs
                         for path in ("futebol/", "futebol/brasileirao-serie-a/",
                                      "futebol/futebol-internacional/", "futebol/libertadores/",
                                      "futebol/copa-do-brasil/"))
-GENERAL_REGION_QUOTAS = (("brasil", 24, 18), ("america-do-sul", 12, 9), ("mundo", 24, 18))
+GENERAL_REGION_QUOTAS = (("brasil", 32, 24), ("america-do-sul", 16, 12), ("mundo", 32, 24))
 # These are the publisher's actual regional feeds. The short national paths for
 # clubs such as Santos and Grêmio are obsolete feeds with articles from 2018.
 CLUB_PATHS = {
