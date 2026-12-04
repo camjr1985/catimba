@@ -8,6 +8,14 @@ O job `jornal` do motor de notícias chama `.github/workflows/jornal-expresso.ym
 
 O coletor usa o feed Atom público do canal Resenha Esporte+ (`UC1PWCYHFa-T7z7SuWGU8ENw`). Seleciona apenas edições identificadas como Jornal do Resenha ou Jornal Expresso, pela data original de publicação. Exige o mesmo canal no Atom e no oEmbed oficial, URL de incorporação do mesmo vídeo e capa oficial existente. Datas futuras, outro canal, cortes e conteúdo com identidade divergente não substituem a última edição válida. O feed recente do YouTube é uma janela limitada; uma edição ausente dessa janela não é inferida.
 
+### Edição da manhã verificada de 04/12/2026
+
+A capa oficial do vídeo `53imTgdBpf4` identifica “Jornal do Resenha”, “04 dez 2026” e “Edição Manhã”. O Atom, os metadados públicos do vídeo, o autor do oEmbed e a imagem oficial foram conferidos. Não há número de edição explícito, portanto a seleção não acrescenta “2ª edição”.
+
+Esse upload tem um título temático sem o nome do programa: “Flamengo 2027: o que muda com as saídas de Boto e Jardim”. Existe uma exceção editorial estreita para a tupla integral `53imTgdBpf4` + esse título exato + publicação original `2026-12-04T11:00:06.000Z`, somente no canal já fixado. O oEmbed precisa repetir o título exato dessa exceção. Modificar ID, título, data ou canal invalida a exceção; ela não permite outros uploads do canal nem amplia o filtro geral para qualquer “Jornal da Manhã”.
+
+As menções ao programa na descrição são créditos de vinheta e gráficos. Elas ajudam na apuração desta edição, mas não viram um classificador automático de programas. A regra geral de Jornal do Resenha/Jornal Expresso, os controles de publicação futura, cortes, identidade, ordenação e preservação da última edição continuam iguais.
+
 A página pública do vídeo também é consultada. Quando ela contém metadados, identidade, publicação e eventuais datas de estreia precisam ser coerentes. Alguns servidores do YouTube devolvem uma página genérica sem esses metadados: nesse caso restrito, o Atom e o oEmbed permanecem as fontes de identidade/publicação, sem interpretar APIs internas ou contornar login, consentimento e restrições. O relatório do job distingue esse caso. Sem metadados de estreia, o coletor não certifica se a reprodução já está disponível; o player e o link comum mostram o estado oferecido pelo próprio YouTube.
 
 Somente `jornal-expresso-data.json` é publicado na branch `codex/jornal-expresso-feed`. Cada execução recupera a origem imutável, valida o candidato e publica com pai e árvore originais, sem forçar a referência. Uma alteração concorrente cancela a publicação. O job não escreve na main, nas notícias, nos palpites ou na autenticação.

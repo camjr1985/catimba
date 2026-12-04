@@ -36,6 +36,19 @@ function validTitle(title) { return typeof title === 'string' && title.trim() ==
 function isJournalTitle(title) {
   return validTitle(title) && /\bjornal (?:expresso|do resenha)\b/.test(titleKey(title)) && !/(?:\b(?:corte|cortes|short|shorts)\b|#shorts)/.test(titleKey(title));
 }
+// Official Atom + watch metadata + oEmbed + dated programme cover were checked.
+// This exact edition has no programme name in its title. No general upload rule.
+const VERIFIED_EDITIONS = Object.freeze([Object.freeze({
+  id:'53imTgdBpf4',
+  title:'Flamengo 2027: o que muda com as saídas de Boto e Jardim',
+  publishedAt:'2026-12-04T11:00:06.000Z'
+})]);
+function isVerifiedEdition(video) {
+  return plain(video) && VERIFIED_EDITIONS.some(edition => edition.id === video.id && edition.title === video.title && edition.publishedAt === video.publishedAt);
+}
+function isJournalEntry(video) {
+  return plain(video) && validTitle(video.title) && (isJournalTitle(video.title) || isVerifiedEdition(video));
+}
 function videoUrls(id) {
   if (!VIDEO_ID.test(id)) fail('invalid-video-id');
   return {watchUrl:`https://www.youtube.com/watch?v=${id}`, thumbnailUrl:`https://i.ytimg.com/vi/${id}/mqdefault.jpg`};
@@ -43,7 +56,7 @@ function videoUrls(id) {
 function validateSnapshot(value, {now = Date.now()} = {}) {
   if (!exact(value, ['version','channelId','channelUrl','updatedAt','video']) || value.version !== 1 || value.channelId !== CHANNEL_ID || value.channelUrl !== CHANNEL_URL) fail('invalid-snapshot');
   const v = value.video;
-  if (!exact(v, ['id','title','publishedAt','watchUrl','thumbnailUrl']) || !VIDEO_ID.test(v.id) || !isJournalTitle(v.title)) fail('invalid-video');
+  if (!exact(v, ['id','title','publishedAt','watchUrl','thumbnailUrl']) || !VIDEO_ID.test(v.id) || !isJournalEntry(v)) fail('invalid-video');
   const urls = videoUrls(v.id);
   if (v.watchUrl !== urls.watchUrl || v.thumbnailUrl !== urls.thumbnailUrl || !ISO_Z.test(v.publishedAt) || !ISO_Z.test(value.updatedAt)) fail('invalid-snapshot-urls-date');
   const published = Date.parse(sourceDate(v.publishedAt)), updated = Date.parse(sourceDate(value.updatedAt)), instant = clock(now);
@@ -194,7 +207,7 @@ function verifyWatch(html, video, now) {
   return true;
 }
 function verifyOembed(data, video) {
-  if (!plain(data) || data.type !== 'video' || data.provider_name !== 'YouTube' || data.provider_url !== 'https://www.youtube.com/' || !isJournalTitle(data.title) || titleKey(data.title) !== titleKey(video.title)) fail('invalid-oembed');
+  if (!plain(data) || data.type !== 'video' || data.provider_name !== 'YouTube' || data.provider_url !== 'https://www.youtube.com/' || !isJournalEntry(video) || !(isJournalTitle(data.title) || isVerifiedEdition({...video,title:data.title})) || titleKey(data.title) !== titleKey(video.title)) fail('invalid-oembed');
   if (![CHANNEL_URL.toLowerCase(),CHANNEL_PAGE.toLowerCase()].includes(String(data.author_url).toLowerCase())) fail('wrong-oembed-channel');
   if (typeof data.html !== 'string' || data.html.length > 5000) fail('invalid-oembed-html');
   const iframe = /<iframe\b[^>]*>/i.exec(data.html); if (!iframe) fail('invalid-oembed-html');
@@ -254,7 +267,7 @@ async function collect({previous = null,fetcher = fetchOfficial,now = Date.now()
   const keep = reason => ({snapshot:previous,changed:false,reason,eligible,watchMode});
   try {
     const response = await fetchChecked(fetcher,FEED_URL);
-    const journals = parseFeed(response.body).filter(v => isJournalTitle(v.title) && Date.parse(v.publishedAt) <= instant).sort((a,b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt) || a.id.localeCompare(b.id));
+    const journals = parseFeed(response.body).filter(v => isJournalEntry(v) && Date.parse(v.publishedAt) <= instant).sort((a,b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt) || a.id.localeCompare(b.id));
     eligible = journals.length;
     if (!journals.length) return keep('no-journal');
     const latest = journals[0], timestamp = Date.parse(latest.publishedAt);
@@ -293,5 +306,5 @@ async function main(args) {
   process.stdout.write(JSON.stringify(report) + '\n');
 }
 
-module.exports = {CHANNEL_ID,CHANNEL_URL,FEED_URL,MAX_SNAPSHOT,validateSnapshot,jsonSnapshot,sourceDate,isJournalTitle,parseFeed,verifyWatch,verifyOembed,videoUrls,oembedUrl,fetchOfficial,collect};
+module.exports = {CHANNEL_ID,CHANNEL_URL,FEED_URL,MAX_SNAPSHOT,validateSnapshot,jsonSnapshot,sourceDate,isJournalTitle,isJournalEntry,parseFeed,verifyWatch,verifyOembed,videoUrls,oembedUrl,fetchOfficial,collect};
 if (require.main === module) main(process.argv.slice(2)).catch(error => { process.stderr.write(`Jornal: ${safeReason(error)}.\n`); process.exitCode = 1; });
