@@ -100,8 +100,8 @@ function representatives(items,{now,editorialUrls}){
  return rankNewsImpact([...groups.values()],{now});
 }
 /** Four leading events, without monopolising the page with one club. */
-export function selectImpactHighlights(items,{now=Date.now(),limit=4,editorialUrls=new Set(),diversifyClubs=true}={}){
- const ranked=representatives((Array.isArray(items)?items:[]).filter(isFootballNews),{now,editorialUrls}),size=boundedLimit(limit,4),selected=[],seen=new Set(),clubs=new Set();
+function legacyImpactHighlights(ranked,{now,size,diversifyClubs}){
+ const selected=[],seen=new Set(),clubs=new Set();
  const fresh=ranked.filter(item=>Date.parse(item.publishedAt)>=Number(now)-72*3600000),pool=fresh.length>=size?fresh:ranked;
  const available=pool.filter(item=>!getNewsImpact(item,{now}).lowPriority);
  // Confirmed current title/relegation coverage gets up to two positions before
@@ -125,6 +125,30 @@ export function selectImpactHighlights(items,{now=Date.now(),limit=4,editorialUr
   if(selected.length>=size)break;const key=canonical(item),ids=clubsOf(item);if(!key||seen.has(key)||validateImpactHold(item,{now,activeOnly:true})||diversifyClubs&&ids.some(id=>clubs.has(id)))continue;
   selected.push(item);seen.add(key);for(const id of ids)clubs.add(id);
  }
+ return selected;
+}
+// Cover freshness is separate from seven-day retention and the original holds.
+// Foreign club IDs also participate in cover diversity, while regional mapping
+// continues to use only the verified catalogue through clubsOf().
+function highlightClubIds(item){return [...new Set((Array.isArray(item?.clubIds)?item.clubIds:[]).filter(id=>typeof id==='string'&&id.length>0))];}
+export function selectImpactHighlights(items,{now=Date.now(),limit=4,editorialUrls=new Set(),diversifyClubs=true}={}){
+ const at=Number.isFinite(Number(now))?Number(now):Date.now(),size=boundedLimit(limit,4);
+ const ranked=representatives((Array.isArray(items)?items:[]).filter(isFootballNews),{now:at,editorialUrls}).filter(item=>Date.parse(item.publishedAt)<=at);
+ const legacy=legacyImpactHighlights(ranked,{now:at,size,diversifyClubs});
+ if(size!==4)return legacy;
+ const recentBoundary=at-12*3600000,selected=[],seen=new Set(),events=new Set(),clubs=new Set();
+ const eventOf=item=>postRoundEventKey(item,{now:at})||impactEventKey(item);
+ const take=item=>{const key=canonical(item),event=eventOf(item),ids=highlightClubIds(item);if(!key||seen.has(key)||events.has(event)||diversifyClubs&&ids.some(id=>clubs.has(id)))return false;selected.push(item);seen.add(key);events.add(event);for(const id of ids)clubs.add(id);return true;};
+ const eligible=ranked.filter(item=>!getNewsImpact(item,{now:at}).lowPriority);
+ for(const item of eligible){if(selected.length===3)break;if(Date.parse(item.publishedAt)>=recentBoundary)take(item);}
+ // Keep one or two recent events at the front even when coverage is sparse.
+ // Only an edition with no recent event keeps the established order exactly.
+ if(selected.length===0)return legacy;
+ if(selected.length<3){for(const item of [...legacy,...eligible]){if(selected.length===4)break;take(item);}return selected;}
+ const priorImpact=[...legacy,...eligible].filter(item=>{const stamp=Date.parse(item.publishedAt),info=getNewsImpact(item,{now:at});return stamp<recentBoundary&&stamp>=at-48*3600000&&(['champion','relegation'].includes(info.postRoundKind)||validateImpactHold(item,{now:at,activeOnly:true}));});
+ for(const item of priorImpact){if(take(item))break;}
+ const filler=[...eligible.filter(item=>Date.parse(item.publishedAt)>=recentBoundary),...eligible.filter(item=>Date.parse(item.publishedAt)<recentBoundary)];
+ for(const item of filler){if(selected.length===4)break;take(item);}
  return selected;
 }
 /** Regional coverage uses verified club IDs and the catalogue, never title guesses. */

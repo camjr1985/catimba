@@ -8,6 +8,8 @@ const CHANNEL_PAGE = `https://www.youtube.com/channel/${m.CHANNEL_ID}`;
 const NOW = Date.parse('2026-12-03T18:00:00.000Z');
 const video = {id:'LA5RKz6Tk0c',title:'Flamengo confirma: Boto e Jardim não ficam para 2027 | Jornal do Resenha',publishedAt:'2026-12-03T16:40:00.000Z'};
 const newer = {id:'AbC123_-xYz',title:'Mercado e rodada | Jornal Expresso',publishedAt:'2026-12-03T17:00:00.000Z'};
+const morning = {id:'53imTgdBpf4',title:'Flamengo 2027: o que muda com as saídas de Boto e Jardim',publishedAt:'2026-12-04T11:00:06.000Z'};
+const TODAY = Date.parse('2026-12-04T11:40:00.000Z');
 const snapshot = () => ({version:1,channelId:m.CHANNEL_ID,channelUrl:m.CHANNEL_URL,updatedAt:'2026-12-03T17:19:13.910Z',video:{...video,...m.videoUrls(video.id)}});
 const escape = value => String(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 function entry(v, overrides = {}) {
@@ -44,7 +46,7 @@ function rejects(value,code) { assert.throws(value,error => error.code === code)
 test('snapshot exato com fonte e data reais',() => {
   const value = snapshot(); assert.equal(m.validateSnapshot(value,{now:NOW}),true);
   const seedPath = path.resolve(__dirname,'..','jornal-expresso-data.json');
-  if (fs.existsSync(seedPath)) {const seed=m.jsonSnapshot(fs.readFileSync(seedPath),{now:NOW});assert.deepEqual(seed.video,value.video);assert.equal(seed.channelId,value.channelId);}
+  if (fs.existsSync(seedPath)) {const seed=m.jsonSnapshot(fs.readFileSync(seedPath));assert.equal(m.isJournalEntry(seed.video),true);assert.equal(seed.channelId,value.channelId);}
 });
 test('schema fecha chaves extras, URLs e origem da imagem',() => {
   for (const edit of [v => {v.extra=true;},v => {v.video.extra=true;},v => {v.channelId='wrong';},v => {v.channelUrl='https://evil.example/';},v => {v.video.watchUrl += '&autoplay=1';},v => {v.video.thumbnailUrl='https://evil.example/a.jpg';}]) { const v=snapshot();edit(v);assert.throws(()=>m.validateSnapshot(v,{now:NOW})); }
@@ -207,6 +209,53 @@ test('falha real de metadados preserva cópia e não finge verificação complet
 });
 test('caminho com SEO completo distingue verificação de metadados do shell',async() => {
   const f=fake(),result=await m.collect({previous:snapshot(),fetcher:f.fetcher,now:NOW});assert.equal(result.reason,'unchanged');assert.equal(result.watchMode,'metadata');
+});
+
+test('edição da manhã verificada é aceita só pela tupla integral, sem abrir títulos gerais',() => {
+  assert.equal(m.isJournalTitle(morning.title),false);assert.equal(m.isJournalEntry(morning),true);
+  for(const changed of [{...morning,id:newer.id},{...morning,title:morning.title+'!'},{...morning,title:morning.title.toUpperCase()},{...morning,publishedAt:'2026-12-04T11:00:07.000Z'}]) assert.equal(m.isJournalEntry(changed),false);
+  for(const title of ['Jornal da Manhã','Outro programa de manhã',morning.title+' | Corte',morning.title+' #shorts']) assert.equal(m.isJournalEntry({...morning,title}),false);
+});
+
+test('snapshot da manhã mantém data original e canal fixo',() => {
+  const value={version:1,channelId:m.CHANNEL_ID,channelUrl:m.CHANNEL_URL,updatedAt:new Date(TODAY).toISOString(),video:{...morning,...m.videoUrls(morning.id)}};
+  assert.equal(m.validateSnapshot(value,{now:TODAY}),true);assert.equal(value.video.publishedAt,morning.publishedAt);
+  for(const edit of [v=>{v.channelId='UCwrong';},v=>{v.channelUrl='https://www.youtube.com/@other';},v=>{v.video.publishedAt='2026-12-04T11:00:07.000Z';},v=>{v.video.title+='!';}]){const changed=JSON.parse(JSON.stringify(value));edit(changed);assert.throws(()=>m.validateSnapshot(changed,{now:TODAY}));}
+  assert.throws(()=>m.validateSnapshot(value,{now:Date.parse(morning.publishedAt)-1}));
+});
+
+test('Atom e oEmbed oficiais promovem a manhã com quatro verificações e sem renomear edição',async() => {
+  const f=fake({rows:[morning,video]}),result=await m.collect({previous:snapshot(),fetcher:f.fetcher,now:TODAY});
+  assert.equal(result.changed,true);assert.equal(result.reason,'updated');assert.equal(result.watchMode,'metadata');
+  assert.deepEqual(result.snapshot.video,{...morning,...m.videoUrls(morning.id)});assert.equal(result.eligible,2);assert.equal(f.calls.length,4);
+  assert.equal(result.snapshot.video.title.includes('2ª'),false);
+});
+
+test('oEmbed da exceção exige título exato, tupla e autor oficiais',() => {
+  assert.equal(m.verifyOembed(oembed(morning),morning),true);
+  for(const extra of [{author_url:'https://www.youtube.com/@other'},{title:morning.title+'!'},{title:morning.title.toUpperCase()},{html:`<iframe src="https://www.youtube.com/embed/${newer.id}"></iframe>`}]) assert.throws(()=>m.verifyOembed(oembed(morning,extra),morning));
+  assert.throws(()=>m.verifyOembed(oembed(morning),{...morning,publishedAt:newer.publishedAt}));
+});
+
+test('entrada da manhã com identidade Atom trocada não chega a watch ou oEmbed',async() => {
+  const previous=snapshot(),f=fake({rows:[morning],xml:feed([entry(morning,{channel:'UCwrong'})])}),result=await m.collect({previous,fetcher:f.fetcher,now:TODAY});
+  assert.equal(result.changed,false);assert.equal(result.snapshot,previous);assert.equal(f.calls.length,1);
+});
+
+test('manhã futura ou variante de data não substitui a última edição',async() => {
+  const previous=snapshot(),f=fake({rows:[morning]}),future=await m.collect({previous,fetcher:f.fetcher,now:Date.parse(morning.publishedAt)-1});
+  assert.equal(future.reason,'no-journal');assert.equal(future.snapshot,previous);assert.equal(f.calls.length,1);
+  const altered={...morning,publishedAt:'2026-12-04T11:00:07.000Z'},g=fake({rows:[altered]}),different=await m.collect({previous,fetcher:g.fetcher,now:TODAY});assert.equal(different.reason,'no-journal');assert.equal(different.snapshot,previous);
+});
+
+test('shorts e outros uploads mais novos não se tornam edições da manhã',async() => {
+  const previous=snapshot(),short=fake({rows:[morning],xml:feed([entry(morning,{url:`https://www.youtube.com/shorts/${morning.id}`})])}),s=await m.collect({previous,fetcher:short.fetcher,now:TODAY});assert.equal(s.reason,'no-journal');assert.equal(s.snapshot,previous);
+  const unrelated={...newer,title:'Outro vídeo qualquer',publishedAt:'2026-12-04T11:30:00.000Z'},f=fake({rows:[unrelated,morning]}),result=await m.collect({previous,fetcher:f.fetcher,now:TODAY});assert.equal(result.snapshot.video.id,morning.id);assert.equal(result.eligible,1);
+});
+
+test('reconsulta da manhã não inventa nova publicação ou updatedAt',async() => {
+  const previous={version:1,channelId:m.CHANNEL_ID,channelUrl:m.CHANNEL_URL,updatedAt:'2026-12-04T11:05:00.000Z',video:{...morning,...m.videoUrls(morning.id)}};
+  const f=fake({rows:[morning]}),result=await m.collect({previous,fetcher:f.fetcher,now:TODAY});assert.equal(result.changed,false);assert.equal(result.reason,'unchanged');assert.equal(result.snapshot,previous);assert.equal(f.calls.length,4);
 });
 
 (async() => {

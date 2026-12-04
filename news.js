@@ -6,7 +6,7 @@ import {openNewsReader,getNewsDisplay,getNewsEditorial,loadNewsEditorial,subscri
 import {requestJSON,copyText,safeStorage} from './news-platform.js?v=20261130-cux';
 import {getNewsRoute,newsHref,navigateNews,subscribeNewsRoute,closeNewsRoute,rememberNewsScroll,isNewsRouteClosing} from './news-routing.js?v=20261201-navegacao-1';
 import {createClubLogo} from './club-logos.js?v=20261201-dominio-1';
-import {HOME_CLUBS,isGeneralNewsHome,isFootballNews,selectHomeEdition,selectImpactHighlights,rankNewsImpact} from './news-home.js?v=20261203-posrodada-1';
+import {HOME_CLUBS,isGeneralNewsHome,isFootballNews,selectHomeEdition,selectImpactHighlights,rankNewsImpact} from './news-home.js?v=20261204-noticias-manha-1';
 import {validateImpactHold} from './news-impact.js?v=20261203-posrodada-1';
 import {NEWS_TIME_ZONES as DISPLAY_TIME_ZONES,resolveNewsTimeZone,formatNewsPublication,newsImageAttribution} from './news-time.js?v=20261202-contexto-noticias-1';
 const NEWS_URL='https://raw.githubusercontent.com/camjr1985/catimba/codex/news-feed/news-data.json';
