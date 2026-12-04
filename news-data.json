@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04T16:24:34Z",
+  "updatedAt": "2026-12-04T16:42:18Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-04T16:24:34Z",
+      "lastSuccessAt": "2026-12-04T16:42:18Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-04T16:24:34Z",
+      "lastSuccessAt": "2026-12-04T16:42:18Z",
       "error": null
     }
   ],
@@ -1768,6 +1768,80 @@
   ],
   "items": [
     {
+      "id": "051e5c2ba4fcf670084a",
+      "title": "Marcelo Cabo é o novo técnico do Azuriz para a temporada 2027",
+      "url": "https://ge.globo.com/pr/futebol/times/azuriz/noticia/2026/12/04/marcelo-cabo-e-o-novo-tecnico-do-azuriz-para-a-temporada-2027.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-04T16:35:04Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/7xw8rQKhxQIipZWFAY067K8Dj0E=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2025/W/O/kYIPAISV6DpBsIgYQ8vQ/agif25100419324817.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-56804"
+      ],
+      "sourceBrief": "Parente do Carleto? Analista de desempenho do Azuriz também é Ancelotti O Azuriz acertou a contratação de Marcelo Cabo para comandar a equipe na temporada",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "ad778865425704de440e",
+      "title": "“Há seriedade e comprometimento”, diz Tullo Cavallazzi sobre SAF do Avaí",
+      "url": "https://ge.globo.com/sc/futebol/times/avai/noticia/2026/12/04/ha-seriedade-e-comprometimento-diz-tullo-cavallazzi-sobre-saf-do-avai.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-04T16:31:12Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/mZ3W8T_v5qdVlgs0z2y9pI_J6pM=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/P/l/saDQivRq6QFZSWBado7Q/assembleia.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20058"
+      ],
+      "sourceBrief": null,
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "c4ca7d88da9184bf66d7",
+      "title": "Contratações para 2027: veja quem chega e quem vai embora do seu clube",
+      "url": "https://ge.globo.com/futebol/central-do-mercado/noticia/2026/12/04/contratacoes-para-2027-veja-quem-chega-e-quem-vai-embora-do-seu-clube.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-04T16:30:00Z",
+      "topic": "futebol",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/mnFiMnD4UZyEq1ApNvimn19clA0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/C/D/0myB7iTJeicuLvJ6e1zA/carrossel-dinheiro.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Confira os 11 melhores do Campeonato Brasileiro de 2026 Com o fim do Brasileirão, as diretorias começam a trabalhar para fortalecer os elencos em 2027.",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
+      "id": "dbd3afe2f1ee2538422f",
+      "title": "Contratações do Athletico para 2027: veja quem chega, quem fica e quem vai embora",
+      "url": "https://ge.globo.com/pr/futebol/times/athletico-pr/noticia/2026/12/04/contratacoes-do-athletico-para-2027-veja-quem-chega-quem-fica-e-quem-vai-embora.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-04T16:30:00Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/I7vTxZ6PnUA5jnRDsL_-xyOo-fk=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2022/c/u/o7WTifS6CUKAAflafAyA/athletico-contratacoes.webp",
+      "imageCredit": null,
+      "clubIds": [
+        "athletico-pr"
+      ],
+      "sourceBrief": "Todos os gols do Athletico-PR no Brasileirão 2026 Na temporada de retorno à Série A do Campeonato Brasileiro, o Athletico conquistou a vaga na pré-Libertadores",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
       "id": "f3b25411438129c89381",
       "title": "Contratações da Chapecoense para 2027: veja quem chega, quem fica e quem sai",
       "url": "https://ge.globo.com/sc/futebol/times/chapecoense/noticia/2026/12/04/contratacoes-da-chapecoense-para-2027-veja-quem-chega-quem-fica-e-quem-sai.ghtml",
@@ -1782,6 +1856,25 @@
         "chapecoense"
       ],
       "sourceBrief": "A campanha da Chapecoense na Série A do Brasileirão 2026 A Chapecoense está de volta à Série B do Brasileiro em 2027 após rebaixamento no",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "f62678f90118d559e7b5",
+      "title": "Contratações do Coritiba para 2027: veja quem chega, quem fica e quem vai embora",
+      "url": "https://ge.globo.com/pr/futebol/times/coritiba/noticia/2026/12/04/contratacoes-do-coritiba-para-2027-veja-quem-chega-quem-fica-e-quem-vai-embora.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-04T16:22:01Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/dN3aSEuNy7ascDZoTRIga-Jof2k=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/P/P/FgDq9QTeKmtfF4Y6qEkw/cfcvaievem.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "coritiba"
+      ],
+      "sourceBrief": "Coritiba empata com o Palmeiras e garante vaga na Sul-Americana O Coritiba se movimenta para montar o elenco da temporada 2027, que terá o Campeonato",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -2060,7 +2153,7 @@
       "clubIds": [
         "cruzeiro"
       ],
-      "sourceBrief": "KAIO JORGE NOS PLANOS DO CRUZEIRO! 💙 O atacante Kaio Jorge se emocionou antes do último jogo do Cruzeiro na temporada. Na vitória sobre o",
+      "sourceBrief": "KAIO JORGE NOS PLANOS DO CRUZEIRO! 💙 O atacante Kaio Jorge foi às lágrimas no último jogo da temporada e levantou dúvida sobre a permanência.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -5634,23 +5727,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "c344da99a1a7f55891af",
-      "title": "Brasil 2x0 Marrocos pelo Mundial Sub-17: veja os gols e os melhores momentos",
-      "url": "https://ge.globo.com/pr/futebol/noticia/2026/12/03/brasil-2x0-marrocos-pelo-mundial-sub-17-veja-os-gols-e-os-melhores-momentos.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-03T17:45:01Z",
-      "topic": "futebol",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/pyXv2hSG7wWjoUz_7tR3ITc_YEY=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/2/E/QIA6QtR5e7mLjpbmCbjg/dsc07756.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Brasil 2 x 0 Marrocos | Gols | Oitavas de Final | Copa do Mundo sub-17 da FIFA O Brasil está nas quartas de final",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "1683dd03510514b577f2",
       "title": "América-MG anuncia Diego Hydalgo como diretor de futebol",
       "url": "https://ge.globo.com/futebol/times/america-mg/noticia/2026/12/03/america-mg-anuncia-diego-hydalgo-como-diretor-de-futebol.ghtml",
@@ -6790,25 +6866,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "30b25533e59ff8a714e8",
-      "title": "Odair admite frustração, mas valoriza campanha do Athletico: \"Não é pré-Libertadores\"",
-      "url": "https://ge.globo.com/pr/futebol/times/athletico-pr/noticia/2026/12/03/odair-admite-frustracao-mas-valoriza-campanha-do-athletico-nao-e-pre-libertadores.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-03T04:33:54Z",
-      "topic": "futebol",
-      "region": "america-do-sul",
-      "imageUrl": "https://s2-ge.glbimg.com/d_JqCFLh9nu7z7plGPRKDQZdqpk=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/C/U/X6BDq8RuiBabGEeDYClg/agif26120223252237.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "athletico-pr"
-      ],
-      "sourceBrief": "Aos 21 min do 1º tempo - gol de fora da área de Kerwin Vargas do Athletico-PR contra o São Paulo O Athletico empatou em",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "bf6654df25a330a6d3a8",
       "title": "Campeão de novo com o Flamengo, Bruno Henrique não pensa em aposentadoria: \"Estou com força\"",
       "url": "https://ge.globo.com/futebol/times/flamengo/noticia/2026/12/03/campeao-de-novo-com-o-flamengo-bruno-henrique-nao-pensa-em-aposentadoria-estou-com-forca.ghtml",
@@ -6995,25 +7052,6 @@
         "bahia"
       ],
       "sourceBrief": "Bahia 2 x 1 Atlético-MG | 38ª rodada | Melhores Momentos | Brasileirão 2026 Depois de confirmar a vaga na Libertadores pelo terceiro ano consecutivo,",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "cf180e528a9af0e74166",
-      "title": "Atuações do Coritiba: Breno Lopes marca em jogo de pouca inspiração com o Palmeiras; dê notas",
-      "url": "https://ge.globo.com/pr/futebol/times/coritiba/noticia/2026/12/03/atuacoes-do-coritiba-breno-lopes-marca-em-jogo-de-pouca-inspiracao-com-o-palmeiras-de-notas.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-03T03:05:05Z",
-      "topic": "palmeiras",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/ebV-9nWnJ8jPXAbRvi5Hv8Ly2ns=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/p/r/RVAofRTImumnTdyXFstA/coritiba-2-16.jpg.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "coritiba"
-      ],
-      "sourceBrief": "Palmeiras 1 x 1 Coritiba | Melhores momentos | 38ª rodada | Brasileirão 2026 🗞️ Leia mais notícias sobre o Coritiba ✅ Clique aqui e",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -11983,44 +12021,6 @@
         "ge-2213"
       ],
       "sourceBrief": "Linense anuncia cinco pré-contratos no início do planejamento para 2027 O Linense anunciou as primeiras três contratações para a Série A2 do Paulista de 2027.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "ad489e53a7256fd4e43f",
-      "title": "Elenco do Confiança inicia trabalhos com bola na pré-temporada 2027",
-      "url": "https://ge.globo.com/se/futebol/times/confianca/noticia/2026/11/27/elenco-do-confianca-inicia-trabalhos-com-bola-na-pre-temporada-2027.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-11-27T16:39:26Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/ktiyQsIl3G3L22m2CfZBDiUDkHI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/e/w/8KHjahRxS0l3WcakA04A/whatsapp-image-2026-11-26-at-18.53.09.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-64368"
-      ],
-      "sourceBrief": "A pré-temporada do Confiança visando o ano de 2027 deu um novo passo na última quinta-feira (27). Na oportunidade, o elenco iniciou os trabalhos com",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "9d02356718cf3fb2f8d9",
-      "title": "Trem alcança 80ª posição no Ranking Nacional de Clubes da CBF",
-      "url": "https://ge.globo.com/ap/noticia/2026/11/27/trem-alcanca-80a-posicao-no-ranking-nacional-de-clubes-da-cbf.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-11-27T16:28:40Z",
-      "topic": "esportes",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/H30PiTgLvuvUSm4hljMNpMiDBU0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/I/e/Z1k0BJRNeCBqRBLjleVA/731111152-1538914894496392-7942981977264995216-n.jfif",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20810"
-      ],
-      "sourceBrief": "Trem alcança 80ª posição no Ranking Nacional de Clubes da CBF O Trem Desportivo Clube alcançou a 80ª colocação no Ranking Nacional de Clubes (RNC)",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
