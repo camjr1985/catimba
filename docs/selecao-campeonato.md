@@ -1,11 +1,10 @@
 # Seleção do campeonato
 
-A página `selecao-campeonato.html` é a subseção do Brasileirão Série A 2026 em Tabelas. O ranking por Nota Sofascore é incorporado pelo widget oficial; a atribuição e o link de consulta permanecem visíveis. O Catimba não copia endpoints internos nem inventa notas. A disponibilidade e os critérios estatísticos são da fonte.
+A página `selecao-campeonato.html`, acessível em Tabelas → Brasileirão Série A 2026, apresenta diretamente a seleção premiada pela CBF no Prêmio Futebol do Brasil, anunciada em 3 de dezembro de 2026 e noticiada pelo ge. Exibe onze jogadores, posições, clubes e o técnico Artur Jorge, com os links das fontes. O campinho organiza visualmente os nomes; a disposição é ilustrativa.
 
-As seleções pessoais de Carlinhos e Tiba são independentes desse ranking. Cada perfil verificado pode salvar somente a própria seleção com onze nomes distintos, clube opcional e formação 4-3-3, 4-4-2 ou 3-5-2. Visitantes consultam somente as versões confirmadas. Uma revisão concorrente exige conferência explícita; o envio só aparece confirmado após retorno e leitura do servidor. Nomes digitados são escolhas dos apresentadores, não uma classificação oficial.
+O conteúdo é HTML estático e funciona sem JavaScript, autenticação, widget de terceiros ou serviços do Codex. O ranking Sofascore e o quadro de escolhas de Carlinhos e Tiba foram retirados desta página a pedido do utilizador. Os documentos e rascunhos anteriormente guardados das seleções pessoais não são alterados; os módulos e as regras de armazenamento permanecem disponíveis no repositório, sem serem carregados por esta página. Os palpites de placares continuam separados.
 
-Os documentos ficam separados dos placares em `rooms/brasileirao-2026/seasonTeams/{participantId}`. As regras genéricas em `firebase/firestore.rules` acrescentam esse contrato mantendo os anteriores. Nenhum UID ou e-mail é publicado nos documentos da seleção. Rascunhos usam namespace próprio por conta, sala e participante; a ferramenta de migração ainda não exporta esse novo rascunho e conserva a indicação de cópia parcial.
+Fontes conferidas em 4 de dezembro de 2026:
 
-Não é necessário um job de notícias para atualizar o widget. Ele é carregado diretamente do Sofascore. A coleta de notícias e a janela temporária de seis execuções não são alteradas por esta funcionalidade.
-
-Fontes oficiais: https://corporate.sofascore.com/widgets e https://www.sofascore.com/pt/news/lideres-do-brasileirao-2026-gols-finalizacoes-nota-sofascore .
+- ge: https://ge.globo.com/futebol/brasileirao-serie-a/noticia/2026/12/03/selecao-do-brasileirao-2026-veja-os-vencedores-do-premio-futebol-do-brasil.ghtml
+- CBF: https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro/a/premio-futebol-do-brasil-conheca-a-selecao-do-brasileirao-2026
