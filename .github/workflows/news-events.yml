@@ -1,0 +1,54 @@
+name: Atualizar notícias por eventos do Catimba
+
+on:
+  workflow_run:
+    workflows:
+      - Qualidade do Catimba
+      - Atualizar tabelas e documentos oficiais
+      - Atualizar inscritos dos canais
+      - Atualizar escalações prováveis do Catimba
+      - Conferir lives do Catimba
+      - Atualizar Jornal Expresso do Resenha
+      - Manter o Catimba atualizado
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: catimba-news-events
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    if: github.repository == 'camjr1985/catimba' && github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == 'camjr1985/catimba'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      due: ${{ steps.due.outputs.due }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24.22.3'
+      - id: due
+        name: Conferir origem do evento e idade da edição
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const {checkNewsDue}=require('./scripts/news-event-gate.cjs');
+            const result=await checkNewsDue({github,context});
+            core.setOutput('due',String(result.due));
+            core.info(JSON.stringify(result));
+            await core.summary.addHeading('Notícias por evento').addCodeBlock(JSON.stringify(result,null,2),'json').write();
+  collect:
+    needs: gate
+    if: needs.gate.outputs.due == 'true'
+    uses: ./.github/workflows/news.yml
+    permissions:
+      contents: write
