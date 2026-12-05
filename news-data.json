@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04T23:31:10Z",
+  "updatedAt": "2026-12-05T00:53:47Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-04T23:31:10Z",
+      "lastSuccessAt": "2026-12-05T00:53:47Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-04T23:31:10Z",
+      "lastSuccessAt": "2026-12-05T00:53:47Z",
       "error": null
     }
   ],
@@ -1768,6 +1768,95 @@
   ],
   "items": [
     {
+      "id": "da6d100bce9fba58f744",
+      "title": "Rayssa Leal garante vaga na final do STU Rio com maior nota da competição",
+      "url": "https://ge.globo.com/skate/noticia/2026/12/04/rayssa-leal-garante-vaga-na-final-do-pro-tour-stu-rio-2026.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-05T00:38:50Z",
+      "topic": "esportes",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/HsMUyLDxhnhS6H5vgqV21lO0DUg=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/F/m/b4akzaTqKRMsfaZB4ASw/4c652da2-bdc0-4148-b1b3-70ef960136f7.webp",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Em atualização. Rayssa Leal terminou a semifinal do Street feminino do Pro Tour STU Rio 2026 na primeira colocação de sua bateria, com 81,22 pontos",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
+      "id": "5922031b249ef533e219",
+      "title": "Grêmio quita dívida com Cuéllar e afasta risco de perder pontos no Brasileirão",
+      "url": "https://ge.globo.com/rs/futebol/times/gremio/noticia/2026/12/04/gremio-quita-divida-com-cuellar-e-afasta-risco-de-perder-pontos-no-brasileirao.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-05T00:03:52Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/LbvNY45LQVlA5dj5zJ4UNE9EhQM=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/M/0/asky40QMa4aoAXFvKtcg/agif25020118371135.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "gremio"
+      ],
+      "sourceBrief": "Abel Neto: 'O Grêmio vai mais leve e não pode mudar seu estilo de jogo O Grêmio quitou, nesta sexta-feira, a dívida com o volante",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "e339b9e10dce1f9d172a",
+      "title": "Rodrigo Resende, o Monster de Jaws",
+      "url": "https://ge.globo.com/blogs/surfe/noticia/2026/12/04/rodrigo-resende-o-monster-de-jaws.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-04T23:58:44Z",
+      "topic": "esportes",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/DnKLtAFfeUxkjP7Glxe4VNQ-AFs=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/3/U/SyBNm5QpGs0QssVWuQ6Q/whatsapp-image-2026-12-04-at-19.25.37.jpeg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "No episódio #124 do Aloha Podcast, recebi Rodrigo Resende, conhecido como “Monster”, um surfista casca-grossa que construiu sua trajetória no surfe de ondas grandes e",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
+      "id": "32ac69d6ddef07632f45",
+      "title": "Lutador convulsiona após nocaute e morre em evento de boxe sem luvas; vídeo tem imagens fortes",
+      "url": "https://ge.globo.com/combate/noticia/2026/12/04/lutador-convulsiona-apos-nocaute-e-morre-em-evento-de-boxe-sem-luvas-video-tem-imagens-fortes.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-04T23:37:32Z",
+      "topic": "esportes",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/eL9RG7928kjlPgVujAyWktVoXz4=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/7/4/2s5wRpTDqsv1ym8ueJJg/captura-de-tela-2026-12-04-202528.png",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Lutador morre após sofrer nocaute em evento de boxe sem luvas e convulsionar no ringue Um lutador morreu nesta sexta-feira num evento de boxe sem",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
+      "id": "172bf1c06131f6d36651",
+      "title": "Corinthians anuncia saída de Vic Albuquerque, maior artilheira da história das Brabas",
+      "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/04/corinthians-anuncia-saida-de-vic-albuquerque-maior-artilheira-da-historia-das-brabas.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-04T23:32:07Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/B20mLoLehcaCp9IfBc4Q0vo3LaI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/R/P/2HrBtTSC6qN5EDTIaHmw/2026-11-01t013453z-1711514-up1emb104e4mx-rtrmadp-3-soccer-libertadores-cor-cru.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "corinthians"
+      ],
+      "sourceBrief": "Presidente do Corinthians, Osmar Stabile fala sobre transfer ban e risco de perda de ponto O Corinthians anunciou a saída da meia-atacante Vic Albuquerque. Com",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
       "id": "21febf60849adb0a3af5",
       "title": "Bicho, Luan e Renato: ex-presidente do Grêmio conta bastidores da Copa do Brasil de 2016",
       "url": "https://ge.globo.com/rs/futebol/times/gremio/noticia/2026/12/04/bicho-luan-e-renato-ex-presidente-do-gremio-conta-bastidores-da-copa-do-brasil-de-2016.ghtml",
@@ -1798,7 +1887,7 @@
       "imageUrl": "https://s2-ge.glbimg.com/9jDEnZICcu5HBEayyIHklmfYiUI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/X/n/dq3qU2S8SgTnavz4J2gQ/img-5448.jpg",
       "imageCredit": null,
       "clubIds": [],
-      "sourceBrief": "Com direito a uma virada espetacular no terceiro set, o Sesi-Bauru venceu o Praia Clube, na noite desta sexta-feira, pela 8ª rodada da Superliga Feminina.",
+      "sourceBrief": "Sesi-Bauru 3 x 0 Praia Clube | Melhores momentos | Superliga Feminina de Vôlei Com direito a uma virada espetacular no terceiro set, o Sesi-Bauru",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -3034,23 +3123,6 @@
       "displayTimeZoneLabel": "Lisboa"
     },
     {
-      "id": "b7e7837af8eabf8378fc",
-      "title": "Brasileiro de 51 anos tenta quebrar recorde mundial de corrida em esteira manual",
-      "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/atletismo/noticia/2026/12/04/brasileiro-de-51-anos-tenta-quebrar-recorde-mundial-de-corrida-em-esteira-manual.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-04T19:02:46Z",
-      "topic": "esportes",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/LTIKtvuteWXDS_4_TkaM-A2ffzE=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/6/B/4btWnGSIArrxBtHayO2A/foto-maratonista-ok.jpeg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Brasileiro completa 24 horas de desafio e estabelece recorde mundial na esteira manual O ultramaratonista brasileiro Wilson Gomes Camargo, de 51 anos, tenta quebrar o",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
-    },
-    {
       "id": "58f26e63f26323c89969",
       "title": "Ramon Bisson deixa o Brusque e não é mais gerente de futebol do clube",
       "url": "https://ge.globo.com/sc/futebol/times/brusque/noticia/2026/12/04/ramon-bisson-deixa-o-brusque-e-nao-e-mais-gerente-de-futebol-do-clube.ghtml",
@@ -3125,23 +3197,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "7e9be589943cb4cecd37",
-      "title": "Sergio Pérez critica fala do presidente da FIA sobre México e Brasil: \"Piada de mau gosto\"",
-      "url": "https://ge.globo.com/motor/formula-1/noticia/2026/12/04/sergio-perez-critica-fala-do-presidente-da-fia-sobre-mexico-e-brasil-piada-de-mau-gosto.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-04T19:00:01Z",
-      "topic": "esportes",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/jGwNfV5dDIguE4RPb08JrobXhZE=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/K/b/swq3DkTGKkQBtZqukpQQ/2026-11-26t152654z-1706586888-up1embq16wt08-rtrmadp-3-motor-f1-qatar.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Presidente da FIA questiona pilotos no Catar: \"Mais perigoso aqui ou no Brasil?\" A repercussão das falas de Mohammed Ben Sulayem envolvendo o Brasil e",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
-    },
-    {
       "id": "bbdac49840c04523f2cd",
       "title": "Coritiba encaminha renovação com Bruno Melo para 2027; veja detalhes",
       "url": "https://ge.globo.com/pr/futebol/times/coritiba/noticia/2026/12/04/coritiba-encaminha-renovacao-com-bruno-melo-para-2027-veja-detalhes.ghtml",
@@ -3159,23 +3214,6 @@
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "debd67d2225ef46fa8a7",
-      "title": "Cartola 2026: atacante do Corinthians faz a melhor pontuação da temporada; veja as cinco maiores mitadas",
-      "url": "https://ge.globo.com/cartola/noticia/2026/12/04/cartola-2026-atacante-do-corinthians-faz-a-melhor-pontuacao-da-temporada-veja-as-cinco-maiores-mitadas.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-04T18:39:30Z",
-      "topic": "esportes",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/uJItFru2EHM7DDXrBA57IKXCVGA=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/J/B/xCj3DZQOSzWglzl9lihQ/rib4750.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Kaio César faz 29.90 pts e é o maior pontuador de quarta da rodada #35 do Cartola O sonho de todo cartoleiro é conseguir aquela",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
     },
     {
       "id": "6d1d31247348fcbef050",
@@ -3231,6 +3269,8 @@
       ],
       "sourceBrief": "Seu Duda, de 102 anos, comemora aniversário e acesso do Vila Nova A menos de 15 dias da reapresentação do Atlético-GO para a temporada de",
       "author": null,
+      "impactStartedAt": "2026-12-05T00:54:29.282Z",
+      "impactUntil": "2026-12-07T00:54:29.282Z",
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
     },
@@ -5700,25 +5740,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "6aa10e4e1bd322ce81e1",
-      "title": "Renato adia decisão sobre 2027 no Grêmio e espera final da Copa do Brasil",
-      "url": "https://ge.globo.com/rs/futebol/times/gremio/noticia/2026/12/04/renato-adia-decisao-sobre-2027-no-gremio-e-espera-final-da-copa-do-brasil.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-04T08:00:00Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/tLa7MSKpK7tFwZmWmBOgHC74fsU=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/s/B/cWMJkRQXA41RVOBJaxjg/55687759841-3c075d7f5f-o.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "gremio"
-      ],
-      "sourceBrief": "Renato cumpre promessa e mantém Grêmio na Série A do Brasileirão \" A permanência do Grêmio na Série A e a classificação para a Libertadores",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "e496f4f320d531b0577d",
       "title": "Erros individuais e momentos bizarros marcam temporada do Inter; veja lances",
       "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/04/erros-individuais-e-momentos-bizarros-marcam-temporada-do-inter-veja-lances.ghtml",
@@ -5772,25 +5793,6 @@
         "botafogo"
       ],
       "sourceBrief": "Rizek: 'O Botafogo precisa responder pelas decisões esportivas que tomou' Danilo não deve ficar no Botafogo em 2027. Com o rebaixamento alvinegro à Série B,",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "20e831a603cc9d9b8423",
-      "title": "Diretoria do Corinthians busca dinheiro para pagar atrasados e tenta conter insatisfação do elenco",
-      "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/04/diretoria-do-corinthians-busca-dinheiro-para-pagar-atrasados-e-tenta-conter-insatisfacao-do-elenco.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-04T07:00:01Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/Y4gNiLSUuex1IMbMeRmreuuinFU=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/X/M/w8Icj3Ttmr2BoVKcBUPw/58b307de-79a8-4d4d-be52-f48c6115fbcd.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "corinthians"
-      ],
-      "sourceBrief": "Yuri Alberto pede rescisão de contrato com o Corinthians por atrasos salariais A diretoria do Corinthians se movimenta para levantar dinheiro para começar a acertar",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -7866,7 +7868,9 @@
       "sourceBrief": "Briga entre a torcida do Santos e do Botofogo na Rodovia dos Imigrantes termina com 1 morto Um torcedor do Santos, de 23 anos, morreu",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
+      "displayTimeZoneLabel": "Brasília",
+      "impactStartedAt": "2026-12-05T00:54:29.282Z",
+      "impactUntil": "2026-12-07T00:54:29.282Z"
     },
     {
       "id": "096f5326ca3196f7de59",
