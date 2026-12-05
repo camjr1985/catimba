@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-05T02:06:42Z",
+  "updatedAt": "2026-12-05T02:18:18Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-05T02:06:42Z",
+      "lastSuccessAt": "2026-12-05T02:18:18Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-05T02:06:42Z",
+      "lastSuccessAt": "2026-12-05T02:18:18Z",
       "error": null
     }
   ],
@@ -1767,6 +1767,25 @@
     }
   ],
   "items": [
+    {
+      "id": "bb1517074f4624592354",
+      "title": "\"Quero evoluir e fazer uma temporada ainda melhor\", projeta Tibúrcio no Nacional-AM",
+      "url": "https://ge.globo.com/am/futebol/times/nacional-am/noticia/2026/12/04/quero-evoluir-e-fazer-uma-temporada-ainda-melhor-projeta-tiburcio-no-nacional-am.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-05T02:10:24Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/BT6X9GHxTd25hlBJegQhpfLD4Cc=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/R/c/nB7aO5R52GnCiPJBrcUA/unnamed-5-.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20050"
+      ],
+      "sourceBrief": "Ex-Santos vestirá as cores do Nacional-AM em 2027 Novo reforço do Nacional-AM para a temporada de 2027, o zagueiro Tibúrcio está de volta ao futebol",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
     {
       "id": "223181b5e54241abf4dd",
       "title": "João Victor destaca a importância de aproveitar os primeiros treinos: \"Criar uma identidade de jogo\"",
@@ -13864,25 +13883,6 @@
         "cbf-59102"
       ],
       "sourceBrief": "Manauara inicia planejamento para 2027 O Manauara oficializou a contratação do atacante haitiano Garrinsha Estinphile, de 24 anos, para reforçar o setor ofensivo da equipe",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "6df9414805261b16498e",
-      "title": "Nacional-AM contrata meia-atacante ex-Goianésia para temporada 2027",
-      "url": "https://ge.globo.com/am/futebol/times/nacional-am/noticia/2026/11/28/nacional-am-contrata-meia-atacante-ex-goianesia-para-temporada-2027.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-11-28T19:25:18Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/5D4pR44NLWZq51W80UPFMXtgDq0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/F/k/WcJ5zSTNuta1A51IwVzg/gemini-generated-image-vtzqjbvtzqjbvtzq.jfif",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20050"
-      ],
-      "sourceBrief": "Nacional busca receita local para 2027 O Nacional-AM acertou a contratação do meia-atacante Nadson da Silva Mesquita, de 27 anos, para a temporada 2027. O",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
