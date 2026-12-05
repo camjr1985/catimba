@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-05T02:18:18Z",
+  "updatedAt": "2026-12-05T02:42:02Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-05T02:18:18Z",
+      "lastSuccessAt": "2026-12-05T02:42:02Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-05T02:18:18Z",
+      "lastSuccessAt": "2026-12-05T02:42:02Z",
       "error": null
     }
   ],
@@ -1768,6 +1768,23 @@
   ],
   "items": [
     {
+      "id": "b0138db5e6db3687b602",
+      "title": "Rei da Praia chega à 10ª edição e retorna à Ponta Negra no dia 19 de dezembro",
+      "url": "https://ge.globo.com/am/noticia/2026/12/04/rei-da-praia-chega-a-10a-edicao-e-retorna-a-ponta-negra-no-dia-19-de-dezembro.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-05T02:30:12Z",
+      "topic": "esportes",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/AQT6dR0u9EtMJ0M_a2cgbAHssZs=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/S/Z/hPlB8mRiSdtND2fu7m5A/whatsapp-image-2026-10-16-at-13.34.53.jpeg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Beach wrestling: conheça a luta que ocorre na praia O Desafio Rei e Rainha da Praia de Beach Wrestling retorna à Praia da Ponta Negra,",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
       "id": "bb1517074f4624592354",
       "title": "\"Quero evoluir e fazer uma temporada ainda melhor\", projeta Tibúrcio no Nacional-AM",
       "url": "https://ge.globo.com/am/futebol/times/nacional-am/noticia/2026/12/04/quero-evoluir-e-fazer-uma-temporada-ainda-melhor-projeta-tiburcio-no-nacional-am.ghtml",
@@ -1872,7 +1889,7 @@
       "imageUrl": "https://s2-ge.glbimg.com/HsMUyLDxhnhS6H5vgqV21lO0DUg=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/F/m/b4akzaTqKRMsfaZB4ASw/4c652da2-bdc0-4148-b1b3-70ef960136f7.webp",
       "imageCredit": null,
       "clubIds": [],
-      "sourceBrief": "Em atualização. Rayssa Leal terminou a semifinal do Street feminino do Pro Tour STU Rio 2026 na primeira colocação de sua bateria, com 81,22 pontos",
+      "sourceBrief": "Rayssa Leal terminou a semifinal do Street feminino do Pro Tour STU Rio 2026 na primeira colocação de sua bateria, com 81,22 pontos - a",
       "author": null,
       "displayTimeZone": "Europe/Lisbon",
       "displayTimeZoneLabel": "Lisboa"
@@ -3103,23 +3120,6 @@
       "imageCredit": null,
       "clubIds": [],
       "sourceBrief": "Taça das Favelas: Leozinho emociona elenco do AM ao revelar que já passou fome Aos 15 anos, Leonardo Oliveira, o Leozinho, carrega no futebol muito",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "0860be982b95cf60f447",
-      "title": "Serrano-RJ recebe o Niteroiense com vantagem na decisão da Série B1 do Campeonato Carioca",
-      "url": "https://ge.globo.com/rj/serra-lagos-norte/noticia/2026/12/04/serrano-rj-recebe-o-niteroiense-com-vantagem-na-decisao-da-serie-b1-do-campeonato-carioca.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-04T19:21:49Z",
-      "topic": "esportes",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/cPVbnChS7OXhJHmCdlo-k9Rj6YE=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/A/z/oiIrVxQpa8VYum15bV3A/serranotimeformado.png",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Serrano vence o Duque de Caxias e garante retorno à Série A2 Depois de garantir o acesso à Série A2 do Campeonato Carioca, o Serrano",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
