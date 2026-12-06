@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06T01:04:05Z",
+  "updatedAt": "2026-12-06T01:30:57Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-06T01:04:05Z",
+      "lastSuccessAt": "2026-12-06T01:30:57Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-06T01:04:05Z",
+      "lastSuccessAt": "2026-12-06T01:30:57Z",
       "error": null
     }
   ],
@@ -1768,6 +1768,25 @@
   ],
   "items": [
     {
+      "id": "be5d216c4b61d2608723",
+      "title": "Marcelo Hermes se despede do Criciúma: \"Vestir essa camisa foi uma honra\"",
+      "url": "https://ge.globo.com/sc/futebol/times/criciuma/noticia/2026/12/05/marcelo-hermes-se-despede-do-criciuma-vestir-essa-camisa-foi-uma-honra.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-06T01:13:13Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/ZD4qddxxQqA6LfqClFZbRnKsFcI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/s/F/ONAxAYQUenmA5c3fACRg/marcelo-hermes-comemora-gol-pelo-criciuma-contra-o-fortaleza.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20019"
+      ],
+      "sourceBrief": "Júlio Rondinelli é apresentado como novo executivo de futebol do Criciúma Um dos principais jogadores do Criciúma, identificado com o torcedor carvoeiro, se despediu do",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
       "id": "def89c9ebfa016504ede",
       "title": "Oktagon 99: João Saldanha é nocauteado, e alemão derrotado faz pedido de casamento no cage",
       "url": "https://ge.globo.com/combate/noticia/2026/12/05/oktagon-99-joao-saldanha-e-nocauteado-e-alemao-derrotado-faz-pedido-de-casamento-no-cage.ghtml",
@@ -1796,7 +1815,7 @@
       "imageUrl": "https://s2-ge.glbimg.com/XaHTlAVch-29RrgDEBntbL33uDw=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/e/5/mRGs3UTwSF9sEZyLvnjw/whatsapp-image-2026-12-05-at-21.14.20.jpeg",
       "imageCredit": null,
       "clubIds": [],
-      "sourceBrief": "Peso-meio-pesado: Evenilson Pinto nocauteia Soteldo Sósia no FMS 9 O dinossauro levou a melhor sobre o touro na noite deste sábado (5) no Fight Music",
+      "sourceBrief": "Dino Podpah \"perde a cabeça\" duas vezes, mas vence Touro Loko por nocaute O dinossauro levou a melhor sobre o touro na noite deste sábado",
       "author": null,
       "displayTimeZone": "Europe/Lisbon",
       "displayTimeZoneLabel": "Lisboa"
@@ -1813,6 +1832,7 @@
       "imageUrl": "https://s2-ge.glbimg.com/PocAlEe_wEhcDSsMDtJL7sxO7ZM=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/z/p/6Bfoz2SAqmcR42g1mpwQ/agif26112918325324.jpg",
       "imageCredit": null,
       "clubIds": [
+        "bahia",
         "flamengo"
       ],
       "sourceBrief": "Aos 32 min do 1º tempo - gol de dentro da área de Luiz Araújo do Flamengo contra o Estudiantes Apesar de ainda ter contrato",
@@ -9644,25 +9664,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "30f63cc81e685ba7d867",
-      "title": "Bahia 2 x 1 Atlético-MG: assista aos gols e aos melhores momentos do jogo",
-      "url": "https://ge.globo.com/ba/futebol/times/bahia/noticia/2026/12/03/bahia-2-x-1-atletico-mg-assista-aos-gols-e-melhores-momentos-do-jogo.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-03T03:01:09Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/8nO4i2FEUEshGdCIxkFHy8PR3sI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/G/x/gEuS1KSSab9ABxVBAqJA/55685876072-4b589269eb-k.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "bahia"
-      ],
-      "sourceBrief": "Bahia 2 x 1 Atlético-MG | 38ª rodada | Melhores Momentos | Brasileirão 2026 O Bahia venceu o Atlético-MG por 2 a 1 e confirmou",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "0c9ec401cc92c84b49bd",
       "title": "Júnior Santos desabafa após Botafogo ser rebaixado: \"O que fizemos foi vergonhoso\"",
       "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/03/junior-santos-pede-desculpas-por-rebaixamento-do-botafogo-e-desabafa-o-que-fizemos-foi-vergonhoso.ghtml",
@@ -12949,25 +12950,6 @@
         "cbf-59102"
       ],
       "sourceBrief": "O Manauara iniciou oficialmente a preparação para a temporada 2027 nesta segunda-feira (30), data em que também celebrou seis anos de fundação. A apresentação do",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "dfc7728e131be2a0aec4",
-      "title": "Criciúma anuncia saída de Thiago Gasparino, executivo de futebol",
-      "url": "https://ge.globo.com/sc/futebol/times/criciuma/noticia/2026/11/30/criciuma-anuncia-saida-de-thiago-gasparino-executivo-de-futebol.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-11-30T23:37:22Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/_QbWQHMtAJBAq_scrr3HLtNMXgw=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2025/b/4/nB4lz8TjKAFblGEI1SHw/whatsapp-image-2025-12-17-at-18.19.14.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20019"
-      ],
-      "sourceBrief": "Criciúma não consegue o acesso à Série A O executivo de futebol, Thiago Gasparino, não permanece no Criciúma para 2027. O clube confirmou sua saída",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
