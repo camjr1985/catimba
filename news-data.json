@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06T16:35:37Z",
+  "updatedAt": "2026-12-06T16:51:59Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-06T16:35:37Z",
+      "lastSuccessAt": "2026-12-06T16:51:59Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-06T16:35:37Z",
+      "lastSuccessAt": "2026-12-06T16:51:59Z",
       "error": null
     }
   ],
@@ -1768,8 +1768,25 @@
   ],
   "items": [
     {
+      "id": "b5637e312f93a33935d8",
+      "title": "Ex-morador em situação de rua de MG supera dependência química, vira fisiculturista e conquista título sul-americano",
+      "url": "https://ge.globo.com/mg/sul-de-minas/noticia/2026/12/06/ex-morador-em-situacao-de-rua-de-mg-supera-dependencia-quimica-vira-fisiculturista-e-conquista-titulo-sul-americano.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-06T16:37:31Z",
+      "topic": "esportes",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/P47DmLhSDBDKRXsCqGri_2J7X5c=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/c/F/1yUlUSR3AB8gFejakV4w/whatsapp-image-2026-12-05-at-11.24.18-4-.jpeg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Diego Carvalho, conhecido como Bicho do Mato, foi campeão da categoria Classic Physique Amador +40 no Mr. Olympia South America 2026. Arquivo pessoal Aos 40",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
       "id": "af62796dee93cf650cbc",
-      "title": "Sportivo Luqueño goleia o Vasco e conquista e Libertadores de Futebol de Areia",
+      "title": "Sportivo Luqueño goleia o Vasco e conquista a Libertadores de Futebol de Areia",
       "url": "https://ge.globo.com/eventos/futebol-de-areia/noticia/2026/12/06/sportivo-luqueno-goleia-o-vasco-e-conquista-e-libertadores-de-futebol-de-areia.ghtml",
       "sourceId": "ge",
       "sourceName": "ge",
@@ -1779,7 +1796,7 @@
       "imageUrl": "https://s2-ge.glbimg.com/-yR_KY-BgTp7qnM25_lAOKvPzwc=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/R/P/QX4HYkShyqDJqLZAJOPw/whatsapp-image-2026-12-06-at-13.28.13.jpeg",
       "imageCredit": null,
       "clubIds": [],
-      "sourceBrief": "Sportivo Luqueño conquista a Libertadores de Futebol de Areia. Em partida realizada neste domingo na Arena Santos, na Praia do Gonzaga (SP), a equipe paraguaia",
+      "sourceBrief": "Sportivo Luqueño conquista a sua primeira Libertadores de Futebol de Areia. Em partida realizada neste domingo na Arena Santos, na Praia do Gonzaga (SP), a",
       "author": null,
       "displayTimeZone": "Europe/Lisbon",
       "displayTimeZoneLabel": "Lisboa"
@@ -2520,23 +2537,6 @@
       "imageCredit": null,
       "clubIds": [],
       "sourceBrief": "O ge apresenta os principais destaques do esporte acreano durante a semana, entre domingo (29) e este sábado (5). + 🔍 Adicione o ge nas",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "884668d9ab71fbcbe044",
-      "title": "32ª Corrida Unifor reúne atletas e define pódios nas provas de 5 km e 10 km",
-      "url": "https://ge.globo.com/ce/noticia/2026/12/06/32a-corrida-unifor-reune-atletas-e-define-podios-nas-provas-de-5-km-e-10-km.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-06T12:28:10Z",
-      "topic": "esportes",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/VSbONIe-5YLjOvr9yf8t8SlicFI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/n/T/InWW0gSPqoYhXgdVmRBQ/whatsapp-image-2026-12-06-at-08.01.38.jpeg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Íntegra - Globo Esporte CE - 5/12/2026 A 32ª edição da Corrida Unifor foi realizada neste domingo (6), na Universidade de Fortaleza (Unifor) com disputas",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
