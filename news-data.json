@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06T22:56:36Z",
+  "updatedAt": "2026-12-06T23:37:30Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-06T22:56:36Z",
+      "lastSuccessAt": "2026-12-06T23:37:30Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-06T22:56:36Z",
+      "lastSuccessAt": "2026-12-06T23:37:30Z",
       "error": null
     }
   ],
@@ -1768,6 +1768,61 @@
   ],
   "items": [
     {
+      "id": "77797f2b5ff79d25fd6f",
+      "title": "Palmeiras provoca Flamengo e ironiza Renato Gaúcho depois do título da Copa do Brasil",
+      "url": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/12/06/palmeiras-provoca-flamengo-e-ironiza-renato-gaucho-depois-do-titulo-da-copa-do-brasil.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-06T23:25:34Z",
+      "topic": "palmeiras",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/VZUIIatwvD7flyi9XZtbjobhRXU=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/k/j/hwuVEGTxOaBrhm9P0bgg/sem-titulo.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "palmeiras"
+      ],
+      "sourceBrief": "\"Não é fase, são anos de trabalho\", diz Leila Pereira sobre títulos do Palmeiras Pentacampeão da Copa do Brasil ao vencer o Grêmio neste domingo,",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "128fb091dea576675e03",
+      "title": "Abel declara amor pelo Palmeiras e diz: \"O maior desafio é pensar quando vai ser a despedida\"",
+      "url": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/12/06/abel-declara-amor-pelo-palmeiras-e-diz-o-maior-desafio-e-pensar-quando-vai-ser-a-despedida.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-06T22:57:25Z",
+      "topic": "palmeiras",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/vR_Kp34_hZQvvxcaCalxM1FcKLw=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/c/Y/mQGxOjRvAT1lmREhH3nA/rib6249.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "palmeiras"
+      ],
+      "sourceBrief": "Confira a íntegra da coletiva de Abel Ferreira após título do Palmeiras da Copa do Brasil Formular estratégias táticas, liderar um elenco, blindar o grupo",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "a94dee181fe4cfccaa04",
+      "title": "Mafê Costa quebra recorde nos 800m livre no Mundial e unifica marcas nacionais",
+      "url": "https://ge.globo.com/natacao/noticia/2026/12/06/mafe-costa-quebra-recorde-nos-800m-livre-no-mundial-e-unifica-marcas-nacionais.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-06T22:55:19Z",
+      "topic": "esportes",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/iHMnDn07tNNiKAx40mlztZ1jmUg=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/6/6/tTBP5QQkarl9Fh3gmUBQ/55505679052-aea2b8eeaa-o.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Mafe Costa fala sobre planejamento para o ciclo olímpico: \"Não é só mais os 400m\" A nadadora Maria Fernanda Costa, da Unisanta, estabeleceu um novo",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
       "id": "4ef0048f8ee25678760c",
       "title": "Renato desconversa sobre renovação com o Grêmio: \"Quero tomar meu chopinho\"",
       "url": "https://ge.globo.com/rs/futebol/times/gremio/noticia/2026/12/06/fica-ou-nao-renato-comenta-chance-de-renovacao-com-o-gremio.ghtml",
@@ -1805,7 +1860,7 @@
     },
     {
       "id": "9f320063a2fb2364527e",
-      "title": "Em jogo incrível, Betis marca aos 55 do segundo tempo e vence Atlético de Madrid por 6 a 5",
+      "title": "Em jogo incrível, Betis marca aos 55 da etapa final e bate Atlético de Madrid por 6 a 5; veja gols",
       "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/06/betis-marca-aos-55-do-segundo-tempo-e-vence-atletico-de-madrid-por-6-a-5.ghtml",
       "sourceId": "ge",
       "sourceName": "ge",
@@ -1815,7 +1870,7 @@
       "imageUrl": "https://s2-ge.glbimg.com/LRu8AoWm33j_twew17Iuefs3myE=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/W/U/s5EMpCRjysTujAySStYw/afp-20261206-d9nv6lv-v1-highres-fblespligaatleticorealbetis.jpg",
       "imageCredit": null,
       "clubIds": [],
-      "sourceBrief": "Jogadores do Betis vão à loucura após a marcação do sexto gol na vitória por 6 a 5 sobre o Atlético de Madrid OSCAR DEL",
+      "sourceBrief": "Atlético de Madrid 5 X 6 Bétis | Melhores momentos | 15ª rodada | Campeonato Espanhol No jogo mais animado do futebol de elite da",
       "author": null,
       "displayTimeZone": "Europe/Lisbon",
       "displayTimeZoneLabel": "Lisboa"
@@ -2092,7 +2147,7 @@
       "imageUrl": "https://s2-ge.glbimg.com/aRufg1voG-5ND3hfxgR3lT0i05c=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/r/a/SSg3pISwOBPhv7VU6Y1g/2026-11-29t185409z-1918922709-mt1usatoday30475089-rtrmadp-3-alpine-skiing-stifel-copper-cup.jpg",
       "imageCredit": null,
       "clubIds": [],
-      "sourceBrief": "Lucas Pinheiro Braathen vence a etapa de Copper Mountain da Copa do Mundo de esqui alpino O campeão olímpico Lucas Pinheiro Braathen conquistou o segundo",
+      "sourceBrief": "Lucas Pinheiro brilha na 2ª descida e conquista prata no slalom gigante em Beaver Creek O campeão olímpico Lucas Pinheiro Braathen conquistou o segundo lugar",
       "author": null,
       "displayTimeZone": "Europe/Lisbon",
       "displayTimeZoneLabel": "Lisboa"
@@ -2205,25 +2260,6 @@
         "palmeiras"
       ],
       "sourceBrief": "Grêmio 1 x 2 Palmeiras | Melhores momentos | Final | Copa do Brasil 2026 Campeão da Copa do Brasil de 2026, o Palmeiras receberá",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "8f716a8752d46f5725d4",
-      "title": "Palmeiras é penta da Copa do Brasil, supera o Corinthians e cola no líder Cruzeiro; veja lista",
-      "url": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/12/06/palmeiras-e-penta-da-copa-do-brasil-supera-o-corinthians-e-cola-no-lider-cruzeiro-veja-lista.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-06T21:05:14Z",
-      "topic": "palmeiras",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/ROXu8hgoK1mfmiIip6rQjdhhejM=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/k/A/gCWnjHQOmJjnNfibAhAQ/agif26120616481239-1-.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "palmeiras"
-      ],
-      "sourceBrief": "Grêmio 1 x 2 Palmeiras | Melhores momentos | Final | Copa do Brasil 2026 Deu Palmeiras na final da Copa do Brasil de 2026.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -2919,23 +2955,6 @@
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "e05da3a91994770c45cf",
-      "title": "Rafael Câmara destaca ultrapassagem dupla no fim do GP de Abu Dhabi; veja",
-      "url": "https://ge.globo.com/motor/formula-1/noticia/2026/12/06/rafael-camara-destaca-ultrapassagem-dupla-no-fim-do-gp-de-abu-dhabi-veja.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-06T15:50:39Z",
-      "topic": "esportes",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/sC-JlOKuESWin65MYhIRABP2dEY=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/8/N/9iY20ZQnqa09vfMyJ7lA/camara.png",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Rafael Câmara faz ultrapassagem dupla na última volta do GP de Abu Dhabi O brasileiro Rafael Câmara protagonizou um dos mais bonitos lances do GP",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
     },
     {
       "id": "70dfd16a642476171e10",
