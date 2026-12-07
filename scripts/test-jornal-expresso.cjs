@@ -46,7 +46,7 @@ function rejects(value,code) { assert.throws(value,error => error.code === code)
 test('snapshot exato com fonte e data reais',() => {
   const value = snapshot(); assert.equal(m.validateSnapshot(value,{now:NOW}),true);
   const seedPath = path.resolve(__dirname,'..','jornal-expresso-data.json');
-  if (fs.existsSync(seedPath)) {const seed=m.jsonSnapshot(fs.readFileSync(seedPath));assert.equal(m.isJournalEntry(seed.video),true);assert.equal(seed.channelId,value.channelId);}
+  if (fs.existsSync(seedPath)) {const seed=m.jsonSnapshot(fs.readFileSync(seedPath));assert.equal(m.isJournalEntry({...seed.video,programme:seed.programme}),true);assert.equal(seed.channelId,value.channelId);}
 });
 test('schema fecha chaves extras, URLs e origem da imagem',() => {
   for (const edit of [v => {v.extra=true;},v => {v.video.extra=true;},v => {v.channelId='wrong';},v => {v.channelUrl='https://evil.example/';},v => {v.video.watchUrl += '&autoplay=1';},v => {v.video.thumbnailUrl='https://evil.example/a.jpg';}]) { const v=snapshot();edit(v);assert.throws(()=>m.validateSnapshot(v,{now:NOW})); }

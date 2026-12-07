@@ -1,4 +1,6 @@
 'use strict';
+const {createHash}=require('node:crypto');
+const {validateSpotifyEpisode}=require('./update-spotify-episode.cjs');
 
 const https = require('node:https');
 const fs = require('node:fs');
@@ -46,21 +48,32 @@ const VERIFIED_EDITIONS = Object.freeze([Object.freeze({
 function isVerifiedEdition(video) {
   return plain(video) && VERIFIED_EDITIONS.some(edition => edition.id === video.id && edition.title === video.title && edition.publishedAt === video.publishedAt);
 }
+function programmeEvidence(description,video){
+ if(typeof description!=='string'||description.length>10000||/(?:#shorts|\bneste corte\b|\bneste trecho\b)/i.test(description)||/\b(?:corte|cortes|short|shorts)\b/i.test(video.title))return null;
+ const text=description.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ const heading=/(?:^|[.!?]\s+)o jornal do resenha (?:explica|traz|apresenta|analisa|acompanha)\b/.test(text.slice(0,700));
+ const producer=/(?:^|\n)jornal produzido (?:com|por)\b/.test(text)&&/vinheta original:[^\n]*jornal do resenha/.test(text);
+ if(!heading&&!producer)return null;
+ return {sourceUrl:FEED_URL,videoId:video.id,publishedAt:video.publishedAt,kind:heading?'content-description':'producer-description',descriptionSha256:createHash('sha256').update(description).digest('hex')};
+}
+function validProgramme(value,video){return exact(value,['sourceUrl','videoId','publishedAt','kind','descriptionSha256'])&&value.sourceUrl===FEED_URL&&value.videoId===video.id&&value.publishedAt===video.publishedAt&&['content-description','producer-description'].includes(value.kind)&&/^[a-f0-9]{64}$/.test(value.descriptionSha256);}
 function isJournalEntry(video) {
-  return plain(video) && validTitle(video.title) && (isJournalTitle(video.title) || isVerifiedEdition(video));
+  return plain(video) && validTitle(video.title) && (isJournalTitle(video.title) || isVerifiedEdition(video) || validProgramme(video.programme,video));
 }
 function videoUrls(id) {
   if (!VIDEO_ID.test(id)) fail('invalid-video-id');
   return {watchUrl:`https://www.youtube.com/watch?v=${id}`, thumbnailUrl:`https://i.ytimg.com/vi/${id}/mqdefault.jpg`};
 }
 function validateSnapshot(value, {now = Date.now()} = {}) {
-  if (!exact(value, ['version','channelId','channelUrl','updatedAt','video']) || value.version !== 1 || value.channelId !== CHANNEL_ID || value.channelUrl !== CHANNEL_URL) fail('invalid-snapshot');
+  const keys=['version','channelId','channelUrl','updatedAt','video'];if(plain(value)&&Object.hasOwn(value,'programme'))keys.push('programme');if(plain(value)&&Object.hasOwn(value,'spotify'))keys.push('spotify');
+  if (!exact(value, keys) || value.version !== 1 || value.channelId !== CHANNEL_ID || value.channelUrl !== CHANNEL_URL) fail('invalid-snapshot');
   const v = value.video;
-  if (!exact(v, ['id','title','publishedAt','watchUrl','thumbnailUrl']) || !VIDEO_ID.test(v.id) || !isJournalEntry(v)) fail('invalid-video');
+  if (!exact(v, ['id','title','publishedAt','watchUrl','thumbnailUrl']) || !VIDEO_ID.test(v.id) || !isJournalEntry({...v,programme:value.programme}) || (value.programme!==undefined&&!validProgramme(value.programme,v))) fail('invalid-video');
   const urls = videoUrls(v.id);
   if (v.watchUrl !== urls.watchUrl || v.thumbnailUrl !== urls.thumbnailUrl || !ISO_Z.test(v.publishedAt) || !ISO_Z.test(value.updatedAt)) fail('invalid-snapshot-urls-date');
   const published = Date.parse(sourceDate(v.publishedAt)), updated = Date.parse(sourceDate(value.updatedAt)), instant = clock(now);
   if (published > instant || updated < published || updated > instant + 300000) fail('invalid-snapshot-time');
+  if(value.spotify!==undefined){validateSpotifyEpisode(value.spotify,{now:instant});if(Date.parse(value.spotify.publishedAt)>updated)fail('invalid-snapshot-time');}
   return true;
 }
 function jsonSnapshot(bytes, options) {
@@ -125,7 +138,9 @@ function parseFeed(xml) {
     if (!short && url !== videoUrls(id).watchUrl) fail('invalid-feed-entry');
     seen.add(id);
     const publishedAt = sourceDate(textNode(entry,'published'));
-    return short ? null : {id,title,publishedAt};
+    const media=entry.children.find(x=>x.name==='media:group'),hasDescription=media?.children?.some(x=>x.name==='media:description'),description=hasDescription?textNode(media,'media:description'):'';
+    const programme=programmeEvidence(description,{id,title,publishedAt});
+    return short ? null : {id,title,publishedAt,...(programme?{programme}:{})};
   }).filter(Boolean);
 }
 function htmlAttributes(tag) {
@@ -207,7 +222,7 @@ function verifyWatch(html, video, now) {
   return true;
 }
 function verifyOembed(data, video) {
-  if (!plain(data) || data.type !== 'video' || data.provider_name !== 'YouTube' || data.provider_url !== 'https://www.youtube.com/' || !isJournalEntry(video) || !(isJournalTitle(data.title) || isVerifiedEdition({...video,title:data.title})) || titleKey(data.title) !== titleKey(video.title)) fail('invalid-oembed');
+  if (!plain(data) || data.type !== 'video' || data.provider_name !== 'YouTube' || data.provider_url !== 'https://www.youtube.com/' || !isJournalEntry(video) || !isJournalEntry({...video,title:data.title}) || titleKey(data.title) !== titleKey(video.title)) fail('invalid-oembed');
   if (![CHANNEL_URL.toLowerCase(),CHANNEL_PAGE.toLowerCase()].includes(String(data.author_url).toLowerCase())) fail('wrong-oembed-channel');
   if (typeof data.html !== 'string' || data.html.length > 5000) fail('invalid-oembed-html');
   const iframe = /<iframe\b[^>]*>/i.exec(data.html); if (!iframe) fail('invalid-oembed-html');
@@ -281,9 +296,9 @@ async function collect({previous = null,fetcher = fetchOfficial,now = Date.now()
     // Verify even an unchanged entry: a successful collection is not assumed
     // from a cached id alone. Failure always retains the last valid edition.
     watchMode = await verifyCandidate(latest,fetcher,instant);
-    const video = {...latest,...videoUrls(latest.id)};
+    const video = {id:latest.id,title:latest.title,publishedAt:latest.publishedAt,...videoUrls(latest.id)};
     if (previous && ['id','title','publishedAt','watchUrl','thumbnailUrl'].every(key => previous.video[key] === video[key])) return keep('unchanged');
-    const snapshot = {version:1,channelId:CHANNEL_ID,channelUrl:CHANNEL_URL,updatedAt:new Date(instant).toISOString(),video};
+    const snapshot = {version:1,channelId:CHANNEL_ID,channelUrl:CHANNEL_URL,updatedAt:new Date(instant).toISOString(),video,...(latest.programme?{programme:latest.programme}:{}),...(previous?.spotify?{spotify:previous.spotify}:{})};
     validateSnapshot(snapshot,{now:instant});
     return {snapshot,changed:true,reason:'updated',eligible,watchMode};
   } catch (error) {
@@ -306,5 +321,6 @@ async function main(args) {
   process.stdout.write(JSON.stringify(report) + '\n');
 }
 
-module.exports = {CHANNEL_ID,CHANNEL_URL,FEED_URL,MAX_SNAPSHOT,validateSnapshot,jsonSnapshot,sourceDate,isJournalTitle,isJournalEntry,parseFeed,verifyWatch,verifyOembed,videoUrls,oembedUrl,fetchOfficial,collect};
+module.exports = {CHANNEL_ID,CHANNEL_URL,FEED_URL,MAX_SNAPSHOT,validateSnapshot,jsonSnapshot,sourceDate,isJournalTitle,isJournalEntry,programmeEvidence,parseFeed,verifyWatch,verifyOembed,videoUrls,oembedUrl,fetchOfficial,collect};
 if (require.main === module) main(process.argv.slice(2)).catch(error => { process.stderr.write(`Jornal: ${safeReason(error)}.\n`); process.exitCode = 1; });
+

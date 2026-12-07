@@ -26,7 +26,9 @@ jobs:
         with:
           node-version: '24'
       - name: Conferir o coletor sem rede
-        run: node scripts/test-jornal-expresso.cjs
+        run: |
+          node scripts/test-jornal-expresso.cjs
+          node shows-automatic-qa.cjs
       - name: Recuperar o último jornal de uma origem imutável
         uses: actions/github-script@v9
         with:
@@ -66,6 +68,10 @@ jobs:
         run: |
           node scripts/update-jornal-expresso.cjs --input jornal-expresso-data.json --output output/jornal-feed-baseline/candidate.json --report output/jornal-feed-baseline/collection.json
           node scripts/update-jornal-expresso.cjs --validate output/jornal-feed-baseline/candidate.json
+      - name: Buscar o episódio público do mesmo programa no Spotify, sem IA
+        run: |
+          node scripts/update-spotify-episode.cjs --input output/jornal-feed-baseline/candidate.json --output output/jornal-feed-baseline/combined.json --report output/jornal-feed-baseline/spotify.json
+          node scripts/update-jornal-expresso.cjs --validate output/jornal-feed-baseline/combined.json
       - name: Publicar somente o snapshot do jornal com confirmação
         uses: actions/github-script@v9
         with:
@@ -77,9 +83,14 @@ jobs:
             const validSha = x => typeof x === 'string' && /^[a-f0-9]{40}$/.test(x);
             const baseline = JSON.parse(fs.readFileSync(`${directory}/baseline.json`,'utf8'));
             if (baseline.version !== 1 || baseline.branch !== branch || typeof baseline.branchExists !== 'boolean' || !validSha(baseline.head) || !validSha(baseline.tree) || !validSha(baseline.file)) throw new Error('Origem da publicação inválida.');
-            const text = fs.readFileSync(`${directory}/candidate.json`,'utf8'), snapshot = JSON.parse(text), previous = JSON.parse(fs.readFileSync(`${directory}/snapshot.json`,'utf8'));
+            const text = fs.readFileSync(`${directory}/combined.json`,'utf8'), snapshot = JSON.parse(text), previous = JSON.parse(fs.readFileSync(`${directory}/snapshot.json`,'utf8'));
             validateSnapshot(snapshot); validateSnapshot(previous);
             if (!text || Buffer.byteLength(text,'utf8') > 16000 || Date.parse(snapshot.video.publishedAt) < Date.parse(previous.video.publishedAt) || (snapshot.video.id !== previous.video.id && snapshot.video.publishedAt === previous.video.publishedAt)) throw new Error('A edição não pode retroceder ou trocar identidade sem publicação mais recente.');
+            if (previous.spotify && (!snapshot.spotify || Date.parse(snapshot.spotify.publishedAt)<Date.parse(previous.spotify.publishedAt) || snapshot.spotify.publishedAt===previous.spotify.publishedAt && snapshot.spotify.episodeId!==previous.spotify.episodeId || snapshot.spotify.episodeId===previous.spotify.episodeId && snapshot.spotify.publishedAt!==previous.spotify.publishedAt)) throw new Error('O episódio não pode retroceder ou perder identidade.');
+            const spotify = JSON.parse(fs.readFileSync(`${directory}/spotify.json`,'utf8'));
+            if (spotify.episodeId!==(snapshot.spotify?.episodeId||null) || spotify.publishedAt!==(snapshot.spotify?.publishedAt||null) || !['updated','unchanged','older-or-ambiguous','publication-date-changed','public-source-unavailable'].includes(spotify.reason)) throw new Error('Relatório Spotify divergente.');
+            core.info(`Spotify: ${spotify.episodeId||'última cópia'}, consulta ${spotify.reason}. Sem IA.`);
+            if (spotify.reason==='public-source-unavailable') core.warning('Spotify indisponível: última edição válida preservada.');
             const collection = JSON.parse(fs.readFileSync(`${directory}/collection.json`,'utf8'));
             if (typeof collection.reason !== 'string' || !/^[a-z-]{1,60}$/.test(collection.reason) || collection.videoId !== snapshot.video.id) throw new Error('Relatório de coleta divergente.');
             const shaFor = value => {const bytes=Buffer.from(value,'utf8');return createHash('sha1').update(Buffer.from(`blob ${bytes.length}\0`)).update(bytes).digest('hex');};
