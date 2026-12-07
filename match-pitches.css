@@ -164,3 +164,7 @@
 .match-pitches__live-badge--yellow{background:#ffe067;color:#111}
 .match-pitches__live-badge--red{background:#b3132b;color:#fff}
 .match-pitches__live-badges[hidden],.match-pitches__live-legend[hidden],.match-pitches__match-live[hidden]{display:none}
+
+body #main-content .table-matchday p.match-pitches__live-legend{color:#fff}
+body #main-content .table-matchday .match-pitches__live-stats th,
+body #main-content .table-matchday .match-pitches__live-stats td{white-space:normal;overflow-wrap:break-word}
