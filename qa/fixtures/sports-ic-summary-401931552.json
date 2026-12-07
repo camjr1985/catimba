@@ -1,0 +1,425 @@
+{
+  "_provenance": {
+    "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.intercontinental_cup/summary?event=401931552",
+    "capturedOn": "2026-12-07",
+    "purpose": "Actual pregame source with no reported starters; not a synthetic lineup."
+  },
+  "header": {
+    "id": "401931552",
+    "uid": "s:600~l:22902~e:401931552",
+    "season": {
+      "year": 2026,
+      "current": true,
+      "type": 14498,
+      "name": "2026 FIFA Intercontinental Cup, Second Round"
+    },
+    "timeValid": true,
+    "competitions": [
+      {
+        "id": "401931552",
+        "uid": "s:600~l:22902~e:401931552~c:401931552",
+        "date": "2026-12-09T17:00Z",
+        "neutralSite": false,
+        "conferenceCompetition": false,
+        "boxscoreAvailable": true,
+        "commentaryAvailable": false,
+        "liveAvailable": false,
+        "onWatchESPN": false,
+        "recent": false,
+        "wallclockAvailable": false,
+        "boxscoreSource": "full",
+        "playByPlaySource": "full",
+        "competitors": [
+          {
+            "id": "2029",
+            "uid": "s:600~t:2029",
+            "order": 0,
+            "homeAway": "home",
+            "winner": false,
+            "team": {
+              "id": "2029",
+              "guid": "a8ac8789-3ffd-cb80-dd3f-5077c7e07809",
+              "uid": "s:600~t:2029",
+              "location": "Palmeiras",
+              "name": "Palmeiras",
+              "abbreviation": "PAL",
+              "displayName": "Palmeiras",
+              "shortDisplayName": "Palmeiras",
+              "color": "417505",
+              "alternateColor": "fafafc",
+              "logos": [
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/soccer/500/2029.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "default"
+                  ],
+                  "lastUpdated": "2019-05-08T16:07Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/2029.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "dark"
+                  ],
+                  "lastUpdated": "2019-05-08T16:07Z"
+                }
+              ],
+              "links": [
+                {
+                  "rel": [
+                    "clubhouse",
+                    "desktop",
+                    "team"
+                  ],
+                  "href": "https://www.espn.com/soccer/club/_/id/2029/palmeiras",
+                  "text": "Clubhouse"
+                }
+              ],
+              "form": "WDWLD"
+            },
+            "record": [],
+            "possession": false
+          },
+          {
+            "id": "223",
+            "uid": "s:600~t:223",
+            "order": 1,
+            "homeAway": "away",
+            "winner": false,
+            "team": {
+              "id": "223",
+              "guid": "f880c9a0-0644-6f8f-1a2e-fde628a37ae0",
+              "uid": "s:600~t:223",
+              "location": "Toluca",
+              "name": "Toluca",
+              "nickname": "Rojos",
+              "abbreviation": "TOL",
+              "displayName": "Toluca",
+              "shortDisplayName": "Toluca",
+              "color": "EF0107",
+              "alternateColor": "ffffff",
+              "logos": [
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/soccer/500/223.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "default"
+                  ],
+                  "lastUpdated": "2023-08-10T22:15Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/223.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "dark"
+                  ],
+                  "lastUpdated": "2023-08-10T22:17Z"
+                }
+              ],
+              "links": [
+                {
+                  "rel": [
+                    "clubhouse",
+                    "desktop",
+                    "team"
+                  ],
+                  "href": "https://www.espn.com/soccer/club/_/id/223/toluca",
+                  "text": "Clubhouse"
+                }
+              ],
+              "form": "LWDWL"
+            },
+            "record": [],
+            "possession": false
+          }
+        ],
+        "notes": [],
+        "status": {
+          "type": {
+            "id": "1",
+            "name": "STATUS_SCHEDULED",
+            "state": "pre",
+            "completed": false,
+            "description": "Scheduled",
+            "detail": "Wed, December 9th at 12:00 PM EST",
+            "shortDetail": "12/9 - 12:00 PM EST"
+          }
+        },
+        "broadcasts": [],
+        "groups": {
+          "id": "1",
+          "name": "First Round",
+          "abbreviation": "First Round"
+        },
+        "isFinal": false,
+        "isThirdPlace": false,
+        "altGameNote": "Intercontinental Cup, Second Round",
+        "boxscoreMinutes": false,
+        "shotMapAvailable": true
+      }
+    ],
+    "links": [
+      {
+        "rel": [
+          "summary",
+          "desktop",
+          "event"
+        ],
+        "href": "https://www.espn.com/soccer/match/_/gameId/401931552/toluca-palmeiras",
+        "text": "Summary",
+        "shortText": "Summary",
+        "isExternal": false,
+        "isPremium": false
+      }
+    ],
+    "league": {
+      "id": "22902",
+      "uid": "s:600~l:22902",
+      "name": "FIFA Intercontinental Cup",
+      "abbreviation": "FIFA Intercontinental Cup",
+      "shortName": "Intercontinental Cup",
+      "midsizeName": "FIFA.INTERCONTINENTAL_CUP",
+      "slug": "fifa.intercontinental_cup",
+      "isTournament": true,
+      "links": [
+        {
+          "rel": [
+            "index",
+            "desktop",
+            "league"
+          ],
+          "href": "https://www.espn.com/soccer/league/_/name/fifa.intercontinental_cup",
+          "text": "Index"
+        },
+        {
+          "rel": [
+            "index",
+            "sportscenter",
+            "app",
+            "league"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:600~l:22902",
+          "text": "Index"
+        },
+        {
+          "rel": [
+            "schedule",
+            "desktop",
+            "league"
+          ],
+          "href": "https://www.espn.com/soccer/schedule/_/league/fifa.intercontinental_cup",
+          "text": "Schedule"
+        },
+        {
+          "rel": [
+            "schedule",
+            "sportscenter",
+            "app",
+            "league"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:600~l:22902&section=scores",
+          "text": "Schedule"
+        },
+        {
+          "rel": [
+            "scores",
+            "desktop",
+            "league"
+          ],
+          "href": "https://www.espn.com/soccer/scoreboard/_/league/fifa.intercontinental_cup",
+          "text": "Scores"
+        },
+        {
+          "rel": [
+            "scores",
+            "sportscenter",
+            "app",
+            "league"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:600~l:22902&section=scores",
+          "text": "Scores"
+        },
+        {
+          "rel": [
+            "stats",
+            "desktop",
+            "league"
+          ],
+          "href": "https://www.espn.com/soccer/stats/_/league/fifa.intercontinental_cup",
+          "text": "Stats"
+        },
+        {
+          "rel": [
+            "stats",
+            "sportscenter",
+            "app",
+            "league"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:600~l:22902&section=stats",
+          "text": "Stats"
+        },
+        {
+          "rel": [
+            "teams",
+            "desktop",
+            "league"
+          ],
+          "href": "https://www.espn.com/soccer/teams/_/league/fifa.intercontinental_cup",
+          "text": "Teams"
+        }
+      ]
+    },
+    "linksv4": [
+      {
+        "rel": [
+          "summary",
+          "desktop",
+          "event"
+        ],
+        "href": "https://www.espn.com/soccer/match/_/gameId/401931552/toluca-palmeiras",
+        "text": "Gamecast",
+        "shortText": "Summary",
+        "isExternal": false,
+        "isPremium": false
+      }
+    ]
+  },
+  "rosters": [
+    {
+      "homeAway": "home",
+      "winner": false,
+      "team": {
+        "id": "2029",
+        "abbreviation": "PAL",
+        "displayName": "Palmeiras",
+        "color": "417505",
+        "alternateColor": "fafafc",
+        "logos": [
+          {
+            "href": "https://a.espncdn.com/i/teamlogos/soccer/500/2029.png",
+            "width": 500,
+            "height": 500,
+            "alt": "",
+            "rel": [
+              "full",
+              "default"
+            ],
+            "lastUpdated": "2019-05-08T16:07Z"
+          },
+          {
+            "href": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/2029.png",
+            "width": 500,
+            "height": 500,
+            "alt": "",
+            "rel": [
+              "full",
+              "dark"
+            ],
+            "lastUpdated": "2019-05-08T16:07Z"
+          }
+        ]
+      }
+    },
+    {
+      "homeAway": "away",
+      "winner": false,
+      "team": {
+        "id": "223",
+        "abbreviation": "TOL",
+        "displayName": "Toluca",
+        "color": "EF0107",
+        "alternateColor": "ffffff",
+        "logos": [
+          {
+            "href": "https://a.espncdn.com/i/teamlogos/soccer/500/223.png",
+            "width": 500,
+            "height": 500,
+            "alt": "",
+            "rel": [
+              "full",
+              "default"
+            ],
+            "lastUpdated": "2023-08-10T22:15Z"
+          },
+          {
+            "href": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/223.png",
+            "width": 500,
+            "height": 500,
+            "alt": "",
+            "rel": [
+              "full",
+              "dark"
+            ],
+            "lastUpdated": "2023-08-10T22:17Z"
+          }
+        ]
+      }
+    }
+  ],
+  "boxscore": {
+    "teams": [
+      {
+        "team": {
+          "id": "2029",
+          "uid": "s:600~t:2029",
+          "slug": "bra.palmeiras",
+          "location": "Palmeiras",
+          "name": "Palmeiras",
+          "abbreviation": "PAL",
+          "displayName": "Palmeiras",
+          "shortDisplayName": "Palmeiras",
+          "color": "417505",
+          "alternateColor": "fafafc",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2029.png"
+        },
+        "statistics": [],
+        "displayOrder": 1,
+        "homeAway": "home"
+      },
+      {
+        "team": {
+          "id": "223",
+          "uid": "s:600~t:223",
+          "slug": "mex.toluca",
+          "location": "Toluca",
+          "name": "Toluca",
+          "abbreviation": "TOL",
+          "displayName": "Toluca",
+          "shortDisplayName": "Toluca",
+          "color": "EF0107",
+          "alternateColor": "ffffff",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/223.png"
+        },
+        "statistics": [],
+        "displayOrder": 2,
+        "homeAway": "away"
+      }
+    ]
+  },
+  "gameInfo": {
+    "venue": {
+      "id": "4359",
+      "guid": "e2b84a48-06f5-3c1e-bdce-7090e237d76e",
+      "fullName": "Jassim Bin Hamad Stadium",
+      "shortName": "Jassim Bin Hamad Stadium",
+      "address": {
+        "city": "Doha",
+        "country": "Qatar"
+      },
+      "images": []
+    }
+  }
+}
