@@ -167,8 +167,8 @@ export function selectImpactHighlights(items,{now=Date.now(),limit=4,editorialUr
  return selected;
 }
 /** Regional coverage uses verified club IDs and the catalogue, never title guesses. */
-export function selectHomeEdition(items,{now=Date.now(),limit=4,editorialUrls=new Set(),direct=false}={}){
- const ranked=representatives((Array.isArray(items)?items:[]).filter(isFootballNews),{now,editorialUrls}),highlights=direct?selectDirectHomeHighlights(ranked,{now,limit,editorialUrls}):selectImpactHighlights(ranked,{now,limit,editorialUrls}),seen=new Set(highlights.map(canonical)),events=new Set(highlights.map(impactEventKey)),clubCounts=new Map();
+export function selectHomeEdition(items,{now=Date.now(),limit=4,editorialUrls=new Set()}={}){
+ const ranked=representatives((Array.isArray(items)?items:[]).filter(isFootballNews),{now,editorialUrls}),highlights=selectImpactHighlights(ranked,{now,limit,editorialUrls}),seen=new Set(highlights.map(canonical)),events=new Set(highlights.map(impactEventKey)),clubCounts=new Map();
  for(const item of highlights)for(const id of clubsOf(item))clubCounts.set(id,(clubCounts.get(id)||0)+1);
  const outcomeClubs=new Set(highlights.filter(item=>['champion','relegation'].includes(getNewsImpact(item,{now}).postRoundKind)).flatMap(item=>clubsOf(item).filter(id=>homeClubIds.has(id))));
  const preparationForOutcome=item=>isContinentalPreparation(item,{now})&&clubsOf(item).some(id=>outcomeClubs.has(id));
@@ -186,34 +186,5 @@ export function selectHomeEdition(items,{now=Date.now(),limit=4,editorialUrls=ne
   if(selected.length)regions.push({id:spec.id,label:spec.label,items:selected});
  }
  regions.sort((a,b)=>regionSpecs.findIndex(spec=>spec.id===a.id)-regionSpecs.findIndex(spec=>spec.id===b.id));
- return{highlights,regions,...(direct?{recentItems:ranked.filter(item=>isDirectHomeRecent(item,{now}))}:{})};
-}
-
-export const DIRECT_HOME_CLUB_IDS=Object.freeze(["palmeiras","gremio","flamengo","corinthians","sao-paulo","vasco","santos","fluminense","botafogo","bahia","vitoria","cbf-63238","cbf-20031","cbf-20010","cbf-20023","cbf-20039","remo","cbf-20017","cbf-20058","cbf-59879","chapecoense"]);
-const directClubIds=new Set(DIRECT_HOME_CLUB_IDS);
-const directClub=item=>clubsOf(item).some(id=>directClubIds.has(id));
-export function isDirectHomeRecent(item,{now=Date.now()}={}){
- const age=Number(now)-Date.parse(item?.publishedAt),info=getNewsImpact(item,{now});
- return directClub(item)&&isFootballNews(item)&&info.current&&!info.lowPriority&&age>=0&&age<=6*3600000;
-}
-/** A short-lived sporting outcome and its next competition lead the edition.
- * Source dates are never rewritten. The rest of the cover is newest first. */
-export function selectDirectHomeHighlights(items,{now=Date.now(),limit=4,editorialUrls=new Set()}={}){
- const at=Number(now),size=boundedLimit(limit,4),pool=representatives((Array.isArray(items)?items:[]).filter(isFootballNews),{now:at,editorialUrls})
-  .filter(item=>directClub(item)&&!getNewsImpact(item,{now:at}).lowPriority&&Date.parse(item.publishedAt)<=at)
-  .sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt)||scoreNewsSelection(b,{now:at})-scoreNewsSelection(a,{now:at}));
- const selected=[],seen=new Set(),counts=new Map();
- const take=(item,max=1)=>{if(!item||selected.length>=size)return false;const key=canonical(item),ids=clubsOf(item);if(seen.has(key)||ids.some(id=>(counts.get(id)||0)>=max))return false;selected.push(item);seen.add(key);for(const id of ids)counts.set(id,(counts.get(id)||0)+1);return true;};
- const currentEvent=item=>at-Date.parse(item.publishedAt)<=48*3600000;
- const champion=pool.find(item=>currentEvent(item)&&getNewsImpact(item,{now:at}).postRoundKind==='champion');
- take(champion);
- const championClubs=new Set(champion?clubsOf(champion):[]);
- const preparation=pool.find(item=>currentEvent(item)&&isContinentalPreparation(item,{now:at})&&(!champion||clubsOf(item).some(id=>championClubs.has(id))));
- take(preparation,2);
- // Only a supplied current vice-championship reference identifies the runner-up;
- // ordinary stories cannot acquire that status merely by mentioning a final.
- const runnerUp=pool.find(item=>currentEvent(item)&&/\bvice[- ]?(?:campeao|campea|campeonato)\b/.test(foldCity(item.title)+' '+foldCity(item.sourceBrief))&&!clubsOf(item).some(id=>championClubs.has(id)));
- if(runnerUp){const ids=new Set(clubsOf(runnerUp));take(pool.find(item=>isDirectHomeRecent(item,{now:at})&&clubsOf(item).some(id=>ids.has(id)))||runnerUp);}
- for(const item of pool)if(isDirectHomeRecent(item,{now:at}))take(item);
- return selected;
+ return{highlights,regions};
 }

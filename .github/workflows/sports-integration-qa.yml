@@ -1,0 +1,90 @@
+name: Portal · tabelas e lances nos três motores
+
+on:
+  push:
+    branches: ['codex/sports-integration-qa-r4-20261207']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: catimba-sports-qa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sports:
+    name: Três casos combinados · calendário e eventos
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579
+      options: --ipc=host --user 1001
+    defaults:
+      run:
+        shell: bash
+    timeout-minutes: 30
+    env:
+      CUX_SOURCE_REF: ${{ github.sha }}
+      CUX_RUNTIME_REF: 6aefc0c40841ac68bdf5642a3f36b10934fe49d0
+      CUX_PHASE: sports-integration
+      CUX_SUITE: sports-integration
+      PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24.22.3'
+      - name: Exigir Linux isolado, pai runtime e somente os nove arquivos de QA
+        run: |
+          export CATIMBA_SOURCE_DIR="$PWD"
+          export CUX_ARTIFACTS_DIR="$PWD/SportsArtifacts"
+          echo "CATIMBA_SOURCE_DIR=$CATIMBA_SOURCE_DIR" >> "$GITHUB_ENV"
+          echo "CUX_ARTIFACTS_DIR=$CUX_ARTIFACTS_DIR" >> "$GITHUB_ENV"
+          node -e 'if(process.platform!=="linux"||process.env.GITHUB_ACTIONS!=="true"||process.env.RUNNER_OS!=="Linux"||process.versions.node!=="24.22.3"||!/^[a-f0-9]{40}$/.test(process.env.CUX_RUNTIME_REF||""))throw Error("Only pinned isolated Actions are authorized");require("node:fs").mkdirSync(process.env.CUX_ARTIFACTS_DIR,{recursive:true});'
+          test "$(id -u)" -eq 1001
+          git -c safe.directory="$PWD" rev-parse HEAD > "$CUX_ARTIFACTS_DIR/source-ref.txt"
+          git -c safe.directory="$PWD" rev-parse HEAD^ > "$CUX_ARTIFACTS_DIR/runtime-ref.txt"
+          test "$(cat "$CUX_ARTIFACTS_DIR/runtime-ref.txt")" = "$CUX_RUNTIME_REF"
+          git -c safe.directory="$PWD" diff --name-status "$CUX_RUNTIME_REF" HEAD > "$CUX_ARTIFACTS_DIR/qa-delta.txt"
+          node -e 'const fs=require("node:fs"),path=require("node:path"),rows=fs.readFileSync(path.join(process.env.CUX_ARTIFACTS_DIR,"qa-delta.txt"),"utf8").trim().split(/\r?\n/).sort(),paths=[".github/workflows/sports-integration-qa.yml","qa/sports-integration-fixtures.cjs","qa/sports-integration-harness.cjs","qa/sports-integration-fake-service.js","qa/sports-integration.config.cjs","qa/sports-integration.spec.cjs","qa/fixtures/sports-ic-2026-scoreboard.json","qa/fixtures/sports-ic-summary-401931552.json","qa/fixtures/sports-cup-scoreboard-20261206.json"],expected=paths.map(p=>"A\t"+p).sort();if(JSON.stringify(rows)!==JSON.stringify(expected))throw Error("QA child must add exactly nine files and preserve every runtime byte");'
+          git -c safe.directory="$PWD" ls-files -z | xargs -0 sha256sum > "$CUX_ARTIFACTS_DIR/source-sha256.txt"
+          echo "NODE_PATH=$RUNNER_TEMP/catimba-sports-tools/node_modules" >> "$GITHUB_ENV"
+      - name: Conferir sintaxe sem iniciar navegador
+        run: |
+          node --check qa/sports-integration-fixtures.cjs
+          node --check qa/sports-integration-harness.cjs
+          node --check qa/sports-integration-fake-service.js
+          node --check qa/sports-integration.config.cjs
+          node --check qa/sports-integration.spec.cjs
+      - name: Usar os navegadores já presentes na imagem oficial
+        timeout-minutes: 10
+        run: |
+          npm install --prefix "$RUNNER_TEMP/catimba-sports-tools" --no-audit --no-fund --save-exact @playwright/test@1.65.1
+          node -e 'const fs=require("node:fs"),{chromium,firefox,webkit}=require("@playwright/test");for(const [name,engine]of Object.entries({chromium,firefox,webkit})){const file=engine.executablePath();if(!file.startsWith("/ms-playwright/")||!fs.statSync(file).isFile())throw Error("Missing image browser: "+name);fs.accessSync(file,fs.constants.X_OK);console.log(name+" "+file);}' > "$CUX_ARTIFACTS_DIR/browser-executables.txt"
+          cp "$RUNNER_TEMP/catimba-sports-tools/package-lock.json" "$CUX_ARTIFACTS_DIR/tools-package-lock.json"
+      - name: Exigir exatamente um caso normal por motor
+        run: |
+          "$RUNNER_TEMP/catimba-sports-tools/node_modules/.bin/playwright" test --config qa/sports-integration.config.cjs --retries=0 --list --reporter=json > "$CUX_ARTIFACTS_DIR/selected-tests.json"
+          node -e 'const fs=require("node:fs"),path=require("node:path"),r=JSON.parse(fs.readFileSync(path.join(process.env.CUX_ARTIFACTS_DIR,"selected-tests.json"),"utf8"));const walk=s=>[...(s.specs||[]).flatMap(spec=>spec.tests||[]),...(s.suites||[]).flatMap(walk)],tests=(r.suites||[]).flatMap(walk),counts=tests.reduce((a,t)=>(a[t.projectName]=(a[t.projectName]||0)+1,a),{});if(tests.length!==3||Object.keys(counts).length!==3||["chromium","firefox","webkit"].some(name=>counts[name]!==1)||tests.some(t=>t.expectedStatus!=="passed"))throw Error("Expected three normal cases, one per engine");'
+      - name: Exercitar o portal real com fontes públicas capturadas e autoria isolada
+        run: '"$RUNNER_TEMP/catimba-sports-tools/node_modules/.bin/playwright" test --config qa/sports-integration.config.cjs --retries=0'
+      - name: Exigir três aprovações únicas, sem skips ou retries
+        run: |
+          node -e 'const fs=require("node:fs"),path=require("node:path"),r=JSON.parse(fs.readFileSync(path.join(process.env.CUX_ARTIFACTS_DIR,"results.json"),"utf8")),s=r.stats||{};const walk=suite=>[...(suite.specs||[]).flatMap(spec=>spec.tests||[]),...(suite.suites||[]).flatMap(walk)],tests=(r.suites||[]).flatMap(walk);if(s.expected!==3||s.unexpected!==0||s.skipped!==0||s.flaky!==0||tests.length!==3||tests.some(t=>t.expectedStatus!=="passed"||t.status!=="expected"||t.results?.length!==1||t.results[0].status!=="passed"||t.results[0].retry!==0))throw Error("All three cases must pass once");'
+      - name: Conferir todos os bytes da fonte após os testes
+        if: always()
+        run: |
+          sha256sum --check "$CUX_ARTIFACTS_DIR/source-sha256.txt"
+          git -c safe.directory="$PWD" diff --exit-code HEAD -- . ':!SportsArtifacts'
+      - name: Guardar capturas, fontes, transporte e traces
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: sports-integration-${{ github.sha }}-${{ github.run_id }}
+          path: SportsArtifacts/
+          if-no-files-found: error
+          retention-days: 14

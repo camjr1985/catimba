@@ -15,11 +15,3 @@ Preparação esportiva explícita para o Intercontinental ou Mundial de Clubes �
 O processo é determinístico e não utiliza IA, API paga ou novos jobs. Mantém o coletor e o publicador existentes; não gera análise ou comentário dos apresentadores. Os resumos próprios existentes e os comentários autorais permanecem intactos, assim como as datas, fontes, fotografias e créditos fornecidos.
 
 Validação focal: `node serie-a-focus-qa.cjs`, além das suítes existentes de impacto, pós-rodada, frescor, temas e retenção. O replay privado de 7 de dezembro serve como evidência de seleção daquele conjunto de notícias, não como classificação permanente de um clube.
-
-## Lista direta da capa — 7 de dezembro
-
-Palmeiras, Grêmio, Flamengo, Corinthians, São Paulo, Vasco, Santos, Fluminense, Botafogo, Bahia, Vitória, Fortaleza, Ceará, Sport, Náutico, Santa Cruz, Remo, Paysandu, Avaí, Figueirense, Chapecoense. Essa é uma lista editorial e inclui clubes de outras divisões; não altera a filiação ou a divisão no cadastro.
-
-Na capa direta, o título afirmativo mais recente de até 48 horas abre a edição. Em seguida vem a preparação esportiva para a próxima disputa do campeão, se fornecida pela fonte, também limitada a 48 horas. Uma referência explícita ao vice-campeonato permite destacar a atualização recente desse clube. As demais manchetes e a lista geral da capa têm no máximo seis horas e são ordenadas da mais recente para a mais antiga. Sem fonte recente, não se inventa uma notícia para preencher posição. Notícias importantes mais antigas continuam na seção regional, busca e página do clube, dentro da janela existente de sete dias.
-
-As datas originais não são renovadas. O script não redige comentários com IA: resumos próprios existentes e novos textos editoriais pontuais são preservados; extratos automáticos permanecem atribuídos à fonte.

@@ -1,0 +1,221 @@
+{
+  "_provenance": {
+    "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.copa_do_brazil/scoreboard?dates=20261206",
+    "capturedOn": "2026-12-07",
+    "purpose": "Actual ESPN public sports fixture; only product-consumed fields retained. No account data."
+  },
+  "leagues": [
+    {
+      "id": "8306",
+      "slug": "bra.copa_do_brazil",
+      "name": "Copa do Brasil",
+      "season": {
+        "year": 2026,
+        "startDate": "2026-01-01T05:00Z",
+        "endDate": "2026-12-31T05:00Z",
+        "displayName": "2026 Copa do Brasil",
+        "type": {
+          "id": "9",
+          "type": 14067,
+          "name": "Final",
+          "abbreviation": "Final"
+        }
+      },
+      "calendar": [
+        {
+          "label": "Copa do Brasil",
+          "startDate": "2026-01-01T05:00Z",
+          "endDate": "2026-12-31T05:00Z",
+          "entries": [
+            {
+              "label": "First Round",
+              "detail": "Feb 17-19",
+              "value": "1",
+              "startDate": "2026-01-01T08:00Z",
+              "endDate": "2026-02-20T07:59Z"
+            },
+            {
+              "label": "Second Round",
+              "detail": "Feb 24-Mar 5",
+              "value": "2",
+              "startDate": "2026-02-20T08:00Z",
+              "endDate": "2026-03-06T07:59Z"
+            },
+            {
+              "label": "Third Round",
+              "detail": "Mar 10-12",
+              "value": "3",
+              "startDate": "2026-03-06T08:00Z",
+              "endDate": "2026-03-14T06:59Z"
+            },
+            {
+              "label": "Fourth Round",
+              "detail": "Mar 17-19",
+              "value": "4",
+              "startDate": "2026-03-14T07:00Z",
+              "endDate": "2026-03-21T06:59Z"
+            },
+            {
+              "label": "Fifth Round",
+              "detail": "Apr 21-May 14",
+              "value": "5",
+              "startDate": "2026-03-21T07:00Z",
+              "endDate": "2026-05-16T06:59Z"
+            },
+            {
+              "label": "Rd of 16",
+              "detail": "Aug 1-6",
+              "value": "6",
+              "startDate": "2026-05-16T07:00Z",
+              "endDate": "2026-08-08T06:59Z"
+            },
+            {
+              "label": "Quarterfinals",
+              "detail": "Aug 25-Sep 3",
+              "value": "7",
+              "startDate": "2026-08-08T07:00Z",
+              "endDate": "2026-09-05T06:59Z"
+            },
+            {
+              "label": "Semifinals",
+              "detail": "Nov 1-8",
+              "value": "8",
+              "startDate": "2026-09-05T07:00Z",
+              "endDate": "2026-11-10T07:59Z"
+            },
+            {
+              "label": "Final",
+              "detail": "Dec 6",
+              "value": "9",
+              "startDate": "2026-11-10T08:00Z",
+              "endDate": "2027-01-01T07:59Z"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "401913106",
+      "date": "2026-12-06T19:00Z",
+      "name": "Palmeiras at Grêmio",
+      "season": {
+        "year": 2026,
+        "type": 14067,
+        "slug": "final"
+      },
+      "status": {
+        "clock": 5400,
+        "displayClock": "90'+9'",
+        "period": 2,
+        "type": {
+          "id": "28",
+          "name": "STATUS_FULL_TIME",
+          "state": "post",
+          "completed": true,
+          "description": "Full Time",
+          "detail": "FT",
+          "shortDetail": "FT"
+        }
+      },
+      "links": [
+        {
+          "language": "en-US",
+          "rel": [
+            "summary",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/soccer/match/_/gameId/401913106/palmeiras-gremio",
+          "text": "Summary",
+          "shortText": "Summary",
+          "isExternal": false,
+          "isPremium": false,
+          "isHidden": false
+        },
+        {
+          "language": "en-US",
+          "rel": [
+            "team-stats",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/soccer/team-stats/_/gameId/401913106/league/bra.copa_do_brazil",
+          "text": "Team Stats",
+          "shortText": "Team Stats",
+          "isExternal": false,
+          "isPremium": false,
+          "isHidden": false
+        },
+        {
+          "language": "en-US",
+          "rel": [
+            "player-stats",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/soccer/player-stats/_/gameId/401913106/league/bra.copa_do_brazil",
+          "text": "Player Stats",
+          "shortText": "Player Stats",
+          "isExternal": false,
+          "isPremium": false,
+          "isHidden": false
+        }
+      ],
+      "competitions": [
+        {
+          "id": "401913106",
+          "date": "2026-12-06T19:00Z",
+          "status": {
+            "clock": 5400,
+            "displayClock": "90'+9'",
+            "period": 2,
+            "type": {
+              "id": "28",
+              "name": "STATUS_FULL_TIME",
+              "state": "post",
+              "completed": true,
+              "description": "Full Time",
+              "detail": "FT",
+              "shortDetail": "FT"
+            }
+          },
+          "venue": {
+            "id": "5189",
+            "fullName": "Arena BRB Mané Garrincha",
+            "address": {
+              "city": "Brasília",
+              "country": "Brazil"
+            }
+          },
+          "notes": [],
+          "competitors": [
+            {
+              "homeAway": "home",
+              "score": "1",
+              "winner": false,
+              "team": {
+                "id": "6273",
+                "displayName": "Grêmio",
+                "name": "Grêmio",
+                "abbreviation": "GRE"
+              }
+            },
+            {
+              "homeAway": "away",
+              "score": "2",
+              "winner": true,
+              "team": {
+                "id": "2029",
+                "displayName": "Palmeiras",
+                "name": "Palmeiras",
+                "abbreviation": "PAL"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
