@@ -17,18 +17,31 @@ export const jornalEmbedUrl=id=>typeof id==='string'&&VIDEO_ID.test(id)?`https:/
 export function jornalVideoIdFromWatchUrl(value){
  if(typeof value!=='string')return null;const id=value.match(/^https:\/\/www\.youtube\.com\/watch\?v=([A-Za-z0-9_-]{11})$/)?.[1];return id||null;
 }
+export const SPOTIFY_JORNAL_SHOW_ID='0JcLaZgQ1IqqD2mOlOiLI1';
+export function validateSpotifyEpisode(value,{now=Date.now()}={}){
+ if(!Number.isFinite(now)||!exact(value,['showId','episodeId','title','publishedAt','episodeUrl'])||value.showId!==SPOTIFY_JORNAL_SHOW_ID||typeof value.episodeId!=='string'||!/^[A-Za-z0-9]{22}$/.test(value.episodeId)||typeof value.title!=='string'||value.title.trim()!==value.title||!value.title||value.title.length>300||/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069<>]/u.test(value.title)||value.episodeUrl!=='https://open.spotify.com/episode/'+value.episodeId)return null;
+ const published=jornalUtcInstant(value.publishedAt);if(published===null||published>now)return null;
+ return Object.freeze({...value,publishedAt:new Date(published).toISOString()});
+}
+function programmeValid(value,video){return exact(value,['sourceUrl','videoId','publishedAt','kind','descriptionSha256'])&&value.sourceUrl==='https://www.youtube.com/feeds/videos.xml?channel_id='+JORNAL_CHANNEL_ID&&value.videoId===video.id&&value.publishedAt===video.publishedAt&&['content-description','producer-description'].includes(value.kind)&&/^[a-f0-9]{64}$/.test(value.descriptionSha256);}
 /** Fixed channel, exact shape and canonical URLs. No untrusted HTML is produced. */
 export function validateJornalSnapshot(value,{now=Date.now()}={}){
- if(!Number.isFinite(now)||!exact(value,['version','channelId','channelUrl','video','updatedAt'])||value.version!==1||value.channelId!==JORNAL_CHANNEL_ID||value.channelUrl!==JORNAL_CHANNEL_URL||!exact(value.video,['id','title','publishedAt','watchUrl','thumbnailUrl']))return null;
+ const keys=['version','channelId','channelUrl','video','updatedAt'];if(object(value)&&Object.hasOwn(value,'programme'))keys.push('programme');if(object(value)&&Object.hasOwn(value,'spotify'))keys.push('spotify');
+ if(!Number.isFinite(now)||!exact(value,keys)||value.version!==1||value.channelId!==JORNAL_CHANNEL_ID||value.channelUrl!==JORNAL_CHANNEL_URL||!exact(value.video,['id','title','publishedAt','watchUrl','thumbnailUrl']))return null;
  const video=value.video,published=jornalUtcInstant(video.publishedAt),updated=jornalUtcInstant(value.updatedAt);
  if(typeof video.id!=='string'||!VIDEO_ID.test(video.id)||typeof video.title!=='string'||video.title.length<1||video.title.length>200||video.title!==video.title.trim()||/[\u0000-\u001f\u007f]/u.test(video.title)||published===null||updated===null||published>now||updated>now+300000||updated<published||video.watchUrl!==jornalWatchUrl(video.id)||video.thumbnailUrl!==jornalThumbnailUrl(video.id))return null;
- return Object.freeze({version:1,channelId:JORNAL_CHANNEL_ID,channelUrl:JORNAL_CHANNEL_URL,video:Object.freeze({id:video.id,title:video.title,publishedAt:new Date(published).toISOString(),watchUrl:jornalWatchUrl(video.id),thumbnailUrl:jornalThumbnailUrl(video.id)}),updatedAt:new Date(updated).toISOString()});
+ const spotify=value.spotify===undefined?null:validateSpotifyEpisode(value.spotify,{now});
+ if(value.programme!==undefined&&!programmeValid(value.programme,video)||value.spotify!==undefined&&(!spotify||Date.parse(spotify.publishedAt)>updated))return null;
+ return Object.freeze({...(value.programme?{programme:Object.freeze({...value.programme})}:{}),...(spotify?{spotify}:{}),version:1,channelId:JORNAL_CHANNEL_ID,channelUrl:JORNAL_CHANNEL_URL,video:Object.freeze({id:video.id,title:video.title,publishedAt:new Date(published).toISOString(),watchUrl:jornalWatchUrl(video.id),thumbnailUrl:jornalThumbnailUrl(video.id)}),updatedAt:new Date(updated).toISOString()});
 }
 /** Publication time wins. A collection timestamp cannot promote an older video. */
 export function pickNewestJornalSnapshot(values,{now=Date.now()}={}){
  if(!Array.isArray(values))return null;let selected=null;
  for(const value of values){const row=validateJornalSnapshot(value,{now});if(!row)continue;if(!selected||Date.parse(row.video.publishedAt)>Date.parse(selected.video.publishedAt)||row.video.id===selected.video.id&&row.video.publishedAt===selected.video.publishedAt&&Date.parse(row.updatedAt)>Date.parse(selected.updatedAt))selected=row;}
- return selected;
+ if(!selected)return null;
+ let spotify=selected.spotify||null,updated=Date.parse(selected.updatedAt);
+ for(const value of values){const row=validateJornalSnapshot(value,{now});if(!row)continue;updated=Math.max(updated,Date.parse(row.updatedAt));const next=row.spotify;if(next&&(!spotify||Date.parse(next.publishedAt)>Date.parse(spotify.publishedAt)&&next.episodeId!==spotify.episodeId))spotify=next;}
+ return validateJornalSnapshot({...selected,...(spotify?{spotify}:{}),updatedAt:new Date(updated).toISOString()},{now});
 }
 /** Two fixed JSON sources; bounded request/body timeout and caller cancellation. */
 export function createJornalDataLoader({fetcher,now=Date.now,timeoutMs=8000,baseUrl=import.meta.url}={}){

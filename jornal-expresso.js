@@ -2,6 +2,19 @@ export const JORNAL_EXPRESSO_VIDEO_ID='LA5RKz6Tk0c';
 export const JORNAL_EXPRESSO_WATCH_URL='https://www.youtube.com/watch?v=LA5RKz6Tk0c';
 export const JORNAL_EXPRESSO_EMBED_URL='https://www.youtube-nocookie.com/embed/LA5RKz6Tk0c?rel=0';
 
+/** Updates the audio link independently; an active video and focus stay untouched. */
+export function updateSpotifyEdition(section,value,{now=Date.now()}={}){
+ const row=validateSpotifyEpisode(value,{now});if(!row)return false;
+ const container=section.querySelector('[data-jornal-spotify]'),link=section.querySelector('[data-jornal-spotify-episode]'),title=section.querySelector('[data-jornal-spotify-headline]'),time=section.querySelector('[data-jornal-spotify-date]');
+ if(!container||!link||!title||!time)return false;
+ const current=jornalUtcInstant(container.getAttribute('data-jornal-spotify-published-at')),id=link.getAttribute('href')?.match(/^https:\/\/open\.spotify\.com\/episode\/([A-Za-z0-9]{22})$/)?.[1];
+ const date=Date.parse(row.publishedAt);
+ if(current!==null&&(date<current||date===current&&id!==row.episodeId||id===row.episodeId&&date!==current))return false;
+ if(current===date&&id===row.episodeId&&title.textContent===row.title)return false;
+ const label=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',year:'numeric'}).format(date);
+ title.textContent=row.title;time.textContent='Edição de '+label;time.setAttribute('datetime',row.publishedAt);container.setAttribute('data-jornal-spotify-published-at',row.publishedAt);link.setAttribute('href',row.episodeUrl);link.setAttribute('aria-label','Ouvir '+row.title+' no Spotify (nova aba)');return true;
+}
+
 const mounted=new WeakMap();
 /** Enhance the editorial highlight. No player exists before a click. */
 export function mountJornalExpresso(section,{fetcher,now=Date.now,intervalMs=1200000,timeoutMs=8000}={}){
@@ -39,7 +52,7 @@ export function mountJornalExpresso(section,{fetcher,now=Date.now,intervalMs=120
   headline.textContent=row.video.title;headline.setAttribute('title',row.video.title);link.setAttribute('href',row.video.watchUrl);poster.hidden=false;poster.setAttribute('src',row.video.thumbnailUrl);delete section.dataset.jornalExpressoPoster;section.setAttribute('data-jornal-expresso-published-at',row.video.publishedAt);return true;
  }
  function offer(value){
-  const row=validateJornalSnapshot(value,{now:Number(now())});if(!row||!newer(row)||pending&&!newer(row,pending))return false;
+  const row=validateJornalSnapshot(value,{now:Number(now())});if(!row)return false;const audio=updateSpotifyEdition(section,row.spotify,{now:Number(now())});if(!newer(row)||pending&&!newer(row,pending))return audio;
   if(loaded){pending=row;return false;}pending=null;return apply(row);
  }
  function applyPending(){if(pending&&!loaded&&isVisible()){const row=pending;pending=null;return apply(row);}return false;}
@@ -85,5 +98,5 @@ if(typeof document!=='undefined'){
  const section=document.getElementById('jornal-expresso');
  if(section)try{mountJornalExpresso(section);}catch{/* The ordinary YouTube link stays usable if enhancement fails. */}
 }
-import {createJornalDataLoader,validateJornalSnapshot,jornalUtcInstant,jornalVideoIdFromWatchUrl,jornalEmbedUrl} from './jornal-expresso-data.js?v=20261203-jornal-auto-1';
+import {createJornalDataLoader,validateJornalSnapshot,validateSpotifyEpisode,jornalUtcInstant,jornalVideoIdFromWatchUrl,jornalEmbedUrl} from './jornal-expresso-data.js?v=20261207-jornal-1';
 
