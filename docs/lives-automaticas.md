@@ -36,3 +36,11 @@ A árvore da publicação deve alterar somente os dois workflows, essa suíte e 
 A comprovação automática exige um evento **`schedule` do workflow de futebol ID 435700240**, no commit aprovado ou descendente. Nos novos horários, a coleta pesada deve estar pulada e o job reutilizado de lives deve concluir com sucesso, seguido de confirmação do relógio e da cópia imutável publicada. No horário original, os dois caminhos são esperados. Push e execução manual são registrados separadamente. A ausência de eventos próprios de `schedule` no antigo workflow de lives é esperada após a remoção de seu cron.
 
 Referências oficiais: [eventos de workflows](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows), [reutilização no mesmo commit](https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows), [contexto, concorrência e permissões de workflows reutilizáveis](https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations).
+
+## Conferência adicional pelas notícias
+
+Cada execução do motor de notícias também chama `live-highlight.yml`, no mesmo commit, em paralelo à coleta de notícias e ao Jornal. Isso inclui a agenda de notícias e seu contorno por eventos elegíveis. O job só roda na main do Catimba, usa a permissão de escrita já necessária ao publicador e não cria outro coletor nem outro agendamento. O grupo do publicador de lives continua separado do grupo de notícias; chamadas concorrentes usam o mesmo publicador e sua verificação de estado/CAS.
+
+O destaque aparece somente com selo público de transmissão ativa, ID do vídeo e canal conferidos. Quando confirmado, mostra o link direto da live; programação futura, título ou vídeo gravado não ativam o aviso. O prazo de oito minutos e a expiração do cliente permanecem inalterados. Uma execução bem-sucedida com estado `unknown` confirma a consulta/publicação, não confirma uma live ativa. O GitHub pode atrasar os horários programados; esta chamada adicional amplia as oportunidades de consulta, sem garantir aviso instantâneo.
+
+Verificação focal: `node news-live-qa.cjs`, além dos testes existentes do coletor/publicador e de `news-bridge-qa.cjs`.
