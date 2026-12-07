@@ -1,4 +1,4 @@
-import {canonicalTeamKey} from './match-results.js?v=20261130-brasil';
+import {canonicalTeamKey} from './match-results.js?v=d1207';
 import {STATE_REGIONS,resolveTeamUF} from './football-regions.js?v=20261130-regioes';
 const SOURCES={
  'Sport Club do Recife':{page:'https://sportrecife.com.br/portal-transparencia/relatorio-jogos/',host:'sportrecife.com.br',path:/^\/wp-content\/uploads\/2026\/(?:03|04|08)\/RELATORIO-DE-JOGO-[a-zA-Z0-9_-]+\.pdf$/},

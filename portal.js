@@ -1,6 +1,6 @@
 import {mountSiteNavigation} from './site-navigation.js?v=20261201-navegacao-1';
 import {isNewsRouteClosing,navigateArea,navigateNews,subscribeNewsRoute} from './news-routing.js?v=20261201-navegacao-1';
-import {COMPETITION_BY_ID} from './competition-config.js?v=20261130-todas-series';
+import {COMPETITION_BY_ID} from './competition-config.js?v=d1207';
 import {subscribeNewsBroadcastRequests,requestNewsBroadcast} from './news-store.js?v=20261130-noticias-tv';
 import {mountDomainMigrationAdapter} from './domain-migration-adapter.js?v=20261202-palpites-ajuda-1';
 
@@ -15,7 +15,7 @@ function showArea(section){
   doc.body.dataset.siteSection=section;navigation.setActive(section);
 }
 async function ensureSports(){
-  if(!sportsPromise)sportsPromise=import('./app.js?v=20261203-resenha-1').then(module=>{
+  if(!sportsPromise)sportsPromise=import('./app.js?v=d1207').then(module=>{
     sports=module;
     module.setSelectedClubContext(pendingClub);
     return module;

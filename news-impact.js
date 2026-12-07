@@ -26,7 +26,7 @@ function affirmativeOutcome(title,pattern){
 function historicalOutcomeYear(text,year){
  // A former title/decline is historical. A separate consequence such as
  // "é rebaixado e jogará a Série B em 2027" does not date the confirmed outcome.
- return [...text.matchAll(/\b(?:titulo|taca|trofeu|campeao|campea|rebaixado|rebaixada|rebaixamento)\b(?:\s+(?!(?:e|mas|porem|desde|apos|pela|pelo)\b)[a-z-]+){0,7}\s+((?:19|20)\d{2})\b/g)].some(match=>Number(match[1])<year);
+ return [...text.matchAll(/\b(?:titulo|taca|trofeu|(?:(?:bi|tri|tetra|penta|hexa|hepta|octa|enea|deca))?campeao|(?:(?:bi|tri|tetra|penta|hexa|hepta|octa|enea|deca))?campea|rebaixado|rebaixada|rebaixamento)\b(?:\s+(?!(?:e|mas|porem|desde|apos|pela|pelo)\b)[a-z-]+){0,7}\s+((?:19|20)\d{2})\b/g)].some(match=>Number(match[1])<year);
 }
 function postRoundSignals(item,{retrospective,minor,corporate}){
  const title=plain(item?.title),brief=plain(item?.sourceBrief),year=new Date(item?.publishedAt).getUTCFullYear();
@@ -40,14 +40,15 @@ function postRoundSignals(item,{retrospective,minor,corporate}){
  // A supplied publication excerpt can explain an actual celebration headline.
  // This identifies coverage of the champion; it does not date the title win.
  const celebration=affirmativeOutcome(title,/\b(?:festeja|festejou|celebra|celebrou|comemora|comemorou)\b/)&&/\b(?:torcida|maracana)\b/.test(title)&&!briefHistorical&&affirmativeOutcome(brief,/\b(?:conseguiu (?:celebrar|festejar|comemorar) (?:o )?titulo|(?:entrega|levantamento|recebimento) d[ao] (?:taca|trofeu)|(?:recebe|recebeu|levanta|levantou|ergue|ergueu) (?:a |o )?(?:taca|trofeu)|(?:festa|celebracao) (?:pelo|do|de) (?:(?:primeiro|segundo|terceiro|quarto|quinto|sexto|setimo|oitavo|nono|decimo|\d+o?) )?titulo)\b/);
- const champion=celebration||affirmativeOutcome(title,/\b(?:(?:e|foi|se torna|se tornou|se sagra|se sagrou) (?:o |a )?(?:campeao|campea)|(?:conquista|conquistou|garante|garantiu|fatura|faturou|levanta|levantou|ergue|ergueu) (?:o |a )?(?:titulo|taca|trofeu)|(?:celebra|celebrou|comemora|comemorou|festeja|festejou) (?:o |a )?(?:titulo|conquista|taca)|(?:festa|entrega|levantamento|celebracao) (?:d[aoe] )?(?:taca|titulo|trofeu))\b/);
+ const champion=celebration||affirmativeOutcome(title,/\b(?:(?:e|foi|se torna|se tornou|se sagra|se sagrou) (?:o |a )?(?:(?:bi|tri|tetra|penta|hexa|hepta|octa|enea|deca))?(?:campeao|campea)|(?:conquista|conquistou|garante|garantiu|fatura|faturou|levanta|levantou|ergue|ergueu) (?:o |a )?(?:titulo|taca|trofeu)|(?:celebra|celebrou|comemora|comemorou|festeja|festejou) (?:o |a )?(?:titulo|conquista|taca)|(?:festa|entrega|levantamento|celebracao) (?:d[aoe] )?(?:taca|titulo|trofeu))\b/);
  const relegation=affirmativeOutcome(title,/\b(?:(?:e|foi|esta) (?:o |a )?(?:rebaixado|rebaixada)|(?:cai|caiu|volta|voltou|retorna|retornou|desce|desceu) (?:(?:para|a|pra) )?(?:a )?serie b|(?:tem|teve) (?:a )?queda (?:confirmada|decretada)|rebaixamento (?:(?:e|foi) )?(?:confirmado|decretado)|(?:confirma|confirmou|decreta|decretou) (?:o )?rebaixamento)\b/);
  if(champion)return 'champion';
  if(relegation)return 'relegation';
  // A recent preview is relevant coverage, never proof of a title or a result.
  const cup=/\bcopa do brasil\b/.test(title+' '+brief)||/\/copa-do-brasil\//.test(newsSourceKey(item));
  const decided=/\b(?:vence|venceu|derrotou|derrota (?:o|a)|goleia|goleou|empata|empatou|foi eliminado|e eliminado|conquistou|ganhou|(?:e|foi|se torna|se sagrou) (?:o |a )?(?:campeao|campea|rebaixado|rebaixada))\b/.test(title);
- if(cup&&!decided&&/\b(?:final|semifinal|semifinais|decidem|duelo decisivo)\b|\bdecisao d[ao] (?:copa(?: do brasil)?|competicao|torneio)\b/.test(title))return 'cup-preview';
+ const preview=/\b(?:onde assistir|horario|escalacoes|provaveis|guia|previa|pre-jogo|pre jogo|se enfrentam|enfrenta|decidem|duelo decisivo|ingressos para)\b|\b(?:disputa|joga|jogam|decide)\b.{0,30}\b(?:final|semifinal|titulo|vaga)\b/.test(title);
+ if(cup&&!decided&&preview&&/\b(?:final|semifinal|semifinais|decidem|duelo decisivo)\b|\bdecisao d[ao] (?:copa(?: do brasil)?|competicao|torneio)\b/.test(title))return 'cup-preview';
  return null;
 }
 function flags(item){
@@ -69,7 +70,10 @@ function flags(item){
  const qualification=has(title,/\b(?:garante vaga|se classifica|vai a final|avanca a final|finalista)\b/)&&!denial&&!uncertain;
  const titleStakes=has(title,/\b(?:decide (?:o )?futuro|garantir (?:a )?permanencia|libertadores ou serie b|pode perder pontos|risco de rebaixamento)\b|\b(?:ultima rodada|rodada final)\b.{0,70}\b(?:rebaixamento|permanencia|vaga|libertadores|titulo)\b/)&&has(title,/\b(?:brasileirao|serie a|serie b|libertadores|rebaixamento|permanencia|pontos|rodada)\b/);
  const suppliedStakes=has(title,/\b(?:milagre|cumprir tabela|ultima rodada|rodada final|reta final)\b/)&&has(brief,/\b(?:vaga direta|vaga na|classificacao|permanencia|rebaixamento|queda para serie b|tudo ou nada|define (?:o )?(?:proprio )?futuro|precisa vencer)\b/);
- const stakes=(titleStakes||suppliedStakes)&&((item?.clubIds||[]).length>0||has(title,/\b(?:brasileirao|serie a|serie b|libertadores)\b/));
+ // Sporting preparation is useful ahead of an international match; transport,
+ // hotel trivia and executive business alone do not turn into a match preview.
+ const continentalPreparation=!corporate&&!politics&&!retrospective&&!uncertain&&has(title,/\b(?:intercontinental|mundial de clubes)\b/)&&has(title,/\b(?:preparacao|treina|treinos?|inicia atividades|retoma atividades|programacao de treinos|convocados|inscritos|relacionados|escalacao|elenco confirmado)\b/);
+ const stakes=(titleStakes||suppliedStakes||continentalPreparation)&&((item?.clubIds||[]).length>0||has(title,/\b(?:brasileirao|serie a|serie b|libertadores)\b/));
  const departure=has(title,/\b(?:rescinde|rescisao|dispensa|vendido|empresta|emprestimo|nao permanece|nao fica)\b/)&&has(title,/\b(?:contrato|jogador|atleta|goleiro|atacante|volante|zagueiro|lateral|meia|temporada|mercado|20\d{2})\b/)&&!has(title,/\b(?:presidente|diretor|dirigente|executivo|conselheiro)\b|\bnao fica (?:sem|quieto|parado|atras)\b/);
  const marketSpeculative=has(title,/\b(?:tenta|encaminha|negocia|negociacao|sonda|sondagem|sondagens|interesse|interessa|oferecido|mira|pretende contratar|quer contratar)\b/);
  const market=departure||marketSpeculative||has(title,/\b(?:contrata|contratacao|acerta|assina com|anuncia reforco|fecha com|renova|renovacao)\b/);
@@ -84,7 +88,7 @@ function flags(item){
  else if(qualification){kind='qualification';importance=65;}
  else if(market){kind='market';importance=uncertain||marketSpeculative||denial?35:74;}
  else if(result){kind='performance';importance=52;}
- return{title,kind,importance,politics,corporate,retrospective,background,minor,denial,postRoundKind};
+ return{title,kind,importance,politics,corporate,retrospective,background,minor,denial,postRoundKind,continentalPreparation};
 }
 export function getNewsImpact(item,{now=Date.now()}={}){
  const at=clock(now),stamp=Date.parse(item?.publishedAt),current=Number.isFinite(stamp)&&stamp>=at-WINDOW&&stamp<=at+SKEW,info=flags(item);
@@ -96,6 +100,8 @@ export function getNewsImpact(item,{now=Date.now()}={}){
  return{score,importance:info.importance,kind:info.kind,current,lowPriority,minor:info.minor,postRoundKind};
 }
 export function scoreNewsImpact(item,options){return getNewsImpact(item,options).score;}
+/** Sporting follow-up only; this never certifies a lineup or a result. */
+export function isContinentalPreparation(item,options){const info=getNewsImpact(item,options);return info.current&&!info.lowPriority&&['futebol','palmeiras'].includes(item?.topic)&&flags(item).continentalPreparation;}
 /** Retention is based on severity, while ordering also decays with age. */
 export function isImportantImpact(item,options){const info=getNewsImpact(item,options);return ['futebol','palmeiras'].includes(item?.topic)&&info.current&&info.importance>=80&&!info.lowPriority;}
 const IMPACT_HOLD=48*3600000;

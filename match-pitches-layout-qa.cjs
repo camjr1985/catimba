@@ -96,7 +96,7 @@ function mount(teams = [team(), team('Time B')], options = {}, baseline = false)
   const context = vm.createContext({ document, Intl, URL, Map, Set, console, performance: { now: () => 1000 },
     requestAnimationFrame(fn) { const id = ++nextFrame; frames.set(id, fn); return id; }, cancelAnimationFrame(id) { frames.delete(id); } });
   const file = baseline ? path.join(__dirname, 'qa/fixtures/match-pitches-before-matchday.txt') : path.join(__dirname, 'match-pitches.js');
-  vm.runInContext(fs.readFileSync(file, 'utf8').replace('export function mountMatchPitches', 'function mountMatchPitches') + '\nglobalThis.mountMatchPitches=mountMatchPitches;', context);
+  vm.runInContext(fs.readFileSync(file, 'utf8').replace(/export function /g, 'function ') + '\nglobalThis.mountMatchPitches=mountMatchPitches;', context);
   const view = context.mountMatchPitches(document.root, teams, options);
   const get = selector => document.root.querySelector(selector);
   const item = (index = 1, side = 0) => get(`[data-team-index="${side}"][data-player-index="${index}"]`);

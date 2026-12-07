@@ -1,4 +1,4 @@
-import {COMPETITION_BY_ID,competitionSeasonLabel,seasonDateMatches} from './competition-config.js?v=20261130-todas-series';
+import {COMPETITION_BY_ID,competitionSeasonLabel,seasonDateMatches} from './competition-config.js?v=d1207';
 import {createClubNewsButton} from './club-news-link.js?v=20261201-dominio-1';
 import {officialBrazilSeriesUrl} from './official-football-sources.js?v=20261130-todas-series';
 import {fetchStateStandings,fetchAvailableStateEditions,stateTableSource} from './state-championship-standings.js?v=20261130-qualidade';

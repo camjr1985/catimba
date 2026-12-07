@@ -1,13 +1,13 @@
 import {setNewsSnapshot,selectNews,subscribeNews,requestNewsBroadcast} from './news-store.js?v=20261130-noticias-tv';
 import {NEWS_CLUBS,WORLD_NEWS_CLUBS,WORLD_CLUB_CATALOG_META,getNewsClub,inferNewsClubIds} from './news-clubs.js?v=20261201-dominio-1';
 import {REGIONS as BRAZIL_REGIONS,STATE_NAMES} from './football-regions.js?v=20261130-regioes';
-import {COMPETITION_BY_ID} from './competition-config.js?v=20261130-todas-series';
+import {COMPETITION_BY_ID} from './competition-config.js?v=d1207';
 import {openNewsReader,getNewsDisplay,getNewsEditorial,loadNewsEditorial,subscribeNewsEditorial} from './news-reader.js?v=20261203-medicao-1';
 import {requestJSON,copyText,safeStorage} from './news-platform.js?v=20261130-cux';
 import {getNewsRoute,newsHref,navigateNews,subscribeNewsRoute,closeNewsRoute,rememberNewsScroll,isNewsRouteClosing} from './news-routing.js?v=20261201-navegacao-1';
 import {createClubLogo} from './club-logos.js?v=20261201-dominio-1';
-import {HOME_CLUBS,isGeneralNewsHome,isFootballNews,selectHomeEdition,selectImpactHighlights,rankNewsImpact} from './news-home.js?v=20261204-temas-1';
-import {validateImpactHold} from './news-impact.js?v=20261204-temas-1';
+import {HOME_CLUBS,isGeneralNewsHome,isFootballNews,selectHomeEdition,selectImpactHighlights,rankNewsImpact} from './news-home.js?v=d1207';
+import {validateImpactHold} from './news-impact.js?v=d1207';
 import {NEWS_TIME_ZONES as DISPLAY_TIME_ZONES,resolveNewsTimeZone,formatNewsPublication,newsImageAttribution} from './news-time.js?v=20261202-contexto-noticias-1';
 const NEWS_URL='https://raw.githubusercontent.com/camjr1985/catimba/codex/news-feed/news-data.json';
 const CACHE_KEY='catimba:news:v1',FEATURE_KEY='catimba:news-featured:v1',FEATURE_LIST_KEY='catimba:news-featured:v2',CLUB_KEY='catimba:news-club:v1';
@@ -376,7 +376,7 @@ export function mountNews(container,{clubContainer=null}={}){
     const allPinned=pinIds.map(id=>recent.find(item=>item.id===id)).filter(Boolean);
     const visibleIds=new Set(items.map(item=>item.id)),pinned=allPinned.filter(item=>visibleIds.has(item.id));
     const editorialUrls=new Set(items.map(item=>getNewsEditorial(item)).filter(record=>record?.kind==='catimba-summary').map(record=>record.url));
-    const manual=Boolean(route.production&&pinned.length),edition=home?selectHomeEdition(items,{now:Date.now(),limit:4,editorialUrls}):null;
+    const manual=Boolean(route.production&&pinned.length),edition=home?selectHomeEdition(items,{now:Date.now(),limit:4,editorialUrls,direct:true}):null;
     let featuredItems=manual?pinned.slice(0,4):home?edition.highlights:selectImpactHighlights(items,{now:Date.now(),editorialUrls,limit:4,diversifyClubs:false});
     let linked=null;
     try{const query=new URLSearchParams(doc.defaultView?.location?.search||'');if(query.get('cena')==='noticias')linked=recent.find(item=>item.id===query.get('noticia'))||null;}catch{}
@@ -392,7 +392,7 @@ export function mountNews(container,{clubContainer=null}={}){
     productionLink.textContent=route.production?'Voltar à leitura pública':'Ferramentas de produção';productionLink.href=newsHref({production:!route.production},{view});
     clearFilters.hidden=!Object.values(filters()).some(Boolean);
     featuredHeading.textContent=clubId?`Destaques · ${getNewsClub(clubId).name}`:'Em destaque';
-    featuredNote.textContent=manual?'Destaques escolhidos neste navegador para a produção.':home?'Futebol brasileiro e mundial, com fontes e datas. Seleção por relevância editorial e cobertura dos clubes.':'Seleção por relevância editorial, com as datas originais das fontes.';
+    featuredNote.textContent=manual?'Destaques escolhidos neste navegador para a produção.':home?'Campeão e próxima disputa em destaque. As demais manchetes priorizam os clubes da nossa lista e as últimas seis horas; a cobertura regional e dos clubes continua abaixo. Fontes e datas originais são mantidas.':'Seleção por relevância editorial, com as datas originais das fontes.';
     featuredList.replaceChildren(...featuredItems.map((item,index)=>card(item,{highlight:true,lead:index===0})));featured.hidden=!featuredItems.length;
     regionalEdition.replaceChildren();regionalEdition.hidden=!home||!edition?.regions.some(group=>group.items.length);
     const regionalItems=[];
@@ -404,7 +404,7 @@ export function mountNews(container,{clubContainer=null}={}){
       placeNodesBefore(results,anchor);
     }
     const featuredIds=new Set([...featuredItems,...regionalItems].map(item=>item.id));
-    const remaining=items.filter(item=>!featuredIds.has(item.id)),remainingLimit=Math.max(home?4:0,limit-featuredItems.length),visibleRemaining=remaining.slice(0,remainingLimit);
+    const remaining=(home&&edition.recentItems?edition.recentItems:items).filter(item=>!featuredIds.has(item.id)),remainingLimit=Math.max(home?4:0,limit-featuredItems.length),visibleRemaining=remaining.slice(0,remainingLimit);
     list.replaceChildren(...visibleRemaining.map(item=>card(item)));
     const club=getNewsClub(clubId),shown=featuredItems.length+regionalItems.length+visibleRemaining.length;
     resultHeading.textContent=club?`Últimas do ${club.name}`:'Últimas notícias';

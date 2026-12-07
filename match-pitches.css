@@ -141,3 +141,30 @@
 .match-pitches__half .match-pitches__disk--goalkeeper{--disk-primary:#e8aa26;--disk-secondary:#503605;--disk-pattern:linear-gradient(0deg,#e8aa26,#e8aa26)}
 .match-pitches__half--right .match-pitches__disk--goalkeeper{--disk-primary:#45515f;--disk-secondary:#dce4ec;--disk-pattern:linear-gradient(0deg,#45515f,#45515f)}
 .match-pitches__team--mirassol.match-pitches__half--left .match-pitches__disk--goalkeeper{--disk-primary:#45515f;--disk-secondary:#dce4ec;--disk-pattern:linear-gradient(0deg,#45515f,#45515f)}
+.match-pitches__match-live{min-width:0;margin:1rem 0;padding:1rem;border:1px solid #c9c9c9;border-radius:6px;background:#fff;color:#161616}
+.match-pitches__live-title{margin:0 0 .5rem;font-size:1.1rem}
+.match-pitches__live-status,.match-pitches__live-updated,.match-pitches__live-note{margin:.5rem 0;line-height:1.5;font-size:14px;overflow-wrap:anywhere}
+.match-pitches__live-score{margin:.6rem 0;font-size:clamp(1.05rem,3vw,1.4rem);font-weight:800;line-height:1.4;overflow-wrap:anywhere}
+.match-pitches__live-details{margin:.75rem 0}
+.match-pitches__live-details>summary{min-height:44px;box-sizing:border-box;padding:.65rem 0;cursor:pointer;font-weight:700}
+.match-pitches__live-stats{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px}
+.match-pitches__live-stats caption{padding:.5rem;text-align:left;font-weight:700}
+.match-pitches__live-stats th,.match-pitches__live-stats td{padding:.5rem .3rem;border-bottom:1px solid #ddd;text-align:center;overflow-wrap:anywhere}
+.match-pitches__live-stats th:nth-child(2){width:44%}
+.match-pitches__live-events{margin:.5rem 0;padding-left:1.5rem}
+.match-pitches__live-event{padding:.4rem 0;line-height:1.5;overflow-wrap:anywhere}
+.match-pitches__live-event>strong{display:inline-block;min-width:3.5em;margin-right:.35rem}
+.match-pitches__live-source{display:inline-flex;align-items:center;min-height:44px;color:#11538a;text-decoration:underline;text-underline-offset:3px}
+.match-pitches__live-details>summary:focus-visible,.match-pitches__live-source:focus-visible{outline:3px solid #a47700;outline-offset:3px}
+.match-pitches__live-legend{margin:.5rem 0;padding:.6rem;border:1px solid #777;border-radius:4px;background:#172b1c;color:#fff;line-height:1.5;font-size:14px}
+.match-pitches__button{position:relative}
+.match-pitches__live-badges{position:absolute;top:20px;left:50%;transform:translateX(-50%);z-index:1;display:flex;justify-content:center;gap:2px;max-width:90px;pointer-events:none}
+.match-pitches__live-badge{display:inline-block;white-space:nowrap;box-sizing:border-box;border:1px solid #111;border-radius:3px;padding:2px 3px;font:800 10px/1.1 Arial,sans-serif;box-shadow:0 1px 2px #0007}
+.match-pitches__live-badge--goal{background:#fff;color:#111}
+.match-pitches__live-badge--yellow{background:#ffe067;color:#111}
+.match-pitches__live-badge--red{background:#b3132b;color:#fff}
+.match-pitches__live-badges[hidden],.match-pitches__live-legend[hidden],.match-pitches__match-live[hidden]{display:none}
+
+body #main-content .table-matchday p.match-pitches__live-legend{color:#fff}
+body #main-content .table-matchday .match-pitches__live-stats th,
+body #main-content .table-matchday .match-pitches__live-stats td{white-space:normal;overflow-wrap:break-word}

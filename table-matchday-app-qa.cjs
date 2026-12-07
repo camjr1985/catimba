@@ -84,10 +84,12 @@ test('route/view/visibility context changes preserve the focused partial score a
 test('score rendering, persistence, auth-facing hooks and legacy campinhos functions are byte-identical to the published app',()=>{
   for(const name of ['validateState','persist','renderGames','renderStandings','getSharedPicksHooks','getDomainMigrationHooks','renderMatchPitches','applyLiveMatch'])assert.equal(extract(source,name),extract(base,name),name);
 });
-test('module graph changes only the permitted query revisions and adds the date helper and new panel',()=>{
+test('module graph keeps the same dependencies and the two approved panel dependencies at their declared versions',()=>{
   const imports=text=>[...text.matchAll(/^import .* from '([^']+)';/gm)].map(match=>match[1]);
-  const expected=imports(base).map(value=>value.replace('./match-pitches.js?v=20261127-arraste','./match-pitches.js?v=20261202-identidade-campinhos-1').replace('./live-match-data.js?v=20261130-todas-series','./live-match-data.js?v=20261202-jogos-hoje-1').replace('./match-explorer.js?v=20261130-qualidade','./match-explorer.js?v=20261202-jogos-hoje-1').replace('./broadcast.js?v=20261130-noticias-tv','./broadcast.js?v=20261203-resenha-1').replace('./live-tv.js?v=20261201-dominio-1','./live-tv.js?v=20261203-resenha-1'));
-  const actual=imports(source);assert.deepEqual(actual.filter(value=>!['./live-tv-data.js?v=20261130-todas-series','./table-matchday.js?v=20261202-identidade-campinhos-1'].includes(value)),expected);
-  assert.equal(actual.filter(value=>value==='./live-tv-data.js?v=20261130-todas-series').length,1);assert.equal(actual.filter(value=>value==='./table-matchday.js?v=20261202-identidade-campinhos-1').length,1);
+  const release=JSON.parse(fs.readFileSync(path.join(__dirname,'site-version.json'),'utf8'));
+  const declared=value=>{const file=value.split('?')[0],version=release.moduleVersions[file.replace(/^\.\//,'')];return version?file+'?v='+version:value;};
+  const extra=['./live-tv-data.js','./table-matchday.js'],actual=imports(source),expected=imports(base).map(declared);
+  assert.deepEqual(actual.filter(value=>!extra.includes(value.split('?')[0])),expected);
+  for(const name of extra)assert.deepEqual(actual.filter(value=>value.split('?')[0]===name),[declared(name)]);
 });
 console.log(`${assertions}/${assertions} app matchday integration checks passed; no browser, network or real storage used.`);

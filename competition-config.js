@@ -44,9 +44,19 @@ export const COMPETITIONS=Object.freeze([
   {id:'champions-league',label:'Champions League',league:'uefa.champions',region:'Europa',seasonMode:'split',names:['uefachampionsleague'],format:'cup'},
   {id:'europa-league',label:'Europa League',league:'uefa.europa',region:'Europa',seasonMode:'split',names:['uefaeuropaleague'],format:'cup'},
   {id:'conference-league',label:'Conference League',league:'uefa.europa.conf',region:'Europa',seasonMode:'split',names:['uefaconferenceleague','uefaeuropaconferenceleague'],format:'cup'},
-  {id:'copa-do-mundo',label:'Copa do Mundo',league:'fifa.world',region:'Mundo',seasonMode:'calendar',names:['fifaworldcup'],format:'cup'}
+  {id:'copa-do-mundo',label:'Copa do Mundo',league:'fifa.world',region:'Mundo',seasonMode:'calendar',names:['fifaworldcup'],format:'cup'},
+  // Annual club competition; the dot-only slug belongs to a different tournament in India.
+  {id:'intercontinental',label:'Copa Intercontinental da FIFA',league:'fifa.intercontinental_cup',region:'Mundo',seasonMode:'calendar',names:['fifaintercontinentalcup'],format:'cup',knockout:true}
 ].map(value=>Object.freeze({...value,names:Object.freeze(value.names.map(name=>name.replace(/\s/g,'')))})));
 export const COMPETITION_BY_ID=Object.freeze(Object.fromEntries(COMPETITIONS.map(value=>[value.id,value])));
+/** Display text never replaces the source name used to confirm a match's identity. */
+export function competitionParticipantDisplay(fixture,side){
+  const name=['home','away'].includes(side)&&typeof fixture?.[side]==='string'?fixture[side].trim().slice(0,140):'';
+  if(fixture?.competition!=='intercontinental'||!/^TBD(?: Home| Away)?$/i.test(name))return {label:name||'Time não informado',pending:!name};
+  const phase=fixture.round;
+  const label=phase==='phase:playoff'?'Vencedor do Dérbi das Américas':phase==='final'?'Vencedor da Copa Challenger':'Time a definir';
+  return {label,pending:true};
+}
 export function competitionSeasonLabel(competition,season){
   const year=String(season??'');
   return COMPETITION_BY_ID[competition]?.seasonMode==='split'&&/^20\d{2}$/.test(year)?`${year}/${String(Number(year)+1).slice(-2)}`:year;

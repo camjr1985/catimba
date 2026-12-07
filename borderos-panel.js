@@ -1,9 +1,9 @@
-import {fetchOfficialDocuments} from './official-match-documents.js?v=20261130-todas-series';
-import {fetchPublicMatchReports} from './public-match-reports.js?v=20261130-borderos';
+import {fetchOfficialDocuments} from './official-match-documents.js?v=d1207';
+import {fetchPublicMatchReports} from './public-match-reports.js?v=d1207';
 import {fetchUEFAReports} from './uefa-match-reports.js?v=20261130-borderos-global';
 import {NEWS_CLUBS,findNewsClub} from './news-clubs.js?v=20261201-dominio-1';
 import {getOfficialFootballLinks,officialBrazilSeriesUrl} from './official-football-sources.js?v=20261130-brasil';
-import {COMPETITION_BY_ID} from './competition-config.js?v=20261130-todas-series';
+import {COMPETITION_BY_ID} from './competition-config.js?v=d1207';
 import {REGIONS,STATE_REGIONS,STATE_NAMES} from './football-regions.js?v=20261130-regioes';
 const idOf=value=>({'serie-b':'brasileirao-b','serie-c':'brasileirao-c','serie-d':'brasileirao-d'}[value]||value);
 const currency=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}),number=new Intl.NumberFormat('pt-BR');

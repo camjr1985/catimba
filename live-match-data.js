@@ -1,4 +1,4 @@
-import { COMPETITION_BY_ID,seasonDateMatches } from './competition-config.js?v=20261130-todas-series';
+import { COMPETITION_BY_ID,seasonDateMatches } from './competition-config.js?v=d1207';
 const CACHE_TTL = 30_000;
 const memory = new Map();
 const inFlight = new Map();
@@ -87,7 +87,7 @@ function fixtureConfig(fixture) {
     ||!Number.isFinite(Date.parse(fixture.kickoff))||!seasonDateMatches(fixture.competition,fixture.season,fixture.kickoff)
     ||typeof fixture.home!=='string'||typeof fixture.away!=='string'
     ||!teamKey(fixture.home)||!teamKey(fixture.away)||teamKey(fixture.home)===teamKey(fixture.away))return null;
-  return {eventId,league,signature:JSON.stringify([fixture.id,eventId,fixture.season,fixture.kickoff,teamKey(fixture.home),teamKey(fixture.away)]),
+  return {eventId,league,signature:JSON.stringify([fixture.id,eventId,fixture.season,fixture.kickoff,teamKey(fixture.home),teamKey(fixture.away),String(fixture.homeTeam?.id||''),String(fixture.awayTeam?.id||'')]),
     key:`catimba:live-match:v1:${league}:${eventId}`};
 }
 
@@ -166,7 +166,7 @@ function rosterFor(payload,person,name,active) {
   return {name,formation,coach:null,players};
 }
 
-function eventList(events,home,away) {
+function eventList(events,home,away,lineups) {
   if(!Array.isArray(events))return [];
   const labels={goal:'Gol','own-goal':'Gol contra','penalty---scored':'Gol de pênalti',
     'yellow-card':'Cartão amarelo','red-card':'Cartão vermelho','yellow-red-card':'Segundo amarelo',
@@ -175,19 +175,25 @@ function eventList(events,home,away) {
   for(const event of events){
     const type=String(event?.type?.type||''),label=labels[type]||(/^goal---/.test(type)?'Gol':'');
     const id=String(event?.id??'');
-    if(!label||!id||seen.has(id)||event.shootout===true)continue;
+    if(!label||!id||id.length>100||seen.has(id)||event.shootout===true)continue;
     const goal=/^(goal(?:---.*)?|own-goal|penalty---scored)$/.test(type);
     if(goal&&(event.scoringPlay!==true||/disallow|cancel|review|no.goal/i.test(`${type} ${event.text||''}`)))continue;
     seen.add(id);
     const teamId=String(event.team?.id??'');
     const team=teamId&&teamId===String(home.id)?home.name:teamId&&teamId===String(away.id)?away.name:null;
-    const players=(Array.isArray(event.participants)?event.participants:[]).map(person=>person.athlete?.displayName)
-      .filter(name=>typeof name==='string'&&name.trim()).slice(0,2).map(name=>name.slice(0,80));
-    const detail=players.join(' · ');
+    const side=teamId===String(home.id)?'home':teamId===String(away.id)?'away':null;
+    const roster=side?lineups?.[side]?.players:[];
+    const participants=(Array.isArray(event.participants)?event.participants:[]).slice(0,4).flatMap(person=>{
+      const name=typeof person.athlete?.displayName==='string'?person.athlete.displayName.trim().slice(0,100):'';
+      const athleteId=String(person.athlete?.id??''),player=roster?.find(row=>row.id===athleteId);
+      return name?[{id:/^\d{1,25}$/.test(athleteId)?athleteId:null,name:player?.name||name,rosterMatched:Boolean(player)}]:[];
+    });
+    const detail=participants.map(person=>person.name).join(' · ');
     list.push({id,minute:typeof event.clock?.displayValue==='string'?event.clock.displayValue.slice(0,24):'',
-      text:detail?`${label} · ${detail}`:label,...(team?{team}:{})});
+      text:detail?`${label} · ${detail}`:label,type,label,scoring:goal,
+      teamId:team?teamId:null,participants,...(team?{team}:{})});
   }
-  return list.slice(-8).reverse();
+  return list.slice(-300);
 }
 
 function normalizeSummary(payload,fixture,config) {
@@ -198,12 +204,14 @@ function normalizeSummary(payload,fixture,config) {
     .filter(game=>String(game.id)===config.eventId);
   if(competitions.length!==1)throw Error('Partida não localizada de forma única.');
   const game=competitions[0];
-  if(dateInBrazil(game.date)!==dateInBrazil(fixture.kickoff)||!Array.isArray(game.competitors)||game.competitors.length!==2)
+  if(Date.parse(game.date)!==Date.parse(fixture.kickoff)||!Array.isArray(game.competitors)||game.competitors.length!==2)
     throw Error('Data ou participantes não confirmados.');
   const findTeam=name=>game.competitors.filter(person=>pairNames(person.team).includes(teamKey(name)));
   const homes=findTeam(fixture.home),aways=findTeam(fixture.away);
   if(homes.length!==1||aways.length!==1||homes[0]===aways[0])throw Error('Equipes não confirmadas.');
   const home=homes[0],away=aways[0],status=game.status||{},type=status.type||{};
+  if((fixture.homeTeam?.id&&String(home.team?.id??home.id)!==String(fixture.homeTeam.id))
+    ||(fixture.awayTeam?.id&&String(away.team?.id??away.id)!==String(fixture.awayTeam.id)))throw Error('IDs das equipes não confirmados.');
   const state=['pre','in','post'].includes(type.state)?type.state:'unavailable';
   const active=state==='in'||state==='post';
   const bodyTeams=Array.isArray(payload.boxscore?.teams)?payload.boxscore.teams:[];
@@ -214,6 +222,9 @@ function normalizeSummary(payload,fixture,config) {
     return matches.length===1?matches[0]:null;
   }
   const homeBox=boxFor(home),awayBox=boxFor(away);
+  const lineups={home:rosterFor(payload,home,fixture.home,active),away:rosterFor(payload,away,fixture.away,active)};
+  const matchEvents=active?eventList(payload.keyEvents,{id:home.team?.id??home.id,name:fixture.home},
+    {id:away.team?.id??away.id,name:fixture.away},lineups):[];
   const side=(person,name)=>({name,score:active?numberValue(person.score,{integer:true}):null,
     ...(active&&numberValue(person.shootoutScore??person.shootOutScore,{integer:true})!==null
       ?{shootoutScore:numberValue(person.shootoutScore??person.shootOutScore,{integer:true})}:{})});
@@ -229,9 +240,9 @@ function normalizeSummary(payload,fixture,config) {
     stats:DEFINITIONS.map(definition=>({key:definition.key,label:definition.label,
       home:active?statistic(homeBox,definition):null,away:active?statistic(awayBox,definition):null,
       ...(definition.unit?{unit:definition.unit}:{})})),
-    events:active?eventList(payload.keyEvents,{id:home.team?.id??home.id,name:fixture.home},
-      {id:away.team?.id??away.id,name:fixture.away}):[],
-    lineups:{home:rosterFor(payload,home,fixture.home,active),away:rosterFor(payload,away,fixture.away,active)},
+    events:matchEvents.slice(-8).reverse().map(({id,minute,text,team})=>({id,minute,text,...(team?{team}:{})})),
+    matchEvents,eventsComplete:Array.isArray(payload.keyEvents)&&payload.keyEvents.length<=300,
+    lineups,
     sourceUrl:safeSource(header,config.eventId),fetchedAt:new Date().toISOString(),stale:false,error:''};
 }
 
@@ -247,6 +258,12 @@ function validCached(data,fixture) {
     &&typeof data.clock==='string'&&typeof data.statusText==='string'&&Array.isArray(data.events)&&data.events.length<=8
     &&data.events.every(event=>typeof event?.id==='string'&&typeof event.minute==='string'&&typeof event.text==='string'
       &&(event.team===undefined||typeof event.team==='string'))
+    &&(data.matchEvents===undefined||(typeof data.eventsComplete==='boolean'&&Array.isArray(data.matchEvents)&&data.matchEvents.length<=300
+      &&data.matchEvents.every(event=>event&&typeof event.id==='string'&&event.id.length<=100&&typeof event.type==='string'&&typeof event.label==='string'
+        &&typeof event.minute==='string'&&typeof event.text==='string'&&typeof event.scoring==='boolean'
+        &&(event.teamId===null||/^\d{1,25}$/.test(event.teamId))&&Array.isArray(event.participants)&&event.participants.length<=4
+        &&event.participants.every(person=>person&&(person.id===null||/^\d{1,25}$/.test(person.id))&&typeof person.name==='string'
+          &&person.name.length<=100&&typeof person.rosterMatched==='boolean'))))
     &&validCachedLineups(data.lineups,fixture);
 }
 

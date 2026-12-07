@@ -1,7 +1,7 @@
 import {NEWS_CLUBS} from './news-clubs.js?v=20261201-dominio-1';
-import {getNewsImpact,scoreNewsImpact,impactEventKey,newsSourceKey,validateImpactHold} from './news-impact.js?v=20261204-temas-1';
+import {getNewsImpact,scoreNewsImpact,impactEventKey,newsSourceKey,validateImpactHold,isContinentalPreparation} from './news-impact.js?v=d1207';
 
-export const HOME_CLUBS=Object.freeze(NEWS_CLUBS.filter(club=>(club.memberships||[]).some(row=>row.competition==='brasileirao'&&String(row.season||club.season)==='2026')));
+export const HOME_CLUBS=Object.freeze(NEWS_CLUBS.filter(club=>(club.memberships||[]).some(row=>row.competition==='brasileirao'&&row.division==='a'&&String(row.season||club.season)==='2026')));
 const homeClubIds=new Set(HOME_CLUBS.map(club=>club.id));
 const filterKeys=['clubId','query','clubRegion','clubUf','clubCompetition','region','topic'];
 export function isGeneralNewsHome(filters={},route={}){
@@ -142,22 +142,36 @@ export function selectImpactHighlights(items,{now=Date.now(),limit=4,editorialUr
  const eligible=ranked.filter(item=>!getNewsImpact(item,{now:at}).lowPriority);
  // Keep urgent facts prominent; otherwise prefer the freshest four-hour desk.
  const freshnessBand=item=>{const info=getNewsImpact(item,{now:at}),age=(at-Date.parse(item.publishedAt))/3600000;return info.importance>=84?-1:age<=4?0:age<=8?1:2;};
- eligible.sort((a,b)=>freshnessBand(a)-freshnessBand(b)||scoreNewsSelection(b,{now:at})-scoreNewsSelection(a,{now:at})||Date.parse(b.publishedAt)-Date.parse(a.publishedAt));
- for(const item of eligible){if(selected.length===3)break;if(Date.parse(item.publishedAt)>=recentBoundary)take(item);}
+ const coverageBand=item=>getNewsImpact(item,{now:at}).importance>=84?-1:clubsOf(item).some(id=>homeClubIds.has(id))?0:1;
+ eligible.sort((a,b)=>coverageBand(a)-coverageBand(b)||freshnessBand(a)-freshnessBand(b)||scoreNewsSelection(b,{now:at})-scoreNewsSelection(a,{now:at})||Date.parse(b.publishedAt)-Date.parse(a.publishedAt));
+ // Preserve one confirmed national outcome from the previous edition without
+ // letting a newer routine post of that club consume its fourth cover slot.
+ // Reserve it only when three distinct recent events from other clubs exist.
+ const previousOutcome=diversifyClubs&&ranked.find(item=>{const stamp=Date.parse(item.publishedAt),info=getNewsImpact(item,{now:at});return stamp<recentBoundary&&stamp>=at-48*3600000&&clubsOf(item).some(id=>homeClubIds.has(id))&&['champion','relegation'].includes(info.postRoundKind);});
+ let reserved=null;
+ if(previousOutcome){
+  const reservedClubs=new Set(highlightClubIds(previousOutcome)),trialEvents=new Set(),trialClubs=new Set();let count=0;
+  const urgentCurrent=eligible.some(item=>Date.parse(item.publishedAt)>=recentBoundary&&getNewsImpact(item,{now:at}).importance>=84&&highlightClubIds(item).some(id=>reservedClubs.has(id)));
+  if(!urgentCurrent)for(const item of eligible){const ids=highlightClubIds(item),event=eventOf(item);if(Date.parse(item.publishedAt)<recentBoundary||ids.some(id=>reservedClubs.has(id)||trialClubs.has(id))||trialEvents.has(event))continue;trialEvents.add(event);for(const id of ids)trialClubs.add(id);if(++count===3){reserved=previousOutcome;break;}}
+ }
+ const reservedClubs=new Set(reserved?highlightClubIds(reserved):[]);
+ for(const item of eligible){if(selected.length===3)break;if(Date.parse(item.publishedAt)>=recentBoundary&&!highlightClubIds(item).some(id=>reservedClubs.has(id)))take(item);}
  // Keep one or two recent events at the front even when coverage is sparse.
  // Only an edition with no recent event keeps the established order exactly.
  if(selected.length===0)return legacy;
  if(selected.length<3){for(const item of [...legacy,...eligible]){if(selected.length===4)break;take(item);}return selected;}
- const priorImpact=[...legacy,...eligible].filter(item=>{const stamp=Date.parse(item.publishedAt),info=getNewsImpact(item,{now:at});return stamp<recentBoundary&&stamp>=at-48*3600000&&(['champion','relegation'].includes(info.postRoundKind)||validateImpactHold(item,{now:at,activeOnly:true}));});
+ const priorImpact=[...(reserved?[reserved]:[]),...legacy,...eligible].filter(item=>{const stamp=Date.parse(item.publishedAt),info=getNewsImpact(item,{now:at});return stamp<recentBoundary&&stamp>=at-48*3600000&&(['champion','relegation'].includes(info.postRoundKind)||validateImpactHold(item,{now:at,activeOnly:true}));});
  for(const item of priorImpact){if(take(item))break;}
  const filler=[...eligible.filter(item=>Date.parse(item.publishedAt)>=recentBoundary),...eligible.filter(item=>Date.parse(item.publishedAt)<recentBoundary)];
  for(const item of filler){if(selected.length===4)break;take(item);}
  return selected;
 }
 /** Regional coverage uses verified club IDs and the catalogue, never title guesses. */
-export function selectHomeEdition(items,{now=Date.now(),limit=4,editorialUrls=new Set()}={}){
- const ranked=representatives((Array.isArray(items)?items:[]).filter(isFootballNews),{now,editorialUrls}),highlights=selectImpactHighlights(ranked,{now,limit,editorialUrls}),seen=new Set(highlights.map(canonical)),events=new Set(highlights.map(impactEventKey)),clubCounts=new Map();
+export function selectHomeEdition(items,{now=Date.now(),limit=4,editorialUrls=new Set(),direct=false}={}){
+ const ranked=representatives((Array.isArray(items)?items:[]).filter(isFootballNews),{now,editorialUrls}),highlights=direct?selectDirectHomeHighlights(ranked,{now,limit,editorialUrls}):selectImpactHighlights(ranked,{now,limit,editorialUrls}),seen=new Set(highlights.map(canonical)),events=new Set(highlights.map(impactEventKey)),clubCounts=new Map();
  for(const item of highlights)for(const id of clubsOf(item))clubCounts.set(id,(clubCounts.get(id)||0)+1);
+ const outcomeClubs=new Set(highlights.filter(item=>['champion','relegation'].includes(getNewsImpact(item,{now}).postRoundKind)).flatMap(item=>clubsOf(item).filter(id=>homeClubIds.has(id))));
+ const preparationForOutcome=item=>isContinentalPreparation(item,{now})&&clubsOf(item).some(id=>outcomeClubs.has(id));
  const regions=[];
  // Reserve actual interior coverage before a state-wide slot consumes it.
  // The final display order remains Rio, Minas, SP, Sul, Nordeste, Interior.
@@ -165,12 +179,41 @@ export function selectHomeEdition(items,{now=Date.now(),limit=4,editorialUrls=ne
   const selected=[],localClubs=new Set();
   const canTake=item=>{const key=canonical(item),event=impactEventKey(item),ids=clubsOf(item),matching=ids.filter(id=>spec.accept(clubById.get(id),item));return selected.length<spec.limit&&Boolean(key)&&!seen.has(key)&&!events.has(event)&&matching.length>0&&matching.some(id=>!localClubs.has(id))&&!ids.some(id=>(clubCounts.get(id)||0)>=2)&&!getNewsImpact(item,{now}).lowPriority;};
   const take=item=>{if(!item||!canTake(item))return;const ids=clubsOf(item);selected.push(item);seen.add(canonical(item));events.add(impactEventKey(item));for(const id of ids.filter(id=>spec.accept(clubById.get(id),item)))localClubs.add(id);for(const id of ids)clubCounts.set(id,(clubCounts.get(id)||0)+1);};
-  const mainFirst=[...ranked].sort((a,b)=>Number(getNewsImpact(a,{now}).minor)-Number(getNewsImpact(b,{now}).minor));
+  const mainFirst=[...ranked].sort((a,b)=>Number(preparationForOutcome(b))-Number(preparationForOutcome(a))||Number(getNewsImpact(a,{now}).minor)-Number(getNewsImpact(b,{now}).minor));
   for(const id of spec.preferred||[]){if(localClubs.has(id))continue;take(mainFirst.find(item=>clubsOf(item).includes(id)&&canTake(item)));}
   for(const item of mainFirst.filter(item=>clubsOf(item).some(id=>(spec.preferredByRank||[]).includes(id))))take(item);
   for(const item of ranked)take(item);
   if(selected.length)regions.push({id:spec.id,label:spec.label,items:selected});
  }
  regions.sort((a,b)=>regionSpecs.findIndex(spec=>spec.id===a.id)-regionSpecs.findIndex(spec=>spec.id===b.id));
- return{highlights,regions};
+ return{highlights,regions,...(direct?{recentItems:ranked.filter(item=>isDirectHomeRecent(item,{now})).sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt))}:{})};
+}
+
+export const DIRECT_HOME_CLUB_IDS=Object.freeze(["palmeiras","gremio","flamengo","corinthians","sao-paulo","vasco","santos","fluminense","botafogo","bahia","vitoria","cbf-63238","cbf-20031","cbf-20010","cbf-20023","cbf-20039","remo","cbf-20017","cbf-20058","cbf-59879","chapecoense"]);
+const directClubIds=new Set(DIRECT_HOME_CLUB_IDS);
+const directClub=item=>clubsOf(item).some(id=>directClubIds.has(id));
+export function isDirectHomeRecent(item,{now=Date.now()}={}){
+ const age=Number(now)-Date.parse(item?.publishedAt),info=getNewsImpact(item,{now});
+ return directClub(item)&&isFootballNews(item)&&info.current&&!info.lowPriority&&age>=0&&age<=6*3600000;
+}
+/** A short-lived sporting outcome and its next competition lead the edition.
+ * Source dates are never rewritten. The rest of the cover is newest first. */
+export function selectDirectHomeHighlights(items,{now=Date.now(),limit=4,editorialUrls=new Set()}={}){
+ const at=Number(now),size=boundedLimit(limit,4),pool=representatives((Array.isArray(items)?items:[]).filter(isFootballNews),{now:at,editorialUrls})
+  .filter(item=>directClub(item)&&!getNewsImpact(item,{now:at}).lowPriority&&Date.parse(item.publishedAt)<=at)
+  .sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt)||scoreNewsSelection(b,{now:at})-scoreNewsSelection(a,{now:at}));
+ const selected=[],seen=new Set(),counts=new Map();
+ const take=(item,max=1)=>{if(!item||selected.length>=size)return false;const key=canonical(item),ids=clubsOf(item);if(seen.has(key)||ids.some(id=>(counts.get(id)||0)>=max))return false;selected.push(item);seen.add(key);for(const id of ids)counts.set(id,(counts.get(id)||0)+1);return true;};
+ const currentEvent=item=>at-Date.parse(item.publishedAt)<=48*3600000;
+ const champion=pool.find(item=>currentEvent(item)&&getNewsImpact(item,{now:at}).postRoundKind==='champion');
+ take(champion);
+ const championClubs=new Set(champion?clubsOf(champion):[]);
+ const preparation=pool.find(item=>currentEvent(item)&&isContinentalPreparation(item,{now:at})&&(!champion||clubsOf(item).some(id=>championClubs.has(id))));
+ take(preparation,2);
+ // Only a supplied current vice-championship reference identifies the runner-up;
+ // ordinary stories cannot acquire that status merely by mentioning a final.
+ const runnerUp=pool.find(item=>currentEvent(item)&&/\bvice[- ]?(?:campeao|campea|campeonato)\b/.test(foldCity(item.title)+' '+foldCity(item.sourceBrief))&&!clubsOf(item).some(id=>championClubs.has(id)));
+ if(runnerUp){const ids=new Set(clubsOf(runnerUp));take(pool.find(item=>isDirectHomeRecent(item,{now:at})&&clubsOf(item).some(id=>ids.has(id)))||runnerUp);}
+ for(const item of pool)if(isDirectHomeRecent(item,{now:at}))take(item);
+ return selected;
 }
