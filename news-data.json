@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-07T00:40:35Z",
+  "updatedAt": "2026-12-07T01:46:23Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-07T00:40:35Z",
+      "lastSuccessAt": "2026-12-07T01:46:23Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-07T00:40:35Z",
+      "lastSuccessAt": "2026-12-07T01:46:23Z",
       "error": null
     }
   ],
@@ -1768,6 +1768,59 @@
   ],
   "items": [
     {
+      "id": "fe631d1bd02619ed9aa6",
+      "title": "Patriots vencem os Bills de novo e impõem segunda derrota do rival na NFL",
+      "url": "https://ge.globo.com/futebol-americano/nfl/noticia/2026/12/06/patriots-vencem-os-bills-de-novo-e-impoem-segunda-derrota-do-rival-na-nfl.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-07T01:10:31Z",
+      "topic": "esportes",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/xYJqBQjUNRtJQ4KRr6vJf-RjZpc=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/S/T/Jb6pSeThave62MyAZXVA/2026-12-06t212943z-1542249565-mt1usatoday30530742-rtrmadp-3-nfl-buffalo-bills-at-new-england-patriots.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Buffalo Bills 24 x 26 New England Patriots | Melhores momentos | Semana 13 | NFL 2026/27 O New England Patriots impôs uma derrota ao",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
+      "id": "55b4f421b1baa5123eaf",
+      "title": "Rio Branco-ES inicia período de preparação em resort nas montanhas capixabas",
+      "url": "https://ge.globo.com/es/futebol/times/rio-branco-es/noticia/2026/12/06/rio-branco-es-inicia-periodo-de-preparacao-em-resort-nas-montanhas-capixabas.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-07T00:55:08Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/pjCJPCWmY_bBJBRCsDi64EMVdis=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/3/4/rDa9AFSQe8EPdTal1OxA/img-1050.jpg.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-62546"
+      ],
+      "sourceBrief": "Rio Branco-ES inicia período de pré-temporada em resort O Rio Branco-ES iniciou neste domingo um período de concentração no China Park Eco Resort, em Domingos",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "2dcb49aba96875e99a82",
+      "title": "Mogi perde para o Nacional-URU na prorrogação e fica com vice da Liga Sul-Americana de Basquete",
+      "url": "https://ge.globo.com/basquete/noticia/2026/12/06/mogi-perde-para-o-nacional-uru-na-prorrogacao-e-fica-com-vice-da-liga-sul-americana-de-basquete.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-07T00:51:59Z",
+      "topic": "esportes",
+      "region": "america-do-sul",
+      "imageUrl": "https://s2-ge.glbimg.com/i9xDFcZJowGVL3MH-1F6TwSMToQ=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/e/H/XpFJyHSYSurBqvxnAOPA/whatsapp-image-2026-12-06-at-21.14.43.jpeg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "O Mogi Basquete ficou com o vice da Liga Sul-Americana de Basquete ao ser derrotado pelo Nacional, do Uruguai, na decisão por 108 a 105,",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
       "id": "de5f6d53af42f73f868e",
       "title": "Paraíso supera Polivalente na Copa Palmas Sub-20 e conquista título invicto",
       "url": "https://ge.globo.com/to/futebol/times/tocantins/noticia/2026/12/06/paraiso-supera-polivalente-na-copa-palmas-sub-20-e-conquista-titulo-invicto.ghtml",
@@ -1837,7 +1890,7 @@
     },
     {
       "id": "26e84761858c89045f63",
-      "title": "Campeão mundial faz quatro gols e dá ao River Plate última chance de vaga na Libertadores",
+      "title": "Campeão mundial faz quatro gols e dá ao River Plate última chance de vaga na Libertadores; veja gols",
       "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/06/campeao-mundial-faz-quatro-gols-e-da-ao-river-plate-ultima-chance-de-vaga-na-libertadores.ghtml",
       "sourceId": "ge",
       "sourceName": "ge",
@@ -1849,7 +1902,7 @@
       "clubIds": [
         "world-espn-16"
       ],
-      "sourceBrief": "O River Plate goleou por 6 a 1 o Independiente, no Monumental de Núñez, e conquistou vaga na final do Torneio Clausura do Campeonato Argentino.",
+      "sourceBrief": "River Plate 6 x 1 Independiente | Melhores Momentos | Semifinal | Campeonato Argentino O River Plate goleou por 6 a 1 o Independiente, no",
       "author": null,
       "displayTimeZone": "Europe/Lisbon",
       "displayTimeZoneLabel": "Lisboa"
@@ -2697,23 +2750,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "85a6901a255da371b609",
-      "title": "Paratleta do Acre conquista bronze no arremesso de peso no Mundial Gymnasiade Sub-18, no RJ",
-      "url": "https://ge.globo.com/ac/noticia/2026/12/06/paratleta-do-acre-conquista-bronze-no-arremesso-de-peso-no-mundial-gymnasiade-sub-18-no-rj.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-06T18:38:54Z",
-      "topic": "esportes",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/CVAPnveImj-85BScMmIXDIKekN4=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/s/S/hEeOBHTMu3qBMsF19dlw/whatsapp-image-2026-12-06-at-09.36.03.jpeg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "O paratleta acreano Thiago Silva de Aguiar, 16 anos, da Associação Paradesportiva Acreana (APA), conquistou medalha de bronze no Mundial Gymnasiade Sub-18, nesse sábado (5),",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
-    },
-    {
       "id": "687c7acb798814f4319a",
       "title": "Fifa revela mascote da Copa do Mundo Feminina de 2027; conheça a arara Zanara",
       "url": "https://ge.globo.com/futebol/copa-do-mundo-feminina/noticia/2026/12/06/fifa-revela-mascote-da-copa-do-mundo-feminina-de-2027-conheca-a-arara-azul-zanara.ghtml",
@@ -2948,7 +2984,9 @@
       "sourceBrief": "Em 1979, Paulinho faz um dos gols da classificação do Vasco à final do Brasileirão Morreu neste domingo (6), aos 68 anos, o ex-atacante Paulinho",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
+      "displayTimeZoneLabel": "Brasília",
+      "impactStartedAt": "2026-12-07T01:46:58.089Z",
+      "impactUntil": "2026-12-09T01:46:58.089Z"
     },
     {
       "id": "e2ce00a2e4795ce16ec8",
@@ -5444,6 +5482,8 @@
       ],
       "sourceBrief": "CEO do Atlético-MG diz que foco em 2027 será 100% no Brasileirão Morreu neste sábado o ex-atacante Walter José Pereira, o Vavá, aos 97 anos.",
       "author": null,
+      "impactStartedAt": "2026-12-07T01:46:58.089Z",
+      "impactUntil": "2026-12-09T01:46:58.089Z",
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
     },
@@ -13665,23 +13705,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "a2cff3f9d1bea0144aca",
-      "title": "Paratleta acreana viaja para disputa do Sul-Americano Escolar em Guayaquil, no Equador",
-      "url": "https://ge.globo.com/ac/atletismo/noticia/2026/11/30/paratleta-acreana-viaja-para-disputa-do-sul-americano-escolar-em-guayaquil-no-equador.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-11-30T21:00:01Z",
-      "topic": "esportes",
-      "region": "america-do-sul",
-      "imageUrl": "https://s2-ge.glbimg.com/5w7EnqDDEH1acd9bCS_5l1KLTAI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/N/K/cL2BqkQ9qnZHhBcBfwEg/whatsapp-image-2026-11-30-at-13.53.34.jpeg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Medalhista nos JEBs, atleta é recebida com festa em escola do interior do Acre A paratleta acreana Railany de Oliveira, 13 anos, está a caminho",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
-    },
-    {
       "id": "e6b99992a9ef81a8af2e",
       "title": "River-PI se apresenta e inicia pré-temporada com 16 atletas para o Campeonato Piauiense 2027",
       "url": "https://ge.globo.com/pi/futebol/times/river-pi/noticia/2026/11/30/river-pi-se-apresenta-e-inicia-pre-temporada-com-16-atletas-para-o-campeonato-piauiense-2027.ghtml",
@@ -14288,44 +14311,6 @@
       "author": null,
       "displayTimeZone": "Europe/Lisbon",
       "displayTimeZoneLabel": "Lisboa"
-    },
-    {
-      "id": "5429fe9c25cd4afe8153",
-      "title": "Itacoatiara anuncia zagueiro Rogério, campeão roraimense pelo São Raimundo-RR",
-      "url": "https://ge.globo.com/am/futebol/times/itacoatiara/noticia/2026/11/29/itacoatiara-anuncia-zagueiro-rogerio-campeao-roraimense-pelo-sao-raimundo-rr.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-11-30T01:10:10Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/toKXrF3YhIrhI5FEETPot5_rDXw=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/l/W/dZHRU7QWGShUY8ppzufQ/gemini-generated-image-mtkpxnmtkpxnmtkp.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "ge-5296"
-      ],
-      "sourceBrief": "Barezão 2027 terá VAR opcional e clássico O Itacoatiara anunciou neste domingo (29), por meio das redes sociais do clube, a contratação do zagueiro Rogério,",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "e9d5f448416b04465995",
-      "title": "Paysandu lembra Bruno Rangel e Sérgio Manoel nos 10 anos da tragédia da Chapecoense",
-      "url": "https://ge.globo.com/pa/futebol/times/paysandu/noticia/2026/11/29/paysandu-lembra-bruno-rangel-e-sergio-manoel-nos-10-anos-da-tragedia-da-chapecoense.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-11-30T00:45:39Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/_KxKAHmXF-sJThL6wWWHkrKpVTI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/V/q/ifuYA1RE6ak3lYgTBjeQ/1000725068.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20017"
-      ],
-      "sourceBrief": "Neste domingo, dia em que a tragédia aérea com a delegação da Chapecoense completa dez anos, o Paysandu prestou homenagem aos ex-jogadores Bruno Rangel e",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
     }
   ],
   "timePolicyVersion": 1
