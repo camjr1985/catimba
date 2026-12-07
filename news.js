@@ -392,7 +392,7 @@ export function mountNews(container,{clubContainer=null}={}){
     productionLink.textContent=route.production?'Voltar à leitura pública':'Ferramentas de produção';productionLink.href=newsHref({production:!route.production},{view});
     clearFilters.hidden=!Object.values(filters()).some(Boolean);
     featuredHeading.textContent=clubId?`Destaques · ${getNewsClub(clubId).name}`:'Em destaque';
-    featuredNote.textContent=manual?'Destaques escolhidos neste navegador para a produção.':home?'Campeão e próxima disputa em destaque. As demais manchetes priorizam os clubes da nossa lista e as últimas seis horas; a cobertura regional e dos clubes continua abaixo.':'Seleção por relevância editorial, com as datas originais das fontes.';
+    featuredNote.textContent=manual?'Destaques escolhidos neste navegador para a produção.':home?'Campeão e próxima disputa em destaque. As demais manchetes priorizam os clubes da nossa lista e as últimas seis horas; a cobertura regional e dos clubes continua abaixo. Fontes e datas originais são mantidas.':'Seleção por relevância editorial, com as datas originais das fontes.';
     featuredList.replaceChildren(...featuredItems.map((item,index)=>card(item,{highlight:true,lead:index===0})));featured.hidden=!featuredItems.length;
     regionalEdition.replaceChildren();regionalEdition.hidden=!home||!edition?.regions.some(group=>group.items.length);
     const regionalItems=[];
@@ -404,7 +404,7 @@ export function mountNews(container,{clubContainer=null}={}){
       placeNodesBefore(results,anchor);
     }
     const featuredIds=new Set([...featuredItems,...regionalItems].map(item=>item.id));
-    const remaining=items.filter(item=>!featuredIds.has(item.id)&&(!home||!edition.recentItems||edition.recentItems.includes(item))),remainingLimit=Math.max(home?4:0,limit-featuredItems.length),visibleRemaining=remaining.slice(0,remainingLimit);
+    const remaining=(home&&edition.recentItems?edition.recentItems:items).filter(item=>!featuredIds.has(item.id)),remainingLimit=Math.max(home?4:0,limit-featuredItems.length),visibleRemaining=remaining.slice(0,remainingLimit);
     list.replaceChildren(...visibleRemaining.map(item=>card(item)));
     const club=getNewsClub(clubId),shown=featuredItems.length+regionalItems.length+visibleRemaining.length;
     resultHeading.textContent=club?`Últimas do ${club.name}`:'Últimas notícias';

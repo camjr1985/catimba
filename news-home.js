@@ -186,7 +186,7 @@ export function selectHomeEdition(items,{now=Date.now(),limit=4,editorialUrls=ne
   if(selected.length)regions.push({id:spec.id,label:spec.label,items:selected});
  }
  regions.sort((a,b)=>regionSpecs.findIndex(spec=>spec.id===a.id)-regionSpecs.findIndex(spec=>spec.id===b.id));
- return{highlights,regions,...(direct?{recentItems:ranked.filter(item=>isDirectHomeRecent(item,{now}))}:{})};
+ return{highlights,regions,...(direct?{recentItems:ranked.filter(item=>isDirectHomeRecent(item,{now})).sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt))}:{})};
 }
 
 export const DIRECT_HOME_CLUB_IDS=Object.freeze(["palmeiras","gremio","flamengo","corinthians","sao-paulo","vasco","santos","fluminense","botafogo","bahia","vitoria","cbf-63238","cbf-20031","cbf-20010","cbf-20023","cbf-20039","remo","cbf-20017","cbf-20058","cbf-59879","chapecoense"]);
