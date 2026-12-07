@@ -23,7 +23,7 @@ const descendants=node=>[node,...node.children.filter(child=>child instanceof El
   const {STATE_REGIONS}=await import('./football-regions.js');
   const {fetchCompetitionCalendar}=await import('./competition-calendar.js');
   const states=COMPETITIONS.filter(config=>config.scope==='state'&&config.stateDivision==='Principal'),lowerStates=COMPETITIONS.filter(config=>config.scope==='state'&&config.stateDivision!=='Principal'),brazil=COMPETITIONS.filter(config=>config.region==='Brasil');
-  assert.equal(COMPETITIONS.length,55);assert.equal(brazil.length,42);assert.equal(states.length,27);assert.equal(new Set(states.map(state=>state.uf)).size,27);
+  assert.equal(COMPETITIONS.length,56);assert.equal(brazil.length,42);assert.equal(states.length,27);assert.equal(new Set(states.map(state=>state.uf)).size,27);
   assert.deepEqual(lowerStates.map(config=>config.id).sort(),['paulista-a2','paulista-a3','paulista-a4','paulista-segunda-divisao','carioca-a2','catarinense-segunda-divisao','goiano-segunda-divisao','mineiro-modulo-2','mineiro-segunda-divisao','paranaense-serie-b'].sort());
   assert.deepEqual(states.map(state=>state.uf).sort(),Object.keys(STATE_REGIONS).sort());
   assert.deepEqual(COMPETITIONS.slice(0,4).map(config=>config.league),['bra.1','bra.2','bra.3','bra.4']);

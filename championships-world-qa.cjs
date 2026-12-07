@@ -15,12 +15,12 @@ function supply(standing,calendars={}){
 }
 (async()=>{
   const {COMPETITIONS,COMPETITION_BY_ID,competitionSeasonLabel,seasonDateMatches}=await import('./competition-config.js');
-  assert.equal(COMPETITIONS.length,55);assert.equal(COMPETITIONS[0].id,'brasileirao');assert.equal(new Set(COMPETITIONS.map(value=>value.id)).size,55);
+  assert.equal(COMPETITIONS.length,56);assert.equal(COMPETITIONS[0].id,'brasileirao');assert.equal(new Set(COMPETITIONS.map(value=>value.id)).size,56);
   assert.equal(COMPETITION_BY_ID['conference-league'].league,'uefa.europa.conf');
   assert.equal(competitionSeasonLabel('premier-league',2026),'2026/27');assert.equal(competitionSeasonLabel('brasileirao',2026),'2026');
   assert.equal(seasonDateMatches('champions-league',2025,'2026-05-30T19:00Z'),true);assert.equal(seasonDateMatches('champions-league',2026,'2026-05-30T19:00Z'),false);
   assert.equal(seasonDateMatches('brasileirao',2026,'2027-01-02T19:00Z'),false);
-  console.log('OK 55 unique competitions, Brasileirão first and split-season boundaries');
+  console.log('OK 56 unique competitions, Brasileirão first and split-season boundaries');
 
   supply(table('English Premier League',2026));let api=await fresh(),data=await api.fetchChampionshipStandings({competition:'premier-league',season:2026});
   assert.equal(data.tables[0].rows.length,20);assert.equal(data.champion,null);assert.equal(data.completed,false);assert.equal(data.tables[0].rows[0].qualification,'Champions League');assert.equal(data.tables[0].rows[0].qualified,false);

@@ -1,13 +1,13 @@
 import {setNewsSnapshot,selectNews,subscribeNews,requestNewsBroadcast} from './news-store.js?v=20261130-noticias-tv';
 import {NEWS_CLUBS,WORLD_NEWS_CLUBS,WORLD_CLUB_CATALOG_META,getNewsClub,inferNewsClubIds} from './news-clubs.js?v=20261201-dominio-1';
 import {REGIONS as BRAZIL_REGIONS,STATE_NAMES} from './football-regions.js?v=20261130-regioes';
-import {COMPETITION_BY_ID} from './competition-config.js?v=20261130-todas-series';
+import {COMPETITION_BY_ID} from './competition-config.js?v=d1207';
 import {openNewsReader,getNewsDisplay,getNewsEditorial,loadNewsEditorial,subscribeNewsEditorial} from './news-reader.js?v=20261203-medicao-1';
 import {requestJSON,copyText,safeStorage} from './news-platform.js?v=20261130-cux';
 import {getNewsRoute,newsHref,navigateNews,subscribeNewsRoute,closeNewsRoute,rememberNewsScroll,isNewsRouteClosing} from './news-routing.js?v=20261201-navegacao-1';
 import {createClubLogo} from './club-logos.js?v=20261201-dominio-1';
-import {HOME_CLUBS,isGeneralNewsHome,isFootballNews,selectHomeEdition,selectImpactHighlights,rankNewsImpact} from './news-home.js?v=20261204-temas-1';
-import {validateImpactHold} from './news-impact.js?v=20261204-temas-1';
+import {HOME_CLUBS,isGeneralNewsHome,isFootballNews,selectHomeEdition,selectImpactHighlights,rankNewsImpact} from './news-home.js?v=d1207';
+import {validateImpactHold} from './news-impact.js?v=d1207';
 import {NEWS_TIME_ZONES as DISPLAY_TIME_ZONES,resolveNewsTimeZone,formatNewsPublication,newsImageAttribution} from './news-time.js?v=20261202-contexto-noticias-1';
 const NEWS_URL='https://raw.githubusercontent.com/camjr1985/catimba/codex/news-feed/news-data.json';
 const CACHE_KEY='catimba:news:v1',FEATURE_KEY='catimba:news-featured:v1',FEATURE_LIST_KEY='catimba:news-featured:v2',CLUB_KEY='catimba:news-club:v1';

@@ -1,6 +1,6 @@
-import {TV_COMPETITIONS,fetchTVSchedule,fetchTVMatch,filterTVGames,tvBrazilDate,validTVDate} from './live-tv-data.js?v=20261130-todas-series';
+import {TV_COMPETITIONS,fetchTVSchedule,fetchTVMatch,filterTVGames,tvBrazilDate,validTVDate} from './live-tv-data.js?v=d1207';
 import {REGIONS,resolveTeamUF} from './football-regions.js?v=20261130-regioes';
-import {fetchOfficialMatchDocument} from './official-match-documents.js?v=20261130-todas-series';
+import {fetchOfficialMatchDocument} from './official-match-documents.js?v=d1207';
 
 const score=value=>Number.isInteger(value)&&value>=0?String(value):'—';
 const numeric=value=>typeof value==='number'&&Number.isFinite(value)?new Intl.NumberFormat('pt-BR',{maximumFractionDigits:1}).format(value):'—';

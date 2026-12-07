@@ -1,8 +1,8 @@
 import { mountPitch } from './campinho.js';
-import { mountMatchPitches } from './match-pitches.js?v=20261202-identidade-campinhos-1';
+import { mountMatchPitches } from './match-pitches.js?v=d1207';
 import { finalLineups } from './lineups.js';
 import { mountTitlePicks } from './title-picks.js?v=20261201-navegacao-1';
-import { fetchMatchResults,canonicalTeamKey } from './match-results.js?v=20261130-todas-series';
+import { fetchMatchResults,canonicalTeamKey } from './match-results.js?v=d1207';
 import { automaticScore,scorePredictions } from './prediction-scoring.js?v=20261128-automatico';
 import { startAutoRefresh } from './auto-refresh.js?v=20261128-transmissao';
 import { projectZones } from './standings-zones.js?v=20261128-tabela';
@@ -11,28 +11,28 @@ import { enhanceScoreInput } from './score-input.js?v=20261128-digitacao';
 import { readSavedSources,recoverMissing,buildHistoryRows } from './history-data.js?v=20261130-seguro';
 import { createPredictionStorage } from './prediction-storage.js?v=20261130-seguro';
 import { mountSavedHistory } from './saved-history.js?v=20261130-seguro';
-import { fetchLiveMatch } from './live-match-data.js?v=20261202-jogos-hoje-1';
+import { fetchLiveMatch } from './live-match-data.js?v=d1207';
 import { mountLiveMatch } from './live-match.js?v=20261128-transmissao';
 import { mountBroadcastMode } from './broadcast.js?v=20261203-resenha-1';
 import { mountXGallery } from './x-gallery.js?v=20261201-tabelas-1';
 import { officialXPosts } from './x-posts.js?v=20261128-torcida';
-import { mountCentralNavigation } from './central-navigation.js?v=20261201-navegacao-1';
-import { fetchChampionshipStandings,renderChampionshipStandings } from './championship-standings.js?v=20261201-dominio-1';
-import { mountMatchExplorer } from './match-explorer.js?v=20261202-jogos-hoje-1';
-import { fetchCompetitionCalendar } from './competition-calendar.js?v=20261130-todas-series';
-import { COMPETITIONS,COMPETITION_BY_ID,competitionSeasonLabel } from './competition-config.js?v=20261130-todas-series';
+import { mountCentralNavigation } from './central-navigation.js?v=d1207';
+import { fetchChampionshipStandings,renderChampionshipStandings } from './championship-standings.js?v=d1207';
+import { mountMatchExplorer } from './match-explorer.js?v=d1207';
+import { fetchCompetitionCalendar } from './competition-calendar.js?v=d1207';
+import { COMPETITIONS,COMPETITION_BY_ID,competitionSeasonLabel,competitionParticipantDisplay } from './competition-config.js?v=d1207';
 import { brazilChampion,confirmedBrazilDestinations } from './brazil-honours.js?v=20261130-mundo';
 import { createClubNewsButton } from './club-news-link.js?v=20261201-dominio-1';
-import { mountLiveTV } from './live-tv.js?v=20261203-resenha-1';
-import { tvBrazilDate } from './live-tv-data.js?v=20261130-todas-series';
-import { mountTableMatchday } from './table-matchday.js?v=20261202-identidade-campinhos-1';
+import { mountLiveTV } from './live-tv.js?v=d1207';
+import { tvBrazilDate } from './live-tv-data.js?v=d1207';
+import { mountTableMatchday } from './table-matchday.js?v=d1207';
 import { getOfficialFootballLinks } from './official-football-sources.js?v=20261130-todas-series';
 import { mountChronicles } from './chronicles.js?v=20261130-todas-series';
 import { REGIONS as BRAZIL_REGIONS,STATE_NAMES,STATE_REGIONS,resolveTeamRegion,resolveTeamUF,resolveTeamCity,knownFootballCities,loadOfficialTeamRegions } from './football-regions.js?v=20261130-regioes';
 import { getNewsClub,findNewsClub } from './news-clubs.js?v=20261201-dominio-1';
 import {getNewsRoute,navigateArea} from './news-routing.js?v=20261201-navegacao-1';
 import {renderPredictionComparison} from './prediction-comparison.js?v=20261202-palpites-1';
-import {mountOfficialBorderos} from './borderos-panel.js?v=20261201-dominio-1';
+import {mountOfficialBorderos} from './borderos-panel.js?v=d1207';
 import {createStandingDetails,captureStandingDetails,restoreStandingDetails} from './standings-details.js?v=20261201-tabelas-1';
 
 const $ = id => document.getElementById(id);
@@ -764,6 +764,27 @@ function renderStandings(tables) {
   applyRegionalTableFilter();
   restoreStandingDetails($('standings'),previousDetails);
 }
+function renderIntercontinentalCalendar(calendar){
+  if(calendar?.competition!=='intercontinental'||String(calendar.season)!==$('standings-season').value)return;
+  const section=element('section',undefined,'intercontinental-calendar');section.id='intercontinental-calendar';
+  section.append(element('h3','Calendário da Intercontinental'));
+  const note=element('p',calendar.error||(calendar.stale?'Agenda guardada; não foi possível atualizar a fonte.':'Agenda e fases informadas pela ESPN. Os participantes ainda indefinidos estão identificados abaixo.'));
+  section.append(note);
+  if(calendar.fixtures?.length){
+    const scroll=element('div',undefined,'table-scroll');scroll.tabIndex=0;scroll.setAttribute('role','region');scroll.setAttribute('aria-label','Calendário da Intercontinental. Deslize para consultar os horários.');
+    const table=element('table'),caption=element('caption',`Copa Intercontinental da FIFA · ${calendar.season}`),head=element('thead'),headers=element('tr');
+    for(const text of ['Fase','Confronto','Brasília','Lisboa']){const th=element('th',text);th.scope='col';headers.append(th);}head.append(headers);table.append(caption,head);
+    const body=element('tbody'),format=zone=>new Intl.DateTimeFormat('pt-BR',{timeZone:zone,day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+    for(const game of calendar.fixtures){
+      const row=element('tr'),home=competitionParticipantDisplay(game,'home'),away=competitionParticipantDisplay(game,'away'),match=element('td'),link=element('a',`${home.label} × ${away.label}`);
+      link.href=`https://www.espn.com.br/futebol/partida/_/jogoId/${game.eventId}`;link.target='_blank';link.rel='noopener noreferrer';match.append(link);
+      row.append(element('td',game.roundLabel),match,element('td',format('America/Sao_Paulo').format(new Date(game.kickoff))),element('td',format('Europe/Lisbon').format(new Date(game.kickoff))));body.append(row);
+    }
+    table.append(body);scroll.append(table);section.append(scroll);
+  }else section.append(element('p','Nenhum confronto validado nesta consulta. Tente atualizar a agenda.'));
+  $('standings').append(section);
+}
+
 async function refreshStandings({reset=false}={}) {
   const request=++standingsRequest,competition=$('competition').value,season=$('standings-season').value;
   syncPredictionShortcuts();
@@ -777,10 +798,11 @@ async function refreshStandings({reset=false}={}) {
     $('standings-title').textContent=`Classificação · ${names[competition]} ${competitionSeasonLabel(competition,season)}`;
     $('standings-status').textContent=`Consultando ${names[competition]} ${season}…`;$('refresh-standings').disabled=true;
     try{
-      const data=await fetchChampionshipStandings({competition,season,force:true});
+      const [data,calendar]=await Promise.all([fetchChampionshipStandings({competition,season,force:true}),competition==='intercontinental'?fetchCompetitionCalendar({competition,season,force:true}):Promise.resolve(null)]);
       if(request!==standingsRequest)return;
       $('standings-title').textContent=`${data.kind==='knockout'?'Fases e confrontos':'Classificação'} · ${names[competition]} ${competitionSeasonLabel(competition,season)}`;
       renderChampionshipStandings($('standings'),data);
+      if(calendar)renderIntercontinentalCalendar(calendar);
       applyRegionalTableFilter();
       $('standings-status').textContent=data.stale?'Consulta indisponível; a cópia guardada está identificada abaixo.':data.kind==='unavailable'?'A fonte não forneceu uma tabela válida para esta seleção.':'Tabela e fase informadas pela fonte do campeonato.';
     }catch{if(request===standingsRequest)$('standings-status').textContent='Não foi possível consultar este campeonato agora. Tente atualizar.';}
@@ -932,7 +954,7 @@ export function activateSiteSection(section,{scroll=true,preserveStandings=false
 }
 document.addEventListener('click',event=>{if(event.target.closest?.('a[href="#saved-history-title"]')){$('prediction-history-details').open=true;activateSiteSection('picks',{preserveStandings:true,refresh:false,scroll:false});}});
 function syncTableMatchdayContext(){
-  tableMatchdayController?.setContext({active:siteSection==='tables'&&$('standings-view').value==='real'&&!document.hidden,competition:$('competition').value,season:$('standings-season').value,date:tvBrazilDate()});
+  tableMatchdayController?.setContext({active:siteSection==='tables'&&(['intercontinental','copa-brasil'].includes($('competition').value)||$('standings-view').value==='real')&&!document.hidden,competition:$('competition').value,season:$('standings-season').value,date:tvBrazilDate()});
 }
 function syncPredictionShortcuts(){
   const eligible=$('competition').value==='brasileirao'&&$('season').value==='2026';

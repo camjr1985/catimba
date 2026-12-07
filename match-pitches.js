@@ -111,6 +111,62 @@ function sourceStatus(team) {
   return complete && ['confirmed', 'probable'].includes(team.status) ? team.status : 'unavailable';
 }
 
+const MATCH_METRICS = [['ballPossession','Posse de bola','%'],['totalShots','Finalizações',''],['shotsOnTarget','Finalizações no alvo',''],['cornerKicks','Escanteios',''],['foulsCommitted','Faltas cometidas',''],['yellowCards','Cartões amarelos',''],['redCards','Cartões vermelhos',''],['offsides','Impedimentos',''],['saves','Defesas','']];
+const countValue = value => Number.isInteger(value) && value >= 0 && value <= 999 ? value : null;
+const replaceText = (node,value) => { if (node.textContent !== String(value)) node.textContent = String(value); };
+
+/** No requests or storage: this view shares the already validated match response. */
+export function mountMatchEvents(container, {fixture = {}} = {}) {
+  const root = create('section','match-pitches__match-live');
+  const title = create('h4','match-pitches__live-title','Placar e lances do jogo');
+  const status = create('p','match-pitches__live-status'); status.setAttribute('role','status');
+  const score = create('p','match-pitches__live-score');
+  const source = create('a','match-pitches__live-source','Conferir na ESPN'); source.target = '_blank'; source.rel = 'noopener noreferrer';
+  const updated = create('p','match-pitches__live-updated');
+  const statistics = create('details','match-pitches__live-details'); statistics.append(create('summary','','Estatísticas do jogo'));
+  const table = create('table','match-pitches__live-stats'); table.append(create('caption','','Números informados pela ESPN'));
+  const head = create('thead'), headRow = create('tr');
+  for (const name of [fixture.home || 'Mandante','Estatística',fixture.away || 'Visitante']) { const cell = create('th','',name); cell.setAttribute('scope','col'); headRow.append(cell); }
+  head.append(headRow); table.append(head);
+  const tbody = create('tbody'), metrics = new Map();
+  for (const [key,label,unit] of MATCH_METRICS) {
+    const row = create('tr'), home = create('td','','—'), caption = create('th','',label), away = create('td','','—'); caption.setAttribute('scope','row');
+    row.append(home,caption,away); tbody.append(row); metrics.set(key,{home,away,unit});
+  }
+  table.append(tbody); statistics.append(table,create('p','match-pitches__live-note','— significa que a fonte ainda não informou o dado.'));
+  const timeline = create('details','match-pitches__live-details'), timelineTitle = create('summary','','Lances informados'), events = create('ol','match-pitches__live-events');
+  const empty = create('p','match-pitches__live-note','A fonte ainda não informou gols, cartões ou substituições.');
+  timeline.append(timelineTitle,events,empty,create('p','match-pitches__live-note','Substituições sem indicação de entrada e saída são exibidas sem atribuir esses papéis. Gols anulados ou ainda em revisão não são contados como gol.'));
+  root.append(title,status,score,statistics,timeline,updated,source); container.replaceChildren(root); root.hidden = true;
+  let eventSignature = '', destroyed = false;
+  return {
+    update(data) {
+      if (destroyed) return false;
+      const valid = data && String(data.eventId) === String(fixture.eventId) && String(data.homeTeamId) === String(fixture.homeTeam?.id) && String(data.awayTeamId) === String(fixture.awayTeam?.id) && Date.parse(data.kickoff) === Date.parse(fixture.kickoff);
+      root.hidden = !valid; if (!valid) return false;
+      replaceText(status,`${data.statusText}${data.clock ? ` · ${data.clock}` : ''}${data.stale ? ' · Sem atualização: última consulta guardada.' : ''}`);
+      replaceText(score,`${data.home.name} ${countValue(data.home.score) ?? '—'} × ${countValue(data.away.score) ?? '—'} ${data.away.name}`);
+      const values = new Map((data.stats || []).map(stat => [stat.key,stat]));
+      for (const [key,nodes] of metrics) for (const side of ['home','away']) {
+        const value = values.get(key)?.[side], validValue = nodes.unit === '%' ? typeof value === 'number' && value >= 0 && value <= 100 : countValue(value) !== null;
+        replaceText(nodes[side],validValue ? `${new Intl.NumberFormat('pt-BR',{maximumFractionDigits:2}).format(value)}${nodes.unit}` : '—');
+      }
+      const rows = Array.isArray(data.events) ? data.events.slice(-300) : [];
+      const signature = JSON.stringify(rows);
+      if (signature !== eventSignature) {
+        eventSignature = signature;
+        events.replaceChildren(...rows.map(event => { const row = create('li','match-pitches__live-event'); row.append(create('strong','',event.minute || '—'),create('span','',`${event.team ? `${event.team} · ` : ''}${event.text}`)); return row; }));
+      }
+      empty.hidden = rows.length > 0;
+      replaceText(timelineTitle,`${data.eventsComplete ? 'Lances informados' : 'Últimos lances disponíveis'} (${rows.length})`);
+      replaceText(updated,data.fetchedAt ? `Consulta: ${new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',dateStyle:'short',timeStyle:'short'}).format(new Date(data.fetchedAt))} (Brasília). Os dados podem chegar com atraso.` : 'Aguardando a primeira consulta.');
+      if (data.sourceUrl) source.href = data.sourceUrl; source.hidden = !data.sourceUrl;
+      return true;
+    },
+    destroy() { destroyed = true; root.remove(); }
+  };
+}
+
 function customFormation(players) {
   if (players.some(player => Number.isFinite(player.x) && Number.isFinite(player.y))) return 'Personalizada (posições livres)';
   const counts = [0, 0, 0, 0];
@@ -123,6 +179,7 @@ export function mountMatchPitches(container, teams = [], options = {}) {
   const instance = ++matchPitchInstance;
   const wrapper = create('div', 'match-pitches');
   const layoutOnly = options.layoutOnly === true;
+  const liveEnabled = layoutOnly && /^\d{1,25}$/.test(String(options.eventId || ''));
   const people = !layoutOnly && Array.isArray(options.participants) ? options.participants.filter(person => person && typeof person.id === 'string') : [];
   const canEdit = people.length > 0 && typeof options.onSave === 'function';
   const canMove = layoutOnly || canEdit;
@@ -142,6 +199,40 @@ export function mountMatchPitches(container, teams = [], options = {}) {
   let closeExpandedView = async () => {};
   let selectedId = people.some(person => person.id === options.selectedParticipantId)
     ? options.selectedParticipantId : people[0]?.id;
+  let matchState = null;
+  const badgeEntries = [];
+  const liveLegend = create('p','match-pitches__live-legend','G = gols; CA = cartão amarelo; CV = cartão vermelho; FC = faltas cometidas. Os sinais são do jogador no XI inicial, que pode já ter saído. Toque no jogador para conferir os números.');
+  liveLegend.id = `match-pitches-live-legend-${instance}`; liveLegend.hidden = true;
+
+  function livePlayer(teamIndex,playerIndex) {
+    const team = teams[teamIndex], side = teamIndex === 0 ? 'home' : 'away';
+    if (!layoutOnly || sourceStatus(team) !== 'confirmed' || !matchState || matchState.stale || String(team.espnId) !== String(matchState[`${side}TeamId`])) return null;
+    const id = String(team.players?.[playerIndex]?.id || '');
+    return /^\d{1,25}$/.test(id) ? matchState.players?.[side]?.find(player => player.id === id) || null : null;
+  }
+  function playerLiveText(teamIndex,playerIndex) {
+    const player = livePlayer(teamIndex,playerIndex); if (!player) return '';
+    const numbers = [['totalGoals','Gols'],['goalAssists','Assistências'],['foulsCommitted','Faltas cometidas'],['yellowCards','Cartões amarelos'],['redCards','Cartões vermelhos']].flatMap(([key,label]) => {
+      const stat = player.stats?.find(row => row.key === key), value = countValue(stat?.value); return value === null ? [] : [`${label}: ${value}`];
+    });
+    const state = player.onField === true ? (matchState.state === 'post' ? 'Terminou em campo segundo a fonte' : 'Em campo segundo a fonte') : player.onField === false ? 'Fora do campo segundo a fonte' : 'Situação em campo não informada';
+    return `${state}. ${numbers.join(' · ')}.`;
+  }
+  function updatePlayerBadges() {
+    let visible = false;
+    for (const entry of badgeEntries) {
+      const player = livePlayer(entry.teamIndex,entry.playerIndex), badges = [];
+      for (const [key,label,short,cls] of [['totalGoals','Gols','G','goal'],['yellowCards','Cartões amarelos','CA','yellow'],['redCards','Cartões vermelhos','CV','red']]) {
+        const stat = player?.stats?.find(row => row.key === key), value = countValue(stat?.value);
+        if (value !== null && value > 0) { const badge = create('span',`match-pitches__live-badge match-pitches__live-badge--${cls}`,`${short} ${value}`); badge.title = `${label}: ${value}`; badges.push(badge); }
+      }
+      entry.node.replaceChildren(...badges); entry.node.hidden = !badges.length;
+      const text = playerLiveText(entry.teamIndex,entry.playerIndex);
+      entry.button.setAttribute('aria-label',`${entry.label}${text ? ` ${text}` : ''}`);
+      if (player) visible = true;
+    }
+    liveLegend.hidden = !visible;
+  }
 
   function isInteracting() { return !destroyed && (busy || activeDrags > 0 || expandedView); }
   function reportInteraction() {
@@ -184,7 +275,7 @@ export function mountMatchPitches(container, teams = [], options = {}) {
     : 'Toque em um botão para ver o jogador e a posição.'));
   const board = create('div', 'match-pitches__board');
   const panels = create('div', 'match-pitches__panels');
-  wrapper.append(toolbar, board, panels);
+  wrapper.append(toolbar, ...(liveEnabled ? [liveLegend] : []), board, panels);
   listen(wrapper, 'click', event => {
     if (event.detail !== 0 && performance.now() < suppressPlayerClickUntil
       && event.target.closest('.match-pitches__button')) {
@@ -468,13 +559,16 @@ export function mountMatchPitches(container, teams = [], options = {}) {
         const place = defaultPosition(teamIndex, player.index, lineup);
         placePlayer(item, place.x, place.y);
         const button = create('button', 'match-pitches__button'); button.type = 'button';
-        button.setAttribute('aria-label', `${player.name}, ${player.position}. ${layoutOnly ? 'Ver jogador; setas movem apenas o botão' : canEdit ? 'Editar jogador' : 'Ver jogador'} de ${teamName}.`);
+        const playerLabel = `${player.name}, ${player.position}. ${layoutOnly ? 'Ver jogador; setas movem apenas o botão' : canEdit ? 'Editar jogador' : 'Ver jogador'} de ${teamName}.`;
+        button.setAttribute('aria-label', playerLabel);
         if (layoutOnly) button.setAttribute('aria-keyshortcuts', 'ArrowLeft ArrowRight ArrowUp ArrowDown');
         button.setAttribute('aria-controls', canEdit ? editor.id : feedback.id);
         const disk = create('span', `match-pitches__disk${rowIndex === 0 ? ' match-pitches__disk--goalkeeper' : ''}`); disk.setAttribute('aria-hidden', 'true');
-        button.append(disk, create('span', 'match-pitches__player-name', player.name), create('span', 'match-pitches__position', player.position));
+        const liveBadges = create('span','match-pitches__live-badges'); liveBadges.setAttribute('aria-hidden','true'); liveBadges.hidden = true;
+        if (liveEnabled) { badgeEntries.push({node:liveBadges,button,label:playerLabel,teamIndex,playerIndex:player.index}); button.setAttribute('aria-describedby',liveLegend.id); }
+        button.append(disk, ...(liveEnabled ? [liveBadges] : []), create('span', 'match-pitches__player-name', player.name), create('span', 'match-pitches__position', player.position));
         listen(button, 'click', async () => {
-          feedback.textContent = `${teamName} — ${player.name}: ${player.position}.`;
+          feedback.textContent = `${teamName} — ${player.name}: ${player.position}. ${playerLiveText(teamIndex,player.index)}`.trim();
           if (canEdit) {
             await closeExpandedView();
             openEditor(player.index);
@@ -762,9 +856,11 @@ export function mountMatchPitches(container, teams = [], options = {}) {
   function renderSections(update) {
     if (destroyed) return;
     clearRenderedEvents();
+    badgeEntries.length = 0;
     const rendered = teams.map((team, index) => renderTeam(team, index, update));
     panels.replaceChildren(...rendered.map(item => item.section));
     renderBoard(rendered);
+    updatePlayerBadges();
   }
 
   listen(participantSelect, 'change', () => {
@@ -775,6 +871,12 @@ export function mountMatchPitches(container, teams = [], options = {}) {
     renderSections();
   }, undefined, true);
   wrapper.isInteracting = isInteracting;
+  wrapper.updateMatchState = value => {
+    if (destroyed) return false;
+    const valid = liveEnabled && value && String(value.eventId) === String(options.eventId) && teams.length === 2
+      && String(value.homeTeamId) === String(teams[0].espnId) && String(value.awayTeamId) === String(teams[1].espnId);
+    matchState = valid ? value : null; updatePlayerBadges(); return Boolean(valid);
+  };
   wrapper.destroy = () => {
     if (destroyed) return;
     destroyed = true;
@@ -786,5 +888,6 @@ export function mountMatchPitches(container, teams = [], options = {}) {
   };
   container.replaceChildren(wrapper);
   renderSections();
+  wrapper.updateMatchState(options.matchState);
   return wrapper;
 }

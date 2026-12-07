@@ -43,9 +43,33 @@ export function joinProbableMatch(dataset, fixture, date = brazilDate(fixture?.k
     : teamKey(match.home) === teamKey(fixture.home) && teamKey(match.away) === teamKey(fixture.away)));
   return matches.length === 1 ? matches[0] : null;
 }
-function confirmedSide(summary, fixture, side) {
+function matchesSummary(summary, fixture) {
   const identity = summary?.sourceIdentity;
-  if (!identity || summary.stale !== false || identity.homeAwayValid !== true || String(identity.eventId) !== String(fixture.eventId) || String(identity.season) !== String(fixture.season) || Date.parse(identity.kickoff) !== Date.parse(fixture.kickoff) || String(identity.homeTeamId) !== String(fixture.homeTeam?.id) || String(identity.awayTeamId) !== String(fixture.awayTeam?.id) || !/^\d+$/.test(String(identity.homeTeamId)) || !/^\d+$/.test(String(identity.awayTeamId))) return null;
+  return Boolean(identity && identity.homeAwayValid === true && String(identity.eventId) === String(fixture.eventId) && String(identity.season) === String(fixture.season) && Date.parse(identity.kickoff) === Date.parse(fixture.kickoff) && String(identity.homeTeamId) === String(fixture.homeTeam?.id) && String(identity.awayTeamId) === String(fixture.awayTeam?.id) && /^\d+$/.test(String(identity.homeTeamId)) && /^\d+$/.test(String(identity.awayTeamId)) && (!summary.fixtureId || summary.fixtureId === fixture.id));
+}
+/** Read-only match information, independent of whether an XI has been published. */
+export function selectMatchState(fixture, summary) {
+  if (!matchesSummary(summary,fixture) || !['pre','in','post'].includes(summary.state)) return null;
+  const active = ['in','post'].includes(summary.state);
+  const value = input => typeof input === 'number' && Number.isFinite(input) && input >= 0 && input <= 999 ? input : null;
+  const stats = (Array.isArray(summary.stats) ? summary.stats : []).filter(stat => stat && clean(stat.key,80)).slice(0,20).map(stat => ({key:stat.key,home:active?value(stat.home):null,away:active?value(stat.away):null,unit:stat.unit === '%' ? '%' : ''}));
+  const players = Object.fromEntries(['home','away'].map(side => {
+    const roster = summary.lineups?.[side];
+    const rows = roster?.name === fixture[side] && Array.isArray(roster.players) ? roster.players : [];
+    const ids = new Set();
+    const valid = rows.length <= 60 && rows.every(player => { const id = String(player?.id || ''); if (!/^\d{1,25}$/.test(id) || ids.has(id) || !clean(player.name,100)) return false; ids.add(id); return true; });
+    return [side,valid ? rows.map(player => ({id:String(player.id),name:player.name,starter:player.starter === true,onField:[true,false].includes(player.onField)?player.onField:null,stats:active && Array.isArray(player.stats) ? player.stats.filter(stat => stat && clean(stat.key,80)).map(stat => ({key:stat.key,value:value(stat.value)})) : []})) : []];
+  }));
+  const structured = Array.isArray(summary.matchEvents);
+  const events = active ? (structured ? summary.matchEvents : [...(summary.events || [])].reverse()).filter(event => event && clean(event.id,100) && clean(event.text,500)).slice(-300).map(event => ({id:event.id,minute:clean(event.minute,24) || '—',text:event.text,team:clean(event.team,180) || null,type:clean(event.type,80) || null})) : [];
+  return {eventId:String(fixture.eventId),fixtureId:fixture.id,homeTeamId:String(fixture.homeTeam.id),awayTeamId:String(fixture.awayTeam.id),kickoff:fixture.kickoff,
+    state:summary.state,statusText:clean(summary.statusText,180) || 'Aguardando a fonte',clock:clean(summary.clock,24) || '',
+    home:{name:fixture.home,score:active?value(summary.home?.score):null},away:{name:fixture.away,score:active?value(summary.away?.score):null},
+    stats,players,events,eventsComplete:structured && summary.eventsComplete === true,stale:summary.stale === true,
+    fetchedAt:typeof summary.fetchedAt === 'string' && Number.isFinite(Date.parse(summary.fetchedAt)) ? summary.fetchedAt : null,sourceUrl:safeSource(summary.sourceUrl)};
+}
+function confirmedSide(summary, fixture, side) {
+  if (!matchesSummary(summary,fixture) || summary.stale !== false) return null;
   const lineup = summary.lineups?.[side], starters = lineup?.players?.filter(player => player.starter === true);
   if (!Array.isArray(starters) || starters.length !== 11 || new Set(starters.map(player => String(player.id))).size !== 11 || new Set(starters.map(player => nameKey(player.name))).size !== 11 || !starters.every(player => /^\d{1,25}$/.test(String(player.id)) && clean(player.name,100))) return null;
   const row = code => /^(G|GK)$/.test(code) ? 0 : /^(D|CD|LD|RD|LB|RB)/.test(code) ? 1 : /^(F|CF|LF|RF)/.test(code) ? 3 : 2;

@@ -1,4 +1,4 @@
-import {COMPETITIONS,COMPETITION_BY_ID} from './competition-config.js?v=20261130-todas-series';
+import {COMPETITIONS,COMPETITION_BY_ID} from './competition-config.js?v=d1207';
 
 let centralNavigationSequence=0;
 const primaryCompetitions=['brasileirao','libertadores','copa-brasil','brasileirao-b','sul-americana','copa-do-mundo'];

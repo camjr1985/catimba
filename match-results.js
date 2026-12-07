@@ -1,4 +1,4 @@
-import { COMPETITION_BY_ID,seasonDateMatches } from './competition-config.js?v=20261130-todas-series';
+import { COMPETITION_BY_ID,seasonDateMatches } from './competition-config.js?v=d1207';
 // Read-only scoreboard data. Predictions and manually entered results belong to the app.
 const CACHE_VERSION = 1;
 const CACHE_TTL = 3 * 60 * 1000;

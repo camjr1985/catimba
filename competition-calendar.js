@@ -1,4 +1,4 @@
-import { COMPETITION_BY_ID,seasonDateMatches } from './competition-config.js?v=20261130-todas-series';
+import { COMPETITION_BY_ID,seasonDateMatches } from './competition-config.js?v=d1207';
 const TTL=180_000,MAX_EVENTS=1000;
 const cache=new Map(),inFlight=new Map();
 const LABELS={
@@ -34,8 +34,9 @@ function brazilDay(value){
   return `${part('year')}-${part('month')}-${part('day')}`;
 }
 
-function phase(event,kickoff){
+function phase(event,kickoff,config){
   const slug=text(event.season?.slug).toLowerCase();
+  if(config.competition==='intercontinental'&&slug==='playoff')return {round:'phase:playoff',roundLabel:'Copa Challenger'};
   if(LABELS[slug])return {round:['final','finals'].includes(slug)?'final':`phase:${slug}`,roundLabel:LABELS[slug]};
   const week=event.week?.number;
   if(Number.isInteger(week)&&week>0&&week<=100)return {round:String(week),roundLabel:`${week}ª rodada`};
@@ -59,7 +60,7 @@ function fixtureFrom(event,config){
   if(!home||!away||home.toLocaleLowerCase('pt-BR')===away.toLocaleLowerCase('pt-BR')
     ||!/^\d+$/.test(homeId)||!/^\d+$/.test(awayId)||homeId===awayId)return null;
   return {id:`${config.competition}:${config.season}:espn:${id}`,eventId:id,
-    competition:config.competition,season:config.season,...phase(event,kickoff),
+    competition:config.competition,season:config.season,...phase(event,kickoff,config),
     home,away,kickoff,stadium:text(contest.venue?.fullName||event.venue?.displayName)||'Estádio não informado pela fonte',
     sourceUrl:sourceLink([...(Array.isArray(event.links)?event.links:[]),...(Array.isArray(contest.links)?contest.links:[])],`https://www.espn.com.br/futebol/partida/_/jogoId/${id}`)};
 }

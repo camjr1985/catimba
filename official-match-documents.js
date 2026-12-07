@@ -1,6 +1,6 @@
-import {canonicalTeamKey} from './match-results.js?v=20261130-brasil';
+import {canonicalTeamKey} from './match-results.js?v=d1207';
 import {resolveTeamUF} from './football-regions.js?v=20261130-regioes';
-import {fetchPublicMatchReports,findPublicMatchReport} from './public-match-reports.js?v=20261130-borderos';
+import {fetchPublicMatchReports,findPublicMatchReport} from './public-match-reports.js?v=d1207';
 
 const REMOTE='https://raw.githubusercontent.com/camjr1985/catimba/codex/football-feed/official-borderos-data.json';
 const CACHE_KEY='catimba:official-match-documents:v1',TTL=60_000;

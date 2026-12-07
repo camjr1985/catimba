@@ -1,4 +1,4 @@
-import { fetchLiveMatch } from './live-match-data.js?v=20261202-jogos-hoje-1';
+import { fetchLiveMatch } from './live-match-data.js?v=d1207';
 
 const clean=value=>typeof value==='string'?value.trim().slice(0,120):'';
 const score=value=>Number.isInteger(value)&&value>=0?String(value):'—';
