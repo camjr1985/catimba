@@ -1,0 +1,580 @@
+{
+  "_provenance": {
+    "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.intercontinental_cup/scoreboard?dates=2026&limit=1000",
+    "capturedOn": "2026-12-07",
+    "purpose": "Actual ESPN public sports fixture; only product-consumed fields retained. No account data."
+  },
+  "leagues": [
+    {
+      "id": "22902",
+      "slug": "fifa.intercontinental_cup",
+      "name": "FIFA Intercontinental Cup",
+      "season": {
+        "year": 2026,
+        "startDate": "2026-09-01T04:00Z",
+        "endDate": "2027-06-01T03:59Z",
+        "displayName": "2026 FIFA Intercontinental Cup",
+        "type": {
+          "id": "2",
+          "type": 14498,
+          "name": "Second Round",
+          "abbreviation": "Second Round"
+        }
+      },
+      "calendar": [
+        {
+          "label": "FIFA Intercontinental Cup",
+          "startDate": "2026-09-01T04:00Z",
+          "endDate": "2027-06-01T03:59Z",
+          "entries": [
+            {
+              "label": "First Round",
+              "detail": "Aug 26",
+              "value": "1",
+              "startDate": "2026-08-14T07:00Z",
+              "endDate": "2026-08-31T06:59Z"
+            },
+            {
+              "label": "Second Round",
+              "detail": "Sep 19-Dec 9",
+              "value": "2",
+              "startDate": "2026-08-31T07:00Z",
+              "endDate": "2026-12-12T07:59Z"
+            },
+            {
+              "label": "Playoff",
+              "detail": "Dec 12",
+              "value": "3",
+              "startDate": "2026-12-12T08:00Z",
+              "endDate": "2026-12-15T07:59Z"
+            },
+            {
+              "label": "Final",
+              "detail": "Dec 16",
+              "value": "4",
+              "startDate": "2026-12-15T08:00Z",
+              "endDate": "2027-01-01T07:59Z"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "401909659",
+      "date": "2026-08-26T18:00Z",
+      "name": "Auckland FC at Al Ahli",
+      "season": {
+        "year": 2026,
+        "type": 14499,
+        "slug": "first-round"
+      },
+      "status": {
+        "clock": 5400,
+        "displayClock": "90'+6'",
+        "period": 2,
+        "type": {
+          "id": "28",
+          "name": "STATUS_FULL_TIME",
+          "state": "post",
+          "completed": true,
+          "description": "Full Time",
+          "detail": "FT",
+          "shortDetail": "FT"
+        }
+      },
+      "links": [
+        {
+          "language": "en-US",
+          "rel": [
+            "summary",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/soccer/match/_/gameId/401909659/auckland-fc-al-ahli",
+          "text": "Summary",
+          "shortText": "Summary",
+          "isExternal": false,
+          "isPremium": false,
+          "isHidden": false
+        },
+        {
+          "language": "en-US",
+          "rel": [
+            "team-stats",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/soccer/team-stats/_/gameId/401909659/league/fifa.intercontinental_cup",
+          "text": "Team Stats",
+          "shortText": "Team Stats",
+          "isExternal": false,
+          "isPremium": false,
+          "isHidden": false
+        },
+        {
+          "language": "en-US",
+          "rel": [
+            "player-stats",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/soccer/player-stats/_/gameId/401909659/league/fifa.intercontinental_cup",
+          "text": "Player Stats",
+          "shortText": "Player Stats",
+          "isExternal": false,
+          "isPremium": false,
+          "isHidden": false
+        }
+      ],
+      "competitions": [
+        {
+          "id": "401909659",
+          "date": "2026-08-26T18:00Z",
+          "status": {
+            "clock": 5400,
+            "displayClock": "90'+6'",
+            "period": 2,
+            "type": {
+              "id": "28",
+              "name": "STATUS_FULL_TIME",
+              "state": "post",
+              "completed": true,
+              "description": "Full Time",
+              "detail": "FT",
+              "shortDetail": "FT"
+            }
+          },
+          "venue": {
+            "id": "10659",
+            "fullName": "King Abdullah Sports City",
+            "address": {
+              "city": "Jeddah",
+              "country": "Saudi Arabia"
+            }
+          },
+          "notes": [],
+          "competitors": [
+            {
+              "homeAway": "home",
+              "score": "1",
+              "winner": true,
+              "team": {
+                "id": "8346",
+                "displayName": "Al Ahli",
+                "name": "Al Ahli",
+                "abbreviation": "AHL"
+              }
+            },
+            {
+              "homeAway": "away",
+              "score": "0",
+              "winner": false,
+              "team": {
+                "id": "22344",
+                "displayName": "Auckland FC",
+                "name": "Auckland FC",
+                "abbreviation": "AUC"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "401913270",
+      "date": "2026-09-19T13:00Z",
+      "name": "Al Ahli at Mamelodi Sundowns",
+      "season": {
+        "year": 2026,
+        "type": 14498,
+        "slug": "second-round"
+      },
+      "status": {
+        "clock": 5400,
+        "displayClock": "90'+5'",
+        "period": 2,
+        "type": {
+          "id": "28",
+          "name": "STATUS_FULL_TIME",
+          "state": "post",
+          "completed": true,
+          "description": "Full Time",
+          "detail": "FT",
+          "shortDetail": "FT"
+        }
+      },
+      "links": [
+        {
+          "language": "en-US",
+          "rel": [
+            "summary",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/soccer/match/_/gameId/401913270/al-ahli-mamelodi-sundowns",
+          "text": "Summary",
+          "shortText": "Summary",
+          "isExternal": false,
+          "isPremium": false,
+          "isHidden": false
+        },
+        {
+          "language": "en-US",
+          "rel": [
+            "team-stats",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/soccer/team-stats/_/gameId/401913270/league/fifa.intercontinental_cup",
+          "text": "Team Stats",
+          "shortText": "Team Stats",
+          "isExternal": false,
+          "isPremium": false,
+          "isHidden": false
+        },
+        {
+          "language": "en-US",
+          "rel": [
+            "player-stats",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/soccer/player-stats/_/gameId/401913270/league/fifa.intercontinental_cup",
+          "text": "Player Stats",
+          "shortText": "Player Stats",
+          "isExternal": false,
+          "isPremium": false,
+          "isHidden": false
+        }
+      ],
+      "competitions": [
+        {
+          "id": "401913270",
+          "date": "2026-09-19T13:00Z",
+          "status": {
+            "clock": 5400,
+            "displayClock": "90'+5'",
+            "period": 2,
+            "type": {
+              "id": "28",
+              "name": "STATUS_FULL_TIME",
+              "state": "post",
+              "completed": true,
+              "description": "Full Time",
+              "detail": "FT",
+              "shortDetail": "FT"
+            }
+          },
+          "venue": {
+            "id": "10740",
+            "fullName": "Loftus Versfeld Stadium",
+            "address": {
+              "city": "Pretoria",
+              "country": "South Africa"
+            }
+          },
+          "notes": [],
+          "competitors": [
+            {
+              "homeAway": "home",
+              "score": "2",
+              "winner": true,
+              "team": {
+                "id": "7084",
+                "displayName": "Mamelodi Sundowns",
+                "name": "Mamelodi Sundowns",
+                "abbreviation": "MSU"
+              }
+            },
+            {
+              "homeAway": "away",
+              "score": "1",
+              "winner": false,
+              "team": {
+                "id": "8346",
+                "displayName": "Al Ahli",
+                "name": "Al Ahli",
+                "abbreviation": "AHL"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "401931552",
+      "date": "2026-12-09T17:00Z",
+      "name": "Toluca at Palmeiras",
+      "season": {
+        "year": 2026,
+        "type": 14498,
+        "slug": "second-round"
+      },
+      "status": {
+        "clock": 0,
+        "displayClock": "0'",
+        "type": {
+          "id": "1",
+          "name": "STATUS_SCHEDULED",
+          "state": "pre",
+          "completed": false,
+          "description": "Scheduled",
+          "detail": "Wed, December 9th at 12:00 PM EST",
+          "shortDetail": "Scheduled"
+        }
+      },
+      "links": [
+        {
+          "language": "en-US",
+          "rel": [
+            "summary",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/soccer/match/_/gameId/401931552/toluca-palmeiras",
+          "text": "Summary",
+          "shortText": "Summary",
+          "isExternal": false,
+          "isPremium": false,
+          "isHidden": false
+        }
+      ],
+      "competitions": [
+        {
+          "id": "401931552",
+          "date": "2026-12-09T17:00Z",
+          "status": {
+            "clock": 0,
+            "displayClock": "0'",
+            "type": {
+              "id": "1",
+              "name": "STATUS_SCHEDULED",
+              "state": "pre",
+              "completed": false,
+              "description": "Scheduled",
+              "detail": "Wed, December 9th at 12:00 PM EST",
+              "shortDetail": "Scheduled"
+            }
+          },
+          "venue": {
+            "id": "4359",
+            "fullName": "Jassim Bin Hamad Stadium",
+            "address": {
+              "city": "Doha",
+              "country": "Qatar"
+            }
+          },
+          "notes": [],
+          "competitors": [
+            {
+              "homeAway": "home",
+              "score": "0",
+              "winner": false,
+              "team": {
+                "id": "2029",
+                "displayName": "Palmeiras",
+                "name": "Palmeiras",
+                "abbreviation": "PAL"
+              }
+            },
+            {
+              "homeAway": "away",
+              "score": "0",
+              "winner": false,
+              "team": {
+                "id": "223",
+                "displayName": "Toluca",
+                "name": "Toluca",
+                "abbreviation": "TOL"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "401931575",
+      "date": "2026-12-12T17:00Z",
+      "name": "Mamelodi Sundowns at TBD Home",
+      "season": {
+        "year": 2026,
+        "type": 14497,
+        "slug": "playoff"
+      },
+      "status": {
+        "clock": 0,
+        "displayClock": "0'",
+        "type": {
+          "id": "1",
+          "name": "STATUS_SCHEDULED",
+          "state": "pre",
+          "completed": false,
+          "description": "Scheduled",
+          "detail": "Sat, December 12th at 12:00 PM EST",
+          "shortDetail": "Scheduled"
+        }
+      },
+      "links": [
+        {
+          "language": "en-US",
+          "rel": [
+            "summary",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/soccer/match/_/gameId/401931575/mamelodi-sundowns-tbd-home",
+          "text": "Summary",
+          "shortText": "Summary",
+          "isExternal": false,
+          "isPremium": false,
+          "isHidden": false
+        }
+      ],
+      "competitions": [
+        {
+          "id": "401931575",
+          "date": "2026-12-12T17:00Z",
+          "status": {
+            "clock": 0,
+            "displayClock": "0'",
+            "type": {
+              "id": "1",
+              "name": "STATUS_SCHEDULED",
+              "state": "pre",
+              "completed": false,
+              "description": "Scheduled",
+              "detail": "Sat, December 12th at 12:00 PM EST",
+              "shortDetail": "Scheduled"
+            }
+          },
+          "venue": {
+            "id": "4359",
+            "fullName": "Jassim Bin Hamad Stadium",
+            "address": {
+              "city": "Doha",
+              "country": "Qatar"
+            }
+          },
+          "notes": [],
+          "competitors": [
+            {
+              "homeAway": "home",
+              "score": "0",
+              "winner": false,
+              "team": {
+                "id": "131556",
+                "displayName": "TBD Home",
+                "name": "TBD Home",
+                "abbreviation": "TBD Home"
+              }
+            },
+            {
+              "homeAway": "away",
+              "score": "0",
+              "winner": false,
+              "team": {
+                "id": "7084",
+                "displayName": "Mamelodi Sundowns",
+                "name": "Mamelodi Sundowns",
+                "abbreviation": "MSU"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "401931554",
+      "date": "2026-12-16T16:00Z",
+      "name": "TBD Away at Paris Saint-Germain",
+      "season": {
+        "year": 2026,
+        "type": 14496,
+        "slug": "final"
+      },
+      "status": {
+        "clock": 0,
+        "displayClock": "0'",
+        "type": {
+          "id": "1",
+          "name": "STATUS_SCHEDULED",
+          "state": "pre",
+          "completed": false,
+          "description": "Scheduled",
+          "detail": "Wed, December 16th at 11:00 AM EST",
+          "shortDetail": "Scheduled"
+        }
+      },
+      "links": [
+        {
+          "language": "en-US",
+          "rel": [
+            "summary",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/soccer/match/_/gameId/401931554/tbd-away-paris-saint-germain",
+          "text": "Summary",
+          "shortText": "Summary",
+          "isExternal": false,
+          "isPremium": false,
+          "isHidden": false
+        }
+      ],
+      "competitions": [
+        {
+          "id": "401931554",
+          "date": "2026-12-16T16:00Z",
+          "status": {
+            "clock": 0,
+            "displayClock": "0'",
+            "type": {
+              "id": "1",
+              "name": "STATUS_SCHEDULED",
+              "state": "pre",
+              "completed": false,
+              "description": "Scheduled",
+              "detail": "Wed, December 16th at 11:00 AM EST",
+              "shortDetail": "Scheduled"
+            }
+          },
+          "venue": {
+            "id": "2574",
+            "fullName": "Ahmad bin Ali Stadium",
+            "address": {
+              "city": "Doha",
+              "country": "Qatar"
+            }
+          },
+          "notes": [],
+          "competitors": [
+            {
+              "homeAway": "home",
+              "score": "0",
+              "winner": false,
+              "team": {
+                "id": "160",
+                "displayName": "Paris Saint-Germain",
+                "name": "Paris Saint-Germain",
+                "abbreviation": "PSG"
+              }
+            },
+            {
+              "homeAway": "away",
+              "score": "0",
+              "winner": false,
+              "team": {
+                "id": "131554",
+                "displayName": "TBD Away",
+                "name": "TBD Away",
+                "abbreviation": "TBD Away"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
