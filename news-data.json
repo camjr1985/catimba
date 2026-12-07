@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-07T04:13:10Z",
+  "updatedAt": "2026-12-07T04:40:34Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-07T04:13:10Z",
+      "lastSuccessAt": "2026-12-07T04:40:34Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-07T04:13:10Z",
+      "lastSuccessAt": "2026-12-07T04:40:34Z",
       "error": null
     }
   ],
@@ -1767,6 +1767,23 @@
     }
   ],
   "items": [
+    {
+      "id": "666a93a23a7a47c03d38",
+      "title": "Candidato crava Sergio Ramos no Peñarol se vencer eleição; entenda negociação",
+      "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/07/aos-40-anos-sergio-ramos-entra-na-mira-de-gigante-sul-americano-diz-jornal.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-07T04:19:52Z",
+      "topic": "futebol",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/mCq6KwVzNC7Vd-plzZ0sONt2Il0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2025/l/E/LQFuuvQeCPwXi10Yzpaw/gettyimages-2222166077.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "O VELINHO SÉRGIO RAMOS? 😳💪 Aos 40 anos, Sergio Ramos pode ter sua primeira experiência no futebol sul-americano. O zagueiro espanhol é a principal promessa",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
     {
       "id": "df21277d2d05e0a23fb6",
       "title": "Mourinho não joga toalha ante a larga vantagem do Barça sobre o Real: \"Não aceito\"",
@@ -5884,23 +5901,6 @@
         "sao-paulo"
       ],
       "sourceBrief": "Os planos de Marcelo Portugal Gouvêa para melhorar dívida do São Paulo Marcelo Portugal Gouvêa está a cinco dias de ser oficialmente eleito presidente do",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "050ad1618c65defa950d",
-      "title": "Maior do Estado? Clube registra marca no INPI e gera polêmica com torcedores rivais",
-      "url": "https://ge.globo.com/pb/futebol/noticia/2026/12/05/maior-do-estado-clube-registra-marca-no-inpi-e-gera-polemica-com-torcedores-rivais.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-05T07:00:01Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/SCZr7alzikcBTYeP2S7F5ZbTxG0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/q/s/I5ABBKTUA5yTIr0ahPtA/saveclip.app-938633018-17920415187469702-1194368411354223989-n-1200x800.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Botafogo-PB recebe mais de 300 sugestões para escudo alternativo O Botafogo-PB gerou muita polêmica entre os torcedores rivais após conseguir registrar, de forma oficial, a",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
