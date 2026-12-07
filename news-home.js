@@ -173,16 +173,18 @@ export function selectHomeEdition(items,{now=Date.now(),limit=4,editorialUrls=ne
  const outcomeClubs=new Set(highlights.filter(item=>['champion','relegation'].includes(getNewsImpact(item,{now}).postRoundKind)).flatMap(item=>clubsOf(item).filter(id=>homeClubIds.has(id))));
  const preparationForOutcome=item=>isContinentalPreparation(item,{now})&&clubsOf(item).some(id=>outcomeClubs.has(id));
  const regions=[];
+ const regionRanked=direct?ranked.filter(item=>isDirectHomeRecent(item,{now})).sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt)):ranked;
  // Reserve actual interior coverage before a state-wide slot consumes it.
  // The final display order remains Rio, Minas, SP, Sul, Nordeste, Interior.
  for(const spec of [...regionSpecs].sort((a,b)=>Number(b.id==='interior')-Number(a.id==='interior'))){
   const selected=[],localClubs=new Set();
   const canTake=item=>{const key=canonical(item),event=impactEventKey(item),ids=clubsOf(item),matching=ids.filter(id=>spec.accept(clubById.get(id),item));return selected.length<spec.limit&&Boolean(key)&&!seen.has(key)&&!events.has(event)&&matching.length>0&&matching.some(id=>!localClubs.has(id))&&!ids.some(id=>(clubCounts.get(id)||0)>=2)&&!getNewsImpact(item,{now}).lowPriority;};
   const take=item=>{if(!item||!canTake(item))return;const ids=clubsOf(item);selected.push(item);seen.add(canonical(item));events.add(impactEventKey(item));for(const id of ids.filter(id=>spec.accept(clubById.get(id),item)))localClubs.add(id);for(const id of ids)clubCounts.set(id,(clubCounts.get(id)||0)+1);};
-  const mainFirst=[...ranked].sort((a,b)=>Number(preparationForOutcome(b))-Number(preparationForOutcome(a))||Number(getNewsImpact(a,{now}).minor)-Number(getNewsImpact(b,{now}).minor));
+  const mainFirst=direct?regionRanked:[...regionRanked].sort((a,b)=>Number(preparationForOutcome(b))-Number(preparationForOutcome(a))||Number(getNewsImpact(a,{now}).minor)-Number(getNewsImpact(b,{now}).minor));
   for(const id of spec.preferred||[]){if(localClubs.has(id))continue;take(mainFirst.find(item=>clubsOf(item).includes(id)&&canTake(item)));}
   for(const item of mainFirst.filter(item=>clubsOf(item).some(id=>(spec.preferredByRank||[]).includes(id))))take(item);
-  for(const item of ranked)take(item);
+  for(const item of regionRanked)take(item);
+  if(direct)selected.sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt));
   if(selected.length)regions.push({id:spec.id,label:spec.label,items:selected});
  }
  regions.sort((a,b)=>regionSpecs.findIndex(spec=>spec.id===a.id)-regionSpecs.findIndex(spec=>spec.id===b.id));

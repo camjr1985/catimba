@@ -4,7 +4,9 @@ const read=p=>fs.readFileSync(path.join(__dirname,p),'utf8').replace(/\r\n/g,'\n
 const news=read('.github/workflows/news.yml'),live=read('.github/workflows/live-highlight.yml');
 const caller="  lives:\n    name: Conferir live ativa do Resenha\n    if: github.repository == 'camjr1985/catimba' && github.ref == 'refs/heads/main'\n    permissions:\n      contents: write\n    uses: ./.github/workflows/live-highlight.yml\n";
 assert.equal(news.split(caller).length,2,'one exact restricted local live caller');
-const original=news.replace(caller,'');
+const homeValidationStep="      - name: Validar todas as áreas da capa antes de publicar\n        run: node scripts/validate-home-edition.cjs\n",homeValidationPaths="      - 'scripts/validate-home-edition.cjs'\n      - 'home-publication-qa.cjs'\n";
+assert.equal(news.split(homeValidationStep).length,2);
+const original=news.replace(caller,'').replace(homeValidationStep,'').replace(homeValidationPaths,'');
 assert.equal(createHash('sha1').update(Buffer.from('blob '+Buffer.byteLength(original)+'\0')).update(original).digest('hex'),'8db95c87be3c5a53b4cad8ea9e333cc06ad6fc27','all existing news jobs and triggers are preserved');
 assert.match(live,/^  workflow_call:$/m);assert.match(live,/^  group: catimba-live-feed$/m);
 assert.match(news,/^  group: catimba-news-feed$/m);assert.notEqual('catimba-news-feed','catimba-live-feed');
