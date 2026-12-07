@@ -13,6 +13,8 @@ on:
       - 'news-impact.js'
       - 'postround-news-qa.cjs'
       - 'news-home.js'
+      - 'scripts/validate-home-edition.cjs'
+      - 'home-publication-qa.cjs'
       - 'news-time.js'
       - 'news-time-qa.cjs'
       - 'news-context-qa.cjs'
@@ -130,6 +132,8 @@ jobs:
         run: |
           node scripts/build-reading-edition.cjs
           node scripts/build-reading-edition.cjs --check
+      - name: Validar todas as áreas da capa antes de publicar
+        run: node scripts/validate-home-edition.cjs
       - name: Publicar atomicamente os dois arquivos de notícias
         uses: actions/github-script@v9
         with:
