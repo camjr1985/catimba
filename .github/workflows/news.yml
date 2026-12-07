@@ -36,6 +36,12 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  lives:
+    name: Conferir live ativa do Resenha
+    if: github.repository == 'camjr1985/catimba' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    uses: ./.github/workflows/live-highlight.yml
   jornal:
     name: Jornal Expresso mais recente do canal
     if: github.ref == 'refs/heads/main'

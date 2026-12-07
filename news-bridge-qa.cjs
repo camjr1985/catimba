@@ -3,7 +3,10 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const clock=require('./scripts/news-bridge-clock.cjs'),{plan,wait,outputs,parseArgs,cli}=clock;
 const anchor='2026-12-03T23:50:00.000Z',start=Date.parse(anchor),minute=60000;
 const publicContext={GITHUB_REPOSITORY:'camjr1985/catimba',GITHUB_REF:'refs/heads/main',BRIDGE_REPO_PRIVATE:'false'};
-const workflow=fs.readFileSync(path.join(__dirname,'.github/workflows/news-bridge.yml'),'utf8').replace(/\r\n/g,'\n'),engine=fs.readFileSync(path.join(__dirname,'.github/workflows/news.yml'));
+const workflow=fs.readFileSync(path.join(__dirname,'.github/workflows/news-bridge.yml'),'utf8').replace(/\r\n/g,'\n');
+// The separately tested live caller is additive; keep the original publisher byte guard.
+const liveCaller="  lives:\n    name: Conferir live ativa do Resenha\n    if: github.repository == 'camjr1985/catimba' && github.ref == 'refs/heads/main'\n    permissions:\n      contents: write\n    uses: ./.github/workflows/live-highlight.yml\n";
+const engine=Buffer.from(fs.readFileSync(path.join(__dirname,'.github/workflows/news.yml'),'utf8').replace(/\r\n/g,'\n').replace(liveCaller,''));
 const tests=[];function test(name,fn){tests.push({name,fn});}
 function jobs(text){const section=text.split('\njobs:\n')[1];assert(section);return new Map([...section.matchAll(/^  ([a-z0-9_]+):\n([\s\S]*?)(?=^  [a-z0-9_]+:\n|(?![\s\S]))/gm)].map(m=>[m[1],m[2]]));}
 const graph=jobs(workflow);function needs(text){const m=/^    needs: \[([^\]]*)\]$/m.exec(text);return m?m[1].split(',').map(x=>x.trim()).filter(Boolean):[];}

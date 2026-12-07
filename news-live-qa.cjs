@@ -1,0 +1,15 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),{createHash}=require('node:crypto');
+const read=p=>fs.readFileSync(path.join(__dirname,p),'utf8').replace(/\r\n/g,'\n');
+const news=read('.github/workflows/news.yml'),live=read('.github/workflows/live-highlight.yml');
+const caller="  lives:\n    name: Conferir live ativa do Resenha\n    if: github.repository == 'camjr1985/catimba' && github.ref == 'refs/heads/main'\n    permissions:\n      contents: write\n    uses: ./.github/workflows/live-highlight.yml\n";
+assert.equal(news.split(caller).length,2,'one exact restricted local live caller');
+const original=news.replace(caller,'');
+assert.equal(createHash('sha1').update(Buffer.from('blob '+Buffer.byteLength(original)+'\0')).update(original).digest('hex'),'8db95c87be3c5a53b4cad8ea9e333cc06ad6fc27','all existing news jobs and triggers are preserved');
+assert.match(live,/^  workflow_call:$/m);assert.match(live,/^  group: catimba-live-feed$/m);
+assert.match(news,/^  group: catimba-news-feed$/m);assert.notEqual('catimba-news-feed','catimba-live-feed');
+assert.doesNotMatch(caller,/needs:|secrets:|actions: write|repository_dispatch|workflow_dispatch|schedule:|steps:/);
+const jobs=Object.fromEntries([...news.split('\njobs:\n')[1].matchAll(/^  ([a-z_]+):\n([\s\S]*?)(?=^  [a-z_]+:\n|(?![\s\S]))/gm)].map(x=>[x[1],x[2]]));
+assert.deepEqual(Object.keys(jobs),['lives','jornal','update']);assert.doesNotMatch(jobs.lives,/needs:/);assert.doesNotMatch(jobs.update,/needs:/);
+assert.match(live,/^    timeout-minutes: 4$/m);assert.match(live,/refreshAndPublish/);assert.match(live,/test-update-catimba-live/);assert.match(live,/test-publish-catimba-live/);
+console.log('PASS news live caller: original publisher, branch/identity guard, same-commit reuse, isolated concurrency, no feedback dispatch');
