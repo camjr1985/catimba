@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-07T01:46:23Z",
+  "updatedAt": "2026-12-07T02:15:02Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-07T01:46:23Z",
+      "lastSuccessAt": "2026-12-07T02:15:02Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-07T01:46:23Z",
+      "lastSuccessAt": "2026-12-07T02:15:02Z",
       "error": null
     }
   ],
@@ -1767,6 +1767,23 @@
     }
   ],
   "items": [
+    {
+      "id": "1a95c0da44c5ee29e5eb",
+      "title": "Linhares FC confirma Yupi Silva como técnico para o Campeonato Capixaba 2027",
+      "url": "https://ge.globo.com/es/futebol/times/linhares/noticia/2026/12/06/linhares-fc-confirma-yupi-silva-como-tecnico-para-o-campeonato-capixaba-2027.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-07T02:12:57Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/Fuv7sEcfbRPN_dzH453vSyiEwcM=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/Y/Q/p4OAUzTY2NrAOdcfipdw/imagem-gerada-1-2-.png",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Linhares FC 1 x 0 Rive | Gol | Semifinais | Campeonato Capixaba Série B 2026 O Linhares FC confirmou oficialmente a permanência de Yupi",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
     {
       "id": "fe631d1bd02619ed9aa6",
       "title": "Patriots vencem os Bills de novo e impõem segunda derrota do rival na NFL",
@@ -5777,23 +5794,6 @@
         "sao-paulo"
       ],
       "sourceBrief": "Os planos de Marcelo Portugal Gouvêa para melhorar dívida do São Paulo Marcelo Portugal Gouvêa está a cinco dias de ser oficialmente eleito presidente do",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "050ad1618c65defa950d",
-      "title": "Maior do Estado? Clube registra marca no INPI e gera polêmica com torcedores rivais",
-      "url": "https://ge.globo.com/pb/futebol/noticia/2026/12/05/maior-do-estado-clube-registra-marca-no-inpi-e-gera-polemica-com-torcedores-rivais.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-05T07:00:01Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/SCZr7alzikcBTYeP2S7F5ZbTxG0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/q/s/I5ABBKTUA5yTIr0ahPtA/saveclip.app-938633018-17920415187469702-1194368411354223989-n-1200x800.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Botafogo-PB recebe mais de 300 sugestões para escudo alternativo O Botafogo-PB gerou muita polêmica entre os torcedores rivais após conseguir registrar, de forma oficial, a",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
