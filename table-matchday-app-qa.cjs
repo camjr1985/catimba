@@ -90,6 +90,6 @@ test('module graph keeps the same dependencies and the two approved panel depend
   const declared=value=>{const file=value.split('?')[0],version=release.moduleVersions[file.replace(/^\.\//,'')];return version?file+'?v='+version:value;};
   const extra=['./live-tv-data.js','./table-matchday.js'],actual=imports(source),expected=imports(base).map(declared);
   assert.deepEqual(actual.filter(value=>!extra.includes(value.split('?')[0])),expected);
-  for(const name of extra)assert.equal(actual.filter(value=>value===declared(name)).length,1);
+  for(const name of extra)assert.deepEqual(actual.filter(value=>value.split('?')[0]===name),[declared(name)]);
 });
 console.log(`${assertions}/${assertions} app matchday integration checks passed; no browser, network or real storage used.`);
