@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-08T20:52:29Z",
+  "updatedAt": "2026-12-08T23:27:52Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-08T20:52:29Z",
+      "lastSuccessAt": "2026-12-08T23:27:52Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-08T20:52:29Z",
+      "lastSuccessAt": "2026-12-08T23:27:52Z",
       "error": null
     }
   ],
@@ -1768,6 +1768,534 @@
   ],
   "items": [
     {
+      "id": "5466d33e996553b6e364",
+      "title": "Final do Amazonense de Motocross reúne 100 pilotos no CT Tarumã, em Manaus",
+      "url": "https://ge.globo.com/am/noticia/2026/12/08/final-do-amazonense-de-motocross-reune-100-pilotos-no-ct-taruma-em-manaus.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-08T23:08:06Z",
+      "topic": "esportes",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/1Dzwt_vbFQMCgIhMuXNb7tiylAo=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/f/Y/LnS8RESMeWjCMiynyz3g/whatsapp-image-2026-12-08-at-12.11.56.jpeg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "A temporada do Campeonato Amazonense de Motocross chega ao fim neste domingo (13), com a disputa da sétima e última etapa, no Centro de Treinamento",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "3338d1abd40cbcfc928a",
+      "title": "Flamengo acerta renovação de contrato com Josmar, artilheiro da base",
+      "url": "https://ge.globo.com/futebol/times/flamengo/noticia/2026/12/08/flamengo-acerta-renovacao-de-contrato-com-josmar-artilheiro-da-base.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-08T23:07:08Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/eKC1Hb7P6BQ1kAAsS_5L3xHEPBQ=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/9/K/5WOb5RRT64qBeoxCyJrw/img-1223.png",
+      "imageCredit": null,
+      "clubIds": [
+        "flamengo"
+      ],
+      "sourceBrief": "Aos 16 min do 2º tempo - GOOL DO FLAMENGO! Josmar vira o jogo O Flamengo acertou a renovação de contrato com o seu principal",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "460188e0632f1adededb",
+      "title": "Manaus recebe curso de atualização e formação para profissionais da arbitragem em dezembro",
+      "url": "https://ge.globo.com/am/futebol/noticia/2026/12/08/manaus-recebe-curso-de-atualizacao-e-formacao-para-profissionais-da-arbitragem-em-dezembro.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-08T23:02:13Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/P8tH51pkqUn17KzrkSGVNJS-FfQ=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/k/5/BJuB5vQImj3zXwpj5T3w/whatsapp-image-2026-12-08-at-17.35.45.jpeg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Manaus vai receber, nos dias 19 e 20 de dezembro, o curso “Imersão na Arbitragem”, voltado à atualização das regras do futebol e à formação",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "2f7351a31fd3c7dc0d55",
+      "title": "Australiana é a primeira mulher a completar uma maratona puxando um carro",
+      "url": "https://ge.globo.com/atletismo/noticia/2026/12/08/australiana-e-a-primeira-mulher-a-completar-uma-maratona-puxando-um-carro.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-08T22:57:42Z",
+      "topic": "esportes",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/o-N5LjMzPWM1bYgWavtNYnnwSZs=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/6/0/kEk21VQKOPDtWJnatzhA/captura-de-tela-2026-12-08-191904.png",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Australiana se torna a primeira a correr uma maratona puxando um carro Completar uma maratona é um desafio somente pelos 42,195 km de extensão. Fatores",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
+      "id": "df325b1fdf19d57ba2b3",
+      "title": "Estádio da estreia do Palmeiras no Intercontinental foi casa da França na Copa e tem só 15 mil lugares",
+      "url": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/12/08/estadio-da-estreia-do-palmeiras-no-intercontinental-foi-casa-da-franca-na-copa-e-tem-so-15-mil-lugares.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-08T22:56:13Z",
+      "topic": "palmeiras",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/_iTx2jSc6m71IovZTFg491OgJMI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/L/M/mmCIHERmW0QqBAWghccw/saveclip.app-772955325-18091054247643213-7640249353950285410-n.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "palmeiras"
+      ],
+      "sourceBrief": "Veja entrevista de Abel Ferreira antes de Palmeiras x Toluca no Intercontinental O Estádio Jassim Bin Hamad, em Doha, no Catar, será o palco da",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "3e6f9e5f4ff9aa89f229",
+      "title": "Gabriel Medina talvez seja o \"maior competidor de todos os tempos\", diz Kelly Slater",
+      "url": "https://ge.globo.com/surfe/wsl/noticia/2026/12/08/gabriel-medina-talvez-seja-o-maior-competidor-de-todos-os-tempos-diz-kelly-slater.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-08T22:55:10Z",
+      "topic": "esportes",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/MFlHF8EDBQLgScqojlBZZvVDEUI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/h/h/UPatLGSYiltlP4AN4zOQ/kelly-slater-26tahiti-han04107-hannah-anderson.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Entenda as contas para definir o campeão mundial de surfe em 2026 Gabriel Medina talvez seja \"o maior competidor de todos os tempos do surfe\".",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
+      "id": "b68bb77f546497ece5af",
+      "title": "Atlético-PI é o 4º melhor do Nordeste no ranking feminino da CBF; veja posições dos piauienses",
+      "url": "https://ge.globo.com/pi/futebol/noticia/2026/12/08/atletico-pi-e-o-4o-melhor-do-nordeste-no-ranking-feminino-da-cbf-veja-posicoes-dos-piauienses.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-08T22:42:57Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/HmAymZqSanpZ4m7iatjOHz2YTeo=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/F/S/wOfDhORruDfMADnJnjXQ/saveclip.app-784428392-18442047025124989-4590263727243207698-n.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "ge-8634"
+      ],
+      "sourceBrief": "Atlético-PI acerta a contratação de Juliana Mojeszcyk para ser técnica em 2027 A Confederação Brasileira de Futebol (CBF) divulgou o Ranking Nacional de Clubes (RNC)",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "cde857013765b0fbef2b",
+      "title": "Corinthians tem semana decisiva para definir permanências após pedidos de Seedorf",
+      "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/08/corinthians-tem-semana-decisiva-para-definir-permanencias-apos-pedidos-de-seedorf.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-08T22:38:09Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/ZB4o3a34KygCEKmyH6RrPUrgy0k=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/Y/0/9EhNoOQ8SnpAuG8K3Sqw/26be9cf1-a4d8-4311-9506-7ff4c825e2ae.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "corinthians"
+      ],
+      "sourceBrief": "Presidente eleito do Corinthians confirma a contratação do Ricardinho como novo executivo A diretoria do Corinthians pretende iniciar nesta semana as conversas com os jogadores",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "a9e3b89291e0d7a69a22",
+      "title": "Juventude de Estância entra no Top-50 do Ranking Nacional feminino para 2027",
+      "url": "https://ge.globo.com/se/futebol/futebol-feminino/noticia/2026/12/08/juventude-de-estancia-entra-no-top-50-do-ranking-nacional-feminino-para-2027.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-08T22:36:35Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/mdtQVEii0alif9jQHaR27XC-Uo4=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/p/X/1prLPFSlCzgBrLUmH6WQ/whatsapp-image-2026-11-21-at-20.22.45-1-.jpeg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Juventude de Estância conquista o vice do Brasileirão Feminino A3 O Ranking Nacional de Clubes (RNC) do futebol feminino nacional foi divulgado pela Confederação Brasileira",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "670f3634e78170daf0f9",
+      "title": "Paulo Kaha é eleito presidente do União-MT até 2030",
+      "url": "https://ge.globo.com/mt/futebol/times/uniao-rondonopolis/noticia/2026/12/08/paulo-kaha-e-eleito-presidente-do-uniao-ate-2030.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-08T22:32:40Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/QvF81cfcPflBiii0PYE_XAVGCzg=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/n/L/71fE54ROun9cFK8BqQAg/saveclip.app-948046397-18473792425186779-1569948448974675584-n-2304.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20287"
+      ],
+      "sourceBrief": "Assista ao Globo Esporte MT desta terça-feira (08/12) na íntegra O União definiu sua nova diretoria para o ciclo administrativo de 2027 a 2030. Paulo",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "5d7776f7ff49bb5535b2",
+      "title": "Com ex-Sergipe, Falcon anuncia primeiros reforços para o estadual",
+      "url": "https://ge.globo.com/se/futebol/times/falcon/noticia/2026/12/08/com-ex-sergipe-falcon-anuncia-primeiros-reforcos-para-o-estadual.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-08T22:24:41Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/98jJhqaNxmHQu4n9UX0SaYwJdbg=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2024/z/w/qncqUSQpelPCEZlrXUeg/madson-apresentacao-2-.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "ge-5517"
+      ],
+      "sourceBrief": "O Falcon começa a se movimentar visando a disputa do Campeonato Sergipano de 2027. Após anunciar o técnico Luciano Quadros, o clube confirmou os seus",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "e6f1bbad74c3ff735e33",
+      "title": "Técnico Reinaldo vê convite do Rio Branco-ES como \"convocação\" e mira reconstrução",
+      "url": "https://ge.globo.com/es/futebol/times/rio-branco-es/noticia/2026/12/08/tecnico-reinaldo-ve-convite-do-rio-branco-es-como-convocacao-e-mira-reconstrucao.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-08T22:21:01Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/Zx76cEaJDOuz5gjicRwd8RKlo6I=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/h/i/vTrOAESI6zsuS5XVTidQ/img-1051.jpg.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-62546"
+      ],
+      "sourceBrief": "Entrevista coletiva completa com Reinaldo, técnico do Rio Branco-ES O novo técnico do Rio Branco-ES, Reinaldo, definiu como uma \"convocação\" o convite para comandar o",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "ebd7084ed77663912db5",
+      "title": "Ranking da CBF: Atlético-GO e Vila caem; Goiás mantém posição",
+      "url": "https://ge.globo.com/go/futebol/noticia/2026/12/08/ranking-da-cbf-atletico-go-e-vila-caem-goias-mantem-posicao.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-08T22:19:04Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/ZJc9jA1bQSbT1wtkFcQJAeiTano=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/h/g/vlVjPnTo6cR34GJ17mGQ/55678493701-11ba70ac47-4k.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20028",
+        "cbf-62261"
+      ],
+      "sourceBrief": "Fotógrafo do Vila Nova eterniza momentos da campanha do acesso A Confederação Brasileira de Futebol (CBF) divulgou o Ranking Nacional de Clubes (RNC) de 2027,",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "09356124189c24efc5b5",
+      "title": "Wallace Lemos vê cada jogo como decisão e pede evolução rápida do Teresina: \"O tempo é curto\"",
+      "url": "https://ge.globo.com/pi/futebol/times/teresina/noticia/2026/12/08/wallace-lemos-ve-cada-jogo-como-decisao-e-cobra-evolucao-rapida-do-teresina-o-tempo-e-curto.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-08T22:14:41Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/zomd70fMEbKGy-HdTDwMIf0BIZk=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/d/c/k1zq6VQAOmvUfSi5oYNA/captura-de-tela-2026-12-08-191418.png",
+      "imageCredit": null,
+      "clubIds": [
+        "ge-9359"
+      ],
+      "sourceBrief": "Técnico do Teresina é o convidado do ge no jogo dos emojis Em preparação para a disputa do Campeonato Piauiense de 2027, o técnico do",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "37ac38478fa1a0e19c27",
+      "title": "Santos vai trocar gramado do CT Meninos da Vila e revitalizar campo do estádio do Jabaquara",
+      "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/08/santos-vai-trocar-gramado-do-ct-meninos-da-vila-e-revitalizar-campo-do-estadio-do-jabaquara.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-08T22:09:10Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/vDW1crp5HpcbPG1U-jaQ1NAGnew=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/P/W/h4dtl6Qoe8v7Vl7MXTaw/27349651781-6a847d7622-o.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "santos"
+      ],
+      "sourceBrief": "Situação de Cuca no Santos segue indefinida; ge inicia entrevistas com candidatos O Santos vai realizar manutenções no CT Meninos da Vila e no gramado",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "e61003edb7b67bf74733",
+      "title": "CBF divulga rankings do futebol feminino para 2027; veja os 20 melhores clubes",
+      "url": "https://ge.globo.com/rn/futebol/futebol-feminino/noticia/2026/12/08/cbf-divulga-rankings-do-futebol-feminino-para-2027-veja-os-20-melhores-clubes.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-08T22:07:28Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/OSNUOi1PNdcIyivnNexUWYbnM_U=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/q/z/mXcDmCRHSJC5mKMy28KA/d9d4b706-8ba9-4229-9e41-ae1079b3728b.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Com recorde de público no Morumbi, São Paulo é campeão brasileiro feminino A Confederação Brasileira de Futebol (CBF) divulgou nesta terça-feira as edições de 2027",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "e42f7700c6976632acb9",
+      "title": "Bragantino avança em negociação para renovar contrato com Vagner Mancini",
+      "url": "https://ge.globo.com/sp/vale-do-paraiba-regiao/futebol/times/bragantino/noticia/2026/12/08/bragantino-avanca-em-negociacao-para-renovar-contrato-com-vagner-mancini.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-08T22:04:53Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/HNBovnvMEz4qbOjQL_u3R5J3HZ8=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/F/y/jMmplERiq7PvovV1WKog/55299220278-54a38b924e-o.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "red-bull-bragantino"
+      ],
+      "sourceBrief": "As negociações para renovação de contrato do técnico Vagner Mancini com o Red Bull Bragantino avançaram. A reportagem do ge apurou que o vínculo deve",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "8882e41f7bb35fe61fc6",
+      "title": "Clube que revelou Roberto Carlos, União São João celebra 30 anos do título da Série B",
+      "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/futebol/noticia/2026/12/08/clube-que-revelou-roberto-carlos-uniao-sao-joao-celebra-30-anos-do-titulo-da-serie-b.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-08T22:04:28Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/ieFg0I7KxXKrlS8EtTEkbkslCbM=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/8/q/lmMkHHTB6xObw5y3piAw/whatsapp-image-2026-12-08-at-16.59.10.jpeg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "União São João x Náutico pelo quadrangular final da Série B de 1996 O União São João, clube que revelou o ex-lateral-esquerdo Roberto Carlos, comemora,",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "b7e07f995550a4b2c933",
+      "title": "Ituano anuncia Douglas Baggio, ex-CRB, como novo reforço",
+      "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/ituano/noticia/2026/12/08/ituano-anuncia-douglas-baggio-ex-crb-como-novo-reforco.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-08T21:52:49Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/MIOinnw18TBQUAM98D5LsTbASVE=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/N/m/KJSCKrSMKowPk2TBjwEQ/55203781526-895862fde6-k.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20281"
+      ],
+      "sourceBrief": "Ituano faz preparação para a próxima temporada O Ituano anunciou nesta terça-feira a contratação do atacante Douglas Baggio, que defendeu o CRB nas duas últimas",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "84a1fff38ebed61dd3c4",
+      "title": "João Bitello e Emerson Palmieri estão no radar do Santos para 2027",
+      "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/08/joao-bitello-e-emerson-palmieri-estao-no-radar-do-santos-para-2027.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-08T21:46:43Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/YaMbPxnp8VZVx31b2Wgx0kURz8c=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2025/z/2/CrUxX3TH2veHkvVEf6lQ/whatsapp-image-2025-01-26-at-13.33.58.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "santos"
+      ],
+      "sourceBrief": "Situação de Cuca no Santos segue indefinida; ge inicia entrevistas com candidatos O Santos está interessado em dois jogadores que atuam na Europa: o meia-atacante",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "0bf499ffe4ba93a02028",
+      "title": "Arthur Palhano é bicampeão Maranhense de Kart e termina temporada com vice no Norte Brasileiro",
+      "url": "https://ge.globo.com/ma/noticia/2026/12/08/arthur-palhano-e-bicampeao-maranhense-de-kart-e-termina-temporada-com-vice-no-norte-brasileiro.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-08T21:40:12Z",
+      "topic": "esportes",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/_g1o_P7CRYI5xA_YToljaXfWFkI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/G/H/OHU8HpT7mZG438oaw4nA/whatsapp-image-2026-09-30-at-19.47.35.jpeg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "O piloto maranhense Arthur Palhano, encerrou a temporada 2026 com duas conquistas de destaque no kart: o bicampeonato maranhense e o vice-campeonato Norte Brasileiro. .",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "7d5ecc6163b34eb51e17",
+      "title": "Bastidores: áudio errado de Thiago Silva citando Cano agita fim de temporada do Fluminense",
+      "url": "https://ge.globo.com/futebol/times/fluminense/noticia/2026/12/08/bastidores-audio-errado-de-thiago-silva-citando-cano-agita-fim-de-temporada-do-fluminense.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-08T21:36:09Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/yhARAk33AbTBtXZRmwMMxGPKvAo=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/u/q/PMAHC3RM6M232TsRDH5w/60.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "fluminense"
+      ],
+      "sourceBrief": "Marcão comenta renovação de contrato de Thiago Silva Uma mensagem de áudio enviada pelo zagueiro Thiago Silva por engano no grupo de jogadores do Fluminense",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "8696332694d77ceb8760",
+      "title": "Sesi-Bauru vence o Al Ahly, do Egito, com facilidade na estreia do Mundial feminino de clubes",
+      "url": "https://ge.globo.com/sp/tem-esporte/volei/noticia/2026/12/08/sesi-bauru-vence-o-al-ahly-do-egito-com-facilidade-na-estreia-do-mundial-feminino-de-clubes.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-08T21:34:12Z",
+      "topic": "esportes",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/8KUUzKff5h1Vqu0Ww4y8bgat_Rc=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/M/X/BIulBnReAztwhpIzOmDA/dfee6948-53bb-4825-a5dd-8e8ac795050a.webp",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Sesi-Bauru 3 x 0 Al Ahly | Melhores momentos | 1ª rodada | Mundial de Clubes de Vôlei O Sesi-Bauru venceu o Al Ahly, do",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
+      "id": "1416994bb93f9b549545",
+      "title": "Arsenal faz segunda proposta por Breno Sales, zagueiro do Vasco",
+      "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/08/arsenal-faz-segunda-proposta-por-breno-sales-zagueiro-do-vasco.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-08T21:27:29Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/bmlrBkeGhfY5DNdhXUOjelqEhUE=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/c/d/NOlptJSySAFUut51rSaA/dsc08447.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "vasco"
+      ],
+      "sourceBrief": "Breno Sales vibra por título inédito e cobrança decisiva: \"Comemorar até amanhã\" O Arsenal intensificou o interesse em Breno Sales, zagueiro do Vasco. O clube",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "202c779a145f5402f365",
+      "title": "Na 1ª coletiva no CSA, Abraão se emociona ao falar do pai",
+      "url": "https://ge.globo.com/al/futebol/times/csa/noticia/2026/12/08/na-1acoletiva-no-csa-abraao-se-emociona-no-csa-ao-falar-do-pai.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-08T21:21:34Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/9HWaXll4LuLzc-X4RwMzxbXn1xY=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/6/B/s13XhqTdeuZev5oTMfMA/whatsapp-image-2026-12-08-at-15.31.22.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20045"
+      ],
+      "sourceBrief": "Abraão sobe para o profissional do CSA e se emociona ao falar do pai Os repórteres que foram para a coletiva do CSA nesta terça-feira",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "6d0a12b2e4feed373a7b",
+      "title": "Diego Cerri recusa convite para ser executivo do Corinthians",
+      "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/08/diego-cerri-recusa-convite-para-ser-executivo-do-corinthians.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-08T21:21:09Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/PjAnHgmYoUNRTwOSt-IFHsWSNTg=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2025/G/w/oOa4ZGR9CvHr6mBsoZKw/diego-cerri.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "corinthians"
+      ],
+      "sourceBrief": "Ricardinho como novo executivo de futebol do Corinthians Diego Cerri recusou nesta terça-feira a proposta para assumir o cargo de executivo administrativo do Corinthians e",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "99fbac5e8ca0b30e8d94",
+      "title": "Estádio Mirandão chega a 75% das obras concluídas em preparação para temporada 2027; veja imagens",
+      "url": "https://ge.globo.com/to/futebol/noticia/2026/12/08/estadio-mirandao-chega-a-75percent-das-obras-concluidas-em-preparacao-para-temporada-2027-veja-imagens.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-08T21:20:07Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/E8hxjMDisbgddjtZnbklXDPU9BM=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/o/R/WEvBxZSQ2wDuBJXYCO3Q/copia-de-foto-e-montagem-vertical-68-.png",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Estádio Mirandão, em Araguaína, está em obras visando a temporada 2027 Divulgação/SEJU As obras de reforma do Estádio Mirandão, em Araguaína, entraram na reta final",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "1d44df8446217a6fcb52",
+      "title": "Ranking Nacional das Federações: Rio Grande do Norte é a segunda pior do Nordeste",
+      "url": "https://ge.globo.com/rn/noticia/2026/12/08/ranking-nacional-das-federacoes-rio-grande-do-norte-e-a-segunda-pior-do-nordeste.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-08T21:18:51Z",
+      "topic": "esportes",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/QzAqVQlW4-OGbCK1BcR5j3ElYj0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2025/P/F/aPd6mcQXiVS7jAnq4X4A/america-x-santa.jpeg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "ABC conseguiu acesso à Série C em 2026 Alexandre Lago O Rio Grande do Norte aparece entre os estados com menor representatividade no futebol brasileiro",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "958c07b26f9e54bd83cb",
+      "title": "McLaren e Red Bull mostram força, e brasileiros ganham destaque na pós-temporada; veja análise",
+      "url": "https://ge.globo.com/motor/formula-1/noticia/2026/12/08/mclaren-e-red-bull-mostram-forca-e-brasileiros-ganham-destaque-na-pos-temporada-veja-analise.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-08T21:04:13Z",
+      "topic": "esportes",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/JVNCcCYI-RjQ4Xa1KXcBwDCequI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/j/w/yxxhCbSIAwNCrZEXP0AA/2308820696.avif",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Rodrigo França analisa resultados de treino de pós-temporada da Fórmula 1 A Fórmula 1 teve nesta terça-feira (8) a realização do teste de pós-temporada, realizado",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
       "id": "6164b8b74c1306bfd25f",
       "title": "João Paulo Sanches retorna ao Atlético-GO como executivo de futebol",
       "url": "https://ge.globo.com/go/futebol/times/atletico-go/noticia/2026/12/08/joao-paulo-sanches-retorna-ao-atletico-go-como-executivo-de-futebol.ghtml",
@@ -1841,7 +2369,7 @@
     },
     {
       "id": "f88d3c4cddf1485736e4",
-      "title": "Vila Nova renova contrato do meia Dodô até 2027",
+      "title": "Vila Nova renova contrato do meia Dodô até o final de 2027",
       "url": "https://ge.globo.com/go/futebol/times/vila-nova/noticia/2026/12/08/vila-nova-renova-contrato-do-meia-dodo-ate-2027.ghtml",
       "sourceId": "ge",
       "sourceName": "ge",
@@ -2331,7 +2859,7 @@
       "imageUrl": "https://s2-ge.glbimg.com/xwM-ZKf5OMYA2TobGiXqDzwEwcQ=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/h/0/22sAJ6Tl6IrUvtfhAUSA/54131515960-7a40348c35-oxxxxxx.jpg",
       "imageCredit": null,
       "clubIds": [],
-      "sourceBrief": "Confira o Globo Esporte AL desta terça-feira (08/12/2026), na íntegra Alagoas terá quatro entre os 128 clues que vão participar da Copa do Brasil de",
+      "sourceBrief": "Confira o Globo Esporte AL desta terça-feira (08/12/2026), na íntegra Alagoas terá quatro entre os 128 clubes que vão participar da Copa do Brasil de",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -2364,7 +2892,7 @@
       "publishedAt": "2026-12-08T19:29:25Z",
       "topic": "futebol",
       "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/qkmaFBVEqUu8D-IUG33E3dsMdKo=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/n/v/sgVpP7QgGusiQdE3MlVQ/hmm-5998.jpg",
+      "imageUrl": "https://s2-ge.glbimg.com/D1bJXXkSmeOWUUpOFI4SLFHZcvY=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/U/b/LUmt2rTXeBvANSbGBSyA/hmm-6251.jpg",
       "imageCredit": null,
       "clubIds": [],
       "sourceBrief": "Porto Vitória 1 x 1 Rio Branco-ES | Gols | Final | Copa Espírito Santo Sub-17 2026 O Porto Vitória é decacampeão da Copa Espírito",
@@ -2381,7 +2909,7 @@
       "publishedAt": "2026-12-08T19:27:45Z",
       "topic": "futebol",
       "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/LwN1HnrFDt56pMhdieavK0TG9fA=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/P/E/xOXweNTVmh90zuFP1Bpw/captura-de-tela-2026-12-08-140057.png",
+      "imageUrl": "https://s2-ge.glbimg.com/REa5AOUiTEvWmR6GNDC0gVkcObY=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/R/z/G6uTnTSVuQnAPp4ey81Q/luiz-thiago.jpeg",
       "imageCredit": null,
       "clubIds": [
         "cbf-62025"
@@ -2958,23 +3486,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "720805d49b20f1704163",
-      "title": "Hamilton se pronuncia após criticar desigualdade e diz: \"Vou continuar me manifestando\"",
-      "url": "https://ge.globo.com/motor/formula-1/noticia/2026/12/08/hamilton-se-pronuncia-apos-falas-sobre-desigualdade-e-diz-vou-continuar-me-manifestando.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-08T16:49:33Z",
-      "topic": "esportes",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/bwrjzZw5VbMnYs1pF9YRo-GXu2k=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/5/R/jzVD1NScunf74Vg6AibA/2026-12-03t104512z-594267101-up1emc30tva47-rtrmadp-3-motor-f1-abudhabi.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Hamilton fala sobre querer manter ativismo mesmo após encerrar carreira na F1 Alguns dias depois de criticar a atual distribuição de renda na sociedade e",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
-    },
-    {
       "id": "cfb30be6743c08f038e2",
       "title": "Araújo recebe proposta de time da Bolívia e deixa o Vitória-ES",
       "url": "https://ge.globo.com/es/futebol/times/vitoria-es/noticia/2026/12/08/araujo-recebe-proposta-de-time-da-bolivia-e-deixa-o-vitoria-es.ghtml",
@@ -2992,23 +3503,6 @@
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "2a99da31204eb083000d",
-      "title": "Havaiano encara sozinho ondas gigantes em Pipeline e impressiona Italo Ferreira: \"Tsunami\"",
-      "url": "https://ge.globo.com/surfe/noticia/2026/12/08/havaiano-encara-sozinho-ondas-gigantes-em-pipeline-e-impressiona-italo-ferreira-tsunami.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-08T16:33:46Z",
-      "topic": "esportes",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/rZXE-T9yNLogfixO1GUz-2XP9gY=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/C/C/wseSxxSRAASvOGVL9nRw/whatsapp-image-2026-12-08-at-12.39.20.jpeg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Havaiano encara sozinho ondas gigantes em Pipeline e impressiona Italo Ferreira: \"Tsunami\" Um dia antes de a janela da última etapa da WSL abrir, nenhum",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
     },
     {
       "id": "d99ae6412ab8065c4f7e",
@@ -3425,57 +3919,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "afecf9288483301c4857",
-      "title": "Copa Promessas K1 Amador chega à 8ª edição com três disputas de cinturão em Macapá",
-      "url": "https://ge.globo.com/ap/noticia/2026/12/08/copa-promessas-k1-amador-chega-a-8a-edicao-com-tres-disputas-de-cinturao-em-macapa.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-08T15:17:17Z",
-      "topic": "esportes",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/rnmCuGgQWkVCUFoq0PhvVVo5lgs=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/V/B/hmdZhrRsSrPd4LJhU5GA/fotojet-76-.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "8ª edição da Copa Promessas K1 Amador acontece neste sábado (12) Arte/Rafael Costa Macapá recebe neste sábado (12) a 8ª edição da Copa Promessas K1",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "2cfbde4c513110ec79d7",
-      "title": "NFL: assista aos melhores momentos dos jogos da Semana 13",
-      "url": "https://ge.globo.com/futebol-americano/nfl/noticia/2026/12/08/nfl-assista-aos-melhores-momentos-dos-jogos-da-semana-13.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-08T15:15:38Z",
-      "topic": "esportes",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/moR3RtTyN7acBM5WGBA6ARDsD3M=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/R/T/LspT4lS6uIeCGA0Rn3jQ/2026-12-06t213159z-1991167097-mt1usatoday30530914-rtrmadp-3-nfl-buffalo-bills-at-new-england-patriots.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "A Semana 13 da NFL foi concluída na noite de segunda-feira (7) com a vitória dos Seahawks sobre os Cowboys por 36 a 10. Além",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
-    },
-    {
-      "id": "7e57016b8264e31e4811",
-      "title": "Serrano e Goytacaz dominam seleção do Campeonato Carioca da Série B1",
-      "url": "https://ge.globo.com/rj/serra-lagos-norte/noticia/2026/12/08/serrano-e-goytacaz-dominam-selecao-do-campeonato-carioca-da-serie-b1.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-08T15:15:36Z",
-      "topic": "esportes",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/znM2ZRTT_ItHHYfzIceRnFwSQUE=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/q/8/8Ng8fARrARNU9Ki5810A/whatsapp-image-2026-12-08-at-12.11.24.jpeg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "A Federação de Futebol do Estado do Rio de Janeiro (Ferj) realizou, nesta segunda-feira (7), a cerimônia de premiação dos destaques do Campeonato Carioca da",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "99dd8f68daed9583a6be",
       "title": "Atlético-MG comunica a saída de Paulo Bracks do departamento de futebol",
       "url": "https://ge.globo.com/futebol/times/atletico-mg/noticia/2026/12/08/atletico-mg-comunica-a-saida-de-paulo-bracks-do-departamento-de-futebol.ghtml",
@@ -3510,23 +3953,6 @@
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "115e856187ee9a536d57",
-      "title": "Luan Medeiros entra em card de Jake Paul x Doumbé em Dubai",
-      "url": "https://ge.globo.com/combate/noticia/2026/12/08/luan-medeiros-entra-em-card-de-jake-paul-x-doumbe-em-dubai.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-08T15:00:00Z",
-      "topic": "esportes",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/yw02qUYSJHRyDUnzyYZo5R9OP3M=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/e/A/F34rC3TdaBAhkBby1fRw/img-5686.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Spaten Fight Night 3 - Melhores Momentos de Luan Medeiros x Juan Cruz O boxeador brasileiro Luan Medeiros é uma das atrações do card da",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
     },
     {
       "id": "e02326e79516bb316f82",
@@ -3599,23 +4025,6 @@
         "cbf-56654"
       ],
       "sourceBrief": "Botafogo-SP e Ferroviária iniciam planejamento para temporada de 2027 O Botafogo-SP perdeu posições no Ranking Nacional de Clubes, divulgado pela CBF, enquanto que a Ferroviária",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "bf7ac12f54f680547cf2",
-      "title": "Com três clubes de MS, Taça Brasil Feminina de Futsal começou em Campo Grande nessa segunda-feira",
-      "url": "https://ge.globo.com/noticia/2026/12/08/com-tres-clubes-de-ms-taca-brasil-feminina-de-futsal-comecou-em-campo-grande-nessa-segunda-feira.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-08T14:51:37Z",
-      "topic": "esportes",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/JV4yW4dcQ7dvPPQIn5FaP1D1vA4=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/t/5/VYMmdpSumLyfmsRHfDZg/taca-brasil.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Taça Brasil de futsal feminino A Taça Brasil Feminina Divisão Especial, principal competição de clubes do futsal feminino brasileiro, começou nessa segunda-feira (7), em Campo",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -4465,25 +4874,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "22bfbd4144cf37b46936",
-      "title": "Jogos no avião, caminhada em Doha e treino: como Palmeiras faz adaptação até enfrentar o Toluca",
-      "url": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/12/08/jogos-no-aviao-caminhada-em-doha-e-treino-como-palmeiras-faz-adaptacao-ate-enfrentar-o-toluca.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-08T09:45:44Z",
-      "topic": "palmeiras",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/41EZqVEFwGBCHd3VpBRT6Ib59kA=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/Q/8/PnlbT3TYe5Mvm8b3AnfQ/img-5955.jpg.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "palmeiras"
-      ],
-      "sourceBrief": "Jogadores do Palmeiras caminham em Doha O Palmeiras entende que o plano de aclimatação do elenco ao fuso horário do Catar tem transcorrido bem desde",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "4d76ddd6e86e5f71bcd0",
       "title": "Entenda como será a pré-temporada do Botafogo-SP para 2027",
       "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/futebol/times/botafogo-sp/noticia/2026/12/08/entenda-como-sera-a-pre-temporada-do-botafogo-sp-para-2027.ghtml",
@@ -4497,7 +4887,7 @@
       "clubIds": [
         "cbf-56654"
       ],
-      "sourceBrief": "Botafogo-SP e Ferroviária iniciam planejamento para temporada de 2027 O Botafogo-SP divulgou como será a pré-temporada do elenco para 2027. Comissão técnica e jogadores se",
+      "sourceBrief": "Botafogo-SP inicia preparação para 2027 O Botafogo-SP divulgou como será a pré-temporada do elenco para 2027. Comissão técnica e jogadores se apresentaram e iniciaram os",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -4699,23 +5089,6 @@
         "coritiba"
       ],
       "sourceBrief": "Coritiba empata com o Palmeiras e garante vaga na Sul-Americana Com Vina França como técnico definido para o início do Campeonato Paranaense, o Coritiba planeja",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "7388f09042a8a0f00ed8",
-      "title": "Qual foi a melhor contratação dos clubes da Série A em 2026? Vote",
-      "url": "https://ge.globo.com/ba/futebol/brasileirao-serie-a/noticia/2026/12/08/qual-foi-a-melhor-contratacao-dos-clubes-da-serie-a-em-2026-vote.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-08T07:00:00Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/4a_mO1lQfDVF2FPq6-VhCn2lPT0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/I/K/b0sqaBQiuWsAQMIy7Ltw/carrossel-melhores-transferencias-2026-1200x800.png",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Dono do Cruzeiro, Pedro Lourenço diz que Gabigol deve permanecer no Santos para 2027 Os times da Série A gastaram mais de R$ 2 bilhões",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -4986,25 +5359,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "eacfa0e067d72fe5a796",
-      "title": "Conselho do Flamengo aprova orçamento para 2027; veja detalhes",
-      "url": "https://ge.globo.com/futebol/times/flamengo/noticia/2026/12/08/conselho-do-flamengo-aprova-orcamento-para-2027-veja-detalhes.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-08T03:20:32Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/L4tpcgak68T2TeiKUgBoHvfImHI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/E/y/1a3sGcSCizFHvaQh1KJg/agif26090302112393.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "flamengo"
-      ],
-      "sourceBrief": "De Luiz Araújo a De la Cruz: Veja atualização de como está o Flamengo no mercado O Conselho de Administração do Flamengo aprovou, nesta segunda-feira,",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "d8ad09d9879086fea5d2",
       "title": "Amazonas sofre oitavo transfer ban da Fifa e se iguala ao Corinthians",
       "url": "https://ge.globo.com/am/futebol/times/amazonas-fc/noticia/2026/12/08/amazonas-sofre-oitavo-transfer-ban-da-fifa-e-se-iguala-ao-corinthians.ghtml",
@@ -5119,25 +5473,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "30cfa5ab76a745643e64",
-      "title": "Corinthians tem parecer favorável do Cori para orçamento de 2027 com R$ 325 milhões em vendas",
-      "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/07/corinthians-tem-parecer-favoravel-do-cori-para-orcamento-de-2027-com-r-325-milhoes-em-vendas.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-08T01:55:32Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/M9kjZm1EBxRbCw5iDbjqSomlcCM=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2024/P/Q/B9fabSSYSoSbOpuYU1vA/1723227128456048afb7253926e1fbb7486e699180.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "corinthians"
-      ],
-      "sourceBrief": "Presidente eleito do Corinthians confirma a contratação do Ricardinho como novo executivo O Conselho de Orientação (CORI) do Corinthians deu parecer favorável à proposta de",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "c06e1367241555ead8f7",
       "title": "Candidato à presidência do Inter anuncia Paulo Roberto Falcão como diretor se for eleito",
       "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/07/candidato-a-presidencia-do-inter-anuncia-que-tera-paulo-roberto-falcao-como-diretor-se-eleito.ghtml",
@@ -5171,42 +5506,6 @@
         "botafogo"
       ],
       "sourceBrief": "Presidente do Botafogo pede desculpas à torcida após rebaixamento: \"Fim de ano horrível\" Em entrevista de pouco mais de 40 minutos à TV do clube,",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "a7f18cedf3e7b0d8ef9d",
-      "title": "Veja os resultados do primeiro dia de KNN Cup Sub-15, no CT do Barra",
-      "url": "https://ge.globo.com/sc/futebol/noticia/2026/12/07/veja-os-resultados-do-primeiro-dia-de-knn-cup-sub-15-no-ct-do-barra.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-08T00:29:22Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/zPLFj8nabQDLfre5i-IQnl5MSOs=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/Q/o/btkTR0QyW9jGDnP3SFkg/944701239-18322381747304206-4893546253372428642-n.webp",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Começou hoje a KNN Cup A KNN Cup iniciou nesta segunda-feira, no CT do Barra. Foram quatro jogos disputados na primeira rodada da fase de",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "8cac83112626c20a10ee",
-      "title": "Ricardinho, novo executivo do Corinthians, envia mensagem à torcida: \"Aceitei com muito prazer\"",
-      "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/07/ricardinho-novo-executivo-do-corinthians-envia-mensagem-a-torcida-aceitei-com-muito-prazer.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-08T00:13:57Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/VZaI9g3qMbXOac7oMOIhor-RWJM=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/0/7/t9WfJ6ROACKTu9TAFgYg/1670338020638f55e436495-1670338020-3x2-rt.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "corinthians"
-      ],
-      "sourceBrief": "Ricardinho envia mensagem à torcida do Corinthians Ricardinho enviou nesta segunda-feira um recado à torcida do Corinthians. O ex-meio-campista assume o cargo de executivo de",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -5250,23 +5549,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "814ac4e0f77ca2dc88de",
-      "title": "Resumo da Central: Santos quer trio do Brasileirão, e clubes da Europa disputam joia do Furacão",
-      "url": "https://ge.globo.com/futebol/central-do-mercado/noticia/2026/12/07/resumo-da-central-santos-quer-trio-do-brasileirao-e-clubes-da-europa-disputam-joia-do-furacao.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-07T23:09:48Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/D5p2cbaAGj6_C_0xyfZwtm48YE4=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/E/J/KhFXPzTeGbbuEPCV4ZEA/55585482696-be283b85e8-k.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Central do Mercado traz as movimentações da janela de fim de ano Logo no dia seguinte ao encerramento da temporada do futebol brasileiro, com o",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "2717879ecb39504a13b0",
       "title": "ABC e América-RN voltam a cair no Ranking Nacional de Clubes 2027 da CBF",
       "url": "https://ge.globo.com/rn/noticia/2026/12/07/abc-e-america-rn-voltam-a-cair-no-ranking-nacional-de-clubes-2027-da-cbf.ghtml",
@@ -5282,40 +5564,6 @@
         "cbf-62025"
       ],
       "sourceBrief": "ABC e América-RN voltaram a perder posições no Ranking Nacional de Clubes 2027, divulgado nesta segunda-feira pela Confederação Brasileira de Futebol (CBF). O Alvinegro é",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "afcc56430a71bbf4dff2",
-      "title": "River-PI ironiza retorno do estádio Felipão, e torcedores provocam: \"Nosso pasto está de volta\"",
-      "url": "https://ge.globo.com/pi/futebol/noticia/2026/12/07/river-pi-ironiza-retorno-do-estadio-felipao-e-torcedores-provocam-nosso-pasto-esta-de-volta.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-07T23:00:07Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/qJTmTezP0QzVodDeqfT9C4s1Wl8=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/j/z/IYf8F4SdaRrQsB0RsDsw/snapinsta-ai-4047159937175396752.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Volume de lama no gramado do Felipão impressiona em Altos x Tiradentes-PI; vídeo de 2021 O River-PI provocou o Altos em suas redes sociais na",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "d3bad2100726624cc696",
-      "title": "Veja o Top-20 do Nordeste e os melhores de cada estado da região no novo Ranking da CBF",
-      "url": "https://ge.globo.com/pe/futebol/noticia/2026/12/07/veja-o-top-20-do-nordeste-e-os-melhores-de-cada-estado-da-regiao-no-novo-ranking-da-cbf.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-07T22:51:54Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/SOpRexEwTkPPYDiCDbTM0U19P40=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/7/j/4wGkkXRlyiIkGb4Dvklw/whatsapp-image-2026-10-03-at-19.27.56.jpeg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Everton Ribeiro se despede do Bahia com assistência e vaga direta na Libertadores Classificado para a fase de grupos da Libertadores, o Bahia aparece como",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -6646,44 +6894,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "b92e59eaf4b20b574ec8",
-      "title": "Fluminense terá nova camisa tricolor para 2027 em janeiro",
-      "url": "https://ge.globo.com/futebol/times/fluminense/noticia/2026/12/07/fluminense-tera-nova-camisa-tricolor-para-2027-em-janeiro.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-07T16:46:46Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/0TUchkd-0Coplj3YcQHwM6usu84=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2025/l/X/tlMOZYSbAmCXFAPMaeEQ/fluminense-puma-1-1170x658.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "fluminense"
-      ],
-      "sourceBrief": "Ele fica: Marcão é confirmado como treinador do Fluminense para 2027 O Fluminense se movimenta para o lançamento da coleção de uniformes para a temporada",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "fdec7de2962dadc5bf42",
-      "title": "Santos inicia troca do gramado da Vila Belmiro; veja previsão da obra",
-      "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/07/santos-inicia-troca-do-gramado-da-vila-belmiro-veja-previsao-da-obra.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-07T16:44:35Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/hweNxmQszP7_3sHIBNOdGNvl09E=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/l/W/kJAVWMRUy6FcPWGojuXg/rib3469.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "santos"
-      ],
-      "sourceBrief": "Santos inicia troca do gramado da Vila Belmiro O Santos iniciou nesta segunda-feira a troca do gramado da Vila Belmiro. A obra vai se estender",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "70fa3e7423d871b7c2e3",
       "title": "Tombense confirma goleiro, traz zagueiro de volta e avança por outras contratações para 2027",
       "url": "https://ge.globo.com/mg/zona-da-mata-centro-oeste/futebol/times/tombense/noticia/2026/12/07/tombense-confirma-goleiro-traz-zagueiro-de-volta-e-avanca-por-outras-contratacoes-para-2027.ghtml",
@@ -7387,25 +7597,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "e4a2afe8656fbdf35544",
-      "title": "Fim de ciclo? Veja quem termina o ano em baixa no Santos e pode sair",
-      "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/07/fim-de-ciclo-veja-quem-termina-o-ano-em-baixa-no-santos-e-pode-sair.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-07T07:00:02Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/eUHp7gKssHdBY5yK4CusTNiJUrE=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/o/s/BWi2YEQhqMLfcNa5I2Bw/55552191593-6f54fb2d6b-k.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "santos"
-      ],
-      "sourceBrief": "Voz do Setorista: Santos prevê assédio a Bontempo, mas quer mantê-lo no elenco de 2027 O Santos fechou 2026 classificado à Conmebol Libertadores e com",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "c77ee8f5d35e1778a021",
       "title": "Veja quem fica sem contrato e quem tem vínculo com o Atlético-MG para 2027",
       "url": "https://ge.globo.com/futebol/times/atletico-mg/noticia/2026/12/07/veja-quem-fica-sem-contrato-e-quem-tem-vinculo-com-o-atletico-mg-para-2027.ghtml",
@@ -7554,25 +7745,6 @@
         "internacional"
       ],
       "sourceBrief": "Como isso aconteceu? Sanabria impede gol de empate do Inter contra o Vasco A segunda-feira marca mais uma data negativa na carreira de Tonny Sanabria.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "b873de4d51580dfddd97",
-      "title": "Benfica procura Lescano, mas Vasco fecha porta para saída do meia",
-      "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/07/benfica-procura-lescano-mas-vasco-fecha-porta-para-saida-do-meia.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-07T05:00:00Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/qT-DoMK3GtU_1UbndxCadEolrYQ=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/i/f/Sa83iBS5AQvyOSNZ3zYw/55681212219-371f276bbf-h.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "vasco"
-      ],
-      "sourceBrief": "Almirante: \"Lescano vem para disputar entre os melhores do Brasileiro em 2027\" Alan Lescano só está no Vasco há três meses, mas se valorizou o",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -9414,25 +9586,6 @@
         "ge-3434"
       ],
       "sourceBrief": "O Grêmio Prudente anunciou a contratação de mais reforços para a Série A3 2027. São eles: o goleiro Thúlio e o volante Menezes. O arqueiro",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "4ff32067a6d494c3c751",
-      "title": "Posição carente em 2026, CSA recorre ao mercado do exterior para buscar centroavante",
-      "url": "https://ge.globo.com/al/futebol/times/csa/noticia/2026/12/05/posicao-carente-em-2026-csa-recorre-ao-mercado-do-exterior-para-buscar-centroavante.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-05T14:58:20Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/pRfDh4JNMKZQ-fWqqY-xOkI9yAQ=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2022/A/U/bsvJDHQkW94AyE4b3Juw/whatsapp-image-2022-08-09-at-22.17.03.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20045"
-      ],
-      "sourceBrief": "CSA busca centroavante; nome de Clessione volta à pauta O CSA espera encontrar o chamado homem-gol na temporada 2027. Pensando nisso, foi buscar no futebol",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -13592,25 +13745,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "9113b62ef262f69971fd",
-      "title": "Atlético-GO negocia com técnico Ricardo Catalá",
-      "url": "https://ge.globo.com/go/futebol/times/atletico-go/noticia/2026/12/02/atletico-go-negocia-com-tecnico-ricardo-catala.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-02T17:36:24Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/mfBGAzEqGH-4HrxImOXlQ7tBVvU=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/0/K/yjXtueRH2EqegYALcoZA/catala.png",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-62261"
-      ],
-      "sourceBrief": "Atlético-GO inicia reformulação com saída do técnico Roger Silva O Atlético-GO abriu negociações e tem conversas avançadas para contratar o técnico Ricardo Catalá, de 44",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "384f7ccbc8a817c3b89f",
       "title": "Palhinha, ídolo de São Paulo e Cruzeiro, morre em acidente de carro em SP",
       "url": "https://ge.globo.com/sp/tem-esporte/futebol/noticia/2026/12/02/palhinha-idolo-do-sao-paulo-morre-em-acidente-de-carro-em-sp.ghtml",
@@ -13895,25 +14029,6 @@
         "cbf-20017"
       ],
       "sourceBrief": "Paysandu anuncia novos zagueiro e volante para a temporada 2027 A poucos dias da reapresentação oficial para a temporada 2027, marcada para a próxima segunda-feira,",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "151bab2d3f67542d6972",
-      "title": "Goiás decide não renovar com Mozart e espera acerto para buscar novo técnico",
-      "url": "https://ge.globo.com/go/futebol/times/goias/noticia/2026/12/02/goias-decide-nao-renovar-com-mozart-e-espera-acerto-para-buscar-novo-tecnico.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-02T14:13:47Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/a-07EycUBvqHvus9awJaZ3TDWAQ=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/1/B/3Ak9Q5TqKXPc6gIJFAZA/07-3-.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20028"
-      ],
-      "sourceBrief": "Goiás vai aclamar novo presidente executivo nesta terça-feira O técnico Mozart não seguirá no comando do Goiás para a temporada 2027. Durante entrevista coletiva após",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -14294,26 +14409,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "29b9540364e53985c2e7",
-      "title": "Bragantino x Fluminense: onde assistir ao vivo, horário e escalações",
-      "url": "https://ge.globo.com/sp/vale-do-paraiba-regiao/futebol/brasileirao-serie-a/noticia/2026/12/02/bragantino-x-fluminense-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-02T06:00:00Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/p0Q3MbNqovbLlqqjRISlsVgcR38=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/A/8/QxfmayQBiEZADz7iAAXw/55241649935-e3cbbbb213-o.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "fluminense",
-        "red-bull-bragantino"
-      ],
-      "sourceBrief": "Bragantino x Fluminense: informações e palpite para o jogo Red Bull Bragantino e Fluminense se enfrentam nesta quarta-feira, 2, pela última rodada do Brasileirão. O",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "256a216991e10cb54162",
       "title": "Com Sassá e Diego Torres, Nacional-AM inicia os treinos para a temporada 2027",
       "url": "https://ge.globo.com/am/futebol/times/nacional-am/noticia/2026/12/02/com-sassa-e-diego-torres-nacional-am-inicia-os-treinos-para-a-temporada-2027.ghtml",
@@ -14385,122 +14480,6 @@
         "ge-8634"
       ],
       "sourceBrief": "Atlético-PI 2 x 2 Chapecoense l Gols l Semifinal (volta) l Brasileiro de Futsal 2026 O Atlético-PI empatou com a Chapecoense em 2 a 2",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "c42a4bbf9a926efc6de2",
-      "title": "Manaus anuncia preparador físico Fernando Melo para temporada 2027",
-      "url": "https://ge.globo.com/am/futebol/times/manaus/noticia/2026/12/01/manaus-anuncia-preparador-fisico-fernando-melo-para-temporada-2027.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-01T22:42:50Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/i1SqXeuzfU2B9JXu-aKFf8WfP3s=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/S/4/9RRTQESDqM1SGrhBeWYA/gemini-generated-image-y48c7y48c7y48c7y.jfif",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-52844"
-      ],
-      "sourceBrief": "Manaus inicia planejamento para 2027 O Manaus anunciou mais um reforço para a temporada 2027, desta vez fora das quatro linhas. O clube confirmou a",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "6cdf8cff51cd2e50e40c",
-      "title": "Itacoatiara contrata lateral Arthur Gomes por empréstimo junto ao Manauara para 2027",
-      "url": "https://ge.globo.com/am/futebol/times/itacoatiara/noticia/2026/12/01/itacoatiara-contrata-lateral-arthur-gomes-por-emprestimo-junto-ao-manauara-para-2027.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-01T22:20:04Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/EG7p8GLV7ab_BcSd7bhfhDka5Fk=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/L/r/gw7XI2T9OsB1uGzneA8Q/gemini-generated-image-b6gqnb6gqnb6gqnb.jfif",
-      "imageCredit": null,
-      "clubIds": [
-        "ge-5296"
-      ],
-      "sourceBrief": "Manauara vence o Itacoatiara e avança direto para as semifinais do returno O Itacoatiara anunciou nesta terça-feira (1º) a contratação, por empréstimo junto ao Manauara,",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "https://ge.globo.com/futebol/times/flamengo/noticia/2026/12/01/jorginho-e-flagrado-em-antidoping-e-conmebol-marca-julgamento-flamengo-prepara-defesa.ghtml",
-      "title": "Segundo ge, Jorginho teve exame antidoping positivo; caso aguarda decisão",
-      "url": "https://ge.globo.com/futebol/times/flamengo/noticia/2026/12/01/jorginho-e-flagrado-em-antidoping-e-conmebol-marca-julgamento-flamengo-prepara-defesa.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-01T21:43:00.000Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/pnJEGPAC3kc1X440KaZs0MooYb4=/0x0:3000x2000/1000x0/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/S/8/7p05AjSWAlRhVwsJDjng/agif26091817564388.jpg",
-      "imageCredit": "Jorge Rodrigues/AGIF · via ge",
-      "clubIds": [
-        "flamengo"
-      ],
-      "sourceBrief": null,
-      "author": "Raphael Zarko",
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília",
-      "impactStartedAt": "2026-12-03T00:23:12.507Z",
-      "impactUntil": "2026-12-05T00:23:12.507Z"
-    },
-    {
-      "id": "5a5831744d4f95c5730e",
-      "title": "Juventude anuncia renovação com lateral-esquerdo Diogo Barbosa",
-      "url": "https://ge.globo.com/rs/futebol/times/juventude/noticia/2026/12/01/juventude-anuncia-renovacao-com-lateral-esquerdo-diogo-barbosa.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-01T21:40:41Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/bj5Uw2Dae92KNIbR-Ji6P2PKmYI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/n/H/EN0AE5QsS0leaLmswIkw/juve-x-londrina.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20027"
-      ],
-      "sourceBrief": "Pré-temporada do Juventude começa em dezembro O Juventude confirmou, nesta terça-feira, a renovação com o lateral-esquerdo Diogo Barbosa. O atleta, que terminou a disputa da",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "9771204ba1592e12cf64",
-      "title": "Araguaína lança novas camisas para 2027 e abre pré-venda para torcedores",
-      "url": "https://ge.globo.com/to/futebol/times/araguaina/noticia/2026/12/01/araguaina-lanca-novas-camisas-para-2027-e-abre-pre-venda-para-torcedores.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-01T21:20:21Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/Lqrve3cV2sPE6rWzoIPF3DRwSMg=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/M/0/wTxJAcQmOgetBIq40RoA/copia-de-foto-e-montagem-vertical-63-.png",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-21745"
-      ],
-      "sourceBrief": "Camisas do Araguaína para a temporada 2027 Reprodução/Redes sociais do Araguaína O Araguaína Futebol e Regatas lançou oficialmente, em suas redes sociais, as duas camisas",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "8fff9d7a0bcfdb2448e8",
-      "title": "Santa Cruz-AC apresenta elenco e comissão técnica nesta quarta-feira para temporada 2027",
-      "url": "https://ge.globo.com/ac/futebol/times/santa-cruz-ac/noticia/2026/12/01/santa-cruz-ac-apresenta-elenco-e-comissao-tecnica-nesta-quarta-feira-para-temporada-2027.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-01T21:12:01Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/v9hKOQtY11AeCJiLqq_f0511PB4=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/m/A/ncAxcOQu6iASkBvjkqBg/img-20261201-wa0065.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "ge-9306"
-      ],
-      "sourceBrief": "Santa Cruz-AC vence Rio Branco-AC e fatura título inédito do Campeonato Acreano O Santa Cruz-AC, atual campeão estadual, apresenta oficialmente sua comissão técnica e o",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
