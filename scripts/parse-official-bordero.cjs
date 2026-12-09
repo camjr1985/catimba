@@ -44,7 +44,7 @@ function parseOfficialBordero(text,expected){
  }
  if(values.grossRevenueBRL!==null&&values.grossRevenueBRL<0)throw Error('Negative gross revenue.');
  if(values.totalAttendance!==null&&values.paidAttendance!==null&&values.paidAttendance>values.totalAttendance)throw Error('Paid attendance exceeds total.');
- if(Object.keys(evidence).length===0)throw Error('Unsupported or scanned PDF; no labelled values confirmed.');
+ if(values.grossRevenueBRL===null||![values.totalAttendance,values.paidAttendance,values.ticketsSold].some(value=>value!==null))throw Error('Unsupported or partial PDF; gross revenue and an explicit quantity are required.');
  return {...values,financialStatus:'parsed-official-pdf',parserVersion:VERSION,evidencePage:Math.min(...Object.values(evidence)),evidencePages:evidence,evidenceNote:expected.competition==='amazonense'?'Total de ingressos utilizados, incluindo gratuidades, conforme o boletim. Capacidade, vendidos e pagantes não são inferidos.':'Valores com rótulos explícitos no boletim; vendidos não são tratados como público presente.'};
 }
 module.exports={parseOfficialBordero,amount,quantity,VERSION};

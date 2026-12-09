@@ -34,7 +34,10 @@ async function enrich(snapshots,{now=Date.now(),read=extract,maxPdfs=MAX_PDFS}={
  // Sequential, strictly bounded requests: no visitor fan-out and no retry loop against unavailable hosts.
  for(const {row,index,position} of candidates.slice(0,maxPdfs)){
   attempted++;counts[index].attempted++;let next={...row,financialCheckedAt:stamp};
-  try{const values=await read(row);next={...next,...values,financialFetchedAt:stamp,financialCheckStatus:'parsed'};parsed++;counts[index].parsed++;}
+  try{const values=await read(row);
+   // A partial extraction cannot erase a previously verified numeric fact.
+   for(const field of ['totalAttendance','paidAttendance','ticketsSold','stadiumCapacity','matchCapacity','grossRevenueBRL','netRevenue'])if(typeof row[field]==='number'&&Number.isFinite(row[field])&&(values[field]===null||values[field]===undefined))throw Error('partial-read-would-drop-verified-field');
+   next={...next,...values,financialFetchedAt:stamp,financialCheckStatus:'parsed'};parsed++;counts[index].parsed++;}
   catch{next.financialCheckStatus='unavailable-or-unsupported';failed++;counts[index].failed++;}
   outputs[index].items[position]=next;
  }
