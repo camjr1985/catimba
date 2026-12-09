@@ -35,8 +35,9 @@ function sourceDate(value) {
 }
 function titleKey(value) { return String(value).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim(); }
 function validTitle(title) { return typeof title === 'string' && title.trim() === title && title.length > 0 && title.length <= 200 && !/[\x00-\x1f\x7f]/.test(title); }
+function isClipTitle(title){const text=titleKey(title);return /#shorts|\bshorts?\b|\bcortes\b/.test(text)||/^(?:corte|trecho)(?:\s*[:|–—-]|\s+d[oa]\s+(?:jornal|resenha|live|entrevista))/.test(text)||/[|–—]\s*corte\s*$/.test(text);}
 function isJournalTitle(title) {
-  return validTitle(title) && /\bjornal (?:expresso|do resenha)\b/.test(titleKey(title)) && !/(?:\b(?:corte|cortes|short|shorts)\b|#shorts)/.test(titleKey(title));
+  return validTitle(title) && /\bjornal (?:expresso|do resenha)\b/.test(titleKey(title)) && !isClipTitle(title);
 }
 // Official Atom + watch metadata + oEmbed + dated programme cover were checked.
 // This exact edition has no programme name in its title. No general upload rule.
@@ -49,12 +50,17 @@ function isVerifiedEdition(video) {
   return plain(video) && VERIFIED_EDITIONS.some(edition => edition.id === video.id && edition.title === video.title && edition.publishedAt === video.publishedAt);
 }
 function programmeEvidence(description,video){
- if(typeof description!=='string'||description.length>10000||/(?:#shorts|\bneste corte\b|\bneste trecho\b)/i.test(description)||/\b(?:corte|cortes|short|shorts)\b/i.test(video.title))return null;
+ if(typeof description!=='string'||description.length>10000||/(?:#shorts|\bneste corte\b|\bneste trecho\b)/i.test(description)||isClipTitle(video.title))return null;
  const text=description.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
  const heading=/(?:^|[.!?]\s+)o jornal do resenha (?:explica|traz|apresenta|analisa|acompanha)\b/.test(text.slice(0,700));
  const producer=/(?:^|\n)jornal produzido (?:com|por)\b/.test(text)&&/vinheta original:[^\n]*jornal do resenha/.test(text);
- if(!heading&&!producer)return null;
- return {sourceUrl:FEED_URL,videoId:video.id,publishedAt:video.publishedAt,kind:heading?'content-description':'producer-description',descriptionSha256:createHash('sha256').update(description).digest('hex')};
+ const labelled=/(?:^|\n)tambem no spotify:\s*jornal (?:do resenha|expresso(?: do resenha)?)\.?\s*(?:\n|$)/.test(text);
+ const episode=/(?:^|\s)https:\/\/open\.spotify\.com\/episode\/[a-z0-9]{22}(?:\?[^\s]*)?(?=\s|$)/.test(text);
+ const dates=[...text.matchAll(/(?:^|\n)edicao (\d{2})\/(\d{2})\/(20\d{2})(?:\.|\s|$)/g)];
+ let dated=false;if(dates.length===1){try{const expected=`${dates[0][3]}-${dates[0][2]}-${dates[0][1]}`;dated=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(video.publishedAt))===expected;}catch{}}
+ const identifiedEdition=labelled&&episode&&dated;
+ if(!heading&&!producer&&!identifiedEdition)return null;
+ return {sourceUrl:FEED_URL,videoId:video.id,publishedAt:video.publishedAt,kind:heading||identifiedEdition?'content-description':'producer-description',descriptionSha256:createHash('sha256').update(description).digest('hex')};
 }
 function validProgramme(value,video){return exact(value,['sourceUrl','videoId','publishedAt','kind','descriptionSha256'])&&value.sourceUrl===FEED_URL&&value.videoId===video.id&&value.publishedAt===video.publishedAt&&['content-description','producer-description'].includes(value.kind)&&/^[a-f0-9]{64}$/.test(value.descriptionSha256);}
 function isJournalEntry(video) {

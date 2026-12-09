@@ -20,6 +20,7 @@ function descendants(node){return [node,...node.children.filter(child=>typeof ch
 
 (async()=>{
  const {normalizeNews,filterNews,filterNewsClubs,clubCompetitions,mountNews,newsImageUrl,chooseNewsSnapshot,MAX_NEWS_ITEMS,MAX_NEWS_BYTES,CLUB_DIRECTORY}=await import('./news.js');
+ const chooseAtFixture=choices=>{const actualNow=Date.now;try{Date.now=()=>NOW;return chooseNewsSnapshot(choices);}finally{Date.now=actualNow;}};
  const {NEWS_CLUBS,findNewsClub,getNewsClub,inferNewsClubIds}=await import('./news-clubs.js');
  const {getClubLogoSources}=await import('./club-logos.js');
  const store=await import('./news-store.js?v=20261130-noticias-tv');
@@ -39,10 +40,11 @@ function descendants(node){return [node,...node.children.filter(child=>typeof ch
  console.log('OK real seed: attributed headlines, dates, three regions/topics and unique items within the club-aware limit');
  const enriched={...clean,maxItems:180,clubFeeds:[{clubId:'flamengo',available:true}]};
  const general={...clean,maxItems:60,clubFeeds:[],updatedAt:new Date(NOW).toISOString()};
- assert.equal(chooseNewsSnapshot([general,enriched]),general);assert.equal(chooseNewsSnapshot([enriched,general]),general);
- const latest={...enriched,updatedAt:new Date(NOW).toISOString()};assert.equal(chooseNewsSnapshot([enriched,latest]),latest);
+ assert.equal(chooseAtFixture([general,enriched]),general);assert.equal(chooseAtFixture([enriched,general]),general);
+ const latest={...enriched,updatedAt:new Date(NOW).toISOString()};assert.equal(chooseAtFixture([enriched,latest]),latest);
  assert.equal(normalizeNews(enriched,{now:NOW}).maxItems,180);assert.equal(normalizeNews(enriched,{now:NOW}).clubFeeds[0].clubId,'flamengo');
- const expanded={...clean,maxItems:MAX_NEWS_ITEMS,clubFeeds:clean.clubFeeds,updatedAt:new Date(NOW).toISOString()};assert.equal(chooseNewsSnapshot([enriched,expanded]),expanded);
+ const expanded={...clean,maxItems:MAX_NEWS_ITEMS,clubFeeds:clean.clubFeeds,updatedAt:new Date(NOW).toISOString()};assert.equal(chooseAtFixture([enriched,expanded]),expanded);
+ const realClock=Date.now;try{Date.now=()=>NOW+WEEK+3600000;assert.equal(chooseNewsSnapshot([general,enriched]),null,'Expired snapshots are still rejected at the explicit late clock');}finally{Date.now=realClock;}
  console.log('OK the newest validated snapshot wins independently of edition coverage, while cached metadata remains usable');
 
  const invalid=[{...first,publishedAt:null},{...first,publishedAt:'invalid'},{...first,publishedAt:new Date(NOW-WEEK-1).toISOString()},

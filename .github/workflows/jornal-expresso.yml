@@ -28,6 +28,7 @@ jobs:
       - name: Conferir o coletor sem rede
         run: |
           node scripts/test-jornal-expresso.cjs
+          node jornal-description-qa.cjs
           node shows-automatic-qa.cjs
       - name: Recuperar o último jornal de uma origem imutável
         uses: actions/github-script@v9
