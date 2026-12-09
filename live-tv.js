@@ -1,4 +1,5 @@
-import {TV_COMPETITIONS,fetchTVSchedule,fetchTVMatch,filterTVGames,tvBrazilDate,validTVDate} from './live-tv-data.js?v=d1207';
+import {createMatchEventList} from './match-event-list.js?v=d1209';
+import {TV_COMPETITIONS,fetchTVSchedule,fetchTVMatch,filterTVGames,tvBrazilDate,validTVDate} from './live-tv-data.js?v=d1209';
 import {REGIONS,resolveTeamUF} from './football-regions.js?v=20261130-regioes';
 import {fetchOfficialMatchDocument} from './official-match-documents.js?v=d1207';
 
@@ -48,7 +49,7 @@ export function mountLiveTV(container,{getOfficialLinks=()=>[]}={}){
     const brand=make('div',undefined,'live-tv-brand');brand.append(make('strong','CATIMBA'),make('span','DO CARLINHOS E TIBA'));for(const [src,alt] of [['assets/logo-resenha.png?v=20261203-resenha-1','Logo do Resenha Esporte+'],['assets/logo-tiba-cast.png','Logo do Tiba Cast']]){const image=make('img');image.src=src;image.alt=alt;image.width=40;image.height=40;brand.append(image);}brand.append(make('span',config()?.label||'Futebol'));screen.append(brand);
     if(!game){emptyGuide.append(make('p',loading?'Buscando partidas…':'Escolha outra data ou use a última rodada com jogos. Depois selecione uma partida para abrir o placar da transmissão.'));let official=[];try{official=getOfficialLinks({competition:competition.value,season:date.value.slice(0,4),uf:config()?.uf,region:region.value})||[];}catch{}for(const item of Array.isArray(official)?official:[]){const anchor=link(item.label||item.name||'Consultar documentos oficiais',item.url||item.href);if(anchor)emptyGuide.append(anchor);}return;}
     screen.append(make('p',`${game.stadium} · ${when(game.kickoff)} (Lisboa)`,'live-tv-stadium'));
-    const scoreboard=make('div',undefined,'live-tv-scoreboard'),result=make('div',undefined,'live-tv-score');result.append(make('strong',`${score(game.homeScore)} × ${score(game.awayScore)}`),make('span',`${game.statusText}${game.clock?` · ${game.clock}`:''}`));scoreboard.append(crest(game.homeTeam),result,crest(game.awayTeam));screen.append(scoreboard);
+    const scoreboard=make('div',undefined,'live-tv-scoreboard'),result=make('div',undefined,'live-tv-score');result.append(make('strong',`${score(game.homeScore)} × ${score(game.awayScore)}`),make('span',`${game.statusText}${game.clock?` · ${game.clock}`:''}`));scoreboard.append(crest(game.homeTeam),result,crest(game.awayTeam));screen.append(scoreboard,createMatchEventList(document,game));
     if(game.stale||data?.stale)screen.append(make('p','Última consulta guardada · aguardando atualização da fonte','live-tv-stale'));
     const stats=make('table',undefined,'live-tv-stats'),head=make('thead'),row=make('tr');stats.append(make('caption','Estatísticas da partida'));
     for(const label of [game.home,'Estatística',game.away]){const th=make('th',label);th.scope='col';row.append(th);}head.append(row);stats.append(head);

@@ -324,3 +324,5 @@ export async function fetchLiveMatch(fixture,{force=false}={}) {
   inFlight.set(flightKey,task);
   try{return await task;}finally{if(inFlight.get(flightKey)===task)inFlight.delete(flightKey);}
 }
+
+export {eventList as normalizeMatchEvents};

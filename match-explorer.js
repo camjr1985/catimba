@@ -1,4 +1,5 @@
-import { fetchLiveMatch } from './live-match-data.js?v=d1207';
+import {createMatchEventList} from './match-event-list.js?v=d1209';
+import { fetchLiveMatch } from './live-match-data.js?v=d1209';
 
 const clean=value=>typeof value==='string'?value.trim().slice(0,120):'';
 const score=value=>Number.isInteger(value)&&value>=0?String(value):'—';
@@ -17,14 +18,14 @@ export function mountMatchExplorer(container,{fixtures:initialFixtures=[],getRes
   const status=make('p','match-explorer__status');status.setAttribute('role','status');
   const summary=make('div','match-explorer__summary');
   const heading=make('h3','match-explorer__title','Escolha um jogo'),scoreboard=make('p','match-explorer__score');summary.append(heading,scoreboard);
-  const statistics=make('div','match-explorer__statistics'),lineups=make('div','match-explorer__lineups');
+  const events=make('div','match-explorer__events'),statistics=make('div','match-explorer__statistics'),lineups=make('div','match-explorer__lineups');
   const footer=make('p','match-explorer__source');
-  root.append(controls,status,summary,statistics,lineups,footer);container.append(root);
+  root.append(controls,status,summary,events,statistics,lineups,footer);container.append(root);
   let fixtures=[],results={},generation=0,loading=false,lastEvent='',lastResultTime='',optionsKey='',shownFixture='';
   const readResults=()=>{try{return typeof getResults==='function'?getResults()||results:results;}catch{return results;}};
   const selectedFixture=()=>fixtures.find(game=>game.id===choose.value);
   function setLoading(value){loading=value;refresh.setAttribute('aria-disabled',String(value));refresh.textContent=value?'Consultando…':'Atualizar jogadores';}
-  function clearDetails(){statistics.replaceChildren();lineups.replaceChildren();footer.replaceChildren();scoreboard.textContent='';}
+  function clearDetails(){events.replaceChildren();statistics.replaceChildren();lineups.replaceChildren();footer.replaceChildren();scoreboard.textContent='';}
   function roster(team,name,data){
     const section=make('section','match-explorer__team');section.append(make('h4','',name));
     if(team?.formation)section.append(make('p','match-explorer__formation',`Formação da fonte: ${clean(team.formation)}`));
@@ -58,6 +59,7 @@ export function mountMatchExplorer(container,{fixtures:initialFixtures=[],getRes
         const label=make('th','',clean(stat.label));label.scope='row';row.append(make('td','',metric('home')),label,make('td','',metric('away')));body.append(row);}
       table.append(body);statistics.append(table);
     }
+    events.replaceChildren(createMatchEventList(document,data));
     lineups.append(roster(data.lineups?.home,fixture.home,data),roster(data.lineups?.away,fixture.away,data));
     const url=sourceUrl(data.sourceUrl);if(url){const link=make('a','','Conferir este jogo na ESPN');link.href=url;link.target='_blank';link.rel='noopener noreferrer';footer.append(link);}
     if(data.fetchedAt)footer.append(document.createTextNode(` · ${data.stale?'Cópia':'Consulta'}: ${when(data.fetchedAt)} (Lisboa)`));
