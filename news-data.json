@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T02:05:58Z",
+  "updatedAt": "2026-12-09T02:37:41Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-09T02:05:58Z",
+      "lastSuccessAt": "2026-12-09T02:37:41Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-09T02:05:58Z",
+      "lastSuccessAt": "2026-12-09T02:37:41Z",
       "error": null
     }
   ],
@@ -1767,6 +1767,42 @@
     }
   ],
   "items": [
+    {
+      "id": "005dd61be69eb8cc3601",
+      "title": "André pede rescisão de contrato com o Corinthians em meio à negociação com o Napoli",
+      "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/08/andre-notifica-corinthians-e-cogita-rescisao-em-meio-a-negociacao-com-o-napoli.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-09T02:29:14Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/OPmpbHQWwz36zBkrwE01hT1NdB8=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/i/k/kKzCT2QVa4n61qZatXLQ/agif26052422182320.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "corinthians"
+      ],
+      "sourceBrief": "Diego Cerri recusa convite do Corinthians em semana de planejamento para 2027 O volante André notificou o Corinthians por e-mail nesta terça-feira e manifestou o",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "3b72340eb63fcbf02f63",
+      "title": "Veja os resultados do segundo dia da KNN Cup Sub-15",
+      "url": "https://ge.globo.com/sc/futebol/noticia/2026/12/08/veja-os-resultados-do-segundo-dia-da-knn-cup-sub-15.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-09T02:05:14Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/WetjW9fK48PG-Lle144-jH7p6Cg=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/L/n/nAPJOuQO6vGle2cYQ4Cg/img-5178.jpg.jpeg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "A KNN Cup Sub-15 teve mais quatro jogos disputados nesta terça-feira, no CT do Barra, em Itajaí. A segunda rodada da fase de grupos terminou",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
     {
       "id": "230da836300f47c3690d",
       "title": "Sesc-Flamengo se impõe contra o Minas em BH, vence e segue invicto na Superliga Feminina",
@@ -5151,23 +5187,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "1ad324d70794a672ca06",
-      "title": "De olho em 2027: veja jogos de Sport, Náutico e Santa Cruz contra Botafogo e Internacional na Série B",
-      "url": "https://ge.globo.com/pe/futebol/noticia/2026/12/08/de-olho-em-2027-veja-jogos-de-sport-nautico-e-santa-cruz-contra-botafogo-e-internacional-na-serie-b.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-08T07:00:01Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/lk4HBd2_k6rp69-JMiS5UCL-mGI=/s.glbimg.com/es/ge/f/original/2015/08/08/dsc_0339.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Em 2003, Sport bate Botafogo por 3 a 1 na Ilha do Retiro, pela Série B A Série B de 2027 terá reencontros de Sport,",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "e59a320709ea2612792b",
       "title": "Entenda como o Coritiba planeja oportunizar jovens durante o Campeonato Paranaense",
       "url": "https://ge.globo.com/pr/futebol/times/coritiba/noticia/2026/12/08/entenda-como-o-coritiba-planeja-oportunizar-jovens-durante-o-campeonato-paranaense.ghtml",
@@ -5508,25 +5527,6 @@
         "cbf-20050"
       ],
       "sourceBrief": "Ex-Santos vestirá as cores do Nacional-AM em 2027 O Nacional-AM começou a preparação para a temporada 2027 sem precisar diminuir a intensidade dos treinamentos para",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "6c32285cd802a1170bc1",
-      "title": "Corinthians registra déficit de R$ 392,2 milhões até outubro em 2026",
-      "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/07/corinthians-registra-deficit-de-r-3922-milhoes-ate-outubro-de-2026.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-08T02:31:22Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/8L_BTJG7qdpobySlSMN3LogY4iM=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/7/i/85DcD9RsmKIG6EgYkmPQ/whatsapp-image-2026-11-28-at-17.04.17.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "corinthians"
-      ],
-      "sourceBrief": "Presidente eleito do Corinthians confirma a contratação do Ricardinho como novo executivo O Corinthians registrou déficit de R$ 392,2 milhões até o mês de outubro",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
