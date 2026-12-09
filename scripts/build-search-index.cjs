@@ -3,6 +3,7 @@
 const fs=require('node:fs');
 const path=require('node:path');
 const {buildSnapshot}=require('./build-news-pages.cjs');
+const {formatNewsPublication}=require('../news-time.js');
 
 const ROOT=path.resolve(__dirname,'..');
 const SITE_BASE='https://catimbafutebol.com.br/';
@@ -27,7 +28,7 @@ function pageHead(html){
 function canonicalURL(value){
   if(typeof value!=='string')throw Error('Missing canonical URL');
   let url;try{url=new URL(value);}catch{throw Error('Malformed canonical URL');}
-  if(url.href!==value||url.protocol!=='https:'||url.origin!==new URL(SITE_BASE).origin||url.username||url.password||url.port||url.search||url.hash||!(url.pathname==='/'||/^\/cronica-(?:carlinhos|tiba)\.html$/.test(url.pathname)||/^\/noticias\/[a-f0-9]{16}\/$/.test(url.pathname)))throw Error('Canonical URL outside the public sitemap scope: '+value);
+  if(url.href!==value||url.protocol!=='https:'||url.origin!==new URL(SITE_BASE).origin||url.username||url.password||url.port||url.search||url.hash||!(url.pathname==='/'||url.pathname==='/noticias/'||url.pathname==='/selecao-campeonato.html'||/^\/cronica-(?:carlinhos|tiba)\.html$/.test(url.pathname)||/^\/noticias\/[a-f0-9]{16}\/$/.test(url.pathname)))throw Error('Canonical URL outside the public sitemap scope: '+value);
   return url.href;
 }
 function canonicalFromHTML(html){
@@ -41,7 +42,7 @@ function isNoindex(html){
 function publicPageRecords(input){
   if(input?.siteBase!==SITE_BASE)throw Error('Search index requires the production HTTPS apex');
   const snapshot=buildSnapshot(input);
-  return[{path:'index.html',url:SITE_BASE},...['cronica-carlinhos.html','cronica-tiba.html'].map(relative=>({path:relative,url:new URL(relative,SITE_BASE).href})),...snapshot.pages.map(page=>({path:page.path+'index.html',url:page.canonical}))];
+  return[{path:'index.html',url:SITE_BASE},...['cronica-carlinhos.html','cronica-tiba.html'].map(relative=>({path:relative,url:new URL(relative,SITE_BASE).href})),{path:'noticias/index.html',url:new URL('noticias/',SITE_BASE).href},{path:'selecao-campeonato.html',url:new URL('selecao-campeonato.html',SITE_BASE).href},...snapshot.pages.map(page=>({path:page.path+'index.html',url:page.canonical}))];
 }
 function collectURLs(records,{readPage}={}){
   if(!Array.isArray(records)||!records.length||typeof readPage!=='function')throw Error('Public page records and a local HTML reader are required');
@@ -65,14 +66,60 @@ function sitemapXML(urls){
   return'<?xml version="1.0" encoding="UTF-8"?>\n<!-- '+MARKER+' -->\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+values.map(url=>'  <url><loc>'+escapeXML(url)+'</loc></url>').join('\n')+'\n</urlset>\n';
 }
 function robotsTXT(){return'# '+MARKER+'\nUser-agent: *\nAllow: /\n\nSitemap: '+SITE_BASE+'sitemap.xml\n';}
+function archiveHTML(snapshot){
+  const e=escapeXML,canonical=new URL('noticias/',SITE_BASE).href;
+  return `<!doctype html>
+<!-- ${MARKER} -->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <title>Arquivo de resumos de futebol | Catimba</title>
+  <meta name="description" content="Consulte os resumos de futebol publicados no Catimba, com fontes identificadas e links para cada publicação.">
+  <link rel="canonical" href="${canonical}">
+  <link rel="stylesheet" href="../news-article.css?v=20261201-dominio-1">
+  <link rel="stylesheet" href="../site-credit.css?v=20261202-jogos-hoje-1">
+  <link rel="stylesheet" href="../site-theme.css?v=20261202-palpites-1">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <meta name="theme-color" content="#111111">
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para os resumos</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../" aria-label="Catimba, página inicial"><span class="brand-mark">CATIMBA</span> <small>DO CARLINHOS E TIBA</small></a>
+    <nav class="primary-nav" aria-label="Navegação principal"><a href="../?secao=news" aria-current="page">Notícias</a><a href="../?secao=tables">Tabelas</a><a href="../?secao=picks">Palpites</a><a href="../?secao=tv">Jogos</a></nav>
+  </div></header>
+  <main class="shell" id="conteudo" tabindex="-1">
+    <nav class="breadcrumbs" aria-label="Você está em"><a href="../?secao=news">Notícias</a> <span aria-hidden="true">/</span> Resumos publicados</nav>
+    <section class="article" aria-labelledby="archive-title">
+      <p class="kicker">Futebol com fonte</p>
+      <h1 id="archive-title">Arquivo de resumos</h1>
+      <p class="subtitle">Sínteses de notícias de futebol publicadas no Catimba, com as fontes identificadas.</p>
+      <p class="verification">As datas abaixo indicam a publicação na fonte original.</p>
+      <nav class="related" aria-labelledby="archive-list-title">
+        <h2 id="archive-list-title">Resumos publicados no Catimba</h2>
+        <ul>
+${snapshot.items.map(item=>`          <li><a href="${e(item.key)}/">${e(item.title)}<small>Resumo do Catimba · Fonte: ${e(item.sourceName)} · Publicação na fonte: <time datetime="${e(item.publishedAt)}">${e(formatNewsPublication(item))}</time></small></a></li>`).join('\n')}
+        </ul>
+      </nav>
+      <p class="verification"><a href="../selecao-campeonato.html">Confira também a seleção oficial do Brasileirão 2026</a>.</p>
+    </section>
+    <footer class="site-footer"><p><strong>CATIMBA</strong> · futebol e resenha de Carlinhos e Tiba.</p><a href="../?secao=news">Voltar às notícias</a><p class="site-credit"><a href="https://digitalagiletechnology.com/" target="_blank" rel="noopener noreferrer">© 2026 Digital Agile Technology · Carlos Alexandre Marques Junior</a></p></footer>
+  </main>
+</body>
+</html>
+`;
+}
 function createOutputs({rootDir=ROOT,input}={}){
   const root=path.resolve(rootDir);
-  const records=publicPageRecords(input??JSON.parse(fs.readFileSync(path.join(root,'news-pages-data.json'),'utf8').replace(/^\uFEFF/,'')));
-  const urls=collectURLs(records,{readPage:relative=>fs.readFileSync(path.join(root,relative),'utf8')});
-  return{urls,files:[{path:'robots.txt',content:robotsTXT()},{path:'sitemap.xml',content:sitemapXML(urls)}]};
+  const data=input??JSON.parse(fs.readFileSync(path.join(root,'news-pages-data.json'),'utf8').replace(/^\uFEFF/,''));
+  const records=publicPageRecords(data),archive=archiveHTML(buildSnapshot(data));
+  const urls=collectURLs(records,{readPage:relative=>relative==='noticias/index.html'?archive:fs.readFileSync(path.join(root,relative),'utf8')});
+  return{urls,files:[{path:'robots.txt',content:robotsTXT()},{path:'sitemap.xml',content:sitemapXML(urls)},{path:'noticias/index.html',content:archive}]};
 }
 function persistOutputs(outputs,{rootDir=ROOT,check=false}={}){
-  if(!outputs||!Array.isArray(outputs.files)||outputs.files.length!==2||outputs.files.map(row=>row.path).sort().join(',')!=='robots.txt,sitemap.xml')throw Error('Only the two search discovery files may be written');
+  if(!outputs||!Array.isArray(outputs.files)||outputs.files.length!==3||outputs.files.map(row=>row.path).sort().join(',')!=='noticias/index.html,robots.txt,sitemap.xml')throw Error('Only the search discovery files and summary archive may be written');
   const root=path.resolve(rootDir);
   for(const file of outputs.files){
     if(typeof file.content!=='string'||!file.content.includes(MARKER))throw Error('Missing generated-file marker');
@@ -80,13 +127,13 @@ function persistOutputs(outputs,{rootDir=ROOT,check=false}={}){
     if(check){if(previous!==file.content)throw Error('Search discovery file is stale or missing: '+file.path);}
     else if(exists&&!previous.includes(MARKER))throw Error('Refusing to overwrite an unrelated file: '+file.path);
   }
-  if(!check)for(const file of outputs.files)fs.writeFileSync(path.join(root,file.path),file.content,'utf8');
+  if(!check)for(const file of outputs.files){const target=path.join(root,file.path);fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,file.content,'utf8');}
   return outputs.urls.length;
 }
 function main(argv=process.argv.slice(2)){
   if(argv.some(arg=>arg!=='--check')||argv.length>1)throw Error('Usage: node scripts/build-search-index.cjs [--check]');
   const outputs=createOutputs();persistOutputs(outputs,{check:argv.includes('--check')});
-  console.log((argv.includes('--check')?'Checked':'Built')+' robots.txt and sitemap.xml: '+outputs.urls.length+' existing canonical pages; no invented lastmod or News publication dates.');
+  console.log((argv.includes('--check')?'Checked':'Built')+' robots.txt, sitemap.xml and the summary archive: '+outputs.urls.length+' existing canonical pages; no invented lastmod or News publication dates.');
 }
-module.exports={ROOT,SITE_BASE,MARKER,escapeXML,attributes,pageHead,canonicalURL,canonicalFromHTML,isNoindex,publicPageRecords,collectURLs,sitemapXML,robotsTXT,createOutputs,persistOutputs,main};
+module.exports={ROOT,SITE_BASE,MARKER,escapeXML,attributes,pageHead,canonicalURL,canonicalFromHTML,isNoindex,publicPageRecords,collectURLs,sitemapXML,robotsTXT,archiveHTML,createOutputs,persistOutputs,main};
 if(require.main===module){try{main();}catch(error){console.error(error.message);process.exitCode=1;}}
