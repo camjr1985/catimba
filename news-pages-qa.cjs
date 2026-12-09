@@ -38,6 +38,10 @@ function clone(value) { return JSON.parse(JSON.stringify(value)); }
     const html = fs.readFileSync(filename, 'utf8');
     assert.equal(html, page.html, `${page.path} must match its verified input`);
     assert.ok(html.includes(HTML_MARKER));
+    const breadcrumb=html.match(/<nav class="breadcrumbs"[\s\S]*?<\/nav>/)?.[0];
+    assert.ok(breadcrumb.includes('<a href="../">Arquivo de resumos</a>'),'Every summary has a keyboard-accessible return to its archive');
+    assert.equal(new URL('../',page.canonical).href,input.siteBase+'noticias/');
+    assert.ok(html.includes('<a href="../">Ver todos os resumos</a>'),'The archive remains reachable after reading');
     assert.ok(/^<!doctype html>/u.test(html));
     assert.match(html, /<html lang="pt-BR">/u);
     assert.ok(!/<(?:dialog|iframe|form|input|textarea)\b/iu.test(html), 'Standalone public reading requires no app, modal or editor');
