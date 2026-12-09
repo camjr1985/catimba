@@ -1,0 +1,36 @@
+name: PR85 · regressão real do boletim parcial
+on:
+  push:
+    branches: ['codex/pr85-source-validation-20261209']
+    paths: ['.github/workflows/pr85-real.yml']
+permissions:
+  contents: read
+jobs:
+  real-document:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: bbf3e636ece598c9dad5b04ccaf7993db25e2b79
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+      - name: Conferir documento real sem publicar dados
+        run: |
+          node <<'NODE'
+          const assert=require('node:assert/strict'),fs=require('node:fs'),{enrich}=require('./scripts/update-bordero-values.cjs');
+          (async()=>{
+            const raw=JSON.parse(fs.readFileSync('official-state-documents-data.json'));
+            const record=raw.items.find(r=>r.reportId==='faf-am:2026:19');
+            const input={version:1,updatedAt:raw.updatedAt,items:[record]},before=JSON.stringify(input);
+            const out=await enrich([input],{maxPdfs:1});
+            assert.equal(JSON.stringify(input),before);
+            assert.equal(out.outputs[0].items[0].totalAttendance,981);
+            assert.equal(out.outputs[0].items[0].grossRevenueBRL,3540);
+            console.log('REAL_PARTIAL_PDF',JSON.stringify({report:out.report,record:out.outputs[0].items[0]}));
+          })().catch(e=>{console.error(e.message);process.exitCode=1;});
+          NODE
+      - run: git diff --exit-code
