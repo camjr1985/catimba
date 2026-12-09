@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T23:09:58Z",
+  "updatedAt": "2026-12-09T23:14:58Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-09T23:09:58Z",
+      "lastSuccessAt": "2026-12-09T23:14:58Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-09T23:09:58Z",
+      "lastSuccessAt": "2026-12-09T23:14:58Z",
       "error": null
     }
   ],
@@ -1767,6 +1767,25 @@
     }
   ],
   "items": [
+    {
+      "id": "1f46f24baa4efb1981bd",
+      "title": "Vila Nova indica OBA à CBF para instalação da tecnologia de impedimento semiautomático",
+      "url": "https://ge.globo.com/go/futebol/times/vila-nova/noticia/2026/12/09/vila-nova-indica-oba-a-cbf-para-instalacao-da-tecnologia-de-impedimento-semiautomatico.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-09T23:10:34Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/GzjNrUwYdr17B-OjkV9Pi6LMipE=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/T/2/ow15KpQvyhlJGBgwi0qg/whatsapp-image-2026-10-31-at-16.13.49.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20079"
+      ],
+      "sourceBrief": "Vila Nova pode mandar clássico com o Goiás no Antônio Accioly O Vila Nova enviou nesta semana um ofício à CBF indicando o Onésio Brasileiro",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
     {
       "id": "57d19bbd9475faa96151",
       "title": "Resumo da Central: Carrascal quer sair do Fla, André na Justiça contra o Timão e Santos de olho em Ganso",
@@ -12528,25 +12547,6 @@
         "mirassol"
       ],
       "sourceBrief": "Mirassol anuncia saída do técnico Rafael Guanaes após temporada histórica O Mirassol vai para o terceiro ano consecutivo na elite do futebol brasileiro em 2027.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "bef43a7e71125c0c40ee",
-      "title": "Vila Nova encaminha contratação do zagueiro Breno Bora em definitivo",
-      "url": "https://ge.globo.com/go/futebol/times/vila-nova/noticia/2026/12/04/vila-nova-encaminha-contratacao-do-zagueiro-breno-bora-em-definitivo.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-04T15:25:12Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/mrx1lVs52pgYUOkDAtGhkeG-ScA=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/3/1/GfRh4CRqSbBqT4MfkM6A/55642265817-2c1c84cbf1-k.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20079"
-      ],
-      "sourceBrief": "Vila renova contrato com os goleiros Helton Leite e Dalberson O Vila Nova está prestes a contratar o zagueiro Breno Bora em definitivo. O clube",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
