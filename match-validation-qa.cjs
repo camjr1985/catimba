@@ -1,0 +1,13 @@
+const assert=require('node:assert/strict'),{compareMatch:c,mayCheck,identity}=require('./scripts/match-validation.cjs');
+const now=Date.parse('2026-12-09T18:00Z'),row={competition:'intercontinental',season:'2026',eventKey:'mapped-fixture',homeKey:'palmeiras',awayKey:'toluca',kickoff:'2026-12-09T17:00Z',observedAt:new Date(now-1000).toISOString(),homeScore:1,awayScore:1,state:'in',events:[{type:'goal',side:'home',playerKey:'player-1',minute:'13'}]};
+row.eventsComplete=true;const opts={now,authorized:true};
+assert.equal(c(row,row,{now}).status,'not-checked');assert.equal(c(row,row,opts).status,'consistent');
+for(const patch of [{competition:'other'},{season:'2025'},{homeKey:'toluca',awayKey:'palmeiras'},{eventKey:'other'},{kickoff:'2026-12-09T18:00Z'}])assert.equal(c(row,{...row,...patch},opts).reason,'match-identity-mismatch');
+for(const field of ['homeScore','awayScore','state','events'])assert.equal(c(row,{...row,[field]:field==='events'?[]:field==='state'?'post':2},opts).status,'divergent');
+assert.equal(c(row,{...row,observedAt:'2026-12-09T17:00Z'},opts).status,'stale');assert.equal(c(row,{...row,observedAt:'2026-12-10T00:00Z'},opts).status,'stale');
+assert.equal(c(row,{...row,events:null},opts).status,'not-checked');assert.equal(identity({...row,awayKey:'palmeiras'}),null);
+assert.equal(c(row,row,{now,authorized:'false'}).status,'not-checked');assert.equal(c(row,{...row,eventsComplete:false},opts).status,'not-checked');
+assert.equal(mayCheck({day:'2026-12-09',queries:40},'x',{now}),false);
+assert.equal(mayCheck({day:'2026-12-09',queries:0,matches:{x:new Date(now-200000).toISOString()}},'x',{now}),false);
+assert.equal(mayCheck({day:'2026-12-09',queries:0,matches:{x:new Date(now-300000).toISOString()}},'x',{now}),true);
+console.log('OK 18 crosscheck cases; authorization, exact identity, freshness, disagreement, missing data and request budget');

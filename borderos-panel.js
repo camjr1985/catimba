@@ -1,6 +1,7 @@
-import {fetchOfficialDocuments} from './official-match-documents.js?v=d1207';
-import {fetchPublicMatchReports} from './public-match-reports.js?v=d1207';
-import {fetchUEFAReports} from './uefa-match-reports.js?v=20261130-borderos-global';
+import {borderoValueRows} from './bordero-values.js?v=84';
+import {fetchOfficialDocuments} from './official-match-documents.js?v=84';
+import {fetchPublicMatchReports} from './public-match-reports.js?v=84';
+import {fetchUEFAReports} from './uefa-match-reports.js?v=84';
 import {NEWS_CLUBS,findNewsClub} from './news-clubs.js?v=20261201-dominio-1';
 import {getOfficialFootballLinks,officialBrazilSeriesUrl} from './official-football-sources.js?v=20261130-brasil';
 import {COMPETITION_BY_ID} from './competition-config.js?v=d1207';
@@ -41,7 +42,7 @@ export async function mountOfficialBorderos(container){
  const filters={},filterLabels={};
  for(const [key,label] of [['scope','Escopo dos documentos'],['season','Temporada dos documentos'],['region','Região do clube'],['uf','Estado do clube'],['competition','Campeonato'],['club','Clube']]){const wrapper=make('label',label),select=make('select');select.setAttribute('aria-label',label);wrapper.append(select);controls.append(wrapper);filters[key]=select;filterLabels[key]=wrapper;}
  const refresh=make('button','Atualizar documentos');refresh.type='button';controls.append(refresh);root.append(title,intro,summary,summaryNote,controls,status,reports);container.replaceChildren(root);
- let items=[],uefaClubs=[],loading=false,limit=DOCUMENT_BATCH_SIZE;
+ let items=[],uefaClubs=[],loading=false,limit=DOCUMENT_BATCH_SIZE,sourceState='';
  function options(select,rows,first){const selected=select.value;select.replaceChildren();for(const [value,label] of [...(first===null?[]:[['',first]]),...rows]){const option=make('option',label);option.value=value;select.append(option);}if(rows.some(([value])=>value===selected))select.value=selected;}
  options(filters.scope,[['brasil','Brasil · todos os clubes cadastrados'],['champions','UEFA Champions League']],null);options(filters.region,Object.entries(REGIONS),'Todo o Brasil');
  const isUEFA=()=>filters.scope.value==='champions';
@@ -83,22 +84,23 @@ export async function mountOfficialBorderos(container){
   }
   const conflicts=totals.attendance.conflicts+totals.revenue.conflicts;
   summaryNote.textContent=`Cada partida entra uma vez em cada soma. A cobertura considera os documentos disponíveis, não o campeonato completo.${totals.attendance.availableGames<totals.games||totals.revenue.availableGames<totals.games?' Valores parciais: jogos sem valor registrado ficam fora da soma.':''}${conflicts?` Há valores divergentes em ${totals.attendance.conflicts} jogo(s) para público e ${totals.revenue.conflicts} para renda; esses valores ficam fora das somas.`:''}${totals.unidentified?' Há documentos sem identificação segura da partida; exibimos disponibilidade em vez de somar os valores.':''}`;
-  status.textContent=`${totals.documents} documento${totals.documents===1?'':'s'} nesta edição · ${totals.attendance.availableGames} jogos com público · ${totals.revenue.availableGames} com renda publicada/transcrita.${selected.length>limit?` Exibindo ${limit}.`:''}`;more.hidden=selected.length<=limit;
+  status.textContent=`${totals.documents} documento${totals.documents===1?'':'s'} nesta edição · ${totals.attendance.availableGames} jogos com público · ${totals.revenue.availableGames} com renda publicada/transcrita.${selected.length>limit?` Exibindo ${limit}.`:''}`;status.textContent+=' '+sourceState;more.hidden=selected.length<=limit;
   if(!selected.length){list.append(make('p','Ainda não há documento desta seleção na cópia do Catimba. Consulte as fontes oficiais acima; a ausência nesta consulta não significa que o documento não exista.','muted'));return;}
   for(const row of selected.slice(0,limit)){
    const uefa=row.sourceName==='UEFA',card=make('article',undefined,'borderos-panel__card'),name=COMPETITION_BY_ID[idOf(row.competition)]?.label||row.competition;
    card.append(make('h4',`${row.home} × ${row.away}`),make('p',`${row.matchDate.split('-').reverse().join('/')} · ${row.editionName||`${name} ${row.season}`}`,'muted'));
    const details=make('dl',undefined,'borderos-panel__numbers');
-   for(const [label,value] of [['Público total',row.totalAttendance===null?'Não transcrito':number.format(row.totalAttendance)],['Público pagante',row.paidAttendance===null?uefa?'Não publicado pela UEFA':'Não informado':number.format(row.paidAttendance)],['Renda bruta',row.grossRevenueBRL===null?uefa?'Não publicada pela UEFA':'Não transcrita':currency.format(row.grossRevenueBRL)]]){const group=make('div');group.append(make('dt',label),make('dd',value));details.append(group);}card.append(details);
+   for(const [label,value] of borderoValueRows(row)){const group=make('div');group.append(make('dt',label),make('dd',value));details.append(group);}card.append(details);
    const links=make('p',undefined,'borderos-panel__links');
    for(const [label,url] of [[uefa?'Abrir relatório UEFA (PDF)':'Abrir borderô / relatório oficial',row.documentUrl],[`Fonte: ${row.sourceName} · partida/documentos`,row.sourceUrl]]){if(!url)continue;const link=make('a',label);link.href=url;link.target='_blank';link.rel='noopener noreferrer';links.append(link);}card.append(links);
-   if(row.evidencePage)card.append(make('small',`Valores conferidos na página ${row.evidencePage}. ${row.evidenceNote||''}`));else if(uefa)card.append(make('small',row.evidenceNote));list.append(card);
+   if(row.evidencePage)card.append(make('small',`Valores conferidos na página ${row.evidencePage}. ${row.evidenceNote||''}`));else if(uefa)card.append(make('small',row.evidenceNote));const checked=row.financialFetchedAt||row.fetchedAt;card.append(make('small',`Leitura dos valores: ${new Intl.DateTimeFormat('pt-BR',{dateStyle:'short',timeStyle:'short',timeZone:'America/Sao_Paulo'}).format(new Date(checked))} (Brasília).${row.financialCheckStatus==='unavailable-or-unsupported'?' Nova leitura indisponível; valores anteriores preservados.':''}`));list.append(card);
   }
  }
  async function load(force=false){
   if(loading)return;loading=true;refresh.disabled=true;status.textContent='Consultando documentos públicos…';
   try{
    const results=await Promise.allSettled([fetchOfficialDocuments({force}),fetchPublicMatchReports({force}),fetchUEFAReports({force})]);
+   sourceState=results.map((result,index)=>{const label=['CBF','Federações/relatórios complementares','UEFA'][index];return result.status==='fulfilled'&&result.value.available?`${label}: cópia de ${result.value.updatedAt?.slice(0,10)||'data não informada'}${result.value.stale?' · antiga':''}.`:`${label}: consulta indisponível.`;}).join(' ');
    const records=results.filter(result=>result.status==='fulfilled').flatMap(result=>result.value.items||[]);uefaClubs=results[2].status==='fulfilled'?results[2].value.clubs||[]:[];
    // Keep every source document. The summary groups matches without discarding alternative official evidence.
    items=records.sort((a,b)=>b.matchDate.localeCompare(a.matchDate)||a.home.localeCompare(b.home,'pt-BR'));sync();

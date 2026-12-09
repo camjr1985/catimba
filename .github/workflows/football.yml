@@ -6,6 +6,13 @@ on:
     paths:
       - '.github/workflows/football.yml'
       - 'scripts/update-football.cjs'
+      - 'scripts/update-bordero-values.cjs'
+      - 'scripts/parse-official-bordero.cjs'
+      - 'scripts/check-match-validation.cjs'
+      - 'scripts/match-validation.cjs'
+      - 'official-bordero-parser-qa.cjs'
+      - 'match-validation-qa.cjs'
+      - 'bordero-values-qa.cjs'
       - 'scripts/test_update-football.cjs'
       - 'scripts/update-state-football.cjs'
       - 'state-competition-sources.js'
@@ -43,7 +50,7 @@ jobs:
   update:
     if: github.repository == 'camjr1985/catimba' && github.ref == 'refs/heads/main' && ((github.event_name == 'schedule' && github.event.schedule == '41 * * * *') || github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && toJSON(inputs.live_only) != 'true'))
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 15
     permissions:
       contents: write
     steps:
@@ -55,15 +62,22 @@ jobs:
           node scripts/test_update-football.cjs
           node state-standings-qa.cjs
           node public-match-reports-qa.cjs
+          node official-bordero-parser-qa.cjs
+          node bordero-values-qa.cjs
+          node match-validation-qa.cjs
           node uefa-match-reports-qa.cjs
       - name: Recuperar últimas cópias oficiais
         uses: actions/github-script@v9
         with:
           script: |
             const fs = require('node:fs');
-            for (const path of ['official-standings-data.json','official-clubs-data.json','official-borderos-data.json','state-tables-data.json','state-clubs-data.json','uefa-reports-data.json']) {
+            const branch='codex/football-feed';
+            const {data:ref}=await github.rest.git.getRef({...context.repo,ref:'heads/'+branch});
+            const parent=ref.object.sha;
+            core.exportVariable('FOOTBALL_FEED_PARENT',parent);
+            for (const path of ['official-state-documents-data.json','official-standings-data.json','official-clubs-data.json','official-borderos-data.json','state-tables-data.json','state-clubs-data.json','uefa-reports-data.json']) {
               try {
-                const {data} = await github.rest.repos.getContent({...context.repo,path,ref:'codex/football-feed'});
+                const {data} = await github.rest.repos.getContent({...context.repo,path,ref:parent});
                 if (data.type !== 'file' || !Number.isInteger(data.size) || data.size > 8000000) throw new Error('Cópia inválida.');
                 const encoded = data.encoding === 'base64' ? data : (await github.rest.git.getBlob({...context.repo,file_sha:data.sha})).data;
                 if (encoded.encoding !== 'base64' || encoded.size > 8000000) throw new Error('Conteúdo inválido.');
@@ -71,29 +85,38 @@ jobs:
                 if (bytes.length > 8000000) throw new Error('Cópia excessiva.');
                 const text = bytes.toString('utf8');
                 if (JSON.parse(text).version !== 1) throw new Error('Versão inválida.');
-                fs.writeFileSync(path,text);
+                if(path==='official-state-documents-data.json'){
+                  const seed=JSON.parse(fs.readFileSync(path,'utf8')),remote=JSON.parse(text);
+                  const byId=new Map(remote.items.map(row=>[row.reportId,row]));
+                  for(const row of seed.items)if(!byId.has(row.reportId))byId.set(row.reportId,row);
+                  remote.items=[...byId.values()];fs.writeFileSync(path,JSON.stringify(remote,null,2)+'\n');
+                }else fs.writeFileSync(path,text);
               } catch (error) {
                 if (error.status !== 404) throw error;
                 core.info(`Primeira coleta de ${path}: usando a cópia inicial.`);
               }
             }
+      - name: Preparar leitura dos PDFs oficiais
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
       - name: Consultar CBF Séries A, B, C e D
         run: node scripts/update-football.cjs 2026 2027
       - name: Consultar 27 estaduais e divisões inferiores
         run: node scripts/update-state-football.cjs
       - name: Consultar públicos oficiais da UEFA Champions League
         run: node scripts/update-uefa-reports.cjs 2026 2027
+      - name: Extrair valores dos borderôs oficiais com limite por execução
+        run: node scripts/update-bordero-values.cjs
+      - name: Registrar disponibilidade da validação secundária
+        run: node scripts/check-match-validation.cjs
       - name: Publicar somente dados públicos na branch de futebol
         uses: actions/github-script@v9
         with:
           script: |
             const fs = require('node:fs'), branch = 'codex/football-feed';
-            let parent;
-            try { const {data} = await github.rest.git.getRef({...context.repo,ref:`heads/${branch}`}); parent=data.object.sha; }
-            catch(error) {
-              if(error.status!==404) throw error;
-              await github.rest.git.createRef({...context.repo,ref:`refs/heads/${branch}`,sha:context.sha}); parent=context.sha;
-            }
+            const parent=process.env.FOOTBALL_FEED_PARENT;
+            if(!/^[a-f0-9]{40}$/.test(parent||''))throw Error('Missing recovered feed parent.');
+            const {data:current}=await github.rest.git.getRef({...context.repo,ref:'heads/'+branch});
+            if(current.object.sha!==parent)throw Error('Feed changed after recovery; refusing stale publication.');
             const {data:commit} = await github.rest.git.getCommit({...context.repo,commit_sha:parent});
             const tree=[];
             for(const path of ['official-standings-data.json','official-clubs-data.json','official-borderos-data.json','state-tables-data.json','state-clubs-data.json','official-state-documents-data.json','uefa-reports-data.json']) {

@@ -146,7 +146,7 @@ function mergeDocuments(previous,fresh){
     if(old?.documentUrl===next.documentUrl){
       for(const field of ['homeUF','awayUF','homeCbfId','awayCbfId'])if(!next[field]&&old[field])next[field]=old[field];
       if(['verified-official-pdf','parsed-official-pdf'].includes(old.financialStatus)&&!['verified-official-pdf','parsed-official-pdf'].includes(next.financialStatus)){
-        for(const field of ['totalAttendance','paidAttendance','grossRevenueBRL','financialStatus','evidencePage','evidenceNote'])if(old[field]!==undefined)next[field]=old[field];
+        for(const field of ['totalAttendance','paidAttendance','grossRevenueBRL','grossRevenue','netRevenue','currency','ticketsSold','stadiumCapacity','matchCapacity','financialStatus','evidencePage','evidencePages','evidenceNote','financialCheckedAt','financialFetchedAt','financialCheckStatus','financialPdfSha256','parserVersion'])if(old[field]!==undefined)next[field]=old[field];
       }
     }
     found.set(key,next);

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-30T14:51:00.000Z",
+  "updatedAt": "2026-12-09T19:20:24.000Z",
   "items": [
     {
       "reportId": "sport:2026-07-18:brasileirao-b",
@@ -442,6 +442,37 @@
       "financialStatus": "verified-official-pdf",
       "evidencePage": 1,
       "evidenceNote": "Totais das colunas Utilizados e Arrecadação do boletim financeiro, conferidos visualmente. Público pagante não declarado separadamente."
+    },
+    {
+      "reportId": "fpf:2026:4474:25",
+      "competition": "paulista-a2",
+      "season": "2026",
+      "editionName": "Paulista A2 2026",
+      "home": "Juventus-SP",
+      "away": "Taubaté",
+      "homeUF": "SP",
+      "awayUF": "SP",
+      "matchDate": "2026-01-21",
+      "sourceName": "Federação Paulista de Futebol",
+      "sourceUrl": "https://www.futebolpaulista.com.br/",
+      "documentUrl": "https://conteudo.fpf.org.br/Competicoes/2026/4474/boletins-financeiros/25/boletins/25.pdf?v=410fb0b4-9e71-4f57-8fa2-ebadf0b8a19f",
+      "fetchedAt": "2026-12-09T19:20:24.000Z",
+      "financialFetchedAt": "2026-12-09T19:20:24.000Z",
+      "financialCheckedAt": "2026-12-09T19:20:24.000Z",
+      "financialCheckStatus": "parsed",
+      "financialStatus": "parsed-official-pdf",
+      "totalAttendance": null,
+      "paidAttendance": null,
+      "ticketsSold": 775,
+      "stadiumCapacity": null,
+      "matchCapacity": null,
+      "grossRevenueBRL": 23620,
+      "netRevenue": 1228.85,
+      "currency": "BRL",
+      "financialPdfSha256": "72132cac8020085512a844213b8a30c80efeb7daa662c77791e51c5b0aa1ddfc",
+      "parserVersion": "official-pdf-1",
+      "evidencePage": 1,
+      "evidenceNote": "Ingressos vendidos e renda bruta na página 1; renda líquida na página 2. Público presente e capacidade não publicados neste boletim."
     }
   ]
 }

@@ -26,3 +26,10 @@ export async function fetchUEFAReports({force=false}={}){
  if(!force&&cache&&Date.now()-cache.checked<180000)return structuredClone(cache.data);if(pending)return pending;
  const task=(async()=>{try{const responses=await Promise.allSettled(['./uefa-reports-data.json','https://raw.githubusercontent.com/camjr1985/catimba/codex/football-feed/uefa-reports-data.json'].map(async url=>{const reply=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(12000)});if(!reply.ok)throw Error('UEFA indisponível.');return normalizeUEFAReports(await reply.json());})),data=responses.filter(reply=>reply.status==='fulfilled').map(reply=>reply.value).sort((a,b)=>Date.parse(b.updatedAt)-Date.parse(a.updatedAt))[0]||cache?.data||{version:1,updatedAt:null,clubs:[],items:[],available:false,stale:false};cache={checked:Date.now(),data};return structuredClone(data);}finally{pending=null;}})();pending=task;return task;
 }
+
+/** A source report is joined only to the same competition, season, exact kickoff and ordered names. */
+export function findUEFAMatchReport(snapshot,fixture){
+ if(fixture?.competition!=='champions-league'||!Number.isFinite(Date.parse(fixture.kickoff)))return null;
+ const name=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+ const matches=(snapshot?.items||[]).filter(row=>row.season===String(fixture.season)&&Date.parse(row.kickoff)===Date.parse(fixture.kickoff)&&name(row.home)===name(fixture.home)&&name(row.away)===name(fixture.away));return matches.length===1?matches[0]:null;
+}

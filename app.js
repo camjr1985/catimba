@@ -23,7 +23,7 @@ import { fetchCompetitionCalendar } from './competition-calendar.js?v=d1207';
 import { COMPETITIONS,COMPETITION_BY_ID,competitionSeasonLabel,competitionParticipantDisplay } from './competition-config.js?v=d1207';
 import { brazilChampion,confirmedBrazilDestinations } from './brazil-honours.js?v=20261130-mundo';
 import { createClubNewsButton } from './club-news-link.js?v=20261201-dominio-1';
-import { mountLiveTV } from './live-tv.js?v=d1209';
+import { mountLiveTV } from './live-tv.js?v=84';
 import { tvBrazilDate } from './live-tv-data.js?v=d1209';
 import { mountTableMatchday } from './table-matchday.js?v=d1209';
 import { getOfficialFootballLinks } from './official-football-sources.js?v=20261130-todas-series';
@@ -32,7 +32,7 @@ import { REGIONS as BRAZIL_REGIONS,STATE_NAMES,STATE_REGIONS,resolveTeamRegion,r
 import { getNewsClub,findNewsClub } from './news-clubs.js?v=20261201-dominio-1';
 import {getNewsRoute,navigateArea} from './news-routing.js?v=20261201-navegacao-1';
 import {renderPredictionComparison} from './prediction-comparison.js?v=20261202-palpites-1';
-import {mountOfficialBorderos} from './borderos-panel.js?v=d1207';
+import {mountOfficialBorderos} from './borderos-panel.js?v=84';
 import {createStandingDetails,captureStandingDetails,restoreStandingDetails} from './standings-details.js?v=20261201-tabelas-1';
 
 const $ = id => document.getElementById(id);
