@@ -26,6 +26,7 @@ on:
       - '.github/workflows/jornal-expresso.yml'
       - 'scripts/update-jornal-expresso.cjs'
       - 'scripts/test-jornal-expresso.cjs'
+      - 'jornal-description-qa.cjs'
       - 'jornal-expresso-data.json'
   workflow_call:
   workflow_dispatch:

@@ -1,0 +1,12 @@
+'use strict';
+const assert=require('node:assert/strict'),m=require('./scripts/update-jornal-expresso.cjs');
+const video={id:'Z4AEHSHGzqs',title:'André pede rescisão do Corinthians; Arsenal x Real e Liverpool x Porto',publishedAt:'2026-12-09T15:29:51.000Z'};
+const description='Manchetes e contexto da edição.\n\nEdição 09/12/2026. Informações conferidas.\n\nTAMBÉM NO SPOTIFY: Jornal do Resenha.\nhttps://open.spotify.com/episode/1eIlU2I49AfAPPvxI3YZHC?si=public\n';
+const evidence=m.programmeEvidence(description,video);assert.ok(evidence);assert.equal(evidence.kind,'content-description');assert.equal(m.isJournalEntry({...video,programme:evidence}),true);
+for(const text of [description.replace('09/12/2026','08/12/2026'),description.replace('open.spotify.com','open.spotify.com.evil.test'),description.replace('Jornal do Resenha.','Outro programa.'),description.replace(/https:\/\/open.spotify[^\n]+/,''),description+'Edição 08/12/2026.'])assert.equal(m.programmeEvidence(text,video),null);
+for(const title of ['Corte: Jornal do Resenha','Cortes do Jornal do Resenha','Jornal Expresso | Corte','Short: Jornal Expresso'])assert.equal(m.programmeEvidence(description,{...video,title}),null);
+assert.ok(m.programmeEvidence(description,{...video,title:'Flamengo prevê corte de R$70mi; Ricardinho e Champions'}));
+assert.equal(m.isJournalTitle('Jornal do Resenha: corte de gastos no Flamengo'),true);
+assert.ok(m.programmeEvidence(description,{...video,publishedAt:'2026-12-10T01:00:00Z'}));assert.equal(m.programmeEvidence(description,{...video,publishedAt:'2026-12-09T01:00:00Z'}),null);
+assert.match(evidence.descriptionSha256,/^[a-f0-9]{64}$/);assert.equal(evidence.videoId,video.id);
+console.log('OK dated programme description, exact Spotify publication label, Brazilian date rollover, semantic financial cut, wrong links/editions and genuine clips');
