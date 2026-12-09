@@ -125,7 +125,7 @@ doc.querySelector('[data-domain-migration-link]')?.addEventListener('click',even
   event.preventDefault();void openMigration();
 });
 if(view.location.hash==='#domain-migration')void openMigration();
-const loadAudience=()=>import('./audience.js?v=20261201-dominio-1');
+const loadAudience=()=>import('./audience.js?v=a87');
 // The visible numbers use the existing single-session guard and actual sources.
 void loadAudience().then(({mountAudience})=>{const room=doc.getElementById('audience-room');if(room)mountAudience(room,{location:view.location});}).catch(()=>{});
 if(['#clubs-section','#club-directory-container','#club-selection'].includes(view.location.hash)){doc.getElementById('club-selection').open=true;}
