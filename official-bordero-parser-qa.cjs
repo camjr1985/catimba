@@ -23,6 +23,8 @@ assert.equal(allowedDocument(faf),true);assert.equal(allowedDocument(fpf),true);
  assert.equal(result.outputs[0].financialCoverage.failed,1);assert.equal(result.outputs[0].items[0].financialCheckStatus,'unavailable-or-unsupported');
  const retry=await enrich(result.outputs,{now:now+1000,maxPdfs:1,read:async()=>{calls++;return two;}});assert.equal(retry.report.attempted,1);assert.equal(retry.outputs[0].items[1].ticketsSold,775);
  const blocked=await enrich([{...seed,items:[{...faf,...one,financialCheckedAt:new Date(now).toISOString(),financialCheckStatus:'parsed'}]}],{now:now+1000,read:async()=>{throw Error('must not fetch cached PDF');}});assert.equal(blocked.report.attempted,0);
+ const partial=await enrich([seed],{now,maxPdfs:1,read:async()=>({...one,totalAttendance:null})});assert.equal(partial.outputs[0].items[0].totalAttendance,2906);assert.equal(partial.outputs[0].items[0].financialCheckStatus,'unavailable-or-unsupported');assert.equal(partial.report.parsed,0);assert.equal(partial.outputs[0].items[0].financialStatus,'parsed-official-pdf');
+ assert.throws(()=>parse(a.replace(/TOTAIS[^\n]+/,''),faf),'A net-only extraction is not a complete financial record');
  const discovered={competition:'brasileirao',season:'2026',cbfMatchId:'123',matchDate:'2026-03-21',documentUrl:'https://conteudo.cbf.com.br/sumulas/2026/142371b.pdf',financialStatus:'document-link-only'};
  const failed={...discovered,financialCheckedAt:new Date(now).toISOString(),financialCheckStatus:'unavailable-or-unsupported'};
  assert.equal(mergeDocuments([failed],[discovered])[0].financialCheckedAt,failed.financialCheckedAt,'Link rediscovery preserves the failed-PDF cooldown');
