@@ -24,7 +24,7 @@ import { COMPETITIONS,COMPETITION_BY_ID,competitionSeasonLabel,competitionPartic
 import { brazilChampion,confirmedBrazilDestinations } from './brazil-honours.js?v=20261130-mundo';
 import { createClubNewsButton } from './club-news-link.js?v=20261201-dominio-1';
 import { mountLiveTV } from './live-tv.js?v=d1209';
-import { tvBrazilDate } from './live-tv-data.js?v=d1207';
+import { tvBrazilDate } from './live-tv-data.js?v=d1209';
 import { mountTableMatchday } from './table-matchday.js?v=d1209';
 import { getOfficialFootballLinks } from './official-football-sources.js?v=20261130-todas-series';
 import { mountChronicles } from './chronicles.js?v=20261130-todas-series';
