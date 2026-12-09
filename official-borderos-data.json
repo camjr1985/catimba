@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T21:16:59.550Z",
+  "updatedAt": "2026-12-09T21:43:09.594Z",
   "coverage": [
     {
       "competition": "brasileirao",
@@ -637,7 +637,7 @@
           "phaseName": "1ª Fase",
           "roundsExpected": 19,
           "roundsFetched": 19,
-          "roundsReused": 9,
+          "roundsReused": 19,
           "documents": 190,
           "failedRounds": [],
           "roundResults": [
@@ -782,7 +782,7 @@
           "phaseName": "2ª Fase",
           "roundsExpected": 6,
           "roundsFetched": 6,
-          "roundsReused": 0,
+          "roundsReused": 6,
           "documents": 24,
           "failedRounds": [],
           "roundResults": [
@@ -844,7 +844,7 @@
           "phaseName": "Final",
           "roundsExpected": 2,
           "roundsFetched": 2,
-          "roundsReused": 0,
+          "roundsReused": 2,
           "documents": 2,
           "failedRounds": [],
           "roundResults": [
@@ -870,7 +870,7 @@
           "phaseName": "1ª Fase",
           "roundsExpected": 10,
           "roundsFetched": 10,
-          "roundsReused": 0,
+          "roundsReused": 10,
           "documents": 480,
           "failedRounds": [],
           "roundResults": [
@@ -952,7 +952,7 @@
           "phaseName": "2ª Fase",
           "roundsExpected": 2,
           "roundsFetched": 2,
-          "roundsReused": 0,
+          "roundsReused": 2,
           "documents": 64,
           "failedRounds": [],
           "roundResults": [
@@ -978,7 +978,7 @@
           "phaseName": "3ª Fase",
           "roundsExpected": 2,
           "roundsFetched": 2,
-          "roundsReused": 0,
+          "roundsReused": 2,
           "documents": 32,
           "failedRounds": [],
           "roundResults": [
@@ -1004,7 +1004,7 @@
           "phaseName": "4ª fase",
           "roundsExpected": 2,
           "roundsFetched": 2,
-          "roundsReused": 0,
+          "roundsReused": 2,
           "documents": 16,
           "failedRounds": [],
           "roundResults": [
@@ -1030,7 +1030,7 @@
           "phaseName": "Quartas de Final",
           "roundsExpected": 2,
           "roundsFetched": 2,
-          "roundsReused": 0,
+          "roundsReused": 2,
           "documents": 8,
           "failedRounds": [],
           "roundResults": [
@@ -1056,7 +1056,7 @@
           "phaseName": "Semifinais",
           "roundsExpected": 2,
           "roundsFetched": 2,
-          "roundsReused": 0,
+          "roundsReused": 2,
           "documents": 4,
           "failedRounds": [],
           "roundResults": [
@@ -1082,7 +1082,7 @@
           "phaseName": "Playoff de Acesso",
           "roundsExpected": 2,
           "roundsFetched": 2,
-          "roundsReused": 0,
+          "roundsReused": 2,
           "documents": 4,
           "failedRounds": [],
           "roundResults": [
@@ -9985,7 +9985,9 @@
       "totalAttendance": null,
       "paidAttendance": null,
       "grossRevenueBRL": null,
-      "financialStatus": "document-link-only"
+      "financialStatus": "document-link-only",
+      "financialCheckedAt": "2026-12-09T21:43:32.371Z",
+      "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
       "competition": "brasileirao",
@@ -10010,7 +10012,9 @@
       "totalAttendance": null,
       "paidAttendance": null,
       "grossRevenueBRL": null,
-      "financialStatus": "document-link-only"
+      "financialStatus": "document-link-only",
+      "financialCheckedAt": "2026-12-09T21:43:32.371Z",
+      "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
       "competition": "brasileirao",
@@ -10035,7 +10039,9 @@
       "totalAttendance": null,
       "paidAttendance": null,
       "grossRevenueBRL": null,
-      "financialStatus": "document-link-only"
+      "financialStatus": "document-link-only",
+      "financialCheckedAt": "2026-12-09T21:43:32.371Z",
+      "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
       "competition": "brasileirao",
@@ -10060,7 +10066,9 @@
       "totalAttendance": null,
       "paidAttendance": null,
       "grossRevenueBRL": null,
-      "financialStatus": "document-link-only"
+      "financialStatus": "document-link-only",
+      "financialCheckedAt": "2026-12-09T21:43:32.371Z",
+      "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
       "competition": "brasileirao",
@@ -10085,7 +10093,9 @@
       "totalAttendance": null,
       "paidAttendance": null,
       "grossRevenueBRL": null,
-      "financialStatus": "document-link-only"
+      "financialStatus": "document-link-only",
+      "financialCheckedAt": "2026-12-09T21:43:32.371Z",
+      "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
       "competition": "brasileirao",
@@ -10110,7 +10120,9 @@
       "totalAttendance": null,
       "paidAttendance": null,
       "grossRevenueBRL": null,
-      "financialStatus": "document-link-only"
+      "financialStatus": "document-link-only",
+      "financialCheckedAt": "2026-12-09T21:43:32.371Z",
+      "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
       "competition": "brasileirao",
@@ -10135,7 +10147,9 @@
       "totalAttendance": null,
       "paidAttendance": null,
       "grossRevenueBRL": null,
-      "financialStatus": "document-link-only"
+      "financialStatus": "document-link-only",
+      "financialCheckedAt": "2026-12-09T21:43:32.371Z",
+      "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
       "competition": "brasileirao",
@@ -10160,7 +10174,9 @@
       "totalAttendance": null,
       "paidAttendance": null,
       "grossRevenueBRL": null,
-      "financialStatus": "document-link-only"
+      "financialStatus": "document-link-only",
+      "financialCheckedAt": "2026-12-09T21:43:32.371Z",
+      "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
       "competition": "brasileirao",
@@ -10185,7 +10201,9 @@
       "totalAttendance": null,
       "paidAttendance": null,
       "grossRevenueBRL": null,
-      "financialStatus": "document-link-only"
+      "financialStatus": "document-link-only",
+      "financialCheckedAt": "2026-12-09T21:43:32.371Z",
+      "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
       "competition": "brasileirao",
@@ -10210,7 +10228,9 @@
       "totalAttendance": null,
       "paidAttendance": null,
       "grossRevenueBRL": null,
-      "financialStatus": "document-link-only"
+      "financialStatus": "document-link-only",
+      "financialCheckedAt": "2026-12-09T21:43:32.371Z",
+      "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
       "competition": "brasileirao",
@@ -20244,7 +20264,9 @@
       "totalAttendance": null,
       "paidAttendance": null,
       "grossRevenueBRL": null,
-      "financialStatus": "document-link-only"
+      "financialStatus": "document-link-only",
+      "financialCheckedAt": "2026-12-09T21:43:32.371Z",
+      "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
       "competition": "brasileirao-b",
@@ -20269,7 +20291,9 @@
       "totalAttendance": null,
       "paidAttendance": null,
       "grossRevenueBRL": null,
-      "financialStatus": "document-link-only"
+      "financialStatus": "document-link-only",
+      "financialCheckedAt": "2026-12-09T21:43:32.371Z",
+      "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
       "competition": "brasileirao-c",
@@ -40923,7 +40947,7 @@
     }
   ],
   "financialCoverage": {
-    "checkedAt": "2026-12-09T21:17:20.509Z",
+    "checkedAt": "2026-12-09T21:43:32.371Z",
     "parserVersion": "official-pdf-1",
     "attempted": 12,
     "parsed": 0,
