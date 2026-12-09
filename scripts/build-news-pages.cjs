@@ -134,7 +134,7 @@ ${HTML_MARKER}
     <nav class="primary-nav" aria-label="Navegação principal"><a href="../../?secao=news" aria-current="page">Notícias</a><a href="../../?secao=tables">Tabelas</a><a href="../../?secao=picks">Palpites</a><a href="../../?secao=tv">Jogos</a></nav>
   </div></header>
   <main class="shell" id="conteudo" tabindex="-1">
-    <nav class="breadcrumbs" aria-label="Você está em"><a href="../../?secao=news">Notícias</a> <span aria-hidden="true">/</span> Resumo do Catimba</nav>
+    <nav class="breadcrumbs" aria-label="Você está em"><a href="../../?secao=news">Notícias</a> <span aria-hidden="true">/</span> <a href="../">Arquivo de resumos</a> <span aria-hidden="true">/</span> Resumo do Catimba</nav>
     <article class="article" aria-labelledby="article-title" data-source-url="${e(item.url)}" data-analytics-article-id="${e(item.key)}" data-analytics-article-title="${e(item.title)}" data-analytics-source-name="${e(item.sourceName)}" data-analytics-content-kind="catimba-summary" data-analytics-page-path="/${e(item.path)}" data-analytics-readable="true">
       <header>
         <p class="kicker">Futebol com fonte</p>
@@ -159,7 +159,7 @@ ${related.map(other => `          <li><a href="../${other.key}/">${e(other.title
         </ul>
       </nav>
     </article>
-    <footer class="site-footer"><p><strong>CATIMBA</strong> · futebol e resenha de Carlinhos e Tiba.</p><a href="../../?secao=news">Voltar às notícias</a><p class="site-credit"><a href="https://digitalagiletechnology.com/" target="_blank" rel="noopener noreferrer">© 2026 Digital Agile Technology · Carlos Alexandre Marques Junior</a></p></footer>
+    <footer class="site-footer"><p><strong>CATIMBA</strong> · futebol e resenha de Carlinhos e Tiba.</p><a href="../">Ver todos os resumos</a><a href="../../?secao=news">Voltar às notícias</a><p class="site-credit"><a href="https://digitalagiletechnology.com/" target="_blank" rel="noopener noreferrer">© 2026 Digital Agile Technology · Carlos Alexandre Marques Junior</a></p></footer>
   </main>
 </body>
 </html>
