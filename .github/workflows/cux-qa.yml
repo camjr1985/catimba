@@ -81,6 +81,10 @@ jobs:
           cat /etc/os-release > "$CUX_ARTIFACTS_DIR/runner-os.txt"
       - name: Executar os casos reais (falhas do baseline permanecem vermelhas)
         run: '"$RUNNER_TEMP/catimba-cux-tools/node_modules/.bin/playwright" test --config qa-harness/qa/playwright.config.cjs'
+      - name: Provar extrator com PDFs oficiais em leitura isolada
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+          node qa-harness/qa/pr84-real-probe.cjs
       - name: Confirmar que a fonte permaneceu intacta
         if: always()
         run: git -C app-source diff --exit-code
