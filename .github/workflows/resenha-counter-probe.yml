@@ -1,0 +1,54 @@
+name: Resenha e contador · diagnóstico somente leitura
+on:
+  push:
+    branches: ['codex/resenha-counter-probe-20261209']
+    paths: ['.github/workflows/resenha-counter-probe.yml']
+permissions:
+  contents: read
+jobs:
+  public-sources:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - run: |
+          node scripts/test-jornal-expresso.cjs
+          node jornal-description-qa.cjs
+      - name: Consultar YouTube e contador sem publicar ou incrementar
+        run: |
+          mkdir -p evidence
+          node <<'NODE'
+          const fs=require('node:fs'),assert=require('node:assert/strict'),m=require('./scripts/update-jornal-expresso.cjs');
+          (async()=>{
+            const previous=await (await fetch('https://raw.githubusercontent.com/camjr1985/catimba/codex/jornal-expresso-feed/jornal-expresso-data.json',{signal:AbortSignal.timeout(15000)})).json();
+            m.validateSnapshot(previous);
+            const result=await m.collect({previous});
+            fs.writeFileSync('evidence/jornal.json',JSON.stringify(result,null,2));
+            console.log('JORNAL',JSON.stringify({reason:result.reason,id:result.snapshot.video.id,publishedAt:result.snapshot.video.publishedAt,watchMode:result.watchMode}));
+            const audience=await import('./audience.js');
+            let calls=[];
+            try{
+              const value=await audience.readPublicVisits({location:{protocol:'http:',hostname:'localhost',pathname:'/',search:''},storage:null,fetcher:async(url,options)=>{
+                assert.ok(url.endsWith('?readOnly=true'));calls.push(url);
+                const r=await fetch(url,options);console.log('COUNTER_HTTP',r.status,r.headers.get('access-control-allow-origin'));return r;
+              }});
+              fs.writeFileSync('evidence/counter.json',JSON.stringify({ok:true,value,calls,readOnly:true,checkedAt:new Date().toISOString()}));console.log('COUNTER_VALUE',value);
+            }catch(e){fs.writeFileSync('evidence/counter.json',JSON.stringify({ok:false,error:e.name,calls,readOnly:true,checkedAt:new Date().toISOString()}));console.log('COUNTER_UNAVAILABLE',e.name);}
+            assert.equal(result.snapshot.video.id,'Z4AEHSHGzqs','Latest verified journal must be selected by the candidate');
+          })().catch(e=>{console.error(e.message);process.exitCode=1;});
+          NODE
+      - name: Confirmar fonte intacta
+        if: always()
+        run: git diff --exit-code
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: resenha-counter-diagnostic
+          path: evidence/
+          retention-days: 3
+          if-no-files-found: error
