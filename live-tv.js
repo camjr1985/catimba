@@ -1,7 +1,8 @@
+import {borderoValueRows} from './bordero-values.js?v=84';
 import {createMatchEventList} from './match-event-list.js?v=d1209';
 import {TV_COMPETITIONS,fetchTVSchedule,fetchTVMatch,filterTVGames,tvBrazilDate,validTVDate} from './live-tv-data.js?v=d1209';
 import {REGIONS,resolveTeamUF} from './football-regions.js?v=20261130-regioes';
-import {fetchOfficialMatchDocument} from './official-match-documents.js?v=d1207';
+import {fetchOfficialMatchDocument} from './official-match-documents.js?v=84';
 
 const score=value=>Number.isInteger(value)&&value>=0?String(value):'—';
 const numeric=value=>typeof value==='number'&&Number.isFinite(value)?new Intl.NumberFormat('pt-BR',{maximumFractionDigits:1}).format(value):'—';
@@ -60,9 +61,9 @@ export function mountLiveTV(container,{getOfficialLinks=()=>[],now=Date.now}={})
     const bordero=make('div',undefined,'live-tv-bordero'),documentRecord=game.officialDocument;bordero.append(make('h4','Público e renda'));
     if(documentRecord){
       const publisher=documentRecord.sourceName||'Fonte oficial',people=value=>value===null||value===undefined?'Não informado no documento':`${numeric(value)} pessoas`,revenue=documentRecord.grossRevenueBRL;
-      bordero.append(make('p',`Público total · ${publisher}: ${people(documentRecord.totalAttendance)}`),make('p',`Público pagante · ${publisher}: ${people(documentRecord.paidAttendance)}`),make('p',`Renda bruta · ${publisher}: ${revenue===null||revenue===undefined?'Leitura automática indisponível':new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(revenue)}`));
+      for(const [label,value] of borderoValueRows(documentRecord))bordero.append(make('p',`${label} · ${publisher}: ${value}${label.startsWith('Público')&&!value.startsWith('Não')?' pessoas':''}`));
       const financial=link(`Abrir borderô oficial desta partida · ${publisher} (PDF)`,documentRecord.documentUrl);if(financial)bordero.append(financial);
-      bordero.append(make('small',`${documentRecord.stale?'Última cópia do registro':documentRecord.financialStatus==='document-link-only'?'Link informado pela fonte':'Documento conferido'}: ${when(documentRecord.fetchedAt)} (Lisboa). Fonte: ${publisher}.${documentRecord.evidencePage?` Valores na página ${documentRecord.evidencePage}.`:''}`));
+      bordero.append(make('small',`${documentRecord.stale?'Última cópia do registro':documentRecord.financialStatus==='document-link-only'?'Link informado pela fonte':'Documento conferido'}: ${when(documentRecord.financialFetchedAt||documentRecord.fetchedAt)} (Lisboa). Fonte: ${publisher}.${documentRecord.evidencePage?` Valores na página ${documentRecord.evidencePage}.`:''}`));
     }else{
       bordero.append(make('p',game.officialDocumentState==='loading'?'Consultando os documentos oficiais da partida…':'Borderô oficial ainda não identificado para esta partida.'),make('p','Público e renda oficiais: não disponíveis nesta consulta.'));
     }

@@ -1,6 +1,8 @@
+import {normalizeBorderoValues} from './bordero-values.js?v=84';
+import {fetchUEFAReports,findUEFAMatchReport} from './uefa-match-reports.js?v=84';
 import {canonicalTeamKey} from './match-results.js?v=d1207';
 import {resolveTeamUF} from './football-regions.js?v=20261130-regioes';
-import {fetchPublicMatchReports,findPublicMatchReport} from './public-match-reports.js?v=d1207';
+import {fetchPublicMatchReports,findPublicMatchReport} from './public-match-reports.js?v=84';
 
 const REMOTE='https://raw.githubusercontent.com/camjr1985/catimba/codex/football-feed/official-borderos-data.json';
 const CACHE_KEY='catimba:official-match-documents:v1',TTL=60_000;
@@ -26,7 +28,7 @@ export function normalizeOfficialDocuments(payload,{now=Date.now()}={}){
     const documentUrl=officialURL(raw.documentUrl,season,{document:true}),sourceUrl=officialURL(raw.sourceUrl,season);if(!documentUrl||!sourceUrl)continue;
     const identity=`${competition}:${season}:${cbfMatchId}:${documentUrl}`;if(seen.has(identity))continue;seen.add(identity);
     const verifiedNumbers=['verified-official-pdf','parsed-official-pdf'].includes(raw.financialStatus),totalAttendance=verifiedNumbers?count(raw.totalAttendance):null,paidAttendance=verifiedNumbers?count(raw.paidAttendance):null,validCounts=totalAttendance===null||paidAttendance===null||paidAttendance<=totalAttendance;
-    items.push({competition,season,cbfMatchId,cbfMatchNumber:numericId(raw.cbfMatchNumber),home,away,homeUF,awayUF,matchDate,time:/^\d{2}:\d{2}$/.test(raw.time||'')?raw.time:null,documentUrl,sourceName:'CBF',sourceUrl,fetchedAt:new Date(fetched).toISOString(),financialStatus:verifiedNumbers?raw.financialStatus:'document-link-only',totalAttendance:validCounts?totalAttendance:null,paidAttendance:validCounts?paidAttendance:null,grossRevenueBRL:verifiedNumbers?revenue(raw.grossRevenueBRL):null});
+    items.push({...normalizeBorderoValues(raw,{verified:verifiedNumbers}),evidencePage:Number.isInteger(raw.evidencePage)&&raw.evidencePage>0&&raw.evidencePage<=30?raw.evidencePage:null,evidenceNote:clean(raw.evidenceNote,350),financialFetchedAt:Number.isFinite(Date.parse(raw.financialFetchedAt))&&Date.parse(raw.financialFetchedAt)<=now+300000?raw.financialFetchedAt:null,financialCheckStatus:['parsed','unavailable-or-unsupported'].includes(raw.financialCheckStatus)?raw.financialCheckStatus:null,competition,season,cbfMatchId,cbfMatchNumber:numericId(raw.cbfMatchNumber),home,away,homeUF,awayUF,matchDate,time:/^\d{2}:\d{2}$/.test(raw.time||'')?raw.time:null,documentUrl,sourceName:'CBF',sourceUrl,fetchedAt:new Date(fetched).toISOString(),financialStatus:verifiedNumbers?raw.financialStatus:'document-link-only',totalAttendance:validCounts?totalAttendance:null,paidAttendance:validCounts?paidAttendance:null,grossRevenueBRL:verifiedNumbers?revenue(raw.grossRevenueBRL):null});
   }
   return {version:1,updatedAt:new Date(updated).toISOString(),items,stale:now-updated>24*60*60*1000,available:true};
 }
@@ -49,9 +51,10 @@ export async function fetchOfficialDocuments({force=false}={}){
   }finally{inFlight=null;}})();inFlight=task;return task;
 }
 export async function fetchOfficialMatchDocument(fixture,options={}){
-  const [snapshot,reports]=await Promise.all([fetchOfficialDocuments(options),fetchPublicMatchReports(options)]),record=findOfficialMatchDocument(snapshot,fixture),report=findPublicMatchReport(reports,fixture);
+  const [snapshot,reports,uefa]=await Promise.all([fetchOfficialDocuments(options),fetchPublicMatchReports(options),fixture?.competition==='champions-league'?fetchUEFAReports(options):Promise.resolve(null)]),record=findOfficialMatchDocument(snapshot,fixture),report=findPublicMatchReport(reports,fixture);
   // A verified primary report supplies values when the CBF entry identifies only a document link.
-  const selected=report&&(!record||record.financialStatus==='document-link-only')?report:record;
-  if(!selected)return null;const metadata=selected===report?reports:snapshot;
-  return {...selected,snapshotUpdatedAt:metadata.updatedAt,stale:metadata.stale||Date.now()-Date.parse(selected.fetchedAt)>24*60*60*1000};
+  const european=uefa?findUEFAMatchReport(uefa,fixture):null;
+  const selected=european||(report&&(!record||record.financialStatus==='document-link-only')?report:record);
+  if(!selected)return null;const metadata=selected===european?uefa:selected===report?reports:snapshot;
+  return {...selected,snapshotUpdatedAt:metadata.updatedAt,stale:metadata.stale||Date.now()-Date.parse(selected.financialFetchedAt||selected.fetchedAt)>24*60*60*1000};
 }

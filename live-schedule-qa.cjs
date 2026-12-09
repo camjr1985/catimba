@@ -111,10 +111,14 @@ test('permissions stay contents-only, with no PAT, actions writes, dispatch API 
   assert.match(businessJob, /^    permissions:\n      contents: write$/m); assert.match(engineJob, /^    permissions:\n      contents: write$/m);
   for (const yaml of [football, engine]) assert.ok(!/actions:\s*write|secrets\.|secrets:\s*inherit|workflow_run|repository_dispatch:|createWorkflowDispatch|while\s*\(|setInterval|\bsleep\b|\bPAT\b/.test(yaml));
 });
-test('heavy business body and all its collection/publication steps remain byte identical', () => {
+test('financial document job has reviewed bounded extraction and same-snapshot publication', () => {
   const body = businessJob.slice(businessJob.indexOf('    runs-on:'));
-  assert.equal(hash(body), 'ef1e12b6aa303262ca21ffd3f0ffab5b16e31647edde88d7f954ba524bde5bf4');
-  assert.match(body, /timeout-minutes: 12/);
+  assert.equal(hash(body), '21b180806b137f03032f8a5e35d20d5ed682c66ea8da8b58011e98ec3ea7ff39');
+  assert.match(body, /timeout-minutes: 15/);
+  for(const command of ['node scripts/update-football.cjs 2026 2027','node scripts/update-state-football.cjs','node scripts/update-uefa-reports.cjs 2026 2027','node scripts/update-bordero-values.cjs','node scripts/check-match-validation.cjs'])assert.ok(body.includes(command));
+  assert.ok(body.includes("path,ref:parent"));assert.ok(body.includes("current.object.sha!==parent"));
+  assert.ok(body.includes("force:false"));assert.ok(body.includes("FOOTBALL_FEED_PARENT"));
+
 });
 test('live engine runner, guards, provider tests and single CAS publication remain byte identical', () => {
   const body = engineJob.slice(engineJob.indexOf('    runs-on:'));
