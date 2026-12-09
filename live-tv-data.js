@@ -1,3 +1,4 @@
+import {normalizeMatchEvents} from './live-match-data.js?v=d1209';
 import {COMPETITIONS,COMPETITION_BY_ID,seasonDateMatches} from './competition-config.js?v=d1207';
 import {resolveTeamRegion,resolveTeamUF} from './football-regions.js?v=20261130-regioes';
 
@@ -62,11 +63,12 @@ export function normalizeTVMatch(payload,fixture,now=Date.now()){
   const config=configs.get(fixture?.competition),eventId=id(fixture?.eventId),header=payload?.header;
   if(!config?.league||!eventId||String(header?.id)!==eventId||String(header.season?.year)!==fixture.season||(header.league?.slug&&header.league.slug!==config.league))throw Error('Identidade da partida não confirmada.');
   const contests=(Array.isArray(header.competitions)?header.competitions:[]).filter(game=>String(game?.id)===eventId);if(contests.length!==1)throw Error('Partida ambígua.');
-  const contest=contests[0];if(tvBrazilDate(contest.date)!==tvBrazilDate(fixture.kickoff)||!Array.isArray(contest.competitors)||contest.competitors.length!==2)throw Error('Data não confirmada.');
+  const contest=contests[0];if(Date.parse(contest.date)!==Date.parse(fixture.kickoff)||!Array.isArray(contest.competitors)||contest.competitors.length!==2)throw Error('Data não confirmada.');
   const homes=contest.competitors.filter(person=>String(person.team?.id??person.id)===fixture.homeTeam?.id&&person.homeAway==='home'),aways=contest.competitors.filter(person=>String(person.team?.id??person.id)===fixture.awayTeam?.id&&person.homeAway==='away');if(homes.length!==1||aways.length!==1||homes[0]===aways[0])throw Error('Equipes não confirmadas.');
   const state=status(contest.status),active=['in','post'].includes(state.state),box=Array.isArray(payload.boxscore?.teams)?payload.boxscore.teams:[];
   const side=person=>{const found=box.filter(row=>String(row?.team?.id)===String(person.team?.id??person.id));return found.length===1?found[0]:null;};
-  return {...fixture,...state,homeScore:active?score(homes[0].score):null,awayScore:active?score(aways[0].score):null,stats:statistics(side(homes[0]),side(aways[0]),active),attendance:attendance(payload.gameInfo?.attendance)??attendance(contest.attendance)??fixture.attendance??null,grossRevenue:null,currency:null,fetchedAt:new Date(now).toISOString(),stale:false,sourceUrl:safeSource(header.links?.find(link=>link.rel?.includes('summary'))?.href,fixture.sourceUrl)};
+  const matchEvents=active?normalizeMatchEvents(payload.keyEvents,{id:fixture.homeTeam.id,name:fixture.home},{id:fixture.awayTeam.id,name:fixture.away}):[];
+  return {...fixture,...state,matchEvents,period:Number.isInteger(contest.status?.period)&&contest.status.period>0&&contest.status.period<=10?contest.status.period:null,eventsComplete:Array.isArray(payload.keyEvents)&&payload.keyEvents.length<=300,homeScore:active?score(homes[0].score):null,awayScore:active?score(aways[0].score):null,stats:statistics(side(homes[0]),side(aways[0]),active),attendance:attendance(payload.gameInfo?.attendance)??attendance(contest.attendance)??fixture.attendance??null,grossRevenue:null,currency:null,fetchedAt:new Date(now).toISOString(),stale:false,sourceUrl:safeSource(header.links?.find(link=>link.rel?.includes('summary'))?.href,fixture.sourceUrl)};
 }
 
 export async function fetchTVMatch(fixture,{force=false}={}){

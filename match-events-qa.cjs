@@ -89,8 +89,8 @@ function pitchHarness(teams,state,opts={}) {
     assert.equal(h.view.updateMatchState({...state,eventId:'999'}),false);assert.ok(h.view.querySelectorAll('.match-pitches__live-badges').every(node=>node.hidden));h.view.destroy();
   });
   test('timeline refresh retains disclosure and keyboard focus; stale date is explicit',()=>{
-    const h=documentFixture(),panel=h.mountMatchEvents(h.document.root,{fixture});panel.update(state);const disclosure=h.document.root.querySelectorAll('details')[1],summary=disclosure.querySelector('summary');disclosure.open=true;summary.focus();
-    panel.update({...state,stale:true});assert.equal(disclosure.open,true);assert.equal(h.document.activeElement,summary);assert.match(h.document.root.textContent,/Sem atualização: última consulta guardada/);assert.match(h.document.root.textContent,/06\/12|07\/12/);panel.destroy();
+    const h=documentFixture(),panel=h.mountMatchEvents(h.document.root,{fixture});panel.update({...state,fetchedAt:'2026-12-06T22:15:00Z'});const disclosure=h.document.root.querySelectorAll('details')[1],summary=disclosure.querySelector('summary');disclosure.open=true;summary.focus();
+    panel.update({...state,stale:true,fetchedAt:'2026-12-06T22:15:00Z'});assert.equal(disclosure.open,true);assert.equal(h.document.activeElement,summary);assert.match(h.document.root.textContent,/Sem atualização: última consulta guardada/);assert.match(h.document.root.textContent,/06\/12\/2026, 19:15/);panel.destroy();
   });
   test('goal cancelled/review/non-scoring/shootout never becomes scored event',async()=>{
     supplied=clone(payload);supplied.keyEvents.push(...[

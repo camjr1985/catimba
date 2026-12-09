@@ -15,7 +15,7 @@ function showArea(section){
   doc.body.dataset.siteSection=section;navigation.setActive(section);
 }
 async function ensureSports(){
-  if(!sportsPromise)sportsPromise=import('./app.js?v=d1207').then(module=>{
+  if(!sportsPromise)sportsPromise=import('./app.js?v=d1209').then(module=>{
     sports=module;
     module.setSelectedClubContext(pendingClub);
     return module;
