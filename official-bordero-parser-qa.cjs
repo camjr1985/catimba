@@ -1,5 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict'),{parseOfficialBordero:parse,amount}=require('./scripts/parse-official-bordero.cjs'),{allowedDocument,enrich}=require('./scripts/update-bordero-values.cjs');
+const {mergeDocuments}=require('./scripts/update-football.cjs');
 // Small synthetic layouts with independently checked facts from the official FAF and FPF PDFs.
 const faf={competition:'amazonense',season:'2026',home:'Nacional-AM',away:'Amazonas',homeUF:'AM',awayUF:'AM',matchDate:'2026-03-21',sourceName:'Federação Amazonense de Futebol',documentUrl:'https://www.fafamazonas.com.br/site/arquivos/imagens/bordero/20260330174918boletim__amazonense_serie_a_2026_21.pdf'};
 const a='BOLETIM FINANCEIRO\nNACIONAL  x  AMAZONAS    ESTÁDIO\nData: 21/03/2026\nCAMPEONATO AMAZONENSE SÉRIE A 2026\nLOCALIDADE  CARGA  DEVOLVIDOS  UTILIZADOS  PREÇO  ARRECADAÇÃO\nTOTAIS  2906  0  2906  R$ 41.260,00\nB1 - Aluguéis e seguros\nRENDA LÍQUIDA (RECEITA - DESPESA) R$ -66.121,39';
@@ -22,5 +23,9 @@ assert.equal(allowedDocument(faf),true);assert.equal(allowedDocument(fpf),true);
  assert.equal(result.outputs[0].financialCoverage.failed,1);assert.equal(result.outputs[0].items[0].financialCheckStatus,'unavailable-or-unsupported');
  const retry=await enrich(result.outputs,{now:now+1000,maxPdfs:1,read:async()=>{calls++;return two;}});assert.equal(retry.report.attempted,1);assert.equal(retry.outputs[0].items[1].ticketsSold,775);
  const blocked=await enrich([{...seed,items:[{...faf,...one,financialCheckedAt:new Date(now).toISOString(),financialCheckStatus:'parsed'}]}],{now:now+1000,read:async()=>{throw Error('must not fetch cached PDF');}});assert.equal(blocked.report.attempted,0);
+ const discovered={competition:'brasileirao',season:'2026',cbfMatchId:'123',matchDate:'2026-03-21',documentUrl:'https://conteudo.cbf.com.br/sumulas/2026/142371b.pdf',financialStatus:'document-link-only'};
+ const failed={...discovered,financialCheckedAt:new Date(now).toISOString(),financialCheckStatus:'unavailable-or-unsupported'};
+ assert.equal(mergeDocuments([failed],[discovered])[0].financialCheckedAt,failed.financialCheckedAt,'Link rediscovery preserves the failed-PDF cooldown');
+ assert.equal(mergeDocuments([failed],[{...discovered,documentUrl:'https://conteudo.cbf.com.br/sumulas/2026/142372b.pdf'}])[0].financialCheckedAt,undefined,'Another PDF does not inherit the previous attempt');
  console.log('OK official PDF identities, independent sold/attendance/capacity, gross/net, genuine zero, malicious URLs, bounded work, cooldown and preserved evidence on failure');
 })().catch(e=>{console.error(e);process.exitCode=1;});

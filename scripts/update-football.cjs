@@ -145,6 +145,8 @@ function mergeDocuments(previous,fresh){
     const key=`${item.season}:${item.competition}:${item.cbfMatchId}`,old=found.get(key);let next={...item};
     if(old?.documentUrl===next.documentUrl){
       for(const field of ['homeUF','awayUF','homeCbfId','awayCbfId'])if(!next[field]&&old[field])next[field]=old[field];
+      // Discovery refreshes link metadata, not the PDF-attempt cooldown.
+      for(const field of ['financialCheckedAt','financialCheckStatus'])if(old[field]!==undefined&&next[field]===undefined)next[field]=old[field];
       if(['verified-official-pdf','parsed-official-pdf'].includes(old.financialStatus)&&!['verified-official-pdf','parsed-official-pdf'].includes(next.financialStatus)){
         for(const field of ['totalAttendance','paidAttendance','grossRevenueBRL','grossRevenue','netRevenue','currency','ticketsSold','stadiumCapacity','matchCapacity','financialStatus','evidencePage','evidencePages','evidenceNote','financialCheckedAt','financialFetchedAt','financialCheckStatus','financialPdfSha256','parserVersion'])if(old[field]!==undefined)next[field]=old[field];
       }
