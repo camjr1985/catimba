@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-10T20:52:23Z",
+  "updatedAt": "2026-12-10T22:29:22Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-10T20:52:23Z",
+      "lastSuccessAt": "2026-12-10T22:29:22Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-10T20:52:23Z",
+      "lastSuccessAt": "2026-12-10T22:29:22Z",
       "error": null
     }
   ],
@@ -1768,6 +1768,338 @@
   ],
   "items": [
     {
+      "id": "c646b6a483d611f6bbdb",
+      "title": "Nadal nega ter dito que Djokovic não chegará ao 25º Grand Slam: \"Nunca disse isso\"",
+      "url": "https://ge.globo.com/tenis/noticia/2026/12/10/nadal-nega-ter-dito-que-djokovic-nao-chegara-ao-25o-grand-slam-nunca-disse-isso.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-10T22:22:20Z",
+      "topic": "esportes",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/knsgTICzMdz8OxWMABB7xEMX4aQ=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2025/l/4/mGZ7lITXCyqSGwP5D6fQ/gettyimages-677711918.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Novak Djokovic vence Rafael Nadal nas Olimpíadas Rafael Nadal negou ter dito que Novak Djokovic não teria chances de conquistar seu 25º Grand Slam no",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
+      "id": "4f3d7c4a77293ecdcc33",
+      "title": "Presente de Natal? Técnico do San Lorenzo brinca e pede a contratação de Leila Pereira",
+      "url": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/12/10/presente-de-natal-tecnico-do-san-lorenzo-brinca-ao-pedir-contratacao-de-leila-pereira-do-palmeiras.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-10T22:15:21Z",
+      "topic": "palmeiras",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/qISlpOfXGe_sCutg9YRe60ST0_Q=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/x/k/G9eeKHQrmNxKoaQ79DoQ/saveclip.app-948957354-18444197671145575-8278459697692049281-n.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "palmeiras"
+      ],
+      "sourceBrief": "Voz do Setorista: Thiago Ferri resume o dia do Palmeiras no Catar O sucesso de Leila Pereira no Palmeiras já ultrapassa as fronteiras do futebol",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "bd7e262ded3b404c4a3e",
+      "title": "Massis diz que única falha como presidente do São Paulo foi momento da demissão de Crespo",
+      "url": "https://ge.globo.com/futebol/times/sao-paulo/noticia/2026/12/10/massis-diz-que-unica-falha-como-presidente-do-sao-paulo-foi-momento-da-demissao-de-crespo.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-10T22:06:32Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/mWKrmJhIFarWtkPBgcZWTI5ahtQ=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/r/9/qkwanLRvqyyQjQA3SdAQ/5bce36e7-c2d8-4bd0-afd6-009b7dc58a24.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "sao-paulo"
+      ],
+      "sourceBrief": "Harry Massis diz que \"timing\" da demissão de Crespo foi seu único erro no São Paulo Harry Massis vive seus últimos dias como presidente do",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "3368530a0c8ace95025b",
+      "title": "Sérgio Bareiro diz estar pronto para ser o homem-gol no CSA: \"Vou mostrar no campo\"",
+      "url": "https://ge.globo.com/al/futebol/times/csa/noticia/2026/12/10/sergio-bareiro-diz-estar-pronto-para-ser-o-homem-gol-no-csa-vou-mostrar-no-campo.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-10T21:50:05Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/7ciAJChKROsdFckMDDpOwvK2Inw=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/y/t/EemHhXQYq466XJgWJdHQ/whatsapp-image-2026-12-10-at-18.26.07.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20045"
+      ],
+      "sourceBrief": "Sérgio Bareiro é apresentado oficialmente pelo CSA O atacante Sérgio Bareiro foi apresentado oficialmente pelo CSA nessa quinta-feira na sala de imprensa do CT Gustavo",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "cbf8efde1d87ee4e5a9b",
+      "title": "Fury se exalta em pesagem e rejeita apertar a mão de Joshua: \"Vai ser nocauteado\"",
+      "url": "https://ge.globo.com/combate/noticia/2026/12/10/fury-se-exalta-em-pesagem-e-rejeita-apertar-a-mao-de-joshua-vai-ser-nocauteado.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-10T21:46:05Z",
+      "topic": "esportes",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/cSIkeiKgkcTZZAu8UDmtl33mArU=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/1/n/x0TP2kT72F9KdE6cUMdA/2026-12-10t183856z-2140723571-up1emca1f6j8m-rtrmadp-3-boxing-heavyweight-joshua-fury-preview.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "O clima de tensão da luta que define o campeão mundial de boxe dos pesos-pesados aumentou, durante a pesagem dos adversários Tyson Fury e Anthony",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
+      "id": "856910ea7f8a4808f67a",
+      "title": "Princesa do Solimões anuncia retorno do goleiro Victor para temporada 2027",
+      "url": "https://ge.globo.com/am/futebol/times/princesa-do-solimoes/noticia/2026/12/10/princesa-do-solimoes-anuncia-retorno-do-goleiro-victor-para-temporada-2027.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-10T21:46:04Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/_o6Y5J28Y6fi_uqD3YzOQRxVmhs=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/E/N/sNQ4kMRPiKW738AagEew/whatsapp-image-2026-12-10-at-15.38.28.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "ge-2924"
+      ],
+      "sourceBrief": "O Princesa do Solimões anunciou nesta quinta-feira (10) o retorno do goleiro Victor para reforçar o elenco na temporada 2027. Natural de Manacapuru, o jogador",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "6fc780943c127c0eeec3",
+      "title": "Olímpia/Araioses inicia preparação para estreia na elite do Maranhense 2027",
+      "url": "https://ge.globo.com/ma/futebol/times/araioses/noticia/2026/12/10/olimpiaaraioses-inicia-preparacao-para-estreia-na-elite-do-maranhense-2027.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-10T21:45:16Z",
+      "topic": "futebol",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/qRt2feByXOO1rDa-N4ND7HscUrc=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/X/K/q7LC6BTWO7lAnaJdaGLw/captura-de-tela-2026-12-10-175250.png",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Campeão da Série B, Olímpia estreia na elite; Danilo Brito projeta o torneio O Olímpia/Araioses deu o pontapé inicial na preparação para a temporada 2027.",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
+      "id": "af1904de473c5b6e4c05",
+      "title": "Palmeiras abre mão de prêmio de patrocinadora por título, mas já recebe pagamento de nova marca",
+      "url": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/12/10/palmeiras-abre-mao-de-premio-de-patrocinadora-por-titulo-mas-ja-recebe-pagamento-de-nova-marca.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-10T21:45:14Z",
+      "topic": "palmeiras",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/rMZiZtagWm6oh0MDpqsFkq6JII0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/E/W/W25nRXSHO7OQvkPWevsw/hzgwwzrwgaa-9va.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "palmeiras"
+      ],
+      "sourceBrief": "Confira a entrevista coletiva de Abel Ferreira após a vitórias do Palmeiras sobre o Toluca Campeão da Libertadores e da Copa do Brasil de 2026,",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "4c20c62a34e9c4835044",
+      "title": "Troféu Acre de Velocidade fecha ano da natação no dia 19; Faea tem presidente reeleito",
+      "url": "https://ge.globo.com/ac/noticia/2026/12/10/trofeu-acre-de-velocidade-fecha-ano-da-natacao-no-dia-19-faea-tem-presidente-reeleito.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-10T21:42:00Z",
+      "topic": "esportes",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/xIlGp-70rB_Cz2zFg75X717ptis=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/q/0/7SToB5TLyqnaY58AVHTw/1001231437-1-.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "A Federação Aquática do Estado do Acre (Faea) encerra o calendário oficial da temporada com a realização do Troféu Acre de Velocidade, no dia 19",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "d98778e2e5a6ce77451a",
+      "title": "Folha salarial e déficit de R$ 33 milhões do Avaí para 2027: confira orçamento detalhado",
+      "url": "https://ge.globo.com/sc/futebol/times/avai/noticia/2026/12/10/folha-salarial-e-deficit-de-r-33-milhoes-do-avai-para-2027-confira-orcamento-detalhado.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-10T21:35:34Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/nK5qg_xpUC9w3yoLoWhD7bU174U=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/9/z/jk2JKRTGOIIjxjw7kG7g/55647796197-f58c74552c-k.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20058"
+      ],
+      "sourceBrief": "Bernardo Franco é o novo técnico do Avaí O ge teve acesso à proposta orçamentária do Avaí para a temporada 2027, que será apresentada e",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "dfa7b9eeb8a01145d172",
+      "title": "Jorjão avisa que disputa está aberta no gol do ASA e projeta definição do titular no último amistoso",
+      "url": "https://ge.globo.com/al/futebol/times/asa/noticia/2026/12/10/jorjao-ve-disputa-aberta-no-gol-do-asa-e-projeta-definicao-do-titular-no-ultimo-amistoso.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-10T21:32:09Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/9IAaXvg2QVRrXfPoXVeC4LsVH9Q=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/P/i/UPHKMJQ1WoAlVE0mutIg/whatsapp-image-2026-12-10-at-17.41.27.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20108"
+      ],
+      "sourceBrief": "ASA treina na pré-temporada 2027 O preparador de goleiros do ASA, Jorge Ferreira da Silva, o Jorjão, vai observar os atletas da posição nos amistosos.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "359ff34d249e252b7bcc",
+      "title": "Sesi-Bauru perde para o VakifBank, da Turquia, e passa em segundo no Mundial de Clubes",
+      "url": "https://ge.globo.com/sp/tem-esporte/volei/noticia/2026/12/10/sesi-bauru-perde-para-o-vakifbank-da-turquia-e-passa-em-segundo-no-mundial-de-clubes.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-10T21:32:07Z",
+      "topic": "esportes",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/jvl77x9X9fJ8i81WlgCRQmgVTrM=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/A/A/aXb1ShRs6PB62UL91uIA/2.png",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "O Sesi-Bauru foi derrotado pelo VakifBank, da Turquia, por 3 sets a 0, na tarde desta quinta-feira, pela última rodada do Grupo B do Mundial",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
+      "id": "61accbe980b4705941e8",
+      "title": "Destaque do Atlético-MG, Vitão entra na mira de clubes da Premier League; veja valores e condições",
+      "url": "https://ge.globo.com/futebol/times/atletico-mg/noticia/2026/12/10/destaque-do-atletico-mg-vitao-entra-na-mira-de-clubes-da-premier-league-veja-valores-e-condicoes.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-10T21:30:46Z",
+      "topic": "futebol",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/XnDd2uN22u-lTFOPE4A7WgAlb7c=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/N/W/utjBonTLCoHu5BB5fZnw/55488593104-0a04c93dbc-o.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "atletico-mg"
+      ],
+      "sourceBrief": "Cria da base, Vitão marca o primeiro gol pelo profissional do Galo O zagueiro Vitão, destaque do Atlético-MG na temporada, entrou na mira de clubes",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "9e1b99956a60594144ae",
+      "title": "Uberlândia vai jogar em casa na estreia na Copa do Brasil 2027",
+      "url": "https://ge.globo.com/mg/triangulo-mineiro/futebol/times/uberlandia/noticia/2026/12/10/uberlandia-vai-jogar-em-casa-na-estreia-na-copa-do-brasil-2027.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-10T21:17:23Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/91Z3thywNVtAddaARThmT5Mkf1s=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/m/G/ZX71ARSOGING2fsddKVA/estadio-parque-do-sabia-em-uberlandia.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-64223"
+      ],
+      "sourceBrief": "Uberlândia apresenta novos uniformes para 2027 com patch de campeão da Série D O Uberlândia será mandante na partida única da terceira fase da Copa",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "453169b71ae55f437de2",
+      "title": "River-PI segue pré-temporada com 22 jogadores e aguarda chegada de atacante e mais dois meias",
+      "url": "https://ge.globo.com/pi/futebol/times/river-pi/noticia/2026/12/10/river-pi-segue-pre-temporada-com-22-jogadores-e-aguarda-chegada-de-atacante-e-mais-dois-meias.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-10T21:17:19Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/NEkM8ny08KDzMI15qvy627oNn1Q=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/F/H/jj0uqhRMm2fjmRuw2txA/whatsapp-image-2026-12-10-at-18.16.09.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "ge-360"
+      ],
+      "sourceBrief": "River-PI segue treinamentos no CT Afrânio Nunes durante pré-temporada O River-PI segue com a preparação para a temporada de 2027 no Centro de Treinamento Afrânio",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "bc4c617c529d9e16f733",
+      "title": "Maior artilheiro do Manauara, Pardal projeta volta em fevereiro: \"Quero conquistar o Barezão\"",
+      "url": "https://ge.globo.com/am/futebol/times/manauara/noticia/2026/12/10/maior-artilheiro-do-manauara-pardal-projeta-volta-em-fevereiro-quero-conquistar-o-barezao.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-10T21:09:04Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/ur0zeM-l9qFDIofNJMLsu9YAYJg=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/H/U/zBLZ1WQ9m7gxKsDdPQsg/1pa.png",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-59102"
+      ],
+      "sourceBrief": "Manauara vence o Itacoatiara e avança direto para as semifinais do returno O Manauara segue em ritmo intenso de pré-temporada para 2027. Com três competições",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "490461c5c02d9cfc9fa8",
+      "title": "E o Piquerez? Entenda a situação do lateral antes do próximo jogo do Palmeiras no Intercontinental",
+      "url": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/12/10/e-o-piquerez-entenda-a-situacao-do-lateral-antes-do-proximo-jogo-do-palmeiras-no-intercontinental.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-10T21:00:00Z",
+      "topic": "palmeiras",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/Cl40mPXWYYXU0JeoccitNdZEoic=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/Q/1/JEfWp6SsCPAm9YugspMQ/piquerez.png",
+      "imageCredit": null,
+      "clubIds": [
+        "palmeiras"
+      ],
+      "sourceBrief": "Voz do Setorista: Thiago Ferri resume o dia do Palmeiras no Catar Piquerez viajou com a delegação do Palmeiras para Doha, no Catar, mas ainda",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "05ce6b76ac7a46ad2ebd",
+      "title": "Grêmio Prudente anuncia zagueiro e meia para a Série A3",
+      "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/gremio-prudente/noticia/2026/12/10/gremio-prudente-anuncia-zagueiro-e-meia-para-a-serie-a3.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-10T20:53:58Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/a0b-xPwmau0AhLRbNop2N_lYAAU=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/O/A/jbZrDFTACzPE0AQaqI6A/snapinsta-1796923058849-1-1-.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "ge-3434"
+      ],
+      "sourceBrief": "Grêmio Prudente anuncia volante Ryan Macedo e zagueiro Vini Ed para 2027 O Grêmio Prudente anunciou mais dois reforços para a Série A3 do Campeonato",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
       "id": "566668b097491695463a",
       "title": "Careca segue no River-PI, mas fica fora de treino enquanto aguarda solução de situação contratual",
       "url": "https://ge.globo.com/pi/futebol/times/river-pi/noticia/2026/12/10/careca-segue-no-river-pi-mas-fica-fora-de-treino-enquanto-aguarda-solucao-de-situacao-contratual.ghtml",
@@ -1776,7 +2108,7 @@
       "publishedAt": "2026-12-10T20:47:17Z",
       "topic": "futebol",
       "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/ex6nQXeknxoL-jOmz7kHoPrOjYQ=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/s/o/Edb7cAQqAVw5iZMNqYNg/samu6592.jpg",
+      "imageUrl": "https://s2-ge.glbimg.com/MkGxqE_ZuEdX8C7rhU4xr2gRY-g=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/K/x/Rw7i3OSICJ6kLBT0WumQ/whatsapp-image-2026-12-10-at-18.15.34.jpeg",
       "imageCredit": null,
       "clubIds": [
         "ge-360"
@@ -1934,7 +2266,7 @@
     },
     {
       "id": "1184cb1a806cf2bc9c1a",
-      "title": "Ceará é multado pela Agefis após caso do lixo na sede",
+      "title": "Ceará é multado pela Agefis por caso de acúmulo de lixo na sede",
       "url": "https://ge.globo.com/ce/futebol/times/ceara/noticia/2026/12/10/ceara-e-multado-pela-agefis-apos-caso-do-lixo-na-sede.ghtml",
       "sourceId": "ge",
       "sourceName": "ge",
@@ -2163,23 +2495,6 @@
         "cbf-20045"
       ],
       "sourceBrief": "Lateral Joaquin Ferreira é apresentado oficialmente pelo CSA A tarde desta quinta-feira foi de apresentações internacionais no CSA. Um dos reforços que conversou com a",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "eb122ea33c2f9fb9dd11",
-      "title": "Shopping em Lauro de Freitas recebe edição inédita de evento de automobilismo com entrada secreta",
-      "url": "https://ge.globo.com/ba/noticia/2026/12/10/shopping-em-lauro-de-freitas-recebe-edicao-inedita-de-evento-de-automobilismo-com-entrada-secreta.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-10T19:25:14Z",
-      "topic": "esportes",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/UIa9sal1fKuRXthdGiBABWiyGPs=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/j/j/e0b0vvSuW6Bzljd6zvYA/3c286c2d-d4e3-4ba7-90d2-174c14e8ca4a.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Auto Esporte entrevista Rubens Barrichello que conta sua trajetória no automobilismo O Princesa Night Show encerra a temporada de automobilismo do Parque Shopping Bahia, em",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -3115,23 +3430,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "29a243ca15b0a6475d3c",
-      "title": "Leliane Gemaque conquista vice-campeonato mundial de Jiu-Jitsu Kids em São Paulo",
-      "url": "https://ge.globo.com/ap/noticia/2026/12/10/leliane-gemaque-conquista-vice-campeonato-mundial-de-jiu-jitsu-kids-em-sao-paulo.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-10T15:42:31Z",
-      "topic": "esportes",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/_WNbP7ILKAA6Bic-CHmmS76bb1Y=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/8/5/LgxObvQtCORKieq9xgTQ/whatsapp-image-2026-12-09-at-17.12.53.jpeg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Leiliane Gemaque - Jiu-jitsu - Amapá Redes sociais A atleta amapaense Leliane Pires Gemaque conquistou o vice-campeonato no Mundial de Jiu-Jitsu Kids CBJJE 2026, realizado",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
-    },
-    {
       "id": "8cd7c63062a51e571c4d",
       "title": "“A cidade está bem empolgada\": Edilsinho detalha preparação do Rolim de Moura com base jovem, reforços e apoio local",
       "url": "https://ge.globo.com/ro/futebol/times/rolim-de-moura/noticia/2026/12/10/a-cidade-esta-bem-empolgada-edilsinho-detalha-preparacao-do-rolim-de-moura-com-base-jovem-reforcos-e-apoio-local.ghtml",
@@ -3809,23 +4107,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "163740587329d064fe7b",
-      "title": "F1 na Globo alcança 92,5 milhões de pessoas e bate marca desde 2020",
-      "url": "https://ge.globo.com/motor/formula-1/noticia/2026/12/10/f1-na-globo-alcanca-925-milhoes-de-pessoas-e-bate-marca-desde-2020.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-10T13:26:28Z",
-      "topic": "esportes",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/jwwd1GXP5bWOtMKTn1Ecz3eRImU=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/R/n/wCbikVSymGBduBAmnflQ/2026-03-08t041714z-501078789-up1em380blg12-rtrmadp-3-motor-f1-australia.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Rodrigo França avalia desempenho de brasileiros em treino de pós-temporada da F1 A temporada 2026 da Fórmula 1, que marcou o retorno da principal categoria",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
-    },
-    {
       "id": "9e0c468748d48da243b7",
       "title": "Quatro amistosos na pré-temporada: veja datas, adversários e a agenda do Sampaio antes da estreia em 2027",
       "url": "https://ge.globo.com/ma/futebol/times/sampaio-correa/noticia/2026/12/10/quatro-amistosos-na-pre-temporada-veja-datas-adversarios-e-a-agenda-do-sampaio-antes-da-estreia-em-2027.ghtml",
@@ -3843,23 +4124,6 @@
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "ac35b3b6a86cae57423b",
-      "title": "UFC 335: Diego Lopes vê desafio diferente para Charles do Bronx na luta de chão",
-      "url": "https://ge.globo.com/combate/noticia/2026/12/10/ufc-335-diego-lopes-ve-desafio-diferente-para-charles-do-bronx-na-luta-de-chao.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-10T13:00:00Z",
-      "topic": "esportes",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/jllK1rzhMQ-FjPeOmtFfMp4E48Q=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/J/F/jpPFdFSBS5uzyZkpUYFQ/gettyimages-2280925811.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Melhores Momentos do UFC BJJ 14 Diego Lopes estará em ação na luta principal do UFC 335, que acontece neste sábado em Las Vegas. Ele",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
     },
     {
       "id": "1a114a28f9817254c974",
@@ -4152,25 +4416,6 @@
       "author": null,
       "displayTimeZone": "Europe/Lisbon",
       "displayTimeZoneLabel": "Lisboa"
-    },
-    {
-      "id": "10587ab825fb5b4d4619",
-      "title": "Palmeiras sofre com fuso e define meta antes de nova decisão no Intercontinental: dormir melhor",
-      "url": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/12/10/palmeiras-sofre-com-fuso-e-define-meta-antes-de-nova-decisao-no-intercontinental-dormir-melhor.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-10T11:00:00Z",
-      "topic": "palmeiras",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/DAlASnvuO8tddvfoXembH7Ggkss=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/p/H/WHhowgRTSzAsRiWc0YXw/09122026-cg-palmeiras-destaque-9144-4.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "palmeiras"
-      ],
-      "sourceBrief": "Palmeiras 2 x 1 Toluca | Melhores momentos | Derby das Américas | Copa Intercontinental O elenco do Palmeiras passou uma noite complicada no Catar,",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
     },
     {
       "id": "66d27218a644f7520f8d",
@@ -4714,25 +4959,6 @@
         "fluminense"
       ],
       "sourceBrief": "Aos 44 min do 2º tempo - gol de dentro da área de Rodrigo Castillo do Fluminense contra o Vitória O Fluminense chega para a",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "da68f115c60cbc20b966",
-      "title": "Análise: Palmeiras passa por grande teste no Catar graças a um elenco que não cansa de vencer",
-      "url": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/12/10/analise-palmeiras-passa-por-grande-teste-no-catar-gracas-a-um-elenco-que-nao-cansa-de-vencer.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-10T07:00:01Z",
-      "topic": "palmeiras",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/vKn5_cFePROaQTfQx4Sze5FpxCg=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/T/n/by1A5KTwSMfBdzaABHXQ/2026-12-09t191533z-618868371-up1emc91hhw51-rtrmadp-3-soccer-intercontinental-pal-tol.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "palmeiras"
-      ],
-      "sourceBrief": "Palmeiras 2 x 1 Toluca | Melhores momentos | Derby das Américas | Copa Intercontinental Mesmo já com três títulos em 2026, o Palmeiras não",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -7286,23 +7512,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "f505eceb1c7a323ba1a7",
-      "title": "Eriksen anuncia aposentadoria do futebol aos 34 anos",
-      "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/09/eriksen-anuncia-aposentadoria-do-futebol-aos-34-anos.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-09T13:38:16Z",
-      "topic": "futebol",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/wLxl_qrwci96E2BRcTL9ElpWz7Q=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2024/y/6/Kk1uZkQKuW1P4Bg4A65A/gettyimages-2178009420.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Eriksen passa mal em amistoso entre Dinamarca e Ucrânia Christian Eriksen anunciou nesta quarta-feira sua aposentadoria do futebol profissional, aos 34 anos. O jogador da",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
-    },
-    {
       "id": "b5c434e3d970d336d30d",
       "title": "Mirassol tem pior marca de artilharia entre atacantes em cinco anos e busca soluções para 2027",
       "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/mirassol/noticia/2026/12/09/mirassol-tem-pior-marca-de-artilharia-entre-atacantes-em-cinco-anos-e-busca-solucoes-para-2027.ghtml",
@@ -9095,25 +9304,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "04df92bdb025eea808ef",
-      "title": "Veja quem são os candidatos ao Conselho de Administração do São Paulo",
-      "url": "https://ge.globo.com/futebol/times/sao-paulo/noticia/2026/12/08/veja-quem-sao-os-candidatos-ao-conselho-de-administracao-do-sao-paulo.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-08T14:00:01Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/_B_z-8wRm2Q6UzSxHk_1v6PLsls=/s.glbimg.com/es/ge/f/original/2019/08/06/rib2810_upf8Bfa.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "sao-paulo"
-      ],
-      "sourceBrief": "Ministério Público investiga denúncia de más condições de trabalho no São Paulo Os 252 conselheiros do São Paulo votarão na próxima quinta-feira para eleger o",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "00792de22306b2027a79",
       "title": "Nacional de Patos prepara reformulação de 80% do elenco para o Paraibano 2027",
       "url": "https://ge.globo.com/pb/futebol/times/nacional-de-patos/noticia/2026/12/08/nacional-de-patos-prepara-reformulacao-de-80percent-do-elenco-para-o-paraibano-2027.ghtml",
@@ -9167,25 +9357,6 @@
         "cbf-20207"
       ],
       "sourceBrief": "JEC vence o Marcílio Dias nos pênaltis e é campeão da Copa SC De olho na temporada de 2027, o Marcílio Dias se apresentou nessa",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "439f216849f485c58639",
-      "title": "Scarpa celebra ação cultural com Atlético-MG, rebate críticas e ressalta: \"Futebol é prioridade\"",
-      "url": "https://ge.globo.com/futebol/times/atletico-mg/noticia/2026/12/08/scarpa-celebra-acao-cultural-com-atletico-mg-rebate-criticas-e-ressalta-futebol-e-prioridade.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-08T13:52:08Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/2GjOAb8LktkqdRC2gg0r4faPEtw=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/y/d/DeByzZSKASVtiBQscDBQ/captura-de-tela-2026-09-24-182852.png",
-      "imageCredit": null,
-      "clubIds": [
-        "atletico-mg"
-      ],
-      "sourceBrief": "Scarpa comenta ação cultural com Atlético-MG e ressalta: \"Futebol é prioridade\" Gustavo Scarpa usou as redes sociais para comentar sobre o sucesso da campanha de",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -9952,25 +10123,6 @@
         "cbf-62261"
       ],
       "sourceBrief": "Adson Batista fala do planejamento do Atlético-GO para 2027 O Atlético-GO tem interesse em manter o atacante Geovany Soares e busca um parceiro para comprar",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "1bacb7dfe16985da7553",
-      "title": "Provável escalação: com 16 reforços anunciados, CSA já tem base do time para 2027",
-      "url": "https://ge.globo.com/al/futebol/times/csa/noticia/2026/12/07/provavel-escalacao-com-16-reforcos-anunciados-csa-ja-tem-base-do-time-definida-para-2027.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-07T21:47:51Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/NREgoR7HY2MDHsnGgW_MMy8KDxA=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/5/K/x6y1B7Tv6gejXfA77LxA/whatsapp-image-2026-12-03-at-17.25.46.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20045"
-      ],
-      "sourceBrief": "Técnico Felipe Surian fala sobre forma de jogar e diz ter indicado reforços para o CSA O CSA começou a pré-temporada dia um deste mês,",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -11637,25 +11789,6 @@
         "cbf-52844"
       ],
       "sourceBrief": "Técnico do Manaus bate papo com o ge O Manaus confirmou a renovação de contrato do lateral-direito Bernardo, de 21 anos, para a temporada 2027.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "f91a1250a50a6027f9bf",
-      "title": "Avaí contrata meia Denner Melz",
-      "url": "https://ge.globo.com/sc/futebol/times/avai/noticia/2026/12/06/avai-contrata-meia-denner-melz.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-06T19:49:15Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/TtkfjmDT2e7JwjbFuLgKWEafs9o=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2021/B/F/sB0IHQTly1rRJRqdj1uQ/denner.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20058"
-      ],
-      "sourceBrief": "Ari Barros é apresentado no Avaí e fala de elenco para 2027 O Avaí anunciou a contratação do meia Denner Melz, que estava no Noroeste.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -14171,25 +14304,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "a88a7eda52bac707647b",
-      "title": "Princesa do Solimões confirma o retorno do lateral Jonas Alves para o Barezão 2027",
-      "url": "https://ge.globo.com/am/futebol/times/princesa-do-solimoes/noticia/2026/12/04/princesa-do-solimoes-confirma-o-retorno-do-lateral-jonas-alves-para-o-barezao-2027.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-04T03:50:11Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/4o_lrSDTjh6DFACTTWgJBS21x0s=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/J/f/D6TbL2Tkuflp15nZAOnw/whatsapp-image-2026-12-03-at-18.00.37.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "ge-2924"
-      ],
-      "sourceBrief": "Barezão 2027 terá VAR opcional e clássico O Princesa do Solimões confirmou a contratação do lateral-direito Jonas Alves para a temporada 2027. Aos 30 anos,",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "86dea99fe9d0163e4e93",
       "title": "David Luís admite frustração com temporada e mira título: \"Principal objetivo é conquistar o Barezão\"",
       "url": "https://ge.globo.com/am/futebol/times/manaus/noticia/2026/12/04/david-luis-admite-frustracao-com-temporada-e-mira-titulo-principal-objetivo-e-conquistar-o-barezao.ghtml",
@@ -14204,82 +14318,6 @@
         "cbf-52844"
       ],
       "sourceBrief": "David Luis renova com o Manaus para 2027 O lateral-esquerdo David Luís admitiu frustração com a temporada de 2026 e afirmou que retorna ao Manaus",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "bf39677d3a28180ca1d2",
-      "title": "Zico recebe camisa personalizada do Teresina, e fãs reagem: “Maior do Brasil”",
-      "url": "https://ge.globo.com/pi/futebol/times/teresina/noticia/2026/12/03/zico-recebe-camisa-personalizada-do-teresina-e-fas-reagem-maior-do-brasil.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-03T21:38:16Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/UfrBZT1k1b0MbIi_fEHbF24CEbk=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/A/h/spByxRRdGzNPzBdPkpdA/whatsapp-image-2026-12-03-at-17.50.07.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "ge-9359"
-      ],
-      "sourceBrief": "Teresina anuncia técnico Wallace Lemos para o Campeonato Piauiense de 2027 Maior ídolo da história do Flamengo, Zico recebeu de presente uma camisa do Teresina,",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "f2261b8364f002086ee8",
-      "title": "Sem técnico definido, Bela Vista inicia montagem do elenco e renova com dupla para 2027",
-      "url": "https://ge.globo.com/to/futebol/times/bela-vista-to/noticia/2026/12/03/sem-tecnico-definido-bela-vista-inicia-montagem-do-elenco-e-renova-com-dupla-para-2027.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-03T21:29:58Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/BvYOlXZ45byErU2LKV3LTa7c6po=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/1/R/YvZHWbS1GnW8iXGQoxGQ/copia-de-foto-e-montagem-vertical-64-.png",
-      "imageCredit": null,
-      "clubIds": [
-        "ge-5582"
-      ],
-      "sourceBrief": "Bela Vista se salvou do rebaixamento em 2026 na última rodada contra o Palmas Divulgação/Elenilson Garcia Mesmo sem definir quem será o seu comandante para",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "7eed5d7c396a02396b49",
-      "title": "João Burse valoriza ambiente do ABC e quer Wallyson mais perto do gol em 2027",
-      "url": "https://ge.globo.com/rn/futebol/times/abc/noticia/2026/12/03/joao-burse-valoriza-ambiente-do-abc-e-quer-wallyson-mais-perto-do-gol-em-2027.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-03T21:27:49Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/mrHeoPbrXW253ELiMAESGHODCDA=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/Z/O/gTGaKSS3eHGNVBa4OuVw/55683789827-c37034dbb4-k.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20042"
-      ],
-      "sourceBrief": "Entrevista coletiva do técnico do ABC, João Burse O ABC iniciou a preparação para a temporada 2027 com o desafio de manter o embalo conquistado",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "a3e88da48556599d90fc",
-      "title": "Portuguesa anuncia contratação do volante Wesley Dias",
-      "url": "https://ge.globo.com/futebol/times/portuguesa/noticia/2026/12/03/portuguesa-anuncia-contratacao-do-volante-wesley-dias.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-03T21:04:27Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/2zKebzA_PcDf_5e3PIToSVCk1qs=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/Q/v/VQYcCTSSCaDwqj10zTRQ/whatsapp-image-2026-12-02-at-18.09.52.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-63521"
-      ],
-      "sourceBrief": "Portuguesa anuncia a contratação de Romarinho A Portuguesa anunciou a contratação do volante Wesley Dias, de 31 anos, que chega ao clube com contrato até",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
