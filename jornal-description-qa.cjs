@@ -10,3 +10,11 @@ assert.equal(m.isJournalTitle('Jornal do Resenha: corte de gastos no Flamengo'),
 assert.ok(m.programmeEvidence(description,{...video,publishedAt:'2026-12-10T01:00:00Z'}));assert.equal(m.programmeEvidence(description,{...video,publishedAt:'2026-12-09T01:00:00Z'}),null);
 assert.match(evidence.descriptionSha256,/^[a-f0-9]{64}$/);assert.equal(evidence.videoId,video.id);
 console.log('OK dated programme description, exact Spotify publication label, Brazilian date rollover, semantic financial cut, wrong links/editions and genuine clips');
+const next={id:'Test1012_Xy',title:'Palmeiras avança; André consegue liminar e Real bate Arsenal',publishedAt:'2026-12-10T16:00:00.000Z'};
+const byline='Manchetes e contexto.\n\nConteúdo jornalístico — Jornal do Resenha | 10/12/2026\nCorte das informações: 09h39 de Brasília.\nOuça no Spotify: https://open.spotify.com/show/0JcLaZgQ1IqqD2mOlOiLI1\n';
+const identified=m.programmeEvidence(byline,next);assert.ok(identified);assert.equal(identified.kind,'content-description');assert.equal(m.isJournalEntry({...next,programme:identified}),true);
+for(const text of [byline.replace('10/12/2026','09/12/2026'),byline.replace('Jornal do Resenha','Outro programa'),byline.replace('Conteúdo jornalístico','Comentário sobre'),byline.replace('10/12/2026','31/02/2026'),byline.replace('| 10/12/2026',''),byline+'Conteúdo jornalístico — Jornal do Resenha | 10/12/2026\n',byline+'Edição 09/12/2026.',byline+'#shorts',byline+'Neste corte'])assert.equal(m.programmeEvidence(text,next),null);
+assert.ok(m.programmeEvidence(byline,{...next,publishedAt:'2026-12-11T01:00:00Z'}));assert.equal(m.programmeEvidence(byline,{...next,publishedAt:'2026-12-10T01:00:00Z'}),null);
+assert.equal(m.programmeEvidence(byline,{...next,title:'Corte: Palmeiras avança'}),null);
+assert.equal(m.isJournalEntry({...next}),false,'An unbranded title alone does not become an edition');
+console.log('OK explicit journalistic programme/date line without an unconfirmed episode; exact Brazilian day, duplicates, conflicting editions, missing identity/date and clip negatives');
