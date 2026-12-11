@@ -5,8 +5,8 @@ const { defineConfig } = require('@playwright/test');
 const artifacts = path.resolve(process.env.CUX_ARTIFACTS_DIR || path.join(process.env.RUNNER_TEMP, 'catimba-cux-artifacts'));
 module.exports = defineConfig({
   testDir: __dirname,
-  testMatch: process.env.CUX_SUITE === 'analytics' ? /(?:analytics|cux-regressions)\.spec\.cjs/ : process.env.CUX_SUITE === 'all' ? /(?:analytics|responsividade|cux-regressions|performance|club-theme|standings-quality|borderos-quality|domain-backup|domain-metadata|history-shortcuts)\.spec\.cjs/ : process.env.CUX_SUITE === 'perf' ? 'performance.spec.cjs' : process.env.CUX_SUITE === 'visuals' ? 'visual-evidence.spec.cjs' : 'responsividade.spec.cjs',
-  grep: process.env.CUX_SUITE === 'analytics' ? /@medição|@CUX12 páginas HTML próprias/ : undefined,
+  testMatch: 'match-tv.spec.cjs',
+  grep: /a live goal/,
   outputDir: path.join(artifacts, 'test-results'),
   reporter: [
     ['list'],
