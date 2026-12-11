@@ -15,6 +15,9 @@ body #main-content .live-tv-match-clock{display:block;font:800 1.4rem/1.1 system
 /* The match overview is one scene; the lineup stays in the normal scroll below it. */
 .live-tv-overview,.live-tv-lineups,.live-tv-supplements{min-width:0;max-width:100%}
 .live-tv-lineups{margin-top:24px;padding-top:8px;border-top:2px solid #ffdf00}
+.live-tv-lineups .live-pitch__field{height:540px}
+.live-tv-scorers{grid-column:1/-1;list-style:none;padding:0;margin:6px 0;display:grid;gap:6px;font-size:15px;line-height:1.4;overflow-wrap:anywhere;color:#fff}
+body #main-content .live-tv--theater .live-tv-scorers{grid-column:1/-1;grid-row:3;font-size:clamp(16px,1.4vw,20px);line-height:1.3}
 body #main-content .live-tv--theater .live-tv-screen{display:block}
 .live-tv .match-event-list details{margin-top:12px}.live-tv .match-event-list summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:14px}.live-tv .match-event-list details[open] summary{margin-bottom:10px}
 @media(min-width:900px){
@@ -29,4 +32,13 @@ body #main-content .live-tv--theater .live-tv-screen{display:block}
  body #main-content .live-tv--theater .live-tv-overview .live-tv-stats td{font-size:clamp(19px,1.7vw,25px)}
  body #main-content .live-tv--theater .live-tv-overview .live-tv-stats th,body #main-content .live-tv--theater .live-tv-overview .live-tv-stats td{padding:7px}
  .live-tv--theater .live-tv-lineups .live-pitch__player-name{font-size:14px}
+}
+@media(min-width:900px) and (max-height:800px){
+ body #main-content .live-tv--theater .live-tv-screen{padding:16px 24px}
+ body #main-content .live-tv--theater .live-tv-overview>.live-tv-brand{padding-bottom:8px}
+ body #main-content .live-tv--theater .live-tv-overview>.live-tv-stadium{margin:8px 0}
+ body #main-content .live-tv--theater .live-tv-scoreboard{gap:8px 16px}
+ body #main-content .live-tv--theater .live-tv-score>strong{font-size:72px}
+ body #main-content .live-tv--theater .live-tv-score .live-tv-match-clock{font-size:32px;margin-top:4px}
+ body #main-content .live-tv--theater .live-tv-scorers{font-size:16px;line-height:1.25;gap:4px}
 }
