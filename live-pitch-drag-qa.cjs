@@ -110,5 +110,7 @@ function drag(button,dx,dy,end='pointerup'){const start=center(button);button.fi
   }
   const blocked=mount(new Map(),{setItem(){throw Error('quota');}});blocked.view.update(data);drag(blocked.button('home','2'),100,20);assert.match(blocked.get('.live-pitch__position-status').textContent,/não|somente|sessão|salvar/i);
   console.log('OK malformed cache and unavailable storage keep the component usable');
-  console.log('Live pitch drag QA aprovado: 5 grupos.');
+  t=mount();data=payload();t.view.update(data);const leaving=t.button('home','3');drag(leaving,130,45);const replacementPosition=position(leaving);const replaced=copy(data);replaced.lineups.home.players[2].onField=false;replaced.lineups.home.players[11].onField=true;replaced.lineups.home.players[11].replacesId='3';t.view.update(replaced);assert.equal(t.button('home','3'),undefined);const incoming=t.button('home','12');assert.ok(incoming);samePosition(position(incoming),replacementPosition);assert.match(incoming.textContent,/12Jogador 12/);t.view.update(replaced);assert.strictEqual(t.button('home','12'),incoming);samePosition(position(incoming),replacementPosition);
+  console.log('OK confirmed substitute inherits the adjusted slot, name and jersey without remounting unchanged players');
+  console.log('Live pitch drag QA aprovado: 6 grupos.');
 })();

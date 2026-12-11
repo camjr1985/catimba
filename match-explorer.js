@@ -1,5 +1,5 @@
-import {createMatchEventList} from './match-event-list.js?v=d1209';
-import { fetchLiveMatch } from './live-match-data.js?v=d1209';
+import {createMatchEventList} from './match-event-list.js?v=j1';
+import { fetchLiveMatch } from './live-match-data.js?v=j1';
 
 const clean=value=>typeof value==='string'?value.trim().slice(0,120):'';
 const score=value=>Number.isInteger(value)&&value>=0?String(value):'—';

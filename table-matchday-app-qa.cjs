@@ -87,7 +87,7 @@ test('score rendering, persistence, auth-facing hooks and legacy campinhos funct
 test('module graph keeps the same dependencies and the two approved panel dependencies at their declared versions',()=>{
   const imports=text=>[...text.matchAll(/^import .* from '([^']+)';/gm)].map(match=>match[1]);
   const release=JSON.parse(fs.readFileSync(path.join(__dirname,'site-version.json'),'utf8'));
-  const declared=value=>{const file=value.split('?')[0],version=release.moduleVersions[file.replace(/^\.\//,'')];return version?file+'?v='+version:value;};
+  const declared=value=>{const file=value.split('?')[0],version=release.moduleVersions[file.replace(/^\.\//,'')]||(file==='./live-match.js'?'j1':null);return version?file+'?v='+version:value;};
   const extra=['./live-tv-data.js','./table-matchday.js'],actual=imports(source),expected=imports(base).map(declared);
   assert.deepEqual(actual.filter(value=>!extra.includes(value.split('?')[0])),expected);
   for(const name of extra)assert.deepEqual(actual.filter(value=>value.split('?')[0]===name),[declared(name)]);

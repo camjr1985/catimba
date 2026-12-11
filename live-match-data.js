@@ -159,11 +159,28 @@ function rosterFor(payload,person,name,active) {
     const onField=active&&flags?(!(row.starter||row.subbedIn)||row.subbedOut?false:redCards===null?null:redCards===0):null;
     players.push({id:playerId,name:playerName.slice(0,100),number:/^\d{1,3}$/.test(jersey)?jersey:null,
       position:PLAYER_POSITIONS[code]||'Posição não informada',positionCode:code,starter:row.starter,onField,
-      fieldPosition:row.starter&&place!==null&&place>=1&&place<=11?place:null,stats});
+      fieldPosition:row.starter&&place!==null&&place>=1&&place<=11?place:null,
+      subbedIn:flags?row.subbedIn:null,subbedOut:flags?row.subbedOut:null,stats});
   }
   if(!players.length)return null;
   const formation=typeof roster.formation==='string'&&/^\d(?:-\d){1,5}$/.test(roster.formation)?roster.formation:null;
   return {name,formation,coach:null,players};
+}
+
+/** Called only after the parent summary has passed event/date/team identity guards. */
+export function normalizeMatchLineups(payload,home,away,active){
+  const lineups={home:rosterFor(payload,{team:{id:home.id}},home.name,active),away:rosterFor(payload,{team:{id:away.id}},away.name,active)};
+  if(active)for(const event of Array.isArray(payload.keyEvents)?payload.keyEvents.slice(0,300):[]){
+    if(event?.type?.type!=='substitution'||event.shootout===true)continue;
+    const side=String(event.team?.id)===String(home.id)?'home':String(event.team?.id)===String(away.id)?'away':null;
+    const players=side?lineups[side]?.players:[];
+    const pair=(Array.isArray(event.participants)?event.participants:[]).map(p=>players?.find(row=>row.id===String(p.athlete?.id)));
+    if(pair.length!==2||pair.some(p=>!p)||pair[0].id===pair[1].id)continue;
+    const candidates=[pair,[pair[1],pair[0]]].filter(([incoming,outgoing])=>incoming.subbedIn===true&&outgoing.subbedOut===true);
+    // Neither participant order nor the English event text assigns a role.
+    if(candidates.length===1){const [incoming,outgoing]=candidates[0];if(!incoming.replacesId)incoming.replacesId=outgoing.id;}
+  }
+  return lineups;
 }
 
 function eventList(events,home,away,lineups) {
@@ -186,9 +203,13 @@ function eventList(events,home,away,lineups) {
     const participants=(Array.isArray(event.participants)?event.participants:[]).slice(0,4).flatMap(person=>{
       const name=typeof person.athlete?.displayName==='string'?person.athlete.displayName.trim().slice(0,100):'';
       const athleteId=String(person.athlete?.id??''),player=roster?.find(row=>row.id===athleteId);
-      return name?[{id:/^\d{1,25}$/.test(athleteId)?athleteId:null,name:player?.name||name,rosterMatched:Boolean(player)}]:[];
+      return name?[{id:/^\d{1,25}$/.test(athleteId)?athleteId:null,name:player?.name||name,rosterMatched:Boolean(player),...(player?.number?{number:player.number}:{}),...(player?.replacesId?{replacesId:player.replacesId}:{})}]:[];
     });
-    const detail=participants.map(person=>person.name).join(' · ');
+    const shirt=person=>`${person.number?'#'+person.number+' ':''}${person.name}`;
+    const incoming=type==='substitution'&&participants.length===2?participants.find(p=>p.replacesId===participants.find(other=>other!==p)?.id):null;
+    const outgoing=incoming?participants.find(p=>p!==incoming):null;
+    if(incoming){incoming.role='in';outgoing.role='out';}
+    const detail=incoming?`Entra ${shirt(incoming)} · sai ${shirt(outgoing)}`:participants.map(shirt).join(' · ');
     list.push({id,minute:typeof event.clock?.displayValue==='string'?event.clock.displayValue.slice(0,24):'',
       text:detail?`${label} · ${detail}`:label,type,label,scoring:goal,
       teamId:team?teamId:null,participants,...(team?{team}:{})});
@@ -222,7 +243,7 @@ function normalizeSummary(payload,fixture,config) {
     return matches.length===1?matches[0]:null;
   }
   const homeBox=boxFor(home),awayBox=boxFor(away);
-  const lineups={home:rosterFor(payload,home,fixture.home,active),away:rosterFor(payload,away,fixture.away,active)};
+  const lineups=normalizeMatchLineups(payload,{id:home.team?.id??home.id,name:fixture.home},{id:away.team?.id??away.id,name:fixture.away},active);
   const matchEvents=active?eventList(payload.keyEvents,{id:home.team?.id??home.id,name:fixture.home},
     {id:away.team?.id??away.id,name:fixture.away},lineups):[];
   const side=(person,name)=>({name,score:active?numberValue(person.score,{integer:true}):null,
