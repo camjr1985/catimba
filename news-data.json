@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-11T12:18:30Z",
+  "updatedAt": "2026-12-11T12:44:34Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-11T12:18:30Z",
+      "lastSuccessAt": "2026-12-11T12:44:34Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-11T12:18:30Z",
+      "lastSuccessAt": "2026-12-11T12:44:34Z",
       "error": null
     }
   ],
@@ -1768,6 +1768,97 @@
   ],
   "items": [
     {
+      "id": "d2115863a1fd8336fbcb",
+      "title": "Entrevistão com Alajhony: formação do elenco, série de amistosos e últimas movimentações do Luminense no mercado",
+      "url": "https://ge.globo.com/ma/futebol/times/luminense/noticia/2026/12/11/entrevistao-com-alajhony-formacao-do-elenco-serie-de-amistosos-e-ultimas-movimentacoes-do-luminense-no-mercado.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-11T12:31:43Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/HuBmESKmVP6AuDjP6RJqHLZOZ8E=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/6/n/u4EtqkT8K6BhEwhCxB4g/whatsapp-image-2026-12-11-at-09.25.29-1-.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "ge-9435"
+      ],
+      "sourceBrief": "Luminense disputa a Série A do Campeonato Maranhense pela segunda vez na história O Luminense intensificou a preparação para o Campeonato Maranhense de 2027. Sob",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "a5247077217de692b10c",
+      "title": "Série A do Amador de Campinas define duelos das semifinais; veja jogos",
+      "url": "https://ge.globo.com/sp/campinas-e-regiao/historias-da-varzea/noticia/2026/12/11/serie-a-do-amador-de-campinas-define-duelos-das-semifinais-veja-jogos.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-11T12:29:24Z",
+      "topic": "esportes",
+      "region": "brasil",
+      "imageUrl": null,
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "A Série A do Campeonato Amador de Campinas conheceu os confrontos das semifinais após a disputa das quartas de final. Os quatro classificados voltam a",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "f20b2c41a57d371bb5f3",
+      "title": "Agenda ge: confira o roteiro do esporte amador no Sertão de Pernambuco neste fim de semana",
+      "url": "https://ge.globo.com/pe/petrolina-regiao/noticia/2026/12/11/agenda-ge-confira-o-roteiro-do-esporte-amador-no-sertao-de-pernambuco-neste-fim-de-semana.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-11T12:20:31Z",
+      "topic": "esportes",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/SCgqt9-XcvTKIWISZRkYn0a4lXA=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/b/R/dB7AxQQ2ee14Oqs8F7cg/dsc-9597.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Saiba como divulgar seu evento esportivo na Agenda ge O esporte amador promete movimentar o Sertão de Pernambuco de sexta-feira a domingo. A Agenda ge",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "f06e0a74673759d5ee9d",
+      "title": "Ponte acerta retorno de meia com passagem por Corinthians e Cruzeiro",
+      "url": "https://ge.globo.com/sp/campinas-e-regiao/futebol/times/ponte-preta/noticia/2026/12/11/ponte-acerta-retorno-de-meia-com-passagem-por-corinthians-e-cruzeiro.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-11T12:19:01Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/uRDPHShG-0vqhgg2_BaK0-SLAr4=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2021/7/6/5K50gURiWD10qsnGkktA/51648674159-7e4aa15fa3-k.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20037"
+      ],
+      "sourceBrief": "Clubes armam boicote contra a Ponte e ameaçam acionar a Fifa A Ponte Preta acertou a contratação de Giovanni para a próxima temporada. O jogador,",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "55af55348983a0b0efd6",
+      "title": "Rodrygo avança em recuperação de grave lesão e volta a treinar com grupo do Real Madrid",
+      "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/11/rodrygo-avanca-em-recuperacao-de-grave-lesao-e-volta-a-treinar-com-grupo-do-real-madrid.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-11T12:17:19Z",
+      "topic": "futebol",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/MYw2aAfBWzJlc0OvIllSC1pZxEQ=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/V/4/obVe48REyRp7b3oU8xlA/whatsapp-image-2026-12-11-at-09.13.42-1-.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "world-espn-86"
+      ],
+      "sourceBrief": "Arsenal 2 x 4 Real Madrid | Melhores momentos | 6ª Rodada | Liga dos Campeões da UEFA O atacante Rodrygo deu mais um passo",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
       "id": "309bbf92cab58e5434ec",
       "title": "Sousa inicia pré-temporada para 2027, e Leandro Sena revela primeiras impressões sobre elenco",
       "url": "https://ge.globo.com/pb/futebol/times/sousa/noticia/2026/12/11/sousa-inicia-pre-temporada-para-2027-e-leandro-sena-revela-primeiras-impressoes-sobre-elenco.ghtml",
@@ -2683,23 +2774,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "e278b91a3eea6b389b4d",
-      "title": "Ex-Santos e Fluminense volta ao futebol para treinar o filho e conquista título no Rio de Janeiro",
-      "url": "https://ge.globo.com/rj/serra-lagos-norte/noticia/2026/12/11/ex-santos-e-fluminense-volta-ao-futebol-para-treinar-o-filho-e-conquista-titulo-no-rio-de-janeiro.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-11T07:00:00Z",
-      "topic": "esportes",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/my5Bh79rP1I--bpRNo473E2ZdLY=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/N/0/aw0I45SA6Gg1N9nkyO2A/campeoes-entre-geracoes.png",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Melhores momentos: Vitória 2 x 1 Santos pela final da Copa do Brasil 2010 Há cerca de três anos, Roberto Brum recebeu um pedido que",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "0451fc1c727daacb18c5",
       "title": "Diego Caito conta bastidores de luta do Grêmio contra queda e elogia Renato: \"Era o cara certo\"",
       "url": "https://ge.globo.com/rs/futebol/times/gremio/noticia/2026/12/11/diego-caito-conta-bastidores-de-luta-do-gremio-contra-queda-e-elogia-renato-era-o-cara-certo.ghtml",
@@ -2714,23 +2788,6 @@
         "gremio"
       ],
       "sourceBrief": "Diego Caito avalia sua primeira temporada no Grêmio Contratado junto ao Goiás, em julho, Diego Caito foi um dos poucos reforços do Grêmio em 2026",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "839be26871b2a2a74c7a",
-      "title": "Suzano x Norde pela Superliga Masculina: onde assistir ao vivo e horário",
-      "url": "https://ge.globo.com/sp/mogi-das-cruzes-suzano/volei/noticia/2026/12/11/suzano-x-norde-pela-superliga-masculina-onde-assistir-ao-vivo-e-horario.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-11T07:00:00Z",
-      "topic": "esportes",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/cpNFel0kwetIA4VJs8z7oOGNb7w=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2022/Q/K/uQQSf5RleBQlqhRskHNw/ar-1.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Suzano 3 x 2 Montes Carlos | melhores momentos | 8ª rodada | Superliga Masculina 2026/2027 Suzano Vôlei e Norde Vôlei se enfrentam nesta sexta-feira",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -6530,23 +6587,6 @@
         "cbf-20079"
       ],
       "sourceBrief": "Vila Nova pode mandar clássico com o Goiás no Antônio Accioly O Vila Nova enviou nesta semana um ofício à CBF indicando o Onésio Brasileiro",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "57d19bbd9475faa96151",
-      "title": "Resumo da Central: Carrascal quer sair do Fla, André na Justiça contra o Timão e Santos de olho em Ganso",
-      "url": "https://ge.globo.com/pe/futebol/noticia/2026/12/09/resumo-da-central-carrascal-quer-sair-do-fla-andre-na-justica-contra-o-timao-e-santos-de-olho-em-ganso.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-09T23:00:07Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/NfXprlthjwg5UFAEQr8ykF63DeA=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/o/P/NYHivAQbK33jSDFP2RIQ/agif26090303355383.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "JARDINE NO FLAMENGO? AINDA NÃO! 👀🔴⚫ O mercado da bola segue agitado nesta quarta-feira, principalmente para os dois clubes de maiores torcidas. O Flamengo não",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -11898,25 +11938,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "e913b0d57b8c78514708",
-      "title": "Ponte encaminha retorno de zagueiro para a próxima temporada; saiba mais",
-      "url": "https://ge.globo.com/sp/campinas-e-regiao/futebol/times/ponte-preta/noticia/2026/12/07/ponte-encaminha-retorno-de-zagueiro-para-a-serie-a2-do-paulista-saiba-mais.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-07T11:52:35Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/drmwWcA2peJn7FG85rP5UhjhKfY=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2019/v/6/DTvFAOQTqNgddBBPTboA/ponte-x-redbull-20190415-alvarojr-1948.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20037"
-      ],
-      "sourceBrief": "Diretor jurídico da Ponte Preta fala sobre retomada de SAF em 2027 Um velho conhecido dos pontepretanos voltará ao Moisés Lucarelli. Reginaldo será anunciado pela",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "1cd29d4eeeb34adf1c92",
       "title": "Serra Branca encerra temporada 2026 com feitos inéditos, mas adia sonho de títulos na elite da Paraíba",
       "url": "https://ge.globo.com/pb/futebol/times/serra-branca/noticia/2026/12/07/serra-branca-encerra-temporada-2026-com-feitos-ineditos-mas-adia-sonho-de-titulos-na-elite-da-paraiba.ghtml",
@@ -14419,63 +14440,6 @@
         "ge-2188"
       ],
       "sourceBrief": "Ídolo do São Paulo, Palhinha morre em acidente no interior de SP aos 58 anos Foram apenas cinco meses, 15 jogos e um gol com",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "fb369979d708fd0a0be3",
-      "title": "Após saídas, Central anuncia pacotão de reforços para o Pernambucano 2027",
-      "url": "https://ge.globo.com/pe/caruaru-regiao/futebol/times/central/noticia/2026/12/04/apos-saidas-central-anuncia-pacotao-de-reforcos-para-o-pernambucano-2027.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-04T12:31:17Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/5GvQtFHZ06aBDwpKPMfNhwW6hVs=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/q/x/7CbBRwRHSBFM1xMABDVQ/whatsapp-image-2026-06-14-at-16.00.37.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20112"
-      ],
-      "sourceBrief": "AB Esporte: Central vence Petrolina e é campeão do 1º turno do Pernambucano 2026/2027 O Central anunciou três reforços na noite desta quinta-feira. Após sofrer",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "d5f444ba8e2e70a68eda",
-      "title": "Maringá perde artilheiro e amplia reformulação do elenco para 2027",
-      "url": "https://ge.globo.com/pr/futebol/times/maringa/noticia/2026/12/04/maringa-perde-artilheiro-e-amplia-reformulacao-do-elenco-para-2027.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-04T12:26:07Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/mqOFz31y96pCXC0TgR7xOB_jMkE=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/5/p/vHl1HDTPmwdbhIdwkU9g/whatsapp-image-2026-02-01-at-20.11.27.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-21918"
-      ],
-      "sourceBrief": "Torcedores do Maringá celebram título da Série C. Imagens: Ronaldo Vanzo/RPC O Maringá não contará com seu principal goleador na temporada de 2027. O clube",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "718013a722813d2a24f3",
-      "title": "Ainda ativo no mercado, Sergipe anuncia contratação do volante Bryan",
-      "url": "https://ge.globo.com/se/futebol/times/sergipe/noticia/2026/12/04/ainda-ativo-no-mercado-sergipe-anuncia-contratacao-do-volante-bryan.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-04T12:23:58Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/8D2Ejn5rst3ByqWm2PoL1FR3QSs=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/2/Z/9UlxkDRPSTg1HBFrquBg/bryan-gabriel-luverdense.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20034"
-      ],
-      "sourceBrief": "O mercado ainda não fechou para o Sergipe, que segue apresentando reforços e anunciou a contratação do volante Bryan, de 25 anos. Apesar de jovem,",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
