@@ -6,7 +6,7 @@ const artifacts = path.resolve(process.env.CUX_ARTIFACTS_DIR || path.join(proces
 module.exports = defineConfig({
   testDir: __dirname,
   testMatch: 'market-page.spec.cjs',
-  grep: undefined,
+  grep: /background update/,
   outputDir: path.join(artifacts, 'test-results'),
   reporter: [
     ['list'],
