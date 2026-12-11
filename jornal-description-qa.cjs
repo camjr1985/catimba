@@ -18,3 +18,7 @@ assert.ok(m.programmeEvidence(byline,{...next,publishedAt:'2026-12-11T01:00:00Z'
 assert.equal(m.programmeEvidence(byline,{...next,title:'Corte: Palmeiras avança'}),null);
 assert.equal(m.isJournalEntry({...next}),false,'An unbranded title alone does not become an edition');
 console.log('OK explicit journalistic programme/date line without an unconfirmed episode; exact Brazilian day, duplicates, conflicting editions, missing identity/date and clip negatives');
+const split='Giro do futebol.\r\n\r\nJornal do Resenha | 11/12/2026\r\nConteúdo jornalístico. Corte das informações: 08h36 de Brasília.\r\n',today={id:'Test1112_Xy',title:'Corinthians: posse suspensa; Botafogo pede €25 mi por Danilo',publishedAt:'2026-12-11T16:00:00.000Z'};
+assert.equal(m.programmeEvidence(split,today)?.kind,'content-description');for(const text of [split.replace('11/12/2026','10/12/2026'),split.replace('Jornal do Resenha','Outro jornal'),split.replace('Conteúdo jornalístico.','Comentário sobre futebol.'),split+split,split+'Edição 10/12/2026.',split+'#shorts'])assert.equal(m.programmeEvidence(text,today),null);
+assert.ok(m.programmeEvidence(split,{...today,publishedAt:'2026-12-12T01:00:00Z'}));assert.equal(m.programmeEvidence(split,{...today,publishedAt:'2026-12-11T01:00:00Z'}),null);
+console.log('OK separated programme/date and explicit journalistic marker; wrong/missing/duplicate/conflicting identities and Brazilian midnight remain strict');

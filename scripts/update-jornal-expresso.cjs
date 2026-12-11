@@ -61,8 +61,10 @@ function programmeEvidence(description,video){
  const bylines=[...text.matchAll(/(?:^|\n)conteudo jornalistico\s+[—–-]\s+jornal do resenha\s*\|\s*(\d{2})\/(\d{2})\/(20\d{2})\s*(?=\n|$)/g)];
  let datedByline=false;if(bylines.length===1&&(!dates.length||dated)){try{const expected=`${bylines[0][3]}-${bylines[0][2]}-${bylines[0][1]}`;datedByline=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(video.publishedAt))===expected;}catch{}}
  const identifiedEdition=labelled&&episode&&dated;
- if(!heading&&!producer&&!identifiedEdition&&!datedByline)return null;
- return {sourceUrl:FEED_URL,videoId:video.id,publishedAt:video.publishedAt,kind:heading||identifiedEdition||datedByline?'content-description':'producer-description',descriptionSha256:createHash('sha256').update(description).digest('hex')};
+ const branded=[...text.matchAll(/(?:^|\n)jornal do resenha\s*\|\s*(\d{2})\/(\d{2})\/(20\d{2})[\t ]*\r?\nconteudo jornalistico\.(?:[\t ]|\r?\n|$)/g)];
+ let datedBrand=false;if(branded.length===1&&!bylines.length&&(!dates.length||dated)){try{const expected=`${branded[0][3]}-${branded[0][2]}-${branded[0][1]}`;datedBrand=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(video.publishedAt))===expected;}catch{}}
+ if(!heading&&!producer&&!identifiedEdition&&!datedByline&&!datedBrand)return null;
+ return {sourceUrl:FEED_URL,videoId:video.id,publishedAt:video.publishedAt,kind:heading||identifiedEdition||datedByline||datedBrand?'content-description':'producer-description',descriptionSha256:createHash('sha256').update(description).digest('hex')};
 }
 function validProgramme(value,video){return exact(value,['sourceUrl','videoId','publishedAt','kind','descriptionSha256'])&&value.sourceUrl===FEED_URL&&value.videoId===video.id&&value.publishedAt===video.publishedAt&&['content-description','producer-description'].includes(value.kind)&&/^[a-f0-9]{64}$/.test(value.descriptionSha256);}
 function isJournalEntry(video) {
