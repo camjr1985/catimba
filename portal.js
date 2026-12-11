@@ -1,4 +1,4 @@
-import {mountSiteNavigation} from './site-navigation.js?v=20261201-navegacao-1';
+import {mountSiteNavigation} from './site-navigation.js?v=m1112';
 import {isNewsRouteClosing,navigateArea,navigateNews,subscribeNewsRoute} from './news-routing.js?v=20261201-navegacao-1';
 import {COMPETITION_BY_ID} from './competition-config.js?v=d1207';
 import {subscribeNewsBroadcastRequests,requestNewsBroadcast} from './news-store.js?v=20261130-noticias-tv';

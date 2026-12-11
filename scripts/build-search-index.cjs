@@ -28,7 +28,7 @@ function pageHead(html){
 function canonicalURL(value){
   if(typeof value!=='string')throw Error('Missing canonical URL');
   let url;try{url=new URL(value);}catch{throw Error('Malformed canonical URL');}
-  if(url.href!==value||url.protocol!=='https:'||url.origin!==new URL(SITE_BASE).origin||url.username||url.password||url.port||url.search||url.hash||!(url.pathname==='/'||url.pathname==='/noticias/'||url.pathname==='/selecao-campeonato.html'||/^\/cronica-(?:carlinhos|tiba)\.html$/.test(url.pathname)||/^\/noticias\/[a-f0-9]{16}\/$/.test(url.pathname)))throw Error('Canonical URL outside the public sitemap scope: '+value);
+  if(url.href!==value||url.protocol!=='https:'||url.origin!==new URL(SITE_BASE).origin||url.username||url.password||url.port||url.search||url.hash||!(url.pathname==='/'||url.pathname==='/noticias/'||['/selecao-campeonato.html','/mercado-da-bola.html'].includes(url.pathname)||/^\/cronica-(?:carlinhos|tiba)\.html$/.test(url.pathname)||/^\/noticias\/[a-f0-9]{16}\/$/.test(url.pathname)))throw Error('Canonical URL outside the public sitemap scope: '+value);
   return url.href;
 }
 function canonicalFromHTML(html){
@@ -42,7 +42,7 @@ function isNoindex(html){
 function publicPageRecords(input){
   if(input?.siteBase!==SITE_BASE)throw Error('Search index requires the production HTTPS apex');
   const snapshot=buildSnapshot(input);
-  return[{path:'index.html',url:SITE_BASE},...['cronica-carlinhos.html','cronica-tiba.html'].map(relative=>({path:relative,url:new URL(relative,SITE_BASE).href})),{path:'noticias/index.html',url:new URL('noticias/',SITE_BASE).href},{path:'selecao-campeonato.html',url:new URL('selecao-campeonato.html',SITE_BASE).href},...snapshot.pages.map(page=>({path:page.path+'index.html',url:page.canonical}))];
+  return[{path:'index.html',url:SITE_BASE},...['cronica-carlinhos.html','cronica-tiba.html'].map(relative=>({path:relative,url:new URL(relative,SITE_BASE).href})),{path:'noticias/index.html',url:new URL('noticias/',SITE_BASE).href},{path:'selecao-campeonato.html',url:new URL('selecao-campeonato.html',SITE_BASE).href},{path:'mercado-da-bola.html',url:new URL('mercado-da-bola.html',SITE_BASE).href},...snapshot.pages.map(page=>({path:page.path+'index.html',url:page.canonical}))];
 }
 function collectURLs(records,{readPage}={}){
   if(!Array.isArray(records)||!records.length||typeof readPage!=='function')throw Error('Public page records and a local HTML reader are required');

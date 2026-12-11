@@ -19,18 +19,18 @@ const digest=raw=>createHash('sha256').update(raw).digest('hex');
 
 test('Inventory covers the archive, official selection, published summaries and conditional chronicles',()=>{
  const records=search.publicPageRecords(input);
- assert.equal(records.length,snapshot.pages.length+5);
- assert.deepEqual(records.slice(0,5).map(row=>row.path),['index.html','cronica-carlinhos.html','cronica-tiba.html','noticias/index.html','selecao-campeonato.html']);
- assert.deepEqual(records.slice(5).map(row=>row.url),snapshot.pages.map(row=>row.canonical));
+ assert.equal(records.length,snapshot.pages.length+6);
+ assert.deepEqual(records.slice(0,6).map(row=>row.path),['index.html','cronica-carlinhos.html','cronica-tiba.html','noticias/index.html','selecao-campeonato.html','mercado-da-bola.html']);
+ assert.deepEqual(records.slice(6).map(row=>row.url),snapshot.pages.map(row=>row.canonical));
  for(const row of records)assert.ok(fs.statSync(path.join(search.ROOT,row.path)).isFile());
  assert.throws(()=>search.publicPageRecords({...input,siteBase:'https://example.com/'}),/production HTTPS apex/);
 });
 
 test('Current sitemap lists home and actual summaries while leaving placeholders out',()=>{
  const outputs=search.createOutputs();
- assert.equal(outputs.urls.length,snapshot.pages.length+3);
+ assert.equal(outputs.urls.length,snapshot.pages.length+4);
  assert.equal(outputs.urls[0],SITE_BASE);
- assert.deepEqual(new Set(outputs.urls),new Set([SITE_BASE,SITE_BASE+'noticias/',SITE_BASE+'selecao-campeonato.html',...snapshot.pages.map(page=>page.canonical)]));
+ assert.deepEqual(new Set(outputs.urls),new Set([SITE_BASE,SITE_BASE+'noticias/',SITE_BASE+'selecao-campeonato.html',SITE_BASE+'mercado-da-bola.html',...snapshot.pages.map(page=>page.canonical)]));
  assert.ok(!outputs.urls.some(url=>/cronica-|homologacao|\?|#/.test(url)));
  for(const row of outputs.files)assert.equal(fs.readFileSync(path.join(search.ROOT,row.path),'utf8'),row.content,'Generated discovery file is stale: '+row.path);
 });
@@ -40,7 +40,7 @@ test('Every sitemap location is a unique canonical production URL and metadata i
  assert.ok(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>'));
  assert.ok(xml.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'));
  const urls=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(row=>row[1]);
- assert.equal(urls.length,snapshot.pages.length+3);
+ assert.equal(urls.length,snapshot.pages.length+4);
  assert.equal(new Set(urls).size,urls.length);
  for(const url of urls)assert.equal(search.canonicalURL(url),url);
  assert.ok(!/<(?:lastmod|changefreq|priority|news:)/i.test(xml),'Unknown publication dates and News sitemap metadata stay absent');
