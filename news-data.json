@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-11T01:12:43Z",
+  "updatedAt": "2026-12-11T04:44:04Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-11T01:12:43Z",
+      "lastSuccessAt": "2026-12-11T04:44:04Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-11T01:12:43Z",
+      "lastSuccessAt": "2026-12-11T04:44:04Z",
       "error": null
     }
   ],
@@ -233,7 +233,7 @@
     {
       "clubId": "cbf-40387",
       "url": "https://pox.globo.com/rss/ge/sc/futebol/times/barra-sc/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "cbf-63524",
@@ -313,7 +313,7 @@
     {
       "clubId": "cbf-20065",
       "url": "https://pox.globo.com/rss/ge/rj/sul-do-rio-costa-verde/futebol/times/volta-redonda/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "cbf-20379",
@@ -373,7 +373,7 @@
     {
       "clubId": "cbf-20236",
       "url": "https://pox.globo.com/rss/ge/ba/futebol/times/atletico-ba/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "cbf-56804",
@@ -423,7 +423,7 @@
     {
       "clubId": "cbf-20432",
       "url": "https://pox.globo.com/rss/ge/mg/grande-minas-vales/futebol/times/democrata-gv/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "cbf-20091",
@@ -433,7 +433,7 @@
     {
       "clubId": "cbf-35775",
       "url": "https://pox.globo.com/rss/ge/pi/futebol/times/fluminense-pi/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "cbf-32816",
@@ -498,22 +498,22 @@
     {
       "clubId": "cbf-37539",
       "url": "https://pox.globo.com/rss/ge/go/futebol/times/inhumas/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "cbf-21817",
       "url": "https://pox.globo.com/rss/ge/ms/futebol/times/ivinhema/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "cbf-35152",
       "url": "https://pox.globo.com/rss/ge/ba/futebol/times/jacuipense/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "cbf-20076",
       "url": "https://pox.globo.com/rss/ge/sc/futebol/times/joinville/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "cbf-35212",
@@ -523,7 +523,7 @@
     {
       "clubId": "cbf-35680",
       "url": "https://pox.globo.com/rss/ge/se/futebol/times/lagarto/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "cbf-60415",
@@ -553,12 +553,12 @@
     {
       "clubId": "cbf-59102",
       "url": "https://pox.globo.com/rss/ge/am/futebol/times/manauara/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "cbf-52844",
       "url": "https://pox.globo.com/rss/ge/am/futebol/times/manaus/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "cbf-35330",
@@ -618,7 +618,7 @@
     {
       "clubId": "cbf-21829",
       "url": "https://pox.globo.com/rss/ge/ap/futebol/times/oratorio/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "cbf-20429",
@@ -648,7 +648,7 @@
     {
       "clubId": "cbf-63322",
       "url": "https://pox.globo.com/rss/ge/mg/sul-de-minas/futebol/times/pouso-alegre-fc/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "cbf-59905",
@@ -663,7 +663,7 @@
     {
       "clubId": "cbf-55531",
       "url": "https://pox.globo.com/rss/ge/pe/futebol/times/retro/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "cbf-62546",
@@ -688,7 +688,7 @@
     {
       "clubId": "cbf-39727",
       "url": "https://pox.globo.com/rss/ge/sc/futebol/times/santa-catarina/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "cbf-20319",
@@ -748,7 +748,7 @@
     {
       "clubId": "cbf-20071",
       "url": "https://pox.globo.com/rss/ge/pb/futebol/times/treze/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "cbf-20100",
@@ -863,7 +863,7 @@
     {
       "clubId": "ge-6431",
       "url": "https://pox.globo.com/rss/ge/am/futebol/times/parintins/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "ge-5296",
@@ -898,7 +898,7 @@
     {
       "clubId": "ge-4105",
       "url": "https://pox.globo.com/rss/ge/df/futebol/times/samambaia/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "ge-380",
@@ -998,7 +998,7 @@
     {
       "clubId": "ge-2576",
       "url": "https://pox.globo.com/rss/ge/rs/futebol/times/avenida/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "ge-312",
@@ -1088,7 +1088,7 @@
     {
       "clubId": "ge-1352",
       "url": "https://pox.globo.com/rss/ge/pa/futebol/times/castanhal/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "ge-2909",
@@ -1193,7 +1193,7 @@
     {
       "clubId": "ge-4061",
       "url": "https://pox.globo.com/rss/ge/pe/futebol/times/atletico-pe/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "ge-3707",
@@ -1323,7 +1323,7 @@
     {
       "clubId": "ge-5367",
       "url": "https://pox.globo.com/rss/ge/se/futebol/times/atletico-gloriense/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "ge-3528",
@@ -1378,7 +1378,7 @@
     {
       "clubId": "ge-2919",
       "url": "https://pox.globo.com/rss/ge/to/futebol/times/gurupi/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "ge-5582",
@@ -1543,7 +1543,7 @@
     {
       "clubId": "ge-3412",
       "url": "https://pox.globo.com/rss/ge/sp/tem-esporte/futebol/times/jose-bonifacio/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "ge-295",
@@ -1558,7 +1558,7 @@
     {
       "clubId": "ge-3407",
       "url": "https://pox.globo.com/rss/ge/sp/tem-esporte/futebol/times/tupa/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "ge-2986",
@@ -1728,7 +1728,7 @@
     {
       "clubId": "ge-4103",
       "url": "https://pox.globo.com/rss/ge/mg/zona-da-mata-centro-oeste/futebol/times/nacional-de-muriae/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "ge-3332",
@@ -1758,7 +1758,7 @@
     {
       "clubId": "ge-2585",
       "url": "https://pox.globo.com/rss/ge/pr/futebol/times/toledo/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "ge-1366",
@@ -1767,6 +1767,182 @@
     }
   ],
   "items": [
+    {
+      "id": "098477ee2265b1edcc4b",
+      "title": "Campeões Águias garante ponta do Grupo A na Copa Rio Branco Sub-9; Galvez vence na despedida",
+      "url": "https://ge.globo.com/ac/futebol/noticia/2026/12/11/campeoes-aguias-garante-ponta-do-grupo-a-na-copa-rio-branco-sub-9-galvez-vence-na-despedida.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-11T04:24:24Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/8Hx974iirGfsXtIprOA_ALQyvNc=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2025/Y/Z/PczeoER7GPAS1MDafJYQ/4e0e22ba-c918-4b0f-aa02-fd75a9a9e72c.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "A Escolinha Campeões Águias superou a Escolinha Xavier Maia por 2 a 0, nesta quinta-feira (10), no Estádio Florestinha, em Rio Branco, pela abertura da",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "ca111d791dbce5eaefca",
+      "title": "Franca vence Aguada, e Peñarol supera Minas na Champions League das Américas 26/27",
+      "url": "https://ge.globo.com/basquete/noticia/2026/12/11/franca-vence-aguada-e-penarol-supera-minas-na-champions-league-das-americas-2627.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-11T03:44:56Z",
+      "topic": "esportes",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/pKMRAZHkFbIKIPGwnnDYpMnjYvw=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/3/r/FuBpIwTwa5cgkwJcaN5A/snapgram.io-n3gqn1e399ha.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Franca vence Pato Basquete fora de casa e chega à sétima vitória seguida no NBB O Franca venceu o Aguada por 88 a 73, nesta",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
+      "id": "68288be8a56424e29b1f",
+      "title": "Vasco x Atlético-MG pela Supercopa do Brasil Sub-20: onde assistir ao vivo e horário",
+      "url": "https://ge.globo.com/mg/triangulo-mineiro/futebol/noticia/2026/12/11/vasco-x-atletico-mg-pela-supercopa-do-brasil-sub-20-onde-assistir-ao-vivo-e-horario.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-11T03:03:00Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/KEPbnE9xR_7U4ll92WOYCzpzyoY=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/u/v/ZhxwHARyCnthYFxdIuzQ/55467705436-66f6607d97-o.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "atletico-mg"
+      ],
+      "sourceBrief": "Palmeiras 0 X 2 Vasco | Gols | Final | Brasileirão sub-20 2026 Vasco e Atlético-MG disputam a Supercopa do Brasil Sub-20 de 2026 nesta",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "ab2f0d906e257b9a7549",
+      "title": "Sorteio da Copa do Mundo Feminina 2027: horário e onde assistir ao vivo",
+      "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/11/sorteio-da-copa-do-mundo-feminina-2027-horario-e-onde-assistir-ao-vivo.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-11T03:00:01Z",
+      "topic": "futebol",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/rhSc4LgdPHYkNK_lehQBxfRX1BI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/4/w/ALUd6jTbONRycsAHee2Q/26-12-info-classificados-copa-do-mundo-feminina.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Ludmilla e Marina Sena vão se apresentar no sorteio de grupos da Copa do Mundo Feminina Os confrontos da primeira fase da Copa do Mundo",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
+      "id": "e0650cb7897e91b9117a",
+      "title": "Sorteio da Copa do Mundo Feminina 2027: veja os adversários mais difíceis que o Brasil pode pegar",
+      "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/11/sorteio-da-copa-do-mundo-feminina-2027-veja-os-adversarios-mais-dificeis-que-o-brasil-pode-pegar.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-11T03:00:00Z",
+      "topic": "futebol",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/WaBCzeCL1n0qwffFuwoxEUpBe3Y=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2023/i/h/kW0FXqQI6zFjw0xPHLrg/52779701775-b376a03a5d-5k.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Copa do Mundo Feminina de 2027: sorteio dos grupos da competição é nesta sexta-feira + ✅Clique aqui para seguir o canal ge Futebol Internacional no",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
+      "id": "f2390861685db31dc906",
+      "title": "Jogador é multado em R$ 346 mil por afrontar e chamar árbitro de \"vendido\" na NBA",
+      "url": "https://ge.globo.com/basquete/nba/noticia/2026/12/10/jogador-e-multado-em-r-346-mil-por-afrontar-e-chamar-arbitro-de-vendido-na-nba.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-11T01:48:50Z",
+      "topic": "esportes",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/qlBI0LRrJgaVR1ZvLHF9ixpeY54=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/a/S/P5EKdIQzC0G4cxgeXAoQ/2026-12-09t034517z-1005433014-mt1usatoday30549318-rtrmadp-3-nba-san-antonio-spurs-at-memphis-grizzlies.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Initial plugin text O ato de indisciplina cometido por Isaiah Stewart na última terça vai custar-lhe U$S 60 mil (R$ 346 mil na atual cotação).",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
+      "id": "ae1a32accac4971ecf8e",
+      "title": "Presidente do São Paulo confirma acertos com executivo e técnico; renovações são prioridades",
+      "url": "https://ge.globo.com/futebol/times/sao-paulo/noticia/2026/12/10/presidente-do-sao-paulo-confirma-acertos-com-executivo-e-tecnico-renovacoes-sao-prioridades.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-11T01:42:17Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/jp2ManpTegXExoYym-iBHcGXhKI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/G/9/E9KrcbTQqo4gGuoraQ4A/df92d9d7-96c0-4352-b09e-baa2a3518106.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "sao-paulo"
+      ],
+      "sourceBrief": "Marcelo Portugal Gouvêa discursa como presidente do São Paulo Eleito na noite desta quinta-feira como novo presidente do São Paulo, Marcelo Portugal Gouvêa evitou falar",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "827cec9974371cdd9d8f",
+      "title": "Agente de André diz que ação judicial é irreversível e critica novo presidente do Corinthians",
+      "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/10/agente-de-andre-diz-que-acao-judicial-e-irreversivel-e-critica-novo-presidente-do-corinthians.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-11T01:32:22Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/ve5TjaWfVNGmlCTVLGFMJe311s4=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/p/A/iPqp0iTL2TUhf8IcM2uQ/8390ac97-ccdd-42e6-b044-cea443de4b9a.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "corinthians"
+      ],
+      "sourceBrief": "Rizek: \"O caso do André é a anatomia da deterioração do Corinthians\" O empresário do meio-campista André disse que a ação judicial contra o Corinthians",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "e0f8ea55d73ca3069dd3",
+      "title": "Flamengo vence e quebra sequência de sete vitórias do Mogi no NBB",
+      "url": "https://ge.globo.com/sp/mogi-das-cruzes-suzano/basquete/nbb/noticia/2026/12/10/flamengo-vence-e-quebra-sequencia-de-sete-vitorias-do-mogi-no-nbb.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-11T01:24:19Z",
+      "topic": "esportes",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/UtvshICU3Sr-5-pcZWlrb1KmvzI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/6/m/BZV2SIRGCa3xdeZUZEww/55701805068-bf3322b121-z.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Mogi das Cruzes 84 x 96 Flamengo | Melhores momentos | 9ª rodada | NBB 2026/27 O Flamengo venceu o Mogi Basquete por 96 a",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "77e447bebe3e7b75f566",
+      "title": "Pai do ex-jogador Zé Elias morre após caminhão tombar na Serra de Ubatuba",
+      "url": "https://ge.globo.com/sp/vale-do-paraiba-regiao/noticia/2026/12/10/pai-do-ex-jogador-ze-elias-morre-apos-caminhao-tombar-na-serra-de-ubatuba.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-11T01:09:32Z",
+      "topic": "esportes",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/siKeqQEv0cOEBUawup24n3hLvQg=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2020/y/x/s5sLfdQYeAj8ycr0Eqxg/zaelias4.170901.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Zé Elias disse que o pai fazia entregas com o caminhão Djalma Vassão/Estadão Conteúdo José Elias Moedim, de 73 anos, morreu após o caminhão que",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
     {
       "id": "c8ef4d65bb366e024a45",
       "title": "Magno Nunes vê duelo equilibrado do Serra contra Madureira na Copa do Brasil",
@@ -1872,7 +2048,7 @@
       "clubIds": [
         "sao-paulo"
       ],
-      "sourceBrief": "Veja o discurso de Marcelo Portugal Gouvêa, novo presidente do São Paulo Marcelo Portugal Gouvêa é o novo presidente do São Paulo. O advogado de",
+      "sourceBrief": "Marcelo Portugal Gouvêa discursa como presidente do São Paulo Marcelo Portugal Gouvêa é o novo presidente do São Paulo. O advogado de 44 anos foi",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -1886,12 +2062,12 @@
       "publishedAt": "2026-12-11T00:13:04Z",
       "topic": "futebol",
       "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/_B_z-8wRm2Q6UzSxHk_1v6PLsls=/s.glbimg.com/es/ge/f/original/2019/08/06/rib2810_upf8Bfa.jpg",
+      "imageUrl": "https://s2-ge.glbimg.com/OaJ0ba_0ZrZ0YaX3XY1Hhm4lBlg=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/l/R/NUajqWTLujxKuklIbEAw/whatsapp-image-2026-12-10-at-21.45.21.jpeg",
       "imageCredit": null,
       "clubIds": [
         "sao-paulo"
       ],
-      "sourceBrief": "Harry Massis diz que \"timing\" da demissão de Crespo foi seu único erro no São Paulo Os conselheiros do São Paulo elegeram nesta quinta-feira três",
+      "sourceBrief": "Rogério Caboclo, ex-CBF, é eleito para o Conselho de Administração do São Paulo Os conselheiros do São Paulo elegeram nesta quinta-feira três dos nove membros",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -1910,7 +2086,7 @@
       "clubIds": [
         "cruzeiro"
       ],
-      "sourceBrief": "O Cruzeiro voltou a vencer na Superliga Masculina. Depois de duas derrotas seguidas, o atual campeão da competição venceu o Goiás, na noite desta quinta-feira,",
+      "sourceBrief": "Cruzeiro 3 X 0 Goiás | Melhores momentos | 9ª rodada |Superliga Masculina de Vôlei O Cruzeiro voltou a vencer na Superliga Masculina. Depois de",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -2723,23 +2899,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "67bd1e6e535a6a4a8a28",
-      "title": "Acre tem três atletas na disputa da Seletiva Nacional Aberta e Grand Slam de Taekwondo, no RN",
-      "url": "https://ge.globo.com/ac/noticia/2026/12/10/acre-tem-tres-atletas-na-disputa-da-seletiva-nacional-aberta-e-grand-slam-de-taekwondo-no-rn.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-10T20:29:00Z",
-      "topic": "esportes",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/jqcJqI8N706XgOiEFvb9BioUwqw=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/i/k/scosLNTYiTlSjMrOfUpA/whatsapp-image-2026-12-10-at-12.36.20.jpeg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "O Acre está na disputa da Seletiva Nacional Aberta e do Grand Slam de Taekwondo, que começou na última terça-feira (8) e vai até o",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "1184cb1a806cf2bc9c1a",
       "title": "Ceará é multado pela Agefis por caso de acúmulo de lixo na sede",
       "url": "https://ge.globo.com/ce/futebol/times/ceara/noticia/2026/12/10/ceara-e-multado-pela-agefis-apos-caso-do-lixo-na-sede.ghtml",
@@ -2754,23 +2913,6 @@
         "cbf-20031"
       ],
       "sourceBrief": "Ceará faz nova promessa de pagamentos ao elenco masculino O Ceará ainda sofre as consequências do acúmulo de resíduos em sua sede. No dia 6",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "5d9fe0c51506fc2a6865",
-      "title": "Federação Catarinense de Ciclismo tem novo presidente eleito",
-      "url": "https://ge.globo.com/sc/ciclismo/noticia/2026/12/10/federacao-catarinense-de-ciclismo-tem-novo-presidente-eleito.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-10T20:14:35Z",
-      "topic": "esportes",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/6FhXJJtE4s8ggdSjgvCQZqO84nM=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/u/L/U64NloRwuT8B49hLbD0A/nsc-total-1-.png",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Campeões do UCI Gran Fondo em Timbó garantem vaga no Mundial A Federação Catarinense de Ciclismo (FCC) tem uma nova Diretoria eleita, com Valcemar Justino",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -3186,23 +3328,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "e7fd6604375f1b264997",
-      "title": "Campeão do Super Bowl é suspenso pelo resto da temporada da NFL por agredir ex-esposa",
-      "url": "https://ge.globo.com/futebol-americano/nfl/noticia/2026/12/10/tyreek-hill-e-suspenso-pelo-restante-da-temporada-da-nfl-por-violar-politica-de-conduta-pessoal.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-10T18:24:30Z",
-      "topic": "esportes",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/3d8GII_On7Xp3KhiKmgq04c3UFM=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2025/o/8/0gSJ3dSwqeXNfclQN0FA/nfl.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Miami Dolphins 10 X 41 Denver Broncos | Melhores Momentos | Semana 13 | NFL 26/27 A NFL anunciou nessa quarta-feira (9) a suspensão de",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
-    },
-    {
       "id": "3ecba1b373704bee9c73",
       "title": "Remo lidera e Acre busca espaço: veja a posição dos clubes do Norte no Ranking da CBF 2027",
       "url": "https://ge.globo.com/ac/futebol/noticia/2026/12/10/remo-lidera-e-acre-busca-espaco-veja-a-posicao-dos-clubes-do-norte-no-ranking-da-cbf-2027.ghtml",
@@ -3294,23 +3419,6 @@
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "58398cc75fd6ff70604e",
-      "title": "Sabino Ribeiro é aprovado pela FIFA na lista de centros de treinamento para a Copa do Mundo Feminina de 2027",
-      "url": "https://ge.globo.com/se/noticia/2026/12/10/sabino-ribeiro-e-aprovado-pela-fifa-na-lista-de-centros-de-treinamento-para-a-copa-do-mundo-feminina-de-2027.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-10T18:08:47Z",
-      "topic": "esportes",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/AYk1C4Lwdv2dSnzm5HHI8a1EtxU=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/i/E/k6OZKiSHePoK7K9nOYdw/whatsapp-image-2026-11-19-at-15.43.56.jpeg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Sabino Ribeiro passa por reparos no gramado antes de início da pré-temporada Dandara Prado/ADC A FIFA aprovou as instalações do clube azulino e incluiu o",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
     },
     {
       "id": "c029e75e84f72383812c",
@@ -3928,6 +4036,8 @@
       ],
       "sourceBrief": "\"Dinastia Bivar\" tem quase 100 anos de relação com o Sport A conta chegou. O Sport recebeu um transfer ban da Agência Nacional de Regulação",
       "author": null,
+      "impactStartedAt": "2026-12-11T04:45:13.222Z",
+      "impactUntil": "2026-12-13T04:45:13.222Z",
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
     },
@@ -4567,6 +4677,8 @@
       ],
       "sourceBrief": "Voz do Setorista: Osmar Stábile pede licença, e Corinthians consegue R$ 65 milhões O presidente eleito do Corinthians, Sergio Janikian, acertou com a XP uma",
       "author": null,
+      "impactStartedAt": "2026-12-11T04:45:13.222Z",
+      "impactUntil": "2026-12-13T04:45:13.222Z",
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
     },
@@ -5663,25 +5775,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "b14c4af5fa643346944b",
-      "title": "Justiça concede liminar e determina liberação imediata de André do Corinthians",
-      "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/09/justica-concede-liminar-e-determina-liberacao-imediata-de-andre-do-corinthians.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-10T00:10:37Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/OPmpbHQWwz36zBkrwE01hT1NdB8=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/i/k/kKzCT2QVa4n61qZatXLQ/agif26052422182320.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "corinthians"
-      ],
-      "sourceBrief": "Voz do Setorista: André obtém liminar e rescinde contrato com o Corinthians A Justiça acatou o pedido do meio-campista André e concedeu liminar que reconhece",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "d22256a3811eff62b621",
       "title": "Potyguar Seridoense vence por W.O. e garante vaga na final do estadual feminino",
       "url": "https://ge.globo.com/rn/futebol/futebol-feminino/noticia/2026/12/09/potyguar-seridoense-vence-por-wo-e-garante-vaga-na-final-do-estadual-feminino.ghtml",
@@ -6348,23 +6441,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "b0c8ba507c86af9a1ed2",
-      "title": "Paraibano Sub-15: Queimadense volta a conquistar um título estadual após quase 20 anos",
-      "url": "https://ge.globo.com/pb/futebol/noticia/2026/12/09/paraibano-sub-15-queimadense-volta-a-conquistar-um-titulo-estadual-apos-quase-20-anos.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-09T20:00:00Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/_HGnbnyb5Zr6ZCFp5idPiQGC8SQ=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/z/I/xdvUzTQpKm09bpdaxHww/queimadense-x-treze-campeonato-paraibano-sub-15-2026.jpeg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Queimadense bate o Treze nos pênaltis e conquista o Paraibano Sub-15 Após quase 20 anos, a Queimadense, enfim, voltou a conquistar um título no cenário",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "d8e296c8a051ed0502cd",
       "title": "Sem atuar em 2026, ex-São Paulo retorna à Ponte Preta para segunda passagem",
       "url": "https://ge.globo.com/sp/campinas-e-regiao/futebol/times/ponte-preta/noticia/2026/12/09/sem-atuar-em-2026-ex-sao-paulo-retorna-a-ponte-preta-para-segunda-passagem.ghtml",
@@ -6813,23 +6889,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "e1f2d997994cc5f880c3",
-      "title": "Talisca marca pelo terceiro jogo seguido e mantém boa fase no Al-Jazira",
-      "url": "https://ge.globo.com/futebol/noticia/2026/12/09/talisca-marca-pelo-terceiro-jogo-seguido-e-mantem-boa-fase-no-al-jazira.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-09T18:02:35Z",
-      "topic": "futebol",
-      "region": "mundo",
-      "imageUrl": null,
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Anderson Talisca marcou pelo terceiro jogo consecutivo nesta quarta-feira (9), na vitória por 2 a 1 do Al-Jazira, dos Emirados Árabes Unidos, sobre o Arkadag,",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
-    },
-    {
       "id": "358a2e78ebe2cc4534a3",
       "title": "Papellin detalha perfil de reforços do Remo e revela bastidores sobre ligações de empresários",
       "url": "https://ge.globo.com/pa/futebol/times/remo/noticia/2026/12/09/papellin-detalha-perfil-de-reforcos-do-remo-e-revela-bastidores-do-mercado-sobre-ligacoes-de-empresarios.ghtml",
@@ -6866,25 +6925,6 @@
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "b163d8eb531499ab5e74",
-      "title": "Luis Enrique critica atuação do PSG às vésperas do Intercontinental: \"Dos piores jogos que já fizemos\"",
-      "url": "https://ge.globo.com/futebol/futebol-internacional/liga-dos-campeoes/noticia/2026/12/09/luis-enrique-critica-atuacao-do-psg-as-vesperas-do-intercontinental-dos-piores-jogos-que-ja-fizemos.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-09T17:38:07Z",
-      "topic": "futebol",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/5lFHFpKZmcRxk1BB88_79ChnDXg=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/0/F/2IzObFSAi8BKFioPlhzg/afp-20261208-d9wg29t-v1-midres-fbleurc1astonvillapsg.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "world-espn-160"
-      ],
-      "sourceBrief": "Aston Villa 1 x 1 PSG | melhores momentos | 6ª rodada | Liga dos Campeões 2026/2027 O técnico Luis Enrique não gostou nada da",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
     },
     {
       "id": "0a6f20500faf9d5d1b17",
@@ -7567,25 +7607,6 @@
         "cbf-62546"
       ],
       "sourceBrief": "Entrevista coletiva completa com Reinaldo, técnico do Rio Branco-ES Recolocar o Rio Branco-ES no caminho das conquistas e reconquistar a confiança do torcedor são alguns",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "a0797adda3beae140ef6",
-      "title": "São Paulo confirma contratação de Cícero Souza para o cargo de executivo de futebol",
-      "url": "https://ge.globo.com/futebol/times/sao-paulo/noticia/2026/12/09/sao-paulo-confirma-contratacao-de-cicero-souza-para-o-cargo-de-executivo-de-futebol.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-09T14:21:38Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/5nNtc9KSHw99opBVC_LtseFCSuo=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/O/Q/BKVQUsROW0mQxNcLEkqw/cicero-souza.webp",
-      "imageCredit": null,
-      "clubIds": [
-        "sao-paulo"
-      ],
-      "sourceBrief": "Voz do Setorista: São Paulo está perto de fechar com Rafael Guanaes O São Paulo tem um novo executivo de futebol. Cícero Souza, com passagem",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -8905,6 +8926,26 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
+      "id": "7e8d14f5a6dce56f06f6",
+      "title": "Copa do Brasil 2027: veja em qual fase Atlético-PI, Fluminense-PI e Piauí vão estrear",
+      "url": "https://ge.globo.com/pi/futebol/noticia/2026/12/08/copa-do-brasil-2027-veja-em-qual-fase-atletico-pi-fluminense-pi-e-piaui-vao-estrear.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-08T19:13:25Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/Vdp3iBa13qoIil6tRD1-0vi7eOI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/z/K/AA250gQLApF0lB6kA9GA/captura-de-tela-2026-12-08-161221.png",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20111",
+        "ge-8634"
+      ],
+      "sourceBrief": "Copa do Brasil 2027: veja em qual fase Atlético-PI, Fluminense-PI e Piauí vão estrear Após a divulgação do Ranking Nacional de Clubes (RNC) pela Confederação",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
       "id": "81747b94f97affc6b630",
       "title": "Paulo Bracks no Atlético-MG: contratações, números e destaques da passagem",
       "url": "https://ge.globo.com/futebol/times/atletico-mg/noticia/2026/12/08/paulo-bracks-no-atletico-mg-contratacoes-numeros-e-destaques-veja-balanco-apos-saida.ghtml",
@@ -9377,25 +9418,6 @@
         "cbf-59879"
       ],
       "sourceBrief": "O que o torcedor espera de Kléberson no Figueirense O Figueirense terá eleição do Conselho Deliberativo na noite desta terça-feira, no Estádio Orlando Scarpelli. A",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "99dd8f68daed9583a6be",
-      "title": "Atlético-MG comunica a saída de Paulo Bracks do departamento de futebol",
-      "url": "https://ge.globo.com/futebol/times/atletico-mg/noticia/2026/12/08/atletico-mg-comunica-a-saida-de-paulo-bracks-do-departamento-de-futebol.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-08T15:11:49Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/G5rCDKJnPz9kszwrDkfS9ogn7nQ=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/x/o/nE6C3URBKFtbLNVQEQGg/55119714781-409c3ea885-5k.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "atletico-mg"
-      ],
-      "sourceBrief": "Paulo Bracks não é mais o vice-presidente de futebol do Atlético Paulo Bracks não é mais o vice-presidente de futebol do Atlético-MG. A saída foi",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -14454,25 +14476,6 @@
         "ge-297"
       ],
       "sourceBrief": "Comercial contrata técnico campeão da Série A4 O gestor Eliel Fraga, da empresa responsável pela constituição e administração da SAF do Comercial, clube centenário de",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "86dea99fe9d0163e4e93",
-      "title": "David Luís admite frustração com temporada e mira título: \"Principal objetivo é conquistar o Barezão\"",
-      "url": "https://ge.globo.com/am/futebol/times/manaus/noticia/2026/12/04/david-luis-admite-frustracao-com-temporada-e-mira-titulo-principal-objetivo-e-conquistar-o-barezao.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-04T03:05:52Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/220coRNXyTtw_YLRHajqGZqlM5A=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/f/q/DWcI4RRvSMUsGkPsPZPA/captura-de-tela-2026-12-03-155200.png",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-52844"
-      ],
-      "sourceBrief": "David Luis renova com o Manaus para 2027 O lateral-esquerdo David Luís admitiu frustração com a temporada de 2026 e afirmou que retorna ao Manaus",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
