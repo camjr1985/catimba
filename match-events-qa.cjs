@@ -51,7 +51,9 @@ function pitchHarness(teams,state,opts={}) {
   });
   test('event participants match own team roster by numeric ID',()=>{
     for(const event of normalized.matchEvents){assert.ok(['6273','2029'].includes(event.teamId));for(const person of event.participants){assert.match(person.id,/^\d+$/);assert.equal(person.rosterMatched,true);assert.ok(normalized.lineups[event.teamId==='6273'?'home':'away'].players.some(row=>row.id===person.id));}}
-    const sub=normalized.matchEvents.find(row=>row.type==='substitution');assert.equal(sub.participants.length,2);assert.doesNotMatch(sub.text,/entrou|saiu|entra|sai/i);
+    const sub=normalized.matchEvents.find(row=>row.type==='substitution');assert.equal(sub.participants.length,2);
+    const incoming=sub.participants.find(p=>p.role==='in'),outgoing=sub.participants.find(p=>p.role==='out');assert.ok(incoming&&outgoing);
+    const roster=normalized.lineups[sub.teamId==='6273'?'home':'away'].players;assert.equal(roster.find(p=>p.id===incoming.id).subbedIn,true);assert.equal(roster.find(p=>p.id===outgoing.id).subbedOut,true);assert.equal(incoming.replacesId,outgoing.id);assert.match(sub.text,/Entra #.*Gustavo Martins · sai #.*Wálter Kannemann/);
   });
   test('real stats preserve yellow6 red2 fouls7/18 with no guessed zeros',()=>{
     for(const [key,home,away] of [['yellowCards',2,4],['redCards',1,1],['foulsCommitted',7,18]]){const row=state.stats.find(stat=>stat.key===key);assert.equal(row.home,home);assert.equal(row.away,away);}

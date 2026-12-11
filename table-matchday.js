@@ -1,5 +1,5 @@
-import { fetchTVSchedule, tvBrazilDate } from './live-tv-data.js?v=d1209';
-import { fetchLiveMatch } from './live-match-data.js?v=d1209';
+import { fetchTVSchedule, tvBrazilDate } from './live-tv-data.js?v=j1';
+import { fetchLiveMatch } from './live-match-data.js?v=j1';
 import { mountMatchPitches, mountMatchEvents } from './match-pitches.js?v=d1207';
 import { loadProbableLineups, selectMatchLineups, selectMatchState, matchTimes, readLayout, saveLayout, brazilDate } from './table-matchday-data.js?v=d1207';
 import { competitionParticipantDisplay } from './competition-config.js?v=d1207';

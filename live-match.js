@@ -1,4 +1,4 @@
-import { mountLivePitch } from './live-pitch.js?v=20261128-transmissao';
+import { mountLivePitch } from './live-pitch.js?v=j1';
 
 let liveMatchSequence=0;
 

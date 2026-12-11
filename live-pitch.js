@@ -47,6 +47,7 @@ function fieldLayout(all,chosen) {
   const free=slots.filter(slot=>!currentIds.has(slot.id));
   return chosen.map(player=>{
     let slot=slots.find(candidate=>candidate.id===String(player.id));
+    if(!slot){const seen=new Set([String(player.id)]);let replaced=player.replacesId;while(replaced&&!seen.has(replaced)){seen.add(replaced);const index=free.findIndex(candidate=>candidate.id===replaced);if(index>=0){slot=free.splice(index,1)[0];break;}replaced=all.find(p=>String(p.id)===replaced)?.replacesId;}}
     if(!slot){
       const row=playerRow(player),matching=free.findIndex(candidate=>candidate.row===row);
       slot=free.splice(matching<0?0:matching,1)[0];
@@ -130,9 +131,10 @@ export function mountLivePitch(container,{fixture={}}={}) {
     } catch {text(positionStatus,'Posição ajustada nesta tela. Não foi possível guardar no navegador.');}
   }
 
+  let observer=null;
   const ResizeObserverClass=document.defaultView?.ResizeObserver;
   if(typeof ResizeObserverClass==='function'){
-    const observer=new ResizeObserverClass(()=>{
+    observer=new ResizeObserverClass(()=>{
       if(drag)return;
       for(const nodes of Object.values(teamNodes))for(const [key,entry] of nodes.buttons){
         place(entry,positions.get(key)||entry.position);
@@ -261,6 +263,7 @@ export function mountLivePitch(container,{fixture={}}={}) {
       }
       for(const {player,row,y} of layout){
         const key=`${side}:${String(player.id)}`;keys.add(key);
+        if(!positions.has(key)&&player.replacesId){const previous=`${side}:${player.replacesId}`,point=positions.get(previous)||nodes.buttons.get(previous)?.position;if(point)positions.set(key,{...point});}
         let entry=nodes.buttons.get(key);if(!entry){entry=playerButton(key,side);nodes.buttons.set(key,entry);nodes.half.append(entry.button);}
         const jersey=player.number===null||player.number===undefined||player.number===''?'—':String(player.number).slice(0,3);
         text(entry.disk,jersey);text(entry.name,clean(player.name));
@@ -280,5 +283,5 @@ export function mountLivePitch(container,{fixture={}}={}) {
     roster.hidden=allPlayers.size===0;
     if(selected&&!allPlayers.has(selected))selected='';renderDetail();return true;
   }
-  return {update};
+  return {update,destroy(){observer?.disconnect();pendingData=null;drag=null;}};
 }

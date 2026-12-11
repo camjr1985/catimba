@@ -1,4 +1,4 @@
-import {normalizeMatchEvents} from './live-match-data.js?v=d1209';
+import {normalizeMatchEvents,normalizeMatchLineups} from './live-match-data.js?v=j1';
 import {COMPETITIONS,COMPETITION_BY_ID,seasonDateMatches} from './competition-config.js?v=d1207';
 import {resolveTeamRegion,resolveTeamUF} from './football-regions.js?v=20261130-regioes';
 
@@ -18,6 +18,7 @@ const statDefinitions=[
   ['foulsCommitted','Faltas','',['foulsCommitted','fouls']],
   ['yellowCards','Cartões amarelos','',['yellowCards']],
   ['redCards','Cartões vermelhos','',['redCards']],
+  ['saves','Defesas','',['saves']],
   ['offsides','Impedimentos','',['offsides']]
 ];
 const clean=(value,max=140)=>typeof value==='string'?value.trim().slice(0,max):'';
@@ -53,6 +54,15 @@ export function normalizeTVSchedule(payload,{competition,date},now=Date.now()){
 
 async function readJSON(url){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12_000);try{const response=await fetch(url,{signal:controller.signal,cache:'no-store'});if(!response.ok)throw Error('Fonte indisponível.');return await response.json();}finally{clearTimeout(timer);}}
 export async function fetchTVSchedule({competition='brasileirao',date=tvBrazilDate(),force=false}={}){
+  if(competition==='all'){
+    if(!validTVDate(date))throw Error('Seleção inválida.');
+    const sources=TV_COMPETITIONS.filter(c=>c.league),results=new Array(sources.length);let next=0;
+    await Promise.all(Array.from({length:Math.min(4,sources.length)},async()=>{while(next<sources.length){const i=next++;results[i]=await fetchTVSchedule({competition:sources[i].id,date,force});}}));
+    const unique=new Map();for(const result of results)for(const game of result.games)unique.set(game.eventId,game);
+    const games=[...unique.values()].sort((a,b)=>({in:0,pre:1,post:2,unavailable:3}[a.state]-{in:0,pre:1,post:2,unavailable:3}[b.state])||Date.parse(a.kickoff)-Date.parse(b.kickoff));
+    const available=results.filter(r=>r.available),partial=available.length<sources.length||results.some(r=>r.stale);
+    return {competition,date,games,availableDates:[...new Set(results.flatMap(r=>r.availableDates||[]))].sort(),available:available.length>0,stale:results.some(r=>r.stale),fetchedAt:new Date().toISOString(),partial,message:`${games.length} jogo${games.length===1?'':'s'} nos campeonatos acompanhados.${partial?' Algumas competições estão indisponíveis nesta consulta.':''}`};
+  }
   const config=configs.get(competition);if(!config||!validTVDate(date))throw Error('Seleção inválida.');
   if(!config.league)return {competition,date,games:[],availableDates:[],fetchedAt:null,stale:false,available:false,message:'A federação ainda não oferece dados compatíveis com este painel. Consulte a fonte oficial.',sourceUrl:config.officialUrl||''};
   const key=`schedule:${competition}:${date}`,cached=memory.get(key);if(!force&&cached&&Date.now()-Date.parse(cached.fetchedAt)<TTL)return cached;if(flights.has(key))return flights.get(key);
@@ -67,8 +77,9 @@ export function normalizeTVMatch(payload,fixture,now=Date.now()){
   const homes=contest.competitors.filter(person=>String(person.team?.id??person.id)===fixture.homeTeam?.id&&person.homeAway==='home'),aways=contest.competitors.filter(person=>String(person.team?.id??person.id)===fixture.awayTeam?.id&&person.homeAway==='away');if(homes.length!==1||aways.length!==1||homes[0]===aways[0])throw Error('Equipes não confirmadas.');
   const state=status(contest.status),active=['in','post'].includes(state.state),box=Array.isArray(payload.boxscore?.teams)?payload.boxscore.teams:[];
   const side=person=>{const found=box.filter(row=>String(row?.team?.id)===String(person.team?.id??person.id));return found.length===1?found[0]:null;};
-  const matchEvents=active?normalizeMatchEvents(payload.keyEvents,{id:fixture.homeTeam.id,name:fixture.home},{id:fixture.awayTeam.id,name:fixture.away}):[];
-  return {...fixture,...state,matchEvents,period:Number.isInteger(contest.status?.period)&&contest.status.period>0&&contest.status.period<=10?contest.status.period:null,eventsComplete:Array.isArray(payload.keyEvents)&&payload.keyEvents.length<=300,homeScore:active?score(homes[0].score):null,awayScore:active?score(aways[0].score):null,stats:statistics(side(homes[0]),side(aways[0]),active),attendance:attendance(payload.gameInfo?.attendance)??attendance(contest.attendance)??fixture.attendance??null,grossRevenue:null,currency:null,fetchedAt:new Date(now).toISOString(),stale:false,sourceUrl:safeSource(header.links?.find(link=>link.rel?.includes('summary'))?.href,fixture.sourceUrl)};
+  const home={id:fixture.homeTeam.id,name:fixture.home},away={id:fixture.awayTeam.id,name:fixture.away},lineups=normalizeMatchLineups(payload,home,away,active);
+  const matchEvents=active?normalizeMatchEvents(payload.keyEvents,home,away,lineups):[];
+  return {...fixture,...state,lineups,matchEvents,period:Number.isInteger(contest.status?.period)&&contest.status.period>0&&contest.status.period<=10?contest.status.period:null,eventsComplete:Array.isArray(payload.keyEvents)&&payload.keyEvents.length<=300,homeScore:active?score(homes[0].score):null,awayScore:active?score(aways[0].score):null,stats:statistics(side(homes[0]),side(aways[0]),active),attendance:attendance(payload.gameInfo?.attendance)??attendance(contest.attendance)??fixture.attendance??null,grossRevenue:null,currency:null,fetchedAt:new Date(now).toISOString(),stale:false,sourceUrl:safeSource(header.links?.find(link=>link.rel?.includes('summary'))?.href,fixture.sourceUrl)};
 }
 
 export async function fetchTVMatch(fixture,{force=false}={}){
