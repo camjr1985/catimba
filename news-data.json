@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T08:09:39Z",
+  "updatedAt": "2026-12-13T09:38:21Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-13T08:09:39Z",
+      "lastSuccessAt": "2026-12-13T09:38:21Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-13T08:09:39Z",
+      "lastSuccessAt": "2026-12-13T09:38:21Z",
       "error": null
     }
   ],
@@ -1768,6 +1768,59 @@
   ],
   "items": [
     {
+      "id": "71e5d36d7924df42a9e4",
+      "title": "Protagonistas na temporada, Rayssa e Chloe põem amizade à prova em briga pelo título da SLS",
+      "url": "https://ge.globo.com/skate/noticia/2026/12/13/protagonistas-na-temporada-rayssa-e-chloe-poem-amizade-a-prova-em-briga-pelo-titulo-da-sls.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-13T09:00:00Z",
+      "topic": "esportes",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/p-goylOnffdk2DqmQDYWc3kj3C8=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/Z/A/EquE8IQzOGAhB96Cnt8g/copia-de-vaz-6026.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Chloe Covell analisa 2026, se declara ao Brasil e detalha expectativas para o Super Crown Por muito tempo, Rayssa Leal teve as japonesas como principais",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
+      "id": "01e089ede028f4c4c4b5",
+      "title": "Comercial reforma gramado do Palma Travassos para Copinha e Série A4",
+      "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/futebol/times/comercial-sp/noticia/2026/12/13/comercial-reforma-gramado-do-palma-travassos-para-copinha-e-serie-a4.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-13T09:00:00Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/RUG6ocaz5yoac-DpiEJI4rwwlIk=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/j/y/5eGf0aRpW9gf9VrkiHKQ/palma.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "ge-297"
+      ],
+      "sourceBrief": "Ricardo Oliveira assume cargo em nova gestão no Comercial O gramado do Estádio Palma Travassos, do Comercial, está passando por reformas. As etapas da obra",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "343be422b0be699295f5",
+      "title": "Pai de Amanda supera medo de avião e viaja quatro horas para ver capitã do Osasco no Mundial de Clubes",
+      "url": "https://ge.globo.com/volei/noticia/2026/12/13/pai-de-amanda-supera-medo-de-aviao-e-viaja-quatro-horas-para-ver-capita-do-osasco-no-mundial-de-clubes.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-13T09:00:00Z",
+      "topic": "esportes",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/lD4sar4P0kcIDCWHLpwEaYSgm6s=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/P/z/okyMaJSxesABdRpWNQLg/whatsapp-image-2026-12-12-at-19.17.18.jpeg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Amanda conta que família superou medo de avião para vê-la no Mundial de Clubes de vôlei Foram quase quatro horas dentro de um avião na",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
       "id": "280bf53479382c9714b6",
       "title": "Como, da Itália, entra na briga por Vitão, e Atlético-MG apresenta condições além da multa; veja valores",
       "url": "https://ge.globo.com/futebol/times/atletico-mg/noticia/2026/12/13/como-da-italia-entra-na-briga-por-vitao-e-atletico-mg-apresenta-condicoes-alem-da-multa-veja-valores.ghtml",
@@ -2346,40 +2399,6 @@
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "7f1c94204a5f824ce027",
-      "title": "Carlos Alcaraz vence Guto Miguel e fatura o São Paulo Super Match",
-      "url": "https://ge.globo.com/tenis/noticia/2026/12/12/carlos-alcaraz-vence-guto-miguel-e-fatura-o-sao-paulo-super-match.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-13T01:01:35Z",
-      "topic": "esportes",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/P-MqXImkSwnVhP4GPDjZXkT1-ls=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/O/v/qhwC8ZSqGjRdvmxm9rmA/whatsapp-image-2026-12-12-at-20.38.39.jpeg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Convidado para o lugar de João Fonseca, que se recupera de um estiramento na coxa esquerda, Guto Miguel fez um bom jogo diante do ex-número",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
-    },
-    {
-      "id": "54f819f02f9da5cce7a3",
-      "title": "Imagem forte: corte profundo na testa encerra luta no Jungle Fight 158",
-      "url": "https://ge.globo.com/combate/noticia/2026/12/12/imagem-forte-corte-profundo-na-testa-encerra-luta-no-jungle-fight-158.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-13T00:50:58Z",
-      "topic": "esportes",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/k0us_QNMaaMsiIuxKh6jXTjvAgk=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/v/G/BmO7AwSWAN7zq6cZsd5g/corte-silas-2.png",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Silas Gabriel sofre golpes na cabeça, sofre um corte e a luta é interrompida A luta entre os pesos-galos Gabriel \"PQD\" Prado e Silas Gabriel,",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
     },
     {
       "id": "fcc817a27e948c44e174",
