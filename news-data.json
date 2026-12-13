@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T03:55:49Z",
+  "updatedAt": "2026-12-13T04:57:58Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-13T03:55:49Z",
+      "lastSuccessAt": "2026-12-13T04:57:58Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-13T03:55:49Z",
+      "lastSuccessAt": "2026-12-13T04:57:58Z",
       "error": null
     }
   ],
@@ -1768,6 +1768,57 @@
   ],
   "items": [
     {
+      "id": "6a5cf9dd85c6c9c288d2",
+      "title": "UFC 335: Poatan nocauteia Pavlovich no 2º round e desabafa contra críticos",
+      "url": "https://ge.globo.com/combate/noticia/2026/12/13/ufc-335-poatan-nocauteia-pavlovich-no-2o-round-e-desabafa-contra-criticos.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-13T04:46:42Z",
+      "topic": "esportes",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/VLtv4E2iWoglgtddbHosQH3pIKg=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/A/J/jL8HsYTkmfxOnn5KN6bA/afp-20261213-2309600883-v1-highres-ufc335oliveiravlopes.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Melhores Momentos do Jungle Fight 158 A co-luta principal do UFC 335 colocou frente a frente dois dos mais perigosos nocauteadores do mundo. Alex Poatan,",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
+      "id": "e938e1e333fc3dea96ee",
+      "title": "Jungle Fight 158: Mamute nocauteia em 65 segundos e leva cinturão interino",
+      "url": "https://ge.globo.com/combate/noticia/2026/12/13/jungle-fight-158-mamute-nocauteia-em-65-segundos-e-leva-cinturao-interino.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-13T04:30:55Z",
+      "topic": "esportes",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/VB4wBgmzpYShMQ-xNBtP3-xsCsU=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/i/J/32QPBHR46RFuksBEZ0cw/temp-images-549a5541-f88d-4a6a-9911-e3a46e8c2f1c.png",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Melhores Momentos do Jungle Fight 158 O brasiliense Vinícius Mamute conquistou o cinturão interino do peso-pesado do Jungle Fight ao finalizar o baiano Weslley \"The",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
+      "id": "64780eb7dbcb15d7870a",
+      "title": "Brasileira Giovanna Waksman estreia como profissional no Lyon feminino, aos 17 anos",
+      "url": "https://ge.globo.com/futebol/futebol-internacional/futebol-frances/noticia/2026/12/13/brasileira-giovanna-waksman-estreia-como-profissional-no-lyon-feminino-aos-17-anos.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-13T04:00:00Z",
+      "topic": "futebol",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/P8FOsapPL1dM7RwNUc1y-GmKgg4=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/X/q/id8dYgQBKaZKMx7hoPNg/sem-titulo.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Expresso da Bola: Giovanna Waksman fala sobre a vida nos EUA, Seleção Brasileira e Copa do Mundo no Brasil Seis meses após ser contratada pelo",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
       "id": "374b4267bda71783088c",
       "title": "Hebert Conceição nocauteia e defende cinturão latino da WBO com sucesso",
       "url": "https://ge.globo.com/combate/noticia/2026/12/13/hebert-conceicao-nocauteia-e-defende-cinturao-latino-da-wbo-com-sucesso.ghtml",
@@ -2099,40 +2150,6 @@
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "9356906f0a69079ba72d",
-      "title": "Naná Silva se impõe e vence Venus Williams no São Paulo Super Match",
-      "url": "https://ge.globo.com/tenis/noticia/2026/12/12/nana-silva-se-impoe-e-vence-venus-williams-pelo-sao-paulo-super-match.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-12T22:22:25Z",
-      "topic": "esportes",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/rn5vvObVEXha04Z50edbiyi9mvY=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/B/S/Mua5sESYmTPJxZUYLixQ/whatsapp-image-2026-12-12-at-19.08.01.jpeg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "De um lado, a americana Venus Williams, 46 anos e dona de sete títulos de Grand Slams. Do outro, a brasileira Nauhany da Silva, a",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
-    },
-    {
-      "id": "524d6f01578670b2c6d6",
-      "title": "Kwasi domina GP, e Kromah vence luta morna no Glory Collision 10",
-      "url": "https://ge.globo.com/combate/noticia/2026/12/12/kwasi-domina-gp-e-kromah-vence-luta-morna-no-glory-collision-10.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-12T22:12:43Z",
-      "topic": "esportes",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/yH6_UzQcyRJy2H_4hIKNAnRidrk=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/Y/3/F7EyCASSC5qdl8hhOX0w/mory-kromah.png",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Marcos Luca Valentim vê Sergei Pavlovich como luta dura, mas \"vencível\" para Poatan A intensa rivalidade entre Mory Kromah e Antônio Plazibat não rendeu uma",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
     },
     {
       "id": "367afa26dafbc26f61bf",
@@ -2977,6 +2994,8 @@
       ],
       "sourceBrief": "Gol de Ramon do Vitória contra o Internacional O Inter vendeu Ramon ao Vitória. O lateral-esquerdo, que estava emprestado aos baianos desde agosto do ano",
       "author": null,
+      "impactStartedAt": "2026-12-13T04:58:42.983Z",
+      "impactUntil": "2026-12-15T04:58:42.983Z",
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
     },
@@ -3166,6 +3185,8 @@
       ],
       "sourceBrief": "Presidente em exercício do Corinthians fala sobre saídas e transfer ban do clube O Corinthians depositou R$ 6 milhões ao Toluca, do México, para evitar",
       "author": null,
+      "impactStartedAt": "2026-12-13T04:58:42.983Z",
+      "impactUntil": "2026-12-15T04:58:42.983Z",
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
     },
@@ -5602,23 +5623,6 @@
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "8b329c1a434c240a2a6b",
-      "title": "Técnico da Nova Zelândia diz que \"riu de nervoso\" ao ser sorteado para pegar o Brasil na abertura da Copa",
-      "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/11/tecnico-da-nova-zelandia-diz-que-riu-de-nervoso-ao-ser-sorteado-para-pegar-o-brasil-na-abertura-da-copa.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-11T19:49:03Z",
-      "topic": "futebol",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/PHIOs58neOx5uAssn-jWZXYD23I=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/J/r/2KgHwRSHur6xPBFFSbGg/2026-12-11t163937z-611113820-up1emcb17rg3f-rtrmadp-3-soccer-worldcup-draw.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Arthur Elias comenta sorteio, homenagem às pioneiras e expectativas para a Copa do Mundo O técnico da Nova Zelândia, Michael Mayne, revelou uma reação curiosa",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
     },
     {
       "id": "8a5b8a53b76620a466e2",
