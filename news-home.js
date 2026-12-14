@@ -172,11 +172,11 @@ export function selectHomeEdition(items,{now=Date.now(),limit=4,editorialUrls=ne
  for(const item of highlights)for(const id of clubsOf(item))clubCounts.set(id,(clubCounts.get(id)||0)+1);
  const outcomeClubs=new Set(highlights.filter(item=>['champion','relegation'].includes(getNewsImpact(item,{now}).postRoundKind)).flatMap(item=>clubsOf(item).filter(id=>homeClubIds.has(id))));
  const preparationForOutcome=item=>isContinentalPreparation(item,{now})&&clubsOf(item).some(id=>outcomeClubs.has(id));
- const regions=[];
+ const regions=[],editionRegions=direct?[...regionSpecs.slice(0,5),{id:'norte',label:'Norte',limit:2,accept:club=>['AC','AM','AP','PA','RO','RR','TO'].includes(club.uf)},...regionSpecs.slice(5)]:regionSpecs;
  const regionRanked=direct?ranked.filter(item=>isDirectHomeRecent(item,{now})).sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt)):ranked;
  // Reserve actual interior coverage before a state-wide slot consumes it.
  // The final display order remains Rio, Minas, SP, Sul, Nordeste, Interior.
- for(const spec of [...regionSpecs].sort((a,b)=>Number(b.id==='interior')-Number(a.id==='interior'))){
+ for(const spec of [...editionRegions].sort((a,b)=>Number(b.id==='interior')-Number(a.id==='interior'))){
   const selected=[],localClubs=new Set();
   const canTake=item=>{const key=canonical(item),event=impactEventKey(item),ids=clubsOf(item),matching=ids.filter(id=>spec.accept(clubById.get(id),item));return selected.length<spec.limit&&Boolean(key)&&!seen.has(key)&&!events.has(event)&&matching.length>0&&matching.some(id=>!localClubs.has(id))&&!ids.some(id=>(clubCounts.get(id)||0)>=2)&&!getNewsImpact(item,{now}).lowPriority;};
   const take=item=>{if(!item||!canTake(item))return;const ids=clubsOf(item);selected.push(item);seen.add(canonical(item));events.add(impactEventKey(item));for(const id of ids.filter(id=>spec.accept(clubById.get(id),item)))localClubs.add(id);for(const id of ids)clubCounts.set(id,(clubCounts.get(id)||0)+1);};
@@ -187,7 +187,7 @@ export function selectHomeEdition(items,{now=Date.now(),limit=4,editorialUrls=ne
   if(direct)selected.sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt));
   if(selected.length)regions.push({id:spec.id,label:spec.label,items:selected});
  }
- regions.sort((a,b)=>regionSpecs.findIndex(spec=>spec.id===a.id)-regionSpecs.findIndex(spec=>spec.id===b.id));
+ regions.sort((a,b)=>editionRegions.findIndex(spec=>spec.id===a.id)-editionRegions.findIndex(spec=>spec.id===b.id));
  return{highlights,regions,...(direct?{recentItems:ranked.filter(item=>isPrimaryHomeRecent(item,{now})).sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt))}:{})};
 }
 

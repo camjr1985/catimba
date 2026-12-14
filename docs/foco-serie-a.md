@@ -6,7 +6,7 @@ Os quatro destaques e a lista geral de notícias recentes usam os 12 clubes prio
 
 A cobertura regional autorizada continua nas faixas abaixo: Bahia, Vitória, Fortaleza, Ceará, Sport, Náutico, Santa Cruz, Remo, Paysandu, Avaí, Figueirense e Chapecoense. Não concorre com os 12 clubes pelos destaques. Busca e páginas dos clubes preservam as demais notícias dentro da retenção existente de sete dias. Matérias rotineiras de férias, administração ou popularidade nas redes ficam fora da seleção principal; um fato esportivo classificado, como contratação ou lesão grave, não é excluído só por mencionar férias ou um dirigente.
 
-O mesmo módulo faz a seleção no cliente e no job do GitHub. `scripts/validate-home-edition.cjs` exige um clube prioritário nos destaques e na lista geral, e permite a lista regional somente nas faixas. A validação continua antes da publicação atômica do feed, sem IA e sem alterar o agendamento. Testes focais: `node direct-home-qa.cjs` e `node home-publication-qa.cjs`.
+Remo e Paysandu têm a faixa Norte, mantendo sua cobertura visível ao saírem dos destaques. O mesmo módulo faz a seleção no cliente e no job do GitHub. `scripts/validate-home-edition.cjs` exige um clube prioritário nos destaques e na lista geral, e permite a lista regional somente nas faixas. A validação continua antes da publicação atômica do feed, sem IA e sem alterar o agendamento. Testes focais: `node direct-home-qa.cjs` e `node home-publication-qa.cjs`.
 
 ## Seletor de relevância usado nos contextos filtrados
 
