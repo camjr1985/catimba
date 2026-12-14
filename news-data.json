@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T01:22:21Z",
+  "updatedAt": "2026-12-14T02:10:20Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-14T01:22:21Z",
+      "lastSuccessAt": "2026-12-14T02:10:20Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-14T01:22:21Z",
+      "lastSuccessAt": "2026-12-14T02:10:20Z",
       "error": null
     }
   ],
@@ -1768,6 +1768,23 @@
   ],
   "items": [
     {
+      "id": "7faaba0734744fbc8a85",
+      "title": "Pinheiros perde para o Gimnasia e sofre primeira derrota na BCLA",
+      "url": "https://ge.globo.com/basquete/noticia/2026/12/13/pinheiros-perde-para-o-gimnasia-e-sofre-primeira-derrota-na-bcla.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-14T02:04:34Z",
+      "topic": "esportes",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/Rg-ECEQ5pr5zg6INOqxzI7fgqGw=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/4/8/Eie3CURCGxKxWbENRgVw/pinheiros.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Initial plugin text Depois de estrear com vitória na Liga dos Campeões das Américas de Basquete (BCLA), o Pinheiros perdeu o seu segundo compromisso pelo",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
       "id": "1f6cdbf7f3b3fa01fdd1",
       "title": "VakıfBank supera Eczacibasi e conquista a quinta taça no Mundial de Clubes feminino",
       "url": "https://ge.globo.com/volei/noticia/2026/12/13/vakifbank-supera-eczacibasi-e-conquista-a-quinta-taca-no-mundial-de-clubes-feminino.ghtml",
@@ -2735,23 +2752,6 @@
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "cae1a6dd3e2d7bf437e2",
-      "title": "Giovanni Vianna fica com o bronze no Super Crown em final dominada por japonês",
-      "url": "https://ge.globo.com/skate/noticia/2026/12/13/giovanni-vianna-fica-com-o-bronze-no-super-crown-em-final-dominada-por-japones.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-13T17:58:42Z",
-      "topic": "esportes",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/TIyi9wQxLA9zonh8Y1AW9J4wiQM=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/4/X/NvoUVAQ2O1q4VZogjHcA/2026-12-12t211805z-1474099526-up1emcc1n64sl-rtrmadp-3-skateboarding-super-crown-wc.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Giovanni Vianna celebra terceiro lugar e projeta descanso: \"ir pra praia dar uma curtida\" Giovanni Vianna ficou em terceiro lugar no SLS Super Crown, neste",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
     },
     {
       "id": "f023b980d37418727dce",
