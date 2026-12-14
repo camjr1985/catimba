@@ -200,7 +200,7 @@ const primaryClub=item=>clubsOf(item).some(id=>primaryClubIds.has(id));
 // Routine holidays and administration belong to the club coverage, not the
 // leading sporting edition. A classified sporting fact keeps its own priority.
 function primaryHomeBackground(item,{now}){
- return getNewsImpact(item,{now}).kind==='routine'&&/\b(?:ferias|presidente|dirigente|conselho|gestoes|diretoria|viraliza|seguidores)\b/.test(foldCity(item.title));
+ return getNewsImpact(item,{now}).kind==='routine'&&/\b(?:ferias|presidente|dirigente|conselho|gestoes|diretoria|viraliza|seguidores|folha salarial|(?:reduz|reduzir|reduzira|corta|cortar) (?:a )?folha)\b/.test(foldCity(item.title));
 }
 export function isDirectHomeRecent(item,{now=Date.now()}={}){
  const age=Number(now)-Date.parse(item?.publishedAt),info=getNewsImpact(item,{now});
