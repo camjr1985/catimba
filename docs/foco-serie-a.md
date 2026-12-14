@@ -1,5 +1,15 @@
 # Foco editorial nos clubes da Série A
 
+## Capa direta atual
+
+Os quatro destaques e a lista geral de notícias recentes usam os 12 clubes prioritários: Palmeiras, Corinthians, São Paulo, Santos, Flamengo, Vasco, Fluminense, Botafogo, Cruzeiro, Atlético-MG, Grêmio e Internacional. Notícias comuns precisam ter até seis horas; não se preenche uma vaga com matéria antiga ou de outro clube. Título confirmado, preparação para a próxima disputa continental e vice-campeonato conservam as exceções esportivas existentes de até 48 horas, sempre com a data original.
+
+A cobertura regional autorizada continua nas faixas abaixo: Bahia, Vitória, Fortaleza, Ceará, Sport, Náutico, Santa Cruz, Remo, Paysandu, Avaí, Figueirense e Chapecoense. Não concorre com os 12 clubes pelos destaques. Busca e páginas dos clubes preservam as demais notícias dentro da retenção existente de sete dias. Matérias rotineiras de férias, administração ou popularidade nas redes ficam fora da seleção principal; um fato esportivo classificado, como contratação ou lesão grave, não é excluído só por mencionar férias ou um dirigente.
+
+O mesmo módulo faz a seleção no cliente e no job do GitHub. `scripts/validate-home-edition.cjs` exige um clube prioritário nos destaques e na lista geral, e permite a lista regional somente nas faixas. A validação continua antes da publicação atômica do feed, sem IA e sem alterar o agendamento. Testes focais: `node direct-home-qa.cjs` e `node home-publication-qa.cjs`.
+
+## Seletor de relevância usado nos contextos filtrados
+
 A capa usa os 20 clubes identificados no cadastro da Série A de 2026: competição `brasileirao`, divisão `a` e temporada `2026`. Isso não promove automaticamente clubes para 2027. As faixas regionais, o futebol do interior e amador, a busca e a cobertura dos outros clubes continuam disponíveis.
 
 No grupo de notícias recentes, fatos urgentes já classificados com importância de pelo menos 84 continuam à frente. Depois vêm os clubes dessa Série A e os demais, mantendo as faixas de frescor de quatro e oito horas e a relevância dentro de cada grupo. Essa regra muda a capa, sem excluir notícias das listas ou pesquisas.

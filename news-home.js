@@ -188,21 +188,32 @@ export function selectHomeEdition(items,{now=Date.now(),limit=4,editorialUrls=ne
   if(selected.length)regions.push({id:spec.id,label:spec.label,items:selected});
  }
  regions.sort((a,b)=>regionSpecs.findIndex(spec=>spec.id===a.id)-regionSpecs.findIndex(spec=>spec.id===b.id));
- return{highlights,regions,...(direct?{recentItems:ranked.filter(item=>isDirectHomeRecent(item,{now})).sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt))}:{})};
+ return{highlights,regions,...(direct?{recentItems:ranked.filter(item=>isPrimaryHomeRecent(item,{now})).sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt))}:{})};
 }
 
-export const DIRECT_HOME_CLUB_IDS=Object.freeze(["palmeiras","gremio","flamengo","corinthians","sao-paulo","vasco","santos","fluminense","botafogo","bahia","vitoria","cbf-63238","cbf-20031","cbf-20010","cbf-20023","cbf-20039","remo","cbf-20017","cbf-20058","cbf-59879","chapecoense"]);
+export const PRIMARY_HOME_CLUB_IDS=Object.freeze(['palmeiras','corinthians','sao-paulo','santos','flamengo','vasco','fluminense','botafogo','cruzeiro','atletico-mg','gremio','internacional']);
+const primaryClubIds=new Set(PRIMARY_HOME_CLUB_IDS);
+export const DIRECT_HOME_CLUB_IDS=Object.freeze([...PRIMARY_HOME_CLUB_IDS,"bahia","vitoria","cbf-63238","cbf-20031","cbf-20010","cbf-20023","cbf-20039","remo","cbf-20017","cbf-20058","cbf-59879","chapecoense"]);
 const directClubIds=new Set(DIRECT_HOME_CLUB_IDS);
 const directClub=item=>clubsOf(item).some(id=>directClubIds.has(id));
+const primaryClub=item=>clubsOf(item).some(id=>primaryClubIds.has(id));
+// Routine holidays and administration belong to the club coverage, not the
+// leading sporting edition. A classified sporting fact keeps its own priority.
+function primaryHomeBackground(item,{now}){
+ return getNewsImpact(item,{now}).kind==='routine'&&/\b(?:ferias|presidente|dirigente|conselho|gestoes|diretoria|viraliza|seguidores)\b/.test(foldCity(item.title));
+}
 export function isDirectHomeRecent(item,{now=Date.now()}={}){
  const age=Number(now)-Date.parse(item?.publishedAt),info=getNewsImpact(item,{now});
  return directClub(item)&&isFootballNews(item)&&info.current&&!info.lowPriority&&age>=0&&age<=6*3600000;
+}
+export function isPrimaryHomeRecent(item,{now=Date.now()}={}){
+ return primaryClub(item)&&isDirectHomeRecent(item,{now})&&!primaryHomeBackground(item,{now});
 }
 /** A short-lived sporting outcome and its next competition lead the edition.
  * Source dates are never rewritten. The rest of the cover is newest first. */
 export function selectDirectHomeHighlights(items,{now=Date.now(),limit=4,editorialUrls=new Set()}={}){
  const at=Number(now),size=boundedLimit(limit,4),pool=representatives((Array.isArray(items)?items:[]).filter(isFootballNews),{now:at,editorialUrls})
-  .filter(item=>directClub(item)&&!getNewsImpact(item,{now:at}).lowPriority&&Date.parse(item.publishedAt)<=at)
+  .filter(item=>primaryClub(item)&&!primaryHomeBackground(item,{now:at})&&!getNewsImpact(item,{now:at}).lowPriority&&Date.parse(item.publishedAt)<=at)
   .sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt)||scoreNewsSelection(b,{now:at})-scoreNewsSelection(a,{now:at}));
  const selected=[],seen=new Set(),counts=new Map();
  const take=(item,max=1)=>{if(!item||selected.length>=size)return false;const key=canonical(item),ids=clubsOf(item);if(seen.has(key)||ids.some(id=>(counts.get(id)||0)>=max))return false;selected.push(item);seen.add(key);for(const id of ids)counts.set(id,(counts.get(id)||0)+1);return true;};
