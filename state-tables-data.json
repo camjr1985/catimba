@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-15T04:37:51.913Z",
+  "updatedAt": "2026-12-15T07:03:38.142Z",
   "competitions": [
     {
       "competition": "acreano",
@@ -15,7 +15,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/ac/futebol/campeonato-acreano/",
-      "fetchedAt": "2026-12-15T04:37:41.305Z",
+      "fetchedAt": "2026-12-15T07:03:28.021Z",
       "phases": [
         {
           "id": "primeira-fase-acreano-2026",
@@ -591,7 +591,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/ap/futebol/campeonato-amapaense/",
-      "fetchedAt": "2026-12-15T04:37:41.409Z",
+      "fetchedAt": "2026-12-15T07:03:28.133Z",
       "phases": [
         {
           "id": "primeira-fase-amapaense-2026",
@@ -1430,7 +1430,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/ba/futebol/campeonato-baiano/",
-      "fetchedAt": "2026-12-15T04:37:41.453Z",
+      "fetchedAt": "2026-12-15T07:03:28.084Z",
       "phases": [
         {
           "id": "22213",
@@ -1735,7 +1735,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/df/futebol/campeonato-brasiliense/",
-      "fetchedAt": "2026-12-15T04:37:41.548Z",
+      "fetchedAt": "2026-12-15T07:03:28.080Z",
       "phases": [
         {
           "id": "22216",
@@ -3877,7 +3877,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/ce/futebol/campeonato-cearense/",
-      "fetchedAt": "2026-12-15T04:37:42.643Z",
+      "fetchedAt": "2026-12-15T07:03:30.340Z",
       "phases": [
         {
           "id": "22209",
@@ -5763,7 +5763,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/mt/futebol/campeonato-mato-grossense/",
-      "fetchedAt": "2026-12-15T04:37:42.997Z",
+      "fetchedAt": "2026-12-15T07:03:31.022Z",
       "phases": [
         {
           "id": "primeira-fase-mato-grossense-2026",
@@ -6581,7 +6581,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/pa/futebol/campeonato-paraense/",
-      "fetchedAt": "2026-12-15T04:37:42.826Z",
+      "fetchedAt": "2026-12-15T07:03:30.524Z",
       "phases": [
         {
           "id": "22219",
@@ -6945,7 +6945,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/pb/futebol/campeonato-paraibano/",
-      "fetchedAt": "2026-12-15T04:37:42.839Z",
+      "fetchedAt": "2026-12-15T07:03:30.636Z",
       "phases": [
         {
           "id": "primeira-fase-paraibano-2026",
@@ -8289,7 +8289,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/pe/futebol/campeonato-pernambucano/",
-      "fetchedAt": "2026-12-15T04:37:45.183Z",
+      "fetchedAt": "2026-12-15T07:03:32.856Z",
       "phases": [
         {
           "id": "22138",
@@ -8871,24 +8871,6 @@
               "sourceUrl": "https://ge.globo.com/pe/futebol/campeonato-pernambucano/",
               "rows": [
                 {
-                  "teamId": "345",
-                  "teamProvider": "ge",
-                  "teamName": "Central",
-                  "uf": "PE",
-                  "logoUrl": "https://s.sde.globo.com/media/organizations/2023/08/28/central-sc.svg",
-                  "rank": null,
-                  "qualified": false,
-                  "qualification": "Semifinal",
-                  "points": 0,
-                  "played": 0,
-                  "wins": 0,
-                  "draws": 0,
-                  "losses": 0,
-                  "goalsFor": 0,
-                  "goalsAgainst": 0,
-                  "goalDifference": 0
-                },
-                {
                   "teamId": "4516",
                   "teamProvider": "ge",
                   "teamName": "Decisão",
@@ -8914,7 +8896,7 @@
                   "logoUrl": "https://s.sde.globo.com/media/organizations/2024/01/16/maguary-svg_YAXCUMP.svg",
                   "rank": null,
                   "qualified": false,
-                  "qualification": "Segunda fase",
+                  "qualification": "Semifinal",
                   "points": 0,
                   "played": 0,
                   "wins": 0,
@@ -8930,24 +8912,6 @@
                   "teamName": "Náutico",
                   "uf": "PE",
                   "logoUrl": "https://s.sde.globo.com/media/organizations/2019/01/03/Nautico.svg",
-                  "rank": null,
-                  "qualified": false,
-                  "qualification": "Segunda fase",
-                  "points": 0,
-                  "played": 0,
-                  "wins": 0,
-                  "draws": 0,
-                  "losses": 0,
-                  "goalsFor": 0,
-                  "goalsAgainst": 0,
-                  "goalDifference": 0
-                },
-                {
-                  "teamId": "2890",
-                  "teamProvider": "ge",
-                  "teamName": "Petrolina",
-                  "uf": "PE",
-                  "logoUrl": "https://s.sde.globo.com/media/organizations/2019/01/29/escudo_petrolina_svg.svg",
                   "rank": null,
                   "qualified": false,
                   "qualification": "Segunda fase",
@@ -8986,7 +8950,7 @@
                   "logoUrl": "https://s.sde.globo.com/media/organizations/2019/01/03/santa_cruz.svg",
                   "rank": null,
                   "qualified": false,
-                  "qualification": "",
+                  "qualification": "Segunda fase",
                   "points": 0,
                   "played": 0,
                   "wins": 0,
@@ -9004,7 +8968,7 @@
                   "logoUrl": "https://s.sde.globo.com/media/organizations/2018/03/11/sport.svg",
                   "rank": null,
                   "qualified": false,
-                  "qualification": "",
+                  "qualification": "Segunda fase",
                   "points": 0,
                   "played": 0,
                   "wins": 0,
@@ -9022,7 +8986,7 @@
                   "logoUrl": "https://s.sde.globo.com/media/organizations/2019/01/03/Vit%C3%B3ria-PE-01.svg",
                   "rank": null,
                   "qualified": false,
-                  "qualification": "1º turno do Pernambucano 2028",
+                  "qualification": "",
                   "points": 0,
                   "played": 0,
                   "wins": 0,
@@ -9040,7 +9004,43 @@
                   "logoUrl": "https://s.sde.globo.com/media/organizations/2026/10/07/Ibis_Sport_Club_SVG.svg",
                   "rank": null,
                   "qualified": false,
-                  "qualification": "1º turno do Pernambucano 2028",
+                  "qualification": "",
+                  "points": 0,
+                  "played": 0,
+                  "wins": 0,
+                  "draws": 0,
+                  "losses": 0,
+                  "goalsFor": 0,
+                  "goalsAgainst": 0,
+                  "goalDifference": 0
+                },
+                {
+                  "teamId": "345",
+                  "teamProvider": "ge",
+                  "teamName": "Central",
+                  "uf": "PE",
+                  "logoUrl": "https://s.sde.globo.com/media/organizations/2023/08/28/central-sc.svg",
+                  "rank": null,
+                  "qualified": false,
+                  "qualification": "Turno Forró 2027/28",
+                  "points": 0,
+                  "played": 0,
+                  "wins": 0,
+                  "draws": 0,
+                  "losses": 0,
+                  "goalsFor": 0,
+                  "goalsAgainst": 0,
+                  "goalDifference": 0
+                },
+                {
+                  "teamId": "2890",
+                  "teamProvider": "ge",
+                  "teamName": "Petrolina",
+                  "uf": "PE",
+                  "logoUrl": "https://s.sde.globo.com/media/organizations/2019/01/29/escudo_petrolina_svg.svg",
+                  "rank": null,
+                  "qualified": false,
+                  "qualification": "Turno Forró 2027/28",
                   "points": 0,
                   "played": 0,
                   "wins": 0,
@@ -9560,7 +9560,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/pi/futebol/campeonato-piauiense/",
-      "fetchedAt": "2026-12-15T04:37:45.202Z",
+      "fetchedAt": "2026-12-15T07:03:32.902Z",
       "phases": [
         {
           "id": "22231",
@@ -9814,7 +9814,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/rn/futebol/campeonato-potiguar/",
-      "fetchedAt": "2026-12-15T04:37:45.266Z",
+      "fetchedAt": "2026-12-15T07:03:32.769Z",
       "phases": [
         {
           "id": "primeira-fase-potiguar-2026",
@@ -10166,7 +10166,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/ro/futebol/campeonato-rondoniense/",
-      "fetchedAt": "2026-12-15T04:37:45.208Z",
+      "fetchedAt": "2026-12-15T07:03:33.435Z",
       "phases": [
         {
           "id": "primeira-fase-rondoniense-2026",
@@ -10689,7 +10689,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/se/futebol/campeonato-sergipano/",
-      "fetchedAt": "2026-12-15T04:37:46.691Z",
+      "fetchedAt": "2026-12-15T07:03:34.039Z",
       "phases": [
         {
           "id": "primeira-fase-sergipano-2026",
@@ -11085,7 +11085,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/ms/futebol/campeonato-sul-mato-grossense/",
-      "fetchedAt": "2026-12-15T04:37:46.725Z",
+      "fetchedAt": "2026-12-15T07:03:34.118Z",
       "phases": [
         {
           "id": "primeira-fase-sul-mato-grossense-2026",
@@ -11473,7 +11473,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/to/futebol/campeonato-tocantinense/",
-      "fetchedAt": "2026-12-15T04:37:46.761Z",
+      "fetchedAt": "2026-12-15T07:03:34.066Z",
       "phases": [
         {
           "id": "primeira-fase-tocantinense-2026",
@@ -11757,7 +11757,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/sp/futebol/paulista-serie-a2/",
-      "fetchedAt": "2026-12-15T04:37:46.543Z",
+      "fetchedAt": "2026-12-15T07:03:34.016Z",
       "phases": [
         {
           "id": "primeira-fase-paulista-a2-2026",
@@ -12350,7 +12350,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/sp/futebol/paulista-serie-a3/",
-      "fetchedAt": "2026-12-15T04:37:46.816Z",
+      "fetchedAt": "2026-12-15T07:03:33.897Z",
       "phases": [
         {
           "id": "primeira-fase-campeonato-paulista-a3-2026",
@@ -12906,7 +12906,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/sp/futebol/paulista-serie-a4/",
-      "fetchedAt": "2026-12-15T04:37:47.173Z",
+      "fetchedAt": "2026-12-15T07:03:34.256Z",
       "phases": [
         {
           "id": "primeira-fase-paulista-serie-a4-2026",
@@ -13462,7 +13462,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/sp/futebol/paulista-segunda-divisao/",
-      "fetchedAt": "2026-12-15T04:37:50.027Z",
+      "fetchedAt": "2026-12-15T07:03:36.012Z",
       "phases": [
         {
           "id": "primeira-fase-paulista-segunda-divisao-2026",
@@ -14428,7 +14428,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/rj/futebol/carioca-serie-a2/",
-      "fetchedAt": "2026-12-15T04:37:50.142Z",
+      "fetchedAt": "2026-12-15T07:03:36.105Z",
       "phases": [
         {
           "id": "taca-santos-dumont-campeonato-carioca-serie-a2-2026",
@@ -14784,7 +14784,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/sc/futebol/catarinense-segunda-divisao/",
-      "fetchedAt": "2026-12-15T04:37:50.065Z",
+      "fetchedAt": "2026-12-15T07:03:36.130Z",
       "phases": [
         {
           "id": "fase-unica-campeonato-catarinense-serie-b-2026",
@@ -14997,7 +14997,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/go/futebol/goiano-segunda-divisao/",
-      "fetchedAt": "2026-12-15T04:37:50.076Z",
+      "fetchedAt": "2026-12-15T07:03:36.016Z",
       "phases": [
         {
           "id": "22017",
@@ -15286,7 +15286,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/mg/futebol/mineiro-modulo-2/",
-      "fetchedAt": "2026-12-15T04:37:50.060Z",
+      "fetchedAt": "2026-12-15T07:03:36.055Z",
       "phases": [
         {
           "id": "primeira-fase-mineiro-modulo2-2026",
@@ -15776,7 +15776,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/mg/futebol/mineiro-segunda-divisao/",
-      "fetchedAt": "2026-12-15T04:37:50.082Z",
+      "fetchedAt": "2026-12-15T07:03:36.114Z",
       "phases": [
         {
           "id": "primeira-fase-campeonato-mineiro-segunda-divisao-2026",
@@ -16154,7 +16154,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/pr/futebol/paranaense-serie-b/",
-      "fetchedAt": "2026-12-15T04:37:50.733Z",
+      "fetchedAt": "2026-12-15T07:03:36.620Z",
       "phases": [
         {
           "id": "primeira-fase-paranaense-segunda-divisao-2026",
@@ -16602,7 +16602,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/sp/futebol/campeonato-paulista/",
-      "fetchedAt": "2026-12-15T04:37:45.131Z",
+      "fetchedAt": "2026-12-15T07:03:32.994Z",
       "phases": [
         {
           "id": "22251",
@@ -17068,7 +17068,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/am/futebol/campeonato-amazonense/",
-      "fetchedAt": "2026-12-15T04:37:41.394Z",
+      "fetchedAt": "2026-12-15T07:03:28.011Z",
       "phases": [
         {
           "id": "22261",
@@ -17330,7 +17330,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/rj/futebol/campeonato-carioca/",
-      "fetchedAt": "2026-12-15T04:37:42.596Z",
+      "fetchedAt": "2026-12-15T07:03:30.041Z",
       "phases": [
         {
           "id": "22244",
@@ -17724,7 +17724,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/mg/futebol/campeonato-mineiro/",
-      "fetchedAt": "2026-12-15T04:37:42.830Z",
+      "fetchedAt": "2026-12-15T07:03:30.672Z",
       "phases": [
         {
           "id": "22272",
@@ -18110,7 +18110,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/pr/futebol/campeonato-paranaense/",
-      "fetchedAt": "2026-12-15T04:37:42.852Z",
+      "fetchedAt": "2026-12-15T07:03:30.640Z",
       "phases": [
         {
           "id": "22267",
@@ -18488,7 +18488,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/go/futebol/campeonato-goiano/",
-      "fetchedAt": "2026-12-15T04:37:42.632Z",
+      "fetchedAt": "2026-12-15T07:03:30.099Z",
       "phases": [
         {
           "id": "22281",
@@ -18876,7 +18876,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/sc/futebol/campeonato-catarinense/",
-      "fetchedAt": "2026-12-15T04:37:42.647Z",
+      "fetchedAt": "2026-12-15T07:03:30.036Z",
       "phases": [
         {
           "id": "22255",
@@ -19189,7 +19189,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/al/futebol/campeonato-alagoano/",
-      "fetchedAt": "2026-12-15T04:37:41.334Z",
+      "fetchedAt": "2026-12-15T07:03:28.361Z",
       "phases": [
         {
           "id": "22300",
@@ -19443,7 +19443,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/es/futebol/campeonato-capixaba/",
-      "fetchedAt": "2026-12-15T04:37:42.556Z",
+      "fetchedAt": "2026-12-15T07:03:30.051Z",
       "phases": [
         {
           "id": "22312",
@@ -19756,7 +19756,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/rs/futebol/campeonato-gaucho/",
-      "fetchedAt": "2026-12-15T04:37:42.608Z",
+      "fetchedAt": "2026-12-15T07:03:30.069Z",
       "phases": [
         {
           "id": "22331",
@@ -20150,7 +20150,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/ma/futebol/campeonato-maranhense/",
-      "fetchedAt": "2026-12-15T04:37:43.344Z",
+      "fetchedAt": "2026-12-15T07:03:30.711Z",
       "phases": [
         {
           "id": "22340",
@@ -20388,6 +20388,242 @@
           "state": "FUTURE",
           "phase": "Primeira fase",
           "venue": "Nhozinho Santos"
+        }
+      ]
+    },
+    {
+      "competition": "roraimense",
+      "uf": "RR",
+      "label": "Campeonato Roraimense",
+      "stateDivision": "Principal",
+      "season": "2027",
+      "seasonLabel": "2027",
+      "editionName": "Campeonato Roraimense 2027",
+      "editionId": "7353",
+      "editionSlug": "campeonato-roraimense-2027",
+      "provider": "ge",
+      "sourceName": "ge",
+      "sourceUrl": "https://ge.globo.com/rr/futebol/campeonato-roraimense/",
+      "fetchedAt": "2026-12-15T07:03:32.777Z",
+      "phases": [
+        {
+          "id": "22356",
+          "name": "Primeira fase",
+          "kind": "tables",
+          "current": true,
+          "sourceUrl": "https://ge.globo.com/rr/futebol/campeonato-roraimense/",
+          "tables": [
+            {
+              "name": "Primeira fase",
+              "sourceUrl": "https://ge.globo.com/rr/futebol/campeonato-roraimense/",
+              "rows": [
+                {
+                  "teamId": "1303",
+                  "teamProvider": "ge",
+                  "teamName": "Atlético Roraima",
+                  "uf": "RR",
+                  "logoUrl": "https://s.sde.globo.com/media/organizations/2023/05/05/ATLETICO_RORAIMA.svg",
+                  "rank": null,
+                  "qualified": false,
+                  "qualification": "Classificados",
+                  "points": 0,
+                  "played": 0,
+                  "wins": 0,
+                  "draws": 0,
+                  "losses": 0,
+                  "goalsFor": 0,
+                  "goalsAgainst": 0,
+                  "goalDifference": 0
+                },
+                {
+                  "teamId": "1324",
+                  "teamProvider": "ge",
+                  "teamName": "Baré",
+                  "uf": "RR",
+                  "logoUrl": "https://s.sde.globo.com/media/organizations/2023/05/05/Bar%C3%A9.svg",
+                  "rank": null,
+                  "qualified": false,
+                  "qualification": "Classificados",
+                  "points": 0,
+                  "played": 0,
+                  "wins": 0,
+                  "draws": 0,
+                  "losses": 0,
+                  "goalsFor": 0,
+                  "goalsAgainst": 0,
+                  "goalDifference": 0
+                },
+                {
+                  "teamId": "2981",
+                  "teamProvider": "ge",
+                  "teamName": "GAS",
+                  "uf": "RR",
+                  "logoUrl": "https://s.sde.globo.com/media/organizations/2023/05/05/GAS.svg",
+                  "rank": null,
+                  "qualified": false,
+                  "qualification": "Classificados",
+                  "points": 0,
+                  "played": 0,
+                  "wins": 0,
+                  "draws": 0,
+                  "losses": 0,
+                  "goalsFor": 0,
+                  "goalsAgainst": 0,
+                  "goalDifference": 0
+                },
+                {
+                  "teamId": "6902",
+                  "teamProvider": "ge",
+                  "teamName": "Monte Roraima",
+                  "uf": "RR",
+                  "logoUrl": "https://s.sde.globo.com/media/organizations/2025/02/21/Monte_Roraima.svg",
+                  "rank": null,
+                  "qualified": false,
+                  "qualification": "Classificados",
+                  "points": 0,
+                  "played": 0,
+                  "wins": 0,
+                  "draws": 0,
+                  "losses": 0,
+                  "goalsFor": 0,
+                  "goalsAgainst": 0,
+                  "goalDifference": 0
+                },
+                {
+                  "teamId": "3020",
+                  "teamProvider": "ge",
+                  "teamName": "Náutico-RR",
+                  "uf": "RR",
+                  "logoUrl": "https://s.sde.globo.com/media/organizations/2023/05/05/NAUTICO-RR.svg",
+                  "rank": null,
+                  "qualified": false,
+                  "qualification": "",
+                  "points": 0,
+                  "played": 0,
+                  "wins": 0,
+                  "draws": 0,
+                  "losses": 0,
+                  "goalsFor": 0,
+                  "goalsAgainst": 0,
+                  "goalDifference": 0
+                },
+                {
+                  "teamId": "3021",
+                  "teamProvider": "ge",
+                  "teamName": "Real-RR",
+                  "uf": "RR",
+                  "logoUrl": "https://s.sde.globo.com/media/organizations/2023/05/05/REAL-RR.svg",
+                  "rank": null,
+                  "qualified": false,
+                  "qualification": "",
+                  "points": 0,
+                  "played": 0,
+                  "wins": 0,
+                  "draws": 0,
+                  "losses": 0,
+                  "goalsFor": 0,
+                  "goalsAgainst": 0,
+                  "goalDifference": 0
+                },
+                {
+                  "teamId": "1389",
+                  "teamProvider": "ge",
+                  "teamName": "São Raimundo-RR",
+                  "uf": "RR",
+                  "logoUrl": "https://s.sde.globo.com/media/organizations/2023/05/01/S%C3%A3o_Raimundo_Esporte_Clube_RR.svg",
+                  "rank": null,
+                  "qualified": false,
+                  "qualification": "",
+                  "points": 0,
+                  "played": 0,
+                  "wins": 0,
+                  "draws": 0,
+                  "losses": 0,
+                  "goalsFor": 0,
+                  "goalsAgainst": 0,
+                  "goalDifference": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "22357",
+          "name": "Semifinal",
+          "kind": "knockout",
+          "current": false,
+          "sourceUrl": "https://ge.globo.com/rr/futebol/campeonato-roraimense/",
+          "tables": []
+        },
+        {
+          "id": "22358",
+          "name": "Final",
+          "kind": "knockout",
+          "current": false,
+          "sourceUrl": "https://ge.globo.com/rr/futebol/campeonato-roraimense/",
+          "tables": []
+        }
+      ],
+      "matches": [
+        {
+          "id": "359945",
+          "provider": "ge",
+          "date": "2027-01-16",
+          "time": "17:00:00",
+          "homeId": "1324",
+          "home": "Baré",
+          "awayId": "1389",
+          "away": "São Raimundo-RR",
+          "homeScore": null,
+          "awayScore": null,
+          "state": "FUTURE",
+          "phase": "Primeira fase",
+          "venue": "Canarinho"
+        },
+        {
+          "id": "359946",
+          "provider": "ge",
+          "date": "2027-01-16",
+          "time": "19:00:00",
+          "homeId": "2981",
+          "home": "GAS",
+          "awayId": "3020",
+          "away": "Náutico-RR",
+          "homeScore": null,
+          "awayScore": null,
+          "state": "FUTURE",
+          "phase": "Primeira fase",
+          "venue": "Canarinho"
+        },
+        {
+          "id": "359947",
+          "provider": "ge",
+          "date": "2027-01-19",
+          "time": "19:00:00",
+          "homeId": "3021",
+          "home": "Real-RR",
+          "awayId": "6902",
+          "away": "Monte Roraima",
+          "homeScore": null,
+          "awayScore": null,
+          "state": "FUTURE",
+          "phase": "Primeira fase",
+          "venue": "Canarinho"
+        },
+        {
+          "id": "359948",
+          "provider": "ge",
+          "date": "2027-01-19",
+          "time": "21:00:00",
+          "homeId": "1389",
+          "home": "São Raimundo-RR",
+          "awayId": "1303",
+          "away": "Atlético Roraima",
+          "homeScore": null,
+          "awayScore": null,
+          "state": "FUTURE",
+          "phase": "Primeira fase",
+          "venue": "Canarinho"
         }
       ]
     }
