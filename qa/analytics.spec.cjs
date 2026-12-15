@@ -76,8 +76,12 @@ test('@medição consentimento controla carregamento, URLs limpas e páginas vir
 
 test('@medição leitor antigo não substitui a rota de uma notícia indisponível', async ({context,page})=>{
   const fixture=await install(context,{accepted:true});
-  await page.goto(APEX);
+  // The regional fixture is intentionally opened in its club coverage, where it
+  // remains eligible even when the general homepage prioritizes other clubs.
+  expect(fixture.item.clubIds?.[0]).toBeTruthy();
+  await page.goto(APEX+'?clube='+encodeURIComponent(fixture.item.clubIds[0]));
   await expect(page.locator('.news-room .news-headline').first()).toBeVisible();
+  await expect(page.locator('.news-room .news-headline').first()).toHaveText(fixture.item.title);
   await expect.poll(()=>eventCount(page,'page_view')).toBe(1);
   await routeTo(page,{section:'news',article:fixture.item.url});
   await expect(page.locator('.news-reader--page')).toBeVisible();
@@ -111,12 +115,31 @@ test('@medição artigo direto recebe leitura ativa; crônica em construção n�
   expect(JSON.stringify(clicks)).not.toContain('youtube.com');
 });
 
+for (const [pathname, title] of [['noticias/', 'Catimba · Arquivo de resumos'], ['mercado-da-bola.html', 'Catimba · Mercado da Bola']]) {
+  test(`@medição ${pathname} mantém consentimento e identidade própria de página`, async ({ context, page }, info) => {
+    const fixture = await install(context);
+    await page.goto(APEX + pathname + '?utm_source=youtube&utm_medium=social&utm_campaign=resenha-shorts&utm_content=short-x7oOZf-PN-g&busca=' + encodeURIComponent(CANARY));
+    await expect(page.locator('.catimba-measurement-panel')).toBeVisible();
+    expect(fixture.tags).toHaveLength(0);
+    expect(await events(page)).toEqual([]);
+    await page.locator('[data-measurement-accept]').click();
+    await expect.poll(() => eventCount(page, 'page_view')).toBe(1);
+    const row = (await events(page)).find(row => row.name === 'page_view');
+    expect(row.params.page_location).toBe(APEX + pathname);
+    expect(row.params.page_title).toBe(title);
+    expect(await eventCount(page, 'article_view')).toBe(0);
+    expect(JSON.stringify(await events(page))).not.toContain(CANARY);
+    expect(await page.evaluate(() => Array.from(globalThis.dataLayer.find(row => row[0] === 'config'))[2].campaign_content)).toBe('short-x7oOZf-PN-g');
+    await screenshot(page, info, pathname.startsWith('noticias') ? 'archive' : 'market');
+  });
+}
+
 for (const query of ['medicao=equipe', 'producao=1', 'transmissao=1', 'cena=noticias', 'preview=1']) {
   test(`@medição exclusão ${query} não carrega GA mesmo com consentimento`, async ({ context, page }) => {
     const fixture = await install(context, { accepted: true });
     await page.goto(APEX + '?' + query);
     // Import resolves only after the actual optional bootstrap has executed.
-    await page.evaluate(() => import(new URL('analytics.js?v=20261203-medicao-2', document.baseURI).href));
+    await page.evaluate(() => import(new URL('analytics.js?v=s1512', document.baseURI).href));
     expect(fixture.tags).toHaveLength(0);
     expect(await events(page)).toEqual([]);
   });

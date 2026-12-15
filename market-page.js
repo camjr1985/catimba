@@ -1,6 +1,6 @@
 import {normalizeNews,chooseNewsSnapshot} from './news.js?v=d1207c';
 import {getNewsClub} from './news-clubs.js?v=20261201-dominio-1';
-import {getNewsEditorial,loadNewsEditorial,subscribeNewsEditorial} from './news-reader.js?v=20261203-medicao-1';
+import {getNewsEditorial,loadNewsEditorial,subscribeNewsEditorial} from './news-reader.js?v=s1512';
 import {newsHref} from './news-routing.js?v=20261201-navegacao-1';
 import {requestJSON} from './news-platform.js?v=20261130-cux';
 import {formatNewsPublication} from './news-time.js?v=20261202-contexto-noticias-1';

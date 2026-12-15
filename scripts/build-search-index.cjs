@@ -78,6 +78,8 @@ function archiveHTML(snapshot){
   <title>Arquivo de resumos de futebol | Catimba</title>
   <meta name="description" content="Consulte os resumos de futebol publicados no Catimba, com fontes identificadas e links para cada publicação.">
   <link rel="canonical" href="${canonical}">
+  <link rel="stylesheet" href="../analytics.css?v=20261203-medicao-1">
+  <script type="module" src="../analytics.js?v=s1512"></script>
   <link rel="stylesheet" href="../news-article.css?v=20261201-dominio-1">
   <link rel="stylesheet" href="../site-credit.css?v=20261202-jogos-hoje-1">
   <link rel="stylesheet" href="../site-theme.css?v=20261202-palpites-1">

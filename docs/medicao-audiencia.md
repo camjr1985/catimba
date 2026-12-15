@@ -43,6 +43,10 @@ Usar campanhas sem nomes, telefones, emails ou outros identificadores pessoais. 
 
 UTMs identificam o link divulgado, não garantem a identidade do aplicativo pelo qual ele foi aberto. Acesso direto ou desconhecido não prova que a pessoa digitou o endereço.
 
+Para distinguir os próximos vídeos dentro de uma campanha permitida, usar `utm_content` com o formato e o ID público do YouTube: `short-ID_DO_VIDEO`, `live-ID_DO_VIDEO` ou `jornal-ID_DO_VIDEO`, substituindo `ID_DO_VIDEO` pelos 11 caracteres reais. Exemplo de formato válido: `utm_source=youtube&utm_medium=social&utm_campaign=resenha-shorts&utm_content=short-x7oOZf-PN-g`. Direcionar à matéria correspondente, quando houver uma relação confirmada. O código aceita somente esses formatos de identificador e uma campanha permitida; nomes, emails e conteúdo livre não são enviados como identificação de campanha.
+
+O arquivo `/noticias/` e o Mercado da Bola têm medição consentida com caminho e título próprios, sem serem agrupados na home. Não são contados como artigos lidos. Cliques no canal oficial e em suas abas de lives/Shorts são reconhecidos pelo evento `resenha_click`; links arbitrários de vídeos não são atribuídos ao canal automaticamente. Os resumos oferecem um convite para acompanhar o canal após a leitura; o convite não afirma que o canal cobriu aquela reportagem.
+
 ## Verificação e limites
 
 Executar `node analytics-qa.cjs`, `node scripts/build-news-pages.cjs --check`, `node scripts/check-quality.cjs` e `node scripts/run-regressions.cjs`. A suíte de navegador permanece exclusiva do runner isolado, conforme `qa/remote-only.cjs`.
