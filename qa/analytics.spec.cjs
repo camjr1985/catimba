@@ -76,8 +76,12 @@ test('@medição consentimento controla carregamento, URLs limpas e páginas vir
 
 test('@medição leitor antigo não substitui a rota de uma notícia indisponível', async ({context,page})=>{
   const fixture=await install(context,{accepted:true});
-  await page.goto(APEX);
+  // The regional fixture is intentionally opened in its club coverage, where it
+  // remains eligible even when the general homepage prioritizes other clubs.
+  expect(fixture.item.clubIds?.[0]).toBeTruthy();
+  await page.goto(APEX+'?clube='+encodeURIComponent(fixture.item.clubIds[0]));
   await expect(page.locator('.news-room .news-headline').first()).toBeVisible();
+  await expect(page.locator('.news-room .news-headline').first()).toHaveText(fixture.item.title);
   await expect.poll(()=>eventCount(page,'page_view')).toBe(1);
   await routeTo(page,{section:'news',article:fixture.item.url});
   await expect(page.locator('.news-reader--page')).toBeVisible();
