@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-15T12:59:53Z",
+  "updatedAt": "2026-12-15T13:23:05Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-15T12:59:53Z",
+      "lastSuccessAt": "2026-12-15T13:23:05Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-15T12:59:53Z",
+      "lastSuccessAt": "2026-12-15T13:23:05Z",
       "error": null
     }
   ],
@@ -1768,6 +1768,61 @@
   ],
   "items": [
     {
+      "id": "fa141d1b96713ad726db",
+      "title": "Flamengo, Palmeiras, Grêmio... Veja quem lidera o ranking de clubes em todos os estados",
+      "url": "https://ge.globo.com/pb/futebol/noticia/2026/12/15/flamengo-palmeiras-gremio-veja-quem-lidera-o-ranking-de-clubes-em-todos-os-estados.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-15T13:00:36Z",
+      "topic": "palmeiras",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/ET6rDdH6wZR99dczL8gu3EkjpeY=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/R/Z/2qpMYMRMaEBooWKFcNCg/52.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Ranking nacional de clubes da CBF | Entenda os critérios da eleição A atualização do Ranking Nacional de Clubes, a cada final de ano, é",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "af7c96f290cd8da515f2",
+      "title": "Quanto o Botafogo precisa vender? Entenda o peso das transferências no orçamento de 2027",
+      "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/15/quanto-o-botafogo-precisa-vender-entenda-o-peso-das-transferencias-no-orcamento-de-2027.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-15T13:00:00Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/8ec6NJV4XZ7K5ek9DFQXyhdspuo=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/t/j/7Lo4fBQpy1K1npSMK0Kg/agif2611232124041.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "botafogo"
+      ],
+      "sourceBrief": "Dep desabafa sobre o Botafogo: \"Entrevista do JP foi constrangedora\" Quanto o Botafogo precisa vender nesta janela de transferências para operar em 2027? De acordo",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "5525514f101b69f08682",
+      "title": "Entenda como renovação de gerente da base se encaixa no projeto de nova SAF do Vasco para 2027",
+      "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/15/entenda-como-renovacao-de-gerente-da-base-se-encaixa-no-projeto-de-nova-saf-do-vasco-para-2027.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-15T13:00:00Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/iGb2WRHHMSn8Oev49fyUB6r4duQ=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/n/g/QIkmRoSzAuPCcXFlRAbg/rodrigo-jpg-9f58ff85e9.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "vasco"
+      ],
+      "sourceBrief": "É campeão! Vasco levanta a taça da Supercopa Sub-20; veja o momento A nova SAF do Vasco terá um olhar atento voltado às categorias de",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
       "id": "9b05e4913fbd97fb1f87",
       "title": "Novo meia do MAC, Gutierres destaca ascensão do clube no cenário nacional e projeta calendário de 2027",
       "url": "https://ge.globo.com/ma/futebol/times/sampaio-correa/noticia/2026/12/15/novo-meia-do-mac-gutierres-destaca-ascensao-do-clube-no-cenario-nacional-e-projeta-calendario-de-2027.ghtml",
@@ -1797,7 +1852,9 @@
       "region": "brasil",
       "imageUrl": "https://s2-ge.glbimg.com/q6jAkbRQi0co8-a2vS9j-5-WpF8=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/p/u/oKtaaLSmuSqgA1Lsrx2Q/55705121804-de2bbf09ed-k.jpg",
       "imageCredit": null,
-      "clubIds": [],
+      "clubIds": [
+        "cbf-20038"
+      ],
       "sourceBrief": "Ferroviária 2 x 0 Bragantino | Melhores momentos | Volta da Semifinal | Paulistão Feminino A O técnico Léo Mendes avaliou que o direito de",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
@@ -7306,25 +7363,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "4b9bf46e2b709a6f1c4a",
-      "title": "Montoro e Gabriel Batista são eleitos os melhores jogadores do Botafogo na temporada",
-      "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/12/montoro-e-gabriel-batista-sao-eleitos-os-melhores-jogadores-do-botafogo-na-temporada.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-12T21:54:13Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/UCsAtD1Sr3uofl7FIyvq_CZToZQ=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/g/l/Kxi4yvTGKFrdXdFBYTUQ/55414608014-78d4bb6936-o.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "botafogo"
-      ],
-      "sourceBrief": "Jefferson pede permanência de atletas e união de ídolos do Botafogo O meia Montoro e o goleiro Gabriel Batista foram eleitos os melhores jogadores do",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "fdf117e805d196789f05",
       "title": "Técnico mais velho do Brasil volta e revela objetivo: \"Encerrar minha carreira com mais um título\"",
       "url": "https://ge.globo.com/am/futebol/times/amazonas-fc/noticia/2026/12/12/tecnico-mais-velho-do-brasil-volta-e-revela-objetivo-encerrar-minha-carreira-com-mais-um-titulo.ghtml",
@@ -7470,25 +7508,6 @@
         "cbf-20017"
       ],
       "sourceBrief": "Meio-campista Marcinho vai pra mais uma temporada no Paysandu O volante Caio Mello renovou o contrato com o Paysandu. A informação foi adiantada pelo jornalista",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "b267c46c7d916b5c448f",
-      "title": "Com título da Supercopa, Vasco garante vaga na Libertadores Sub-20 pela primeira vez",
-      "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/12/com-titulo-da-supercopa-vasco-garante-vaga-na-libertadores-sub-20-pela-primeira-vez.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-12T19:53:31Z",
-      "topic": "futebol",
-      "region": "america-do-sul",
-      "imageUrl": "https://s2-ge.glbimg.com/rfwcBrZAfrYn5iUdxShuo2JgDSE=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/E/g/Ag61QET9iJBT544MWmlQ/hztfnwxwwaantid.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "vasco"
-      ],
-      "sourceBrief": "É campeão! Vasco levanta a taça da Supercopa Sub-20; veja o momento O título da Supercopa do Brasil deu ao Vasco a cereja do bolo",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -12753,25 +12772,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "11f12f04a50cdfbc9f1c",
-      "title": "Copinha Feminina: Ferroviária é o primeiro time paulista a ir à final na história",
-      "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/futebol/futebol-feminino/noticia/2026/12/09/copinha-feminina-ferroviaria-e-o-primeiro-time-paulista-a-ir-a-final-na-historia.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-09T14:01:16Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/sC_g-6gdXg-uUu-UVVFfS99YO3Y=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/F/I/4EpbtAQMCM0P7HXfAz4g/img-3916.jpg.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20038"
-      ],
-      "sourceBrief": "Flamengo é campeão da Copinha Feminina de 2025 A Ferroviária é o primeiro time paulista da história a ir à final da Copinha Feminina, competição",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "2d931cac2a04520c8f0f",
       "title": "Cuiabá contrata auxiliar técnico e treinador do sub-20 do Ceará",
       "url": "https://ge.globo.com/mt/futebol/times/cuiaba/noticia/2026/12/09/cuiaba-contrata-auxiliar-tecnico-e-treinador-do-sub-20-do-ceara.ghtml",
@@ -13779,25 +13779,6 @@
         "ge-3437"
       ],
       "sourceBrief": "O Votuporanguense anunciou mais dois reforços para a Série A2 do Campeonato Paulista de 2027: o atacante Zé Eduardo e o meia Léo Melo. Zé",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "6fee9bbc40830ab9aeb2",
-      "title": "Revelação da Série C, Adrianinho segue no Brusque para 2027",
-      "url": "https://ge.globo.com/sc/futebol/times/brusque/noticia/2026/12/08/revelacao-da-serie-c-adrianinho-segue-no-brusque-para-2027.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-08T13:10:16Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/pwdtVDR-aD7HMLFSPGdHzG55ARI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/H/V/Yln6HlQceWuEJxQd6LnA/adrianinhobrusque.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-63843"
-      ],
-      "sourceBrief": "Adrianinho comemora a boa fase no Brusque, líder da Série C O atacante Adrianinho é mais um dos nomes confirmados pelo Brusque para a disputa",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
