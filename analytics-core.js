@@ -16,6 +16,9 @@ export function campaignParameters(value){
  for(const [query,key,allowed] of [['utm_source','campaign_source',SOURCES],['utm_medium','campaign_medium',MEDIUMS],['utm_campaign','campaign_name',CAMPAIGNS]]){
   const candidate=(url.searchParams.get(query)||'').toLowerCase();if(allowed.has(candidate))result[key]=candidate;
  }
+ const content=url.searchParams.get('utm_content')||'';
+ // Only a public video ID, prefixed with its format, may distinguish a campaign link.
+ if(result.campaign_name&&/^(?:short|live|jornal)-[A-Za-z0-9_-]{11}$/.test(content))result.campaign_content=content;
  return result;
 }
 export function isProductionLocation(value,route={}){
@@ -35,12 +38,13 @@ export function pageContext(location,route={},detail={}){
  const url=parse(location),section=SECTIONS.includes(route.section)?route.section:'news';
  const identity=articleIdentity(route.article||detail.sourceURL,detail.pagePath||url?.pathname||'');
  const chronic=url?.pathname.match(/\/(cronica-(?:carlinhos|tiba)\.html)$/)?.[1];
- const pagePath=identity.pagePath||(chronic?'/'+chronic:section==='news'?'/':`/?secao=${section}`);
- const title=identity.articleId?publicText(detail.articleTitle,250)||'Notícia do Catimba':chronic?(chronic.includes('carlinhos')?'Crônica do Carlinhos':'Crônica do Tiba'):`Catimba · ${{news:'Notícias',tables:'Tabelas',picks:'Palpites',tv:'Jogos',players:'Jogadores',pitches:'Campinhos'}[section]}`;
+ const pathname=url?.pathname.replace(/^\/catimba(?=\/)/,'')||'/',collection=/^\/noticias\/(?:index\.html)?$/.test(pathname)?{path:'/noticias/',title:'Catimba · Arquivo de resumos'}:pathname==='/mercado-da-bola.html'?{path:'/mercado-da-bola.html',title:'Catimba · Mercado da Bola'}:null;
+ const pagePath=identity.pagePath||(chronic?'/'+chronic:collection?.path||(section==='news'?'/':`/?secao=${section}`));
+ const title=identity.articleId?publicText(detail.articleTitle,250)||'Notícia do Catimba':chronic?(chronic.includes('carlinhos')?'Crônica do Carlinhos':'Crônica do Tiba'):collection?.title||`Catimba · ${{news:'Notícias',tables:'Tabelas',picks:'Palpites',tv:'Jogos',players:'Jogadores',pitches:'Campinhos'}[section]}`;
  return {key:pagePath,page_location:'https://catimbafutebol.com.br'+pagePath,page_title:title,page_type:identity.articleId?'article':chronic?'chronicle':'section',site_section:section,...(identity.articleId?{article_id:identity.articleId}:{})};
 }
 export function resenhaDestination(value,base='https://catimbafutebol.com.br/'){
- try{const url=new URL(value,base);return url.protocol==='https:'&&!url.username&&!url.password&&!url.port&&['www.youtube.com','youtube.com','m.youtube.com'].includes(url.hostname)&&(/^\/@resenhaesportesmais\/?$/i.test(url.pathname)||/^\/channel\/UC1PWCYHFa-T7z7SuWGU8ENw\/?$/.test(url.pathname));}catch{return false;}
+ try{const url=new URL(value,base);return url.protocol==='https:'&&!url.username&&!url.password&&!url.port&&['www.youtube.com','youtube.com','m.youtube.com'].includes(url.hostname)&&(/^\/@resenhaesportesmais(?:\/(?:live|videos|shorts|streams|playlists))?\/?$/i.test(url.pathname)||/^\/channel\/UC1PWCYHFa-T7z7SuWGU8ENw(?:\/(?:live|videos|shorts|streams|playlists))?\/?$/.test(url.pathname));}catch{return false;}
 }
 function articleFields(detail={}){
  const articleId=String(detail.articleId||'');if(!/^(?:[a-f0-9]{16}|source-[a-f0-9]{16})$/.test(articleId))return null;

@@ -105,7 +105,7 @@ ${HTML_MARKER}
   <meta name="robots" content="index,follow,max-image-preview:large">
   <title>${e(item.title)} | Resumo do Catimba</title>
   <link rel="stylesheet" href="../../analytics.css?v=20261203-medicao-1">
-  <script type="module" src="../../analytics.js?v=20261203-medicao-2"></script>
+  <script type="module" src="../../analytics.js?v=s1512"></script>
   <meta name="description" content="${e(description)}">
   <meta name="author" content="Catimba">
   <link rel="canonical" href="${e(canonical)}">
@@ -157,6 +157,11 @@ ${!item.imageUrl ? '      <p class="image-note">Imagem da fonte não reproduzida
         <ul>
 ${related.map(other => `          <li><a href="../${other.key}/">${e(other.title)}<small>Resumo do Catimba · ${e(other.sourceName)}</small></a></li>`).join('\n')}
         </ul>
+      </nav>
+      <nav class="related" aria-labelledby="resenha-channel">
+        <h2 id="resenha-channel">A resenha continua</h2>
+        <p>Conversa sobre futebol com Carlinhos no YouTube.</p>
+        <a class="source-link" href="https://www.youtube.com/@resenhaesportesmais" target="_blank" rel="noopener noreferrer">Acompanhar o Resenha Esporte Mais <span class="sr-only">(abre em nova aba)</span></a>
       </nav>
     </article>
     <footer class="site-footer"><p><strong>CATIMBA</strong> · futebol e resenha de Carlinhos e Tiba.</p><a href="../">Ver todos os resumos</a><a href="../../?secao=news">Voltar às notícias</a><p class="site-credit"><a href="https://digitalagiletechnology.com/" target="_blank" rel="noopener noreferrer">© 2026 Digital Agile Technology · Carlos Alexandre Marques Junior</a></p></footer>

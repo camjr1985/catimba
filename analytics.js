@@ -1,5 +1,5 @@
 import {MEASUREMENT_CONFIG} from './analytics-config.js?v=20261203-medicao-1';
-import {CONSENT_KEY,TEAM_KEY,SECTIONS,createMeasurement,isProductionLocation,pageContext,articleIdentity,campaignParameters,safeReferrer,resenhaDestination} from './analytics-core.js?v=20261203-medicao-1';
+import {CONSENT_KEY,TEAM_KEY,SECTIONS,createMeasurement,isProductionLocation,pageContext,articleIdentity,campaignParameters,safeReferrer,resenhaDestination} from './analytics-core.js?v=s1512';
 
 const mounted=new WeakMap();
 const DENIED=Object.freeze({analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
