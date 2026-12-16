@@ -8,6 +8,8 @@ O texto precisa passar por validação de estrutura, extensão, nomes e números
 
 Um rascunho reprovado recebe até duas tentativas adicionais de reescrita no mesmo modelo local. Cada tentativa recebe o motivo da rejeição, a extensão anterior e até quatro parágrafos inteiros da mesma matéria, limitados a 260 palavras. O resultado precisa passar novamente pelos mesmos critérios. Texto curto é reescrito com fatos da fonte; não é completado com frases genéricas nem cortado para caber. Se ainda reprovar, continua pendente para a próxima atualização.
 
+As matérias de futebol pendentes continuam elegíveis durante os sete dias da janela do feed, incluindo clubes regionais. Os destaques e as faixas regionais entram primeiro; o restante do acervo visível entra depois. O limite de quatro matérias por execução permanece, sem excluir uma pendência só porque passou de 24 horas.
+
 A geração e as correções compartilham um orçamento de catorze minutos por lote. O modelo interrompe a geração ao atingir esse prazo; um rascunho incompleto não é publicado. As sínteses já aprovadas no lote seguem para a publicação normal, e as demais matérias aguardam o próximo ciclo. O limite de quatro matérias por execução e o prazo externo do job permanecem preservados.
 
 Os resumos editoriais e comentários anteriores não são sobrescritos. Uma síntese automática é vinculada ao título, URL e data da matéria. Uma mudança desses fatos invalida o vínculo. A publicação continua usando a transação e o controle de concorrência existentes: somente os dois JSONs de notícias, com a versão-base conferida antes da troca do ref.
