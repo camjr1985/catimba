@@ -35,6 +35,7 @@ jobs:
           PY
       - name: Preparar modelo CPU sem API ou armazenamento pago
         run: |
+          python scripts/test_generate_news_summaries.py
           python -m pip install --no-cache-dir torch==2.9.1 --index-url https://download.pytorch.org/whl/cpu
           python -m pip install --no-cache-dir transformers==4.57.3 sentencepiece==0.2.1
       - name: Ler três matérias e registrar os rascunhos validados

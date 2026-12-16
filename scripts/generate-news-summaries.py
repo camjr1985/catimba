@@ -44,6 +44,10 @@ class ArticleText(HTMLParser):
         self.canonicals, self.paragraphs, self.title, self.subtitle = [], [], '', ''
         self.mode, self.level, self.parts = None, 0, []
 
+    def handle_data(self, value):
+        if self.mode:
+            self.parts.append(value)
+
     def handle_starttag(self, tag, attributes):
         attrs = dict(attributes)
         if tag == 'link' and attrs.get('rel') == 'canonical':
