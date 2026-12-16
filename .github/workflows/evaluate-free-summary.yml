@@ -1,0 +1,40 @@
+name: Avaliar síntese gratuita sem publicação
+on:
+  push:
+    branches: [codex/evaluate-resenha-20261216]
+    paths: ['scripts/evaluate-free-summary.py', '.github/workflows/evaluate-free-summary.yml']
+permissions:
+  contents: read
+concurrency:
+  group: catimba-summary-evaluation-once
+  cancel-in-progress: false
+jobs:
+  evaluate:
+    if: github.repository == 'camjr1985/catimba' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_DISABLE_XET: '1'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Validar limite gratuito e público
+        run: |
+          python - <<'PY'
+          import json, os
+          with open(os.environ['GITHUB_EVENT_PATH']) as f: event = json.load(f)
+          assert event['repository']['private'] is False
+          assert event['repository']['full_name'] == 'camjr1985/catimba'
+          PY
+      - name: Instalar bibliotecas em CPU, sem serviço de inferência
+        run: |
+          python -m pip install --no-cache-dir torch==2.9.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install --no-cache-dir transformers==4.57.3 sentencepiece==0.2.1
+      - name: Gerar somente dois rascunhos nos logs
+        run: python scripts/evaluate-free-summary.py
