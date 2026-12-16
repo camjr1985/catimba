@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-16T22:37:28Z",
+  "updatedAt": "2026-12-16T23:33:49Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-16T22:37:28Z",
+      "lastSuccessAt": "2026-12-16T23:33:49Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-16T22:37:28Z",
+      "lastSuccessAt": "2026-12-16T23:33:49Z",
       "error": null
     }
   ],
@@ -1768,6 +1768,171 @@
   ],
   "items": [
     {
+      "id": "49aff703f286dc699511",
+      "title": "Fisiculturista brasileiro Gorila Albino morre aos 28 anos após sofrer AVC",
+      "url": "https://ge.globo.com/fisiculturismo/noticia/2026/12/16/fisiculturista-brasileiro-gorila-albino-morre-aos-28-anos-apos-sofrer-avc.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-16T23:26:26Z",
+      "topic": "esportes",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/M1RQ0U6LRm4i1rGOqJ4F_kc9neY=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/l/I/xfPCrAT9GJAcJaH6CA8Q/whatsapp-image-2026-04-25-at-20.02.48.jpeg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Atleta da categoria Wheelchair foi terceiro colocado no Mr. Olympia de 2023 e vice-campeão do Arnold Classic Ohio deste ano.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "6428646028a0b0f5833e",
+      "title": "NBA encaminha expansão para Las Vegas e Seattle a partir de 2029",
+      "url": "https://ge.globo.com/basquete/nba/noticia/2026/12/16/nba-encaminha-expansao-para-las-vegas-e-seattle-a-partir-de-2029.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-16T23:15:16Z",
+      "topic": "esportes",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/oNctJWM42qXV63eOXvBp6oKG7zQ=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/j/S/ZqjHGsQMyt0ECAmByNJQ/2026-11-29t203625z-127552062-mt1usatoday30475509-rtrmadp-3-nba-miami-heat-at-cleveland-cavaliers.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Expansão pode marcar o retorno dos SuperSonics após mais de duas décadas e levar a NBA a Las Vegas pela primeira vez.",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
+      "id": "cfb3b4d6b92b8f8ebcf9",
+      "title": "Campinas está eliminado do Mundial de Clubes de Vôlei masculino",
+      "url": "https://ge.globo.com/sp/campinas-e-regiao/volei/noticia/2026/12/16/campinas-esta-eliminado-do-mundial-de-clubes-de-volei-masculino.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-16T23:12:46Z",
+      "topic": "esportes",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/QWkexiDl4jlxYbsg3__5zMqIjGA=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/O/Q/QYlHx5SZiQVbyrw809Rg/whatsapp-image-2026-12-16-at-12.44.30.jpeg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Com duas derrotas em dois jogos, time chega à última rodada sem chances de classificação às semifinais.",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
+      "id": "43ded97d0e978db2567d",
+      "title": "Jorginho vai desfalcar o Flamengo em quantos jogos? Veja calendário",
+      "url": "https://ge.globo.com/futebol/times/flamengo/noticia/2026/12/16/jorginho-vai-desfalcar-o-flamengo-em-quantos-jogos-veja-calendario.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-16T23:12:12Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/W3ZlxNqhbeIR-6Lkgff2Zmuf_KY=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/B/Y/QT2rmpSSWEmA3lU0rQrQ/agif26111821001416.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "flamengo"
+      ],
+      "sourceBrief": "Volante está fora de pelo menos 23 partidas durante suspensão por doping, mas número pode subir.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "e768a53a64ac709b0123",
+      "title": "Flamengo-PI anuncia meia ex-Patrocinense e atacante ex-Planaltina para o Piauiense 2027",
+      "url": "https://ge.globo.com/pi/futebol/noticia/2026/12/16/flamengo-pi-anuncia-meia-ex-patrocinense-e-atacante-ex-planaltina-para-o-piauiense-2027.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-16T23:09:03Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/7j_LZD73GaFU_tdRO-qHkqHe_e8=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/4/P/U96SEsR0a2MYWdk9Ez4w/new-project-5-.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "ge-357"
+      ],
+      "sourceBrief": "Rubro-Negro contrata Guilherme Vieira, de 24 anos, e Wagner Marques, de 22 anos, e amplia elenco para disputa da elite estadual da próxima temporada.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "5257e56de77620854919",
+      "title": "Náutico divulga balanço do Feirão de Sócios com arrecadação recorde; veja números",
+      "url": "https://ge.globo.com/pe/futebol/times/nautico/noticia/2026/12/16/nautico-divulga-balanco-do-feirao-de-socios-com-arrecadacao-recorde-veja-numeros.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-16T23:05:34Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/-RsqoxdRon_N4Z_1DaPMvUvgEUY=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/w/B/SiJFe4R52ix91DX9iLBQ/cnc-2026-12-16t144808.838.png",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20023"
+      ],
+      "sourceBrief": "Clube arrecadou R$ 3,52 milhões e contabilizou quase sete mil vendas durante a campanha.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "821acc1094cb3309d9d4",
+      "title": "Inter sofre o quinto transfer ban da Fifa; saiba detalhes",
+      "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/16/inter-sofre-o-quinto-transfer-ban-da-fifa-saiba-detalhes.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-16T22:46:28Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/FEh_0C6YL5K5WGpey5PYbjyEG5A=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/B/A/UJ3IRbRNaixUnz1n06fg/rfd-1190-df45e95ecd.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "internacional"
+      ],
+      "sourceBrief": "Punição da entidade é por atraso no pagamento de Alan Benítez, que não está mais no clube.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "1f532f6d6f30b0fff0f5",
+      "title": "Edson Leivinha detalha início da pré-temporada do Fluminense-PI e destaca busca por reforços",
+      "url": "https://ge.globo.com/pi/futebol/times/fluminense-pi/noticia/2026/12/16/edson-leivinha-detalha-inicio-da-pre-temporada-do-fluminense-pi-e-destaca-busca-por-reforcos.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-16T22:43:53Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/5__jj0GzsSy8U64Vw_X6k-6onYc=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/K/j/YyAxBOSmSJWIHLArcHnA/saveclip.app-957932193-18427434733156192-238771552798979579-n.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-35775"
+      ],
+      "sourceBrief": "Técnico do Vaqueiro planeja fechar elenco com 30 jogadores e cita amistosos como fator para avaliar estilos de jogo para disputa da temporada de 2027.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "7bb9fa8abccf68531099",
+      "title": "Santa Cruz anuncia a contratação dos laterais Igor Inocêncio e Guilherme Sityá",
+      "url": "https://ge.globo.com/pe/futebol/times/santa-cruz/noticia/2026/12/16/santa-cruz-anuncia-a-contratacao-do-lateral-direito-igor-inocencio-ex-cuiaba.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-16T22:37:07Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/GUVp5xFHRW1tXlVTHI83qtWWGGY=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/8/z/UYv64LSpe8PDwsHovLqw/captura-de-tela-2026-12-16-193602.png",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20039"
+      ],
+      "sourceBrief": "Clube agora soma quatro reforços oficializados para a temporada 2027.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
       "id": "3c7c358e1fa79840aa10",
       "title": "Guarani anuncia ex-Ponte, rescinde com zagueiro e tem retorno de atacante",
       "url": "https://ge.globo.com/sp/campinas-e-regiao/futebol/times/guarani/noticia/2026/12/16/guarani-anuncia-ex-ponte-rescinde-com-zagueiro-e-tem-retorno-de-atacante.ghtml",
@@ -1999,7 +2164,7 @@
       "clubIds": [
         "flamengo"
       ],
-      "sourceBrief": "Volante vira desfalque na Supercopa, Carioca e no início do Brasileiro e da Libertadores; decisão ainda cabe recurso.",
+      "sourceBrief": "Volante vira desfalque na Supercopa, Carioca e no início do Brasileiro, da Libertadores e da Copa do Brasil; decisão ainda cabe recurso.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -2951,23 +3116,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "f1cc023e683db2375dae",
-      "title": "Equipe de Santos fecha temporada com quatro lideranças no ranking brasileiro de paraciclismo",
-      "url": "https://ge.globo.com/ciclismo/noticia/2026/12/16/equipe-de-santos-fecha-temporada-com-quatro-liderancas-no-ranking-brasileiro-de-paraciclismo.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-16T18:19:52Z",
-      "topic": "esportes",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/1vAa7IMODnaAIrR6uWQnh_8J6n0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/Q/3/14B4rfRTOyrPCCGGmA2Q/foto-tradicional-2-.png",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Grupo também garantiu posições entre os primeiros colocados em diferentes categorias, reforçando o protagonismo santista no cenário nacional.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "fe626161cb0813583166",
       "title": "Técnico do Mamelodi explica diferença entre PSG e Palmeiras após vice-campeonato; veja vídeo",
       "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/16/tecnico-do-mamelodi-diferencia-rivais-com-o-psg-nao-da-para-competir-o-palmeiras-era-mais-fisico.ghtml",
@@ -3268,7 +3416,7 @@
     },
     {
       "id": "61aec181f7c89b7071fa",
-      "title": "Cristiano Ronaldo marca duas vezes, chega a 991 gols e fica a nove gols do milésimo",
+      "title": "Cristiano Ronaldo marca duas vezes, chega a 991 gols e fica a nove do milésimo",
       "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/16/cristiano-ronaldo-chega-a-990-gols-na-carreira-e-fica-a-dez-do-milesimo.ghtml",
       "sourceId": "ge",
       "sourceName": "ge",
@@ -3465,23 +3613,6 @@
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "574ef3c8c98fd242e4a3",
-      "title": "Central Luzia é eleita revelação do vôlei mundial de 2026",
-      "url": "https://ge.globo.com/volei/noticia/2026/12/16/central-luzia-e-eleita-revelacao-do-volei-mundial-em-2026.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-16T16:27:31Z",
-      "topic": "esportes",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/EEqshyYXa_Qvr_x7WLkDXcQZ7uw=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/S/Z/L0GS4GTOKupM2kNrJj3g/luzia-final-turquia-1.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Aos 22 anos, jogadora consolida protagonismo na seleção brasileira e coroa temporada com reconhecimento internacional.",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
     },
     {
       "id": "a9cb9e5c496cc5b1996b",
@@ -6393,25 +6524,6 @@
       "displayTimeZoneLabel": "Lisboa"
     },
     {
-      "id": "06cecef056350347a23f",
-      "title": "Joaquín Papa é aguardado no Rio e encontrará Barroca para reuniões no Flamengo",
-      "url": "https://ge.globo.com/futebol/times/flamengo/noticia/2026/12/15/papa-e-barroca-se-reunirao-no-ninho.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-15T16:20:22Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/vUqfR72Gvjn0UHNdNh7hl_AtIi8=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/8/Y/M37nLDTGa7N6lfAPO8Ow/whatsapp-image-2026-12-11-at-15.18.52.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "flamengo"
-      ],
-      "sourceBrief": "Encontros já vinham ocorrendo virtualmente, enquanto técnico estava no Independiente del Valle. Agora, uruguaio conhecerá a estrutura no Ninho do Urubu.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "a9c84ca014b43b095bc6",
       "title": "Conheça o Agro, adversário do Baré na primeira fase da Copa do Brasil",
       "url": "https://ge.globo.com/rr/futebol/times/bare/noticia/2026/12/15/conheca-o-agro-adversario-do-bare-na-primeira-fase-da-copa-do-brasil.ghtml",
@@ -7241,25 +7353,6 @@
         "gremio"
       ],
       "sourceBrief": "Clube gaúcho conquistou o Campeonato Brasileiro há 30 anos; Danrlei conta bastidores de conversa com o então técnico gremista.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "4fa3a22d44a2f89632e4",
-      "title": "Inter prevê queda de R$ 180 milhões em receitas e corte na folha salarial; veja números",
-      "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/15/inter-preve-queda-de-r-180-milhoes-em-receitas-e-corte-na-folha-salarial-veja-numeros.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-15T08:00:00Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/nLAdOH9vJmRa1RcgZuA9c1mrLE8=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/B/3/HHraTESFKrHU653AQ81w/filypemaciel-17-ce4769c084.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "internacional"
-      ],
-      "sourceBrief": "Inter sofrerá com rebaixamento para a Série B e planeja cortes profundos no orçamento do próximo ano.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -9256,25 +9349,6 @@
         "coritiba"
       ],
       "sourceBrief": "Coxa acerta com italiana Macron; marca terá primeiro clube brasileiro no portfólio.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "289410c7a294bbefe82a",
-      "title": "Náutico confirma contratação do zagueiro Yan Souto, ex-Botafogo-PB, para 2027",
-      "url": "https://ge.globo.com/pe/futebol/times/nautico/noticia/2026/12/13/nautico-confirma-contratacao-do-zagueiro-yan-souto-ex-botafogo-pb-para-2027.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-13T16:52:36Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/vjNbVBjnZVslg-aakelo7btawTY=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/m/U/TE7u3zRQWU4KVZ0wAx6A/de4061a7-56d3-4543-955f-0938ec5fd4e0-1536x864.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20023"
-      ],
-      "sourceBrief": "Outro jogadores anunciados nesse domingo foram o também zagueiro João Victor e o goleiro Renan Bragança.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -12495,44 +12569,6 @@
         "cbf-20050"
       ],
       "sourceBrief": "Mineiro de 26 anos, revelado pelo América-MG e campeão amazonense em 2025, reforça o Leão da Vila Municipal para a disputa de quatro competições.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "1f46f24baa4efb1981bd",
-      "title": "Vila Nova indica OBA à CBF para instalação da tecnologia de impedimento semiautomático",
-      "url": "https://ge.globo.com/go/futebol/times/vila-nova/noticia/2026/12/09/vila-nova-indica-oba-a-cbf-para-instalacao-da-tecnologia-de-impedimento-semiautomatico.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-09T23:10:34Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/GzjNrUwYdr17B-OjkV9Pi6LMipE=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/T/2/ow15KpQvyhlJGBgwi0qg/whatsapp-image-2026-10-31-at-16.13.49.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20079"
-      ],
-      "sourceBrief": "Ofício reforça intenção do clube de começar a Série A já em seu estádio.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "dd1a78c2d22d189383c4",
-      "title": "São José contrata o meia Filipe Claudino, ex-São Bernardo, para a temporada 2027",
-      "url": "https://ge.globo.com/sp/vale-do-paraiba-regiao/futebol/times/sao-jose-sp/noticia/2026/12/09/sao-jose-contrata-o-meia-filipe-claudino-ex-sao-bernardo-para-a-temporada-2027.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-09T22:48:40Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/iH9ZVIvX3WAForK7yaN6Hz96H38=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/K/V/As6oi2SDKnAfzJFlJiDA/mg-0664-1024x683.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "ge-308"
-      ],
-      "sourceBrief": "Jogador de 23 anos vai defender a equipe na Série A2 e no Brasileiro da Série D.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
