@@ -138,7 +138,7 @@ def validate_draft(text, source):
     if not isinstance(result, dict) or set(result) != {'paragraphs'} or not isinstance(result['paragraphs'], list) or not 1 <= len(result['paragraphs']) <= 2:
         raise ValueError('invalid summary format')
     paragraphs = result['paragraphs']
-    if any(not isinstance(p, str) or not p.strip() or len(p) > 1600 or not re.search(r'[.!?]["”]?$' , p.strip()) or re.search(r'<|>|\b(?:Carlinhos|Tiba|Tib[eé]rio)\b', p, re.I) for p in paragraphs):
+    if any(not isinstance(p, str) or not p.strip() or len(p) > 1600 or not re.search(r'[.!?]["”]?$' , p.strip()) or re.search(r'[<>\x00-\x1f]|\b(?:Carlinhos|Tiba|Tib[eé]rio)\b', p, re.I) for p in paragraphs):
         raise ValueError('incomplete paragraph or invented host attribution')
     output = ' '.join(p.strip() for p in paragraphs)
     if re.search(r'\baguarda (?:a )?indefinicao\b', fold(output)):

@@ -107,6 +107,16 @@ class SummaryTests(unittest.TestCase):
         with self.assertRaisesRegex(summary.RejectedSummary,'incomplete paragraph'):
             summary.repair_rejected_draft('{}',source,lambda _:json.dumps(truncated))
 
+    def test_control_characters_rejected_by_node_are_repaired_before_packaging(self):
+        source,valid=self.repair_fixture()
+        invalid=json.loads(valid)
+        invalid['paragraphs'][0]+='\n'
+        with self.assertRaisesRegex(ValueError,'incomplete paragraph'):
+            summary.validate_draft(json.dumps(invalid),source)
+        result=summary.repair_rejected_draft(json.dumps(invalid),source,lambda _:valid)
+        self.assertEqual(result['repairs'],1)
+        self.assertNotIn('\n',result['paragraphs'][0])
+
     def test_repair_context_keeps_additional_whole_paragraphs_and_excludes_recommendations(self):
         first='O atacante conversa com a direção do Grêmio sobre a próxima temporada e ainda não assinou contrato. A negociação envolve as condições de salário e a duração do vínculo, enquanto a equipe avalia outras opções para o setor ofensivo em 2027.'
         more=['A diretoria ainda vai analisar as condições apresentadas pelo representante do atleta.','O clube terá uma nova reunião com o jogador para discutir o contrato.','A definição depende das conversas entre as partes e ainda não há anúncio oficial.']
