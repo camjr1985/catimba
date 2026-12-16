@@ -75,9 +75,9 @@ function validateEditorial(editorial) {
   return own;
 }
 function mergeGeneratedEditorial(editorial,drafts,news){
- const own=validateEditorial(editorial);validateNews(news);if(!object(drafts)||drafts.version!==1||!Array.isArray(drafts.items)||drafts.items.length>6)fail('Lote de sínteses inválido.');const source=new Map(news.items.map(x=>[sourceKey(x.url),x])),byUrl=new Map(own.map(x=>[sourceKey(x.url),x])),seen=new Set();
+ const own=validateEditorial(editorial);validateNews(news);if(!object(drafts)||drafts.version!==1||!Array.isArray(drafts.items)||drafts.items.length>6)fail('Lote de sínteses inválido.');const source=new Map(news.items.map(x=>[sourceKey(x.url),x])),byUrl=new Map(own.filter(x=>!x.summaryMethod||source.has(sourceKey(x.url))).map(x=>[sourceKey(x.url),x])),seen=new Set();
  for(const row of drafts.items){const key=sourceKey(row.url),item=source.get(key),previous=byUrl.get(key);if(seen.has(key)||!item||!validGeneratedNewsSummary(row,{item}))fail('Síntese sem vínculo válido com a matéria.');seen.add(key);if(previous&&!previous.summaryMethod)fail('O lote não pode substituir um resumo editorial existente.');byUrl.set(key,row);}
- const items=[...byUrl.values(),...editorial.items.filter(x=>Object.hasOwn(x,'kind')&&!byUrl.has(sourceKey(x.url)))];if(items.length>MAX_EDITORIAL)fail('Limite de leitura atingido.');return{...editorial,updatedAt:new Date(Math.max(timestamp(editorial.updatedAt,'Edição'),...drafts.items.map(x=>timestamp(x.generatedAt,'Geração')))).toISOString(),items};
+ const items=[...byUrl.values()];if(items.length>MAX_EDITORIAL)fail('Limite de leitura atingido.');return{...editorial,updatedAt:new Date(Math.max(timestamp(editorial.updatedAt,'Edição'),...drafts.items.map(x=>timestamp(x.generatedAt,'Geração')))).toISOString(),items};
 }
 function buildEdition(news, editorial) {
   validateNews(news);

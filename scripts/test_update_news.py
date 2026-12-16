@@ -32,7 +32,7 @@ class NewsTests(unittest.TestCase):
         trans={'url':url,'title':item['title'],'sport':'FOOTBALL','period':{'id':'POS_JOGO'},'match':{'startDate':'2026-12-16','homeTeam':{'slug':'parissaintgermain'},'awayTeam':{'slug':'sundowns'}}}
         photo={'type':'backstage-photo','caption':'Marquinhos levanta a taça do bicampeonato mundial do PSG','rightsHolder':'Ibraheem Al Omari / Reuters','file':{'sizes':{'large_1024':{'landscape':{'url':image,'width':1024,'height':700}}}}}
         plays=[{'createdAt':'2026-12-16T18:32:30Z','period':{'id':'POS_JOGO'},'body':{'blocks':[{'data':photo}]}}]
-        def page(t=trans,p=plays):return ('<link rel="canonical" href="'+url+'"><script>window.trv2 = {transmission: '+json.dumps(t)+', plays: Array.from('+json.dumps(p)+')};</script>').encode()
+        def page(t=trans,p=plays):return ('<html><head><link rel="canonical" href="'+url+'"></head><body><script>window.trv2 = {transmission: '+json.dumps(t)+', plays: Array.from('+json.dumps(p)+')};</script></body></html>').encode()
         self.assertEqual(news.article_image(page(),item),(image,'Ibraheem Al Omari / Reuters'))
         for field,value in [('url',url.replace('sundowns','other')),('title','Outro clube é campeão mundial'),('period',{'id':'PRIMEIRO_TEMPO'})]:
             self.assertEqual(news.article_image(page({**trans,field:value}),item),(None,None))
