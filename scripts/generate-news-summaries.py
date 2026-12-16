@@ -141,11 +141,15 @@ def validate_draft(text, source):
     if any(not isinstance(p, str) or not p.strip() or len(p) > 1600 or not re.search(r'[.!?]["”]?$' , p.strip()) or re.search(r'<|>|\b(?:Carlinhos|Tiba|Tib[eé]rio)\b', p, re.I) for p in paragraphs):
         raise ValueError('incomplete paragraph or invented host attribution')
     output = ' '.join(p.strip() for p in paragraphs)
+    if re.search(r'\baguarda (?:a )?indefinicao\b', fold(output)):
+        raise ValueError('unclear sentence: describe the pending decision, not waiting for uncertainty')
     if re.search(r'ap[oó]s a assumir|est[aá] negocia[çc][aã]o|espera que[^.!?]{0,80}\bconvence\b',output,re.I):
         raise ValueError('unrevised grammatical error')
     if not 40 <= len(output.split()) <= 110:
         raise ValueError('summary length outside 40–110 words')
     context = source['title'] + ' ' + source['subtitle'] + ' ' + source['text']
+    if re.search(r'\b(?:ofereceu|oferece|apresentou|apresenta|fez)\b[^.!?]{0,180}\b(?:proposta|oferta|milhoes|euros)\b[^.!?]{0,100}\b(?:mas|porem|entretanto)\s+(?:busca|quer|deseja|pede|exige)\s+mais\s+(?:dinheiro|recursos|milhoes)\b', fold(output)):
+        raise ValueError('ambiguous offer and asking-price subjects: name the club making the bid and the club asking for more money explicitly')
     if re.search(r'\b(?:recebeu|tem|possui|analisa) propostas (?:do|de|da|dos|das)\b',fold(output)) and not re.search(r'\bpropostas\b',fold(context)):
         raise ValueError('plural formal offers absent from source')
     if set(re.findall(r'\d+', output)) - set(re.findall(r'\d+', context)):
@@ -163,8 +167,10 @@ def validate_draft(text, source):
                 raise ValueError('relegated club presented as already in Serie A')
     source_words = re.findall(r'\w+', folded_in)
     out_words = re.findall(r'\w+', folded_out)
-    if any(' '.join(out_words[i:i+14]) in ' '.join(source_words) for i in range(max(0, len(out_words)-13))):
-        raise ValueError('long literal reproduction instead of original summary')
+    for i in range(max(0, len(out_words)-13)):
+        copied = ' '.join(out_words[i:i+14])
+        if copied in ' '.join(source_words):
+            raise ValueError('long literal reproduction instead of original summary; restructure this wording: '+copied)
     return [p.strip() for p in paragraphs]
 
 
@@ -199,16 +205,18 @@ def repair_rejected_draft(raw, source, complete, *, deadline=None, clock=time.mo
             count = 0
         if on_retry:
             on_retry({'attempt': attempt + 1, 'reason': reason, 'previousWords': count})
-        prompt = ('Reescreva do zero a síntese reprovada usando SOMENTE os fatos da matéria abaixo. '
+        prompt = ('O rascunho anterior foi descartado. Crie do zero uma nova síntese usando SOMENTE os fatos da matéria abaixo. '
                   'A nova versão precisa ter DOIS parágrafos completos, somando 55 a 75 palavras. '
                   'Não preencha espaço com previsões ou informações externas. Use os parágrafos adicionais da fonte para explicar o fato e seu contexto. '
                   'Preserve quem faz cada ação: quem oferece, quem vende, quem pede, quem negocia e quem já assinou. '
+                  'Repita o nome de cada clube nas frases sobre proposta e preço pedido; não deixe o sujeito oculto numa mudança entre as partes. '
                   'Não confunda anúncio com posse ou rescisão concluída. Preserve negativas, dúvidas, anos, cargos e condições de contrato. '
                   'Não invente propostas, valores, nomes ou declarações. Não atribua opinião a apresentadores. '
                   'Não copie sequências de mais de seis palavras da matéria. Termine todas as frases. '
+                  'Se houve reprodução literal, reconstrua as frases e a ordem das informações, conservando nomes e cargos corretos. '
                   'Corrija o motivo informado, sem remover critérios de validação. Responda somente JSON com paragraphs.\n'
                   f'TENTATIVA DE CORREÇÃO: {attempt + 1}\nMOTIVO: {reason}\nEXTENSÃO ANTERIOR: {count} palavras\n'
-                  'TÍTULO: '+used['title']+'\nSUBTÍTULO: '+used['subtitle']+'\nMATÉRIA VERIFICADA:\n'+used['text']+'\nRASCUNHO REPROVADO:\n'+raw)
+                  'TÍTULO: '+used['title']+'\nSUBTÍTULO: '+used['subtitle']+'\nMATÉRIA VERIFICADA:\n'+used['text'])
         raw = complete(prompt)
 
 

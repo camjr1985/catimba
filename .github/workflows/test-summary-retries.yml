@@ -27,6 +27,7 @@ jobs:
       - name: Conferir correções limitadas e preservar uma edição imutável
         run: |
           python scripts/test_generate_news_summaries.py
+          node generated-summaries-qa.cjs
           node - <<'NODE'
           const fs=require('node:fs');
           const {validateNews,validateEditorial}=require('./scripts/build-reading-edition.cjs');

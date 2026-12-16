@@ -51,7 +51,21 @@ class SummaryTests(unittest.TestCase):
         result=summary.repair_rejected_draft('{}',source,complete)
         self.assertEqual(result['repairs'],2)
         self.assertIn('number absent from article',prompts[1])
+        self.assertNotIn('2050',prompts[1],'A false fact from the rejected draft must not be fed back as model context')
         self.assertNotIn('2050',' '.join(result['paragraphs']))
+
+    def test_offer_and_asking_price_must_have_explicit_club_subjects(self):
+        source={'title':'Botafogo negocia Danilo com Palmeiras','subtitle':'O acordo não foi fechado.','text':'O Palmeiras fez oferta de 15 milhões de euros por Danilo. O Botafogo pede mais dinheiro e avalia Rômulo. O clube ainda precisa de um técnico.'}
+        ambiguous={'paragraphs':['O Palmeiras apresentou uma proposta de 15 milhões de euros por Danilo, mas busca mais dinheiro. A negociação também envolve Rômulo.','A contratação ainda depende da avaliação das partes, e o Botafogo precisa definir o técnico antes de tomar uma decisão sobre o acordo.']}
+        with self.assertRaisesRegex(ValueError,'ambiguous offer'):
+            summary.validate_draft(json.dumps(ambiguous),source)
+        explicit={**ambiguous,'paragraphs':[ambiguous['paragraphs'][0].replace('mas busca','mas o Botafogo busca'),ambiguous['paragraphs'][1]]}
+        self.assertEqual(len(summary.validate_draft(json.dumps(explicit),source)),2)
+
+    def test_summary_does_not_describe_waiting_for_uncertainty(self):
+        source,_=self.repair_fixture()
+        with self.assertRaisesRegex(ValueError,'unclear sentence'):
+            summary.validate_draft(json.dumps({'paragraphs':['O clube aguarda indefinição sobre o técnico.']}),source)
 
     def test_unsafe_rewrites_are_never_accepted_or_retried_without_bound(self):
         source,valid=self.repair_fixture()
