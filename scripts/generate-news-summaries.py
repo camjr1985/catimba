@@ -124,6 +124,8 @@ def validate_draft(text, source):
     if any(not isinstance(p, str) or not p.strip() or len(p) > 1600 or not re.search(r'[.!?]["”]?$' , p.strip()) or re.search(r'<|>|\b(?:Carlinhos|Tiba|Tib[eé]rio)\b', p, re.I) for p in paragraphs):
         raise ValueError('incomplete paragraph or invented host attribution')
     output = ' '.join(p.strip() for p in paragraphs)
+    if re.search(r'ap[oó]s a assumir|est[aá] negocia[çc][aã]o|espera que[^.!?]{0,80}\bconvence\b',output,re.I):
+        raise ValueError('unrevised grammatical error')
     if not 40 <= len(output.split()) <= 110:
         raise ValueError('summary length outside 40–110 words')
     context = source['title'] + ' ' + source['subtitle'] + ' ' + source['text']
@@ -193,6 +195,12 @@ def main():
                       'TÍTULO: '+source['title']+'\nSUBTÍTULO: '+source['subtitle']+'\nCORPO VERIFICADO:\n'+source['text'])
             chat='<|im_start|>system\nRedija apenas fatos sustentados pelo texto e obedeça o formato JSON. /no_think<|im_end|>\n<|im_start|>user\n'+prompt+' /no_think<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n'
             raw=model(chat,grammar=grammar,max_tokens=260,temperature=0,stop=['<|im_end|>','<|im_start|>'])['choices'][0]['text']
+            revision=('Revise o rascunho abaixo como editor de português brasileiro e verificador de fatos. Corrija concordância verbal, regência e datas ambíguas. '
+                      'Prefira frases curtas e naturais. Confirme cada afirmação no corpo da matéria. Não transforme tentativa em contratação, ação judicial em condenação ou intenção de acesso em divisão já disputada. '
+                      'Não acrescente fatos. Quando citar um mês, preserve o ano informado na matéria quando necessário. Reescreva sem repetir sequências de mais de seis palavras da fonte. '
+                      'Entregue SOMENTE JSON com paragraphs, em dois parágrafos que somem 40 a 65 palavras.\nTÍTULO: '+source['title']+'\nMATÉRIA VERIFICADA:\n'+source['text']+'\nRASCUNHO A REVISAR:\n'+raw)
+            review_chat='<|im_start|>system\nVocê revisa texto jornalístico com fidelidade à matéria e gramática correta. /no_think<|im_end|>\n<|im_start|>user\n'+revision+' /no_think<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n'
+            raw=model(review_chat,grammar=grammar,max_tokens=260,temperature=0,stop=['<|im_end|>','<|im_start|>'])['choices'][0]['text']
             try:
                 paragraphs = validate_draft(raw, source)
                 row = {'url':target['url'], 'paragraphs':paragraphs, 'summaryMethod':METHOD, 'sourceTitle':target['title'], 'sourcePublishedAt':target['publishedAt'], 'sourceContentSha256':source['digest'], 'modelId':MODEL, 'modelRevision':REVISION, 'generatedAt':datetime.now(timezone.utc).isoformat().replace('+00:00','Z')}
