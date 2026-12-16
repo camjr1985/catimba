@@ -1,0 +1,41 @@
+name: Testar leitura real e síntese local
+on:
+  push:
+    branches: [codex/qa-corpo-noticia-20261216]
+    paths: ['scripts/generate-news-summaries.py', '.github/workflows/test-read-news-body.yml', 'qa/read-news-targets.json']
+permissions:
+  contents: read
+concurrency:
+  group: catimba-body-summary-evaluation
+  cancel-in-progress: false
+jobs:
+  evaluate:
+    if: github.repository == 'camjr1985/catimba' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_DISABLE_XET: '1'
+      TOKENIZERS_PARALLELISM: 'false'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Conferir repositório público antes de baixar o modelo
+        run: |
+          python - <<'PY'
+          import json, os
+          e = json.load(open(os.environ['GITHUB_EVENT_PATH']))
+          assert e['repository']['private'] is False
+          assert e['repository']['full_name'] == 'camjr1985/catimba'
+          PY
+      - name: Preparar modelo CPU sem API ou armazenamento pago
+        run: |
+          python -m pip install --no-cache-dir torch==2.9.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install --no-cache-dir transformers==4.57.3 sentencepiece==0.2.1
+      - name: Ler três matérias e registrar os rascunhos validados
+        run: python scripts/generate-news-summaries.py --targets qa/read-news-targets.json --output output/body-summary-drafts.json --limit 3
