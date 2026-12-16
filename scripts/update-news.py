@@ -45,7 +45,7 @@ SOURCE_BY_ID = {source["id"]: source for source in SOURCES}
 EDITORIAL_FEEDS = tuple({**SOURCE_BY_ID["ge"], "feed": "https://pox.globo.com/rss/ge/" + path}
                         for path in ("futebol/", "futebol/brasileirao-serie-a/",
                                      "futebol/futebol-internacional/", "futebol/libertadores/",
-                                     "futebol/copa-do-brasil/"))
+                                     "futebol/copa-do-brasil/", "futebol/futebol-internacional/copa-intercontinental/"))
 GENERAL_REGION_QUOTAS = (("brasil", 32, 24), ("america-do-sul", 16, 12), ("mundo", 32, 24))
 # These are the publisher's actual regional feeds. The short national paths for
 # clubs such as Santos and Grêmio are obsolete feeds with articles from 2018.
@@ -223,6 +223,26 @@ def parse_date(value):
     return date.astimezone(UTC)
 
 
+MAJOR_MATCH_PATH = re.compile(r"^/futebol/(?:futebol-internacional/)?(?:copa-intercontinental|copa-do-mundo-de-clubes|liga-dos-campeoes)/jogo/(\d{2}-\d{2}-20\d{2})/[a-z0-9-]+\.ghtml$")
+
+def major_title_headline(title, url=""):
+    text = club_words(title)
+    if "?" in str(title) or re.search(r"\b(?:nao|nunca|nega|desmente|pode|podera|poderia|sera|seria|busca|tenta|sonha|relembra|relembre|lembra|aniversario|ex jogador|ex atleta|contrata|contratado|reforco|todos os campeoes|veja lista|ranking|sub ?\d+|feminino|feminina|futsal|volei|basquete|africana|asiatica|afc|caf|concacaf)\b", text):
+        return False
+    if not re.search(r"\b(?:mundial|intercontinental|champions league|liga dos campeoes)\b", text) and not MAJOR_MATCH_PATH.fullmatch(urlsplit(url).path):
+        return False
+    return bool(re.search(r"\b(?:(?:e|foi|se torna|se tornou|se sagra|se sagrou) (?:o |a )?(?:(?:bi|tri|tetra|penta|hexa|hepta|octa|enea|deca))?campe(?:ao|a)|(?:conquista|conquistou|vence|venceu|ganha|ganhou|fatura|faturou|levanta|levantou) (?:o |a )?(?:titulo|taca|trofeu|mundial|intercontinental|champions|liga dos campeoes))\b", text))
+
+def major_title_item(item, now):
+    date = parse_date(item.get("publishedAt"))
+    ids = set(item.get("clubIds") or [])
+    if item.get("topic") not in {"futebol", "palmeiras"} or date is None or not now-timedelta(hours=48) <= date <= now or not ids.intersection(set(CLUB_BY_ID) | set(WORLD_BY_ID)):
+        return False
+    title = club_words(item.get("title"))
+    if any(int(year) < date.year for year in re.findall(r"\b(?:19|20)\d{2}\b", title)):
+        return False
+    return major_title_headline(item.get("title"), item.get("url", ""))
+
 def canonical_url(value, source):
     if not isinstance(value, str) or len(value) > 2000 or any(ord(char) < 32 for char in value):
         return None
@@ -233,7 +253,7 @@ def canonical_url(value, source):
             return None
     except ValueError:
         return None
-    if source["id"] == "ge" and ("/noticia/" not in url.path or not url.path.endswith(".ghtml")):
+    if source["id"] == "ge" and (("/noticia/" not in url.path and not MAJOR_MATCH_PATH.fullmatch(url.path)) or not url.path.endswith(".ghtml")):
         return None
     if source["id"] == "palmeiras" and not re.fullmatch(r"/noticias/[^?#]+", url.path):
         return None
@@ -362,6 +382,13 @@ def item_from(title, url, published_at, source, now, *, image=None, credit=None,
         return None
     if date < now - timedelta(days=WINDOW_DAYS) or date > now + timedelta(minutes=5):
         return None
+    match = MAJOR_MATCH_PATH.fullmatch(urlsplit(url).path)
+    if match:
+        try:
+            if datetime.strptime(match[1], "%d-%m-%Y").date() != date.date() or not major_title_headline(title, url):
+                return None
+        except ValueError:
+            return None
     topic = "palmeiras" if source["id"] == "palmeiras" or re.search(r"\bpalmeiras\b", title, re.I) or "/times/palmeiras/" in url else "futebol" if re.search(r"/(?:futebol|gato-mestre)/", url) else "esportes"
     region = region_for(title, url, source)
     image = image_url(image, source)
@@ -378,10 +405,26 @@ def source_brief(value):
     if not isinstance(value, str) or len(value) > 20_000:
         return None
     parser = PlainText()
-    parser.feed(value)
-    text = " ".join("".join(parser.parts).split())
-    text = "".join(character for character in text if character.isprintable())
-    return " ".join(text.split()[:25])[:500] or None
+    parser.feed(re.sub(r"</?(?:p|div|br)\b[^>]*>", "\n", value, flags=re.I))
+    raw = "".join(parser.parts)
+    for line in raw.splitlines():
+        line = " ".join("".join(c for c in line if c.isprintable()).split())
+        if not line or re.search(r"melhores momentos|\baos \d+ min\b|\bgol de dentro\b|initial plugin text|^\s*\+", line, re.I):
+            continue
+        selected, count = [], 0
+        for sentence in re.split(r"(?<=[.!?])\s+", line):
+            words = sentence.split()
+            if len(words) < 3 or re.search(r"\b(?:a|o|os|as|de|da|do|das|dos|e|em|com|por|para|que|um|uma|pelo|pela|ao|aos|se|no|na)\s*$", sentence, re.I) or sentence.endswith(("…", "...")) or (len(words) > 20 and not re.search(r"[.!?][\"”']?$", sentence)):
+                continue
+            if count + len(words) > 25 or len(" ".join([*selected, sentence])) > 500:
+                if selected:
+                    break
+                continue
+            selected.append(sentence)
+            count += len(words)
+        if selected:
+            return " ".join(selected)
+    return None
 
 
 def region_for(title, url, source):
@@ -491,6 +534,8 @@ def priority_category(item, now=None):
     headline. Only recent assertive publisher headlines receive spare slots.
     """
     now = now or datetime.now(UTC)
+    if major_title_item(item, now):
+        return "world-title"
     date = parse_date(item.get("publishedAt"))
     if (item.get("topic") not in {"futebol", "palmeiras"} or item.get("region") != "brasil"
             or date is None or not now - timedelta(hours=PRIORITY_HOURS) <= date <= now + timedelta(minutes=5)):
@@ -523,7 +568,7 @@ def priority_items(items, now=None):
     """At most twelve post-round and four Cup items, at most two per club/type."""
     ordered = sorted(items, key=lambda item: (item["publishedAt"], item["id"]), reverse=True)
     result, seen, counts = [], set(), {}
-    for kind, limit in (("postround", POSTROUND_ITEMS), ("cup-preview", CUP_PREVIEW_ITEMS)):
+    for kind, limit in (("world-title", 4), ("postround", POSTROUND_ITEMS), ("cup-preview", CUP_PREVIEW_ITEMS)):
         taken = 0
         for item in ordered:
             if taken >= limit:

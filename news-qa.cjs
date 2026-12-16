@@ -81,7 +81,7 @@ function descendants(node){return [node,...node.children.filter(child=>typeof ch
  assert.equal(pictured.imageUrl,geImage);assert.equal(pictured.imageCredit,'Foto: fonte original');
  const wrongImage=normalizeNews(payload([{...first,imageUrl:palImage,imageCredit:123}]),{now:NOW}).items[0];
  assert.equal(wrongImage.imageUrl,null);assert.equal(wrongImage.imageCredit,null);
- const shortBrief=normalizeNews(payload([{...first,sourceBrief:Array(100).fill('palavra').join(' '),author:'a'.repeat(300)}]),{now:NOW}).items[0];assert.equal(shortBrief.sourceBrief.split(' ').length,25);assert.equal(shortBrief.author.length,160);
+ const shortBrief=normalizeNews(payload([{...first,sourceBrief:Array(100).fill('palavra').join(' '),author:'a'.repeat(300)}]),{now:NOW}).items[0];assert.equal(shortBrief.sourceBrief,null,'An overlong fragment is omitted instead of cut mid-sentence');assert.equal(shortBrief.author.length,160);
  console.log('OK publisher-specific image allowlists reject unsafe URLs, ports, lookalikes and cross-source images while retaining the headline');
  const holdRaw={...first,url:'https://ge.globo.com/futebol/times/flamengo/noticia/2026/12/02/fixture-hold.ghtml',title:'Atleta de teste tem resultado analítico adverso em antidoping',topic:'futebol',region:'brasil',clubIds:['flamengo'],publishedAt:new Date(NOW-2*3600000).toISOString(),impactStartedAt:new Date(NOW-3600000).toISOString(),impactUntil:new Date(NOW+47*3600000).toISOString(),impactPriority:'not-authorized'};
  const held=normalizeNews(payload([holdRaw]),{now:NOW}).items[0];assert.equal(held.impactStartedAt,holdRaw.impactStartedAt);assert.equal(held.impactUntil,holdRaw.impactUntil);assert.equal(Object.hasOwn(held,'impactPriority'),false);

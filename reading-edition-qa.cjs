@@ -41,11 +41,12 @@ test('ausência de extrato não cria texto ou atribuição humana', () => {
   const auto = buildEdition(news(), editorial()).items[1];
   assert.deepEqual(Object.keys(auto).sort(), ['excerpt', 'generatedBy', 'kind', 'url']);
 });
-test('limita cópia a 25 palavras sem reescrever título, URL ou foto', () => {
-  const brief = Array.from({length:35}, (_, index) => `palavra${index}`).join(' ');
+test('preserva frase completa até25 palavras e omite fragmento sem reescrever título, URL ou foto', () => {
+  const fragment = Array.from({length:35}, (_, index) => `palavra${index}`).join(' '),brief='O clube confirmou a contratação do atacante. '+fragment;
   const item = story(`${newURL}?origem=teste`, {sourceBrief:brief, imageUrl:'https://s2-ge.glbimg.com/foto.jpg'}), original = clone(item);
   const output = buildEdition(news([item]), editorial()).items[1];
-  assert.equal(output.excerpt, brief.split(' ').slice(0, 25).join(' '));
+  assert.equal(output.excerpt, 'O clube confirmou a contratação do atacante.');
+  assert.equal(buildEdition(news([story(newURL,{sourceBrief:fragment})]),editorial()).items.length,1);
   assert.equal(output.url, item.url);
   assert.deepEqual(item, original);
 });
