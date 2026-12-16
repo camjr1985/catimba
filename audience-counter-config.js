@@ -1,5 +1,6 @@
 // Public counter identifiers; no credentials. The old confirmed total is a
-// separate historical observation, never a starting balance for the new counter.
+// separate historical observation. The displayed registered total adds it once;
+// the external counter, caches and lastKnown snapshots retain only the new count.
 const key='catimbafutebol_com_br_sessions_20261216_85f57281';
 export const PUBLIC_VISITS=Object.freeze({
  provider:'Count API',key,startedAt:'2026-12-16',
@@ -11,8 +12,12 @@ export const PUBLIC_VISITS=Object.freeze({
 });
 export function parsePublicVisitCount(data){
  if(!data||data.key!==key||!['string','number'].includes(typeof data.value)||!/^\d+$/.test(String(data.value)))throw Error('Contagem inválida');
- const value=Number(data.value);if(!Number.isSafeInteger(value)||value<0)throw Error('Contagem inválida');return value;
+ const value=Number(data.value);registeredVisitTotal(value);return value;
+}
+export function registeredVisitTotal(value){
+ if(!Number.isSafeInteger(value)||value<0||value>Number.MAX_SAFE_INTEGER-PUBLIC_VISITS.legacy.value)throw Error('Contagem inválida');
+ return PUBLIC_VISITS.legacy.value+value;
 }
 export function validVisitSnapshot(value,now=Date.now()){
- return value?.version===1&&value.counter===PUBLIC_VISITS.readUrl&&Number.isSafeInteger(value.value)&&value.value>=0&&typeof value.checkedAt==='string'&&Number.isFinite(Date.parse(value.checkedAt))&&Date.parse(value.checkedAt)<=now+300000;
+ return value?.version===1&&value.counter===PUBLIC_VISITS.readUrl&&Number.isSafeInteger(value.value)&&value.value>=0&&value.value<=Number.MAX_SAFE_INTEGER-PUBLIC_VISITS.legacy.value&&typeof value.checkedAt==='string'&&Number.isFinite(Date.parse(value.checkedAt))&&Date.parse(value.checkedAt)<=now+300000;
 }

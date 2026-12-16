@@ -39,10 +39,10 @@ class Element{constructor(tag,doc){this.tagName=tag;this.ownerDocument=doc;this.
  try{
   Date.now=()=>fixtureNow;
   const ui=module.mountAudience(root,{fetcher:uiFetch,location:local,storage});await ui.ready;
-  assert.match(root.textContent,/Visitas desde 16\/12\/2026/);assert.match(root.textContent,/17/);for(const channel of snapshot.channels)assert.ok(root.textContent.includes(channel.subscriberCountText));assert.match(root.textContent,/aproximado/);ui.destroy();
+  assert.match(root.textContent,/Visitas registradas desde 30\/11\/2026/);assert.equal(root.children[0].children[1].textContent,'140');for(const channel of snapshot.channels)assert.ok(root.textContent.includes(channel.subscriberCountText));assert.match(root.textContent,/aproximado/);ui.destroy();
   Date.now=()=>fixtureNow+3*86400000;
   const aged=module.mountAudience(root,{fetcher:uiFetch,location:local,storage});await aged.ready;assert.equal(root.children.filter(card=>card.className.includes('youtube')&&card.textContent.includes('Indisponível')).length,2);aged.destroy();
-  const down=module.mountAudience(root,{fetcher:async()=>{throw Error('offline');},location:local,storage});await down.ready;assert.match(root.textContent,/Indisponível/);assert.ok(!root.textContent.includes('undefined'));down.destroy();
+  const down=module.mountAudience(root,{fetcher:async()=>{throw Error('offline');},location:local,storage});await down.ready;assert.equal(root.children[0].children[1].textContent,'123');assert.match(root.textContent,/contagem atual está indisponível/);assert.ok(!root.textContent.includes('undefined'));down.destroy();
  }finally{Date.now=savedNow;}
  const workflow=fs.readFileSync('.github/workflows/audience.yml','utf8');assert.ok(workflow.includes('persist-credentials: false'));assert.ok(!workflow.includes('git push'));
  const scripts=[...workflow.matchAll(/          script: \|\r?\n([\s\S]*?)(?=\r?\n      - |$)/g)].map(match=>match[1].split(/\r?\n/).map(line=>line.startsWith('            ')?line.slice(12):line).join('\n'));
