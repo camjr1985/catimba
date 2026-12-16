@@ -1,0 +1,17 @@
+const assert=require('node:assert/strict');
+(async()=>{
+ const {mountSpotifyDiscovery}=await import('./spotify-discovery.js');let callback,disconnected=false;
+ class Node{constructor(){this.attrs={};this.children=[];this.textContent='';this.listeners={};}getAttribute(k){return this.attrs[k]??null;}setAttribute(k,v){this.attrs[k]=String(v);}addEventListener(k,f){this.listeners[k]=f;}removeEventListener(k,f){if(this.listeners[k]===f)delete this.listeners[k];}append(x){this.children.push(x);}replaceChildren(){this.children=[];}}
+ const button=new Node(),bad=new Node(),box=new Node(),badbox=new Node(),title=new Node(),time=new Node(),link=new Node(),sourceTitle=new Node(),sourceTime=new Node(),sourceLink=new Node();
+ button.setAttribute('data-spotify-show-player','0JcLaZgQ1IqqD2mOlOiLI1');button.setAttribute('aria-controls','box');bad.setAttribute('data-spotify-show-player','evil');bad.setAttribute('aria-controls','badbox');
+ const primary={querySelector:s=>({'[data-jornal-spotify-headline]':sourceTitle,'[data-jornal-spotify-date]':sourceTime,'[data-jornal-spotify-episode]':sourceLink}[s])};
+ const doc={defaultView:{MutationObserver:class{constructor(f){callback=f;}observe(){}disconnect(){disconnected=true;}}},getElementById:id=>({box,badbox,'jornal-expresso':primary}[id]),createElement:()=>new Node()};
+ const section={ownerDocument:doc,querySelectorAll:()=>[button,bad],querySelector:s=>({'[data-spotify-discovery-journal-title]':title,'[data-spotify-discovery-journal-date]':time,'[data-spotify-discovery-journal-link]':link}[s])};
+ const date=new Date(Date.now()-60000).toISOString(),episode='https://open.spotify.com/episode/4v1vQkmtHFsv4Qy4Vv80z9';sourceTitle.textContent='Edição confirmada';sourceTime.setAttribute('datetime',date);sourceLink.setAttribute('href',episode);
+ const api=mountSpotifyDiscovery(section);assert.equal(box.children.length,0);assert.equal(title.textContent,'Edição confirmada');assert.equal(link.getAttribute('href'),episode);assert.equal(bad.listeners.click,undefined);assert.equal(mountSpotifyDiscovery(section),api);
+ button.listeners.click();const frame=box.children[0];assert.equal(frame.src,'https://open.spotify.com/embed/show/0JcLaZgQ1IqqD2mOlOiLI1');assert.equal(button.getAttribute('aria-expanded'),'true');assert(!frame.getAttribute('allow').includes('autoplay'));
+ sourceTitle.textContent='Título atualizado';callback();assert.equal(title.textContent,'Título atualizado');assert.equal(box.children[0],frame);
+ sourceTitle.textContent='Não publicar';sourceTime.setAttribute('datetime',new Date(Date.now()+60000).toISOString());callback();assert.equal(title.textContent,'Título atualizado');sourceTime.setAttribute('datetime',new Date(Date.now()-120000).toISOString());callback();assert.equal(title.textContent,'Título atualizado');sourceTime.setAttribute('datetime',date);sourceLink.setAttribute('href','https://evil.test/episode/4v1vQkmtHFsv4Qy4Vv80z9');callback();assert.equal(link.getAttribute('href'),episode);
+ button.listeners.click();assert.equal(box.children.length,0);assert.equal(button.getAttribute('aria-expanded'),'false');button.listeners.click();api.destroy();assert.equal(box.children.length,0);assert(disconnected);assert.equal(button.listeners.click,undefined);
+ console.log('PASS official show allowlist, no iframe before click, monotonic validated episode mirror, playback preserved during metadata updates, cleanup and duplicate mount');
+})().catch(e=>{console.error(e);process.exitCode=1;});

@@ -1,12 +1,13 @@
+import {completeNewsExcerpt} from './news-excerpt.js?v=w1612';
 import {setNewsSnapshot,selectNews,subscribeNews,requestNewsBroadcast} from './news-store.js?v=20261130-noticias-tv';
 import {NEWS_CLUBS,WORLD_NEWS_CLUBS,WORLD_CLUB_CATALOG_META,getNewsClub,inferNewsClubIds} from './news-clubs.js?v=20261201-dominio-1';
 import {REGIONS as BRAZIL_REGIONS,STATE_NAMES} from './football-regions.js?v=20261130-regioes';
 import {COMPETITION_BY_ID} from './competition-config.js?v=d1207';
-import {openNewsReader,getNewsDisplay,getNewsEditorial,loadNewsEditorial,subscribeNewsEditorial} from './news-reader.js?v=s1512';
+import {openNewsReader,getNewsDisplay,getNewsEditorial,loadNewsEditorial,subscribeNewsEditorial} from './news-reader.js?v=w1612';
 import {requestJSON,copyText,safeStorage} from './news-platform.js?v=20261130-cux';
 import {getNewsRoute,newsHref,navigateNews,subscribeNewsRoute,closeNewsRoute,rememberNewsScroll,isNewsRouteClosing} from './news-routing.js?v=20261201-navegacao-1';
 import {createClubLogo} from './club-logos.js?v=20261201-dominio-1';
-import {HOME_CLUBS,isGeneralNewsHome,isFootballNews,selectHomeEdition,selectImpactHighlights,rankNewsImpact} from './news-home.js?v=r1612';
+import {HOME_CLUBS,isGeneralNewsHome,isFootballNews,selectHomeEdition,selectImpactHighlights,rankNewsImpact} from './news-home.js?v=w1612';
 import {validateImpactHold} from './news-impact.js?v=d1207';
 import {NEWS_TIME_ZONES as DISPLAY_TIME_ZONES,resolveNewsTimeZone,formatNewsPublication,newsImageAttribution} from './news-time.js?v=20261202-contexto-noticias-1';
 const NEWS_URL='https://raw.githubusercontent.com/camjr1985/catimba/codex/news-feed/news-data.json';
@@ -90,7 +91,7 @@ export function normalizeNews(payload,{now=Date.now(),fromCache=false}={}){
     const item={id:url.href,title:raw.title.trim(),url:url.href,sourceId:raw.sourceId,sourceName:source.name,
       publishedAt:new Date(published).toISOString(),topic:normalizedTopic(raw,url),region:Object.hasOwn(REGIONS,raw.region)?raw.region:'mundo',
       imageUrl:newsImageUrl(raw.imageUrl,raw.sourceId),imageCredit:typeof raw.imageCredit==='string'?raw.imageCredit.trim().slice(0,250):null,
-      sourceBrief:typeof raw.sourceBrief==='string'?raw.sourceBrief.trim().split(/\s+/).slice(0,25).join(' ').slice(0,500):null,
+      sourceBrief:completeNewsExcerpt(raw.sourceBrief,25)||null,
       author:typeof raw.author==='string'?raw.author.trim().slice(0,160):null};
     item.clubIds=inferNewsClubIds({...item,clubIds:raw.clubIds});
     if(Object.hasOwn(DISPLAY_TIME_ZONES,raw.displayTimeZone)&&DISPLAY_TIME_ZONES[raw.displayTimeZone]===raw.displayTimeZoneLabel){
@@ -346,7 +347,7 @@ export function mountNews(container,{clubContainer=null}={}){
       figure.append(image,unavailable,make('figcaption',newsImageAttribution(item)+(publication?` · Publicação: ${publication}`:'')));article.append(figure);
     }
     const editorial=getNewsEditorial(item),own=editorial?.kind==='catimba-summary';
-    const short=(value,max)=>{const words=typeof value==='string'?value.trim().split(/\s+/u).filter(Boolean):[];return words.slice(0,max).join(' ')+(words.length>max?'…':'');};
+    const short=(value,max)=>completeNewsExcerpt(value,max);
     const teaser=own?short(editorial.paragraphs[0],90):short(editorial?.kind==='source-excerpt'?editorial.paragraphs[0]:item.sourceBrief,25);
     if(teaser){const preview=make('div',undefined,'news-card-reading');preview.append(make('p',own?'Resumo do Catimba':'Extrato da fonte','news-card-reading-label'));if(publication)preview.append(make('p',`Notícia: ${publication}`,'news-meta'));preview.append(make('p',teaser,'news-card-summary'));article.append(preview);}
     else article.append(make('p','A chamada está disponível. Consulte a publicação original para os detalhes.','news-card-reading-unavailable'));

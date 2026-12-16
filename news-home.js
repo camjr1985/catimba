@@ -1,4 +1,6 @@
 import {NEWS_CLUBS} from './news-clubs.js?v=20261201-dominio-1';
+import {isMajorInternationalTitle} from './news-major-titles.js?v=w1612';
+export {isMajorInternationalTitle} from './news-major-titles.js?v=w1612';
 import {getNewsImpact,scoreNewsImpact,impactEventKey,newsSourceKey,validateImpactHold,isContinentalPreparation} from './news-impact.js?v=d1207';
 
 export const HOME_CLUBS=Object.freeze(NEWS_CLUBS.filter(club=>(club.memberships||[]).some(row=>row.competition==='brasileirao'&&row.division==='a'&&String(row.season||club.season)==='2026')));
@@ -221,11 +223,13 @@ export function isCurrentHomeRunnerUp(item,{now=Date.now()}={}){
 /** A short-lived sporting outcome and its next competition lead the edition.
  * Source dates are never rewritten. The rest of the cover is newest first. */
 export function selectDirectHomeHighlights(items,{now=Date.now(),limit=4,editorialUrls=new Set()}={}){
+ const major=(Array.isArray(items)?items:[]).filter(item=>isMajorInternationalTitle(item,{now})).sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt));
  const at=Number(now),size=boundedLimit(limit,4),pool=representatives((Array.isArray(items)?items:[]).filter(isFootballNews),{now:at,editorialUrls})
   .filter(item=>primaryClub(item)&&!primaryHomeBackground(item,{now:at})&&!getNewsImpact(item,{now:at}).lowPriority&&Date.parse(item.publishedAt)<=at)
   .sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt)||scoreNewsSelection(b,{now:at})-scoreNewsSelection(a,{now:at}));
  const selected=[],seen=new Set(),counts=new Map();
  const take=(item,max=1)=>{if(!item||selected.length>=size)return false;const key=canonical(item),ids=clubsOf(item);if(seen.has(key)||ids.some(id=>(counts.get(id)||0)>=max))return false;selected.push(item);seen.add(key);for(const id of ids)counts.set(id,(counts.get(id)||0)+1);return true;};
+ take(major[0]);
  const currentEvent=item=>at-Date.parse(item.publishedAt)<=48*3600000;
  const champion=pool.find(item=>currentEvent(item)&&getNewsImpact(item,{now:at}).postRoundKind==='champion');
  take(champion);

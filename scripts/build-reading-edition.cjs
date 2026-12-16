@@ -5,6 +5,8 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const {TextDecoder} = require('node:util');
+const {completeNewsExcerpt}=require('../news-excerpt.js');
+const {isCompletedInternationalReport}=require('../news-major-titles.js');
 const MAX_BYTES = 4_000_000, MAX_NEWS = 1800, MAX_EDITORIAL = 1000;
 const KIND = 'source-excerpt', GENERATOR = 'catimba-source-excerpt-v1';
 const SOURCES = new Map([
@@ -41,7 +43,7 @@ function validateNews(news) {
     if (!object(item) || !SOURCES.has(item.sourceId) || typeof item.title !== 'string' || !item.title.trim() || item.title.length > 300) fail('Notícia inválida.');
     const key = sourceKey(item.url, SOURCES.get(item.sourceId));
     const url = new URL(item.url);
-    if (item.sourceId === 'ge' && (!url.pathname.includes('/noticia/') || !url.pathname.endsWith('.ghtml')) || item.sourceId === 'palmeiras' && !/^\/noticias\/[^?#]+/.test(url.pathname)) fail('Caminho da publicação inválido.');
+    if (item.sourceId === 'ge' && ((!url.pathname.includes('/noticia/')&&!isCompletedInternationalReport(item)) || !url.pathname.endsWith('.ghtml')) || item.sourceId === 'palmeiras' && !/^\/noticias\/[^?#]+/.test(url.pathname)) fail('Caminho da publicação inválido.');
     if (seen.has(key)) fail('Notícia duplicada.');
     seen.add(key);
     timestamp(item.publishedAt, 'Publicação');
@@ -77,7 +79,7 @@ function buildEdition(news, editorial) {
   for (const item of news.items) {
     if (items.length >= MAX_EDITORIAL) break;
     if (owned.has(sourceKey(item.url))) continue;
-    const excerpt = (item.sourceBrief || '').trim().split(/\s+/u).filter(Boolean).slice(0, 25).join(' ');
+    const excerpt = completeNewsExcerpt(item.sourceBrief,25);
     if (!excerpt) continue;
     // Older readers accept only paragraphs[] and therefore ignore this format.
     items.push({url:item.url, kind:KIND, generatedBy:GENERATOR, excerpt});

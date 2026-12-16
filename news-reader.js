@@ -1,3 +1,4 @@
+import {completeNewsExcerpt} from './news-excerpt.js?v=w1612';
 import {getNewsClub} from './news-clubs.js?v=20261201-dominio-1';
 import {safeStorage,requestJSON,copyText} from './news-platform.js?v=20261130-cux';
 import {newsHref} from './news-routing.js?v=20261201-navegacao-1';
@@ -21,8 +22,8 @@ function normalizeEditorial(payload){
   for(const raw of payload.items){
     const url=sourceKey(raw?.url);if(!url)continue;
     const own=!has(raw,'kind')&&!has(raw,'generatedBy')&&Array.isArray(raw.paragraphs)&&raw.paragraphs.length>0&&raw.paragraphs.length<=6&&raw.paragraphs.every(paragraph=>typeof paragraph==='string'&&paragraph.trim()&&paragraph.length<=2000),excerpt=raw.kind==='source-excerpt'&&raw.generatedBy==='catimba-source-excerpt-v1'&&Object.keys(raw).every(key=>['url','kind','generatedBy','excerpt'].includes(key))&&typeof raw.excerpt==='string'&&raw.excerpt.trim()&&raw.excerpt.length<=500&&raw.excerpt.trim().split(/\s+/u).length<=25&&!/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/u.test(raw.excerpt)&&!/<\/?[a-z][^>]*>/iu.test(raw.excerpt);
-    if(!own&&!excerpt)continue;
-    const next=Object.freeze({url,kind:own?'catimba-summary':'source-excerpt',checkedAt:own?clean(raw.checkedAt,100):'',paragraphs:Object.freeze(own?raw.paragraphs.map(paragraph=>paragraph.trim()):[raw.excerpt.trim()]),context:own?clean(raw.context,2000):'',commentary:own?clean(raw.commentary,2000):''});
+    if(!own&&(!excerpt||!completeNewsExcerpt(raw.excerpt,25)))continue;
+    const next=Object.freeze({url,kind:own?'catimba-summary':'source-excerpt',checkedAt:own?clean(raw.checkedAt,100):'',paragraphs:Object.freeze(own?raw.paragraphs.map(paragraph=>paragraph.trim()):[completeNewsExcerpt(raw.excerpt,25)].filter(Boolean)),context:own?clean(raw.context,2000):'',commentary:own?clean(raw.commentary,2000):''});
     if(!items.has(url)||next.kind==='catimba-summary'&&items.get(url).kind!=='catimba-summary')items.set(url,next);
   }
   return {stamp,items:Object.freeze([...items.values()])};
@@ -61,7 +62,7 @@ export function openNewsReader(item,{production=false,onHighlight,onBroadcast,on
   if(production)current.append(make('p','MODO PRODUÇÃO · Rascunhos e destaques ficam somente neste navegador. Não são publicação no portal.','news-reader-production-note'));
   const imageURL=safeImage(item.imageUrl);if(imageURL){const figure=make('figure'),image=make('img'),unavailable=make('p','Imagem indisponível.','news-reader-image-fallback');image.src=imageURL;image.alt=clean(item.imageAlt,350)||`Imagem da notícia: ${clean(item.title,350)}`;image.decoding='async';unavailable.hidden=true;image.addEventListener('error',()=>{image.hidden=true;unavailable.hidden=false;});figure.append(image,unavailable,make('figcaption',newsImageAttribution(item)+(publication?` · Publicação: ${publication}`:'')));current.append(figure);}
   const body=make('div',undefined,'news-reader-body');current.append(body);
-  const words=clean(item.sourceBrief,500).split(/\s+/u).filter(Boolean),brief=words.slice(0,25).join(' ')+(words.length>25?'…':'');
+  const brief=completeNewsExcerpt(clean(item.sourceBrief,500),25);
   const availability=make('p','As informações desta notícia ainda não estão disponíveis para leitura no Catimba.','news-reader-availability');
   const updateRegion=make('div',undefined,'news-reader-update-available'),updateStatus=make('p',undefined,'news-reader-update-status'),update=make('button',undefined,'news-reader-update');update.type='button';update.hidden=true;updateStatus.hidden=true;updateStatus.setAttribute('role','status');updateRegion.append(updateStatus,update);
   const attribution=make('footer',undefined,'news-reader-attribution'),source=make('a',`Fonte: ${clean(item.sourceName,100)||'publicação identificada'} · publicação original`,'news-reader-source'),editorialCredit=make('p',undefined,'news-reader-meta');source.href=sourceURL;source.target='_blank';source.rel='noopener noreferrer';source.setAttribute('aria-label',`Fonte: ${clean(item.sourceName,100)||'publicação identificada'} · publicação original (abre em nova aba)`);editorialCredit.hidden=true;attribution.append(source,editorialCredit);current.append(attribution);

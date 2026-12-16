@@ -24,6 +24,18 @@ def ge_item(number=1, topic="futebol", date="2026-11-30T10:00:00Z"):
 
 
 class NewsTests(unittest.TestCase):
+    def test_completed_world_title_report_is_current_not_a_generic_live_preview(self):
+        now = datetime(2026, 12, 16, 19, tzinfo=timezone.utc)
+        url = "https://ge.globo.com/futebol/futebol-internacional/copa-intercontinental/jogo/16-12-2026/parissaintgermain-sundowns.ghtml"
+        item = news.item_from("PSG domina Mamelodi e se sagra bicampeão mundial", url, "2026-12-16T18:32:30Z", GE, now, brief="Ferran Torres e Ndjantou marcam os gols do duelo com os sul-africanos")
+        self.assertIsNotNone(item)
+        self.assertIn("world-espn-160", item["clubIds"])
+        self.assertEqual(news.priority_category(item, now), "world-title")
+        self.assertIsNone(news.item_from("PSG x Mamelodi: onde assistir", url, "2026-12-16T18:32:30Z", GE, now))
+        self.assertIsNone(news.item_from(item["title"], url.replace("16-12-2026", "31-02-2026"), item["publishedAt"], GE, now))
+        self.assertIsNone(news.item_from(item["title"], url, "2026-12-15T18:32:30Z", GE, now))
+        self.assertIsNone(news.priority_category({**item, "title":"Todos os campeões mundiais de clubes: com bi do PSG, veja lista"}, now))
+
     def test_rss_rejects_stale_future_missing_dates_and_foreign_hosts(self):
         good = "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/11/30/titulo.ghtml"
         payload = rss([
@@ -213,8 +225,9 @@ class NewsTests(unittest.TestCase):
 
     def test_short_source_excerpt_is_bounded_and_never_keeps_html_or_article_body(self):
         brief = news.source_brief("<p>" + " ".join(f"palavra{i}" for i in range(100)) + "</p>")
-        self.assertEqual(len(brief.split()), 25)
-        self.assertNotIn("<", brief)
+        self.assertIsNone(brief, "an arbitrary truncated phrase is not a readable excerpt")
+        self.assertEqual(news.source_brief("PSG 2 x 0 Mamelodi | Melhores momentos | Final\nO PSG venceu a final por dois gols. O clube conquistou seu segundo título mundial."), "O PSG venceu a final por dois gols. O clube conquistou seu segundo título mundial.")
+        self.assertIsNone(news.source_brief("Uma oração interrompida porque o clube vai negociar com o"))
         item = news.item_from("Manchete verificada do clube", "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/11/30/jogo.ghtml",
                               "2026-11-30T10:00:00Z", GE, NOW, brief="<p>Trecho curto da fonte.</p>", author="<b>Redação ge</b>")
         self.assertEqual(item["sourceBrief"], "Trecho curto da fonte.")
