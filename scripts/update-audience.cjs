@@ -15,7 +15,7 @@ function parseChannel(html,expected){
  return {...expected,name:meta.title,sourceUrl:`https://www.youtube.com/@${expected.handle}`,sourceName:'YouTube',subscriberCountText:count[0],approximate:/mil|mi\b|[KMB]\s/i.test(count[0]),checkedAt:new Date().toISOString(),error:null};
 }
 async function collectVisits({fetcher=globalThis.fetch,previous=null,now=Date.now()}={}){
- const {PUBLIC_VISITS,parsePublicVisitCount,validVisitSnapshot}=await import('../audience-counter-config.js');
+ const {PUBLIC_VISITS,parsePublicVisitCount,validVisitSnapshot,registeredVisitTotal}=await import('../audience-counter-config.js');
  const old=previous?.visits?.lastKnown,backup=validVisitSnapshot(old,now)?old:null;
  const visits={provider:PUBLIC_VISITS.provider,startedAt:PUBLIC_VISITS.startedAt,key:PUBLIC_VISITS.key,sourceUrl:'https://countapi.mileshilliard.com/',scope:'Uma visita por sessão do navegador',legacy:{...PUBLIC_VISITS.legacy}};
  try{
@@ -24,6 +24,7 @@ async function collectVisits({fetcher=globalThis.fetch,previous=null,now=Date.no
   const value=parsePublicVisitCount(await response.json());if(backup&&value<backup.value)throw Error('Contagem inferior ao histórico');
   visits.lastKnown={version:1,counter:PUBLIC_VISITS.readUrl,value,checkedAt:new Date(now).toISOString()};
  }catch(error){if(backup)visits.lastKnown=backup;visits.error=String(error.message).slice(0,100);}
+ if(visits.lastKnown)visits.recordedTotal={value:registeredVisitTotal(visits.lastKnown.value),startedAt:PUBLIC_VISITS.legacy.startedAt,checkedAt:visits.lastKnown.checkedAt,partial:true,gap:{from:PUBLIC_VISITS.legacy.checkedAt,to:PUBLIC_VISITS.startedAt}};
  return visits;
 }
 async function main(){

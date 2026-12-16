@@ -1,4 +1,4 @@
-import {PUBLIC_VISITS,parsePublicVisitCount,validVisitSnapshot} from './audience-counter-config.js?v=c1612';
+import {PUBLIC_VISITS,parsePublicVisitCount,validVisitSnapshot,registeredVisitTotal} from './audience-counter-config.js?v=t1612';
 const COUNTER=PUBLIC_VISITS.readUrl,SESSION_KEY=PUBLIC_VISITS.sessionKey,VISIT_CACHE_KEY=PUBLIC_VISITS.cacheKey;
 const AUDIENCE_URL='https://raw.githubusercontent.com/camjr1985/catimba/codex/audience-feed/audience-data.json';
 const CHANNELS=Object.freeze([{handle:'resenhaesportesmais',channelId:'UC1PWCYHFa-T7z7SuWGU8ENw',name:'Resenha Esportes+'},{handle:'tibacast',channelId:'UCx-W-a8cwn3ejV_BtELyABQ',name:'TIBA CAST'}]);
@@ -42,10 +42,10 @@ export function mountAudience(container,{fetcher=globalThis.fetch,location=globa
  const later=typeof view.setTimeout==='function'?view.setTimeout.bind(view):null,cancel=typeof view.clearTimeout==='function'?view.clearTimeout.bind(view):null;
  const make=(tag,className,text)=>{const element=doc.createElement(tag);if(className)element.className=className;if(text!==undefined)element.textContent=text;return element;};
  container.className=[container.className,'audience-strip'].filter(Boolean).join(' ');container.setAttribute('aria-label','Audiência e canais');
- const visits=make('div','audience-card audience-card--visits'),visitValue=make('strong','audience-value','—');
- const visitTitle=make('span','audience-label','Visitas desde 16/12/2026');
- const visitHint=make('small','audience-note','Contagem pública por sessão do navegador.');
- const visitHistory=make('small','audience-note','Contador anterior: 123 visitas confirmadas em 03/12/2026.');
+ const initial=getLastPublicVisits(storage),visits=make('div','audience-card audience-card--visits'),visitValue=make('strong','audience-value',new Intl.NumberFormat('pt-BR').format(registeredVisitTotal(initial?.value||0)));
+ const visitTitle=make('span','audience-label','Visitas registradas desde 30/11/2026');
+ const visitHint=make('small','audience-note','Atualizando a contagem por sessão do navegador.');
+ const visitHistory=make('small','audience-note','Total parcial confirmado. Intervalo sem dados: 03/12 a 16/12.');
  visits.append(visitTitle,visitValue,visitHint,visitHistory);
  const cards=CHANNELS.map(channel=>{
   const card=make('a','audience-card audience-card--youtube');card.href=`https://www.youtube.com/@${channel.handle}`;card.target='_blank';card.rel='noopener noreferrer';
@@ -54,10 +54,10 @@ export function mountAudience(container,{fetcher=globalThis.fetch,location=globa
  container.replaceChildren(visits,...cards.map(row=>row.card));
  function stop(){if(timer!==null){cancel?.(timer);timer=null;}}
  function schedule(){stop();if(destroyed||doc.hidden||!later)return;const delay=failures?Math.min(300000,30000*2**Math.min(failures-1,4)):120000;timer=later(()=>{timer=null;if(!doc.hidden)void refreshVisits(true);},delay);timer?.unref?.();}
- function unavailable(){const cached=getLastPublicVisits(storage);visitValue.textContent=cached?new Intl.NumberFormat('pt-BR').format(cached.value):'Indisponível';visitHint.textContent=cached?`Última contagem válida: ${new Date(cached.checkedAt).toLocaleString('pt-BR')}. Serviço indisponível; nova consulta automática.`:'A contagem pública está temporariamente indisponível. Nova consulta automática.';}
+ function unavailable(){const cached=getLastPublicVisits(storage);visitValue.textContent=new Intl.NumberFormat('pt-BR').format(registeredVisitTotal(cached?.value||0));visitHint.textContent=cached?`Última contagem válida: ${new Date(cached.checkedAt).toLocaleString('pt-BR')}. Serviço indisponível; nova consulta automática.`:'Registro histórico confirmado. A contagem atual está indisponível; nova consulta automática.';}
  function refreshVisits(readOnly){
   if(destroyed)return Promise.resolve();if(visitTask)return visitTask;stop();lastAttempt=Date.now();
-  const task=(async()=>{try{const value=await readPublicVisits({fetcher,location,storage,readOnly});if(destroyed)return;failures=0;visitValue.textContent=new Intl.NumberFormat('pt-BR').format(value);visitHint.textContent='Contagem pública por sessão do navegador.';}catch{if(destroyed)return;failures++;unavailable();}finally{visitTask=null;schedule();}})();visitTask=task;return task;
+  const task=(async()=>{try{const value=await readPublicVisits({fetcher,location,storage,readOnly});if(destroyed)return;failures=0;visitValue.textContent=new Intl.NumberFormat('pt-BR').format(registeredVisitTotal(value));visitHint.textContent='Atualização automática · visitas por sessão do navegador.';}catch{if(destroyed)return;failures++;unavailable();}finally{visitTask=null;schedule();}})();visitTask=task;return task;
  }
  async function refreshChannels(){
   let data=null;try{data=await loadAudienceSnapshot(fetcher);}catch{}if(destroyed)return;
