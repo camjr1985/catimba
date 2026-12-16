@@ -1,12 +1,11 @@
-const COUNTER='https://counterapi.com/api/camjr1985.github.io/view/catimba-visits-since-20261130';
-const SESSION_KEY='catimba:audience:visit-session:v1';
-const VISIT_CACHE_KEY='catimba:audience:visits-last-valid:v1';
+import {PUBLIC_VISITS,parsePublicVisitCount,validVisitSnapshot} from './audience-counter-config.js?v=c1612';
+const COUNTER=PUBLIC_VISITS.readUrl,SESSION_KEY=PUBLIC_VISITS.sessionKey,VISIT_CACHE_KEY=PUBLIC_VISITS.cacheKey;
 const AUDIENCE_URL='https://raw.githubusercontent.com/camjr1985/catimba/codex/audience-feed/audience-data.json';
 const CHANNELS=Object.freeze([{handle:'resenhaesportesmais',channelId:'UC1PWCYHFa-T7z7SuWGU8ENw',name:'Resenha Esportes+'},{handle:'tibacast',channelId:'UCx-W-a8cwn3ejV_BtELyABQ',name:'TIBA CAST'}]);
 let attempted=false,visitRequest=null,lastVisitSnapshot=null;
 function sessionStorageOrNull(){try{return globalThis.sessionStorage||null;}catch{return null;}}
 export function getLastPublicVisits(storage=sessionStorageOrNull(),now=Date.now()){
- const valid=value=>value?.version===1&&value.counter===COUNTER&&Number.isSafeInteger(value.value)&&value.value>=0&&typeof value.checkedAt==='string'&&Number.isFinite(Date.parse(value.checkedAt))&&Date.parse(value.checkedAt)<=now+300000;
+ const valid=value=>validVisitSnapshot(value,now);
  let cached=valid(lastVisitSnapshot)?lastVisitSnapshot:null;try{const raw=storage?.getItem(VISIT_CACHE_KEY);if(typeof raw==='string'&&raw.length<1000){const value=JSON.parse(raw);if(valid(value)&&(!cached||Date.parse(value.checkedAt)>Date.parse(cached.checkedAt)))cached=value;}}catch{}
  return cached?{...cached}:null;
 }
@@ -28,13 +27,13 @@ export async function readPublicVisits({fetcher=globalThis.fetch,location=global
   attempted=true;try{storage?.setItem(SESSION_KEY,new Date().toISOString());}catch{}
  }
  visitRequest=(async()=>{
-  const url=COUNTER+(increment?'':'?readOnly=true');
+  const url=increment?PUBLIC_VISITS.incrementUrl:COUNTER;
   const response=await fetcher(url,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(8000)});
   if(!response.ok)throw Error('Contador indisponível');
   const data=await response.json();
-  if(data.ns!=='camjr1985.github.io'||data.action!=='view'||data.key!=='catimba-visits-since-20261130'||!Number.isSafeInteger(data.value)||data.value<0)throw Error('Contagem inválida');
-  if(live){const previous=getLastPublicVisits(storage);if(previous&&data.value<previous.value)throw Error('Contagem inferior à última consulta válida');lastVisitSnapshot={version:1,counter:COUNTER,value:data.value,checkedAt:new Date().toISOString()};try{storage?.setItem(VISIT_CACHE_KEY,JSON.stringify(lastVisitSnapshot));}catch{}}
-  return data.value;
+  const value=parsePublicVisitCount(data);
+  if(live){const previous=getLastPublicVisits(storage);if(previous&&value<previous.value)throw Error('Contagem inferior à última consulta válida');lastVisitSnapshot={version:1,counter:COUNTER,value,checkedAt:new Date().toISOString()};try{storage?.setItem(VISIT_CACHE_KEY,JSON.stringify(lastVisitSnapshot));}catch{}}
+  return value;
  })();
  try{return await visitRequest;}finally{visitRequest=null;}
 }
@@ -44,9 +43,10 @@ export function mountAudience(container,{fetcher=globalThis.fetch,location=globa
  const make=(tag,className,text)=>{const element=doc.createElement(tag);if(className)element.className=className;if(text!==undefined)element.textContent=text;return element;};
  container.className=[container.className,'audience-strip'].filter(Boolean).join(' ');container.setAttribute('aria-label','Audiência e canais');
  const visits=make('div','audience-card audience-card--visits'),visitValue=make('strong','audience-value','—');
- const visitTitle=make('span','audience-label','Visitas desde 30/11/2026');
+ const visitTitle=make('span','audience-label','Visitas desde 16/12/2026');
  const visitHint=make('small','audience-note','Contagem pública por sessão do navegador.');
- visits.append(visitTitle,visitValue,visitHint);
+ const visitHistory=make('small','audience-note','Contador anterior: 123 visitas confirmadas em 03/12/2026.');
+ visits.append(visitTitle,visitValue,visitHint,visitHistory);
  const cards=CHANNELS.map(channel=>{
   const card=make('a','audience-card audience-card--youtube');card.href=`https://www.youtube.com/@${channel.handle}`;card.target='_blank';card.rel='noopener noreferrer';
   const name=make('span','audience-label',channel.name),value=make('strong','audience-value','—'),hint=make('small','audience-note','YouTube · consultar canal');card.append(name,value,hint);return {card,value,hint,channel};
@@ -61,6 +61,8 @@ export function mountAudience(container,{fetcher=globalThis.fetch,location=globa
  }
  async function refreshChannels(){
   let data=null;try{data=await loadAudienceSnapshot(fetcher);}catch{}if(destroyed)return;
+  const backup=data?.visits?.lastKnown;
+  if(isAudienceProduction(location)&&validVisitSnapshot(backup)){const previous=getLastPublicVisits(storage);if(!previous||backup.value>previous.value||backup.value===previous.value&&Date.parse(backup.checkedAt)>Date.parse(previous.checkedAt)){lastVisitSnapshot={...backup};try{storage?.setItem(VISIT_CACHE_KEY,JSON.stringify(backup));}catch{}}if(failures)unavailable();}
   for(const row of cards){
    const source=data?.channels?.find(item=>item.channelId===row.channel.channelId&&item.handle===row.channel.handle);
    const stamp=Date.parse(source?.checkedAt),valid=Number.isFinite(stamp)&&stamp<=Date.now()+300000&&Date.now()-stamp<=172800000;
