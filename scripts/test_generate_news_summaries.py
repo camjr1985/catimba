@@ -1,5 +1,7 @@
 import importlib.util
 import json
+import subprocess
+from datetime import datetime, timezone
 from pathlib import Path
 import unittest
 
@@ -10,6 +12,14 @@ URL='https://ge.globo.com/futebol/times/gremio/noticia/2026/12/16/atacante.ghtml
 TITLE='Grêmio negocia contratação de atacante'
 
 class SummaryTests(unittest.TestCase):
+    def test_generated_timestamp_roundtrips_through_the_real_node_publisher(self):
+        stamp=summary.generation_timestamp(datetime(2026,12,16,20,17,46,279294,tzinfo=timezone.utc))
+        self.assertEqual(stamp,'2026-12-16T20:17:46.279Z')
+        row={'url':URL,'paragraphs':['O clube iniciou conversas com o representante do atacante para avaliar uma possível chegada na próxima temporada. A negociação ainda depende das condições contratuais propostas entre as partes.','A diretoria continua analisando as alternativas disponíveis para o setor ofensivo antes de definir os próximos passos.'],'summaryMethod':summary.METHOD,'sourceTitle':TITLE,'sourcePublishedAt':'2026-12-16T19:00:00Z','sourceContentSha256':'a'*64,'modelId':summary.MODEL,'modelRevision':summary.REVISION,'generatedAt':stamp}
+        script="const fs=require('node:fs');const row=JSON.parse(fs.readFileSync(0,'utf8'));const {mergeGeneratedEditorial,buildEdition}=require('./scripts/build-reading-edition.cjs');const news={version:1,maxItems:1800,updatedAt:row.sourcePublishedAt,items:[{id:row.url,url:row.url,title:row.sourceTitle,sourceId:'ge',topic:'futebol',region:'brasil',clubIds:['gremio'],publishedAt:row.sourcePublishedAt,sourceBrief:null}]};const base={version:1,updatedAt:row.sourcePublishedAt,items:[]};const edition=buildEdition(news,mergeGeneratedEditorial(base,{version:1,items:[row]},news));if(edition.items.length!==1||edition.items[0].generatedAt!==row.generatedAt||edition.updatedAt!==row.generatedAt)throw Error('producer/publisher timestamp mismatch');console.log(edition.updatedAt);"
+        result=subprocess.run(['node','-e',script],input=json.dumps(row),text=True,capture_output=True,cwd=Path(__file__).resolve().parents[1],check=True)
+        self.assertEqual(result.stdout.strip(),stamp)
+
     def test_reads_real_body_not_video_caption_or_related_links(self):
         p='O atacante conversa com a direção do Grêmio sobre a próxima temporada e ainda não assinou contrato. A negociação envolve as condições de salário e a duração do vínculo, enquanto a equipe avalia outras opções para o setor ofensivo em 2027. A proposta segue em análise pelas partes.'
         html=f'<link rel="canonical" href="{URL}"><h1 class="content-head__title">{TITLE}</h1><h2 class="content-head__subtitle">As partes ainda negociam.</h2><p>Legenda de outro vídeo</p><p class="content-text__container">{p}</p><p class="content-text__container">+ Leia também outras negociações realizadas pelo clube gaúcho em temporadas anteriores.</p>'
