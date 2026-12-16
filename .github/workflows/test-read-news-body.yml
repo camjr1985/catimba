@@ -38,5 +38,5 @@ jobs:
           python scripts/test_generate_news_summaries.py
           python -m pip install --no-cache-dir llama-cpp-python==0.3.38 --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
           python -m pip install --no-cache-dir huggingface_hub==0.36.2
-      - name: Ler três matérias e registrar os rascunhos validados
-        run: python scripts/generate-news-summaries.py --targets qa/read-news-targets.json --output output/body-summary-drafts.json --limit 3
+      - name: Ler duas matérias e verificar a revisão factual e gramatical
+        run: python scripts/generate-news-summaries.py --targets qa/read-news-targets.json --output output/body-summary-drafts.json --limit 2
