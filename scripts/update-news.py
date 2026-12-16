@@ -478,8 +478,18 @@ def parse_source(data, source, now):
     items = []
     for entry in entries:
         image, credit = rss_image(entry, source)
+        subtitle = entry.findtext("{http://www.w3.org/2005/Atom}subtitle")
+        brief = entry.findtext("description")
+        if subtitle and subtitle.strip():
+            # The publisher's editorial subtitle belongs to this headline. The
+            # description often begins with a different embedded video's title.
+            # Keep the whole subtitle or a complete short sentence; never fall
+            # back to that video when the subtitle exceeds the excerpt budget.
+            subtitle = " ".join(subtitle.split())
+            trailing = re.search(r"\b(?:a|o|os|as|de|da|do|das|dos|e|em|com|por|para|que|um|uma|pelo|pela|ao|aos|se|no|na)$", subtitle, re.I)
+            brief = None if trailing else source_brief(subtitle if re.search(r"[.!?][\"”']?$", subtitle) else subtitle + ".")
         item = item_from(entry.findtext("title"), entry.findtext("link"), entry.findtext("pubDate"), source, now, image=image, credit=credit,
-                         brief=entry.findtext("description"), author=entry.findtext("{http://purl.org/dc/elements/1.1/}creator") or entry.findtext("author"))
+                         brief=brief, author=entry.findtext("{http://purl.org/dc/elements/1.1/}creator") or entry.findtext("author"))
         if item:
             items.append(item)
     return items

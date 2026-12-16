@@ -24,6 +24,20 @@ def ge_item(number=1, topic="futebol", date="2026-11-30T10:00:00Z"):
 
 
 class NewsTests(unittest.TestCase):
+    def test_editorial_subtitle_precedes_unrelated_video_caption_without_cutting(self):
+        def feed(subtitle):
+            return ('<rss xmlns:atom="http://www.w3.org/2005/Atom"><channel><item>'
+                    '<title>Grêmio tenta contratar atacante do Santos</title>'
+                    '<link>https://ge.globo.com/futebol/times/gremio/noticia/2026/11/30/atacante.ghtml</link>'
+                    '<pubDate>2026-11-30T10:00:00Z</pubDate><atom:subtitle>' + escape(subtitle) + '</atom:subtitle>'
+                    '<description>Diretor do Santos detalha obras no estádio.</description></item></channel></rss>').encode()
+        subtitle = "Clube gaúcho conta com o treinador para convencer o atacante a trocar de equipe na próxima temporada"
+        item = news.parse_source(feed(subtitle), GE, NOW)[0]
+        self.assertEqual(item['sourceBrief'], subtitle + '.')
+        self.assertNotIn('estádio', item['sourceBrief'])
+        self.assertIsNone(news.parse_source(feed(' '.join(['palavra'] * 30)), GE, NOW)[0]['sourceBrief'])
+        self.assertIsNone(news.parse_source(feed('Clube negocia com o'), GE, NOW)[0]['sourceBrief'])
+
     def test_completed_world_title_report_is_current_not_a_generic_live_preview(self):
         now = datetime(2026, 12, 16, 19, tzinfo=timezone.utc)
         url = "https://ge.globo.com/futebol/futebol-internacional/copa-intercontinental/jogo/16-12-2026/parissaintgermain-sundowns.ghtml"
