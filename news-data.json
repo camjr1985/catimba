@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-16T13:43:55Z",
+  "updatedAt": "2026-12-16T13:47:08Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-16T13:43:55Z",
+      "lastSuccessAt": "2026-12-16T13:47:08Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-16T13:43:55Z",
+      "lastSuccessAt": "2026-12-16T13:47:08Z",
       "error": null
     }
   ],
@@ -1768,6 +1768,23 @@
   ],
   "items": [
     {
+      "id": "f070349063c8eff9bef3",
+      "title": "Campeão no UFC, Diego Lopes é recebido com festa em bairro onde nasceu em Manaus; assista",
+      "url": "https://ge.globo.com/combate/noticia/2026/12/16/campeao-no-ufc-diego-lopes-e-recebido-com-festa-em-bairro-onde-nasceu-em-manaus-assista.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-16T13:45:04Z",
+      "topic": "esportes",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/krOCNAWFKKFeoOIW-G381zluRPI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/L/R/ILEEGuRoiIebs2drjJNg/whatsapp-image-2026-12-16-at-10.18.47.jpeg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Campeão no UFC, Diego Lopes é recebido por multidão em bairro onde nasceu em Manaus Novo campeão BMF (Baddest Motherf*cker, ou \"mais casca-grossa\", na tradução",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
       "id": "b831126e6a03686970d4",
       "title": "Bicampeão tem a melhor defesa e vice-campeão o melhor ataque e artilheiro do Acreano Sub-11",
       "url": "https://ge.globo.com/ac/futebol/campeonato-acreano/noticia/2026/12/16/bicampeao-tem-a-melhor-defesa-e-vice-campeao-o-melhor-ataque-e-artilheiro-do-acreano-sub-11.ghtml",
@@ -2979,23 +2996,6 @@
         "world-espn-86"
       ],
       "sourceBrief": "Veja meme que gerou confusão para Mbappé por comentário sobre ditador chinês O Real Madrid enviou representantes a Hong Kong para tentar colocar um ponto",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
-    },
-    {
-      "id": "b068689babb374780795",
-      "title": "NBA barra retorno de Damian Lillard após nova suspeita de trombose na perna",
-      "url": "https://ge.globo.com/basquete/nba/noticia/2026/12/16/nba-barra-retorno-de-damian-lillard-apos-nova-suspeita-de-trombose-na-perna.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-16T04:16:05Z",
-      "topic": "esportes",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/Oul-7Cpx_bOzl4ouSluajKQNRgE=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2025/W/5/k9AIXLTwiU6lP4ICggTQ/gettyimages-2212314444.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Anitta vai a jogo da NBA e reforça torcida do Miami Heat A NBA barrou o retorno de Damian Lillard às quadras enquanto um comitê",
       "author": null,
       "displayTimeZone": "Europe/Lisbon",
       "displayTimeZoneLabel": "Lisboa"
