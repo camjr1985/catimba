@@ -388,7 +388,7 @@
       "financialStatus": "verified-official-pdf",
       "evidencePage": 1,
       "evidenceNote": "Totais das colunas Utilizados e Arrecadação do boletim financeiro, conferidos visualmente. Público pagante não declarado separadamente.",
-      "financialCheckedAt": "2026-12-15T04:38:05.645Z",
+      "financialCheckedAt": "2026-12-16T03:12:18.459Z",
       "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
@@ -411,7 +411,7 @@
       "financialStatus": "verified-official-pdf",
       "evidencePage": 1,
       "evidenceNote": "Totais das colunas Utilizados e Arrecadação do boletim financeiro, conferidos visualmente. Público pagante não declarado separadamente.",
-      "financialCheckedAt": "2026-12-15T04:38:05.645Z",
+      "financialCheckedAt": "2026-12-16T03:12:18.459Z",
       "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
@@ -555,11 +555,11 @@
     }
   ],
   "financialCoverage": {
-    "checkedAt": "2026-12-15T07:03:50.691Z",
+    "checkedAt": "2026-12-16T03:12:18.459Z",
     "parserVersion": "official-pdf-1",
-    "attempted": 0,
+    "attempted": 2,
     "parsed": 0,
-    "failed": 0,
+    "failed": 2,
     "maxPdfs": 12,
     "scope": "registered-official-documents-only"
   }
