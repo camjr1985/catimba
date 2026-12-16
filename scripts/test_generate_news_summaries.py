@@ -49,7 +49,7 @@ class SummaryTests(unittest.TestCase):
         self.assertEqual(result['source']['text'],source['repairText'])
         self.assertEqual(result['source']['paragraphCount'],2)
         self.assertIn('summary length outside',prompts[0])
-        self.assertIn('55 a 75 palavras',prompts[0])
+        self.assertIn('30 a 60 palavras',prompts[0])
         self.assertIn(source['repairText'],prompts[0])
         self.assertEqual(retries[0]['previousWords'],2)
         self.assertEqual(json.dumps(source,sort_keys=True),before)
@@ -80,6 +80,26 @@ class SummaryTests(unittest.TestCase):
         source,_=self.repair_fixture()
         with self.assertRaisesRegex(ValueError,'unclear sentence'):
             summary.validate_draft(json.dumps({'paragraphs':['O clube aguarda indefinição sobre o técnico.']}),source)
+
+    def test_short_complete_summary_is_accepted_without_padding(self):
+        source={'title':'Inter anuncia executivos','subtitle':'Dois cargos definidos.','text':'O Inter anunciou Júlio Rondinelli como diretor executivo de futebol e Rodrigo Weber como gerente de mercado.'}
+        draft={'paragraphs':['O Inter nomeou Júlio Rondinelli como diretor executivo de futebol e Rodrigo Weber como gerente de mercado.','Ambos assumirão suas respectivas funções na estrutura do departamento de futebol do clube.']}
+        words=len(' '.join(draft['paragraphs']).split())
+        self.assertGreaterEqual(words,25)
+        self.assertLess(words,40)
+        self.assertEqual(len(summary.validate_draft(json.dumps(draft),source)),2)
+
+    def test_generic_benefits_and_unreported_replacement_are_rejected(self):
+        source={'title':'Inter anuncia executivos','subtitle':'Dois cargos definidos.','text':'O Inter anunciou Júlio Rondinelli como diretor executivo de futebol e Rodrigo Weber como gerente de mercado.'}
+        first='O Inter contratou Júlio Rondinelli como diretor executivo de futebol, e o clube também nomeou Rodrigo Weber como gerente de mercado.'
+        for extra in ['Rondinelli substitui um antigo executivo, enquanto Weber assume a função no clube.','A contratação está fortalecendo a estrutura e garantindo uma posição estratégica no clube.']:
+            with self.assertRaises(ValueError):summary.validate_draft(json.dumps({'paragraphs':[first,extra]}),source)
+
+    def test_an_agreed_exit_is_not_an_official_announcement_without_source_support(self):
+        source={'title':'Grêmio acerta saída de dirigente','subtitle':'As partes trocam documentos.','text':'O Grêmio acertou a saída de um dirigente. O contrato ainda está em processo de rescisão, e o clube troca documentos para finalizar o desligamento.'}
+        draft={'paragraphs':['O Grêmio oficializou a saída de um dirigente, cujo contrato ainda está em vigor e precisa passar pelos procedimentos de encerramento.','As partes trocam os documentos necessários para finalizar a rescisão do vínculo.']}
+        with self.assertRaisesRegex(ValueError,'official announcement'):
+            summary.validate_draft(json.dumps(draft),source)
 
     def test_unsafe_rewrites_are_never_accepted_or_retried_without_bound(self):
         source,valid=self.repair_fixture()
