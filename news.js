@@ -119,7 +119,7 @@ export function filterNews(items,{region='',topic='',query='',clubId='',clubRegi
 }
 
 async function readNews(url){
-  return normalizeNews(await requestJSON(url,{cache:'no-store',timeoutMs:12000}));
+  return normalizeNews(await requestJSON(url,{cache:'no-cache',timeoutMs:12000}));
 }
 
 export function relatedNews(items,item,{limit=3}={}){
@@ -476,7 +476,7 @@ export function mountNews(container,{clubContainer=null}={}){
   try{const cached=normalizeNews(JSON.parse(safeStorage.getItem(CACHE_KEY)||'null'),{fromCache:true});data=chooseNewsSnapshot([cached]);if(data)status.textContent=`Cópia guardada de ${date(data.updatedAt)} (Lisboa) · procurando atualização…`;}catch{}
   const unsubscribeRoute=subscribeNewsRoute(applyRoute,{view});
   const unsubscribeEditorial=subscribeNewsEditorial(()=>{if(!destroyed)render();});void loadNewsEditorial().catch(()=>{});
-  const timer=setInterval(()=>{if(!doc.hidden)void update();},15*60*1000);
+  const timer=setInterval(()=>{if(!doc.hidden)void update();},60000);
   render();void update();return {refresh:update,selectClub:chooseClub,destroy(){destroyed=true;request++;clearInterval(timer);unsubscribe();unsubscribeRoute();unsubscribeEditorial();if(reader){closingForRoute=true;reader.close({restoreFocus:false,reason:'destroy'});}doc.removeEventListener?.('catimba:club-news',onClubRequest);doc.removeEventListener?.('catimba:news-edited',onNewsEdited);}};
 }
 

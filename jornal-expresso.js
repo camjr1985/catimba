@@ -17,7 +17,7 @@ export function updateSpotifyEdition(section,value,{now=Date.now()}={}){
 
 const mounted=new WeakMap();
 /** Enhance the editorial highlight. No player exists before a click. */
-export function mountJornalExpresso(section,{fetcher,now=Date.now,intervalMs=1200000,timeoutMs=8000}={}){
+export function mountJornalExpresso(section,{fetcher,now=Date.now,intervalMs=60000,timeoutMs=8000}={}){
  if(!section||section.id!=='jornal-expresso'||!section.ownerDocument?.createElement||typeof section.querySelector!=='function')throw TypeError('Jornal Expresso section required.');
  if(mounted.has(section))return mounted.get(section);
  const media=section.querySelector('[data-jornal-expresso-media]'),poster=section.querySelector('[data-jornal-expresso-poster]'),play=section.querySelector('[data-jornal-expresso-play]'),link=section.querySelector('[data-jornal-expresso-youtube]'),close=section.querySelector('[data-jornal-expresso-close]'),status=section.querySelector('[data-jornal-expresso-status]'),headline=section.querySelector('[data-jornal-expresso-headline]');
