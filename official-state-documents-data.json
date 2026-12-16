@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T21:09:18.025Z",
+  "updatedAt": "2026-12-16T22:00:48.954Z",
   "items": [
     {
       "reportId": "sport:2026-07-18:brasileirao-b",
@@ -316,7 +316,7 @@
       "financialStatus": "parsed-official-pdf",
       "evidencePage": 1,
       "evidenceNote": "Total de ingressos utilizados, incluindo gratuidades, conforme o boletim. Capacidade, vendidos e pagantes não são inferidos.",
-      "financialCheckedAt": "2026-12-09T21:04:25.533Z",
+      "financialCheckedAt": "2026-12-16T22:00:48.954Z",
       "ticketsSold": null,
       "stadiumCapacity": null,
       "matchCapacity": null,
@@ -330,7 +330,7 @@
       },
       "financialPdfSha256": "91341367cf19553384c9decf4ecdfef0b685943c5ba5d9be305acae28f5bf231",
       "financialFetchedAt": "2026-12-09T21:04:25.533Z",
-      "financialCheckStatus": "parsed"
+      "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
       "reportId": "faf-am:2026:21",
@@ -352,7 +352,7 @@
       "financialStatus": "parsed-official-pdf",
       "evidencePage": 1,
       "evidenceNote": "Total de ingressos utilizados, incluindo gratuidades, conforme o boletim. Capacidade, vendidos e pagantes não são inferidos.",
-      "financialCheckedAt": "2026-12-09T21:04:25.533Z",
+      "financialCheckedAt": "2026-12-16T22:00:48.954Z",
       "ticketsSold": null,
       "stadiumCapacity": null,
       "matchCapacity": null,
@@ -365,7 +365,7 @@
         "grossRevenueBRL": 1
       },
       "financialPdfSha256": "a9723641abce121913de0a7527de8b1c8f1956cb19ceb6a62988d3a03d83fd4f",
-      "financialFetchedAt": "2026-12-09T21:04:25.533Z",
+      "financialFetchedAt": "2026-12-16T22:00:48.954Z",
       "financialCheckStatus": "parsed"
     },
     {
@@ -388,7 +388,7 @@
       "financialStatus": "verified-official-pdf",
       "evidencePage": 1,
       "evidenceNote": "Totais das colunas Utilizados e Arrecadação do boletim financeiro, conferidos visualmente. Público pagante não declarado separadamente.",
-      "financialCheckedAt": "2026-12-16T13:48:24.048Z",
+      "financialCheckedAt": "2026-12-16T22:00:48.954Z",
       "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
@@ -411,7 +411,7 @@
       "financialStatus": "verified-official-pdf",
       "evidencePage": 1,
       "evidenceNote": "Totais das colunas Utilizados e Arrecadação do boletim financeiro, conferidos visualmente. Público pagante não declarado separadamente.",
-      "financialCheckedAt": "2026-12-16T13:48:24.048Z",
+      "financialCheckedAt": "2026-12-16T22:00:48.954Z",
       "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
@@ -434,7 +434,7 @@
       "financialStatus": "parsed-official-pdf",
       "evidencePage": 1,
       "evidenceNote": "Total de ingressos utilizados, incluindo gratuidades, conforme o boletim. Capacidade, vendidos e pagantes não são inferidos.",
-      "financialCheckedAt": "2026-12-09T21:04:25.533Z",
+      "financialCheckedAt": "2026-12-16T22:00:48.954Z",
       "ticketsSold": null,
       "stadiumCapacity": null,
       "matchCapacity": null,
@@ -447,7 +447,7 @@
         "grossRevenueBRL": 1
       },
       "financialPdfSha256": "6f89b6302eeba7720cf6e44c92a499e7ae56a6556dae95c24f1f4449138dff54",
-      "financialFetchedAt": "2026-12-09T21:04:25.533Z",
+      "financialFetchedAt": "2026-12-16T22:00:48.954Z",
       "financialCheckStatus": "parsed"
     },
     {
@@ -470,7 +470,7 @@
       "financialStatus": "parsed-official-pdf",
       "evidencePage": 1,
       "evidenceNote": "Total de ingressos utilizados, incluindo gratuidades, conforme o boletim. Capacidade, vendidos e pagantes não são inferidos.",
-      "financialCheckedAt": "2026-12-09T21:04:25.533Z",
+      "financialCheckedAt": "2026-12-16T22:00:48.954Z",
       "ticketsSold": null,
       "stadiumCapacity": null,
       "matchCapacity": null,
@@ -483,7 +483,7 @@
         "grossRevenueBRL": 1
       },
       "financialPdfSha256": "d05ef13f070e26d0033af553e31f187d86c526e2c6054c4655712d0aa4e1feb6",
-      "financialFetchedAt": "2026-12-09T21:04:25.533Z",
+      "financialFetchedAt": "2026-12-16T22:00:48.954Z",
       "financialCheckStatus": "parsed"
     },
     {
@@ -506,7 +506,7 @@
       "financialStatus": "parsed-official-pdf",
       "evidencePage": 1,
       "evidenceNote": "Total de ingressos utilizados, incluindo gratuidades, conforme o boletim. Capacidade, vendidos e pagantes não são inferidos.",
-      "financialCheckedAt": "2026-12-09T21:04:25.533Z",
+      "financialCheckedAt": "2026-12-16T22:00:48.954Z",
       "ticketsSold": null,
       "stadiumCapacity": null,
       "matchCapacity": null,
@@ -519,7 +519,7 @@
         "grossRevenueBRL": 1
       },
       "financialPdfSha256": "e174da109bc8636e4337f81805888bdc6a469b8fd200c1f13cfdbde297caa3d4",
-      "financialFetchedAt": "2026-12-09T21:04:25.533Z",
+      "financialFetchedAt": "2026-12-16T22:00:48.954Z",
       "financialCheckStatus": "parsed"
     },
     {
@@ -536,8 +536,8 @@
       "sourceUrl": "https://www.futebolpaulista.com.br/",
       "documentUrl": "https://conteudo.fpf.org.br/Competicoes/2026/4474/boletins-financeiros/25/boletins/25.pdf?v=410fb0b4-9e71-4f57-8fa2-ebadf0b8a19f",
       "fetchedAt": "2026-12-09T19:20:24.000Z",
-      "financialFetchedAt": "2026-12-09T19:20:24.000Z",
-      "financialCheckedAt": "2026-12-09T19:20:24.000Z",
+      "financialFetchedAt": "2026-12-16T22:00:48.954Z",
+      "financialCheckedAt": "2026-12-16T22:00:48.954Z",
       "financialCheckStatus": "parsed",
       "financialStatus": "parsed-official-pdf",
       "totalAttendance": null,
@@ -551,15 +551,20 @@
       "financialPdfSha256": "72132cac8020085512a844213b8a30c80efeb7daa662c77791e51c5b0aa1ddfc",
       "parserVersion": "official-pdf-1",
       "evidencePage": 1,
-      "evidenceNote": "Ingressos vendidos e renda bruta na página 1; renda líquida na página 2. Público presente e capacidade não publicados neste boletim."
+      "evidenceNote": "Valores com rótulos explícitos no boletim; vendidos não são tratados como público presente.",
+      "evidencePages": {
+        "ticketsSold": 1,
+        "grossRevenueBRL": 1,
+        "netRevenue": 2
+      }
     }
   ],
   "financialCoverage": {
-    "checkedAt": "2026-12-16T14:52:22.058Z",
+    "checkedAt": "2026-12-16T22:00:48.954Z",
     "parserVersion": "official-pdf-1",
-    "attempted": 0,
-    "parsed": 0,
-    "failed": 0,
+    "attempted": 8,
+    "parsed": 5,
+    "failed": 3,
     "maxPdfs": 12,
     "scope": "registered-official-documents-only"
   }
