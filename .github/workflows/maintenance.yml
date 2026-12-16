@@ -5,9 +5,10 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/maintenance.yml'
+      - 'scripts/recover-collectors.cjs'
+      - 'collector-recovery-qa.cjs'
   schedule:
-    - cron: '0 8,20 * * *'
-      timezone: 'Europe/Lisbon'
+    - cron: '7,17,27,37,47,57 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -20,92 +21,34 @@ concurrency:
 
 jobs:
   maintain:
-    if: github.ref == 'refs/heads/main'
+    if: github.repository == 'camjr1985/catimba' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
-        workflow: [news.yml, football.yml, audience.yml]
+        workflow: [news.yml, jornal-expresso.yml, football.yml, lineups.yml, audience.yml]
     steps:
-      - name: Verificar e recuperar atualização
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Conferir a recuperação sem rede
+        run: node collector-recovery-qa.cjs
+      - name: Recuperar somente o coletor vencido
         uses: actions/github-script@v9
         env:
           COLLECTOR_WORKFLOW: ${{ matrix.workflow }}
         with:
           script: |
-            const workflow_id = process.env.COLLECTOR_WORKFLOW;
-            const request = {...context.repo, workflow_id, branch: 'main', per_page: 100};
-            const activeStatuses = new Set(['queued', 'in_progress', 'requested', 'waiting', 'pending']);
-            const maxAgeMs = 3 * 60 * 60 * 1000;
-            const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
-            const listRuns = async () => (await github.rest.actions.listWorkflowRuns(request)).data.workflow_runs;
-            const summarize = async (message, run) => {
-              await core.summary
-                .addHeading(workflow_id, 2)
-                .addRaw(message)
-                .addEOL()
-                .addRaw(run ? `[Ver execução no GitHub](${run.html_url})` : '')
-                .addEOL()
-                .write();
-            };
-
-            try {
-              let definition = (await github.rest.actions.getWorkflow({...context.repo, workflow_id})).data;
-              if (['disabled_manually', 'disabled_inactivity'].includes(definition.state)) {
-                await github.rest.actions.enableWorkflow({...context.repo, workflow_id});
-                definition = (await github.rest.actions.getWorkflow({...context.repo, workflow_id})).data;
-              }
-              if (definition.state !== 'active') {
-                throw new Error(`${workflow_id}: agendamento indisponível (${definition.state}).`);
-              }
-
-              const before = await listRuns();
-              const active = before.find(run => activeStatuses.has(run.status));
-              if (active) {
-                await summarize('O coletor já está em execução ou na fila. Nenhuma execução duplicada foi iniciada.', active);
-                return;
-              }
-
-              const latest = before.find(run => run.status === 'completed');
-              const ageMs = latest ? Date.now() - Date.parse(latest.updated_at) : NaN;
-              if (latest?.conclusion === 'success' && Number.isFinite(ageMs) && ageMs >= -300000 && ageMs <= maxAgeMs) {
-                await summarize('A última coleta terminou com sucesso há menos de três horas. O agendamento frequente continua ativo.', latest);
-                return;
-              }
-
-              const knownIds = new Set(before.map(run => run.id));
-              const requestedAt = Date.now();
-              await github.rest.actions.createWorkflowDispatch({...context.repo, workflow_id, ref: 'main'});
-              core.info(`Atualização solicitada em ${workflow_id}, na branch main.`);
-
-              const deadline = requestedAt + 13 * 60 * 1000;
-              let dispatched;
-              while (Date.now() < deadline) {
-                const runs = await listRuns();
-                if (!dispatched) {
-                  dispatched = runs
-                    .filter(run => !knownIds.has(run.id) && run.event === 'workflow_dispatch'
-                      && Date.parse(run.created_at) >= requestedAt - 5000)
-                    .sort((a, b) => a.id - b.id)[0];
-                } else {
-                  dispatched = runs.find(run => run.id === dispatched.id) || dispatched;
-                }
-                if (dispatched?.status === 'completed') {
-                  if (dispatched.conclusion !== 'success') {
-                    await summarize(`A atualização terminou com resultado: ${dispatched.conclusion}. Consulte os logs do coletor.`, dispatched);
-                    core.setFailed(`${workflow_id}: atualização ${dispatched.conclusion}.`);
-                    return;
-                  }
-                  await summarize('A atualização foi recuperada e terminou com sucesso no GitHub.', dispatched);
-                  return;
-                }
-                await sleep(Math.min(15000, Math.max(0, deadline - Date.now())));
-              }
-
-              await summarize('A atualização foi solicitada, mas não concluiu dentro do prazo de verificação. O resultado não foi confirmado.', dispatched);
-              core.setFailed(`${workflow_id}: prazo de verificação excedido.`);
-            } catch (error) {
-              await summarize(`Não foi possível verificar ou recuperar o coletor: ${error.message}`);
-              core.setFailed(error.message);
-            }
+            const {recover,waitForRecovery}=require('./scripts/recover-collectors.cjs');
+            const plan=await recover({github,context,workflow:process.env.COLLECTOR_WORKFLOW});
+            core.info(JSON.stringify(plan));
+            await core.summary.addHeading(plan.workflow).addCodeBlock(JSON.stringify(plan,null,2),'json').write();
+            if(!plan.requested)return;
+            const result=await waitForRecovery({github,context,plan});
+            core.info(JSON.stringify(result));
+            await core.summary.addHeading('Resultado da coleta',2).addCodeBlock(JSON.stringify(result,null,2),'json').write();
+            if(!result.confirmed)core.setFailed('A coleta solicitada não foi confirmada com sucesso.');

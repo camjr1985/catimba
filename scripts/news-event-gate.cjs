@@ -19,17 +19,22 @@ function trusted(context){
  const w=p.workflow_run;
  return context.eventName==='workflow_run'&&w?.conclusion==='success'&&w.head_branch==='main'&&w.head_repository?.full_name===REPO&&['push','schedule','workflow_dispatch'].includes(w.event)&&Number.isSafeInteger(w.workflow_id)&&w.workflow_id>0&&sha(w.head_sha)&&Object.hasOwn(UPSTREAM,w.name);
 }
-async function checkNewsDue({github,context,now=Date.now()}={}){
- if(!Number.isFinite(now))invalid('invalid-clock');
- if(!trusted(context))return{due:false,reason:'untrusted-event'};
+async function verifyNewsEvent({github,context}={}){
+ if(!trusted(context))return{eligible:false,reason:'untrusted-event'};
  const repo={owner:'camjr1985',repo:'catimba'};
  if(context.eventName==='workflow_run'){
   const w=context.payload.workflow_run,{data}=await github.rest.actions.getWorkflow({...repo,workflow_id:w.workflow_id});
-  if(data.id!==w.workflow_id||data.path!==UPSTREAM[w.name]||data.state!=='active')return{due:false,reason:'untrusted-workflow'};
+  if(data.id!==w.workflow_id||data.path!==UPSTREAM[w.name]||data.state!=='active')return{eligible:false,reason:'untrusted-workflow'};
  }
  const main=(await github.rest.git.getRef({...repo,ref:'heads/main'})).data.object;
  if(!sha(main?.sha))invalid('invalid-main');
- if(main.sha!==context.sha||context.eventName==='workflow_run'&&context.payload.workflow_run.head_sha!==main.sha)return{due:false,reason:'superseded-main'};
+ if(main.sha!==context.sha||context.eventName==='workflow_run'&&context.payload.workflow_run.head_sha!==main.sha)return{eligible:false,reason:'superseded-main'};
+ return{eligible:true,reason:'trusted-event'};
+}
+async function checkNewsDue({github,context,now=Date.now()}={}){
+ if(!Number.isFinite(now))invalid('invalid-clock');
+ const verified=await verifyNewsEvent({github,context});if(!verified.eligible)return{due:false,reason:verified.reason};
+ const repo={owner:'camjr1985',repo:'catimba'};
  const head=(await github.rest.git.getRef({...repo,ref:'heads/codex/news-feed'})).data.object;
  if(!sha(head?.sha))invalid('invalid-feed-head');
  const file=(await github.rest.repos.getContent({...repo,path:'news-data.json',ref:head.sha})).data;
@@ -44,4 +49,4 @@ async function checkNewsDue({github,context,now=Date.now()}={}){
  const ageMs=Math.max(0,now-stamp);
  return{due:ageMs>=INTERVAL_MS,reason:ageMs>=INTERVAL_MS?'edition-due':'edition-fresh',feedHead:head.sha,updatedAt:data.updatedAt,ageSeconds:Math.floor(ageMs/1000),intervalSeconds:INTERVAL_MS/1000,event:context.eventName,upstream:context.payload.workflow_run?.name||null};
 }
-module.exports={checkNewsDue,trusted,UPSTREAM,INTERVAL_MS};
+module.exports={checkNewsDue,verifyNewsEvent,trusted,UPSTREAM,INTERVAL_MS};

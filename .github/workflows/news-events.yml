@@ -28,6 +28,7 @@ jobs:
     timeout-minutes: 3
     outputs:
       due: ${{ steps.due.outputs.due }}
+      eligible: ${{ steps.trust.outputs.eligible }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -36,8 +37,18 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: '24.22.3'
+      - id: trust
+        name: Conferir a origem antes dos dados de notícias
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const {verifyNewsEvent}=require('./scripts/news-event-gate.cjs');
+            const verified=await verifyNewsEvent({github,context});
+            core.setOutput('eligible',String(verified.eligible));
+            core.info(JSON.stringify(verified));
       - id: due
-        name: Conferir origem do evento e idade da edição
+        if: steps.trust.outputs.eligible == 'true'
+        name: Conferir a idade da edição de notícias
         uses: actions/github-script@v9
         with:
           script: |
@@ -50,5 +61,11 @@ jobs:
     needs: gate
     if: needs.gate.outputs.due == 'true'
     uses: ./.github/workflows/news.yml
+    permissions:
+      contents: write
+  journal:
+    needs: gate
+    if: always() && !cancelled() && needs.gate.outputs.eligible == 'true' && needs.gate.outputs.due != 'true'
+    uses: ./.github/workflows/jornal-expresso.yml
     permissions:
       contents: write
