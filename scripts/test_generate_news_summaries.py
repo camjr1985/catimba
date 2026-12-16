@@ -12,6 +12,20 @@ URL='https://ge.globo.com/futebol/times/gremio/noticia/2026/12/16/atacante.ghtml
 TITLE='Grêmio negocia contratação de atacante'
 
 class SummaryTests(unittest.TestCase):
+    def test_private_fact_notes_use_only_source_numbers_and_never_become_a_published_record(self):
+        source={'title':TITLE,'subtitle':'O acordo não foi fechado.','text':'O Grêmio negocia para 2027.','repairText':'O Grêmio negocia para 2027 e avalia um contrato.'}
+        raw=json.dumps({'facts':['Grêmio negocia para 2027.','O acordo depende do contrato.']})
+        notes=summary.validated_fact_notes(raw,source)
+        self.assertIn('2027',notes)
+        self.assertNotIn('summaryMethod',notes)
+        with self.assertRaisesRegex(ValueError,'number absent'):
+            summary.validated_fact_notes(raw.replace('2027','2050'),source)
+
+    def test_private_fact_notes_reject_unexpected_fields_and_unsafe_shapes(self):
+        source={'title':TITLE,'subtitle':'','text':'O Grêmio negocia para 2027.'}
+        for value in [{'facts':['Um fato.']},{'facts':['Um fato.','Outro fato.'],'publish':True},{'facts':['<script>','Outro fato.']},{'facts':[None,'Outro fato.']}]:
+            with self.assertRaises(ValueError):summary.validated_fact_notes(json.dumps(value),source)
+
     def repair_fixture(self):
         paragraphs=['O clube iniciou conversas com o representante do atacante para avaliar uma possível chegada na próxima temporada. A negociação ainda depende das condições contratuais propostas entre as partes.','A diretoria continua analisando as alternativas disponíveis para o setor ofensivo antes de definir os próximos passos.']
         source={'title':TITLE,'subtitle':'O acordo não foi fechado.','text':'O Grêmio negocia com o atacante e a proposta segue em análise para 2027.','repairText':'O Grêmio negocia com o atacante e a proposta segue em análise para 2027. A diretoria avalia opções e ainda conversa sobre condições contratuais.','paragraphCount':1,'repairParagraphCount':2}
