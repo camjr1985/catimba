@@ -1,13 +1,20 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-16T13:47:08.154Z",
+  "updatedAt": "2026-12-16T15:46:15.745Z",
   "visits": {
-    "provider": "CounterAPI.com",
-    "startedAt": "2026-11-30",
-    "namespace": "camjr1985.github.io",
-    "key": "catimba-visits-since-20261130",
-    "sourceUrl": "https://counterapi.com/",
-    "scope": "Uma visita por sessão do navegador"
+    "provider": "Count API",
+    "startedAt": "2026-12-16",
+    "key": "catimbafutebol_com_br_sessions_20261216_85f57281",
+    "sourceUrl": "https://countapi.mileshilliard.com/",
+    "scope": "Uma visita por sessão do navegador",
+    "legacy": {
+      "provider": "CounterAPI.com",
+      "counter": "https://counterapi.com/api/camjr1985.github.io/view/catimba-visits-since-20261130",
+      "startedAt": "2026-11-30",
+      "value": 123,
+      "checkedAt": "2026-12-03T22:44:44.281Z"
+    },
+    "error": "Aguardando primeira visita"
   },
   "channels": [
     {
@@ -18,7 +25,7 @@
       "sourceName": "YouTube",
       "subscriberCountText": "4,45 mil inscritos",
       "approximate": true,
-      "checkedAt": "2026-12-16T13:47:08.044Z",
+      "checkedAt": "2026-12-16T15:46:15.240Z",
       "error": null
     },
     {
@@ -29,7 +36,7 @@
       "sourceName": "YouTube",
       "subscriberCountText": "15,1 mil inscritos",
       "approximate": true,
-      "checkedAt": "2026-12-16T13:47:08.154Z",
+      "checkedAt": "2026-12-16T15:46:15.364Z",
       "error": null
     }
   ]
