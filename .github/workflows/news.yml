@@ -10,6 +10,12 @@ on:
       - 'scripts/test_update_news.py'
       - 'scripts/build-reading-edition.cjs'
       - 'reading-edition-qa.cjs'
+      - 'scripts/generate-news-summaries.py'
+      - 'scripts/test_generate_news_summaries.py'
+      - 'scripts/prepare-news-summary-targets.cjs'
+      - 'scripts/prepare-news-reading.cjs'
+      - 'news-generated-summary.js'
+      - 'generated-summaries-qa.cjs'
       - 'news-impact.js'
       - 'postround-news-qa.cjs'
       - 'news-home.js'
@@ -51,9 +57,14 @@ jobs:
       contents: write
     uses: ./.github/workflows/jornal-expresso.yml
   update:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && github.repository == 'camjr1985/catimba' && github.event.repository.visibility == 'public'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
+    env:
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_DISABLE_XET: '1'
+      TOKENIZERS_PARALLELISM: 'false'
+      OMP_NUM_THREADS: '2'
     permissions:
       contents: write
     steps:
@@ -117,6 +128,8 @@ jobs:
       - name: Conferir o coletor e a preservação da edição
         run: |
           python scripts/test_update_news.py
+          python scripts/test_generate_news_summaries.py
+          node generated-summaries-qa.cjs
           node reading-edition-qa.cjs
           node impact-retention-qa.cjs
           node news-time-qa.cjs
@@ -128,8 +141,29 @@ jobs:
         run: node scripts/retain-impact-news.cjs
       - name: Configurar os horários de publicação por origem, sem alterar o instante UTC
         run: node scripts/enrich-news-context.cjs
-      - name: Preparar a leitura com extratos atribuídos, sem IA
+      - name: Selecionar matérias novas para leitura do corpo e síntese original
+        id: summary_targets
+        run: node scripts/prepare-news-summary-targets.cjs
+      - name: Conferir o limite gratuito antes de preparar o modelo local
+        if: steps.summary_targets.outputs.has_targets == 'true'
         run: |
+          python - <<'PY'
+          import importlib.util
+          s=importlib.util.spec_from_file_location('summary','scripts/generate-news-summaries.py')
+          m=importlib.util.module_from_spec(s);s.loader.exec_module(m)
+          m.require_free_public_runner()
+          PY
+      - name: Preparar inferência CPU sem API, chave ou armazenamento pago
+        if: steps.summary_targets.outputs.has_targets == 'true'
+        run: |
+          python -m pip install --no-cache-dir llama-cpp-python==0.3.38 --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+          python -m pip install --no-cache-dir huggingface_hub==0.36.2
+      - name: Ler as matérias e gerar até quatro sínteses verificadas por lote
+        if: steps.summary_targets.outputs.has_targets == 'true'
+        run: python scripts/generate-news-summaries.py --targets output/news-summary-targets.json --output output/news-generated-summaries.json --limit 4
+      - name: Preparar a leitura com as sínteses do Catimba e preservar os resumos existentes
+        run: |
+          node scripts/prepare-news-reading.cjs
           node scripts/build-reading-edition.cjs
           node scripts/build-reading-edition.cjs --check
       - name: Validar todas as áreas da capa antes de publicar
@@ -141,7 +175,7 @@ jobs:
             const fs = require('node:fs');
             const nodePath = require('node:path');
             const {createHash} = require('node:crypto');
-            const {buildEdition, validateNews, readJSON, serialize} = require(nodePath.resolve('scripts/build-reading-edition.cjs'));
+            const {buildEdition, mergeGeneratedEditorial, validateNews, readJSON, serialize} = require(nodePath.resolve('scripts/build-reading-edition.cjs'));
             const branch = 'codex/news-feed', directory = 'output/news-feed-baseline';
             const paths = ['news-data.json', 'news-editorial-data.json'];
             const validSha = value => typeof value === 'string' && /^[a-f0-9]{40}$/.test(value);
@@ -149,7 +183,8 @@ jobs:
             if (baseline.version !== 1 || baseline.branch !== branch || typeof baseline.branchExists !== 'boolean' || !validSha(baseline.head) || !validSha(baseline.tree) || !baseline.files || paths.some(path => !validSha(baseline.files[path]))) throw new Error('Origem de publicação inválida.');
             const news = validateNews(readJSON('news-data.json'));
             const originalEditorial = readJSON(`${directory}/news-editorial-data.json`);
-            const expected = serialize(buildEdition(news, originalEditorial));
+            const generated = fs.existsSync('output/news-generated-summaries.json') ? readJSON('output/news-generated-summaries.json') : {version:1,items:[]};
+            const expected = serialize(buildEdition(news, mergeGeneratedEditorial(originalEditorial, generated, news)));
             const texts = new Map(paths.map(path => [path, fs.readFileSync(path, 'utf8')]));
             if (texts.get('news-editorial-data.json') !== expected) throw new Error('A edição não preserva os textos próprios da origem.');
             const shaFor = text => {const bytes = Buffer.from(text, 'utf8'); return createHash('sha1').update(Buffer.from(`blob ${bytes.length}\0`)).update(bytes).digest('hex');};
@@ -178,7 +213,7 @@ jobs:
             // Only these two data paths change; all other paths retain H's tree.
             const {data:tree} = await github.rest.git.createTree({...context.repo, base_tree:baseline.tree, tree:treeEntries});
             if (!validSha(tree.sha)) throw new Error('Árvore de publicação inválida.');
-            const {data:commit} = await github.rest.git.createCommit({...context.repo, message:'Atualizar manchetes e leitura atribuída sem IA', tree:tree.sha, parents:[baseline.head]});
+            const {data:commit} = await github.rest.git.createCommit({...context.repo, message:'Atualizar notícias e leitura do Catimba com fontes preservadas', tree:tree.sha, parents:[baseline.head]});
             if (!validSha(commit.sha) || commit.tree?.sha !== tree.sha || commit.parents?.length !== 1 || commit.parents[0].sha !== baseline.head) throw new Error('Commit de publicação inválido.');
             await assertOriginalHead();
             if (baseline.branchExists) {

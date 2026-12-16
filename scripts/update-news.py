@@ -676,6 +676,54 @@ class ArticleImageMetadata(HTMLParser):
             self.figure["caption"].append(value[:2000])
 
 
+def completed_title_image(data, item):
+    """Photo explicitly attached to the exact final's post-game coverage."""
+    try:
+        canonical = item['url']
+        match = MAJOR_MATCH_PATH.fullmatch(urlsplit(canonical).path)
+        if not match or not major_title_headline(item.get('title'), canonical):
+            return None, None
+        event_date = datetime.strptime(match[1], '%d-%m-%Y').date().isoformat()
+        if parse_date(item['publishedAt']).date().isoformat() != event_date:
+            return None, None
+        text = data.decode('utf-8-sig', errors='strict')
+        scripts = re.findall(r'<script\b[^>]*>([\s\S]*?)</script>', text, re.I)
+        decoder = json.JSONDecoder()
+        for script in scripts:
+            if not re.search(r'window\.trv2\s*=\s*\{', script):
+                continue
+            t = re.search(r'\btransmission\s*:\s*', script)
+            p = re.search(r'\bplays\s*:\s*Array\.from\(\s*', script)
+            if not t or not p:
+                continue
+            transmission, _ = decoder.raw_decode(script[t.end():])
+            plays, _ = decoder.raw_decode(script[p.end():])
+            game = transmission.get('match', {})
+            slug = game.get('homeTeam', {}).get('slug', '') + '-' + game.get('awayTeam', {}).get('slug', '')
+            if transmission.get('url') != canonical or transmission.get('sport') != 'FOOTBALL' or transmission.get('period', {}).get('id') != 'POS_JOGO' or game.get('startDate') != event_date or not urlsplit(canonical).path.endswith('/'+slug+'.ghtml') or club_words(transmission.get('title')) != club_words(item.get('title')) or not isinstance(plays, list) or len(plays) > 1500:
+                return None, None
+            for play in plays:
+                stamp = parse_date(play.get('createdAt'))
+                if play.get('period', {}).get('id') != 'POS_JOGO' or stamp is None or stamp.date().isoformat() != event_date:
+                    continue
+                for block in play.get('body', {}).get('blocks', [])[:100]:
+                    photo = block.get('data', {})
+                    caption = club_words(photo.get('caption'))
+                    if photo.get('type') != 'backstage-photo' or not re.search(r'\b(?:taca|trofeu|campeao|campeonato|titulo)\b', caption) or not any(world_club_mention(photo.get('caption', ''), club, provided=True) if club in WORLD_BY_ID else direct_club_mention(photo.get('caption', ''), club) for club in item.get('clubIds', [])):
+                        continue
+                    file = photo.get('file', {})
+                    size = file.get('sizes', {}).get('large_1024', {}).get('landscape', {})
+                    url = image_url(size.get('url'), SOURCE_BY_ID['ge'])
+                    credit = image_credit(photo.get('rightsHolder'))
+                    if url and credit and substantial_image(size.get('width'), size.get('height'), required=True) and not re.search(r'/internal_photos/bs/(?:19\d\d|20\d\d)/', url).group(0).endswith('/'+event_date[:4]+'/'):
+                        continue
+                    if url and credit and substantial_image(size.get('width'), size.get('height'), required=True):
+                        return url, credit
+    except (ValueError, KeyError, TypeError, AttributeError, UnicodeError):
+        return None, None
+    return None, None
+
+
 def article_image(data, item):
     """An exact article's image; never another story, generic share art or author."""
     source = SOURCE_BY_ID["ge"]
@@ -689,6 +737,8 @@ def article_image(data, item):
         return None, None
     if not parser.canonicals or any(canonical_url(value, source) != canonical for value in parser.canonicals + parser.og_urls):
         return None, None
+    if MAJOR_MATCH_PATH.fullmatch(urlsplit(canonical).path):
+        return completed_title_image(data, item)
     same_title = lambda value: bool(clean_title(value)) and club_words(re.sub(r"\s*\|\s*(?:ge|ge\.globo\.com)\s*$", "", clean_title(value), flags=re.I)) == club_words(item.get("title"))
     same_date = lambda value: (date := parse_date(value)) is not None and abs((date - parse_date(item["publishedAt"])).total_seconds()) <= 60
     articles = []
