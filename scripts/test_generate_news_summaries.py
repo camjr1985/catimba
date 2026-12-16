@@ -82,7 +82,7 @@ class SummaryTests(unittest.TestCase):
             summary.validate_draft(json.dumps({'paragraphs':['O clube aguarda indefinição sobre o técnico.']}),source)
 
     def test_short_complete_summary_is_accepted_without_padding(self):
-        source={'title':'Inter anuncia executivos','subtitle':'Dois cargos definidos.','text':'O Inter anunciou Júlio Rondinelli como diretor executivo de futebol e Rodrigo Weber como gerente de mercado.'}
+        source={'title':'Inter anuncia executivos','subtitle':'Dois cargos definidos.','text':'O Inter anunciou a contratação de Júlio Rondinelli como diretor executivo de futebol. O clube também informou que a nova estrutura do departamento contará também com Rodrigo Weber, que assumirá a função de gerente de mercado.'}
         draft={'paragraphs':['O Inter nomeou Júlio Rondinelli como diretor executivo de futebol e Rodrigo Weber como gerente de mercado.','Ambos assumirão suas respectivas funções na estrutura do departamento de futebol do clube.']}
         words=len(' '.join(draft['paragraphs']).split())
         self.assertGreaterEqual(words,25)
