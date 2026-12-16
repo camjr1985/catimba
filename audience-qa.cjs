@@ -3,7 +3,7 @@ const fs=require('node:fs');
 const {parseChannel}=require('./scripts/update-audience.cjs');
 class Element{constructor(tag,doc){this.tagName=tag;this.ownerDocument=doc;this.children=[];this.attributes={};this.className='';this.ownText='';}set textContent(value){this.ownText=String(value);this.children=[];}get textContent(){return this.ownText+this.children.map(child=>child.textContent).join('');}append(...children){this.children.push(...children);}replaceChildren(...children){this.children=children;}setAttribute(name,value){this.attributes[name]=String(value);}}
 (async()=>{
- const module=await import('./audience.js'),snapshot=JSON.parse(fs.readFileSync('audience-data.json','utf8'));
+ const config=(await import('./audience-counter-config.js')).PUBLIC_VISITS;const module=await import('./audience.js'),snapshot=JSON.parse(fs.readFileSync('audience-data.json','utf8'));
  const expected={handle:'tibacast',channelId:'UCx-W-a8cwn3ejV_BtELyABQ',name:'TIBA CAST'};
  const fake={metadata:{channelMetadataRenderer:{externalId:expected.channelId,title:'TIBA CAST'}},recommended:{subscriberCountText:'999 mil inscritos',canonicalChannelUrl:'https://www.youtube.com/@wrong'},about:{subscriberCountText:'15,1 mil inscritos',canonicalChannelUrl:'https://www.youtube.com/@TIBACAST'}};
  const html=`<script>var ytInitialData = ${JSON.stringify(fake)};</script>`;
@@ -20,26 +20,26 @@ class Element{constructor(tag,doc){this.tagName=tag;this.ownerDocument=doc;this.
  const remoteCalls=[],both=await module.loadAudienceSnapshot(async url=>{remoteCalls.push(url);return {ok:true,json:async()=>url.startsWith('./')?snapshot:remote};});
  assert.equal(both,remote);assert.equal(remoteCalls.length,2);assert.ok(remoteCalls[1].includes('/codex/audience-feed/audience-data.json'));
  const fallback=await module.loadAudienceSnapshot(async url=>{if(!url.startsWith('./'))throw Error('remote down');return{ok:true,json:async()=>snapshot};});assert.equal(fallback,snapshot);
- const counter={value:17,ns:'camjr1985.github.io',action:'view',key:'catimba-visits-since-20261130'},calls=[];
+ const counter={value:'17',key:config.key},calls=[];
  const fetcher=async url=>{calls.push(url);return{ok:true,json:async()=>counter};};
  const storageData=new Map([['catimba:v2','private-predictions']]),storage={getItem:key=>storageData.get(key),setItem:(key,value)=>storageData.set(key,value)};
  const local={protocol:'http:',hostname:'localhost',pathname:'/catimba/',search:''};
- assert.equal(await module.readPublicVisits({fetcher,location:local,storage}),17);assert.ok(calls[0].endsWith('?readOnly=true'));assert.equal(storageData.size,1);
+ assert.equal(await module.readPublicVisits({fetcher,location:local,storage}),17);assert.ok(calls[0]===config.readUrl);assert.equal(storageData.size,1);
  const live={protocol:'https:',hostname:'camjr1985.github.io',pathname:'/catimba/',search:''};
  assert.equal(module.isAudienceProduction(live),true);assert.equal(module.isAudienceProduction({...live,hostname:'evil.test'}),false);assert.equal(module.isAudienceProduction({...live,search:'?transmissao=1'}),false);
  await module.readPublicVisits({fetcher,location:live,storage});await module.readPublicVisits({fetcher,location:live,storage});
- assert.equal(calls.filter(url=>!url.includes('readOnly')).length,1);assert.equal(storageData.get('catimba:v2'),'private-predictions');
+ assert.equal(calls.filter(url=>url.includes('/hit/')).length,1);assert.equal(storageData.get('catimba:v2'),'private-predictions');
  const other=await import('./audience.js?timeout-test'),timeoutCalls=[];
  const failing=async url=>{timeoutCalls.push(url);throw Error('ambiguous timeout');};
  const timeoutData=new Map(),timeoutStorage={getItem:key=>timeoutData.get(key),setItem:(key,value)=>timeoutData.set(key,value)};
  await assert.rejects(other.readPublicVisits({fetcher:failing,location:live,storage:timeoutStorage}));await assert.rejects(other.readPublicVisits({fetcher:failing,location:live,storage:timeoutStorage}));
- assert.equal(timeoutCalls.filter(url=>!url.includes('readOnly')).length,1,'ambiguous timeout is never blindly incremented twice');
+ assert.equal(timeoutCalls.filter(url=>url.includes('/hit/')).length,1,'ambiguous timeout is never blindly incremented twice');
  const doc={createElement(tag){return new Element(tag,this);}},root=new Element('div',doc),uiFetch=async url=>({ok:true,json:async()=>url.startsWith('./')?snapshot:counter});
  const savedNow=Date.now,fixtureNow=Date.parse(snapshot.updatedAt)+1000;
  try{
   Date.now=()=>fixtureNow;
   const ui=module.mountAudience(root,{fetcher:uiFetch,location:local,storage});await ui.ready;
-  assert.match(root.textContent,/Visitas desde 30\/11\/2026/);assert.match(root.textContent,/17/);for(const channel of snapshot.channels)assert.ok(root.textContent.includes(channel.subscriberCountText));assert.match(root.textContent,/aproximado/);ui.destroy();
+  assert.match(root.textContent,/Visitas desde 16\/12\/2026/);assert.match(root.textContent,/17/);for(const channel of snapshot.channels)assert.ok(root.textContent.includes(channel.subscriberCountText));assert.match(root.textContent,/aproximado/);ui.destroy();
   Date.now=()=>fixtureNow+3*86400000;
   const aged=module.mountAudience(root,{fetcher:uiFetch,location:local,storage});await aged.ready;assert.equal(root.children.filter(card=>card.className.includes('youtube')&&card.textContent.includes('Indisponível')).length,2);aged.destroy();
   const down=module.mountAudience(root,{fetcher:async()=>{throw Error('offline');},location:local,storage});await down.ready;assert.match(root.textContent,/Indisponível/);assert.ok(!root.textContent.includes('undefined'));down.destroy();

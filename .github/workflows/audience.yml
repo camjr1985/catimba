@@ -7,6 +7,7 @@ on:
       - '.github/workflows/audience.yml'
       - 'scripts/update-audience.cjs'
       - 'audience.js'
+      - 'audience-counter-config.js'
       - 'audience-qa.cjs'
       - 'audience-data.json'
   schedule:

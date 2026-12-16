@@ -68,9 +68,10 @@ const input=JSON.parse(read('news-pages-data.json'));
  for(const url of ['http://catimbafutebol.com.br/','https://catimbafutebol.com.br.evil.test/','https://preview.catimbafutebol.com.br/','https://camjr1985.github.io/','https://camjr1985.github.io/catimba-fake/','http://127.0.0.1:8765/'])assert.equal(audience.isAudienceProduction(location(url)),false,url);
  for(const base of origins.slice(0,3))assert.equal(audience.isAudienceProduction(location(base+'?transmissao=1')),false);
  const calls=[],session=new Map(),storage={getItem:key=>session.get(key),setItem:(key,value)=>session.set(key,value)};
- const counter={ns:'camjr1985.github.io',action:'view',key:'catimba-visits-since-20261130',value:42};const fetcher=async url=>{calls.push(url);return{ok:true,json:async()=>counter};};
- assert.equal(await audience.readPublicVisits({fetcher,location:location(BASE),storage}),42);assert.equal(await audience.readPublicVisits({fetcher,location:location(BASE),storage}),42);assert.deepEqual(calls,['https://counterapi.com/api/camjr1985.github.io/view/catimba-visits-since-20261130','https://counterapi.com/api/camjr1985.github.io/view/catimba-visits-since-20261130?readOnly=true']);
- assert.ok(read('audience.js').includes("data.ns!=='camjr1985.github.io'"));assert.ok(read('audience.js').includes('https://raw.githubusercontent.com/camjr1985/catimba/codex/audience-feed/audience-data.json'));
- console.log('PASS audience legacy/apex/www, HTTPS and preview/broadcast guards; original counter namespace, key and endpoints preserved.');
+ const {PUBLIC_VISITS,parsePublicVisitCount}=await import(moduleURL('./audience-counter-config.js')),counter={key:PUBLIC_VISITS.key,value:'42'};const fetcher=async url=>{calls.push(url);return{ok:true,json:async()=>counter};};
+ assert.equal(await audience.readPublicVisits({fetcher,location:location(BASE),storage}),42);assert.equal(await audience.readPublicVisits({fetcher,location:location(BASE),storage}),42);assert.deepEqual(calls,[PUBLIC_VISITS.incrementUrl,PUBLIC_VISITS.readUrl]);
+ assert.throws(()=>parsePublicVisitCount({key:'wrong',value:42}));assert.equal(PUBLIC_VISITS.legacy.counter,'https://counterapi.com/api/camjr1985.github.io/view/catimba-visits-since-20261130');assert.ok(read('audience.js').includes('https://raw.githubusercontent.com/camjr1985/catimba/codex/audience-feed/audience-data.json'));
+ console.log('PASS audience legacy/apex/www, HTTPS and preview/broadcast guards; original counter identity preserved separately from the free counter started16/12.');
  console.log('Domain metadata QA passed. DNS, HTTPS, redirects, real backup and visual browser validation remain outside this Node-only preparation.');
 })().catch(error=>{console.error(error);process.exitCode=1;});
+
