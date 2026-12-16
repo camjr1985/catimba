@@ -9,3 +9,5 @@ Eventos confiáveis podem consultar o Jornal mesmo quando o feed de notícias ai
 Com a área visível, notícias e Jornal consultam o snapshot estático a cada minuto. O vídeo em reprodução e a leitura em andamento mantêm o comportamento de proteção já existente. Os detalhes do jogo escolhido continuam consultando a ESPN a cada quinze segundos. Jogos sem mudança não recebem placares, incidentes ou horários inventados.
 
 Nenhuma regra editorial foi afrouxada: doze clubes prioritários nos destaques, seis horas para notícias comuns, exceções esportivas existentes, faixas regionais, fontes, datas, fotografias e comentários preservados. Os coletores continuam sem IA, sem novo serviço pago ou segredo adicional. Falhas e atraso do agendador do GitHub permanecem visíveis; sucesso de teste não comprova cada janela futura do cron.
+
+A exceção de vice-campeonato exige manchete afirmativa de competição nacional/continental, com o próprio clube identificado, até 48 horas. Uma menção no extrato a outro clube, ex-jogador, torneio regional, projeção ou ano anterior não leva matéria antiga para o topo. Seletor e validador usam a mesma função.

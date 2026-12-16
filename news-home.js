@@ -209,6 +209,15 @@ export function isDirectHomeRecent(item,{now=Date.now()}={}){
 export function isPrimaryHomeRecent(item,{now=Date.now()}={}){
  return primaryClub(item)&&isDirectHomeRecent(item,{now})&&!primaryHomeBackground(item,{now});
 }
+export function isCurrentHomeRunnerUp(item,{now=Date.now()}={}){
+ const age=Number(now)-Date.parse(item?.publishedAt),info=getNewsImpact(item,{now}),title=foldCity(item?.title);
+ if(!isFootballNews(item)||!primaryClub(item)||!info.current||info.lowPriority||info.minor||age<0||age>48*3600000)return false;
+ if(/\b(?:nao|nunca|nega|desmente|pode|podera|poderia|sera|seria|relembra|relembre|recorda|cria do|revelado pelo|ex-jogador|ex-atleta|ex-tecnico)\b/.test(title))return false;
+ if([...title.matchAll(/\b(?:19|20)\d{2}\b/g)].some(m=>Number(m[0])<new Date(item.publishedAt).getUTCFullYear()))return false;
+ if(!/\b(?:copa do brasil|brasileirao|campeonato brasileiro|libertadores|sul-americana|intercontinental|mundial de clubes)\b/.test(title)||!/\b(?:e|foi|termina|terminou|fica|ficou)\s+(?:(?:com|como)\s+(?:o\s+)?|o\s+)?vice[- ]?(?:campeao|campea|campeonato)\b/.test(title))return false;
+ const words=' '+title.replace(/[^a-z0-9]+/g,' ').trim()+' ';
+ return clubsOf(item).some(id=>primaryClubIds.has(id)&&[clubById.get(id)?.name,id.replace(/-/g,' '),...(id==='internacional'?['Inter']:[]),...(id==='atletico-mg'?['Atlético Mineiro']:[])].filter(Boolean).some(name=>{const subject=foldCity(name).replace(/[^a-z0-9]+/g,' ').trim();return words.includes(' '+subject+' ')&&new RegExp('(?:^|[^a-z0-9])'+subject.replace(/ /g,'\\s+')+'\\s+(?:e|foi|termina|terminou|fica|ficou)\\s+(?:(?:com|como)\\s+(?:o\\s+)?|o\\s+)?vice[- ]?(?:campeao|campea|campeonato)\\b').test(title);}));
+}
 /** A short-lived sporting outcome and its next competition lead the edition.
  * Source dates are never rewritten. The rest of the cover is newest first. */
 export function selectDirectHomeHighlights(items,{now=Date.now(),limit=4,editorialUrls=new Set()}={}){
@@ -225,7 +234,7 @@ export function selectDirectHomeHighlights(items,{now=Date.now(),limit=4,editori
  take(preparation,2);
  // Only a supplied current vice-championship reference identifies the runner-up;
  // ordinary stories cannot acquire that status merely by mentioning a final.
- const runnerUp=pool.find(item=>currentEvent(item)&&/\bvice[- ]?(?:campeao|campea|campeonato)\b/.test(foldCity(item.title)+' '+foldCity(item.sourceBrief))&&!clubsOf(item).some(id=>championClubs.has(id)));
+ const runnerUp=pool.find(item=>isCurrentHomeRunnerUp(item,{now:at})&&!clubsOf(item).some(id=>championClubs.has(id)));
  if(runnerUp){const ids=new Set(clubsOf(runnerUp));take(pool.find(item=>isDirectHomeRecent(item,{now:at})&&clubsOf(item).some(id=>ids.has(id)))||runnerUp);}
  for(const item of pool)if(isDirectHomeRecent(item,{now:at}))take(item);
  return selected;
