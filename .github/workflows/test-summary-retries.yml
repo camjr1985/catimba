@@ -1,0 +1,66 @@
+name: Validar reescrita real de resumos reprovados
+on:
+  push:
+    branches: [codex/qa-reescrita-noticias-20261216]
+    paths: ['scripts/generate-news-summaries.py', 'scripts/test_generate_news_summaries.py', '.github/workflows/test-summary-retries.yml', 'qa/retry-news-targets.json']
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    if: github.repository == 'camjr1985/catimba' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_DISABLE_XET: '1'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24.22.3'
+      - name: Conferir correções limitadas e preservar uma edição imutável
+        run: |
+          python scripts/test_generate_news_summaries.py
+          node - <<'NODE'
+          const fs=require('node:fs');
+          const {validateNews,validateEditorial}=require('./scripts/build-reading-edition.cjs');
+          (async()=>{
+            fs.mkdirSync('output',{recursive:true});
+            for(const path of ['news-data.json','news-editorial-data.json']){
+              const r=await fetch('https://raw.githubusercontent.com/camjr1985/catimba/03ed0fb89501d3e492b5e555f8794231db9005a3/'+path);
+              if(!r.ok)throw Error('immutable fixture unavailable');
+              const bytes=Buffer.from(await r.arrayBuffer());if(bytes.length>4000000)throw Error('fixture excessive');
+              const data=JSON.parse(bytes);if(path==='news-data.json')validateNews(data);else validateEditorial(data);
+              fs.writeFileSync(path,bytes);
+              if(path==='news-editorial-data.json')fs.writeFileSync('output/qa-baseline-editorial.json',bytes);
+            }
+          })().catch(e=>{console.error(e.message);process.exit(1)});
+          NODE
+      - name: Preparar o mesmo modelo CPU sem API paga
+        run: |
+          python -m pip install --no-cache-dir llama-cpp-python==0.3.38 --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+          python -m pip install --no-cache-dir huggingface_hub==0.36.2
+      - name: Reescrever as duas matérias que reprovaram em produção
+        run: python scripts/generate-news-summaries.py --targets qa/retry-news-targets.json --output output/news-generated-summaries.json --limit 2
+      - name: Validar os resumos corrigidos pelo publicador real, sem publicar
+        run: |
+          node scripts/prepare-news-reading.cjs
+          node scripts/build-reading-edition.cjs --check
+          node - <<'NODE'
+          const fs=require('node:fs'),assert=require('node:assert/strict');
+          const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+          const stats=read('output/news-generated-summaries.metrics.json');
+          assert(stats.acceptedAfterRepair>=1,'real retries must approve at least one corrected summary');
+          assert(stats.repairAttempts<=4,'at most two repairs per each of the two targets');
+          assert.equal(stats.paidInference,false);
+          const before=read('output/qa-baseline-editorial.json'),after=read('news-editorial-data.json'),byUrl=new Map(after.items.map(x=>[x.url,x]));
+          const human=before.items.filter(x=>x.paragraphs&&!x.summaryMethod);
+          for(const row of human)assert.deepEqual(byUrl.get(row.url),row);
+          console.log(JSON.stringify({ok:true,stats,humanPreserved:human.length,commentsPreserved:human.filter(x=>x.commentary).length,published:false}));
+          NODE
