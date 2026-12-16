@@ -49,7 +49,7 @@ class SummaryTests(unittest.TestCase):
         self.assertEqual(result['source']['text'],source['repairText'])
         self.assertEqual(result['source']['paragraphCount'],2)
         self.assertIn('summary length outside',prompts[0])
-        self.assertIn('30 a 60 palavras',prompts[0])
+        self.assertIn('20 a 60 palavras',prompts[0])
         self.assertIn(source['repairText'],prompts[0])
         self.assertEqual(retries[0]['previousWords'],2)
         self.assertEqual(json.dumps(source,sort_keys=True),before)
@@ -100,6 +100,13 @@ class SummaryTests(unittest.TestCase):
         draft={'paragraphs':['O Grêmio oficializou a saída de um dirigente, cujo contrato ainda está em vigor e precisa passar pelos procedimentos de encerramento.','As partes trocam os documentos necessários para finalizar a rescisão do vínculo.']}
         with self.assertRaisesRegex(ValueError,'official announcement'):
             summary.validate_draft(json.dumps(draft),source)
+
+    def test_unreported_start_time_is_removed_as_a_whole_modifier_not_a_cut_sentence(self):
+        source={'title':'Inter anuncia executivos','subtitle':'Dois cargos definidos.','text':'O Inter anunciou a contratação de Júlio Rondinelli como diretor executivo de futebol. O clube também informou que contará com Rodrigo Weber, que assumirá a função de gerente de mercado.'}
+        draft={'paragraphs':['O Inter nomeou Júlio Rondinelli como diretor executivo de futebol e Rodrigo Weber como gerente de mercado.','Ambos assumirão funções no departamento de futebol a partir de agora.']}
+        paragraphs=summary.validate_draft(json.dumps(draft),source)
+        self.assertEqual(paragraphs[1],'Ambos assumirão funções no departamento de futebol.')
+        self.assertNotIn('a partir de agora',' '.join(paragraphs))
 
     def test_unsafe_rewrites_are_never_accepted_or_retried_without_bound(self):
         source,valid=self.repair_fixture()
