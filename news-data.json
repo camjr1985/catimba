@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-16T20:26:38Z",
+  "updatedAt": "2026-12-16T20:42:20Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-16T20:26:38Z",
+      "lastSuccessAt": "2026-12-16T20:42:20Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-16T20:26:38Z",
+      "lastSuccessAt": "2026-12-16T20:42:20Z",
       "error": null
     }
   ],
@@ -1768,6 +1768,61 @@
   ],
   "items": [
     {
+      "id": "968030b804f3ee638f05",
+      "title": "Bahia renova contrato com Ellen, maior artilheira da história da equipe feminina",
+      "url": "https://ge.globo.com/ba/futebol/times/bahia/noticia/2026/12/16/bahia-renova-contrato-com-ellen-maior-artilheira-da-historia-da-equipe-feminina.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-16T20:41:12Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/4LM3gUy-YTzGDgNYvLtGMEE6DuQ=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2023/I/X/Rqaa6WR2ShR5TngbYmkA/whatsapp-image-2023-08-31-at-10.25.00.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "bahia"
+      ],
+      "sourceBrief": "No clube desde 2019, atacante assina até dezembro de 2027.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "782d5dee49b2c83a7e28",
+      "title": "Inter anuncia Júlio Rondinelli como novo executivo de futebol",
+      "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/16/inter-anuncia-julio-rondinelli-como-novo-executivo-de-futebol.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-16T20:39:39Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/zqne49Z-sB044_aO_Ey-XWWPaSE=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/U/b/B4iZGsQJuWVSiD2quKMQ/card-bem-vindo-julio-rondinelli-site-e3313b49d8.png",
+      "imageCredit": null,
+      "clubIds": [
+        "internacional"
+      ],
+      "sourceBrief": "Clube também informou que departamento contará com Rodrigo Weber como gerente de mercado.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "2766bf92c731bb576998",
+      "title": "Pouso Alegre empata com Capivariano em amistoso de preparação para o Campeonato Mineiro de 2027",
+      "url": "https://ge.globo.com/mg/sul-de-minas/futebol/noticia/2026/12/16/pouso-alegre-empata-com-capivariano-em-amistoso-de-preparacao-para-o-campeonato-mineiro-de-2027.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-16T20:24:42Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/llF0q2QjaELcPp6CXZuFN7UJ_O8=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/3/q/iH9jccSQ2QEqR9vR9PFA/c41f6806-656b-45a4-a6a8-08cd41bf5e1f.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Lailton marcou o gol do Pousão no confronto disputado em Águas de Lindóia.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
       "id": "c92fc3cc8c90be6a13d0",
       "title": "Fortaleza é advertido por dívida com Gustavo Mancha e corre risco de novo transfer ban",
       "url": "https://ge.globo.com/ce/futebol/times/fortaleza/noticia/2026/12/16/fortaleza-e-advertido-por-divida-com-gustavo-mancha-e-corre-risco-de-novo-transfer-ban.ghtml",
@@ -1932,7 +1987,7 @@
     },
     {
       "id": "45436a171386f09477ad",
-      "title": "Jornal coloca campeão do Mundo pela Argentina no radar do Atlético-MG para 2027",
+      "title": "Jornal coloca campeão mundial pela Argentina no radar do Atlético-MG para 2027",
       "url": "https://ge.globo.com/futebol/times/atletico-mg/noticia/2026/12/16/jornal-argentino-coloca-lateral-do-lyon-no-radar-do-atletico-mg-para-2027.ghtml",
       "sourceId": "ge",
       "sourceName": "ge",
@@ -7270,25 +7325,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "05530665fffa431908e3",
-      "title": "Liberadas pelo Inter, atacante e goleira se casam e ficam fora da final do Gauchão Feminino",
-      "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/14/liberadas-pelo-inter-atacante-e-goleira-se-casam-e-ficam-fora-da-final-do-gauchao-feminino.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-14T22:08:40Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/NSxesPl5aasdPQWGRdpPU1nuxxA=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/q/E/iNKxYmRZuI1kt9Jm0AIw/img-4813.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "internacional"
-      ],
-      "sourceBrief": "Sole Jaimes e Kelly Chiavaro não enfrentaram o Grêmio na final estadual deste domingo.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "d70c0392aa9cec78fcae",
       "title": "Noroeste contrata o lateral-direito Weverton, ex-Londrina",
       "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/noroeste/noticia/2026/12/14/noroeste-contrata-o-lateral-direito-weverton-ex-londrina.ghtml",
@@ -12194,25 +12230,6 @@
         "ge-2943"
       ],
       "sourceBrief": "Patinho já tem treinador, data da pré-temporada e renovações encaminhadas para o Paraibano 2027.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "99aa50b08fb5d6e001d9",
-      "title": "Eleições do Bahia: Emerson Ferretti avalia gestão e coloca foco em esportes olímpicos; veja propostas",
-      "url": "https://ge.globo.com/ba/futebol/times/bahia/noticia/2026/12/10/eleicoes-do-bahia-emerson-ferretti-avalia-gestao-e-coloca-foco-em-esportes-olimpicos-veja-propostas.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-10T10:28:57Z",
-      "topic": "futebol",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/AwVXWg5gUs4HdlmGeh0eXhEAanw=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/Z/3/kF6LBXSiuA4w06M0yqUA/entrevistaferretti.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "bahia"
-      ],
-      "sourceBrief": "Atual presidente, Emerson Ferretti lidera chapa “Bahia, Nosso Futuro, Nossa Raiz”.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"

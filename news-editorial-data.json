@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-16T20:26:38.000Z",
+  "updatedAt": "2026-12-16T20:47:59.747Z",
   "items": [
     {
       "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/novorizontino/noticia/2026/11/30/novorizontino-oficializa-renovacao-com-o-tecnico-enderson-moreira.ghtml",
@@ -1706,6 +1706,38 @@
       "generatedAt": "2026-12-16T20:08:02.285416Z"
     },
     {
+      "url": "https://ge.globo.com/futebol/times/atletico-mg/noticia/2026/12/16/jornal-argentino-coloca-lateral-do-lyon-no-radar-do-atletico-mg-para-2027.ghtml",
+      "paragraphs": [
+        "O jornal argentino 'Olé' colocou Nicolás Tagliafico, do Lyon, no radar do Atlético-MG para 2027, junto a Independiente e River Plate.",
+        "Com 34 anos, Tagliafico pode assinar um pré-contrato no início do próximo ano, com contrato até junho de 2027 com o Lyon."
+      ],
+      "summaryMethod": "catimba-local-summary-v1",
+      "sourceTitle": "Jornal coloca campeão mundial pela Argentina no radar do Atlético-MG para 2027",
+      "sourcePublishedAt": "2026-12-16T19:52:56Z",
+      "sourceContentSha256": "399849c961f62eb4f534fe7b7710b493ccfc65877d0a35b74fa305e40559526c",
+      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
+      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
+      "generatedAt": "2026-12-16T20:47:59.747Z"
+    },
+    {
+      "url": "https://ge.globo.com/ba/futebol/times/bahia/noticia/2026/12/16/bahia-renova-contrato-com-ellen-maior-artilheira-da-historia-da-equipe-feminina.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "No clube desde 2019, atacante assina até dezembro de 2027."
+    },
+    {
+      "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/16/inter-anuncia-julio-rondinelli-como-novo-executivo-de-futebol.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Clube também informou que departamento contará com Rodrigo Weber como gerente de mercado."
+    },
+    {
+      "url": "https://ge.globo.com/mg/sul-de-minas/futebol/noticia/2026/12/16/pouso-alegre-empata-com-capivariano-em-amistoso-de-preparacao-para-o-campeonato-mineiro-de-2027.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Lailton marcou o gol do Pousão no confronto disputado em Águas de Lindóia."
+    },
+    {
       "url": "https://ge.globo.com/ce/futebol/times/fortaleza/noticia/2026/12/16/fortaleza-e-advertido-por-divida-com-gustavo-mancha-e-corre-risco-de-novo-transfer-ban.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -1758,12 +1790,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Dinossauro vai enfrentar Potiguar-RN e Iguatu-CE em dezembro; equipe comandada por Leandro Sena iniciou a pré-temporada na última semana."
-    },
-    {
-      "url": "https://ge.globo.com/futebol/times/atletico-mg/noticia/2026/12/16/jornal-argentino-coloca-lateral-do-lyon-no-radar-do-atletico-mg-para-2027.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Tagliafico também interessa a dois grandes times da Argentina; Galo tem Lodi e Pascini na posição."
     },
     {
       "url": "https://ge.globo.com/rj/serra-lagos-norte/noticia/2026/12/16/instituto-transformacao-promove-seminario-de-jiu-jitsu-com-arrecadacao-de-alimentos-em-nova-friburgo.ghtml",
@@ -3458,12 +3484,6 @@
       "excerpt": "Com a chegada de Tássia, o Sampaio Basquete passa a contar com seis jogadoras confirmadas para a próximo ano, entre contratações e renovações."
     },
     {
-      "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/14/liberadas-pelo-inter-atacante-e-goleira-se-casam-e-ficam-fora-da-final-do-gauchao-feminino.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Sole Jaimes e Kelly Chiavaro não enfrentaram o Grêmio na final estadual deste domingo."
-    },
-    {
       "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/noroeste/noticia/2026/12/14/noroeste-contrata-o-lateral-direito-weverton-ex-londrina.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -5010,12 +5030,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Patinho já tem treinador, data da pré-temporada e renovações encaminhadas para o Paraibano 2027."
-    },
-    {
-      "url": "https://ge.globo.com/ba/futebol/times/bahia/noticia/2026/12/10/eleicoes-do-bahia-emerson-ferretti-avalia-gestao-e-coloca-foco-em-esportes-olimpicos-veja-propostas.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Atual presidente, Emerson Ferretti lidera chapa “Bahia, Nosso Futuro, Nossa Raiz”."
     },
     {
       "url": "https://ge.globo.com/sp/campinas-e-regiao/futebol/times/guarani/noticia/2026/12/10/guarani-encontra-dificuldades-para-garantir-permanencias-de-atletas-para-2027.ghtml",
