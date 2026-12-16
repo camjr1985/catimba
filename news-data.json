@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-16T13:47:08Z",
+  "updatedAt": "2026-12-16T14:01:39Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-16T13:47:08Z",
+      "lastSuccessAt": "2026-12-16T14:01:39Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-16T13:47:08Z",
+      "lastSuccessAt": "2026-12-16T14:01:39Z",
       "error": null
     }
   ],
@@ -1767,6 +1767,42 @@
     }
   ],
   "items": [
+    {
+      "id": "a4b6501a8ecacaa228b3",
+      "title": "De projeto social a referência: Ferroviária celebra 25 anos de futebol feminino",
+      "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/futebol/times/ferroviaria/noticia/2026/12/16/de-projeto-social-a-referencia-ferroviaria-celebra-25-anos-de-futebol-feminino.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-16T14:00:01Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/SWeiUzEpSO6S-VNFxDOSXlB1Js8=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/b/6/V1c9ooTLyEFs8XlBtUTQ/55704454409-d518bd2b61-k.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20038"
+      ],
+      "sourceBrief": "Ferroviária vence Bragantino e garante vaga na final do Paulista Feminino A Ferroviária termina 2026 comemorando os 25 anos do time feminino, criado em 2001",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "f9bb0e95de27fe654c7c",
+      "title": "Plano Piloto vence o Brazlândia e conquista título inédito da Copa Brasília",
+      "url": "https://ge.globo.com/df/copa-brasilia-de-futsal/noticia/2026/12/16/plano-piloto-vence-o-brazlandia-e-conquista-titulo-inedito-da-copa-brasilia.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-16T13:52:07Z",
+      "topic": "esportes",
+      "region": "brasil",
+      "imageUrl": null,
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Plano Piloto vence Brazlândia e é campeão da Copa Brasília de Futsal",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
     {
       "id": "f070349063c8eff9bef3",
       "title": "Campeão no UFC, Diego Lopes é recebido com festa em bairro onde nasceu em Manaus; assista",
@@ -3570,23 +3606,6 @@
       "imageCredit": null,
       "clubIds": [],
       "sourceBrief": "Sorteio aponta caminho do Brasil na Copa do Mundo Feminina Um levantamento com 150 atletas das Séries A1 e A2 do Brasileiro, publicado nesta terça-feira,",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "9ca436deb2d2e7256c3a",
-      "title": "Fafs convoca Assembleia Geral Ordinária para definir nova diretoria até 2031",
-      "url": "https://ge.globo.com/ac/noticia/2026/12/15/fafs-convoca-assembleia-geral-ordinaria-para-definir-nova-diretoria-ate-2031.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-15T22:12:52Z",
-      "topic": "esportes",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/R0mobxXgZg1Egq3zxAQeTnFv5yc=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/u/e/szlSy1QTO1D9VfLipARA/104f8487-b601-4205-b911-9bfbde931aea.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "A Federação Acreana de Futebol de Salão (Fafs) divulgou o edital de convocação para a Assembleia Geral Extraordinária no próximo dia 16 de janeiro, em",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -8191,7 +8210,7 @@
     },
     {
       "id": "d12acd8c7d4cd5765d3c",
-      "title": "Bandeirante-SP anuncia sete jogadores e soma mais de 30 reforços para a Série A3",
+      "title": "Bandeirante-SP anuncia oito jogadores e soma mais de 30 reforços para a Série A3",
       "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/bandeirante-sp/noticia/2026/12/14/bandeirante-sp-anuncia-sete-jogadores-e-soma-mais-de-30-reforcos-para-a-serie-a3.ghtml",
       "sourceId": "ge",
       "sourceName": "ge",
@@ -8203,7 +8222,7 @@
       "clubIds": [
         "ge-2202"
       ],
-      "sourceBrief": "Bandeirante de Birigui reativa projeto do futebol feminino para formação de atletas O Bandeirante-SP anunciou mais sete reforços para a Série A3 do Campeonato Paulista",
+      "sourceBrief": "Bandeirante de Birigui reativa projeto do futebol feminino para formação de atletas O Bandeirante-SP anunciou mais oito reforços para a Série A3 do Campeonato Paulista",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -11273,25 +11292,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "520baafab9f6e7a685c4",
-      "title": "Ferroviária anuncia meio-campista Bernardo, ex-Brusque",
-      "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/futebol/times/ferroviaria/noticia/2026/12/11/ferroviaria-anuncia-meio-campista-bernardo-ex-brusque.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-11T16:50:56Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/kxkM26nnoMKOwt47wo00XXtQTzw=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/G/M/GX1IDfRAmWJExA0luWWg/55701682752-29463498a8-o.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20038"
-      ],
-      "sourceBrief": "Técnico Rogério Corrêa fala sobre expectativas para temporada da Ferroviária em 2027 A Ferroviária anunciou nesta sexta-feira a contratação do meio-campista Bernardo, de 24 anos,",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "fb1afd8a7dd8e3b5b1ae",
       "title": "Princesa do Solimões anuncia retorno de Jonas Moreira e contratação de Jackson Pereira para 2027",
       "url": "https://ge.globo.com/am/futebol/times/princesa-do-solimoes/noticia/2026/12/11/princesa-do-solimoes-anuncia-retorno-de-jonas-moreira-e-contratacao-de-jackson-pereira-para-2027.ghtml",
@@ -14104,63 +14104,6 @@
         "cbf-39727"
       ],
       "sourceBrief": "Central do Mercado: as transferências para 2027 em SC O Santa Catarina anunciou mais um reforço para a disputa do Campeonato Catarinense 2027. O volante",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "2d931cac2a04520c8f0f",
-      "title": "Cuiabá contrata auxiliar técnico e treinador do sub-20 do Ceará",
-      "url": "https://ge.globo.com/mt/futebol/times/cuiaba/noticia/2026/12/09/cuiaba-contrata-auxiliar-tecnico-e-treinador-do-sub-20-do-ceara.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-09T13:57:07Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/9MhBeeKUkwdoOeO2lezGq5yGR48=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/h/A/WoQz3aRn6ObBZsHzjGSw/batatais-ceara.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20800"
-      ],
-      "sourceBrief": "Presidente do Cuiabá faz balanço sobre 2026 e projeta próxima temporada O Cuiabá acertou a contratação de Anderson Batatais e Rogério Ferreira para reforçar a",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "d51ea01217f31269327b",
-      "title": "Linense anuncia lateral Vinícius Lago e meia Júlio Rusch para a Série A2",
-      "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/linense/noticia/2026/12/09/linense-anuncia-lateral-vinicius-lago-e-meia-julio-rusch-para-a-serie-a2.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-09T13:56:53Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/j5h55d6kZ16bt2eKZ9M6Ltk1uA8=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/2/A/83OTTbReeVkn2JlAXSKw/snapinsta-1796823710073-1-.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "ge-2213"
-      ],
-      "sourceBrief": "Linense anuncia três reforços para a temporada 2027, incluindo ex-meia do Noroeste O Linense anunciou a contratação de mais dois reforços para a Série A2",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "0706ee28814d879292a2",
-      "title": "Zagueiro campeão da Copa do Nordeste pelo Fortaleza reforça o Hercílo Luz",
-      "url": "https://ge.globo.com/sc/futebol/times/hercilio-luz/noticia/2026/12/09/zagueiro-campeao-da-copa-do-nordeste-pelo-fortaleza-reforca-o-hercilo-luz.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-09T13:53:53Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/izxDiimlP4j5KDaI8doXFsyHk00=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2023/C/J/fChtiWSumpJ3qWcsgyQw/axe-8034-1200x795.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "ge-3032"
-      ],
-      "sourceBrief": "Novo treinador do Hercílio Luz fala sobre metas para 2027 O atual campeão da segunda divisão do Catarinense, o Hercílio Luz anunciou a contratação do",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
