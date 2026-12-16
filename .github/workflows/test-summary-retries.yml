@@ -2,7 +2,7 @@ name: Validar reescrita real de resumos reprovados
 on:
   push:
     branches: [codex/qa-reescrita-noticias-20261216]
-    paths: ['scripts/generate-news-summaries.py', 'scripts/test_generate_news_summaries.py', '.github/workflows/test-summary-retries.yml', 'qa/retry-news-targets.json']
+    paths: ['scripts/generate-news-summaries.py', 'scripts/test_generate_news_summaries.py', '.github/workflows/test-summary-retries.yml', 'qa/retry-news-targets.json', 'qa/fidelity-cases.json']
 permissions:
   contents: read
 jobs:
@@ -48,7 +48,7 @@ jobs:
           python -m pip install --no-cache-dir llama-cpp-python==0.3.38 --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
           python -m pip install --no-cache-dir huggingface_hub==0.36.2
       - name: Reescrever as duas matérias que reprovaram em produção
-        run: python scripts/generate-news-summaries.py --targets qa/retry-news-targets.json --output output/news-generated-summaries.json --limit 2
+        run: python scripts/generate-news-summaries.py --targets qa/retry-news-targets.json --output output/news-generated-summaries.json --limit 2 --check-cases qa/fidelity-cases.json
       - name: Validar os resumos corrigidos pelo publicador real, sem publicar
         run: |
           node scripts/prepare-news-reading.cjs

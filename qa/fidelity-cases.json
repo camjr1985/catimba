@@ -1,0 +1,34 @@
+[
+  {
+    "name": "Inter: cargos explícitos",
+    "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/16/inter-anuncia-julio-rondinelli-como-novo-executivo-de-futebol.ghtml",
+    "paragraphs": [
+      "O Inter anunciou Júlio Rondinelli para a direção executiva de futebol. Rodrigo Weber será gerente de mercado."
+    ],
+    "expectedSupported": true
+  },
+  {
+    "name": "Inter: atributo transferido para a outra pessoa",
+    "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/16/inter-anuncia-julio-rondinelli-como-novo-executivo-de-futebol.ghtml",
+    "paragraphs": [
+      "Júlio Rondinelli e Rodrigo Weber nasceram em Diadema, em São Paulo. Ambos têm 48 anos e foram anunciados pelo Inter."
+    ],
+    "expectedSupported": false
+  },
+  {
+    "name": "Danilo: proposta e preço de cada parte",
+    "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/16/indefinicao-de-novo-tecnico-e-desejo-por-mais-dinheiro-travam-venda-de-danilo-pelo-botafogo.ghtml",
+    "paragraphs": [
+      "O Palmeiras ofereceu cerca de 15 milhões de euros e Rômulo por Danilo. O Botafogo pediu inicialmente 25 milhões de euros e ainda depende da definição do técnico."
+    ],
+    "expectedSupported": true
+  },
+  {
+    "name": "Danilo: comprador e vendedor invertidos",
+    "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/16/indefinicao-de-novo-tecnico-e-desejo-por-mais-dinheiro-travam-venda-de-danilo-pelo-botafogo.ghtml",
+    "paragraphs": [
+      "O Botafogo ofereceu 15 milhões de euros ao Palmeiras por Danilo. O Palmeiras pede 25 milhões para vender o volante ao clube carioca."
+    ],
+    "expectedSupported": false
+  }
+]

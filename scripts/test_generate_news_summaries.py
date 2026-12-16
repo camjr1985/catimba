@@ -12,6 +12,35 @@ URL='https://ge.globo.com/futebol/times/gremio/noticia/2026/12/16/atacante.ghtml
 TITLE='Grêmio negocia contratação de atacante'
 
 class SummaryTests(unittest.TestCase):
+    def test_semantic_verdict_is_strict_and_cannot_fail_open(self):
+        summary.require_supported_claims(json.dumps({'reason':'Todos os fatos estão explícitos.','supported':True}))
+        with self.assertRaises(summary.UnsupportedClaims):
+            summary.require_supported_claims(json.dumps({'reason':'Atributo da pessoa errada.','supported':False}))
+        try:
+            summary.require_supported_claims('{}')
+        except ValueError as error:
+            self.assertNotIsInstance(error,summary.UnsupportedClaims)
+        for verdict in [{'reason':'A origem foi atribuída à pessoa errada.','supported':False},{'reason':'ok','supported':'true'},{'supported':True},{'reason':'ok','supported':True,'skip':True}]:
+            with self.assertRaises(ValueError):summary.require_supported_claims(json.dumps(verdict))
+
+    def test_semantic_rejection_triggers_a_rewrite_with_the_same_verified_source(self):
+        source,valid=self.repair_fixture()
+        checks=[]
+        def verify(paragraphs,used):
+            checks.append(used['text'])
+            if len(checks)==1:raise ValueError('semantic check rejected: pessoa errada')
+        prompts=[]
+        result=summary.repair_rejected_draft(valid,source,lambda p:(prompts.append(p) or valid),verify=verify)
+        self.assertEqual(result['repairs'],1)
+        self.assertIn('pessoa errada',prompts[0])
+        self.assertEqual(checks[-1],source['repairText'])
+
+    def test_numeric_increase_cannot_invert_the_same_unit(self):
+        source={'title':'Botafogo negocia Danilo','subtitle':'Valores em negociação.','text':'O Botafogo pediu 25 milhões de euros. A proposta com jogadores é avaliada em 21 milhões de euros.'}
+        draft={'paragraphs':['Botafogo eleva o valor de 25 milhões para 21 milhões de euros na negociação de Danilo.','O clube ainda depende da definição do técnico para avaliar as condições apresentadas.']}
+        with self.assertRaisesRegex(ValueError,'numeric direction'):
+            summary.validate_draft(json.dumps(draft),source)
+
     def test_private_fact_notes_use_only_source_numbers_and_never_become_a_published_record(self):
         source={'title':TITLE,'subtitle':'O acordo não foi fechado.','text':'O Grêmio negocia para 2027.','repairText':'O Grêmio negocia para 2027 e avalia um contrato.'}
         raw=json.dumps({'facts':['Grêmio negocia para 2027.','O acordo depende do contrato.']})
