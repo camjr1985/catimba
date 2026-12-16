@@ -6,7 +6,9 @@ A síntese é redigida por Qwen2.5-7B-Instruct, executado localmente em CPU no r
 
 O texto precisa passar por validação de estrutura, extensão, nomes e números presentes na fonte, negociações não promovidas a negócios fechados e reprodução literal excessiva. Essas verificações reduzem erros; não equivalem a revisão humana universal. A apresentação identifica a síntese como automática no crédito da leitura, sem atribuir opiniões a Carlinhos ou Tiba.
 
-Um rascunho reprovado recebe até duas tentativas adicionais de reescrita no mesmo modelo local. Cada tentativa recebe o motivo da rejeição, a extensão anterior e até quatro parágrafos inteiros da mesma matéria, limitados a 260 palavras. O resultado precisa passar novamente pelos mesmos critérios. Texto curto é reescrito com fatos da fonte; não é completado com frases genéricas nem cortado para caber. Se ainda reprovar, continua pendente para a próxima atualização.
+Resumos curtos e completos são aceitos a partir de 25 palavras. Não há exigência de chegar a 40 palavras quando o fato já foi explicado; frases genéricas de benefício, substituições não relatadas e anúncios oficiais sem apoio na fonte são recusados. O leitor usa o mesmo limite do publicador e mantém os parágrafos inteiros.
+
+Um rascunho reprovado recebe até duas tentativas adicionais de reescrita no mesmo modelo local. Cada tentativa usa o motivo da rejeição, a extensão anterior e notas extraídas de até quatro parágrafos inteiros da mesma matéria, limitados a 260 palavras. O resultado precisa passar novamente pelos critérios de fidelidade. Texto curto não é completado com frases genéricas nem cortado para caber. Se ainda reprovar, continua pendente para a próxima atualização.
 
 Na reescrita, o modelo primeiro organiza de duas a três notas factuais curtas, nomeando os agentes e suas ações. A redação nova usa essas notas e o motivo da rejeição; o rascunho descartado não volta como texto-base. As notas permanecem apenas na memória do processo, não viram matéria nem arquivo publicado. O resumo final continua sendo validado contra os parágrafos originais completos, inclusive nomes, números e negociações.
 

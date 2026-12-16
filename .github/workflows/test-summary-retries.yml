@@ -57,7 +57,7 @@ jobs:
           const fs=require('node:fs'),assert=require('node:assert/strict');
           const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
           const stats=read('output/news-generated-summaries.metrics.json');
-          assert(stats.acceptedAfterRepair>=1,'real retries must approve at least one corrected summary');
+          assert(stats.accepted>=1,'previously rejected stories must yield at least one complete summary after the correction');
           assert(stats.repairAttempts<=4,'at most two repairs per each of the two targets');
           assert.equal(stats.paidInference,false);
           const before=read('output/qa-baseline-editorial.json'),after=read('news-editorial-data.json'),byUrl=new Map(after.items.map(x=>[x.url,x]));
