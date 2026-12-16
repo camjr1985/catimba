@@ -183,7 +183,7 @@ def main():
         if digest.hexdigest()!=MODEL_SHA256:
             raise ValueError('model weights integrity mismatch')
         model=Llama(model_path=model_path,n_ctx=4096,n_threads=2,n_gpu_layers=0,verbose=False)
-        grammar=LlamaGrammar.from_json_schema(json.dumps({'type':'object','properties':{'paragraphs':{'type':'array','items':{'type':'string','maxLength':450},'minItems':2,'maxItems':2}},'required':['paragraphs'],'additionalProperties':False}),verbose=False)
+        grammar=LlamaGrammar.from_json_schema(json.dumps({'type':'object','properties':{'paragraphs':{'type':'array','items':{'type':'string'},'minItems':2,'maxItems':2}},'required':['paragraphs'],'additionalProperties':False}),verbose=False)
         for target, source in sources:
             started = time.monotonic()
             prompt = ('Você é redator de um portal de futebol brasileiro. Escreva uma síntese ORIGINAL, direta e clara, de 40 a 65 palavras, em dois parágrafos curtos e no máximo três frases. '
