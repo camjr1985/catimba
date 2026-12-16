@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-16T22:09:16Z",
+  "updatedAt": "2026-12-16T22:37:28Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-16T22:09:16Z",
+      "lastSuccessAt": "2026-12-16T22:37:28Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-16T22:09:16Z",
+      "lastSuccessAt": "2026-12-16T22:37:28Z",
       "error": null
     }
   ],
@@ -1768,6 +1768,131 @@
   ],
   "items": [
     {
+      "id": "3c7c358e1fa79840aa10",
+      "title": "Guarani anuncia ex-Ponte, rescinde com zagueiro e tem retorno de atacante",
+      "url": "https://ge.globo.com/sp/campinas-e-regiao/futebol/times/guarani/noticia/2026/12/16/guarani-anuncia-ex-ponte-rescinde-com-zagueiro-e-tem-retorno-de-atacante.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-16T22:37:02Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/lVThJn3flTbbidXg0lIzzwNqd-Y=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/c/K/ruaR5GSdKd4dqpNlPHng/55063908126-aa1c60bec0-k.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20024"
+      ],
+      "sourceBrief": "Bugre chega a três contratações oficializadas para a próxima temporada.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "5525e9f7e43a237a3e71",
+      "title": "Santa Cruz de Natal inicia sequência de amistosos antes da estreia no Campeonato Potiguar",
+      "url": "https://ge.globo.com/rn/futebol/times/santa-cruz-fc-rn/noticia/2026/12/16/santa-cruz-de-natal-inicia-sequencia-de-amistosos-antes-da-estreia-no-campeonato-potiguar.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-16T22:33:24Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/yQq53lEDEsXMo3IQjiA7IJy2bQY=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/P/Z/moXM4pSNGL54vJfQWB5g/lucas.jpeg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Tricolor enfrenta o sub-20 do América-RN neste sábado e tem amistoso marcado contra o Botafogo-PB no dia 30, em João Pessoa.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "2dde5557e170b4617219",
+      "title": "Times de MS já sabem quando vão estrear na Copa São Paulo 2027",
+      "url": "https://ge.globo.com/ms/noticia/2026/12/16/times-de-ms-ja-sabem-quando-vao-estrear-na-copa-sao-paulo-2027.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-16T22:19:01Z",
+      "topic": "esportes",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/xey8sadlXEGsk9L7EhwIEzz2YFQ=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/L/C/BDqCLzT7CzEHgOLDsNrQ/tacacopinha2026.png",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Os representantes do Estado enfrentam adversários com maior investimento e tradição nas categorias de base, cenário que aumenta o desafio na busca por resultados expressivos.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "9ae157557caba8e7eab1",
+      "title": "Com contratados, remanescentes e garotos da base, Paysandu desenha time para 2027",
+      "url": "https://ge.globo.com/pa/futebol/times/paysandu/noticia/2026/12/16/com-contratados-remanescentes-e-garotos-da-base-paysandu-desenha-time-para-2027.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-16T22:16:52Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/t6q6nKT-Tvm8XxOeFg7stoFnOcg=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/Y/D/2BQhbrS7SI4OHguhSkMA/55698508982-66015c0c6d-k-1-.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20017"
+      ],
+      "sourceBrief": "Time Bicolor completou 10 dias de pré-temporada sob o comando de Ignácio Neto; diretoria segue ativa no mercado em busca de novos reforços.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "7491c13d670377645953",
+      "title": "Corinthians notifica ex-presidentes a ressarcir prejuízos ao clube por irregularidades; veja valores",
+      "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/16/corinthians-notifica-ex-presidentes-a-ressarcir-prejuizos-ao-clube-por-irregularidades-veja-valores.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-16T22:16:03Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/CwdCPRGNDXB0Q97D6N3f-CVvlwc=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2025/B/G/IRzsl3QKGFJ6JgFDzllw/carrossel-expresidentes-corinthians.png",
+      "imageCredit": null,
+      "clubIds": [
+        "corinthians"
+      ],
+      "sourceBrief": "Armando Mendonça, presidente em exercício do Corinthians, assina notificações extrajudiciais enviadas a Andrés Sanchez, Duílio Monteiro Alves e Augusto Melo.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "0cb7612ace57afa94336",
+      "title": "Simone Biles será treinadora convidada de equipe universitária de ginástica nos EUA",
+      "url": "https://ge.globo.com/ginastica-artistica/noticia/2026/12/16/simone-biles-sera-treinadora-convidada-de-equipe-universitaria-de-ginastica-nos-eua.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-16T22:09:43Z",
+      "topic": "esportes",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/_0i2MmZ9yYRUQYleA-divEAh83s=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/8/x/0IxKkzQ5GHecoTDVmVrA/2026-10-24t122917z-1736042872-up1emao0xfr7m-rtrmadp-3-gymnastics-world.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Dona de sete ouros olímpicos, americana participará de competição da Universidade da Geórgia em janeiro de 2027.",
+      "author": null,
+      "displayTimeZone": "America/New_York",
+      "displayTimeZoneLabel": "Nova York"
+    },
+    {
+      "id": "c66dc529ca3bf6e5c5eb",
+      "title": "Veja a tabela detalhada dos times tocantinenses na 1ª fase da Copa do Brasil 2027",
+      "url": "https://ge.globo.com/to/futebol/copa-do-brasil/noticia/2026/12/16/veja-a-tabela-detalhada-dos-times-tocantinenses-na-1a-fase-da-copa-do-brasil-2027.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-16T22:09:00Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/bgpFw_Sg_LGbO_-h5Ms61-jUa8g=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/7/n/LqjU4WTRmt3BIa0GsHQg/tacacopadobrasil.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "União recebe o Sport Sinop-MT na terça-feira (5) e Gurupi visita o Luverdense-MT na quinta (7).",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
       "id": "0e52b01b43ff286c7952",
       "title": "Supercopa de Futsal 2027: confira clubes classificados e formato de disputa",
       "url": "https://ge.globo.com/pi/futsal/noticia/2026/12/16/supercopa-de-futsal-2027-confira-clubes-classificados-e-formato-de-disputa.ghtml",
@@ -1874,7 +1999,7 @@
       "clubIds": [
         "flamengo"
       ],
-      "sourceBrief": "Volante vira desfalque na Supercopa, Carioca e no início do Brasileirão; decisão ainda cabe recurso.",
+      "sourceBrief": "Volante vira desfalque na Supercopa, Carioca e no início do Brasileiro e da Libertadores; decisão ainda cabe recurso.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -3066,23 +3191,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "842dea47dcfdb11f4a5f",
-      "title": "Vôlei Itaquá rescinde contrato com oposto iraniano Porya Yali",
-      "url": "https://ge.globo.com/sp/mogi-das-cruzes-suzano/volei/noticia/2026/12/16/volei-itaqua-rescinde-contrato-com-oposto-iraniano-porya-yali.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-16T17:48:50Z",
-      "topic": "esportes",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/Ak-VsY2WbLmcHahlBfyIAb2WxEs=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/i/7/t9uWHuQIekHDUH8EAVmQ/saveclip.app-948387852-18661039864005279-5628890796847618953-n.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Jogador deve retornar ao Irã após acordo com o clube; diretoria busca substituto para a sequência da Superliga B.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "d4f2e1421e737bd13c37",
       "title": "River-PI anuncia meia Jotta, ex-Pérolas Negras, para disputa do Campeonato Piauiense 2027",
       "url": "https://ge.globo.com/pi/futebol/noticia/2026/12/16/river-pi-anuncia-meia-jotta-ex-perolas-negras-para-disputa-do-campeonato-piauiense-2027.ghtml",
@@ -4102,23 +4210,6 @@
       "imageCredit": null,
       "clubIds": [],
       "sourceBrief": "Conmebol terá três países-sedes, três vagas pelas eliminatórias e mais duas em disputa em mata-mata com outros continentes.",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
-    },
-    {
-      "id": "8a5b7a48439031cb645b",
-      "title": "Primeira Descida #195 analisa viradas dramáticas e projeta playoffs da NFL",
-      "url": "https://ge.globo.com/futebol-americano/nfl/noticia/2026/12/16/primeira-descida-195-analisa-viradas-dramaticas-e-projeta-playoffs-da-nfl.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-16T11:00:00Z",
-      "topic": "esportes",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/lK0GcpZSNAa36tHEo95EtCoVRh0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/v/w/xRA0EETzyv9TtNhwQ0fw/afp-20261213-2309734045-v1-highres-tampabaybuccaneersvbaltimoreravens.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Episódio do podcast repassa vitórias emocionantes da Semana 14 e comenta cenários de classificação à pós-temporada, enfatizando a briga na disputada na Conferência Nacional (NFC).",
       "author": null,
       "displayTimeZone": "Europe/Lisbon",
       "displayTimeZoneLabel": "Lisboa"
@@ -5459,25 +5550,6 @@
         "vitoria"
       ],
       "sourceBrief": "Atacante encerra segunda passagem pelo Rubro-Negro com 29 jogos e 677 minutos em campo.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "167ab6e216581681c1ba",
-      "title": "Corinthians consegue liminar na Justiça e derruba rescisão do contrato de Yuri Alberto",
-      "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/15/corinthians-consegue-liminar-na-justica-e-derruba-rescisao-do-contrato-de-yuri-alberto.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-15T20:41:02Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/niHGhsLiIj4FjkwOudP-VELNiHE=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/Q/R/hDFq4AReGuILrhBCoVbg/rib8753.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "corinthians"
-      ],
-      "sourceBrief": "Departamento jurídico do Timão obteve parecer favorável da Justiça do Trabalho e agora busca negociação com o estafe do atacante.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -9738,25 +9810,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "0aed4109e9fe39a9deb5",
-      "title": "Paysandu e Caio Mello chegam em acordo por renovação",
-      "url": "https://ge.globo.com/pa/futebol/times/paysandu/noticia/2026/12/12/paysandu-e-caio-mello-chegam-em-acordo-por-renovacao.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-12T20:05:59Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/zpBOhdJ6tia7U8OShzk5XUt09WY=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/Y/Z/o8SvO8S0G7g6imk07B2A/55123771200-88e1b75b19-k.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20017"
-      ],
-      "sourceBrief": "Titular da equipe em 2026, volante conquistou três título do Papão neste ano.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "33985dee093aaa8c17c3",
       "title": "Remo renova com goleiro Ygor Vinhas",
       "url": "https://ge.globo.com/pa/futebol/times/remo/noticia/2026/12/12/remo-renova-com-goleiro-ygor-vinhas.ghtml",
@@ -12480,42 +12533,6 @@
         "ge-308"
       ],
       "sourceBrief": "Jogador de 23 anos vai defender a equipe na Série A2 e no Brasileiro da Série D.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "a58e4871132f2ca8be09",
-      "title": "Sorteio da fase prévia da Libertadores 2027: veja data e horário",
-      "url": "https://ge.globo.com/pr/futebol/libertadores/noticia/2026/12/09/sorteio-da-fase-previa-da-libertadores-2027-veja-data-e-horario.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-09T22:30:29Z",
-      "topic": "futebol",
-      "region": "america-do-sul",
-      "imageUrl": "https://s2-ge.glbimg.com/BvUVJqmuaar7TpNNteaiQR_ZHAo=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2025/C/X/L0IAzeSCKyTqzN4cmYSw/gettyimages-2249085677.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Athletico-PR e Santos, neste momento, são os clubes brasileiros envolvidos no evento.",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
-    },
-    {
-      "id": "08b57ef6c6e8a0aa2097",
-      "title": "Leomir elogia intensidade do elenco do Vitória-ES nos primeiros dias da pré-temporada",
-      "url": "https://ge.globo.com/es/futebol/times/vitoria-es/noticia/2026/12/09/leomir-elogia-intensidade-do-elenco-do-vitoria-es-nos-primeiros-dias-da-pre-temporada.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-09T22:15:27Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/7IATfV_tlj9va3BaBvKIhFPGY2M=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/3/o/UGW4svRMKBL7IghNOviQ/vfc-6922-1-.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20081"
-      ],
-      "sourceBrief": "Elenco alvianil passa por exames clínicos e físicos e aumenta carga dos trabalhos em campo e na academia sob o comando do treinador.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
