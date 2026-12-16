@@ -227,10 +227,14 @@ def require_supported_claims(raw):
 
 
 def claims_prompt(paragraphs,source):
-    return ('Compare o resumo com a fonte. Julgue TODAS as afirmações, não apenas os nomes. '
+    return ('Tarefa de implicação textual: a FONTE sustenta as afirmações do RESUMO? '
+            'Julgue somente o que está escrito no RESUMO. Não revise a veracidade da própria fonte. '
+            'Não invente afirmações para depois recusá-las. Datas, currículo ou detalhes presentes somente na fonte podem ser omitidos do resumo; omissão não é contradição. '
+            'Julgue TODAS as afirmações do resumo, não apenas os nomes. '
             'Recuse se um dado de uma pessoa foi atribuído a outra, se comprador e vendedor foram trocados, se oferta, preço pedido e avaliação foram confundidos, ou se foi inventado início, origem, benefício, decisão ou condição. '
             'Um número existir na fonte não prova que foi usado corretamente. Só marque supported=true quando todas as relações estiverem sustentadas. '
-            'Dê uma razão curta e depois o veredito, apenas JSON: {"reason":"...","supported":false}.\n'
+            'Se houver erro, a razão deve identificar a afirmação EXATA do resumo que a fonte não sustenta. Se todas estiverem sustentadas, marque true. '
+            'Não procure obrigatoriamente um erro. Dê uma razão curta e depois o veredito, apenas JSON: {"reason":"...","supported":false}.\n'
             'TÍTULO: '+source['title']+'\nFONTE:\n'+source.get('repairText',source['text'])+'\nRESUMO A CONFERIR:\n'+'\n\n'.join(paragraphs))
 
 
