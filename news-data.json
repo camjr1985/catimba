@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-16T06:30:28Z",
+  "updatedAt": "2026-12-16T07:09:43Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-16T06:30:28Z",
+      "lastSuccessAt": "2026-12-16T07:09:43Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-16T06:30:28Z",
+      "lastSuccessAt": "2026-12-16T07:09:43Z",
       "error": null
     }
   ],
@@ -33,7 +33,7 @@
     {
       "clubId": "atletico-mg",
       "url": "https://pox.globo.com/rss/ge/futebol/times/atletico-mg/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "athletico-pr",
@@ -58,7 +58,7 @@
     {
       "clubId": "cruzeiro",
       "url": "https://pox.globo.com/rss/ge/futebol/times/cruzeiro/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "fluminense",
@@ -78,17 +78,17 @@
     {
       "clubId": "mirassol",
       "url": "https://pox.globo.com/rss/ge/sp/tem-esporte/futebol/times/mirassol/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "red-bull-bragantino",
       "url": "https://pox.globo.com/rss/ge/sp/vale-do-paraiba-regiao/futebol/times/bragantino/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "remo",
       "url": "https://pox.globo.com/rss/ge/pa/futebol/times/remo/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "santos",
@@ -113,17 +113,17 @@
     {
       "clubId": "bahia",
       "url": "https://pox.globo.com/rss/ge/ba/futebol/times/bahia/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "chapecoense",
       "url": "https://pox.globo.com/rss/ge/sc/futebol/times/chapecoense/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "cbf-59897",
       "url": "https://pox.globo.com/rss/ge/futebol/times/america-mg/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "cbf-59896",
@@ -138,27 +138,27 @@
     {
       "clubId": "cbf-20058",
       "url": "https://pox.globo.com/rss/ge/sc/futebol/times/avai/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "cbf-56654",
       "url": "https://pox.globo.com/rss/ge/sp/ribeirao-preto-e-regiao/futebol/times/botafogo-sp/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "cbf-20031",
       "url": "https://pox.globo.com/rss/ge/ce/futebol/times/ceara/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "cbf-20032",
       "url": "https://pox.globo.com/rss/ge/al/futebol/times/crb/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "cbf-20019",
       "url": "https://pox.globo.com/rss/ge/sc/futebol/times/criciuma/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "cbf-20800",
@@ -168,7 +168,7 @@
     {
       "clubId": "cbf-63238",
       "url": "https://pox.globo.com/rss/ge/ce/futebol/times/fortaleza/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "cbf-20028",
@@ -178,17 +178,17 @@
     {
       "clubId": "cbf-31514",
       "url": "https://pox.globo.com/rss/ge/sp/tem-esporte/futebol/times/novorizontino/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "cbf-20027",
       "url": "https://pox.globo.com/rss/ge/rs/futebol/times/juventude/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "cbf-62726",
       "url": "https://pox.globo.com/rss/ge/pr/futebol/times/londrina/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "cbf-20023",
@@ -203,12 +203,12 @@
     {
       "clubId": "cbf-20037",
       "url": "https://pox.globo.com/rss/ge/sp/campinas-e-regiao/futebol/times/ponte-preta/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "cbf-31790",
       "url": "https://pox.globo.com/rss/ge/sp/futebol/times/sao-bernardo/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "cbf-20010",
@@ -218,12 +218,12 @@
     {
       "clubId": "cbf-20079",
       "url": "https://pox.globo.com/rss/ge/go/futebol/times/vila-nova/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "cbf-64052",
       "url": "https://pox.globo.com/rss/ge/am/futebol/times/amazonas-fc/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "cbf-20164",
@@ -248,12 +248,12 @@
     {
       "clubId": "cbf-20062",
       "url": "https://pox.globo.com/rss/ge/rs/futebol/times/caxias/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "cbf-64368",
       "url": "https://pox.globo.com/rss/ge/se/futebol/times/confianca/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "cbf-20038",
@@ -273,7 +273,7 @@
     {
       "clubId": "cbf-20024",
       "url": "https://pox.globo.com/rss/ge/sp/campinas-e-regiao/futebol/times/guarani/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "cbf-20107",
@@ -313,12 +313,12 @@
     {
       "clubId": "cbf-20065",
       "url": "https://pox.globo.com/rss/ge/rj/sul-do-rio-costa-verde/futebol/times/volta-redonda/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "cbf-20379",
       "url": "https://pox.globo.com/rss/ge/rs/futebol/times/ypiranga-rs/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "cbf-20042",
@@ -338,7 +338,7 @@
     {
       "clubId": "cbf-20782",
       "url": "https://pox.globo.com/rss/ge/pa/futebol/times/aguia-de-maraba/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "cbf-53914",
@@ -353,12 +353,12 @@
     {
       "clubId": "cbf-62025",
       "url": "https://pox.globo.com/rss/ge/rn/futebol/times/america-rn/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "cbf-21889",
       "url": "https://pox.globo.com/rss/ge/go/futebol/times/aparecidense/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "cbf-21745",
@@ -378,7 +378,7 @@
     {
       "clubId": "cbf-56804",
       "url": "https://pox.globo.com/rss/ge/pr/futebol/times/azuriz/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "cbf-62652",
@@ -418,7 +418,7 @@
     {
       "clubId": "cbf-35522",
       "url": "https://pox.globo.com/rss/ge/al/futebol/times/cse/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "cbf-20432",
@@ -433,7 +433,7 @@
     {
       "clubId": "cbf-35775",
       "url": "https://pox.globo.com/rss/ge/pi/futebol/times/fluminense-pi/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "cbf-32816",
@@ -458,7 +458,7 @@
     {
       "clubId": "cbf-64810",
       "url": "https://pox.globo.com/rss/ge/rs/futebol/times/brasil-de-pelotas/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "cbf-53757",
@@ -493,12 +493,12 @@
     {
       "clubId": "cbf-20380",
       "url": "https://pox.globo.com/rss/ge/ac/futebol/times/independencia/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "cbf-37539",
       "url": "https://pox.globo.com/rss/ge/go/futebol/times/inhumas/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "cbf-21817",
@@ -513,7 +513,7 @@
     {
       "clubId": "cbf-20076",
       "url": "https://pox.globo.com/rss/ge/sc/futebol/times/joinville/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "cbf-35212",
@@ -523,7 +523,7 @@
     {
       "clubId": "cbf-35680",
       "url": "https://pox.globo.com/rss/ge/se/futebol/times/lagarto/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "cbf-60415",
@@ -533,7 +533,7 @@
     {
       "clubId": "cbf-20816",
       "url": "https://pox.globo.com/rss/ge/pr/futebol/times/cianorte/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "cbf-21725",
@@ -548,7 +548,7 @@
     {
       "clubId": "cbf-59116",
       "url": "https://pox.globo.com/rss/ge/pe/caruaru-regiao/futebol/times/maguary/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "cbf-59102",
@@ -593,7 +593,7 @@
     {
       "clubId": "cbf-20050",
       "url": "https://pox.globo.com/rss/ge/am/futebol/times/nacional-am/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "cbf-20082",
@@ -648,7 +648,7 @@
     {
       "clubId": "cbf-63322",
       "url": "https://pox.globo.com/rss/ge/mg/sul-de-minas/futebol/times/pouso-alegre-fc/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "cbf-59905",
@@ -663,7 +663,7 @@
     {
       "clubId": "cbf-55531",
       "url": "https://pox.globo.com/rss/ge/pe/futebol/times/retro/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "cbf-62546",
@@ -1768,6 +1768,362 @@
   ],
   "items": [
     {
+      "id": "35ca146bb8c74f81541e",
+      "title": "Sem Ganso, quem deve ser o próximo camisa 10 do Fluminense? Veja os últimos e vote na enquete",
+      "url": "https://ge.globo.com/futebol/times/fluminense/noticia/2026/12/16/sem-ganso-quem-deve-ser-o-proximo-camisa-10-do-fluminense-veja-os-ultimos-e-vote-na-enquete.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-16T07:00:01Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/v5UDuwISFXpMHev8ByR4BUuLCNE=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/A/a/51fkY6TrWJlWkoxalOZQ/dur-1545.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "fluminense"
+      ],
+      "sourceBrief": "Bastidores do adeus: saiba detalhes da situação de Ganso no Fluminense A história de Ganso com o Fluminense chegou ao fim na última sexta-feira. Com",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "347064d7810909679a0c",
+      "title": "São Paulo pode começar 2027 com apenas um zagueiro à disposição; entenda o cenário",
+      "url": "https://ge.globo.com/futebol/times/sao-paulo/noticia/2026/12/16/sao-paulo-pode-comecar-2027-com-apenas-um-zagueiro-a-disposicao-entenda-o-cenario.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-16T07:00:01Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/13fWrNfS1hHUsC9_srWzZv7waWs=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/U/R/SgsO2ASkybBXuGMrE7VA/objetivo-concluido-campeao-da-copinha-2025-isso-e-sao-paulo-futebol-clube-1-.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "sao-paulo"
+      ],
+      "sourceBrief": "Cédric desabafa após ser afastado pelo São Paulo: “Nunca tinha vivido isso” O setor defensivo do São Paulo promete, por enquanto, ser um problema para",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "856c6abfd6109384609b",
+      "title": "Conheça os jogadores do Athletico para a disputa do Paranaense 2027",
+      "url": "https://ge.globo.com/pr/futebol/times/athletico-pr/noticia/2026/12/16/conheca-os-jogadores-do-athletico-para-a-disputa-do-paranaense-2027.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-16T07:00:01Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/hlSK8m7-Syvyn9KJbpq4fHQd1j4=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/k/l/KCmEIFRYOBQGLA2mhqOA/20261214203647-4b657c-scaled.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "athletico-pr"
+      ],
+      "sourceBrief": "Como fica o futuro de Viveros no Athletico? O Athletico iniciou nesta semana a preparação do grupo de aspirantes para a disputa do Campeonato Paranaense",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "b47ddaa1cd0248970edc",
+      "title": "PSG colhe frutos do sucesso em campo e fatura quase R$ 5 bilhões",
+      "url": "https://ge.globo.com/futebol/futebol-internacional/copa-intercontinental/noticia/2026/12/16/psg-colhe-frutos-do-sucesso-em-campo-e-fatura-quase-r-5-bilhoes.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-16T07:00:00Z",
+      "topic": "futebol",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/qwpFOqOgG-3Q2OPdCwd2jRM_o-0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/w/R/uLfuoYRkqRMIIAnWje6w/psg.avif",
+      "imageCredit": null,
+      "clubIds": [
+        "world-espn-160"
+      ],
+      "sourceBrief": "Como o PSG chega na Copa Intercontinental? Gringolândia analisa O Paris Saint-Germain fechou a temporada passada (2025/26) com receita total de 802,1 milhões de euros,",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
+      "id": "1759b5dfeba18453ad9a",
+      "title": "Revelação do Atlético-MG entra em ranking de laterais mais eficientes do continente; veja lista",
+      "url": "https://ge.globo.com/futebol/times/atletico-mg/noticia/2026/12/16/revelacao-do-atletico-mg-entra-em-ranking-de-laterais-mais-eficientes-do-continente-veja-lista.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-16T07:00:00Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/lSOONJalErFEjbZNJfkzFM15UiM=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/B/M/ZiFXldRdybOeboAFAvHA/55582108197-974ce675b4-k.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "atletico-mg"
+      ],
+      "sourceBrief": "Gol de dentro da área de Kauã Pascini do Atlético-MG contra o Ceará Um dos atletas de base que ganhou espaço com Eduardo Domínguez, em",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "86b498cc28e2c844d9bf",
+      "title": "Do melhor ao pior: veja o ranking das contratações do Botafogo em 2026",
+      "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/16/do-melhor-ao-pior-veja-o-ranking-das-contratacoes-do-botafogo-em-2026.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-16T07:00:00Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/ZLkY5T4EAc3h19iKSilS7sp-Td8=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/y/r/AODzzSRtaQtkgqmMBqlA/dur-1025.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "botafogo"
+      ],
+      "sourceBrief": "Voz do Setorista: Letícia Marques conta um pouco do planejamento do Botafogo para 2027 Ao longo do ano de 2026, 19 jogadores chegaram ao Botafogo,",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "5d41590f43b7c36aab69",
+      "title": "Corinthians tem indefinições sobre renovações para 2027; veja quem fica e quem pode sair",
+      "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/16/corinthians-tem-indefinicoes-sobre-renovacoes-para-2027-veja-quem-fica-e-quem-pode-sair.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-16T07:00:00Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/QpK2HPg6XfQDyEjX8hwOjn4UccQ=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/S/I/LGmCZJSnWO1kiX0x4U9Q/rib8051.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "corinthians"
+      ],
+      "sourceBrief": "Torcedores do Corinthians opinam sobre a saída de Yuri Alberto O Corinthians intensificará as reuniões no CT Joaquim Grava para definir o planejamento para a",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "f47ed753dda8981c150c",
+      "title": "Laterais resolvidas? Veja o que Cruzeiro planeja após renovações de William e Villalba",
+      "url": "https://ge.globo.com/futebol/times/cruzeiro/noticia/2026/12/16/laterais-resolvidas-veja-o-que-cruzeiro-planeja-apos-renovacoes-de-william-e-villalba.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-16T07:00:00Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/vRWTDVTKGGqYImYoNdKb-ddzZJA=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/t/0/OBI5nNQwm4pvEVEUCX7A/55673494924-1aa4a160c2-k.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "cruzeiro"
+      ],
+      "sourceBrief": "Voz do setorista atualiza mercado do Cruzeiro O mercado do futebol brasileiro ainda caminha a passos lentos, e o Cruzeiro se encaixa na forma como",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "84c87f0822f321262378",
+      "title": "Satisfeito com o elenco, Flamengo evita loucuras e planeja a janela de olho em oportunidades de mercado",
+      "url": "https://ge.globo.com/futebol/times/flamengo/noticia/2026/12/16/satisfeito-com-o-elenco-flamengo-evita-loucuras-e-planeja-a-janela-de-olho-em-oportunidades-de-mercado.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-16T07:00:00Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/Xmhbv4gFa_SABe5Lb58iKJ61sPo=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/v/v/oSa0lWQ3Cayz4xTuVOhg/whatsapp-image-2026-11-25-at-11.24.48.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "flamengo"
+      ],
+      "sourceBrief": "O que esperar do Flamengo? Troca de Passes projeta início de 2027 O Flamengo passou por várias mudanças no departamento de futebol para descentralizar decisões",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "718c540704aa4f25860f",
+      "title": "Veja o que o Palmeiras oferece ao Botafogo em proposta por Danilo",
+      "url": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/12/16/veja-o-que-o-palmeiras-oferece-ao-botafogo-em-proposta-por-danilo.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-16T07:00:00Z",
+      "topic": "palmeiras",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/CSJjRrFIilGOQwhcKL6xkVhQBbM=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/Z/V/QREfzdQj6j8IFVRRagkA/55210433654-ecfcd7d079-k.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "palmeiras"
+      ],
+      "sourceBrief": "Palmeiras abriu conversas para contratar Danilo, do Botafogo | Voz do Setorista Palmeiras Em conversas com o Botafogo para tentar a contratação de Danilo, o",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "b463a5bd00c54e1ebdfb",
+      "title": "CRB x Mixto-PB pela Copa Maria Bonita 2026: onde assistir ao vivo, horário e detalhes",
+      "url": "https://ge.globo.com/pb/futebol/futebol-feminino/copa-maria-bonita/noticia/2026/12/16/crb-x-mixto-pb-pela-copa-maria-bonita-2026-onde-assistir-ao-vivo-horario-e-detalhes.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-16T07:00:00Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/v8lOwHrF7EmMmaVjLE63Qcyqb2E=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/F/c/B01e6YRsq5plzqWiTZUg/55424075483-19c4a3db84-5k.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Mixto-PB representa Paraíba na Copa Maria Bonita, que começa hoje CRB e Mixto-PB ficarão frente a frente nesta quarta-feira (16), às 15h, na Ilha do",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "96be1462158226c0789c",
+      "title": "Botafogo-PB não desiste e ainda sonha com Rodolfo para a Série C do Brasileiro de 2027",
+      "url": "https://ge.globo.com/pb/futebol/times/botafogo-pb/noticia/2026/12/16/botafogo-pb-nao-desiste-e-ainda-sonha-com-rodolfo-para-a-serie-c-do-brasileiro-de-2027.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-16T07:00:00Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/KLAGAbR1x8YjJ1GNlo_g98AMJjc=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/Q/Z/TP5sGBQRWMVJBNIECXrw/whatsapp-image-2026-07-26-at-20.20.59.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-63524"
+      ],
+      "sourceBrief": "Botafogo-PB tem novo perfil de formação de elenco para 2027 O Botafogo-PB ainda não desistiu de contar com Rodolfo para a temporada 2027. O atacante,",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "c278401a3518c0859d0b",
+      "title": "Após briga no Conselho, presidente do Náutico cobra punições e fim dos ataques pessoais",
+      "url": "https://ge.globo.com/pe/futebol/times/nautico/noticia/2026/12/16/apos-briga-no-conselho-presidente-do-nautico-cobra-punicoes-e-fim-dos-ataques-pessoais.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-16T07:00:00Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/iiVvIOp5g00RBoshsStT8LQk3KY=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/o/0/vrXxejQPactP17MSbihw/agif26091518364437.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20023"
+      ],
+      "sourceBrief": "Confusão em reunião do Conselho Deliberativo do Náutico tem cadeira jogada A reunião do Conselho Deliberativo do Náutico, que começou com briga entre os conselheiros,",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "a3de720ad57bdee5bd5c",
+      "title": "Santa Cruz chega a 30 saídas e quase zera elenco de 2026 para o ano que vem",
+      "url": "https://ge.globo.com/pe/futebol/times/santa-cruz/noticia/2026/12/16/santa-cruz-chega-a-30-saidas-e-quase-zera-elenco-de-2026-para-o-ano-que-vem.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-16T07:00:00Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/k8URJSdcByyDig-Hk8diAYJlk9I=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/x/n/M03M8uT0yYSAwnKiGO2Q/acessosanta.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20039"
+      ],
+      "sourceBrief": "Goleiro Thiago Coelho está de saída do Santa Cruz Com a transferência do goleiro Thiago Coelho definida, o Santa Cruz alcançou a marca de 30",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "665f3468c604b15cd64c",
+      "title": "Sport tem R$ 11,4 milhões em pagamentos pendentes pela compra de Atencio; entenda",
+      "url": "https://ge.globo.com/pe/futebol/times/sport/noticia/2026/12/16/sport-tem-r-114-milhoes-em-pagamentos-pendentes-pela-compra-de-atencio-entenda.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-16T07:00:00Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/lYGMkvsh13vF4JaMLvML2W563GQ=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/j/2/AxCVX2RgiLquU2bNelHg/saveclip.app-837887941-18372323692241251-5670846845528979096-n.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20010"
+      ],
+      "sourceBrief": "Qual a situação de Rodrigo Atencio, meia emprestado pelo Sport a time argentino O presidente do Sport, Matheus Souto Maior, esclareceu a situação contratual do",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "0d0b03b238def5b8cc30",
+      "title": "Ex-Inter e Atlético-MG revela brigas e luta contra álcool: \"Bebia para esquecer que sofria\"",
+      "url": "https://ge.globo.com/rs/futebol/noticia/2026/12/16/ex-inter-e-atletico-mg-revela-brigas-e-luta-contra-alcool-bebia-para-esquecer-que-sofria.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-16T07:00:00Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/9V3y5C_hEGot7wQzLJzQWr_d2aA=/s.glbimg.com/es/ge/f/original/2016/06/21/27802044825_d81f7439e5_o.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Ronaldo Conceição explica como bebida alcoólica afetou a vida O futebol pode trazer os holofotes quando o jogador está em alta ou defende um clube",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "7ebd6dfe1020f30dc0c1",
+      "title": "Cruzeiro x Mogi pelo NBB: horário e onde assistir ao vivo",
+      "url": "https://ge.globo.com/sp/mogi-das-cruzes-suzano/basquete/nbb/noticia/2026/12/16/cruzeiro-x-mogi-pelo-nbb-horario-e-onde-assistir-ao-vivo.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-16T07:00:00Z",
+      "topic": "esportes",
+      "region": "brasil",
+      "imageUrl": null,
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Mogi das Cruzes 109 x 65 Botafogo | Melhores momentos | 11ª rodada | NBB 2026/27 Mogi Basquete e Cruzeiro se enfrentam nesta quarta-feira (16),",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "7e83f46aaf8930c9ebc8",
+      "title": "Palmeiras x Ferroviária na ida da final do Paulistão Feminino: onde assistir ao vivo e horário",
+      "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/futebol/futebol-feminino/paulista-feminino/noticia/2026/12/16/palmeiras-x-ferroviaria-na-ida-da-final-do-paulistao-feminino-onde-assistir-ao-vivo-e-horario.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-16T07:00:00Z",
+      "topic": "palmeiras",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/T4cJzKs7yeZcfb7ouywpIv5G9ko=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/N/u/Veqj7UT22mg9A3mEydqQ/rib9201.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20038",
+        "palmeiras"
+      ],
+      "sourceBrief": "Ferroviária vence Bragantino e garante vaga na final do Paulista Feminino Palmeiras e Ferroviária se enfrentam nesta quarta-feira, às 20h30 (de Brasília), pela partida de",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "2efc6cb1b16119d40df9",
+      "title": "Santos nos Estados Unidos: clube negocia amistosos contra City e Tottenham na pausa para Copa",
+      "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/16/santos-nos-estados-unidos-clube-negocia-amistosos-contra-city-e-tottenham-na-pausa-para-copa.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-16T07:00:00Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/9PgK5aalhYabCI8C4gHjxnsUt2E=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/M/A/AjXq3oTd687TN7mdhg3Q/hpynxamwiaas8bo.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "santos"
+      ],
+      "sourceBrief": "Ana Canhedo analisa as movimentações do Santos na janela de transferências A diretoria do Santos negocia a realização de amistosos nos Estados Unidos durante a",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
       "id": "01e3397ac121368c1cba",
       "title": "Cucurella revela o que Messi disse ao pedir sua expulsão na final da Copa do Mundo",
       "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/16/cucurella-revela-o-que-messi-disse-ao-pedir-sua-expulsao-na-final-da-copa.ghtml",
@@ -2154,7 +2510,10 @@
       "region": "brasil",
       "imageUrl": "https://s2-ge.glbimg.com/xey8sadlXEGsk9L7EhwIEzz2YFQ=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/L/C/BDqCLzT7CzEHgOLDsNrQ/tacacopinha2026.png",
       "imageCredit": null,
-      "clubIds": [],
+      "clubIds": [
+        "cbf-20017",
+        "ge-5487"
+      ],
       "sourceBrief": "Assista ao Globo Esporte Pará desta terça-feira, dia 15 de dezembro de 2026 A Federação Paulista de Futebol (FPF) divulgou a tabela detalhada da Copa",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
@@ -3654,23 +4013,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "6f792d67f750f0d2890a",
-      "title": "Veja os destaques do esporte no Diário TV 1ª Edição desta terça-feira, 15 de dezembro",
-      "url": "https://ge.globo.com/sp/mogi-das-cruzes-suzano/noticia/2026/12/15/veja-os-destaques-do-esporte-no-diario-tv-1a-edicao-desta-terca-feira-15-de-dezembro.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-15T18:50:39Z",
-      "topic": "esportes",
-      "region": "brasil",
-      "imageUrl": null,
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Vôlei Itaquá vence Brasília e segue invicto em Superliga B Atletas de Suzano e Mogi das Cruzes conquistam quatro medalhas em Brasileiro de bocha +",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "523508cf1817e2193529",
       "title": "Atleta de Nova Friburgo-RJ conquista título internacional de MMA no Equador",
       "url": "https://ge.globo.com/rj/serra-lagos-norte/noticia/2026/12/15/atleta-de-nova-friburgo-rj-conquista-titulo-internacional-de-mma-no-equador.ghtml",
@@ -5004,25 +5346,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "70bf6aeb65562913feee",
-      "title": "Corinthians negocia Ryan Evaristo com a Portuguesa e mantém 20% dos direitos do atacante",
-      "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/15/corinthians-negocia-ryan-evaristo-com-a-portuguesa-e-mantem-20percent-dos-direitos-do-atacante.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-15T13:48:19Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/MTVQQOgqRkK5hWPBPohFZhUTyGk=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/0/B/7yrP5RSkyZoTZ8QiRhAw/79118f95-c665-4b8e-be89-8f9f5dcf4fe6.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "corinthians"
-      ],
-      "sourceBrief": "Saída de Yuri Alberto pode render dívida milionária ao Corinthians O Corinthians acertou a transferência do atacante Ryan Evaristo, de apenas 18 anos, para a",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "c97c0f1dc7b6f65646bf",
       "title": "De volta do Mundial, Richard Wendel é reforço para o Fluminense na Copa Xerém e integrado em definitivo ao sub-20",
       "url": "https://ge.globo.com/futebol/times/fluminense/noticia/2026/12/15/de-volta-do-mundial-richard-wendel-e-reforco-para-o-fluminense-na-copa-xerem-e-e-integrado-ao-sub-20.ghtml",
@@ -5389,25 +5712,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "2e4f72a544950c3d5ba4",
-      "title": "Quem renova e quem sai? Veja situação de 19 jogadoras do Palmeiras em fim de contrato",
-      "url": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/12/15/quem-renova-e-quem-sai-veja-situacao-de-19-jogadoras-do-palmeiras-em-fim-de-contrato.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-15T11:00:00Z",
-      "topic": "palmeiras",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/ZxTd4Kpn00ZOBZ3doS-ejGGUui4=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/w/s/xaliEFSVS2w0MHwUveNQ/saveclip.app-627676749-18537947071064020-3378397169063845748-n.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "palmeiras"
-      ],
-      "sourceBrief": "Voz do Setorista: Palmeiras inicia reformulação do elenco feminino para 2027 O Palmeiras tem 19 jogadoras com contratos que se encerram neste mês. Diante da",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "f6640b43c9bdaa8899f4",
       "title": "Fabrício Bruno coloca Cruzeiro no nível de Flamengo e Palmeiras: “De igual para igual”",
       "url": "https://ge.globo.com/futebol/times/cruzeiro/noticia/2026/12/15/fabricio-bruno-coloca-cruzeiro-no-nivel-de-flamengo-e-palmeiras-de-igual-para-igual.ghtml",
@@ -5608,25 +5912,6 @@
         "fluminense"
       ],
       "sourceBrief": "Marcos Felipe abre o jogo sobre chegada de Fábio e saída do Fluminense Fábio, do Fluminense, está oficialmente no Livro dos Recordes de 2027. Ainda",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "69efaa4c474824a82fde",
-      "title": "Palmeiras supera em quase 400% a previsão do orçamento com premiações em 2026",
-      "url": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/12/15/palmeiras-supera-em-quase-400percent-a-previsao-do-orcamento-com-premiacoes-em-2026.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-15T07:00:00Z",
-      "topic": "palmeiras",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/kasKeYYJs0Go8Q6noeAUx1lbqXE=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/A/P/x5IgFhRDuaI8vkwWcjwQ/leila-e-anderson-barros.png",
-      "imageCredit": null,
-      "clubIds": [
-        "palmeiras"
-      ],
-      "sourceBrief": "Voz do Setorista: Palmeiras acelera planejamento de reforços na volta do Intercontinental O Palmeiras arrecadou mais de R$ 300 milhões em premiações pelas campanhas nas",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -5988,42 +6273,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "9f9bb32abfa1f45b202b",
-      "title": "Bap exalta Barroca no Flamengo: \"Profissional de futebol brasileiro que mais me impressionou em 10 anos\"",
-      "url": "https://ge.globo.com/futebol/times/flamengo/noticia/2026/12/14/bap-exalta-barroca-no-flamengo-profissional-de-futebol-brasileiro-que-mais-me-impressionou-em-10-anos.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-15T01:31:01Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/76DrtviS0pP3v0LTJHTXFqMp078=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/q/5/MdJ57mRTeBkcq7RidhOQ/agif26090302111451.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "flamengo"
-      ],
-      "sourceBrief": "Quem vai ser responsável pelas contratações? GE Flamengo analisa nova estrutura do futebol Presidente do Flamengo, Bap deu uma entrevista publicada na noite desta segunda-feira",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "1d6f3527e83aab10a166",
-      "title": "CBF divulga regulamento do Brasileirão com mudança nas transferências de jogadores",
-      "url": "https://ge.globo.com/futebol/brasileirao-serie-a/noticia/2026/12/14/cbf-divulga-regulamento-do-brasileirao-com-mudanca-nas-transferencias-de-jogadores.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-15T01:01:39Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/mh8TrsHXcqJnQrHK0hZowQ0aIBA=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/g/m/dyIhX6RimOXNAT5UXTsg/5a-reuniao-liga-futebol-5-jpg-074daa0127.webp",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "CBF divulga regulamento do Brasileirão 2027 A Confederação Brasileira de Futebol (CBF) divulgou, na noite desta segunda-feira, algumas mudanças no regulamento da competição para a",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "5b2dc571400040c72018",
       "title": "João Victor projeta Manaus na final do Barezão 2027: \"Não dá para o clube ficar dois anos fora\"",
       "url": "https://ge.globo.com/am/futebol/times/manaus/noticia/2026/12/14/joao-victor-projeta-manaus-na-final-do-barezao-2027-nao-da-para-o-clube-ficar-dois-anos-fora.ghtml",
@@ -6344,25 +6593,6 @@
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "09d19974fab893c3741e",
-      "title": "Real Zaragoza x Barcelona na Copa do Rei: onde assistir ao vivo e horário",
-      "url": "https://ge.globo.com/futebol/futebol-internacional/futebol-espanhol/copa-do-rei-da-espanha/noticia/2026/12/14/real-zaragoza-x-barcelona-na-copa-do-rei-onde-assistir-ao-vivo-e-horario.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-14T21:40:38Z",
-      "topic": "futebol",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/cFKcb-h_AGOZsmQ_g83xWQw6RdY=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/u/s/GbBwV2TdqjIlRBRwQQWg/barcelona-1.webp",
-      "imageCredit": null,
-      "clubIds": [
-        "world-espn-83"
-      ],
-      "sourceBrief": "Qual é o jogador mais importante do Barcelona? Gringolândia comenta O Barcelona vai estrear na Copa do Rei, nesta terça-feira, contra o Real Zaragoza, no",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
     },
     {
       "id": "886b95795d2d812e608f",
@@ -7486,25 +7716,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "8ed3ec614c08519ded7e",
-      "title": "Veja o que os jogadores do Fluminense estão fazendo nas férias",
-      "url": "https://ge.globo.com/futebol/times/fluminense/noticia/2026/12/14/veja-o-que-os-jogadores-do-fluminense-estao-fazendo-nas-ferias.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-14T14:48:55Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/nbje6mseHXxhfCXXQfd01ZA3KvQ=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/2/2/4GeEJuRRuBo9cakLuxgw/whatsapp-image-2026-12-11-at-16.32.31-2-.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "fluminense"
-      ],
-      "sourceBrief": "Jogadores do Flu aproveitam as férias com piscina, treino e até pescaria Com o fim da temporada, os jogadores do Fluminense aproveitam os dias de",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "102c17853d8433be9593",
       "title": "São Paulo inicia transição entre as gestões de Massis e Marcelo Portugal Gouvêa",
       "url": "https://ge.globo.com/futebol/times/sao-paulo/noticia/2026/12/14/sao-paulo-inicia-transicao-entre-as-gestoes-de-massis-e-marcelo-portugal-gouvea.ghtml",
@@ -8056,25 +8267,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "20f4d43d7b6f3ce39fe7",
-      "title": "Novo executivo do Sport revela negociação com um único técnico e busca perfil vencedor para 2027",
-      "url": "https://ge.globo.com/pe/futebol/times/sport/noticia/2026/12/14/novo-executivo-do-sport-revela-negociacao-com-um-unico-tecnico-e-busca-perfil-vencedor-para-2027.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-14T07:00:01Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/zlsbaox_qQrVuKo_oC4i8UPxRMQ=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/u/M/8jP6HBSQiE9tKSJHzT0A/felipealvesoficial-30.jpg.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20010"
-      ],
-      "sourceBrief": "Paulo Bivar é eleito presidente do Sport e concede a primeira entrevista O novo executivo de futebol do Sport, Guilherme Sousa, afirmou que o clube",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "8ef2a6f9691c7fecffb4",
       "title": "Atacante do Coritiba \"vira DJ\" e toca hino do clube no próprio casamento; veja o vídeo",
       "url": "https://ge.globo.com/pr/futebol/times/coritiba/noticia/2026/12/14/atacante-do-coritiba-vira-dj-e-toca-hino-do-clube-no-proprio-casamento-veja-o-video.ghtml",
@@ -8190,25 +8382,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "72017f33fcb14bdaf5a6",
-      "title": "De 53h de viagem a \"guerra\" na neve: Campinas e Cruzeiro chegam à Polônia para o Mundial de Clubes",
-      "url": "https://ge.globo.com/volei/noticia/2026/12/14/de-53h-de-viagem-a-guerra-na-neve-campinas-e-cruzeiro-chegam-a-polonia-para-o-mundial-de-clubes.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-14T03:04:44Z",
-      "topic": "esportes",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/jhAnSn_QOSmHQiapGJi8S3no8_c=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/C/V/42IiFTSGexvJj1M2qN8A/whatsapp-image-2026-12-13-at-22.47.21-1-side.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "cruzeiro"
-      ],
-      "sourceBrief": "Jogadores do Cruzeiro relatam perrengue para chegar à Polônia para o Mundial Se Osasco e Sesi-Bauru tiveram a oportunidade de disputar o Mundial de Clubes",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "da74fafc5fabd742ebad",
       "title": "Princesa do Solimões oficializa Victor Léo e anuncia lateral Samuel para temporada 2027",
       "url": "https://ge.globo.com/am/futebol/times/princesa-do-solimoes/noticia/2026/12/13/princesa-do-solimoes-oficializa-victor-leo-e-anuncia-lateral-samuel-para-temporada-2027.ghtml",
@@ -8294,7 +8467,8 @@
       "imageUrl": "https://s2-ge.glbimg.com/sw5fjFJLEvGb-bU03aMVEa80OVo=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/q/g/f0Wo1QQ0aeKgx5gBhrXA/agif2607041214427.jpg",
       "imageCredit": null,
       "clubIds": [
-        "santos"
+        "santos",
+        "vitoria"
       ],
       "sourceBrief": "Voz do Setorista: Marcelo Teixeira é reeleito presidente do Santos; veja detalhes O atacante Moisés, do Santos, desperta o interesse de quatro clubes que disputarão",
       "author": null,
@@ -8373,25 +8547,6 @@
         "internacional"
       ],
       "sourceBrief": "Roberto Melo fala sobre anúncios do departamento de futebol do Inter: \"Nomes acertados\" O Inter deve iniciar a semana com um pacotão de anúncios para",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "b0db32b3cf94a4f154b1",
-      "title": "Athletico lidera ranking de utilização da base na Série A 2026; veja o top-5",
-      "url": "https://ge.globo.com/pr/futebol/times/athletico-pr/noticia/2026/12/13/athletico-lidera-ranking-de-utilizacao-da-base-na-serie-a-2026-veja-o-top-5.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-13T19:50:20Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/t9Xxtq14rNJADKQrptPOXnHBIp0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/C/k/Jx07BMT9m42HQYDsi3Bw/agif2608301202478.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "athletico-pr"
-      ],
-      "sourceBrief": "Mercado da bola agita bastidores de Athletico e Coritiba O Athletico fechou a temporada como líder do ranking de uso de jogadores das categorias de",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -8779,25 +8934,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "1ae025e589c4b980c6fd",
-      "title": "Huguinho, do Botafogo, é o segundo meio-campista mais jovem a superar mil minutos na América do Sul",
-      "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/13/huguinho-do-botafogo-e-o-segundo-meio-campista-mais-jovem-a-superar-mil-minutos-na-america-do-sul.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-13T13:00:00Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/VvlTIMjrHyQbrr0BQ78WI8z_NUs=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/T/b/T7hAjJQdACJqNpA5F5dw/55303907874-55f879522e-k.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "botafogo"
-      ],
-      "sourceBrief": "Huguinho, meio-campista do Botafogo, tem destaque nos últimos jogos Aos 19 anos e oito meses, o volante Huguinho, do Botafogo, é o segundo meio-campista mais",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "3361f72e5e67be78c29b",
       "title": "Paulista Feminino: Ferroviária é finalista de todas as categorias em 2026",
       "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/futebol/futebol-feminino/paulista-feminino/noticia/2026/12/13/paulista-feminino-ferroviaria-e-finalista-de-todas-as-categorias-em-2026.ghtml",
@@ -8969,25 +9105,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "2affb4f9e92aac062437",
-      "title": "Quem é o economista por trás do plano para tirar São Paulo da crise financeira",
-      "url": "https://ge.globo.com/futebol/times/sao-paulo/noticia/2026/12/13/quem-e-o-economista-por-tras-do-plano-para-tirar-sao-paulo-da-crise-financeira.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-13T07:00:01Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/jVsVxvS-peFRqyR3nMHKYi04lm8=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/6/O/32Ju8lS1WTDTZgLielKA/whatsapp-image-2026-12-12-at-12.27.59.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "sao-paulo"
-      ],
-      "sourceBrief": "Voz do Setorista: Entenda como vai funcionar projeto do São Paulo com famílias milionárias Marcelo Portugal Gouvêa foi eleito presidente do São Paulo com um",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "48a590754cdad778cee6",
       "title": "PK celebra renovação com o Botafogo-PB e projeta temporada vitoriosa em 2027",
       "url": "https://ge.globo.com/pb/futebol/times/botafogo-pb/noticia/2026/12/13/pk-celebra-renovacao-com-o-botafogo-pb-e-projeta-temporada-vitoriosa-em-2027.ghtml",
@@ -9059,25 +9176,6 @@
         "cbf-20039"
       ],
       "sourceBrief": "Zé Ricardo conta bastidores da negociação para acerto com o Santa Cruz O fim do ciclo do lateral-esquerdo Zé Mário no Santa Cruz virou assunto",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "5772df63793f4d860081",
-      "title": "Dívida bilionária, renovações e mais: veja os principais desafios de Marcelo Teixeira, reeleito no Santos",
-      "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/13/divida-bilionaria-renovacoes-e-mais-veja-os-principais-desafios-de-marcelo-teixeira-reeleito-no-santos.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-13T07:00:01Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/P4ba6H8AWVlhyl9isq_61AiNRMc=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/r/i/ENHfB2RSuctgkLek6aKQ/rib5101.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "santos"
-      ],
-      "sourceBrief": "Voz do Setorista: Marcelo Teixeira é reeleito presidente do Santos; veja detalhes Reeleito presidente do Santos com votação recorde, Marcelo Teixeira aposta no equilíbrio em",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -9226,25 +9324,6 @@
       "imageCredit": null,
       "clubIds": [],
       "sourceBrief": "O Atlético-MG é o campeão da KNN Cup, após vencer o Botafogo por 2 a 0 neste sábado. A campanha invicta foi coroada com o",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "c1e0962e3ba195ce9e50",
-      "title": "Náutico confirma Zeca, campeão olímpico com a seleção brasileira, como primeiro reforço para 2027",
-      "url": "https://ge.globo.com/pe/futebol/times/nautico/noticia/2026/12/12/nautico-confirma-zeca-campeao-olimpico-com-a-selecao-brasileira-como-primeiro-reforco-para-2027.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-12T21:23:18Z",
-      "topic": "futebol",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/Le_Aj-zhPpTN_WnJAO8K-drdO-Q=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/E/J/UkBDQKSIeYOSLEHBJRZA/img-8724-1536x864.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20023"
-      ],
-      "sourceBrief": "Vinícius posta vídeo em que se despede da torcida do Náutico O Náutico anunciou, neste sábado, o lateral Zeca, de 32 anos, como primeiro reforço",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -9514,25 +9593,6 @@
         "gremio"
       ],
       "sourceBrief": "Presidente do Juventude avalia temporada de 2026 O volante Mandaca não estará na apresentação do Juventude, marcada para a próxima terça-feira. Apesar de ter vínculo",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "39198c26097f601855b2",
-      "title": "Paysandu divulga novos planos de sócios com mensalidades a partir de R$ 100; veja valores e benefícios",
-      "url": "https://ge.globo.com/pa/futebol/times/paysandu/noticia/2026/12/12/paysandu-divulga-novos-planos-de-socios-com-mensalidades-a-partir-de-r-100-veja-valores-e-beneficios.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-12T16:32:57Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/vTS013yWNxiFOHiSg28L-mWclnU=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/D/3/2dYwe4QieMobkSCiZiMA/1245935005.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20017"
-      ],
-      "sourceBrief": "Marcinho se prepara para mais uma temporada pelo Paysandu O Paysandu apresentou novos valores do programa Sócio Payxão, com opções de planos patrimoniais e unificados.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -10150,25 +10210,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "eb8da63ee8866c5e11e5",
-      "title": "Entenda como o Atlético-MG se planeja para o fair play financeiro diante da incerteza sobre patrocínio",
-      "url": "https://ge.globo.com/futebol/times/atletico-mg/noticia/2026/12/12/entenda-como-o-atletico-mg-se-planeja-para-o-fair-play-financeiro-diante-de-incerteza-sobre-patrocinio.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-12T06:00:00Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/AFmqhyEdzIJX7gdxf6SdeP_uZ50=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/M/y/8ksUCTSd6clN9a58IwfQ/55473530175-5f92827c70-o.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "atletico-mg"
-      ],
-      "sourceBrief": "CEO garante que dívida do Atlético-MG não aumentou em 2026 CEO do Atlético-MG, Pedro Daniel disse que o clube alvinegro ainda não está de acordo",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "41751694829a1123b47e",
       "title": "Noroeste lança uniformes para 2027 com nova fornecedora e referências à ferrovia; veja fotos",
       "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/noroeste/noticia/2026/12/12/noroeste-lanca-uniformes-para-2027-com-nova-fornecedora-e-referencias-a-ferrovia-veja-fotos.ghtml",
@@ -10259,25 +10300,6 @@
         "cbf-20050"
       ],
       "sourceBrief": "Kassio Junio bate-papo com Sassá: do faro de gol aos conselhos amorosos nas internet De multicampeão nos gramados a conselheiro amoroso nas redes sociais. Conhecido",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "910d7402b67fbca30df8",
-      "title": "Vitória anuncia novo vínculo com Ramon: contrato definitivo até 2028",
-      "url": "https://ge.globo.com/ba/futebol/times/vitoria/noticia/2026/12/11/vitoria-anuncia-novo-vinculo-com-ramon-contrato-definitivo-ate-2028.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-11T22:54:08Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/w-n6rTWgP1pVaioSACegTKNWVkg=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/q/5/v7KYMCSS6DDWUCgZK28A/55203085769-e4661b98da-k.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "vitoria"
-      ],
-      "sourceBrief": "Michel Alves é apresentado como novo diretor do Vitória Depois de duas temporadas emprestado ao Vitória pelo Internacional, Ramon passa a ter contrato diretamente com",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -11636,25 +11658,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "0694edcca217ccd6ec2c",
-      "title": "Santa Cruz desacelera no mercado e estabelece pilares em formação de elenco",
-      "url": "https://ge.globo.com/pe/futebol/times/santa-cruz/noticia/2026/12/11/santa-cruz-desacelera-no-mercado-e-estabelece-pilares-em-formacao-de-elenco.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-11T07:00:01Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/RzpbJaXt57__NI1D57nNihxghPg=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/T/o/vP0I3dQVGlwqREoAM69Q/coletiva-de-apresentacao-do-treinador-ze-ricardo-10-12-26-savyo-miguel-55701127996.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20039"
-      ],
-      "sourceBrief": "Zé Ricardo rememora Santa Cruz x Flamengo, em 2016, e lembra escalação tricolor Ainda em fase de construção do time para 2027, Zé Ricardo reitera",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "617bf60f7cc0b53be876",
       "title": "Romarinho explica escolha pelo projeto do Londrina para 2027",
       "url": "https://ge.globo.com/pr/futebol/times/londrina/noticia/2026/12/11/romarinho-explica-escolha-pelo-projeto-do-londrina-para-2027.ghtml",
@@ -12990,25 +12993,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "a069a1a7a9b3511e7423",
-      "title": "Ferroviária deixa base focada na Copinha, mas monitora jovens para time principal",
-      "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/futebol/times/ferroviaria/noticia/2026/12/10/ferroviaria-deixa-base-focada-na-copinha-mas-monitora-jovens-para-time-principal.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-10T08:15:23Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/-ATWXvjXjxt7nIYLfBYee3wESiI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/K/D/msBQ5gTz6NVbv0lgXTAA/55663152512-96abd3949d-k.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20038"
-      ],
-      "sourceBrief": "Técnico Rogério Corrêa fala sobre expectativas para temporada da Ferroviária em 2027 O planejamento da Ferroviária para as categorias de base para 2027 prevê foco",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "24b725247bb74695b508",
       "title": "Heron detalha negociação com Botafogo-SP: “Não tive dúvidas”",
       "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/futebol/times/botafogo-sp/noticia/2026/12/10/heron-detalha-negociacao-com-botafogo-sp-nao-tive-duvidas.ghtml",
@@ -13439,25 +13423,6 @@
         "cbf-56804"
       ],
       "sourceBrief": "Parente do Carleto? Analista de desempenho do Azuriz também é Ancelotti O volante Ralf chega ao Azuriz com uma motivação que vai além da oportunidade",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "d7d2ec350bd574699610",
-      "title": "Rodolfo se despede do Botafogo-PB e não permanece para 2027",
-      "url": "https://ge.globo.com/pb/futebol/times/botafogo-pb/noticia/2026/12/09/rodolfo-se-despede-do-botafogo-pb-e-nao-permanece-para-2027.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-09T19:02:03Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/MmCZHE596xQD3-r3TZuo02pLITE=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/3/n/dWXF6GTHmpiOcIyPpBiQ/whatsapp-image-2026-10-10-at-17.58.14.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-63524"
-      ],
-      "sourceBrief": "Botafogo-PB contrata Gilberto e mais três reforços O atacante Rodolfo anunciou nesta quarta-feira (9) que não permanecerá no Botafogo-PB para a temporada 2027. A saída",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
