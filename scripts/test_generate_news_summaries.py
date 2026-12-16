@@ -29,4 +29,9 @@ class SummaryTests(unittest.TestCase):
         for text in ['{}',json.dumps({'paragraphs':['Texto curto.']}),json.dumps({'paragraphs':['O Grêmio contratou Pelé em 2040. ' * 12]}),json.dumps({'paragraphs':['Carlinhos informou que o negócio já está fechado. ' * 8]})]:
             with self.assertRaises((ValueError,TypeError)):summary.validate_draft(text,source)
 
+    def test_does_not_invent_plural_formal_offers_from_a_single_proposal(self):
+        source={'title':'Atacante conversa com clubes','subtitle':'Há uma proposta formal.','text':'O jogador tem uma proposta do Vasco e conversa com o Grêmio sobre um retorno.'}
+        draft={'paragraphs':['O jogador recebeu propostas do Vasco e do Grêmio e ainda não decidiu em qual equipe vai atuar na próxima temporada.','O atacante conversa com os representantes para avaliar o seu futuro e pretende anunciar a decisão depois de analisar as condições apresentadas.']}
+        with self.assertRaisesRegex(ValueError,'formal offers'):summary.validate_draft(json.dumps(draft),source)
+
 if __name__=='__main__':unittest.main()

@@ -131,6 +131,8 @@ def validate_draft(text, source):
     if not 40 <= len(output.split()) <= 110:
         raise ValueError('summary length outside 40–110 words')
     context = source['title'] + ' ' + source['subtitle'] + ' ' + source['text']
+    if re.search(r'\b(?:recebeu|tem|possui|analisa) propostas (?:do|de|da|dos|das)\b',fold(output)) and not re.search(r'\bpropostas\b',fold(context)):
+        raise ValueError('plural formal offers absent from source')
     if set(re.findall(r'\d+', output)) - set(re.findall(r'\d+', context)):
         raise ValueError('number absent from article')
     common = {'O','A','Os','As','Um','Uma','Com','Sem','No','Na','Nos','Nas','Em','Para','Por','Segundo','Nesta','Neste','Essa','Esse','Isso','Ele','Ela','Eles','Elas','Seu','Sua','Seus','Suas','Após','Antes','Além','Já','Ainda','Enquanto','Também','Ao','À','Pelo','Pela','Dessa','Desta','Aquele','Depois','Apesar','Durante'}
