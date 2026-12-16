@@ -6,6 +6,10 @@ A síntese é redigida por Qwen2.5-7B-Instruct, executado localmente em CPU no r
 
 O texto precisa passar por validação de estrutura, extensão, nomes e números presentes na fonte, negociações não promovidas a negócios fechados e reprodução literal excessiva. Essas verificações reduzem erros; não equivalem a revisão humana universal. A apresentação identifica a síntese como automática no crédito da leitura, sem atribuir opiniões a Carlinhos ou Tiba.
 
+Um rascunho reprovado recebe até duas tentativas adicionais de reescrita no mesmo modelo local. Cada tentativa recebe o motivo da rejeição, a extensão anterior e até quatro parágrafos inteiros da mesma matéria, limitados a 260 palavras. O resultado precisa passar novamente pelos mesmos critérios. Texto curto é reescrito com fatos da fonte; não é completado com frases genéricas nem cortado para caber. Se ainda reprovar, continua pendente para a próxima atualização.
+
+A geração e as correções compartilham um orçamento de catorze minutos por lote. O modelo interrompe a geração ao atingir esse prazo; um rascunho incompleto não é publicado. As sínteses já aprovadas no lote seguem para a publicação normal, e as demais matérias aguardam o próximo ciclo. O limite de quatro matérias por execução e o prazo externo do job permanecem preservados.
+
 Os resumos editoriais e comentários anteriores não são sobrescritos. Uma síntese automática é vinculada ao título, URL e data da matéria. Uma mudança desses fatos invalida o vínculo. A publicação continua usando a transação e o controle de concorrência existentes: somente os dois JSONs de notícias, com a versão-base conferida antes da troca do ref.
 
 Notícias sem texto pronto aguardam a leitura; o job não publica cartões com mensagem genérica para substituir informações. O leitor mantém os parágrafos inteiros. A mesma rotina existente de atualização a cada vinte minutos é utilizada, sem cron duplicado.

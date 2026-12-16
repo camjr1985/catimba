@@ -12,6 +12,84 @@ URL='https://ge.globo.com/futebol/times/gremio/noticia/2026/12/16/atacante.ghtml
 TITLE='Grêmio negocia contratação de atacante'
 
 class SummaryTests(unittest.TestCase):
+    def repair_fixture(self):
+        paragraphs=['O clube iniciou conversas com o representante do atacante para avaliar uma possível chegada na próxima temporada. A negociação ainda depende das condições contratuais propostas entre as partes.','A diretoria continua analisando as alternativas disponíveis para o setor ofensivo antes de definir os próximos passos.']
+        source={'title':TITLE,'subtitle':'O acordo não foi fechado.','text':'O Grêmio negocia com o atacante e a proposta segue em análise para 2027.','repairText':'O Grêmio negocia com o atacante e a proposta segue em análise para 2027. A diretoria avalia opções e ainda conversa sobre condições contratuais.','paragraphCount':1,'repairParagraphCount':2}
+        return source,json.dumps({'paragraphs':paragraphs},ensure_ascii=False)
+
+    def test_approved_draft_never_calls_rewrite(self):
+        source,valid=self.repair_fixture()
+        result=summary.repair_rejected_draft(valid,source,lambda _:self.fail('approved draft must not be rewritten'))
+        self.assertEqual(result['repairs'],0)
+        self.assertEqual(result['paragraphs'],json.loads(valid)['paragraphs'])
+
+    def test_short_draft_is_rewritten_with_reason_and_more_source_without_mutation(self):
+        source,valid=self.repair_fixture()
+        before=json.dumps(source,sort_keys=True)
+        prompts,retries=[],[]
+        def complete(prompt):
+            prompts.append(prompt)
+            return valid
+        result=summary.repair_rejected_draft(json.dumps({'paragraphs':['Texto curto.']}),source,complete,on_retry=retries.append)
+        self.assertEqual(result['repairs'],1)
+        self.assertEqual(result['source']['text'],source['repairText'])
+        self.assertEqual(result['source']['paragraphCount'],2)
+        self.assertIn('summary length outside',prompts[0])
+        self.assertIn('55 a 75 palavras',prompts[0])
+        self.assertIn(source['repairText'],prompts[0])
+        self.assertEqual(retries[0]['previousWords'],2)
+        self.assertEqual(json.dumps(source,sort_keys=True),before)
+
+    def test_each_rewrite_is_revalidated_and_a_second_repair_can_fix_new_false_number(self):
+        source,valid=self.repair_fixture()
+        unsafe=valid.replace('próxima temporada','temporada de 2050')
+        outputs=iter([unsafe,valid])
+        prompts=[]
+        def complete(prompt):
+            prompts.append(prompt)
+            return next(outputs)
+        result=summary.repair_rejected_draft('{}',source,complete)
+        self.assertEqual(result['repairs'],2)
+        self.assertIn('number absent from article',prompts[1])
+        self.assertNotIn('2050',' '.join(result['paragraphs']))
+
+    def test_unsafe_rewrites_are_never_accepted_or_retried_without_bound(self):
+        source,valid=self.repair_fixture()
+        unsafe=valid.replace('próxima temporada','temporada de 2050')
+        calls=[]
+        def complete(prompt):
+            calls.append(prompt)
+            return unsafe
+        with self.assertRaises(summary.RejectedSummary) as raised:
+            summary.repair_rejected_draft('[]',source,complete)
+        self.assertEqual(len(calls),2)
+        self.assertEqual(raised.exception.repairs,2)
+        self.assertEqual(raised.exception.raw,unsafe)
+        self.assertIn('number absent',str(raised.exception))
+
+    def test_deadline_leaves_rejected_text_pending_without_another_model_call(self):
+        source,_=self.repair_fixture()
+        with self.assertRaisesRegex(summary.RejectedSummary,'time budget'):
+            summary.repair_rejected_draft('{}',source,lambda _:self.fail('no call after deadline'),deadline=100,clock=lambda:90)
+
+    def test_rewrite_does_not_make_an_unfinished_paragraph_publishable(self):
+        source,valid=self.repair_fixture()
+        truncated=json.loads(valid)
+        truncated['paragraphs'][-1]=truncated['paragraphs'][-1].removesuffix('.')
+        with self.assertRaisesRegex(summary.RejectedSummary,'incomplete paragraph'):
+            summary.repair_rejected_draft('{}',source,lambda _:json.dumps(truncated))
+
+    def test_repair_context_keeps_additional_whole_paragraphs_and_excludes_recommendations(self):
+        first='O atacante conversa com a direção do Grêmio sobre a próxima temporada e ainda não assinou contrato. A negociação envolve as condições de salário e a duração do vínculo, enquanto a equipe avalia outras opções para o setor ofensivo em 2027.'
+        more=['A diretoria ainda vai analisar as condições apresentadas pelo representante do atleta.','O clube terá uma nova reunião com o jogador para discutir o contrato.','A definição depende das conversas entre as partes e ainda não há anúncio oficial.']
+        html=f'<link rel="canonical" href="{URL}"><h1 class="content-head__title">{TITLE}</h1>'+''.join(f'<p class="content-text__container">{p}</p>' for p in [first,*more])+ '<p class="content-text__container">+ Leia também outras negociações realizadas pelo clube gaúcho em temporadas anteriores.</p>'
+        result=summary.extract_article(html.encode(),{'url':URL,'title':TITLE})
+        self.assertEqual(result['paragraphCount'],3)
+        self.assertEqual(result['repairParagraphCount'],4)
+        self.assertTrue(result['repairText'].endswith(more[-1]))
+        self.assertNotIn('Leia também',result['repairText'])
+        self.assertLessEqual(len(result['repairText'].split()),260)
+
     def test_equivalent_world_champion_wording_keeps_other_headline_guards(self):
         title='Jornal coloca campeão do Mundo pela Argentina no radar do Atlético-MG para 2027'
         visible=title.replace('campeão do Mundo','campeão mundial')
