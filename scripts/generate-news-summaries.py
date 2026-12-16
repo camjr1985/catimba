@@ -24,6 +24,11 @@ METHOD = "catimba-local-summary-v1"
 MAX_BYTES = 4_000_000
 
 
+def generation_timestamp(value=None):
+    value = value or datetime.now(timezone.utc)
+    return value.astimezone(timezone.utc).isoformat(timespec='milliseconds').replace('+00:00', 'Z')
+
+
 def fold(value):
     return ''.join(c for c in unicodedata.normalize('NFD', value.lower()) if unicodedata.category(c) != 'Mn')
 
@@ -211,7 +216,7 @@ def main():
             raw=model(review_chat,grammar=grammar,max_tokens=260,temperature=0,stop=['<|im_end|>','<|im_start|>'])['choices'][0]['text']
             try:
                 paragraphs = validate_draft(raw, source)
-                row = {'url':target['url'], 'paragraphs':paragraphs, 'summaryMethod':METHOD, 'sourceTitle':target['title'], 'sourcePublishedAt':target['publishedAt'], 'sourceContentSha256':source['digest'], 'modelId':MODEL, 'modelRevision':REVISION, 'generatedAt':datetime.now(timezone.utc).isoformat().replace('+00:00','Z')}
+                row = {'url':target['url'], 'paragraphs':paragraphs, 'summaryMethod':METHOD, 'sourceTitle':target['title'], 'sourcePublishedAt':target['publishedAt'], 'sourceContentSha256':source['digest'], 'modelId':MODEL, 'modelRevision':REVISION, 'generatedAt':generation_timestamp()}
                 output['items'].append(row)
                 print('SUMMARY_RESULT '+json.dumps({**row,'sourceParagraphsRead':source['paragraphCount'],'seconds':round(time.monotonic()-started,1)},ensure_ascii=False),flush=True)
             except Exception as error:
