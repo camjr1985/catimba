@@ -4,8 +4,8 @@ async function selectSummaryTargets(news,editorial,{now=Date.now(),limit=4}={}){
  if(!Number.isInteger(limit)||limit<1||limit>6)throw Error('Lote deve conter de uma a seis matérias.');
  validateNews(news);const own=validateEditorial(editorial),byUrl=new Map(own.map(x=>[x.url,x])),home=await import(pathToFileURL(path.resolve(__dirname,'../news-home.js')).href),edition=home.selectHomeEdition(news.items,{now,direct:true}),ordered=[...edition.highlights,...edition.regions.flatMap(x=>x.items),...edition.recentItems,...news.items],seen=new Set(),pending=[];
  for(const item of ordered){if(seen.has(item.url))continue;seen.add(item.url);const previous=byUrl.get(item.url);if(previous&&!previous.summaryMethod)continue;if(previous?.sourceTitle===item.title&&Date.parse(previous.sourcePublishedAt)===Date.parse(item.publishedAt))continue;if(item.sourceId!=='ge'||!item.url.includes('/noticia/')||!['futebol','palmeiras'].includes(item.topic)||now-Date.parse(item.publishedAt)>7*24*3600000||Date.parse(item.publishedAt)>now)continue;pending.push({url:item.url,title:item.title,publishedAt:item.publishedAt});}
- const priority=pending.slice(0,Math.min(2,limit)),rest=pending.slice(priority.length),slots=limit-priority.length,rotation=[],rows=[];
- if(slots&&rest.length){const start=Math.floor(now/(20*60000))*slots%rest.length;for(let i=0;i<Math.min(slots,rest.length);i++)rotation.push(rest[(start+i)%rest.length]);}
+ const priority=pending.slice(0,Math.min(2,limit)),rest=pending.slice(priority.length),slots=limit-priority.length,rotation=[],rows=[],cycle=Math.floor(now/(20*60000));
+ if(slots&&rest.length){const start=cycle%rest.length;for(let i=0;i<Math.min(slots,rest.length);i++)rotation.push(rest[(start+i)%rest.length]);if(priority.length===2&&cycle%2)priority.reverse();}
  for(let i=0;i<Math.max(priority.length,rotation.length);i++){if(priority[i])rows.push(priority[i]);if(rotation[i])rows.push(rotation[i]);}
  return rows;
 }
