@@ -12,6 +12,16 @@ URL='https://ge.globo.com/futebol/times/gremio/noticia/2026/12/16/atacante.ghtml
 TITLE='Grêmio negocia contratação de atacante'
 
 class SummaryTests(unittest.TestCase):
+    def test_equivalent_world_champion_wording_keeps_other_headline_guards(self):
+        title='Jornal coloca campeão do Mundo pela Argentina no radar do Atlético-MG para 2027'
+        visible=title.replace('campeão do Mundo','campeão mundial')
+        paragraph='O jornal argentino colocou Nicolás Tagliafico, do Lyon, no radar do Atlético-MG para a próxima temporada. O interesse envolve também Independiente e River Plate. O defensor tem contrato até junho de 2027 com o time francês e pode assinar um pré-contrato no início do próximo ano.'
+        html=f'<link rel="canonical" href="{URL}"><h1 class="content-head__title">{visible}</h1><p class="content-text__container">{paragraph}</p>'
+        self.assertEqual(summary.extract_article(html.encode(),{'url':URL,'title':title})['title'],visible)
+        for changed in [visible.replace('2027','2028'),visible.replace('coloca','não coloca'),visible.replace('Argentina','Brasil')]:
+            with self.assertRaisesRegex(ValueError,'headline changed'):
+                summary.extract_article(html.replace(visible,changed).encode(),{'url':URL,'title':title})
+
     def test_generated_timestamp_roundtrips_through_the_real_node_publisher(self):
         stamp=summary.generation_timestamp(datetime(2026,12,16,20,17,46,279294,tzinfo=timezone.utc))
         self.assertEqual(stamp,'2026-12-16T20:17:46.279Z')

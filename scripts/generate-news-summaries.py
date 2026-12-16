@@ -33,6 +33,12 @@ def fold(value):
     return ''.join(c for c in unicodedata.normalize('NFD', value.lower()) if unicodedata.category(c) != 'Mn')
 
 
+def headline_words(value):
+    # This publisher uses both exact expressions for the same championship.
+    value = re.sub(r'\bcampeao do mundo\b', 'campeao mundial', fold(value))
+    return set(re.findall(r'[a-z0-9]{3,}', value))
+
+
 def source_url(value):
     u = urlsplit(value)
     if u.scheme != 'https' or u.hostname != 'ge.globo.com' or u.port or u.username or u.password or u.query or u.fragment or not re.fullmatch(r'/[a-z0-9/-]+/noticia/20\d\d/\d\d/\d\d/[a-z0-9-]+\.ghtml', u.path):
@@ -96,8 +102,8 @@ def extract_article(data, target):
     parser.feed(data.decode('utf-8-sig', errors='strict'))
     if not parser.canonicals or any(source_url(u) != target['url'] for u in parser.canonicals):
         raise ValueError('article identity mismatch')
-    expected = set(re.findall(r'[a-z0-9]{3,}', fold(target['title'])))
-    actual = set(re.findall(r'[a-z0-9]{3,}', fold(parser.title)))
+    expected = headline_words(target['title'])
+    actual = headline_words(parser.title)
     if not parser.title or expected != actual:
         raise ValueError('headline changed; defer instead of guessing')
     paragraphs, words = [], 0
