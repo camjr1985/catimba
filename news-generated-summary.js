@@ -1,6 +1,6 @@
 export const NEWS_SUMMARY_METHOD='catimba-local-summary-v1';
-export const NEWS_SUMMARY_MODEL='Qwen/Qwen3-8B-GGUF';
-export const NEWS_SUMMARY_REVISION='7c41481f57cb95916b40956ab2f0b139b296d974';
+export const NEWS_SUMMARY_MODEL='Qwen/Qwen2.5-7B-Instruct-GGUF';
+export const NEWS_SUMMARY_REVISION='bb5d59e06d9551d752d08b292a50eb208b07ab1f';
 const allowed=new Set(['url','paragraphs','summaryMethod','sourceTitle','sourcePublishedAt','sourceContentSha256','modelId','modelRevision','generatedAt']);
 export function validGeneratedNewsSummary(row,{now=Date.now(),item=null}={}){
  if(!row||row.summaryMethod!==NEWS_SUMMARY_METHOD||row.modelId!==NEWS_SUMMARY_MODEL||row.modelRevision!==NEWS_SUMMARY_REVISION||Object.keys(row).some(k=>!allowed.has(k))||!/^[a-f0-9]{64}$/.test(row.sourceContentSha256||'')||typeof row.sourceTitle!=='string'||!row.sourceTitle.trim()||row.sourceTitle.length>350)return false;

@@ -158,9 +158,9 @@ jobs:
         run: |
           python -m pip install --no-cache-dir llama-cpp-python==0.3.38 --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
           python -m pip install --no-cache-dir huggingface_hub==0.36.2
-      - name: Ler as matérias e gerar até seis sínteses verificadas por lote
+      - name: Ler as matérias e gerar até quatro sínteses verificadas por lote
         if: steps.summary_targets.outputs.has_targets == 'true'
-        run: python scripts/generate-news-summaries.py --targets output/news-summary-targets.json --output output/news-generated-summaries.json --limit 6
+        run: python scripts/generate-news-summaries.py --targets output/news-summary-targets.json --output output/news-generated-summaries.json --limit 4
       - name: Preparar a leitura com as sínteses do Catimba e preservar os resumos existentes
         run: |
           node scripts/prepare-news-reading.cjs

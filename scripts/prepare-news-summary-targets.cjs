@@ -1,6 +1,6 @@
 const fs=require('node:fs'),path=require('node:path'),{pathToFileURL}=require('node:url');
 const {validateNews,validateEditorial,readJSON}=require('./build-reading-edition.cjs');
-async function selectSummaryTargets(news,editorial,{now=Date.now(),limit=6}={}){
+async function selectSummaryTargets(news,editorial,{now=Date.now(),limit=4}={}){
  validateNews(news);const own=validateEditorial(editorial),byUrl=new Map(own.map(x=>[x.url,x])),home=await import(pathToFileURL(path.resolve(__dirname,'../news-home.js')).href),edition=home.selectHomeEdition(news.items,{now,direct:true}),ordered=[...edition.highlights,...edition.regions.flatMap(x=>x.items),...edition.recentItems,...news.items],seen=new Set(),rows=[];
  for(const item of ordered){if(seen.has(item.url))continue;seen.add(item.url);const previous=byUrl.get(item.url);if(previous&&!previous.summaryMethod)continue;if(previous?.sourceTitle===item.title&&Date.parse(previous.sourcePublishedAt)===Date.parse(item.publishedAt))continue;if(item.sourceId!=='ge'||!item.url.includes('/noticia/')||!['futebol','palmeiras'].includes(item.topic)||now-Date.parse(item.publishedAt)>24*3600000||Date.parse(item.publishedAt)>now||!(item.clubIds||[]).some(id=>home.DIRECT_HOME_CLUB_IDS.includes(id)||id.startsWith('world-')))continue;rows.push({url:item.url,title:item.title,publishedAt:item.publishedAt});if(rows.length>=limit)break;}
  return rows;
