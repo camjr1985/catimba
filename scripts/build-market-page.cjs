@@ -24,7 +24,7 @@ function buildMarketPage(input=data){
 <div class="market-layout"><section aria-labelledby="market-results-title"><div id="market-list" class="market-list"></div><p id="market-empty" class="market-empty" hidden>Nenhuma notícia de mercado para esses filtros. Experimente outro clube ou assunto.</p><button id="market-more" type="button" hidden>Ver mais notícias</button><p id="market-edition" class="market-fallback-note"></p><section id="market-fallback" class="market-fallback"><p class="market-fallback-note">Da seleção conferida em ${e(reviewed)}. As datas de cada publicação aparecem abaixo.</p><noscript><p>Os filtros precisam de JavaScript. Você pode abrir as publicações identificadas abaixo.</p></noscript><div class="market-list">${cards}</div></section></section>
 <aside class="market-side" aria-labelledby="market-journal-heading"><p class="market-kicker">Também na resenha</p><h2 id="market-journal-heading">Jornal do Resenha</h2><time id="market-journal-date" hidden></time><p id="market-journal-title">O giro do futebol nos nossos canais.</p><a id="market-journal-link" href="./#jornal-expresso">Abrir Jornal do Resenha ↗</a><p><a href="https://www.youtube.com/@resenhaesportesmais" target="_blank" rel="noopener noreferrer">Acompanhar o Resenha Esporte Mais no YouTube ↗</a></p></aside></div>
 </main><footer class="market-footer"><div><p><strong>CATIMBA</strong> · Futebol. Opinião. Resenha.</p><a href="https://digitalagiletechnology.com/" target="_blank" rel="noopener noreferrer">© 2026 Digital Agile Technology · Carlos Alexandre Marques Junior</a></div></footer>
-<script type="module" src="market-page.js?v=w1612"></script>
+<script type="module" src="market-page.js?v=x1612"></script>
 </body></html>
 `;
 }

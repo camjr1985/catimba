@@ -7,7 +7,7 @@ assert.equal(news.split(caller).length,2,'one exact restricted local live caller
 const homeValidationStep="      - name: Validar todas as áreas da capa antes de publicar\n        run: node scripts/validate-home-edition.cjs\n",homeValidationPaths="      - 'scripts/validate-home-edition.cjs'\n      - 'home-publication-qa.cjs'\n";
 assert.equal(news.split(homeValidationStep).length,2);
 const original=news.replace(caller,'').replace(homeValidationStep,'').replace(homeValidationPaths,'');
-assert.equal(createHash('sha1').update(Buffer.from('blob '+Buffer.byteLength(original)+'\0')).update(original).digest('hex'),'8db95c87be3c5a53b4cad8ea9e333cc06ad6fc27','all existing news jobs and triggers are preserved');
+assert.equal(createHash('sha1').update(Buffer.from('blob '+Buffer.byteLength(original)+'\0')).update(original).digest('hex'),'b73b6a894669b378ade5fa10013bad3ba501a493','all existing news jobs and triggers are preserved');
 assert.match(live,/^  workflow_call:$/m);assert.match(live,/^  group: catimba-live-feed$/m);
 assert.match(news,/^  group: catimba-news-feed$/m);assert.notEqual('catimba-news-feed','catimba-live-feed');
 assert.doesNotMatch(caller,/needs:|secrets:|actions: write|repository_dispatch|workflow_dispatch|schedule:|steps:/);

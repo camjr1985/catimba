@@ -166,7 +166,8 @@ function rig(options = {}) {
   const mockFS = {
     mkdirSync:() => {},
     writeFileSync:(file, value) => files.set(file, Buffer.isBuffer(value) ? value.toString('utf8') : value),
-    readFileSync:file => {if (!files.has(file)) throw Error(`Missing fixture ${file}`); return files.get(file);}
+    readFileSync:file => {if (!files.has(file)) throw Error(`Missing fixture ${file}`); return files.get(file);},
+    existsSync:file => files.has(file)
   };
   const rejected = () => Object.assign(Error('Missing'), {status:404});
   const github = {rest:{repos:{getContent:async arg => {

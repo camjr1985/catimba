@@ -1,0 +1,13 @@
+# Leitura da matéria e síntese do Catimba
+
+O atualizador de notícias seleciona até seis matérias novas por execução, priorizando a capa e os clubes da cobertura. Ele abre a URL canônica e lê os parágrafos do corpo da matéria. Legendas de vídeo, publicidade e links de recomendação não são usados como corpo. A publicação original e sua data permanecem identificadas.
+
+A síntese é redigida por Qwen3-8B, executado localmente em CPU no runner padrão público do GitHub. Não usa API de inferência, chave externa, runner premium, cache ou artefato pago. O job exige o repositório público autorizado antes da preparação do modelo. Os pesos oficiais estão fixados por revisão e SHA-256. A execução é limitada pelo número de matérias, tamanho do texto e prazo do job.
+
+O texto precisa passar por validação de estrutura, extensão, nomes e números presentes na fonte, negociações não promovidas a negócios fechados e reprodução literal excessiva. Essas verificações reduzem erros; não equivalem a revisão humana universal. A apresentação identifica a síntese como automática no crédito da leitura, sem atribuir opiniões a Carlinhos ou Tiba.
+
+Os resumos editoriais e comentários anteriores não são sobrescritos. Uma síntese automática é vinculada ao título, URL e data da matéria. Uma mudança desses fatos invalida o vínculo. A publicação continua usando a transação e o controle de concorrência existentes: somente os dois JSONs de notícias, com a versão-base conferida antes da troca do ref.
+
+Notícias sem texto pronto aguardam a leitura; o job não publica cartões com mensagem genérica para substituir informações. O leitor mantém os parágrafos inteiros. A mesma rotina existente de atualização a cada vinte minutos é utilizada, sem cron duplicado.
+
+Na imagem de uma final concluída do ge, a foto de pós-jogo precisa pertencer ao mesmo confronto, data e equipe campeã, ter legenda de conquista e crédito vinculado. Não se usa escudo, capa genérica ou foto de outra edição como imagem do campeão. A foto do PSG com a taça de 16/12/2026 foi conferida e tem crédito Ibraheem Al Omari / Reuters, via ge.

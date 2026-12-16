@@ -24,6 +24,24 @@ def ge_item(number=1, topic="futebol", date="2026-11-30T10:00:00Z"):
 
 
 class NewsTests(unittest.TestCase):
+    def test_completed_final_photo_is_bound_to_same_game_postgame_credit_and_year(self):
+        now=datetime(2026,12,16,19,tzinfo=timezone.utc)
+        url='https://ge.globo.com/futebol/futebol-internacional/copa-intercontinental/jogo/16-12-2026/parissaintgermain-sundowns.ghtml'
+        item=news.item_from('PSG se sagra bicampeão mundial',url,'2026-12-16T18:32:30Z',GE,now)
+        image='https://s2-ge.glbimg.com/signature/internal_photos/bs/2026/J/r/trophy.jpg'
+        trans={'url':url,'title':item['title'],'sport':'FOOTBALL','period':{'id':'POS_JOGO'},'match':{'startDate':'2026-12-16','homeTeam':{'slug':'parissaintgermain'},'awayTeam':{'slug':'sundowns'}}}
+        photo={'type':'backstage-photo','caption':'Marquinhos levanta a taça do bicampeonato mundial do PSG','rightsHolder':'Ibraheem Al Omari / Reuters','file':{'sizes':{'large_1024':{'landscape':{'url':image,'width':1024,'height':700}}}}}
+        plays=[{'createdAt':'2026-12-16T18:32:30Z','period':{'id':'POS_JOGO'},'body':{'blocks':[{'data':photo}]}}]
+        def page(t=trans,p=plays):return ('<link rel="canonical" href="'+url+'"><script>window.trv2 = {transmission: '+json.dumps(t)+', plays: Array.from('+json.dumps(p)+')};</script>').encode()
+        self.assertEqual(news.article_image(page(),item),(image,'Ibraheem Al Omari / Reuters'))
+        for field,value in [('url',url.replace('sundowns','other')),('title','Outro clube é campeão mundial'),('period',{'id':'PRIMEIRO_TEMPO'})]:
+            self.assertEqual(news.article_image(page({**trans,field:value}),item),(None,None))
+        for stamp in ['2025-12-16T18:32:30Z','2026-12-15T18:32:30Z']:
+            self.assertEqual(news.article_image(page(p=[{**plays[0],'createdAt':stamp}]),item),(None,None))
+        for change in [{'rightsHolder':''},{'caption':'Outro clube levanta a taça'},{'file':{'sizes':{'large_1024':{'landscape':{'url':image.replace('/2026/','/2025/'),'width':1024,'height':700}}}}}]:
+            p=[{**plays[0],'body':{'blocks':[{'data':{**photo,**change}}]}}]
+            self.assertEqual(news.article_image(page(p=p),item),(None,None))
+
     def test_editorial_subtitle_precedes_unrelated_video_caption_without_cutting(self):
         def feed(subtitle):
             return ('<rss xmlns:atom="http://www.w3.org/2005/Atom"><channel><item>'

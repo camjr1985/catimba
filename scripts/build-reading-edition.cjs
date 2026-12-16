@@ -7,6 +7,7 @@ const path = require('node:path');
 const {TextDecoder} = require('node:util');
 const {completeNewsExcerpt}=require('../news-excerpt.js');
 const {isCompletedInternationalReport}=require('../news-major-titles.js');
+const {validGeneratedNewsSummary}=require('../news-generated-summary.js');
 const MAX_BYTES = 4_000_000, MAX_NEWS = 1800, MAX_EDITORIAL = 1000;
 const KIND = 'source-excerpt', GENERATOR = 'catimba-source-excerpt-v1';
 const SOURCES = new Map([
@@ -67,10 +68,16 @@ function validateEditorial(editorial) {
       continue; // Rebuild only the exact machine format; never promote it to own.
     }
     paragraphs(item.paragraphs, 'Leitura');
+    if(Object.hasOwn(item,'summaryMethod')&&!validGeneratedNewsSummary(item))fail('Síntese automática inválida.');
     // Keep legacy human/editorial objects intact, including their checked dates.
     own.push(item);
   }
   return own;
+}
+function mergeGeneratedEditorial(editorial,drafts,news){
+ const own=validateEditorial(editorial);validateNews(news);if(!object(drafts)||drafts.version!==1||!Array.isArray(drafts.items)||drafts.items.length>6)fail('Lote de sínteses inválido.');const source=new Map(news.items.map(x=>[sourceKey(x.url),x])),byUrl=new Map(own.map(x=>[sourceKey(x.url),x])),seen=new Set();
+ for(const row of drafts.items){const key=sourceKey(row.url),item=source.get(key),previous=byUrl.get(key);if(seen.has(key)||!item||!validGeneratedNewsSummary(row,{item}))fail('Síntese sem vínculo válido com a matéria.');seen.add(key);if(previous&&!previous.summaryMethod)fail('O lote não pode substituir um resumo editorial existente.');byUrl.set(key,row);}
+ const items=[...byUrl.values(),...editorial.items.filter(x=>Object.hasOwn(x,'kind')&&!byUrl.has(sourceKey(x.url)))];if(items.length>MAX_EDITORIAL)fail('Limite de leitura atingido.');return{...editorial,updatedAt:new Date(Math.max(timestamp(editorial.updatedAt,'Edição'),...drafts.items.map(x=>timestamp(x.generatedAt,'Geração')))).toISOString(),items};
 }
 function buildEdition(news, editorial) {
   validateNews(news);
@@ -123,5 +130,5 @@ function main(args = process.argv.slice(2)) {
   fs.writeFileSync(options.output, output, {encoding:'utf8'});
   console.log('Edição de leitura preparada sem IA; textos próprios preservados.');
 }
-module.exports = {buildEdition, validateNews, validateEditorial, sourceKey, readJSON, serialize, parseArgs, main, MAX_BYTES, MAX_NEWS, MAX_EDITORIAL, KIND, GENERATOR};
+module.exports = {buildEdition, mergeGeneratedEditorial, validateNews, validateEditorial, sourceKey, readJSON, serialize, parseArgs, main, MAX_BYTES, MAX_NEWS, MAX_EDITORIAL, KIND, GENERATOR};
 if (require.main === module) {try {main();} catch (error) {console.error(error.message); process.exitCode = 1;}}

@@ -3,7 +3,7 @@ import {setNewsSnapshot,selectNews,subscribeNews,requestNewsBroadcast} from './n
 import {NEWS_CLUBS,WORLD_NEWS_CLUBS,WORLD_CLUB_CATALOG_META,getNewsClub,inferNewsClubIds} from './news-clubs.js?v=20261201-dominio-1';
 import {REGIONS as BRAZIL_REGIONS,STATE_NAMES} from './football-regions.js?v=20261130-regioes';
 import {COMPETITION_BY_ID} from './competition-config.js?v=d1207';
-import {openNewsReader,getNewsDisplay,getNewsEditorial,loadNewsEditorial,subscribeNewsEditorial} from './news-reader.js?v=w1612';
+import {openNewsReader,getNewsDisplay,getNewsEditorial,loadNewsEditorial,subscribeNewsEditorial} from './news-reader.js?v=x1612';
 import {requestJSON,copyText,safeStorage} from './news-platform.js?v=20261130-cux';
 import {getNewsRoute,newsHref,navigateNews,subscribeNewsRoute,closeNewsRoute,rememberNewsScroll,isNewsRouteClosing} from './news-routing.js?v=20261201-navegacao-1';
 import {createClubLogo} from './club-logos.js?v=20261201-dominio-1';
@@ -348,9 +348,8 @@ export function mountNews(container,{clubContainer=null}={}){
     }
     const editorial=getNewsEditorial(item),own=editorial?.kind==='catimba-summary';
     const short=(value,max)=>completeNewsExcerpt(value,max);
-    const teaser=own?short(editorial.paragraphs[0],90):short(editorial?.kind==='source-excerpt'?editorial.paragraphs[0]:item.sourceBrief,25);
+    const teaser=own?editorial.paragraphs[0]:short(editorial?.kind==='source-excerpt'?editorial.paragraphs[0]:item.sourceBrief,25);
     if(teaser){const preview=make('div',undefined,'news-card-reading');preview.append(make('p',own?'Resumo do Catimba':'Extrato da fonte','news-card-reading-label'));if(publication)preview.append(make('p',`Notícia: ${publication}`,'news-meta'));preview.append(make('p',teaser,'news-card-summary'));article.append(preview);}
-    else article.append(make('p','A chamada está disponível. Consulte a publicação original para os detalhes.','news-card-reading-unavailable'));
     if(own&&editorial.commentary){const comment=make('section',undefined,'news-card-commentary');comment.append(make('h5','Na resenha do Catimba'));if(publication)comment.append(make('p',`Notícia: ${publication}`,'news-meta'));comment.append(make('p',editorial.commentary));article.append(comment);}
     const tags=make('div',undefined,'news-tags');for(const id of inferNewsClubIds(item).slice(0,2)){const club=getNewsClub(id);if(!club)continue;const tag=make('a',club.name);tag.href=newsHref({section:'news',article:'',clubId:id,query:'',clubRegion:'',clubUf:'',clubCompetition:''},{view});tag.addEventListener('click',event=>{if(plainClick(event)){event?.preventDefault?.();chooseClub(id);}});tags.append(tag);}if(tags.children.length)article.append(tags);
     const actions=make('div',undefined,'news-actions');
@@ -417,6 +416,7 @@ export function mountNews(container,{clubContainer=null}={}){
     if(focusedId&&focusedAction)liveTrigger(focusedId,focusedAction)?.focus?.({preventScroll:true});
   }
   async function update(){
+    void loadNewsEditorial().catch(()=>{});
     const id=++request;let successes=0;root.setAttribute('aria-busy','true');
     status.textContent=data?`Seleção de ${date(data.updatedAt)} (Lisboa) · procurando atualização…`:'Consultando as notícias da semana…';
     const replies=await Promise.allSettled(['./news-data.json',NEWS_URL].map(async url=>{

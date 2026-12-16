@@ -44,7 +44,9 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.13'
-      - run: python scripts/test_update_news.py
+      - run: |
+          python scripts/test_update_news.py
+          python scripts/test_generate_news_summaries.py
   static:
     name: Módulos, assets e estrutura responsiva
     runs-on: ubuntu-latest
