@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-17T03:30:46.000Z",
+  "updatedAt": "2026-12-17T06:45:35.733Z",
   "items": [
     {
       "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/novorizontino/noticia/2026/11/30/novorizontino-oficializa-renovacao-com-o-tecnico-enderson-moreira.ghtml",
@@ -1790,6 +1790,38 @@
       "generatedAt": "2026-12-17T02:25:56.534Z"
     },
     {
+      "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/17/milan-se-mostra-disposto-a-atender-exigencias-por-endrick-mas-real-madrid-resiste.ghtml",
+      "paragraphs": [
+        "O Milan está disposto a atender às exigências do Real Madrid para contratar Endrick, mas enfrenta resistência do clube espanhol.",
+        "O Milan oferece entre 70 milhões e 80 milhões de euros, mas ainda não há garantia de que o Real Madrid libere o jogador."
+      ],
+      "summaryMethod": "catimba-local-summary-v1",
+      "sourceTitle": "Milan se mostra disposto a atender exigências por Endrick, mas Real Madrid resiste",
+      "sourcePublishedAt": "2026-12-17T05:00:00Z",
+      "sourceContentSha256": "185bbd8371039d5f0737314aef752eea44c8fbc39f0fdb909fe1b7be0264a410",
+      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
+      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
+      "generatedAt": "2026-12-17T06:45:35.733Z"
+    },
+    {
+      "url": "https://ge.globo.com/futebol/times/atletico-mg/noticia/2026/12/17/cabe-no-seu-time-junior-santos-vera-e-menino-tem-futuro-indefinido-no-atletico-mg.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Jogadores voltam de empréstimo e aguardam decisão de destino para a próxima temporada."
+    },
+    {
+      "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/17/dois-mundiais-em-cinco-meses-reserva-de-luxo-ferran-torres-volta-a-brilhar-em-final.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Herói do bicampeonato da Espanha na Copa do Mundo, atacante marca na decisão do Intercontinental pelo PSG; jornalista espanhol explica bastidores da saída do Barcelona."
+    },
+    {
+      "url": "https://ge.globo.com/futebol/times/flamengo/noticia/2026/12/17/flamengo-vai-contratar-substituto-de-jorginho-entenda-cenario-e-veja-as-opcoes-no-elenco.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Jogador recebeu punição de quatro meses após testar positivo em exame antidoping."
+    },
+    {
       "url": "https://ge.globo.com/basquete/nba/noticia/2026/12/17/cooper-flagg-bate-novo-recorde-na-nba-apos-superar-duas-marcas-de-lebron-james.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -2906,12 +2938,6 @@
       "excerpt": "Competição começa dia 2 de janeiro e vai reunir 128 clubes em 28 cidades do estado de São Paulo."
     },
     {
-      "url": "https://ge.globo.com/futebol/times/flamengo/noticia/2026/12/15/besiktas-volta-a-carga-por-leo-pereira-que-tem-renovacao-travada-com-o-flamengo-veja-as-condicoes.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Clube turco promete fazer nova proposta após recusa dos cariocas na janela do meio do ano."
-    },
-    {
       "url": "https://ge.globo.com/pe/futebol/times/nautico/noticia/2026/12/15/reuniao-no-conselho-deliberativo-no-nautico-tem-confusao-e-cadeiras-arremessadas-video.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -3230,12 +3256,6 @@
       "excerpt": "Treinador já tinha acerto com presidente Roberto Melo, eleito no último sábado."
     },
     {
-      "url": "https://ge.globo.com/mg/futebol/noticia/2026/12/15/globo-fecha-acordo-para-transmissao-do-campeonato-mineiro-2027.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Estadual vai começar em 03 de janeiro."
-    },
-    {
       "url": "https://ge.globo.com/se/noticia/2026/12/15/jogo-treino-entre-confianca-e-marata-previsto-para-o-proximo-sabado-e-cancelado.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -3302,18 +3322,6 @@
       "excerpt": "Atacante fez consulta a jogadores que passaram pelo clube e recebeu avaliações positivas sobre Pantera."
     },
     {
-      "url": "https://ge.globo.com/pr/futebol/noticia/2026/12/15/clubes-brasileiros-somam-mais-de-r-200-milhoes-em-negocios-frustrados-com-a-russia-em-tres-meses.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Athletico, Flamengo e Botafogo passaram por situações semelhantes envolvendo equipes do mesmo país; veja os detalhes."
-    },
-    {
-      "url": "https://ge.globo.com/futebol/futebol-internacional/copa-intercontinental/noticia/2026/12/15/luis-enrique-mostra-surpresa-com-adversario-do-psg-pensavamos-em-jogar-com-o-palmeiras.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Treinador do time francês valoriza \"oportunidade\" de enfrentar o Mamelodi Sundowns na final da Copa Intercontinental, nesta quarta-feira."
-    },
-    {
       "url": "https://ge.globo.com/futebol/times/fluminense/noticia/2026/12/15/fluminense-atinge-sua-melhor-posicao-no-ranking-da-conmebol-e-sera-cabeca-de-chave-na-libertadores.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -3336,12 +3344,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Atleta de 23 anos chega ao Tremendão após passagem pelo Petrolina na temporada de 2026, com 26 jogos ao todo."
-    },
-    {
-      "url": "https://ge.globo.com/mg/futebol/noticia/2026/12/15/achei-adversario-de-cr7-em-final-de-mundial-ex-corinthians-e-botafogo-vai-jogar-o-mineiro.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Com 36 anos, atacante vai disputar o Estadual pelo Democrata de Sete Lagoas."
     },
     {
       "url": "https://ge.globo.com/rr/futebol/times/bare/noticia/2026/12/15/conheca-o-agro-adversario-do-bare-na-primeira-fase-da-copa-do-brasil.ghtml",
@@ -3624,12 +3626,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Técnico tem carreira marcada por trabalhos curtos, mas decide permanecer no Peixe para 2027."
-    },
-    {
-      "url": "https://ge.globo.com/futebol/times/atletico-mg/noticia/2026/12/15/como-promessa-do-atletico-mg-desbancou-neymar-e-gabigol-em-desafio-e-renovou-contrato.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Goleiro de 24 anos foi revelado pelo clube e viveu temporada de sucesso no Galo em 2026."
     },
     {
       "url": "https://ge.globo.com/futebol/times/cruzeiro/noticia/2026/12/15/pec-revela-encontro-com-zagueiro-do-inter-apos-grave-lesao-e-desabafa-tive-crise-de-ansiedade.ghtml",

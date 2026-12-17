@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-17T03:30:46Z",
+  "updatedAt": "2026-12-17T06:37:28Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-17T03:30:46Z",
+      "lastSuccessAt": "2026-12-17T06:37:28Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-17T03:30:46Z",
+      "lastSuccessAt": "2026-12-17T06:37:28Z",
       "error": null
     }
   ],
@@ -1767,6 +1767,80 @@
     }
   ],
   "items": [
+    {
+      "id": "be40b7e58b14d1ae48c5",
+      "title": "Cabe no seu time? Júnior Santos, Vera e Menino têm futuro indefinido no Atlético-MG",
+      "url": "https://ge.globo.com/futebol/times/atletico-mg/noticia/2026/12/17/cabe-no-seu-time-junior-santos-vera-e-menino-tem-futuro-indefinido-no-atletico-mg.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-17T06:00:00Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/wuCCLH_eB4yx8cfBGgifWOuADd4=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/X/P/2Z4gxORLGfCWxNReHsXw/55108361419-d1c3713760-o.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "atletico-mg"
+      ],
+      "sourceBrief": "Jogadores voltam de empréstimo e aguardam decisão de destino para a próxima temporada.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "b44e6465e90a8b406dff",
+      "title": "Milan se mostra disposto a atender exigências por Endrick, mas Real Madrid resiste",
+      "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/17/milan-se-mostra-disposto-a-atender-exigencias-por-endrick-mas-real-madrid-resiste.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-17T05:00:00Z",
+      "topic": "futebol",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/XnE8461pWmu57Apj-Bfctwcw9q8=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/B/e/AAI5IoR6OmfsUmq3OJHw/gettyimages-2300234654.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "world-espn-86"
+      ],
+      "sourceBrief": "Clube italiano prepara proposta nos moldes desejados pelos espanhóis, e atacante brasileiro tem interesse na transferência.",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
+      "id": "20705470b8909a7145bb",
+      "title": "Dois mundiais em cinco meses: \"reserva de luxo\", Ferran Torres volta a brilhar em final",
+      "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/17/dois-mundiais-em-cinco-meses-reserva-de-luxo-ferran-torres-volta-a-brilhar-em-final.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-17T04:00:00Z",
+      "topic": "futebol",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/Kcn1i1Xq6WBS-Xqie9ctW0R4W04=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/o/z/xniizeSiuKCMD7zYlCxQ/2026-12-16t164820z-434619273-up1emcg1aoj84-rtrmadp-3-soccer-intercontinental-psg-mls.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Herói do bicampeonato da Espanha na Copa do Mundo, atacante marca na decisão do Intercontinental pelo PSG; jornalista espanhol explica bastidores da saída do Barcelona.",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
+      "id": "a7af7fb0a58207d87dc9",
+      "title": "Flamengo vai contratar substituto de Jorginho? Entenda cenário e veja as opções no elenco",
+      "url": "https://ge.globo.com/futebol/times/flamengo/noticia/2026/12/17/flamengo-vai-contratar-substituto-de-jorginho-entenda-cenario-e-veja-as-opcoes-no-elenco.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-17T04:00:00Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/RcU99sBMXuwd2IeoMNjQbLHJtCI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/v/q/9Z4EfQSPmOAaMygP5Yvw/agif26112118134160.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "flamengo"
+      ],
+      "sourceBrief": "Jogador recebeu punição de quatro meses após testar positivo em exame antidoping.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
     {
       "id": "fd4dc778166f56fe6632",
       "title": "Cooper Flagg bate novo recorde na NBA após superar duas marcas de LeBron James",
@@ -5370,25 +5444,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "1e2bcc59e225b81cdbb1",
-      "title": "Besiktas volta à carga por Léo Pereira, que tem renovação travada com o Flamengo; veja as condições",
-      "url": "https://ge.globo.com/futebol/times/flamengo/noticia/2026/12/15/besiktas-volta-a-carga-por-leo-pereira-que-tem-renovacao-travada-com-o-flamengo-veja-as-condicoes.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-15T23:04:10Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/7xpYo5Wb0KQObWG3agqukJ9AVx0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/R/N/sQp6l9TwGfYnHWCsTmAQ/agif26072622451814.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "flamengo"
-      ],
-      "sourceBrief": "Clube turco promete fazer nova proposta após recusa dos cariocas na janela do meio do ano.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "a47b7d8414179ece83e1",
       "title": "Reunião no Conselho Deliberativo no Náutico tem confusão e cadeira arremessada; veja vídeo",
       "url": "https://ge.globo.com/pe/futebol/times/nautico/noticia/2026/12/15/reuniao-no-conselho-deliberativo-no-nautico-tem-confusao-e-cadeiras-arremessadas-video.ghtml",
@@ -6383,23 +6438,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "5648dd5a37ec9cb4c35f",
-      "title": "Globo fecha acordo para transmissão do Campeonato Mineiro 2027",
-      "url": "https://ge.globo.com/mg/futebol/noticia/2026/12/15/globo-fecha-acordo-para-transmissao-do-campeonato-mineiro-2027.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-15T18:25:37Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/fQRf_34GzME6aCTm-kiyjJ-zeSU=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/C/z/JF3SbLRqOEtUyxc7DYIA/55616115068-672dc4af84-k.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Estadual vai começar em 03 de janeiro.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "a7a01741fc98e4498abb",
       "title": "Jogo-treino entre Confiança e Maratá previsto para o próximo sábado é cancelado",
       "url": "https://ge.globo.com/se/noticia/2026/12/15/jogo-treino-entre-confianca-e-marata-previsto-para-o-proximo-sabado-e-cancelado.ghtml",
@@ -6609,42 +6647,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "1636dc8cbc3e7b86a79d",
-      "title": "Clubes brasileiros somam mais de R$ 200 milhões em negócios frustrados com a Rússia em três meses",
-      "url": "https://ge.globo.com/pr/futebol/noticia/2026/12/15/clubes-brasileiros-somam-mais-de-r-200-milhoes-em-negocios-frustrados-com-a-russia-em-tres-meses.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-15T17:09:25Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/lUhYhsKffDiFD-9o0lzq6RykM2o=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/K/N/BI5423RRyUnmJkL4HDCA/montagem-esportiva-com-cachecois-1923.png",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Athletico, Flamengo e Botafogo passaram por situações semelhantes envolvendo equipes do mesmo país; veja os detalhes.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "1a5ec9ff2350efd80276",
-      "title": "Luis Enrique mostra surpresa com adversário do PSG: \"Pensávamos em jogar com o Palmeiras\"",
-      "url": "https://ge.globo.com/futebol/futebol-internacional/copa-intercontinental/noticia/2026/12/15/luis-enrique-mostra-surpresa-com-adversario-do-psg-pensavamos-em-jogar-com-o-palmeiras.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-15T17:04:31Z",
-      "topic": "palmeiras",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/5PpLohjTh8rjHSp491CU9oSm-k4=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/B/8/hFXn6zTLieg9AQEqRyeA/afp-20260816-c4tj94c-v1-midres-fblfrasupercuplenspsg.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "world-espn-160"
-      ],
-      "sourceBrief": "Treinador do time francês valoriza \"oportunidade\" de enfrentar o Mamelodi Sundowns na final da Copa Intercontinental, nesta quarta-feira.",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
-    },
-    {
       "id": "19b5583e76aa3b531bcd",
       "title": "Fluminense atinge sua melhor posição no ranking da Conmebol e será cabeça de chave na Libertadores",
       "url": "https://ge.globo.com/futebol/times/fluminense/noticia/2026/12/15/fluminense-atinge-sua-melhor-posicao-no-ranking-da-conmebol-e-sera-cabeca-de-chave-na-libertadores.ghtml",
@@ -6719,23 +6721,6 @@
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "a6e4f1150da5a0fa9876",
-      "title": "Achei! Adversário de CR7 em final de Mundial, ex-Corinthians e Botafogo vai jogar o Mineiro",
-      "url": "https://ge.globo.com/mg/futebol/noticia/2026/12/15/achei-adversario-de-cr7-em-final-de-mundial-ex-corinthians-e-botafogo-vai-jogar-o-mineiro.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-15T16:38:55Z",
-      "topic": "futebol",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/4oa-AfuThX4QpWHDT4l0qPUeXz8=/s.glbimg.com/es/ge/f/original/2016/12/18/2016-12-18t121208z_125064728_mt1aci14707027_rtrmadp_3_soccer-clubfinal.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Com 36 anos, atacante vai disputar o Estadual pelo Democrata de Sete Lagoas.",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
     },
     {
       "id": "a9c84ca014b43b095bc6",
@@ -7629,25 +7614,6 @@
         "santos"
       ],
       "sourceBrief": "Técnico tem carreira marcada por trabalhos curtos, mas decide permanecer no Peixe para 2027.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "fe24cf0d918c803ac5c1",
-      "title": "Como promessa do Atlético-MG desbancou Neymar e Gabigol em desafio e renovou contrato",
-      "url": "https://ge.globo.com/futebol/times/atletico-mg/noticia/2026/12/15/como-promessa-do-atletico-mg-desbancou-neymar-e-gabigol-em-desafio-e-renovou-contrato.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-15T06:00:00Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/A1IxFsQu_2NJYICRQuUaiPaspEs=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/e/f/mBpcyASeC6BHnKu84lNA/agif26101420091343.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "atletico-mg"
-      ],
-      "sourceBrief": "Goleiro de 24 anos foi revelado pelo clube e viveu temporada de sucesso no Galo em 2026.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
