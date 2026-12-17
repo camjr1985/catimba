@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-17T15:22:31Z",
+  "updatedAt": "2026-12-17T15:37:00Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-17T15:22:31Z",
+      "lastSuccessAt": "2026-12-17T15:37:00Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-17T15:22:31Z",
+      "lastSuccessAt": "2026-12-17T15:37:00Z",
       "error": null
     }
   ],
@@ -1767,6 +1767,80 @@
     }
   ],
   "items": [
+    {
+      "id": "2329c469759a627551b7",
+      "title": "Libertadores 2027: veja os confrontos e o chaveamento das fases prévias",
+      "url": "https://ge.globo.com/pr/futebol/libertadores/noticia/2026/12/17/libertadores-2027-veja-os-confrontos-e-o-chaveamento-das-fases-previas.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-17T15:32:08Z",
+      "topic": "futebol",
+      "region": "america-do-sul",
+      "imageUrl": "https://s2-ge.glbimg.com/kfWy0pb_hkhWEOsnlSjMQYMZC2c=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/I/p/39ZZbWRKa3qXDzQ4XBhw/9051e98ff9fe6146514e3a5cf0f0f7b558091891.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Athletico e Santos entram na segunda fase e buscam vaga na fase de grupos.",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
+      "id": "e49988915afb2451cef2",
+      "title": "Amazonas oficializa contratação do zagueiro Bryan Christian para 2027",
+      "url": "https://ge.globo.com/am/futebol/times/amazonas-fc/noticia/2026/12/17/amazonas-oficializa-contratacao-do-zagueiro-bryan-christian-para-2027.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-17T15:28:16Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/dga0LflnDnkBxcNArDPwFKJU_T8=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/U/5/pIUHqDRQOdyOtXdAd9lA/gemini-generated-image-jjmwskjjmwskjjmw.jfif",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-64052"
+      ],
+      "sourceBrief": "Zagueiro de 24 anos estava no Desportivo Brasil e já havia sido regularizado pelo clube no BID da CBF em setembro.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "11ae56bb7760a1b7786f",
+      "title": "Thiago Silva, do Fluminense, acompanha jogo do filho na base da seleção inglesa",
+      "url": "https://ge.globo.com/futebol/times/fluminense/noticia/2026/12/17/thiago-silva-do-fluminense-acompanha-jogo-do-filho-na-base-da-selecao-inglesa.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-17T15:25:57Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/I_n2t68uCAGHKciGmErgzbirjQk=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/W/Y/ZXqszIS5SrcVKXWuqrRw/saveclip.app-966321418-18672430591030343-6657124569486851416-n.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "fluminense"
+      ],
+      "sourceBrief": "Iago foi um dos zagueiros titulares da Inglaterra sub-16 em amistoso contra a Holanda.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "80f95dd40ddb4dbd06ed",
+      "title": "André Jardine acerta com o Orlando City após ser alvo do Flamengo",
+      "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/17/orlando-city-anuncia-andre-jardine.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-17T15:20:52Z",
+      "topic": "futebol",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/6Vaic0h9P4O5RVojWKOXMdQTNM8=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/o/H/h6bz9QT82yrMzpkOQmkg/hztatwmxyaa5j0f.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "flamengo"
+      ],
+      "sourceBrief": "Técnico se tornou o mais premiado da história do América do México e assinou contrato de três temporadas com o novo clube.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
     {
       "id": "6661688b828d56706e67",
       "title": "Com Deyverson e atacante colombiano, Cacerense anuncia 17 jogadores para o Mato-grossense",
@@ -5306,25 +5380,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "003a7da092bbd18be09f",
-      "title": "Allan vai se reapresentar ao Flamengo e aguarda avaliação de Papa para definir futuro",
-      "url": "https://ge.globo.com/futebol/times/flamengo/noticia/2026/12/16/allan-vai-se-reapresentar-ao-flamengo-e-aguarda-avaliacao-de-papa-para-definir-futuro.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-16T12:58:37Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/5xKN4x00V_iNF8KmG0nn9eHwAsg=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/5/D/1ASQZoQ1KeVs6aSfTotA/245789.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "flamengo"
-      ],
-      "sourceBrief": "Jogador não será comprado pelo Corinthians após passagem discreta pelo clube.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "550081fc63bcec0bd460",
       "title": "Léo Goiano destaca evolução do Sampaio na pré-temporada e projeta equipe competitiva para 2027",
       "url": "https://ge.globo.com/ma/futebol/times/maranhao/noticia/2026/12/16/leo-goiano-destaca-evolucao-do-sampaio-na-pre-temporada-e-projeta-equipe-competitiva-para-2027.ghtml",
@@ -7161,25 +7216,6 @@
         "cbf-56654"
       ],
       "sourceBrief": "Atacante fez consulta a jogadores que passaram pelo clube e recebeu avaliações positivas sobre Pantera.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "19b5583e76aa3b531bcd",
-      "title": "Fluminense atinge sua melhor posição no ranking da Conmebol e será cabeça de chave na Libertadores",
-      "url": "https://ge.globo.com/futebol/times/fluminense/noticia/2026/12/15/fluminense-atinge-sua-melhor-posicao-no-ranking-da-conmebol-e-sera-cabeca-de-chave-na-libertadores.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-15T17:02:46Z",
-      "topic": "futebol",
-      "region": "america-do-sul",
-      "imageUrl": "https://s2-ge.glbimg.com/lmNz0KYZdk-H3p1Vceba1vhk2p0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/2/1/tTQlTgQxCvAzWHR5vueA/55530954383-799678dcc7-k.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "fluminense"
-      ],
-      "sourceBrief": "Time carioca alcança melhor posição desde a adoção do novo modelo do ranking.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
