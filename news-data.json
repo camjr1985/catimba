@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-17T02:16:36Z",
+  "updatedAt": "2026-12-17T02:31:05Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-17T02:16:36Z",
-      "error": null
+      "lastSuccessAt": "2026-12-17T02:31:05Z",
+      "error": "Parte dos feeds desta fonte não pôde ser atualizada. Últimas manchetes válidas preservadas."
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-17T02:16:36Z",
+      "lastSuccessAt": "2026-12-17T02:31:05Z",
       "error": null
     }
   ],
@@ -1767,6 +1767,25 @@
     }
   ],
   "items": [
+    {
+      "id": "26952b7abafa4b9ee39c",
+      "title": "Conselho Deliberativo do Vitória aprova orçamento para 2027 com valor recorde na história do clube",
+      "url": "https://ge.globo.com/ba/futebol/times/vitoria/noticia/2026/12/16/conselho-deliberativo-do-vitoria-aprova-orcamento-para-2027-com-valor-recorde-na-historia-do-clube.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-17T02:25:09Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/MbviSwBCpvSFyP-UH4Wj0fEWXHM=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2022/L/Q/J8t8MVSTK01tb7kQZHFQ/ecv-01.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "vitoria"
+      ],
+      "sourceBrief": "Rubro-Negro se prepara para disputar a Série A pelo quarto ano seguido.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
     {
       "id": "644790c00d6120882b40",
       "title": "Treinador se despede de Gorila Albino: \"Dói demais saber que não vou mais te encontrar\"",
@@ -9987,25 +10006,6 @@
         "cbf-56654"
       ],
       "sourceBrief": "Jogador de 29 anos pegou referências com dois atacantes que passaram pelo clube.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "f4debea8cf3dd69dce87",
-      "title": "SAF, mandato e reeleição: sócios do Vitória aprovam mudanças no estatuto",
-      "url": "https://ge.globo.com/ba/futebol/times/vitoria/noticia/2026/12/12/saf-mandato-e-reeleicao-socios-do-vitoria-aprovam-mudancas-no-estatuto.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-12T18:47:33Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/FoYjTxECrQ_FjiqjhhLzJDZ2vAA=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/G/o/tOz59hSBKMyW0rPk7qQg/victor-ferreira-15272.jpg.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "vitoria"
-      ],
-      "sourceBrief": "Alterações no estatuto facilitam busca por parceiros comerciais para o clube; entenda.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
