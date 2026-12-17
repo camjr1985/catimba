@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-17T19:51:31Z",
+  "updatedAt": "2026-12-17T20:00:29Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-17T19:51:31Z",
+      "lastSuccessAt": "2026-12-17T20:00:29Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-17T19:51:31Z",
+      "lastSuccessAt": "2026-12-17T20:00:29Z",
       "error": null
     }
   ],
@@ -1768,6 +1768,59 @@
   ],
   "items": [
     {
+      "id": "30a43aa47e76e298629a",
+      "title": "Serra Branca anuncia reforços para o Paraibano 2027 e confirma amistosos de pré-temporada",
+      "url": "https://ge.globo.com/pb/futebol/times/serra-branca/noticia/2026/12/17/serra-branca-anuncia-reforcos-para-o-paraibano-2027-e-confirma-amistosos-de-pre-temporada.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-17T20:00:00Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/cr9hGSY4kNMkoge-LOtEh4MWI1I=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/6/C/wJTWtoSCam7tx0FuuXRw/apresentacao-dos-reforcos-serra-branca.png",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-37846"
+      ],
+      "sourceBrief": "Meia de 33 anos e volante de 29 chegam para reforçar o Carcará, que terá jogos contra Maguary-PE e América-RN antes do Campeonato Paraibano 2027.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "35c141f95affde10c998",
+      "title": "Ídolo no mundo árabe, Élton firma parceria com fornecedor de material da Pro League Arábia",
+      "url": "https://ge.globo.com/al/noticia/2026/12/17/idolo-no-mundo-arabe-elton-firma-parceria-com-fornecedor-de-material-da-pro-league-arabia.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-17T19:54:08Z",
+      "topic": "esportes",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/KqNDLDWo4Vvsf1RI8b0qW2JuwOo=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/x/1/AJppcVQciuASyrQPoMLA/whatsapp-image-2026-12-17-at-15.25.08.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Inter Arábia, do ex-meia, é o primeiro clube brasileiro a assinar contrato com empresa árabe.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "718358280d377f1f2b5d",
+      "title": "Lembra dele? Ex-Flamengo e Santos, artilheiro do Paulistão tem conversas avançadas com time do Amazonas",
+      "url": "https://ge.globo.com/am/futebol/times/fast/noticia/2026/12/17/lembra-dele-ex-flamengo-e-santos-artilheiro-do-paulistao-tem-conversas-avancadas-com-time-do-amazonas.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-17T19:51:48Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/uuwGAjjiREfA7iNv8seXFk6SIww=/s.glbimg.com/es/ge/f/original/2015/02/02/brunomezenga_marcos-dpaula-ae.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Mezenga tem conversas avançadas com o Fast e pode formar dupla de ataque com Thiago Ribeiro, campeão mundial pelo São Paulo em 2005.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
       "id": "e7b4d91440fc597dc10d",
       "title": "Brasileirão ganha seis minutos por jogo com novas regras; cera no tiro de meta desaba",
       "url": "https://ge.globo.com/sp/futebol/noticia/2026/12/17/brasileirao-ganha-seis-minutos-por-jogo-com-novas-regras-cera-no-tiro-de-meta-desaba.ghtml",
@@ -3125,23 +3178,6 @@
         "flamengo"
       ],
       "sourceBrief": "Substância canrenona, um tipo de diurético, tinha baixa dose no exame do jogador.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "50242a14eb0d050df935",
-      "title": "Roraima International Challenge: ge transmite torneio de basquete ao vivo",
-      "url": "https://ge.globo.com/rr/basquete/noticia/2026/12/17/roraima-international-challenge-ge-transmite-torneio-de-basquete-ao-vivo.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-17T14:51:07Z",
-      "topic": "esportes",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/CKRkEOc32Wx7y5JKGnRoU9eOuxk=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/q/I/Zey57VQz2t6wGKTo8OUw/basqueteromerao.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Ao todo, serão três finais do torneio internacional de basquete, que reuniu equipes de Roraima, Guiana e Venezuela.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -5674,23 +5710,6 @@
       "author": null,
       "displayTimeZone": "Europe/Lisbon",
       "displayTimeZoneLabel": "Lisboa"
-    },
-    {
-      "id": "7a4a316c0e2f4a973337",
-      "title": "Minas do Sul abre 2 a 0, mas cede empate ao Volta Redonda em amistoso em Varginha",
-      "url": "https://ge.globo.com/mg/sul-de-minas/futebol/noticia/2026/12/16/minas-do-sul-abre-2-a-0-mas-cede-empate-ao-volta-redonda-em-amistoso-em-varginha.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-16T17:34:02Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/REacAOSajuWC4wDlOCRhrpCpUbc=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/e/7/p2q3zBSk6F3mAZm5gtAA/montagem.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Equipe comandada por Ângelo Luiz segue preparação para o Campeonato Mineiro, que começa no dia 6 de janeiro, contra o Atlético-Mineiro, em Belo Horizonte.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
     },
     {
       "id": "b1b212a92f234c73ea4a",
@@ -12522,25 +12541,6 @@
         "cbf-20057"
       ],
       "sourceBrief": "Atleta de 23 anos chega ao Tricolor da Serra após passagem no Vila Real.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "26decebe9fce3422b30b",
-      "title": "Teresina apresenta oficialmente elenco com 25 atletas para o Campeonato Piauiense 2027",
-      "url": "https://ge.globo.com/pi/futebol/times/teresina/noticia/2026/12/10/teresina-apresenta-oficialmente-elenco-com-25-atletas-para-o-campeonato-piauiense-2027.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-10T19:57:22Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/sfwAO7tLYwlCkgkhzj04KF60gVY=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/t/b/tUisw6TvyZoX2kQt7T9w/whatsapp-image-2026-12-10-at-16.36.57.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "ge-9359"
-      ],
-      "sourceBrief": "Equipe comandada por Wallace Lemos inicia fase de treinos táticos e aguarda a chegada do atacante Gleisinho para completar o grupo na pré-temporada.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
