@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-16T23:33:49Z",
+  "updatedAt": "2026-12-17T00:35:29Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-16T23:33:49Z",
+      "lastSuccessAt": "2026-12-17T00:35:29Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-16T23:33:49Z",
+      "lastSuccessAt": "2026-12-17T00:35:29Z",
       "error": null
     }
   ],
@@ -1767,6 +1767,95 @@
     }
   ],
   "items": [
+    {
+      "id": "3fe25b8871a57c3a0aa6",
+      "title": "Jair Ventura diz que Inter mudará 80% do grupo para 2027",
+      "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/16/jair-ventura-diz-que-inter-mudara-80percent-do-grupo-para-2027.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-17T00:32:51Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/geK9hJuLH86SIM_iLy3X4xt1FvE=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/T/X/Z8KqAeRE6QmGFKhiWyqw/chegada-jair-ventura-ge-1612-frame-284810.png",
+      "imageCredit": null,
+      "clubIds": [
+        "internacional"
+      ],
+      "sourceBrief": "Técnico do Inter desembarcou em Porto Alegre na noite desta quarta-feira.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "5654746e6b32acd2b19f",
+      "title": "Unifacisa vence Bauru Basket e chega à sétima vitória seguida no NBB",
+      "url": "https://ge.globo.com/sp/tem-esporte/basquete/nbb/noticia/2026/12/16/unifacisa-vence-bauru-basket-e-chega-a-setima-vitoria-seguida-no-nbb.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-17T00:30:41Z",
+      "topic": "esportes",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/VcfeDFCP_dei4qcT4XLWash11c8=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/q/u/fz8gOLTMOzzR4xuit0rg/ge1.png",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Matheus Bonfim comanda triunfo paraibano com 39 pontos, melhor marca da carreira; Lucas Dória se destaca pelo Dragão com 22 pontos e sete rebotes.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "0cd5875168d91d1db4ce",
+      "title": "WSL terá duas etapas da elite no Brasil pela primeira vez; veja o calendário completo de 2027",
+      "url": "https://ge.globo.com/surfe/wsl/noticia/2026/12/16/wsl-tera-duas-etapas-da-elite-no-brasil-pela-primeira-vez-veja-o-calendario-completo-de-2027.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-17T00:28:32Z",
+      "topic": "esportes",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/ItcP5t_AJq2JR9LE4KpC6qUI2CM=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2025/z/J/5H0KXySnSF6164aWqBvQ/venue-24rio-diz-0113-thiago-diz.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Além da tradicional parada em Saquarema-RJ, em junho, CT também chegará à Praia de Maresias, em São Sebastião-SP, em setembro.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "eeebcc66df449e3148e2",
+      "title": "CBF divulga calendário do futebol feminino para 2027; veja as novidades",
+      "url": "https://ge.globo.com/mg/futebol/futebol-feminino/noticia/2026/12/16/cbf-divulga-calendario-do-futebol-feminino-para-2027-veja-as-novidades.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-17T00:17:31Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/n2kDvjccBFweG8C6xlJyxDahyYA=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2025/H/q/YfOblHRY2Ao1G6eEyAZQ/54780365705-ebdba10995-o.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Temporada nacional começa no dia 30 de janeiro, com a Supercopa.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "7608fcc82f4de1404f32",
+      "title": "Atlético-MG tem reunião com Rodrigo Caetano na busca por substituto de Bracks; veja detalhes",
+      "url": "https://ge.globo.com/futebol/times/atletico-mg/noticia/2026/12/16/atletico-mg-tem-reuniao-com-rodrigo-caetano-na-busca-por-substituo-de-bracks-veja-detalhes.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-16T23:49:20Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/mNqfzIiQNeQhDlRBVb0UvqBm-u0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2024/8/L/m9Y3GpRk6F6fEAeMpywA/53511803532-961d834a99-o.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "atletico-mg"
+      ],
+      "sourceBrief": "Clube mineiro apresentou o projeto de 2027 para Caetano e planeja agendar um novo encontro.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
     {
       "id": "49aff703f286dc699511",
       "title": "Fisiculturista brasileiro Gorila Albino morre aos 28 anos após sofrer AVC",
@@ -6826,25 +6915,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "725be4af9a1f19283a27",
-      "title": "Marquinhos posa com jogador do Mamelodi Sundowns antes de final contra PSG; veja vídeo",
-      "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/15/marquinhos-posa-com-jogador-do-mamelodi-sundowns-antes-de-final-contra-psg-veja-video.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-15T15:00:33Z",
-      "topic": "futebol",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/15TmR_FEnl3MuWFYxZaAK0CmBys=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/1/i/XH7Gf7TmCgvFHYB7i1Bw/snapgram.io-dzj9gl7dudig.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "world-espn-160"
-      ],
-      "sourceBrief": "PSG e clube sul-africano compartilharam registros do encontro entre os capitães nas redes sociais.",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
-    },
-    {
       "id": "802217fc0c758b3a140c",
       "title": "Vasco lança nova coleção de uniformes de treino; veja imagens",
       "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/15/vasco-lanca-nova-colecao-de-uniformes-de-treino-veja-imagens.ghtml",
@@ -6916,25 +6986,6 @@
         "cbf-40387"
       ],
       "sourceBrief": "Ponta Gean Júnior estava no AE Paracatu, de Minas Gerais.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "50e3c0ce576ae073aa4f",
-      "title": "Inter indica saída de Villagra mesmo com obrigação de compra: \"Não tem como ficar\"",
-      "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/15/inter-indica-saida-de-villagra-mesmo-com-obrigacao-de-compra-nao-tem-como-ficar.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-15T14:35:43Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/mfYE5bhPXX-5ksZfa4y1dKuq9k0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/r/O/MQ1M7vSjChHs1ND0lcJw/55631141854-f52525563d-k.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "internacional"
-      ],
-      "sourceBrief": "Volante atingiu meta que obriga compra por US$ 4,6 milhões, mas Colorado enfrenta dificuldades financeiras. Argentino não pretende disputar a Série B.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -7926,25 +7977,6 @@
         "cbf-63524"
       ],
       "sourceBrief": "Lateral-direito de 23 anos está emprestado ao Serra Branca, e diretoria avalia renovar o vínculo com o Carcará ou negociá-lo com outro clube.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "cad8de5398b5d9f37c5f",
-      "title": "Atlético-MG amplia contrato de Cuello, destaque da temporada",
-      "url": "https://ge.globo.com/futebol/times/atletico-mg/noticia/2026/12/14/atletico-mg-amplia-contrato-de-cuello-destaque-da-temporada.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-14T20:14:42Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/eLn0VgaVAwQ5CJuYtCOE_iZSQeE=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/V/l/8dSBa3TeCy2N7YBk8Gvw/55639010726-038ae31f90-o.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "atletico-mg"
-      ],
-      "sourceBrief": "Atacante argentino tinha contrato com o Galo até dezembro de 2028.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
