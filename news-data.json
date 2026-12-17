@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-17T00:35:29Z",
+  "updatedAt": "2026-12-17T02:16:36Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-17T00:35:29Z",
+      "lastSuccessAt": "2026-12-17T02:16:36Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-17T00:35:29Z",
+      "lastSuccessAt": "2026-12-17T02:16:36Z",
       "error": null
     }
   ],
@@ -1768,6 +1768,76 @@
   ],
   "items": [
     {
+      "id": "644790c00d6120882b40",
+      "title": "Treinador se despede de Gorila Albino: \"Dói demais saber que não vou mais te encontrar\"",
+      "url": "https://ge.globo.com/fisiculturismo/noticia/2026/12/16/treinador-se-despede-de-gorila-albino-doi-demais-saber-que-nao-vou-mais-te-encontrar.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-17T01:07:26Z",
+      "topic": "esportes",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/FRfpCwoj2kkXuQbnMZqLptpZB58=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/2/V/xqkzLDRxC5EQLh7BnAOw/saveclip.app-968994924-18661346545047591-2412402221987945670-n.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Fabricio Pacholok, que participou da preparação do atleta da categoria Wheelchair para o Mr.",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
+      "id": "f56b96d2aad6a51239a4",
+      "title": "Minas vence Vôlei São José pela Superliga Masculina em noite de jovem levantador de 16 anos",
+      "url": "https://ge.globo.com/sp/vale-do-paraiba-regiao/volei/noticia/2026/12/16/no-tie-break-minas-vence-volei-sao-jose-pela-superliga-masculina.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-17T01:03:51Z",
+      "topic": "esportes",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/4w5LAmMLAMhI-AJIt5HAh5wPRbE=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/H/4/8NBXceRQ6dilGIwx2Trg/whatsapp-image-2026-12-16-at-20.07.30.jpeg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Mineiros ficam provisoriamente na quarta colocação, enquanto paulistas sobem para o sexto lugar.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "7719923ea2b2af5c6f93",
+      "title": "Mogi vence Cruzeiro e sobe para a terceira posição do NBB",
+      "url": "https://ge.globo.com/sp/mogi-das-cruzes-suzano/basquete/nbb/noticia/2026/12/16/mogi-vence-cruzeiro-e-sobe-para-a-terceira-posicao-do-nbb.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-17T00:46:44Z",
+      "topic": "esportes",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/0qXDPJxo1xbS4CO0Z-e-XI6pBA8=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/S/4/alNeMxR8WxAAr1vUcOAA/55705404595-7e71bba3c8-k.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Com seis jogadores passando dos nove pontos, equipe mogiana inicia sequência fora de casa com vitória.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "5d1e04d9e8798c7fa4b6",
+      "title": "Ceará anuncia o atacante Carlinhos, ex-Flamengo, para a temporada de 2027",
+      "url": "https://ge.globo.com/ce/futebol/times/ceara/noticia/2026/12/16/ceara-anuncia-o-atacante-carlinhos-ex-flamengo.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-17T00:34:22Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/MIJqUm24g9jF4EyXWHv9zSAhnUk=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2025/d/V/NskWQuRKqHpMdQBofZfg/1736719698785.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20031"
+      ],
+      "sourceBrief": "Cria da base do Corinthians, o atacante chega com contrato em definitivo até o final da temporada de 2027.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
       "id": "3fe25b8871a57c3a0aa6",
       "title": "Jair Ventura diz que Inter mudará 80% do grupo para 2027",
       "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/16/jair-ventura-diz-que-inter-mudara-80percent-do-grupo-para-2027.ghtml",
@@ -1960,6 +2030,25 @@
         "cbf-20023"
       ],
       "sourceBrief": "Clube arrecadou R$ 3,52 milhões e contabilizou quase sete mil vendas durante a campanha.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "464bdef0ba42479aeb73",
+      "title": "Presidente em exercício do Corinthians apresenta ações da gestão ao Ministério Público",
+      "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/16/presidente-em-exercicio-do-corinthians-vai-ao-ministerio-publico-e-apresenta-acoes-da-gestao.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-16T22:54:34Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/NM3Auq4wB6QZqnHv1QUVA1JQ7h8=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/A/O/23jjPSROCrcMLxEs70Nw/image0-10-.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "corinthians"
+      ],
+      "sourceBrief": null,
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -2721,23 +2810,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "717d708dc7f356988f4d",
-      "title": "Atletismo: potiguar de 17 anos é campeão sul-americano no salto com vara",
-      "url": "https://ge.globo.com/rn/noticia/2026/12/16/atletismo-potiguar-de-17-anos-e-campeao-sul-americano-no-salto-com-vara.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-16T19:31:27Z",
-      "topic": "esportes",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/uUB1WnKnFaKU78f0D3r-c_YbrD0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/A/W/xUfXPbQSGrh7TqwNac3A/robinho-344.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Natural de Cerro Corá, Robson Jean, o Robinho, conquista ouro com salto de 4,90m, sua melhor marca na prova.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "40ce2bcf8637fcfe3869",
       "title": "Em busca de R$ 12 milhões para equilibrar orçamento de 2027, CRB muda perfil de contratações",
       "url": "https://ge.globo.com/al/futebol/times/crb/noticia/2026/12/16/em-busca-de-r-12-milhoes-para-equilibrar-orcamento-de-2027-crb-muda-perfil-de-contratacoes.ghtml",
@@ -2846,23 +2918,6 @@
         "corinthians"
       ],
       "sourceBrief": null,
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "92e045dc703b78fc1bcb",
-      "title": "Empresa de São José dos Campos produz novo gramado da Vila Belmiro",
-      "url": "https://ge.globo.com/sp/vale-do-paraiba-regiao/noticia/2026/12/16/empresa-de-sao-jose-dos-campos-produz-novo-gramado-da-vila-belmiro.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-16T19:09:02Z",
-      "topic": "esportes",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/waeEhGvFmQ76Sqm0gX5y4-8EMd8=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/Q/j/Ni7DKhQo2eSKA4AoNZYg/whatsapp-image-2026-07-18-at-14.28.13.jpeg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Grama Tahoma 31 também estava no estádio da final da Copa do Mundo deste ano.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -3555,23 +3610,6 @@
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "9185c2fd9f9ba1d1d462",
-      "title": "Ferrari revela nome e data de lançamento do carro da F1 2027",
-      "url": "https://ge.globo.com/motor/formula-1/noticia/2026/12/16/ferrari-revela-nome-e-data-de-lancamento-do-carro-da-f1-2027.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-16T17:20:23Z",
-      "topic": "esportes",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/dUAmIflyomz6VijzbM55B-BGkZo=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/L/N/WB4WW1Q3OJQ6HQmg3AoQ/2026-11-28t181131z-2083243787-up1embs1ej6a0-rtrmadp-3-motor-f1-qatar.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Equipe italiana batizou o novo modelo como SF-27 e levará o monoposto à pista pela primeira vez no mesmo dia da revelação.",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
     },
     {
       "id": "717115853abce4570e75",
@@ -11515,25 +11553,6 @@
         "cbf-31790"
       ],
       "sourceBrief": "Felipe Garcia e Galdino disputaram a última Série B pelo time do ABC.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "e2b7754d86a044439ca1",
-      "title": "Juventude mantém base titular e projeta número de contratações para a Série A",
-      "url": "https://ge.globo.com/rs/futebol/times/juventude/noticia/2026/12/11/juventude-mantem-base-titular-e-projeta-numero-de-contratacoes-para-a-serie-a.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-11T11:00:00Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/p3vp7JrMWgfBns7sYkv9dDpFAcA=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/I/h/18FAYOT4qlKv9PTGlYgg/hsic9aibsaa4fx-.jfif",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20027"
-      ],
-      "sourceBrief": "Alviverde já anunciou oito renovações e inicia pré-temporada no dia 15 de dezembro.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
