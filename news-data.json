@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-17T15:37:00Z",
+  "updatedAt": "2026-12-17T15:45:02Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-17T15:37:00Z",
+      "lastSuccessAt": "2026-12-17T15:45:02Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-17T15:37:00Z",
+      "lastSuccessAt": "2026-12-17T15:45:02Z",
       "error": null
     }
   ],
@@ -1767,6 +1767,59 @@
     }
   ],
   "items": [
+    {
+      "id": "6a9cc03e7f87c6ea87e4",
+      "title": "Sul-Americana 2027: veja confrontos da fase prévia e quando os brasileiros estreiam",
+      "url": "https://ge.globo.com/pr/futebol/copa-sul-americana/noticia/2026/12/17/sul-americana-2027-veja-confrontos-da-fase-previa-e-quando-os-brasileiros-estreiam.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-17T15:42:25Z",
+      "topic": "futebol",
+      "region": "america-do-sul",
+      "imageUrl": "https://s2-ge.glbimg.com/JSamG5hElP-8cFYYNyLxlioOY_U=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2025/3/8/4Llw8xR0Wcp7iXOCpNzg/sula.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Atlético-MG, Bragantino, Corinthians, Coritiba, São Paulo e Vasco serão os brasileiros na disputa da competição continental.",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
+      "id": "5a09239706b04dd5c6fc",
+      "title": "Seleção Sub-20 é convocada para o Sul-Americano; veja lista",
+      "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/17/selecao-sub-20-e-convocada-para-o-sul-americano-veja-lista.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-17T15:39:33Z",
+      "topic": "futebol",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/dWpZc9m7fJJv9OmeG9w0e02ypCE=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/T/B/BYc6JETRAs8hmn7W2p7Q/whatsapp-image-2026-07-07-at-17.50.25.jpeg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "O técnico Paulo Victor convocou nesta quinta-feira os jogadores que vão participar da competição, em janeiro, na Colômbia.",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
+      "id": "1ae1423ef707927f770a",
+      "title": "Napoli avança em negociação por André mesmo depois de reduzir proposta ao Corinthians",
+      "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/17/napoli-avanca-em-negociacao-por-andre-mesmo-depois-de-reduzir-proposta-ao-corinthians.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-17T15:35:58Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/vvpupnh2pyCO8dxSQcbdXviHA9M=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/0/I/XlB2RgQY2dITdwIHMS9g/248862.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "corinthians"
+      ],
+      "sourceBrief": null,
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
     {
       "id": "2329c469759a627551b7",
       "title": "Libertadores 2027: veja os confrontos e o chaveamento das fases prévias",
@@ -5641,23 +5694,6 @@
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "f5bd2277f0d8cc73d83e",
-      "title": "Agente de Endrick critica falta de espaço ao atacante: \"Se pelo menos deixassem ele jogar\"",
-      "url": "https://ge.globo.com/futebol/futebol-internacional/futebol-espanhol/noticia/2026/12/16/agente-de-endrick-critica-falta-de-espaco-ao-atacante-se-pelo-menos-deixassem-ele-jogar.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-16T09:29:39Z",
-      "topic": "futebol",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/UO0M1y26djqUE-nwLWgzw87VAlo=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/G/n/WlL5BlSqysaQfMZV7rFA/whatsapp-image-2026-12-16-at-06.19.14.jpeg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Endrick foi o melhor brasileiro na lista Golden Boy, prêmio de melhor jogador sub-21 do \"Tuttosport\".",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
     },
     {
       "id": "81bd569a15ff7c733569",
