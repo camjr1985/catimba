@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-17T21:30:23.536Z",
+  "updatedAt": "2026-12-17T23:17:55.689Z",
   "competitions": [
     {
       "competition": "brasileirao",
@@ -8,7 +8,7 @@
       "label": "Brasileirão Série A",
       "provider": "cbf",
       "sourceUrl": "https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-a/2026",
-      "fetchedAt": "2026-12-17T21:29:36.551Z",
+      "fetchedAt": "2026-12-17T23:17:36.003Z",
       "currentPhaseId": "1993",
       "phases": [
         {
@@ -334,7 +334,7 @@
             "phaseName": "Fase Única",
             "roundsExpected": 38,
             "roundsFetched": 38,
-            "roundsReused": 0,
+            "roundsReused": 38,
             "documents": 380,
             "failedRounds": [],
             "roundResults": [
@@ -616,7 +616,7 @@
       "label": "Brasileirão Série B",
       "provider": "cbf",
       "sourceUrl": "https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-b/2026",
-      "fetchedAt": "2026-12-17T21:29:46.756Z",
+      "fetchedAt": "2026-12-17T23:17:38.226Z",
       "currentPhaseId": "2010",
       "phases": [
         {
@@ -949,7 +949,7 @@
             "phaseName": "Playoff de Acesso",
             "roundsExpected": 2,
             "roundsFetched": 2,
-            "roundsReused": 0,
+            "roundsReused": 2,
             "documents": 4,
             "failedRounds": [],
             "roundResults": [
@@ -975,7 +975,7 @@
             "phaseName": "1ª Fase",
             "roundsExpected": 38,
             "roundsFetched": 38,
-            "roundsReused": 0,
+            "roundsReused": 38,
             "documents": 380,
             "failedRounds": [],
             "roundResults": [
@@ -1257,7 +1257,7 @@
       "label": "Brasileirão Série C",
       "provider": "cbf",
       "sourceUrl": "https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-c/2026",
-      "fetchedAt": "2026-12-17T21:30:03.783Z",
+      "fetchedAt": "2026-12-17T23:17:39.232Z",
       "currentPhaseId": "2117",
       "phases": [
         {
@@ -1730,7 +1730,7 @@
             "phaseName": "Final",
             "roundsExpected": 2,
             "roundsFetched": 2,
-            "roundsReused": 0,
+            "roundsReused": 2,
             "documents": 2,
             "failedRounds": [],
             "roundResults": [
@@ -1756,7 +1756,7 @@
             "phaseName": "1ª Fase",
             "roundsExpected": 19,
             "roundsFetched": 19,
-            "roundsReused": 10,
+            "roundsReused": 9,
             "documents": 190,
             "failedRounds": [],
             "roundResults": [
@@ -1825,70 +1825,70 @@
               },
               {
                 "round": 10,
-                "checkedAt": "2026-12-17T16:55:18.016Z",
+                "checkedAt": "2026-12-17T23:17:42.558Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-06-15"
               },
               {
                 "round": 11,
-                "checkedAt": "2026-12-17T16:55:17.783Z",
+                "checkedAt": "2026-12-17T23:17:42.412Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-06-22"
               },
               {
                 "round": 12,
-                "checkedAt": "2026-12-17T16:55:18.679Z",
+                "checkedAt": "2026-12-17T23:17:43.829Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-06-30"
               },
               {
                 "round": 13,
-                "checkedAt": "2026-12-17T16:55:18.422Z",
+                "checkedAt": "2026-12-17T23:17:43.341Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-07-06"
               },
               {
                 "round": 14,
-                "checkedAt": "2026-12-17T16:55:18.684Z",
+                "checkedAt": "2026-12-17T23:17:43.634Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-07-13"
               },
               {
                 "round": 15,
-                "checkedAt": "2026-12-17T16:55:18.639Z",
+                "checkedAt": "2026-12-17T23:17:43.616Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-07-27"
               },
               {
                 "round": 16,
-                "checkedAt": "2026-12-17T16:55:19.183Z",
+                "checkedAt": "2026-12-17T23:17:44.141Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-08-10"
               },
               {
                 "round": 17,
-                "checkedAt": "2026-12-17T16:55:18.739Z",
+                "checkedAt": "2026-12-17T23:17:43.452Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-08-17"
               },
               {
                 "round": 18,
-                "checkedAt": "2026-12-17T16:55:19.427Z",
+                "checkedAt": "2026-12-17T23:17:44.475Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-08-23"
               },
               {
                 "round": 19,
-                "checkedAt": "2026-12-17T16:55:19.581Z",
+                "checkedAt": "2026-12-17T23:17:44.486Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-08-29"
@@ -1901,48 +1901,48 @@
             "phaseName": "2ª Fase",
             "roundsExpected": 6,
             "roundsFetched": 6,
-            "roundsReused": 6,
+            "roundsReused": 0,
             "documents": 24,
             "failedRounds": [],
             "roundResults": [
               {
                 "round": 1,
-                "checkedAt": "2026-12-17T16:55:19.415Z",
+                "checkedAt": "2026-12-17T23:17:44.412Z",
                 "available": true,
                 "documents": 4,
                 "lastMatchDate": "2026-09-07"
               },
               {
                 "round": 2,
-                "checkedAt": "2026-12-17T16:55:19.611Z",
+                "checkedAt": "2026-12-17T23:17:44.285Z",
                 "available": true,
                 "documents": 4,
                 "lastMatchDate": "2026-09-13"
               },
               {
                 "round": 3,
-                "checkedAt": "2026-12-17T16:55:19.580Z",
+                "checkedAt": "2026-12-17T23:17:44.660Z",
                 "available": true,
                 "documents": 4,
                 "lastMatchDate": "2026-09-20"
               },
               {
                 "round": 4,
-                "checkedAt": "2026-12-17T16:55:19.832Z",
+                "checkedAt": "2026-12-17T23:17:44.888Z",
                 "available": true,
                 "documents": 4,
                 "lastMatchDate": "2026-09-27"
               },
               {
                 "round": 5,
-                "checkedAt": "2026-12-17T16:55:20.056Z",
+                "checkedAt": "2026-12-17T23:17:45.093Z",
                 "available": true,
                 "documents": 4,
                 "lastMatchDate": "2026-10-03"
               },
               {
                 "round": 6,
-                "checkedAt": "2026-12-17T16:55:20.200Z",
+                "checkedAt": "2026-12-17T23:17:45.032Z",
                 "available": true,
                 "documents": 4,
                 "lastMatchDate": "2026-10-11"
@@ -1959,7 +1959,7 @@
       "label": "Brasileirão Série D",
       "provider": "cbf",
       "sourceUrl": "https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-d/2026",
-      "fetchedAt": "2026-12-17T19:51:55.160Z",
+      "fetchedAt": "2026-12-17T23:17:45.293Z",
       "currentPhaseId": "2099",
       "phases": [
         {
@@ -3564,20 +3564,20 @@
             "phaseName": "Final",
             "roundsExpected": 2,
             "roundsFetched": 2,
-            "roundsReused": 2,
+            "roundsReused": 0,
             "documents": 2,
             "failedRounds": [],
             "roundResults": [
               {
                 "round": 1,
-                "checkedAt": "2026-12-17T16:55:25.063Z",
+                "checkedAt": "2026-12-17T23:17:48.078Z",
                 "available": true,
                 "documents": 1,
                 "lastMatchDate": "2026-09-06"
               },
               {
                 "round": 2,
-                "checkedAt": "2026-12-17T16:55:25.000Z",
+                "checkedAt": "2026-12-17T23:17:48.098Z",
                 "available": true,
                 "documents": 1,
                 "lastMatchDate": "2026-09-13"
@@ -3590,76 +3590,76 @@
             "phaseName": "1ª Fase",
             "roundsExpected": 10,
             "roundsFetched": 10,
-            "roundsReused": 10,
+            "roundsReused": 0,
             "documents": 480,
             "failedRounds": [],
             "roundResults": [
               {
                 "round": 1,
-                "checkedAt": "2026-12-17T16:55:26.304Z",
+                "checkedAt": "2026-12-17T23:17:49.561Z",
                 "available": true,
                 "documents": 48,
                 "lastMatchDate": "2026-04-22"
               },
               {
                 "round": 2,
-                "checkedAt": "2026-12-17T16:55:26.263Z",
+                "checkedAt": "2026-12-17T23:17:50.300Z",
                 "available": true,
                 "documents": 48,
                 "lastMatchDate": "2026-04-12"
               },
               {
                 "round": 3,
-                "checkedAt": "2026-12-17T16:55:26.209Z",
+                "checkedAt": "2026-12-17T23:17:49.851Z",
                 "available": true,
                 "documents": 48,
                 "lastMatchDate": "2026-05-06"
               },
               {
                 "round": 4,
-                "checkedAt": "2026-12-17T16:55:26.270Z",
+                "checkedAt": "2026-12-17T23:17:49.366Z",
                 "available": true,
                 "documents": 48,
                 "lastMatchDate": "2026-04-26"
               },
               {
                 "round": 5,
-                "checkedAt": "2026-12-17T16:55:27.417Z",
+                "checkedAt": "2026-12-17T23:17:50.115Z",
                 "available": true,
                 "documents": 48,
                 "lastMatchDate": "2026-06-06"
               },
               {
                 "round": 6,
-                "checkedAt": "2026-12-17T16:55:30.915Z",
+                "checkedAt": "2026-12-17T23:17:51.072Z",
                 "available": true,
                 "documents": 48,
                 "lastMatchDate": "2026-05-11"
               },
               {
                 "round": 7,
-                "checkedAt": "2026-12-17T16:55:34.739Z",
+                "checkedAt": "2026-12-17T23:17:51.957Z",
                 "available": true,
                 "documents": 48,
                 "lastMatchDate": "2026-05-19"
               },
               {
                 "round": 8,
-                "checkedAt": "2026-12-17T16:55:31.653Z",
+                "checkedAt": "2026-12-17T23:17:51.976Z",
                 "available": true,
                 "documents": 48,
                 "lastMatchDate": "2026-05-26"
               },
               {
                 "round": 9,
-                "checkedAt": "2026-12-17T16:55:31.724Z",
+                "checkedAt": "2026-12-17T23:17:51.931Z",
                 "available": true,
                 "documents": 48,
                 "lastMatchDate": "2026-06-01"
               },
               {
                 "round": 10,
-                "checkedAt": "2026-12-17T16:55:28.843Z",
+                "checkedAt": "2026-12-17T23:17:51.788Z",
                 "available": true,
                 "documents": 48,
                 "lastMatchDate": "2026-06-14"
@@ -3672,20 +3672,20 @@
             "phaseName": "2ª Fase",
             "roundsExpected": 2,
             "roundsFetched": 2,
-            "roundsReused": 2,
+            "roundsReused": 0,
             "documents": 64,
             "failedRounds": [],
             "roundResults": [
               {
                 "round": 1,
-                "checkedAt": "2026-12-17T16:55:35.138Z",
+                "checkedAt": "2026-12-17T23:17:54.662Z",
                 "available": true,
                 "documents": 32,
                 "lastMatchDate": "2026-06-21"
               },
               {
                 "round": 2,
-                "checkedAt": "2026-12-17T16:55:34.234Z",
+                "checkedAt": "2026-12-17T23:17:54.358Z",
                 "available": true,
                 "documents": 32,
                 "lastMatchDate": "2026-06-29"
@@ -3698,20 +3698,20 @@
             "phaseName": "3ª Fase",
             "roundsExpected": 2,
             "roundsFetched": 2,
-            "roundsReused": 2,
+            "roundsReused": 0,
             "documents": 32,
             "failedRounds": [],
             "roundResults": [
               {
                 "round": 1,
-                "checkedAt": "2026-12-17T16:55:33.845Z",
+                "checkedAt": "2026-12-17T23:17:52.834Z",
                 "available": true,
                 "documents": 16,
                 "lastMatchDate": "2026-07-06"
               },
               {
                 "round": 2,
-                "checkedAt": "2026-12-17T16:55:34.741Z",
+                "checkedAt": "2026-12-17T23:17:53.071Z",
                 "available": true,
                 "documents": 16,
                 "lastMatchDate": "2026-07-13"
@@ -3724,20 +3724,20 @@
             "phaseName": "4ª fase",
             "roundsExpected": 2,
             "roundsFetched": 2,
-            "roundsReused": 2,
+            "roundsReused": 0,
             "documents": 16,
             "failedRounds": [],
             "roundResults": [
               {
                 "round": 1,
-                "checkedAt": "2026-12-17T16:55:30.121Z",
+                "checkedAt": "2026-12-17T23:17:52.740Z",
                 "available": true,
                 "documents": 8,
                 "lastMatchDate": "2026-07-19"
               },
               {
                 "round": 2,
-                "checkedAt": "2026-12-17T16:55:30.538Z",
+                "checkedAt": "2026-12-17T23:17:52.651Z",
                 "available": true,
                 "documents": 8,
                 "lastMatchDate": "2026-07-26"
@@ -3750,20 +3750,20 @@
             "phaseName": "Quartas de Final",
             "roundsExpected": 2,
             "roundsFetched": 2,
-            "roundsReused": 2,
+            "roundsReused": 0,
             "documents": 8,
             "failedRounds": [],
             "roundResults": [
               {
                 "round": 1,
-                "checkedAt": "2026-12-17T16:55:32.683Z",
+                "checkedAt": "2026-12-17T23:17:52.344Z",
                 "available": true,
                 "documents": 4,
                 "lastMatchDate": "2026-08-08"
               },
               {
                 "round": 2,
-                "checkedAt": "2026-12-17T16:55:32.697Z",
+                "checkedAt": "2026-12-17T23:17:52.567Z",
                 "available": true,
                 "documents": 4,
                 "lastMatchDate": "2026-08-16"
@@ -3776,20 +3776,20 @@
             "phaseName": "Semifinais",
             "roundsExpected": 2,
             "roundsFetched": 2,
-            "roundsReused": 2,
+            "roundsReused": 0,
             "documents": 4,
             "failedRounds": [],
             "roundResults": [
               {
                 "round": 1,
-                "checkedAt": "2026-12-17T16:55:30.857Z",
+                "checkedAt": "2026-12-17T23:17:51.611Z",
                 "available": true,
                 "documents": 2,
                 "lastMatchDate": "2026-08-23"
               },
               {
                 "round": 2,
-                "checkedAt": "2026-12-17T16:55:31.262Z",
+                "checkedAt": "2026-12-17T23:17:51.881Z",
                 "available": true,
                 "documents": 2,
                 "lastMatchDate": "2026-08-30"
@@ -3802,20 +3802,20 @@
             "phaseName": "Playoff de Acesso",
             "roundsExpected": 2,
             "roundsFetched": 2,
-            "roundsReused": 2,
+            "roundsReused": 0,
             "documents": 4,
             "failedRounds": [],
             "roundResults": [
               {
                 "round": 1,
-                "checkedAt": "2026-12-17T16:55:28.209Z",
+                "checkedAt": "2026-12-17T23:17:50.820Z",
                 "available": true,
                 "documents": 2,
                 "lastMatchDate": "2026-08-27"
               },
               {
                 "round": 2,
-                "checkedAt": "2026-12-17T16:55:28.792Z",
+                "checkedAt": "2026-12-17T23:17:51.350Z",
                 "available": true,
                 "documents": 2,
                 "lastMatchDate": "2026-09-03"
@@ -3824,9 +3824,7 @@
             "available": true
           }
         ]
-      },
-      "stale": true,
-      "error": "Fonte oficial indisponível; última consulta preservada."
+      }
     }
   ]
 }
