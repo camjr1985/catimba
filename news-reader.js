@@ -1,5 +1,5 @@
 import {completeNewsExcerpt} from './news-excerpt.js?v=w1612';
-import {validGeneratedNewsSummary} from './news-generated-summary.js?v=x1612';
+import {validGeneratedNewsSummary} from './news-generated-summary.js?v=y1612';
 import {getNewsClub} from './news-clubs.js?v=20261201-dominio-1';
 import {safeStorage,requestJSON,copyText} from './news-platform.js?v=20261130-cux';
 import {newsHref} from './news-routing.js?v=20261201-navegacao-1';
