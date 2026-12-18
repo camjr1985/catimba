@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-18T23:09:12Z",
+  "updatedAt": "2026-12-18T23:25:48Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-18T23:09:12Z",
+      "lastSuccessAt": "2026-12-18T23:25:48Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-18T23:09:12Z",
+      "lastSuccessAt": "2026-12-18T23:25:48Z",
       "error": null
     }
   ],
@@ -1767,6 +1767,25 @@
     }
   ],
   "items": [
+    {
+      "id": "be3dc3eca7ebd2c77ca5",
+      "title": "João Paulo Silva e vice-presidentes assinam carta de renúncia coletiva no Ceará",
+      "url": "https://ge.globo.com/ce/futebol/times/ceara/noticia/2026/12/18/joao-paulo-silva-e-vice-presidentes-assinam-carta-de-renuncia-coletiva-no-ceara.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-18T23:10:25Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/kfGz5ppio1iIMiaJZwmMVFn2ebw=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2024/M/C/HHC1MCReu3rJJlzpW2fA/whatsapp-image-2024-11-28-at-23.31.37.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20031"
+      ],
+      "sourceBrief": "Dirigentes têm 30 dias para deixar o comando do Alvinegro de Porangabuçu.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
     {
       "id": "973163b51a79394c4d47",
       "title": "CSA consegue liberação do Sport e confirma acerto com volante Luciano",
