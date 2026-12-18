@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-18T22:24:33.000Z",
+  "updatedAt": "2026-12-18T23:16:13.460Z",
   "items": [
     {
       "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/novorizontino/noticia/2026/11/30/novorizontino-oficializa-renovacao-com-o-tecnico-enderson-moreira.ghtml",
@@ -2042,6 +2042,56 @@
       "generatedAt": "2026-12-18T20:57:01.811Z"
     },
     {
+      "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/18/botafogo-pede-autorizacao-a-justica-para-vender-jogadores-veja-nomes-e-valores.ghtml",
+      "paragraphs": [
+        "Botafogo pediu autorização à Justiça para negociar até 23 jogadores durante o recesso judicial, que se estende até 6 de janeiro de 2027, de acordo com nota que se queixa do vazamento de informações.",
+        "O pedido tem caráter preventivo e não afeta o planejamento esportivo do clube."
+      ],
+      "summaryMethod": "catimba-local-summary-v1",
+      "sourceTitle": "Botafogo pede autorização à Justiça para vender jogadores; veja nomes e valores",
+      "sourcePublishedAt": "2026-12-18T22:26:54Z",
+      "sourceContentSha256": "b59ced50eb6726da00daf924376eb360baa22784c1d361299ff1fd67082b2dbd",
+      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
+      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
+      "generatedAt": "2026-12-18T23:16:13.460Z"
+    },
+    {
+      "url": "https://ge.globo.com/al/futebol/times/csa/noticia/2026/12/18/csa-consegue-liberacao-do-sport-e-confirma-acerto-com-volante-luciano.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Jogador é aguardado em Maceió no fim de semana e vai passar por exames para assinar contrato."
+    },
+    {
+      "url": "https://ge.globo.com/futebol/times/flamengo/noticia/2026/12/18/papa-promete-time-ofensivo-e-minimiza-pressao-no-flamengo-transformamos-em-motivacao.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Técnico assinou contrato nesta sexta-feira e deu sua primeira entrevista como rubro-negro."
+    },
+    {
+      "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/18/anresf-marca-reuniao-e-vasco-prepara-ajustes-para-fechar-venda-da-saf-para-lamacchia.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Na próxima semana, comissão da agência de fair play financeiro terá último encontro antes do Natal para análise de parecer técnico sobre o caso vascaíno."
+    },
+    {
+      "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/futebol/times/botafogo-sp/noticia/2026/12/18/derek-apresenta-caracteristicas-de-jogo-e-destaca-concorrencia-no-ataque-do-botafogo-sp.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Recém-chegado ao Pantera, jogador cita versatilidade, velocidade e finalização como pontos fortes."
+    },
+    {
+      "url": "https://ge.globo.com/al/futebol/campeonato-alagoano/noticia/2026/12/18/federacao-divulga-tabela-detalhada-do-campeonato-alagoano-2027-veja-detalhes.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Competição estadual começa em 9 de janeiro; quinta rodada será a dos clássicos."
+    },
+    {
+      "url": "https://ge.globo.com/pe/futebol/times/nautico/noticia/2026/12/18/nautico-anuncia-contratacao-do-atacante-caio-dantas.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Jogador retorna aos Aflitos para sua segunda passagem no clube."
+    },
+    {
       "url": "https://ge.globo.com/al/futebol/times/asa/noticia/2026/12/18/reforco-do-asa-guilherme-moura-assegura-vim-de-cabeca-erguida-pronto-e-preparado.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -2828,12 +2878,6 @@
       "excerpt": "Atacante acerta permanência no clube alvinegro até o fim de 2029."
     },
     {
-      "url": "https://ge.globo.com/basquete/noticia/2026/12/17/flamengo-vence-o-paulistano-e-encerra-sequencia-de-derrotas-no-nbb.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Também no Rio de Janeiro, o Corinthians derrotou o Botafogo e garantiu a sétima vitória consecutiva."
-    },
-    {
       "url": "https://ge.globo.com/ce/futebol/times/ceara/noticia/2026/12/17/sem-marcar-gols-renzo-lopez-deixa-o-ceara-apos-rescisao-amigavel.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -3434,12 +3478,6 @@
       "excerpt": "Duelo contra o campeão de Belterra acontece neste domingo (20), às 16h30, com ingressos a R$ 10."
     },
     {
-      "url": "https://ge.globo.com/pa/santarem-regiao/futebol/noticia/2026/12/17/final-do-santareno-master-40-pode-ser-suspensa-apos-recurso-do-velosao-contra-o-sem-terra.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Equipe eliminada na semifinal protocolou documentação apontando provável inscrição irregular de atleta; julgamento deve ser marcado para segunda-feira (21) na OAB."
-    },
-    {
       "url": "https://ge.globo.com/mg/zona-da-mata-centro-oeste/futebol/times/tombense/noticia/2026/12/17/diego-souza-vence-desafio-e-ganha-churrasco-de-goleiro-campeao-pelo-flamengo-veja-video.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -3464,12 +3502,6 @@
       "excerpt": "Clube é o mais ativo no mercado da Série A e promete novos investimentos."
     },
     {
-      "url": "https://ge.globo.com/pe/futebol/noticia/2026/12/17/apenas-quatro-dos-40-clubes-das-series-a-e-b-estao-sem-tecnico-para-2027-veja-lista.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Fortaleza, Athletic-MG, Botafogo e Sport ainda não definiram seus treinadores para a próxima temporada; outros 36 clubes já têm comandantes escolhidos."
-    },
-    {
       "url": "https://ge.globo.com/sc/futebol/times/barra-sc/noticia/2026/12/17/barra-2027-veja-quem-chega-quem-fica-e-quem-sai.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -3492,12 +3524,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Diretoria do Cruzeiro trabalha em renovações dentro da realidade financeira e não fecha portas para vendas."
-    },
-    {
-      "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/17/depois-de-mosquera-vasco-debate-nomes-para-a-defesa-e-mira-mais-opcoes-para-a-ponta.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Clube trata as duas posições como prioridades para o elenco."
     },
     {
       "url": "https://ge.globo.com/pe/caruaru-regiao/futebol/noticia/2026/12/17/conselhos-de-ceni-e-apoio-de-muricy-edson-silva-revela-bastidores-no-sao-paulo.ghtml",
@@ -4700,12 +4726,6 @@
       "excerpt": "Auxiliar técnico encerra segunda passagem pelo clube e integrou a comissão de Eduardo Barros por quase oito meses."
     },
     {
-      "url": "https://ge.globo.com/al/futebol/times/csa/noticia/2026/12/14/fabro-comenta-jogo-treino-do-csa-e-elogia-metodologia-de-surian-muito-boa-de-propor-o-jogo.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Autor de um dos quatro gols, meia se apresenta ao torcedor azulino: \"Gosto de pisar na área\"."
-    },
-    {
       "url": "https://ge.globo.com/es/futebol/times/rio-branco-es/noticia/2026/12/14/reinaldo-promete-espaco-a-base-do-rio-branco-es-nao-vejo-idade.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -5250,12 +5270,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Atacante relembra trajetória no futebol, fala sobre o sucesso dos vídeos bem-humorados na internet e projeta temporada com calendário cheio pelo Leão."
-    },
-    {
-      "url": "https://ge.globo.com/al/futebol/times/penedense/noticia/2026/12/11/penedense-contrata-o-atacante-k9vee-para-o-campeonato-alagoano.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Clube continua montando o elenco para a próxima temporada."
     }
   ]
 }
