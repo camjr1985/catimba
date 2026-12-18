@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-16T22:00:48.954Z",
+  "updatedAt": "2026-12-18T23:06:30.301Z",
   "items": [
     {
       "reportId": "sport:2026-07-18:brasileirao-b",
@@ -316,7 +316,7 @@
       "financialStatus": "parsed-official-pdf",
       "evidencePage": 1,
       "evidenceNote": "Total de ingressos utilizados, incluindo gratuidades, conforme o boletim. Capacidade, vendidos e pagantes não são inferidos.",
-      "financialCheckedAt": "2026-12-18T14:24:39.963Z",
+      "financialCheckedAt": "2026-12-18T23:06:30.301Z",
       "ticketsSold": null,
       "stadiumCapacity": null,
       "matchCapacity": null,
@@ -329,8 +329,8 @@
         "grossRevenueBRL": 1
       },
       "financialPdfSha256": "91341367cf19553384c9decf4ecdfef0b685943c5ba5d9be305acae28f5bf231",
-      "financialFetchedAt": "2026-12-09T21:04:25.533Z",
-      "financialCheckStatus": "unavailable-or-unsupported"
+      "financialFetchedAt": "2026-12-18T23:06:30.301Z",
+      "financialCheckStatus": "parsed"
     },
     {
       "reportId": "faf-am:2026:21",
@@ -388,7 +388,7 @@
       "financialStatus": "verified-official-pdf",
       "evidencePage": 1,
       "evidenceNote": "Totais das colunas Utilizados e Arrecadação do boletim financeiro, conferidos visualmente. Público pagante não declarado separadamente.",
-      "financialCheckedAt": "2026-12-18T14:24:39.963Z",
+      "financialCheckedAt": "2026-12-18T23:06:30.301Z",
       "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
@@ -411,7 +411,7 @@
       "financialStatus": "verified-official-pdf",
       "evidencePage": 1,
       "evidenceNote": "Totais das colunas Utilizados e Arrecadação do boletim financeiro, conferidos visualmente. Público pagante não declarado separadamente.",
-      "financialCheckedAt": "2026-12-18T14:24:39.963Z",
+      "financialCheckedAt": "2026-12-18T23:06:30.301Z",
       "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
@@ -560,11 +560,11 @@
     }
   ],
   "financialCoverage": {
-    "checkedAt": "2026-12-18T19:57:38.478Z",
+    "checkedAt": "2026-12-18T23:06:30.301Z",
     "parserVersion": "official-pdf-1",
-    "attempted": 0,
-    "parsed": 0,
-    "failed": 0,
+    "attempted": 3,
+    "parsed": 1,
+    "failed": 2,
     "maxPdfs": 12,
     "scope": "registered-official-documents-only"
   }
