@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-18T07:15:16Z",
+  "updatedAt": "2026-12-18T08:43:26Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-18T07:15:16Z",
+      "lastSuccessAt": "2026-12-18T08:43:26Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-18T07:15:16Z",
+      "lastSuccessAt": "2026-12-18T08:43:26Z",
       "error": null
     }
   ],
@@ -1768,6 +1768,61 @@
   ],
   "items": [
     {
+      "id": "ea69ad03d2ab8e61e9be",
+      "title": "Três jogadores em fim de contrato deixam o Grêmio e outros três vivem indefinição",
+      "url": "https://ge.globo.com/rs/futebol/times/gremio/noticia/2026/12/18/tres-jogadores-em-fim-de-contrato-deixam-o-gremio-e-outros-tres-vivem-indefinicao.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-18T08:00:00Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/S515YhiphSRT669FCgPnA3x6P8A=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/9/P/8n7SnAQJ6zFmSAAaze3w/agif26112321404221.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "gremio"
+      ],
+      "sourceBrief": "Negociações para possíveis renovações e contratação de reforços devem ganhar força nos próximos dias.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "083b6352cdf7f7cb5ce2",
+      "title": "JF Vôlei x Itaquá pela Superliga B Masculina: horário e onde assistir ao vivo",
+      "url": "https://ge.globo.com/sp/mogi-das-cruzes-suzano/volei/noticia/2026/12/18/jf-volei-x-itaqua-pela-superliga-b-masculina-horario-e-onde-assistir-ao-vivo.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-18T08:00:00Z",
+      "topic": "esportes",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/2LFUO-I3I2qMFyX0mPmR7d6jj8Q=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/5/A/BYZACsQ2mKAMPKEcJRyg/img-6785.jpg.jpeg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Equipes se enfrentam no Ginásio Municipal de Juiz de Fora nesta sexta-feira (18), às 20h.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "a8212b3c7eb331267a04",
+      "title": "Real Madrid minimiza declaração de Endrick e classifica atitude como “erro juvenil”",
+      "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/18/real-madrid-minimiza-declaracao-de-endrick-e-classifica-atitude-como-erro-juvenil.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-18T07:42:32Z",
+      "topic": "futebol",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/PLagXyNfuVuT2DKTpR1c3MFwkl0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/1/O/D3F1ohReAx6JRfIlBbyw/afp-20261014-d3bg94l-v1-highres-fbleurc1romarealmadrid.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "world-espn-86"
+      ],
+      "sourceBrief": "Atacante brasileiro manifestou desejo de deixar o clube em janeiro, mas Mourinho não pretende liberá-lo; Milan tem interesse no jogador.",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
       "id": "3479170b5237a94994cd",
       "title": "Danilo Pereira encerra primeira temporada no futebol do Brasil e tem futuro aberto no Botafogo; veja cenário",
       "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/18/danilo-pereira-encerra-primeira-temporada-no-futebol-do-brasil-e-tem-futuro-aberto-no-botafogo-veja-cenario.ghtml",
@@ -1858,6 +1913,44 @@
         "cbf-20010"
       ],
       "sourceBrief": "Leão continua interessado em Léo Condé e Fábio Matias, apesar das dificuldades nas negociações.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "003ec1d4e7ee12b334a7",
+      "title": "Dos cortes no elenco aos títulos: os bastidores da reconstrução da base do Corinthians",
+      "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/18/dos-cortes-no-elenco-aos-titulos-os-bastidores-da-reconstrucao-da-base-do-corinthians.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-18T07:00:45Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/X13mgDasTy1SyKXBFMB93Ks07Tc=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2025/c/2/DNncmtRASYLXil0NBtUg/portaobase.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "corinthians"
+      ],
+      "sourceBrief": null,
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "754f16c8750bd579b434",
+      "title": "Pré-temporada, Mineiro e Copinha: Cruzeiro alinha planejamento para voltar a campo em 20 dias",
+      "url": "https://ge.globo.com/futebol/times/cruzeiro/noticia/2026/12/18/pre-temporada-mineiro-e-copinha-cruzeiro-alinha-planejamento-para-voltar-a-campo-em-20-dias.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-18T07:00:45Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/qLC1v2G5l7GZ2EowJW6OMV_FH5c=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/M/M/vQie0eQbaDqSBG75ftdg/55481759811-812a8999c9-o.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "cruzeiro"
+      ],
+      "sourceBrief": "Time ainda vai decidir quais jogadores da base começam o ano com o profissional.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -2940,23 +3033,6 @@
         "cbf-20031"
       ],
       "sourceBrief": "Técnico foi apresentado oficialmente na tarde desta quinta (17), na sala de imprensa de Porangabuçu.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "35c141f95affde10c998",
-      "title": "Ídolo no mundo árabe, Élton firma parceria com fornecedor de material esportivo da Arábia",
-      "url": "https://ge.globo.com/al/noticia/2026/12/17/idolo-no-mundo-arabe-elton-firma-parceria-com-fornecedor-de-material-da-pro-league-arabia.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-17T19:54:08Z",
-      "topic": "esportes",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/KqNDLDWo4Vvsf1RI8b0qW2JuwOo=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/x/1/AJppcVQciuASyrQPoMLA/whatsapp-image-2026-12-17-at-15.25.08.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Inter Arábia, do ex-meia, é o primeiro clube brasileiro a assinar contrato com empresa árabe.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -6033,23 +6109,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "60516d4141aea3cfd832",
-      "title": "Newcastle anuncia plano para construir novo estádio por R$ 10 bilhões",
-      "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/16/newcastle-anuncia-plano-para-construir-novo-estadio-por-r-95-bilhoes.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-16T18:41:36Z",
-      "topic": "futebol",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/qJilcAxL0jwBFKiz7oH2o3U27y0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/U/s/4v0PBARDa9Lmn7tsy3bw/hglz6xfwwaadb2x.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Inauguração está prevista para o início da década de 2030; clube inglês pretende deixar o St. James' Park depois de 134 anos.",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
-    },
-    {
       "id": "25f6167f84f17c0a4fe3",
       "title": "Fortaleza sofre transfer ban por dívida com Tombense na compra de Pierre",
       "url": "https://ge.globo.com/ce/futebol/times/fortaleza/noticia/2026/12/16/fortaleza-sofre-transfer-ban-por-divida-com-tombense-na-compra-de-pierre.ghtml",
@@ -8694,25 +8753,6 @@
         "cbf-63843"
       ],
       "sourceBrief": "Quadricolor tenta a venda do jogador pelo valor de R$ 2 milhões. Remo, CRB, Goiás e Chapecoense demonstram interesse.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "56028d3898ccf515ed5e",
-      "title": "Grêmio anuncia renovação com técnico Renato Portaluppi",
-      "url": "https://ge.globo.com/rs/futebol/times/gremio/noticia/2026/12/15/gremio-anuncia-renovacao-com-renato-portaluppi.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-15T14:40:58Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/VrcdhPN-8yC-OBclpe188OdPNmk=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/Q/m/MNZTC7SFWSBN10hmq4rw/agif26120616084850.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "gremio"
-      ],
-      "sourceBrief": "Treinador recebeu proposta para renovação na quinta-feira passada.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
