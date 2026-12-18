@@ -22,3 +22,10 @@ const split='Giro do futebol.\r\n\r\nJornal do Resenha | 11/12/2026\r\nConteúdo
 assert.equal(m.programmeEvidence(split,today)?.kind,'content-description');for(const text of [split.replace('11/12/2026','10/12/2026'),split.replace('Jornal do Resenha','Outro jornal'),split.replace('Conteúdo jornalístico.','Comentário sobre futebol.'),split+split,split+'Edição 10/12/2026.',split+'#shorts'])assert.equal(m.programmeEvidence(text,today),null);
 assert.ok(m.programmeEvidence(split,{...today,publishedAt:'2026-12-12T01:00:00Z'}));assert.equal(m.programmeEvidence(split,{...today,publishedAt:'2026-12-11T01:00:00Z'}),null);
 console.log('OK separated programme/date and explicit journalistic marker; wrong/missing/duplicate/conflicting identities and Brazilian midnight remain strict');
+
+const edition18={id:'g9jB9uY3ACc',title:'Endrick quer deixar o Real Madrid e cobra mais minutos',publishedAt:'2026-12-18T14:00:44.000Z'};
+const header18='Jornal do Resenha | 18/12/2026\nConteúdo jornalístico\nEndrick quer deixar o Real Madrid para ter mais minutos.';
+for(const marker of ['Conteúdo jornalístico','Conteúdo jornalístico.'])assert.equal(m.programmeEvidence(header18.replace('Conteúdo jornalístico',marker),edition18)?.kind,'content-description');
+for(const text of [header18.replace('18/12/2026','17/12/2026'),header18.replace('Jornal do Resenha','Outro programa'),header18.replace('Conteúdo jornalístico','Conteúdo jornalísticoX'),header18.replace('Conteúdo jornalístico\n','Conteúdo jornalístico: anúncio\n'),header18+String.fromCharCode(10)+header18,header18+'\n#shorts'])assert.equal(m.programmeEvidence(text,edition18),null);
+assert.equal(m.programmeEvidence(header18,{...edition18,title:'Corte: Endrick quer sair'}),null);
+console.log('OK optional terminal period in the observed18December programme header; exact programme/day/marker boundary, duplicate and clip guards preserved');
