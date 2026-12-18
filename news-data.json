@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-18T05:52:07Z",
+  "updatedAt": "2026-12-18T06:30:42Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-18T05:52:07Z",
+      "lastSuccessAt": "2026-12-18T06:30:42Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-18T05:52:07Z",
+      "lastSuccessAt": "2026-12-18T06:30:42Z",
       "error": null
     }
   ],
@@ -1588,7 +1588,7 @@
     {
       "clubId": "ge-3424",
       "url": "https://pox.globo.com/rss/ge/sp/vale-do-paraiba-regiao/futebol/times/manthiqueira/",
-      "available": false
+      "available": true
     },
     {
       "clubId": "ge-271",
@@ -1628,7 +1628,7 @@
     {
       "clubId": "ge-3032",
       "url": "https://pox.globo.com/rss/ge/sc/futebol/times/hercilio-luz/",
-      "available": false
+      "available": true
     },
     {
       "clubId": "ge-5604",
@@ -1683,7 +1683,7 @@
     {
       "clubId": "ge-3057",
       "url": "https://pox.globo.com/rss/ge/mg/triangulo-mineiro/futebol/times/boa-esporte/",
-      "available": false
+      "available": true
     },
     {
       "clubId": "ge-3334",
