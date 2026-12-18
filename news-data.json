@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-18T19:56:44Z",
+  "updatedAt": "2026-12-18T20:04:31Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-18T19:56:44Z",
+      "lastSuccessAt": "2026-12-18T20:04:31Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-18T19:56:44Z",
+      "lastSuccessAt": "2026-12-18T20:04:31Z",
       "error": null
     }
   ],
@@ -1768,6 +1768,23 @@
   ],
   "items": [
     {
+      "id": "5d367a2ade4612fe9735",
+      "title": "Ídolo do Porto entrega presentes da campanha Papai Noel dos Correios no AC: \"Muito feliz\"",
+      "url": "https://ge.globo.com/ac/noticia/2026/12/18/idolo-do-porto-entrega-presentes-da-campanha-papai-noel-dos-correios-no-ac-muito-feliz.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-18T20:00:00Z",
+      "topic": "esportes",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/ryzcBdkIUfcxsNjgbxMhXYuV0hQ=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/B/K/M8U2nHSkKBocWZ38AtJQ/whatsapp-image-2026-12-18-at-13.54.50.jpeg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Ex-atacante, Artur Oliveira participou de ação nessa quinta-feira, na Escola Monte Castelo, em Rio Branco, entregando bolas cedidas pela FFAC.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
       "id": "1054e3f802411b5fbec4",
       "title": "Elenco do Athletico inicia trabalhos remotos na pré-temporada para 2027; veja imagens",
       "url": "https://ge.globo.com/pr/futebol/times/athletico-pr/noticia/2026/12/18/elenco-do-athletico-inicia-trabalhos-remotos-na-pre-temporada-para-2027-veja-imagens.ghtml",
@@ -2874,23 +2891,6 @@
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "bddbaf9d132754c0eaec",
-      "title": "Giovanni Aubin conquista ouro no Grand Slam de Taekwondo e garante vaga no Mundial de 2027",
-      "url": "https://ge.globo.com/sp/santos-e-regiao/taekwondo/noticia/2026/12/18/giovanni-aubin-conquista-ouro-no-grand-slam-de-taekwondo-e-garante-vaga-no-mundial-de-2027.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-18T15:01:01Z",
-      "topic": "esportes",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/FEQWmn75JDXVMXnwRnpEE4oj0Ik=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/w/W/k7zxuQSnCrReduw1Zy9w/neymar-2012-2026-12-17t084619.996.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Giovanni Aubin, de 23 anos, conquistou o ouro no Grand Slam, em Natal (RN).",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
     },
     {
       "id": "fc6da3288d4f12e0b70c",
@@ -6314,23 +6314,6 @@
       "imageCredit": null,
       "clubIds": [],
       "sourceBrief": "Recém-promovido à elite, clube ainda não anunciou reforços e treinador para próxima temporada.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "0f64d1751921e92a0a8f",
-      "title": "Falta um mês! Veja como está a preparação dos 10 clubes para o Campeonato Paraibano 2027",
-      "url": "https://ge.globo.com/pb/futebol/campeonato-paraibano/noticia/2026/12/17/falta-um-mes-veja-como-esta-a-preparacao-dos-10-clubes-para-o-campeonato-paraibano-2027.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-17T10:36:06Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/aU99dNNU9-QnB_gQRiho_6uCI6o=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/y/5/Je4b8MTS6AX66s10w61w/whatsapp-image-2026-12-14-at-17.36.15-1200x800.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Com estreia prevista para 16 de janeiro, equipes vivem diferentes momentos de pré-temporada e montagem dos elencos.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -12379,25 +12362,6 @@
         "cbf-20071"
       ],
       "sourceBrief": "Alvinegro de São José deve ter poucas mudanças no time de olho na temporada 2027.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "5ab7bd32861e329cd72b",
-      "title": "Netinho aciona o Atlético-GO na CNRD e pede rescisão indireta",
-      "url": "https://ge.globo.com/go/futebol/times/atletico-go/noticia/2026/12/11/netinho-aciona-o-atletico-go-na-cnrd-e-pede-rescisao-indireta.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-11T19:59:18Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/mkANOcnmMgAMzxdOZX12YYj16-k=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/q/K/tLQ6j6SdKqYP8M3RliOg/55421544651-48857156e7-k.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-62261"
-      ],
-      "sourceBrief": "Jogador alega salários atrasados e várias outras pendências; veja lista.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
