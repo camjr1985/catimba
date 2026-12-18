@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-18T14:09:11Z",
+  "updatedAt": "2026-12-18T14:18:42Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-18T14:09:11Z",
+      "lastSuccessAt": "2026-12-18T14:18:42Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-18T14:09:11Z",
+      "lastSuccessAt": "2026-12-18T14:18:42Z",
       "error": null
     }
   ],
@@ -1767,6 +1767,61 @@
     }
   ],
   "items": [
+    {
+      "id": "784a906f502f93741250",
+      "title": "Teresina pretende contratar quinto zagueiro para 2027; Wallace Lemos explica decisão",
+      "url": "https://ge.globo.com/pi/futebol/times/teresina/noticia/2026/12/18/teresina-pretende-contratar-quinto-zagueiro-para-2027-wallace-lemos-explica-decisao.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-18T14:17:49Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/PyySo_76SUF2JGeIJsPSGV-1WnQ=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/L/b/uRga4hTSqUecOvcJcqVg/screenshot-3.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "ge-9359"
+      ],
+      "sourceBrief": "Treinador confirma busca por mais um defensor para ampliar opções do elenco e comenta disputa por titularidade e programação de amistosos antes do Piauiense.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "d010cc1c1a3beac48932",
+      "title": "Bragantino se apresenta e inicia preparação para a temporada 2027",
+      "url": "https://ge.globo.com/sp/vale-do-paraiba-regiao/futebol/times/bragantino/noticia/2026/12/18/bragantino-se-apresenta-e-inicia-preparacao-para-a-temporada-2027.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-18T14:16:50Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/AtXoIapkOjr9Ndg5prD_1z0jmgg=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/x/x/ISEHkoROuM4cyHSVgaBA/55356764405-1ca2fbe0c3-k.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "red-bull-bragantino"
+      ],
+      "sourceBrief": "Elenco realizou exames médicos e testes físicos no centro de treinamento.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "cff3e72ffa6176514699",
+      "title": "Invicto em Portugal, brasileiro Pedro Lima, ex-Palmeiras, vive boa fase no Sporting",
+      "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/18/invicto-em-portugal-brasileiro-pedro-lima-ex-palmeiras-vive-boa-fase-no-sporting.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-18T14:15:22Z",
+      "topic": "palmeiras",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/YZBWQHHO7nUEJkHi-_r8ATwQsSQ=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/e/l/AC5oCER62HM3hlo1qA7Q/whatsapp-image-2026-12-17-at-18.41.15.jpeg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Meio-campista soma quatro gols em oito partidas pelo clube português e marca, em média, uma vez a cada 70 minutos em campo.",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
     {
       "id": "698947682026e6024b7a",
       "title": "Barra anuncia a contratação do volante Jorge Jiménez",
