@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-18T06:30:42.000Z",
+  "updatedAt": "2026-12-18T07:20:59.985Z",
   "items": [
     {
       "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/novorizontino/noticia/2026/11/30/novorizontino-oficializa-renovacao-com-o-tecnico-enderson-moreira.ghtml",
@@ -1692,20 +1692,6 @@
       ]
     },
     {
-      "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/16/justica-cobra-explicacoes-sobre-atuacao-de-armando-mendonca-e-vacuo-de-poder-no-corinthians.ghtml",
-      "paragraphs": [
-        "A Justiça determinou que o Corinthians esclareça a atuação de Armando Mendonça e o vácuo de poder com a suspensão da posse de Sergio Janikian.",
-        "A decisão inclui a exigência de informações financeiras e estende as restrições até a posse da nova diretoria."
-      ],
-      "summaryMethod": "catimba-local-summary-v1",
-      "sourceTitle": "Justiça cobra explicações sobre atuação de Armando Mendonça e vácuo de poder no Corinthians",
-      "sourcePublishedAt": "2026-12-16T19:09:55Z",
-      "sourceContentSha256": "d550257e084ee893226eb3df976f7e41d8a0bab11d9a674d4c3d2abb756beead",
-      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
-      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
-      "generatedAt": "2026-12-16T20:08:02.285416Z"
-    },
-    {
       "url": "https://ge.globo.com/futebol/times/atletico-mg/noticia/2026/12/16/jornal-argentino-coloca-lateral-do-lyon-no-radar-do-atletico-mg-para-2027.ghtml",
       "paragraphs": [
         "O jornal argentino 'Olé' colocou Nicolás Tagliafico, do Lyon, no radar do Atlético-MG para 2027, junto a Independiente e River Plate.",
@@ -1860,20 +1846,6 @@
       "generatedAt": "2026-12-17T14:38:34.369Z"
     },
     {
-      "url": "https://ge.globo.com/futebol/times/flamengo/noticia/2026/12/17/stj-decide-que-flamengo-deve-pagar-imposto-pela-contratacao-de-gerson-em-2023-veja-valor.ghtml",
-      "paragraphs": [
-        "STJ determinou que Flamengo recolha R$ 11 milhões de Imposto de Renda sobre a transferência de Gerson. O montante já estava depositado em juízo, mas permanece bloqueado.",
-        "O advogado defende a ilegalidade da cobrança, alegando que a recompra do jogador gerou perda de capital."
-      ],
-      "summaryMethod": "catimba-local-summary-v1",
-      "sourceTitle": "STJ decide que Flamengo deve pagar imposto pela contratação de Gerson em 2023; veja valor",
-      "sourcePublishedAt": "2026-12-17T13:00:00Z",
-      "sourceContentSha256": "1bd0c3513a3075510136e4ff4d8e1169edc57936e651c1177b88a7d24095eeba",
-      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
-      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
-      "generatedAt": "2026-12-17T14:39:39.508Z"
-    },
-    {
       "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/17/tiquinho-deixa-renovacao-nas-maos-do-botafogo-que-aguarda-definicao-da-gda.ghtml",
       "paragraphs": [
         "Faltam 15 dias para o contrato de Tiquinho Soares com o Botafogo encerrar em 31 de dezembro. O atacante deseja ficar no clube para a Série B, mas não atingiu a meta de gols necessária para a renovação automática.",
@@ -2012,6 +1984,102 @@
       "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
       "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
       "generatedAt": "2026-12-18T02:33:34.062Z"
+    },
+    {
+      "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/18/danilo-pereira-encerra-primeira-temporada-no-futebol-do-brasil-e-tem-futuro-aberto-no-botafogo-veja-cenario.ghtml",
+      "paragraphs": [
+        "Danilo Pereira, que chegou ao Botafogo em julho de 2026, disputou menos de 15 partidas e marcou um gol. Agora, seu futuro está incerto para 2027.",
+        "O clube carioca decidirá se manterá o atacante, com sondagens de times da Série A e possibilidade de disputa da Série B."
+      ],
+      "summaryMethod": "catimba-local-summary-v1",
+      "sourceTitle": "Danilo Pereira encerra primeira temporada no futebol do Brasil e tem futuro aberto no Botafogo; veja cenário",
+      "sourcePublishedAt": "2026-12-18T07:01:07Z",
+      "sourceContentSha256": "c622daff612fe4d3b695455cf3db549a7f435a9816f3e16ca86e5d928326bbe8",
+      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
+      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
+      "generatedAt": "2026-12-18T07:17:50.123Z"
+    },
+    {
+      "url": "https://ge.globo.com/futebol/times/sao-paulo/noticia/2026/12/18/o-que-guanaes-dizia-sobre-assumir-um-grande-clube-e-o-cenario-que-vai-encontrar-agora-no-sao-paulo.ghtml",
+      "paragraphs": [
+        "Rafael Guanaes, eleito técnico do ano no Brasileirão de 2025, falou sobre os requisitos necessários para dirigir um grande clube.",
+        "Ele indicou que precisaria encontrar determinados elementos para ter sucesso em seu trabalho no São Paulo, com o qual assinou um contrato de dois anos."
+      ],
+      "summaryMethod": "catimba-local-summary-v1",
+      "sourceTitle": "O que Guanaes dizia sobre assumir um grande clube e o cenário que vai encontrar agora no São Paulo",
+      "sourcePublishedAt": "2026-12-18T07:00:47Z",
+      "sourceContentSha256": "a164235e62e75602cc8c7e92857fe0f30a848c7cd1814c0d313ed03204af95b8",
+      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
+      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
+      "generatedAt": "2026-12-18T07:18:50.461Z"
+    },
+    {
+      "url": "https://ge.globo.com/futebol/times/flamengo/noticia/2026/12/18/retornos-de-allan-e-vina-aumentam-desafio-do-flamengo-de-reduzir-folha-salarial.ghtml",
+      "paragraphs": [
+        "Retorno de Allan e Viña complica meta do Flamengo de reduzir 10% da folha salarial para 2027.",
+        "O clube iniciará o ano com 33 atletas, incluindo jovens da base e o novo reforço Pedro Henrique, mas ainda busca cortes para atingir a meta."
+      ],
+      "summaryMethod": "catimba-local-summary-v1",
+      "sourceTitle": "Retornos de Allan e Viña aumentam desafio do Flamengo de reduzir folha salarial",
+      "sourcePublishedAt": "2026-12-18T06:29:11Z",
+      "sourceContentSha256": "43d973cdca995098d86d9f329f44518c4715a63a6e7ee8241450be3f1e22bcc8",
+      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
+      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
+      "generatedAt": "2026-12-18T07:20:59.985Z"
+    },
+    {
+      "url": "https://ge.globo.com/futebol/times/fluminense/noticia/2026/12/18/john-kennedy-fabio-e-mais-veja-jogadores-que-entrarao-no-ultimo-ano-de-contrato-com-o-fluminense.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Mais de 10 atletas podem ter vínculo encerrado com o clube no fim de 2027."
+    },
+    {
+      "url": "https://ge.globo.com/pb/futebol/times/botafogo-pb/noticia/2026/12/18/obras-no-hotel-do-ct-da-maravilha-do-contorno-nao-serao-retomadas-pelo-botafogo-pb-em-2027.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Com orçamento mais enxuto no próximo ano, clube não deve realizar novas intervenções no CT."
+    },
+    {
+      "url": "https://ge.globo.com/pe/futebol/times/sport/noticia/2026/12/18/sport-considera-iniciar-pernambucano-com-sued-lima-e-mantem-dois-tecnicos-em-pauta.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Leão continua interessado em Léo Condé e Fábio Matias, apesar das dificuldades nas negociações."
+    },
+    {
+      "url": "https://ge.globo.com/pe/futebol/times/santa-cruz/noticia/2026/12/18/campeoes-juntos-na-base-do-flamengo-thiago-ennes-ganha-aval-de-ze-ricardo-no-santa-cruz.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Lateral e técnico voltam a trabalhar juntos após conquista da Copinha de 2016 no Rubro-negro carioca."
+    },
+    {
+      "url": "https://ge.globo.com/sp/mogi-das-cruzes-suzano/basquete/nbb/noticia/2026/12/18/minas-x-mogi-pelo-nbb-horario-e-onde-assistir-ao-vivo.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Líder e terceiro colocado se enfrentam nesta sexta-feira (18), na Arena Minas, em Belo Horizonte."
+    },
+    {
+      "url": "https://ge.globo.com/futebol/times/atletico-mg/noticia/2026/12/18/entenda-o-que-afasta-atacante-do-mundo-arabe-e-o-aproxima-do-atletico-mg.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Jogador está emprestado ao Shabab Al-Ahli, que tem a opção de comprar neste fim de ano."
+    },
+    {
+      "url": "https://ge.globo.com/pe/futebol/times/nautico/noticia/2026/12/18/zeca-se-coloca-a-disposicao-para-atuar-nas-duas-laterais-do-nautico-tendencia-e-jogar-pela-direita.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Lateral destaca versatilidade na apresentação e vê características ofensivas como trunfo para ajudar o Timbu na temporada 2027."
+    },
+    {
+      "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/18/filho-de-jairzinho-e-reprovado-por-tite-conheca-jair-ventura-novo-tecnico-do-inter.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Novo comandante colorado jogou no Gabão, quase cursou Direito e tem a dancinha à beira do campo como marca registrada."
+    },
+    {
+      "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/18/entenda-como-mosquera-pode-ajudar-o-vasco-e-oferecer-novas-alternativas-a-pedro-emanuel-em-2027.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Clube acertou a contratação do atacante colombiano, que assinará vínculo de quatro anos."
     },
     {
       "url": "https://ge.globo.com/am/futebol/times/amazonas-fc/noticia/2026/12/18/o-que-me-fez-voltar-foi-o-projeto-e-a-cidade-destaca-bruno-raimres-apos-renovar-com-o-amazonas.ghtml",
@@ -2318,12 +2386,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Jogador, de 23 anos, disputou a última Série B pelo Athletic-MG."
-    },
-    {
-      "url": "https://ge.globo.com/sp/mogi-das-cruzes-suzano/noticia/2026/12/17/veja-os-destaques-do-esporte-no-diario-tv-1a-edicao-desta-quinta-feira-17-de-dezembro.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Confira as atrações esportivas na edição de 17/12/2026 do Diário TV 1ª Edição."
     },
     {
       "url": "https://ge.globo.com/pr/futebol/campeonato-paranaense/noticia/2026/12/17/campeonato-paranaense-2027-veja-datas-e-horarios-dos-jogos-da-primeira-rodada.ghtml",
@@ -2672,12 +2734,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Atletas e membros da comissão técnica tiveram o primeiro contato após a Copa Paraíba, com a apresentação oficial no Estádio Presidente Vargas."
-    },
-    {
-      "url": "https://ge.globo.com/motor/formula-1/noticia/2026/12/17/piloto-gaucho-de-16-anos-acerta-com-ex-equipe-de-bortoleto-e-camara-para-correr-na-f4-italiana.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Pedro Paulo Bartelle se junta à Trident Motorsport e formará na equipe um trio de pilotos brasileiros no campeonato de base da Itália."
     },
     {
       "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/17/jair-ventura-promete-time-com-a-cara-do-inter-e-reitera-confianca-em-retorno-a-serie-a.ghtml",
@@ -3088,12 +3144,6 @@
       "excerpt": "No clube desde 2019, atacante assina até dezembro de 2027."
     },
     {
-      "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/16/inter-anuncia-julio-rondinelli-como-novo-executivo-de-futebol.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Clube também informou que departamento contará com Rodrigo Weber como gerente de mercado."
-    },
-    {
       "url": "https://ge.globo.com/mg/sul-de-minas/futebol/noticia/2026/12/16/pouso-alegre-empata-com-capivariano-em-amistoso-de-preparacao-para-o-campeonato-mineiro-de-2027.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -3146,12 +3196,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Dupla ganha força nos bastidores do clube carioca."
-    },
-    {
-      "url": "https://ge.globo.com/pr/futebol/copa-do-brasil/noticia/2026/12/16/primeira-fase-da-copa-do-brasil-2027-veja-datas-horarios-e-onde-assistir.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Confrontos serão disputados entre os dias 5 e 7 de janeiro."
     },
     {
       "url": "https://ge.globo.com/al/futebol/times/crb/noticia/2026/12/16/em-busca-de-r-12-milhoes-para-equilibrar-orcamento-de-2027-crb-muda-perfil-de-contratacoes.ghtml",
@@ -3230,12 +3274,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Jogador está em sua sexta passagem pelo Leão e deve permanecer para a temporada 2027."
-    },
-    {
-      "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/16/campeao-pelo-psg-pela-14a-vez-luis-enrique-elogia-mamelodi-nao-existe-final-facil.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Equipe francesa venceu o Mamelodi Sundowns por 2 a 0, com gols de Ferran Torres e Ndjantou."
     },
     {
       "url": "https://ge.globo.com/ac/futebol/times/humaita/noticia/2026/12/16/humaita-anuncia-contratacoes-de-preparador-de-goleiros-e-auxiliar-tecnico-para-2027.ghtml",
@@ -3418,12 +3456,6 @@
       "excerpt": "Adriano está com 27 anos e disputou a última temporada pelo Wuhan Three Towns."
     },
     {
-      "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/16/novo-investidor-da-as-cartas-no-mercado-do-botafogo-em-janela-que-sera-movimentada.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Gabriel de Alba estreita laços com empresários e comanda ações alvinegras no mercado de transferências."
-    },
-    {
       "url": "https://ge.globo.com/pr/futebol/times/maringa/noticia/2026/12/16/maringa-renova-com-quatro-jogadores-campeoes-da-serie-c.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -3562,12 +3594,6 @@
       "excerpt": "Clube pretende reduzir a folha de pagamento para R$ 18 milhões em 2027."
     },
     {
-      "url": "https://ge.globo.com/futebol/times/fluminense/noticia/2026/12/16/sem-ganso-quem-deve-ser-o-proximo-camisa-10-do-fluminense-veja-os-ultimos-e-vote-na-enquete.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "De saída do clube, meia era o dono do número desde 2019."
-    },
-    {
       "url": "https://ge.globo.com/futebol/times/sao-paulo/noticia/2026/12/16/sao-paulo-pode-comecar-2027-com-apenas-um-zagueiro-a-disposicao-entenda-o-cenario.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -3602,12 +3628,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Atacante acertou com o Capivariano para a disputa do Campeonato Paulista do próximo ano."
-    },
-    {
-      "url": "https://ge.globo.com/pe/futebol/times/nautico/noticia/2026/12/16/apos-briga-no-conselho-presidente-do-nautico-cobra-punicoes-e-fim-dos-ataques-pessoais.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Bruno Becker pede expulsão dos responsáveis por agressões e afirma que Conselho Deliberativo tem oportunidade de \"reescrever sua história\"."
     },
     {
       "url": "https://ge.globo.com/pe/futebol/times/santa-cruz/noticia/2026/12/16/santa-cruz-chega-a-30-saidas-e-quase-zera-elenco-de-2026-para-o-ano-que-vem.ghtml",
@@ -3784,12 +3804,6 @@
       "excerpt": "Volantes Fernando Neto e Lucas Lucena, além do meia Geovane, chegam para compôr o Carcará do ano que vem."
     },
     {
-      "url": "https://ge.globo.com/futebol/times/atletico-mg/noticia/2026/12/15/atletico-mg-reconhece-erros-em-texto-a-torcida-queremos-ser-campeoes.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Clube faz ponderações, mas valoriza salto em rankings da CBF e Conmebol; torcedores reagem em rede social."
-    },
-    {
       "url": "https://ge.globo.com/sc/futebol/times/santa-catarina/noticia/2026/12/15/santa-catarina-anuncia-a-contratacao-do-volante-gharib-para-2027.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -3818,12 +3832,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Atacante encerra segunda passagem pelo Rubro-Negro com 29 jogos e 677 minutos em campo."
-    },
-    {
-      "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/15/nuno-moreira-do-vasco-negocia-com-santos-laguna-do-mexico.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Renato Paiva, ex-técnico do Botafogo, indicou o português para o time mexicano. Nuno está de saída do clube de São Januário."
     },
     {
       "url": "https://ge.globo.com/sp/futebol/times/juventus-sp/noticia/2026/12/15/juventus-sp-lanca-camisas-para-retorno-ao-paulistao-apos-18-anos-veja-preco-e-fotos.ghtml",
@@ -4492,12 +4500,6 @@
       "excerpt": "Meio-campista disputou a Série B do Brasileiro pelo América-MG em 2026."
     },
     {
-      "url": "https://ge.globo.com/pe/futebol/times/sport/noticia/2026/12/14/sport-negocia-volta-do-zagueiro-rafael-thyere-a-ilha-do-retiro.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Clube faz proposta ao defensor, que estava na Chapecoense em 2026; Thyere defendeu o Sport por sete temporadas, até sair no final de 2025."
-    },
-    {
       "url": "https://ge.globo.com/pr/futebol/times/cianorte/noticia/2026/12/14/mas-ja-mc-livinho-nega-volta-ao-futebol-apos-ser-anunciado-pelo-cianorte.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -5044,12 +5046,6 @@
       "excerpt": "Com Carlos Leiria no comando técnico, clube segue no mercado e pretende anunciar novos reforços para completar o elenco."
     },
     {
-      "url": "https://ge.globo.com/pb/futebol/times/botafogo-pb/noticia/2026/12/11/ceo-confirma-que-nene-nao-seguira-no-botafogo-pb-na-temporada-2027.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Passagem do meia foi encerrada com 31 jogos disputados, 10 gols marcados e título do Paraibano 2026 no currículo."
-    },
-    {
       "url": "https://ge.globo.com/ce/futebol/times/ferroviario/noticia/2026/12/11/ferroviario-negocia-com-atacante-jonathan-cafu-ex-corinthians.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -5282,18 +5278,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Atacante de 19 anos marcou 27 gols em 43 jogos na categoria de base em 2026 e foi para seleção sub-20."
-    },
-    {
-      "url": "https://ge.globo.com/pb/futebol/campeonato-paraibano/noticia/2026/12/11/rede-paraiba-fecha-acordo-com-o-serra-branca-e-transmitira-100percent-do-campeonato-paraibano-2027.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Carcará assina contrato de dois anos e garante a exibição gratuita de todas as partidas do estadual pelas plataformas da Rede Paraíba de Comunicação."
-    },
-    {
-      "url": "https://ge.globo.com/pr/futebol/times/londrina/noticia/2026/12/11/romarinho-explica-escolha-pelo-projeto-do-londrina-para-2027.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Meia ressalta qualidade do elenco, destaca versatilidade e aponta humildade como trunfos."
     }
   ]
 }
