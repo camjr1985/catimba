@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-18T15:24:20Z",
+  "updatedAt": "2026-12-18T15:31:15Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-18T15:24:20Z",
+      "lastSuccessAt": "2026-12-18T15:31:15Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-18T15:24:20Z",
+      "lastSuccessAt": "2026-12-18T15:31:15Z",
       "error": null
     }
   ],
@@ -1768,6 +1768,23 @@
   ],
   "items": [
     {
+      "id": "afa9c6455205f157da76",
+      "title": "Denis Jr. representa o Espírito Santo em desafio internacional na ONE Championship",
+      "url": "https://ge.globo.com/es/noticia/2026/12/18/denis-jr-representa-o-espirito-santo-em-desafio-internacional-na-one-championship.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-18T15:28:25Z",
+      "topic": "esportes",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/Rknc2hbtq53S6fvRjrbslgmIYCY=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/O/K/foXbfyRWu5XIOTRWHHeg/design-sem-nome.png",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Denisinho será o primeiro atleta do Espírito Santo a lutar em uma das principais organizações de esportes de combate do mundo.",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
       "id": "57b8c8c39ea14054d04b",
       "title": "Flamengo se despede de Cristiane, que está a caminho do Cruzeiro: \"Simbologia perfeita da palavra legado\"",
       "url": "https://ge.globo.com/futebol/times/flamengo/noticia/2026/12/18/flamengo-se-despede-de-cristiane-que-esta-a-caminho-do-cruzeiro-simbologia-perfeita-da-palavra-legado.ghtml",
@@ -2652,23 +2669,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "3596b8ae31da7a5a1c82",
-      "title": "Ferrari demite chefe de engenharia após saída de Fred Vasseur",
-      "url": "https://ge.globo.com/motor/formula-1/noticia/2026/12/18/ferrari-demite-chefe-de-engenharia-apos-saida-de-fred-vasseur.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-18T10:38:23Z",
-      "topic": "esportes",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/klc-UieyjIRSMR7Lmpt5aKngHxA=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/R/w/jHX9QER42bRSz2WKQB5w/6971f8bead1435002002669b-2026-ferrari-team-cover-togninalli-d.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Demissão de Togninalli marca primeira decisão de Vigna no comando da escuderia; temporada teria sido marcada por críticas internas, segundo a imprensa inglesa.",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
-    },
-    {
       "id": "808bba97dda4edc94515",
       "title": "Dodô, da Fiorentina, entra na reta final de contrato e desperta interesse do Atlético de Madrid",
       "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/18/dodo-entra-na-reta-final-de-contrato-com-a-fiorentina-e-desperta-interesse-do-atletico-de-madrid.ghtml",
@@ -2983,23 +2983,6 @@
         "cbf-20039"
       ],
       "sourceBrief": "Lateral e técnico voltam a trabalhar juntos após conquista da Copinha de 2016 no clube carioca.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "6a2c94a7f745500d2167",
-      "title": "Minas x Mogi pelo NBB: horário e onde assistir ao vivo",
-      "url": "https://ge.globo.com/sp/mogi-das-cruzes-suzano/basquete/nbb/noticia/2026/12/18/minas-x-mogi-pelo-nbb-horario-e-onde-assistir-ao-vivo.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-18T07:00:45Z",
-      "topic": "esportes",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/64RzAoUDHkmATM1hQV6fW4MGO_Y=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/m/7/piegC0Q7OEFqfnHICRww/whatsapp-image-2026-12-05-at-19.22.54.jpeg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Líder e terceiro colocado se enfrentam nesta sexta-feira (18), na Arena Minas, em Belo Horizonte.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
