@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-18T08:52:06Z",
+  "updatedAt": "2026-12-18T10:25:46Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-18T08:52:06Z",
+      "lastSuccessAt": "2026-12-18T10:25:46Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-18T08:52:06Z",
+      "lastSuccessAt": "2026-12-18T10:25:46Z",
       "error": null
     }
   ],
@@ -1768,6 +1768,63 @@
   ],
   "items": [
     {
+      "id": "97a2c6a1a4503afd43a2",
+      "title": "Em crise, Manchester United negocia contratação de companheiro de CR7 no Al-Nassr, diz jornal",
+      "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/18/em-crise-united-negocia-contratacao-de-companheiro-de-cristiano-ronaldo-no-al-nassr-diz-jornal.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-18T09:23:53Z",
+      "topic": "futebol",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/B7ex4_LAUZcrdwEbkqxPSCjcOWs=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/o/m/BQEwcdQkAuz3BvMy9OiQ/whatsapp-image-2026-12-18-at-06.20.45.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "world-espn-360"
+      ],
+      "sourceBrief": "Na zona de rebaixamento da Premier League, clube inglês busca reforçar o sistema defensivo e abre conversas pela contratação do zagueiro francês Mohamed Simakan.",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
+      "id": "192977e91b7b8f5ed7f7",
+      "title": "Em alta, Rodrigo Nestor dispensa camisa dez e se declara ao Bahia: \"Quero ter o escudo no peito\"",
+      "url": "https://ge.globo.com/ba/futebol/times/bahia/noticia/2026/12/18/em-alta-rodrigo-nestor-dispensa-camisa-dez-e-se-declara-ao-bahia-quero-ter-o-escudo-no-peito.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-18T09:17:49Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/REvoGzC60jKKneTRbwSdD3I0j6Q=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/m/v/B3xa8ZT6KYQIzjyxtB7Q/55688613368-fb1f2b7949-k.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "bahia"
+      ],
+      "sourceBrief": "Meia faz balanço da temporada, lembra discussão com Neymar e abre metas para 2027 durante entrevista exclusiva com ge.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "9e2d35576af83bcb165d",
+      "title": "Lucas Arcanjo faz temporada com mais jogos na carreira e fica perto de marca histórica no Vitória",
+      "url": "https://ge.globo.com/ba/futebol/times/vitoria/noticia/2026/12/18/lucas-arcanjo-faz-temporada-com-mais-jogos-na-carreira-e-fica-perto-de-marca-historica-no-vitoria.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-18T09:16:26Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/ZBOOXYFuYljBXWqexlSlbuRqJ3g=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/W/O/W2qr4iQCqgCjZfrrmDow/55664425460-8fc0ced5ba-3k.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "vitoria"
+      ],
+      "sourceBrief": "Goleiro de 28 anos tem contrato com o clube até dezembro de 2028 e pode bater recorde.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
       "id": "ea69ad03d2ab8e61e9be",
       "title": "Três jogadores em fim de contrato deixam o Grêmio e outros três vivem indefinição",
       "url": "https://ge.globo.com/rs/futebol/times/gremio/noticia/2026/12/18/tres-jogadores-em-fim-de-contrato-deixam-o-gremio-e-outros-tres-vivem-indefinicao.ghtml",
@@ -2865,23 +2922,6 @@
       "imageCredit": null,
       "clubIds": [],
       "sourceBrief": "Tricampeão estadual, Galvez disputa o Campeonato Brasileiro A3 e a Copa do Brasil; Assermurb representa o Acre no Campeonato Brasileiro Sub-20.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "7ac8a4cbbdd816a09421",
-      "title": "MPRN recomenda suspensão de \"corres\" em Natal por 60 dias; entenda",
-      "url": "https://ge.globo.com/rn/noticia/2026/12/17/mprn-recomenda-suspensao-de-corres-em-natal-por-60-dias-entenda.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-17T20:33:47Z",
-      "topic": "esportes",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/UWvbz9T2dUwqpJkVQwlZ9EYBv-4=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/A/o/TIuoZnRNOpXUdrSZ9PSQ/corre.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Recomendação vale para grupos sem licença ambiental ou pedido de autorização em andamento. Medida prevê elaboração de regras para os eventos em 2027.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -5838,23 +5878,6 @@
         "cbf-20207"
       ],
       "sourceBrief": "Marinheiro enfrenta o Primavera na primeira fase da competição nacional.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "9d341c9761b3e394fefd",
-      "title": "Copa do Brasil: Vitória-ES e Serra conhecem datas e horários dos jogos da primeira fase",
-      "url": "https://ge.globo.com/es/futebol/copa-do-brasil/noticia/2026/12/16/copa-do-brasil-vitoria-es-e-serra-conhecem-datas-e-horarios-dos-jogos-da-primeira-fase.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-16T19:58:04Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/xwM-ZKf5OMYA2TobGiXqDzwEwcQ=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/h/0/22sAJ6Tl6IrUvtfhAUSA/54131515960-7a40348c35-oxxxxxx.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Cobra-Coral visita o Madureira-RJ no dia 5 de janeiro, enquanto o Alvianil recebe o Porto-BA no dia seguinte.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -10393,26 +10416,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "578a46783aefcc7784fc",
-      "title": "Vitória acerta com Carlos Terán, do Athletico-PR",
-      "url": "https://ge.globo.com/ba/futebol/noticia/2026/12/14/vitoria-acerta-com-carlos-teran-do-athletico-pr.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-14T09:52:56Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/fMaZ0DymO2N9BsORpSw-LhRGWzU=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/K/V/T1NhyXT1K67iixhplghA/agif26053018293377.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "athletico-pr",
-        "vitoria"
-      ],
-      "sourceBrief": "Rubro-Negro acerta contratação de zagueiro colombiano, em fim de contrato com o Furacão.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "8ef2a6f9691c7fecffb4",
       "title": "Atacante do Coritiba \"vira DJ\" e toca hino do clube no próprio casamento; veja o vídeo",
       "url": "https://ge.globo.com/pr/futebol/times/coritiba/noticia/2026/12/14/atacante-do-coritiba-vira-dj-e-toca-hino-do-clube-no-proprio-casamento-veja-o-video.ghtml",
@@ -11495,25 +11498,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "29c9e9bc6e1ae7917fe4",
-      "title": "Eleições do Bahia: veja candidatos, horário, onde e como votar",
-      "url": "https://ge.globo.com/ba/futebol/times/bahia/noticia/2026/12/12/eleicoes-do-bahia-veja-candidatos-horario-onde-e-como-votar.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-12T07:00:00Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/CpZ0NNuYH1pP8WX-IXqzvsCRt4Y=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/d/F/E5RskuTFyRGVieAjhoqQ/55398711857-88e837afea-b.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "bahia"
-      ],
-      "sourceBrief": "Sócios escolhem, neste sábado, presidente, vice-presidente e 100 conselheiros para o triênio de 2027 a 2029.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "054027953be9c2c82828",
       "title": "Botafogo-PB lidera Ranking Nacional de Clubes da CBF entre paraibanos pelo 12º ano",
       "url": "https://ge.globo.com/pb/futebol/times/botafogo-pb/noticia/2026/12/12/botafogo-pb-lidera-ranking-nacional-de-clubes-da-cbf-entre-paraibanos-pelo-12o-ano.ghtml",
@@ -12462,44 +12446,6 @@
         "cbf-31790"
       ],
       "sourceBrief": "Felipe Garcia e Galdino disputaram a última Série B pelo time do ABC.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "da067976d262f92682e3",
-      "title": "Paulistão: veja como foi o ano dos adversários do Botafogo-SP",
-      "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/futebol/times/botafogo-sp/noticia/2026/12/11/paulistao-veja-como-foi-o-ano-dos-adversarios-do-botafogo-sp.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-11T09:00:00Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/4Jb8peeeooSAONVah6d11SZu9rE=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/4/1/B6WGqWS9ek3Tc67tduAA/55699230943-5dd6b888c4-k.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-56654"
-      ],
-      "sourceBrief": "Time terá quatro adversários de Série A do Brasileiro entre os oito rivais da primeira fase.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "90c69bdba9bcff12d53d",
-      "title": "Artilheiro do Bragantino sub-20, Jhuan Nunes mira se firmar no time principal: \"Quero mais gols e convocações\"",
-      "url": "https://ge.globo.com/sp/vale-do-paraiba-regiao/futebol/times/bragantino/noticia/2026/12/11/artilheiro-do-bragantino-sub-20-jhuan-nunes-mira-se-firmar-no-time-principal-quero-mais-gols-e-convocacoes.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-11T09:00:00Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/pQnVi3VmVBDeeFGHert-CDeMiFM=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/K/0/87ifJZQo2cd0Tzy5LgGw/55628584110-1bc9804da7-k.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "red-bull-bragantino"
-      ],
-      "sourceBrief": "Atacante de 19 anos marcou 27 gols em 43 jogos na categoria de base em 2026 e foi para seleção sub-20.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
