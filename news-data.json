@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-18T03:55:11Z",
+  "updatedAt": "2026-12-18T05:52:07Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-18T03:55:11Z",
+      "lastSuccessAt": "2026-12-18T05:52:07Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-18T03:55:11Z",
+      "lastSuccessAt": "2026-12-18T05:52:07Z",
       "error": null
     }
   ],
@@ -543,7 +543,7 @@
     {
       "clubId": "cbf-20249",
       "url": "https://pox.globo.com/rss/ge/futebol/times/madureira/",
-      "available": false
+      "available": true
     },
     {
       "clubId": "cbf-59116",
@@ -663,7 +663,7 @@
     {
       "clubId": "cbf-55531",
       "url": "https://pox.globo.com/rss/ge/pe/futebol/times/retro/",
-      "available": false
+      "available": true
     },
     {
       "clubId": "cbf-62546",
@@ -673,7 +673,7 @@
     {
       "clubId": "cbf-20353",
       "url": "https://pox.globo.com/rss/ge/rr/futebol/times/gas/",
-      "available": false
+      "available": true
     },
     {
       "clubId": "cbf-32387",
@@ -688,7 +688,7 @@
     {
       "clubId": "cbf-39727",
       "url": "https://pox.globo.com/rss/ge/sc/futebol/times/santa-catarina/",
-      "available": false
+      "available": true
     },
     {
       "clubId": "cbf-20319",
@@ -723,7 +723,7 @@
     {
       "clubId": "cbf-20390",
       "url": "https://pox.globo.com/rss/ge/pb/futebol/times/sousa/",
-      "available": false
+      "available": true
     },
     {
       "clubId": "cbf-62217",
@@ -768,17 +768,17 @@
     {
       "clubId": "cbf-31535",
       "url": "https://pox.globo.com/rss/ge/sp/ribeirao-preto-e-regiao/futebol/times/velo-clube/",
-      "available": false
+      "available": true
     },
     {
       "clubId": "cbf-20081",
       "url": "https://pox.globo.com/rss/ge/es/futebol/times/vitoria-es/",
-      "available": false
+      "available": true
     },
     {
       "clubId": "cbf-20072",
       "url": "https://pox.globo.com/rss/ge/sp/campinas-e-regiao/futebol/times/xv-de-piracicaba/",
-      "available": false
+      "available": true
     },
     {
       "clubId": "ge-9306",
@@ -813,7 +813,7 @@
     {
       "clubId": "ge-1382",
       "url": "https://pox.globo.com/rss/ge/al/futebol/times/coruripe/",
-      "available": false
+      "available": true
     },
     {
       "clubId": "ge-3327",
@@ -823,7 +823,7 @@
     {
       "clubId": "ge-1287",
       "url": "https://pox.globo.com/rss/ge/ap/futebol/times/sao-jose-ap/",
-      "available": false
+      "available": true
     },
     {
       "clubId": "ge-1342",
@@ -858,7 +858,7 @@
     {
       "clubId": "ge-1321",
       "url": "https://pox.globo.com/rss/ge/am/futebol/times/sao-raimundo-am/",
-      "available": false
+      "available": true
     },
     {
       "clubId": "ge-6431",
@@ -933,7 +933,7 @@
     {
       "clubId": "ge-4753",
       "url": "https://pox.globo.com/rss/ge/es/futebol/times/forte/",
-      "available": false
+      "available": true
     },
     {
       "clubId": "ge-3118",
@@ -948,7 +948,7 @@
     {
       "clubId": "ge-2195",
       "url": "https://pox.globo.com/rss/ge/rj/serra-lagos-norte/futebol/times/boavista/",
-      "available": false
+      "available": true
     },
     {
       "clubId": "ge-3305",
@@ -968,7 +968,7 @@
     {
       "clubId": "ge-2602",
       "url": "https://pox.globo.com/rss/ge/ce/futebol/times/horizonte/",
-      "available": false
+      "available": true
     },
     {
       "clubId": "ge-1390",
@@ -988,7 +988,7 @@
     {
       "clubId": "ge-9175",
       "url": "https://pox.globo.com/rss/ge/rs/futebol/times/monsoon/",
-      "available": false
+      "available": true
     },
     {
       "clubId": "ge-311",
@@ -1023,7 +1023,7 @@
     {
       "clubId": "ge-9435",
       "url": "https://pox.globo.com/rss/ge/ma/futebol/times/luminense/",
-      "available": false
+      "available": true
     },
     {
       "clubId": "ge-4251",
@@ -1053,7 +1053,7 @@
     {
       "clubId": "ge-371",
       "url": "https://pox.globo.com/rss/ge/mt/futebol/times/varzea-grande/",
-      "available": false
+      "available": true
     },
     {
       "clubId": "ge-5664",
@@ -1083,7 +1083,7 @@
     {
       "clubId": "ge-5487",
       "url": "https://pox.globo.com/rss/ge/pa/futebol/times/capitao-poco/",
-      "available": false
+      "available": true
     },
     {
       "clubId": "ge-1352",
@@ -1108,7 +1108,7 @@
     {
       "clubId": "ge-2988",
       "url": "https://pox.globo.com/rss/ge/pb/futebol/times/nacional-de-patos/",
-      "available": false
+      "available": true
     },
     {
       "clubId": "ge-2943",
@@ -1118,7 +1118,7 @@
     {
       "clubId": "ge-1363",
       "url": "https://pox.globo.com/rss/ge/pb/futebol/times/atletico-pb/",
-      "available": false
+      "available": true
     },
     {
       "clubId": "ge-6537",
@@ -1128,7 +1128,7 @@
     {
       "clubId": "ge-4561",
       "url": "https://pox.globo.com/rss/ge/pr/futebol/times/andraus/",
-      "available": false
+      "available": true
     },
     {
       "clubId": "ge-3392",
@@ -1208,12 +1208,12 @@
     {
       "clubId": "ge-2891",
       "url": "https://pox.globo.com/rss/ge/pe/futebol/times/america-pe/",
-      "available": false
+      "available": true
     },
     {
       "clubId": "ge-3710",
       "url": "https://pox.globo.com/rss/ge/pe/futebol/times/ibis/",
-      "available": false
+      "available": true
     },
     {
       "clubId": "ge-3708",
@@ -1228,12 +1228,12 @@
     {
       "clubId": "ge-357",
       "url": "https://pox.globo.com/rss/ge/pi/futebol/times/flamengo-pi/",
-      "available": false
+      "available": true
     },
     {
       "clubId": "ge-4903",
       "url": "https://pox.globo.com/rss/ge/pi/futebol/times/oeirense/",
-      "available": false
+      "available": true
     },
     {
       "clubId": "ge-360",
@@ -1353,7 +1353,7 @@
     {
       "clubId": "ge-5399",
       "url": "https://pox.globo.com/rss/ge/ms/futebol/times/dourados/",
-      "available": false
+      "available": true
     },
     {
       "clubId": "ge-9444",
@@ -1398,7 +1398,7 @@
     {
       "clubId": "ge-308",
       "url": "https://pox.globo.com/rss/ge/sp/vale-do-paraiba-regiao/futebol/times/sao-jose-sp/",
-      "available": false
+      "available": true
     },
     {
       "clubId": "ge-3437",
@@ -1408,7 +1408,7 @@
     {
       "clubId": "ge-301",
       "url": "https://pox.globo.com/rss/ge/sp/futebol/times/juventus-sp/",
-      "available": false
+      "available": true
     },
     {
       "clubId": "ge-306",
@@ -1423,12 +1423,12 @@
     {
       "clubId": "ge-2213",
       "url": "https://pox.globo.com/rss/ge/sp/tem-esporte/futebol/times/linense/",
-      "available": false
+      "available": true
     },
     {
       "clubId": "ge-2555",
       "url": "https://pox.globo.com/rss/ge/sp/ribeirao-preto-e-regiao/futebol/times/monte-azul/",
-      "available": false
+      "available": true
     },
     {
       "clubId": "ge-3434",
@@ -1453,17 +1453,17 @@
     {
       "clubId": "ge-2306",
       "url": "https://pox.globo.com/rss/ge/sp/tem-esporte/futebol/times/rio-preto/",
-      "available": false
+      "available": true
     },
     {
       "clubId": "ge-304",
       "url": "https://pox.globo.com/rss/ge/sp/tem-esporte/futebol/times/xv-de-jau/",
-      "available": false
+      "available": true
     },
     {
       "clubId": "ge-2198",
       "url": "https://pox.globo.com/rss/ge/sp/ribeirao-preto-e-regiao/futebol/times/rio-claro/",
-      "available": false
+      "available": true
     },
     {
       "clubId": "ge-1327",
@@ -1518,7 +1518,7 @@
     {
       "clubId": "ge-297",
       "url": "https://pox.globo.com/rss/ge/sp/ribeirao-preto-e-regiao/futebol/times/comercial-sp/",
-      "available": false
+      "available": true
     },
     {
       "clubId": "ge-3438",
@@ -1533,7 +1533,7 @@
     {
       "clubId": "ge-3935",
       "url": "https://pox.globo.com/rss/ge/sp/tem-esporte/futebol/times/vocem/",
-      "available": false
+      "available": true
     },
     {
       "clubId": "ge-2185",
@@ -1553,7 +1553,7 @@
     {
       "clubId": "ge-3622",
       "url": "https://pox.globo.com/rss/ge/sp/tem-esporte/futebol/times/assisense/",
-      "available": false
+      "available": true
     },
     {
       "clubId": "ge-3407",
@@ -1568,7 +1568,7 @@
     {
       "clubId": "ge-3309",
       "url": "https://pox.globo.com/rss/ge/sp/tem-esporte/futebol/times/santacruzense/",
-      "available": false
+      "available": true
     },
     {
       "clubId": "ge-2182",
@@ -1628,7 +1628,7 @@
     {
       "clubId": "ge-3032",
       "url": "https://pox.globo.com/rss/ge/sc/futebol/times/hercilio-luz/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "ge-5604",
@@ -1683,7 +1683,7 @@
     {
       "clubId": "ge-3057",
       "url": "https://pox.globo.com/rss/ge/mg/triangulo-mineiro/futebol/times/boa-esporte/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "ge-3334",
@@ -5687,6 +5687,23 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
+      "id": "c703ecc28547f8c13885",
+      "title": "Primeira fase da Copa do Brasil 2027: veja datas, horários e onde assistir",
+      "url": "https://ge.globo.com/pr/futebol/copa-do-brasil/noticia/2026/12/16/primeira-fase-da-copa-do-brasil-2027-veja-datas-horarios-e-onde-assistir.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-16T19:33:49Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/bgpFw_Sg_LGbO_-h5Ms61-jUa8g=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/7/n/LqjU4WTRmt3BIa0GsHQg/tacacopadobrasil.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Confrontos serão disputados entre os dias 5 e 7 de janeiro.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
       "id": "40ce2bcf8637fcfe3869",
       "title": "Em busca de R$ 12 milhões para equilibrar orçamento de 2027, CRB muda perfil de contratações",
       "url": "https://ge.globo.com/al/futebol/times/crb/noticia/2026/12/16/em-busca-de-r-12-milhoes-para-equilibrar-orcamento-de-2027-crb-muda-perfil-de-contratacoes.ghtml",
@@ -6084,23 +6101,6 @@
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "67101d67b077fd84c9d3",
-      "title": "Lembra dele? Campeão mundial pelo São Paulo é contratado por time do Amazonas para o Estadual",
-      "url": "https://ge.globo.com/am/futebol/times/fast/noticia/2026/12/16/lembra-dele-campeao-mundial-pelo-sao-paulo-e-contratado-por-time-do-amazonas-para-o-estadual.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-16T18:08:48Z",
-      "topic": "futebol",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/6PExuv2aI8rBiw79i3MlOlDoIpk=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/d/R/zvsmpWSSKoEfDgK37cdQ/saveclip.app-600981211-18556294948020555-6747235167252195139-n.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Atacante de 40 anos é anunciado pelo Fast para a disputa do Campeonato Amazonense.",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
     },
     {
       "id": "d4d19d5e2ec2b32c0af4",
@@ -11062,6 +11062,25 @@
         "cbf-20108"
       ],
       "sourceBrief": "Alvinegro começa a fase de testes da pré-temporada.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "33985dee093aaa8c17c3",
+      "title": "Remo renova com goleiro Ygor Vinhas",
+      "url": "https://ge.globo.com/pa/futebol/times/remo/noticia/2026/12/12/remo-renova-com-goleiro-ygor-vinhas.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-12T19:33:57Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/Aug8myV4am-uGwv-VJymynANa7M=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2025/D/A/MKFaKxQACFywxAAXF2AQ/ygor-vinhas.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "remo"
+      ],
+      "sourceBrief": "Arqueiro vai para a terceira temporada com a camisa do clube azulino.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
