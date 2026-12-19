@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T14:31:10Z",
+  "updatedAt": "2026-12-19T14:39:48Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-19T14:31:10Z",
+      "lastSuccessAt": "2026-12-19T14:39:48Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-19T14:31:10Z",
+      "lastSuccessAt": "2026-12-19T14:39:48Z",
       "error": null
     }
   ],
@@ -1767,6 +1767,25 @@
     }
   ],
   "items": [
+    {
+      "id": "cf1f21b9bf5c859d6930",
+      "title": "Com festa para a torcida, Itabaiana apresenta elenco da temporada 2027",
+      "url": "https://ge.globo.com/se/futebol/times/itabaiana/noticia/2026/12/19/com-festa-para-a-torcida-itabaiana-apresenta-elenco-da-temporada-2027.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-19T14:38:42Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/MjQrqk3M-7s_wpLhEdj1o7nbkKg=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/H/A/bXfvpJStShkYp89EcuYA/whatsapp-image-2026-12-19-at-08.43.48.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20057"
+      ],
+      "sourceBrief": "Em evento aberto na última sexta-feira, Tricolor mostrou oficialmente seus 28 atletas, comissão técnica e uniformes para o ano que vem.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
     {
       "id": "89420978afbd51335958",
       "title": "Atlético-PI recebe novas premiações individuais em evento do futsal brasileiro no Ceará",
@@ -4738,7 +4757,7 @@
       "clubIds": [
         "botafogo"
       ],
-      "sourceBrief": "Clube carioca caiu pra Série B também no masculino e não será obrigado a montar equipe feminina para 2027.",
+      "sourceBrief": "Clube carioca caiu para a Série B também no masculino e não será obrigado a montar equipe feminina para 2027.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -12407,25 +12426,6 @@
         "cbf-20057"
       ],
       "sourceBrief": "Defensor de 27 anos chega por empréstimo ao Tremendão da Serra.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "72eda17b68b3556ccc74",
-      "title": "Atlético-PB anuncia Higor César como técnico para temporada 2027",
-      "url": "https://ge.globo.com/pb/futebol/times/atletico-pb/noticia/2026/12/12/atletico-pb-anuncia-higor-cesar-tecnico-temporada-2027.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-12T14:40:01Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/3iNKtNxivfTWkpHPt-tApqjg8F8=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2025/M/x/v0DNxHQbaYa7Og6U5Img/saveclip.app-514657724-18514285699043942-5633045354970846045-n.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "ge-1363"
-      ],
-      "sourceBrief": "Treinador tem passagem por clubes do Nordeste e comandou o Esporte de Patos no Paraibano de 2026.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
