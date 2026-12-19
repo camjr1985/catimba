@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T21:40:23Z",
+  "updatedAt": "2026-12-19T21:48:37Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-19T21:40:23Z",
+      "lastSuccessAt": "2026-12-19T21:48:37Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-19T21:40:23Z",
+      "lastSuccessAt": "2026-12-19T21:48:37Z",
       "error": null
     }
   ],
@@ -1768,6 +1768,57 @@
   ],
   "items": [
     {
+      "id": "0517cee6a72a35ac7690",
+      "title": "FMF faz balanço positivo do primeiro ano de gestão e projeta novas competições para 2027",
+      "url": "https://ge.globo.com/mt/futebol/campeonato-mato-grossense/noticia/2026/12/19/fmf-faz-balanco-positivo-do-primeiro-ano-de-gestao-e-projeta-novas-competicoes-para-2027.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-19T21:41:19Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/XrakHT5gBgrNaVF5dbXvtbtL0Dw=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/c/y/ydj0NgSUaDBqTBAZK3qA/diogo-pecora-fmf.jpeg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Diogo Pécora destaca reorganização financeira, ampliação do calendário e investimentos na arbitragem; Federação prevê Supercopa MT e Copa Pantanal, além de torneio regional de base.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "af19707dca4dc4a2d525",
+      "title": "Fluminense bate Mackenzie em confronto direto e vence quarta seguida na Superliga feminina",
+      "url": "https://ge.globo.com/mg/zona-da-mata-centro-oeste/volei/noticia/2026/12/19/fluminense-bate-mackenzie-em-confronto-direto-e-vence-quarta-seguida-na-superliga-feminina.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-19T21:39:23Z",
+      "topic": "esportes",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/VQPe3q4_EpjZl8a5tgDJoQUYks0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/h/3/IOSq4BRMaAhLwHS2MfVQ/flu.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Tricolor quebra sequência de vitórias de adversário em Minas Gerais e sobe na tabela.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "62ca9d9986f1018476ef",
+      "title": "Copa Maria Bonita 2026: Piripiri assegura liderança do Grupo B e avança às semifinais",
+      "url": "https://ge.globo.com/pi/futebol/futebol-feminino/copa-maria-bonita/noticia/2026/12/19/copa-maria-bonita-2026-piripiri-assegura-lideranca-do-grupo-b-e-avanca-as-semifinais.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-19T21:39:21Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/8EdCu2TfocTBNt_SV2ux-4-LRjk=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/A/A/HlY3UDS0Wuqz6LzZ9FIw/snapinsta-ai-4053039946284778338.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Sampaio Corrêa goleia o Vitória na terceira rodada e também garante classificação na chave; equipe piauiense aguarda definição do adversário no mata-mata.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
       "id": "5d52295ea53260eaf020",
       "title": "Amigos de infância de Gabriel Medina celebram tetracampeonato mundial: 'Ele é um fenômeno, orgulho nacional'",
       "url": "https://ge.globo.com/sp/vale-do-paraiba-regiao/noticia/2026/12/19/amigos-de-infancia-de-gabriel-medina-celebram-tetracampeonato-mundial-ele-e-um-fenomeno-orgulho-nacional.ghtml",
@@ -3328,23 +3379,6 @@
         "palmeiras"
       ],
       "sourceBrief": "Veja um resumo estatístico sobre o treinador português: quantas taças, desempenho contra os times que mais enfrentou, jogos e vitórias por competição.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "e782b091624d3b6573ec",
-      "title": "Shaq Johnson sofre lesão no joelho em estreia no Pedrocão e passará por exames no Franca",
-      "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/basquete/nbb/noticia/2026/12/19/shaq-johnson-sofre-lesao-no-joelho-em-estreia-no-pedrocao-e-passara-por-exames-no-franca.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-19T11:00:00Z",
-      "topic": "esportes",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/nQ7KHwbfFVUgC-wJGgafNaZxuCY=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/j/M/2T9xAGRjeFv1ZnbSs99Q/ao-vivo-sesi-franca-x-unifacisa-nbb-2026-27-26-50-screenshot.png",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Ala deixou quadra carregado apenas 30 segundos de jogo contra Unifacisa e deve ser desfalque contra Basquete Cearense.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -6639,23 +6673,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "cab3f74496fc4d586cb1",
-      "title": "Confira os campeões da Copa Floripa Brasil, competição de base em SC",
-      "url": "https://ge.globo.com/sc/futebol/noticia/2026/12/17/confira-os-campeoes-da-copa-floripa-brasil-competicao-de-base-em-sc.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-17T20:46:55Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/BPiLCxlT2zAhCOEMz8JSqvGuh1s=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/x/I/Rdsxc5RjyLGEVrLIddYA/copa-floripa-brasil-2026.png",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Competição reuniu mais de 4 mil atletas em oito categorias diferentes.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "664c816359f86f23a34d",
       "title": "Em fim de contrato, Samuel Granada se despede do Fluminense",
       "url": "https://ge.globo.com/futebol/times/fluminense/noticia/2026/12/17/em-fim-de-contrato-samuel-granada-se-despede-do-fluminense.ghtml",
@@ -6670,23 +6687,6 @@
         "fluminense"
       ],
       "sourceBrief": "Atacante atualmente defende um clube de Hong Kong.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "1d97a2830a2ab108f5ca",
-      "title": "CBF divulga calendário feminino de 2027; veja datas de Galvez e Assermurb em torneios nacionais",
-      "url": "https://ge.globo.com/ac/futebol/futebol-feminino/noticia/2026/12/17/cbf-divulga-calendario-feminino-de-2027-veja-datas-de-galvez-e-assermurb-em-torneios-nacionais.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-17T20:34:01Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/SwP7yLTML3x9VEH1jC_IrgUGovw=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/f/u/dzAgSUSueWkQYYLwaLdA/whatsapp-image-2026-12-05-at-20.54.39.jpeg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Tricampeão estadual, Galvez disputa o Campeonato Brasileiro A3 e a Copa do Brasil; Assermurb representa o Acre no Campeonato Brasileiro Sub-20.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -12324,23 +12324,6 @@
         "cbf-64052"
       ],
       "sourceBrief": "Aos 80 anos, Aderbal Lana deixa a função de coordenador técnico e assume novamente o comando do Amazonas para a temporada 2027.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "0699b1f24f3809900477",
-      "title": "Atlético-MG é campeão da KNN Cup em final contra o Botafogo",
-      "url": "https://ge.globo.com/sc/futebol/noticia/2026/12/12/atletico-mg-e-campeao-da-knn-cup-em-final-contra-o-botafogo.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-12T21:41:04Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/CNQ79Y4J_nkmXyLdPBOY9YzCDdw=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/K/H/PXrVlqSBOsqa84NoAvJw/whatsapp-image-2026-12-12-at-21.31.53.jpeg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "O Atlético-MG é o campeão da KNN Cup, após vencer o Botafogo por 2 a 0 neste sábado. A campanha invicta foi coroada com o",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
