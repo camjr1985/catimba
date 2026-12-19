@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T07:48:57Z",
+  "updatedAt": "2026-12-19T08:29:09Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-19T07:48:57Z",
+      "lastSuccessAt": "2026-12-19T08:29:09Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-19T07:48:57Z",
+      "lastSuccessAt": "2026-12-19T08:29:09Z",
       "error": null
     }
   ],
@@ -1768,6 +1768,44 @@
   ],
   "items": [
     {
+      "id": "133537414c7f61d61a6f",
+      "title": "Grêmio aguarda resposta de Amuzu sobre proposta de renovação; saiba como está situação",
+      "url": "https://ge.globo.com/rs/futebol/times/gremio/noticia/2026/12/19/gremio-aguarda-resposta-de-amuzu-sobre-proposta-de-renovacao-saiba-como-esta-situacao.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-19T08:00:00Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/wuDlBN6yQpOiO0RVRBNjhCDblyE=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/s/j/nNii7NSa6DVQctlNaVOA/agif26112321301352.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "gremio"
+      ],
+      "sourceBrief": "Atacante terminou a temporada como vice-artilheiro do Grêmio com 11 gols.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "56332f170646aef31899",
+      "title": "Como o Inter pretende quitar dívidas para derrubar cinco transfer bans e contratar",
+      "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/19/como-o-inter-pretende-quitar-dividas-para-derrubar-cinco-transfer-bans-e-contratar.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-19T08:00:00Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/nLlDGrZr348WQkukX7JPbUeTWpE=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/L/R/cNj8seQ0AlCbxNUzHphQ/55714706312-c72df655e7-k.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "internacional"
+      ],
+      "sourceBrief": "Nova direção espera resolver pendências na primeira semana de janeiro e conta com fundo de investimento prometido pelo presidente eleito Roberto Melo.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
       "id": "918fa20f4fc0f94d2353",
       "title": "De \"barriga vazia\", Marinho abre o coração, revela frustrações no futebol e se declara ao Vitória",
       "url": "https://ge.globo.com/ba/futebol/times/vitoria/noticia/2026/12/19/de-barriga-vazia-marinho-abre-o-coracao-revela-frustracoes-no-futebol-e-se-declara-ao-vitoria.ghtml",
@@ -3512,23 +3550,6 @@
       "imageCredit": null,
       "clubIds": [],
       "sourceBrief": "Homenageado no intervalo da final contra o Corinthians, camisa 8 deixa o clube após 64 gols e quase 200 jogos.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "f8601ea1387cf2a374e1",
-      "title": "Torneio de natação será realizado em açude no agreste pernambucano",
-      "url": "https://ge.globo.com/pe/caruaru-regiao/noticia/2026/12/18/torneio-de-natacao-sera-realizado-em-acude-no-agreste-pernambucano.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-18T17:13:51Z",
-      "topic": "esportes",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/_VC7zJC-QQ_BY2wN2xW1Ad76SkE=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/H/y/Yg3BdoT3iYtonZjxHiwQ/capa-nota-ge-62-.png",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Copa Tabocas de Águas Abertas reúne centenas de competidores neste fim de semana.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -7855,26 +7876,6 @@
         "ge-353"
       ],
       "sourceBrief": "Jogador de 30 anos passou por Al-Sulaibikhat, do Kuwait, e Jerash FC, da Arábia Saudita, nas últimas temporadas.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "cd2fc2aa9fc484f003b9",
-      "title": "Grêmio aposta em Renato Gaúcho para tirar Cebolinha do Santos; Vasco também tem interesse",
-      "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/16/gremio-aposta-em-renato-gaucho-para-tirar-cebolinha-do-santos-vasco-tambem-tem-interesse.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-16T18:48:43Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/qe4cQgoel4HLZPxVb6mmEEHOY2w=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/g/E/heZA0mQQ2IfuwxGRjC3w/agif26120222072618.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "gremio",
-        "santos"
-      ],
-      "sourceBrief": "Atacante tem contrato com o clube santista até dezembro e ainda não aceitou a renovação.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
