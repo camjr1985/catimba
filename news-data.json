@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T22:30:49Z",
+  "updatedAt": "2026-12-19T22:45:47Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-19T22:30:49Z",
+      "lastSuccessAt": "2026-12-19T22:45:47Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-19T22:30:49Z",
+      "lastSuccessAt": "2026-12-19T22:45:47Z",
       "error": null
     }
   ],
@@ -1767,6 +1767,25 @@
     }
   ],
   "items": [
+    {
+      "id": "61a90c428bb14bb480f8",
+      "title": "Jonatan Gómez desembarca em AL e vai se apresentar ao CSA para fazer exames e assinar contrato",
+      "url": "https://ge.globo.com/al/futebol/times/csa/noticia/2026/12/19/jonatan-gomez-desembarca-em-al-e-vai-se-apresentar-ao-csa-para-fazer-exames-e-assinar-contrato.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-19T22:40:49Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/EX0bZ5VmTT3uNLj9c5ZnpAIbtAQ=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/8/q/kbHSDwTYisKa8F4LwcNA/whatsapp-image-2026-12-19-at-19.28.24.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20045"
+      ],
+      "sourceBrief": "Argentino chegou neste sábado e é aguardado no CT Gustavo Paiva nos próximos dias.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
     {
       "id": "a58a1b54036c94252bdd",
       "title": "Vila Nova estreia na Série A contra o Flamengo; veja a tabela do Tigrão",
@@ -9706,10 +9725,10 @@
       ],
       "sourceBrief": "Jogador foi autor do gol que impediu pentacampeonato do rival em 1980 e virou ídolo.",
       "author": null,
-      "impactStartedAt": "2026-12-16T20:27:10.622Z",
-      "impactUntil": "2026-12-18T20:27:10.622Z",
       "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
+      "displayTimeZoneLabel": "Brasília",
+      "impactStartedAt": "2026-12-16T20:27:10.622Z",
+      "impactUntil": "2026-12-18T20:27:10.622Z"
     },
     {
       "id": "c72f8bf6248d91332ad1",
