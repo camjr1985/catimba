@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T01:38:51Z",
+  "updatedAt": "2026-12-19T02:29:03Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-19T01:38:51Z",
+      "lastSuccessAt": "2026-12-19T02:29:03Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-19T01:38:51Z",
+      "lastSuccessAt": "2026-12-19T02:29:03Z",
       "error": null
     }
   ],
@@ -1768,6 +1768,23 @@
   ],
   "items": [
     {
+      "id": "37a87ceb6d823cb8edf6",
+      "title": "Itaquá vence mais uma fora de casa e segue invicto na Superliga B",
+      "url": "https://ge.globo.com/sp/mogi-das-cruzes-suzano/volei/noticia/2026/12/18/itaqua-vence-mais-uma-fora-de-casa-e-segue-invicto-na-superliga-b.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-19T01:41:08Z",
+      "topic": "esportes",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/CH0DGFxTV1EZmKDunG97lsb4ZAs=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/m/I/8cxLrBSPK5UaUXzQsU8w/saveclip.app-952243574-17940486621409624-7391897000973406668-n.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Equipe bateu o JF Vôlei por 3 a 1 na noite desta sexta-feira (18) e virou o vice-líder.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
       "id": "25c5ec9b23b5aa9ab8ba",
       "title": "Sport assina contrato com zagueiro Rafael Thyere",
       "url": "https://ge.globo.com/pe/futebol/times/sport/noticia/2026/12/18/sport-assina-contrato-com-zagueiro-rafael-thyere.ghtml",
@@ -3228,23 +3245,6 @@
       "imageCredit": null,
       "clubIds": [],
       "sourceBrief": "Tema foi debatido em Conselho Técnico das equipes da Série A na sede da CBF, nesta sexta.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "d98eb15eaaa448fc83a0",
-      "title": "Morre Lenilton Guedes, ex-árbitro e delegado da Federação Sergipana de Futebol, aos 73 anos",
-      "url": "https://ge.globo.com/se/noticia/2026/12/18/morre-lenilton-guedes-ex-arbitro-e-delegado-da-federacao-sergipana-de-futebol-aos-73-anos.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-18T17:07:09Z",
-      "topic": "esportes",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/94kiJ6kIixhsgLpH0_Lcg-mhDuo=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/t/F/oWY8bJTuyxQiaRLbA01A/whatsapp-image-2026-12-18-at-13.42.11-2-.jpeg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Desportista dedicou mais de 40 anos ao futebol sergipano; FSF decretou três dias de luto em homenagem ao profissional.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -12348,25 +12348,6 @@
         "cbf-20082"
       ],
       "sourceBrief": "Camisas trazem detalhes em homenagem à história de Bauru e à fundação do clube.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "07a30471d5fb89ed5cb4",
-      "title": "Princesa anuncia atacante argentino Lucas Ontivero e mais dois reforços para o Barezão",
-      "url": "https://ge.globo.com/am/futebol/times/princesa-do-solimoes/noticia/2026/12/11/princesa-anuncia-atacante-argentino-lucas-ontivero-e-mais-dois-reforcos-para-o-barezao.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-12T02:28:40Z",
-      "topic": "futebol",
-      "region": "america-do-sul",
-      "imageUrl": "https://s2-ge.glbimg.com/57IvaTDhEoR7q1f5CJIhFgBzIPQ=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/h/4/bcmjHBT3ObMYxTRqgCaA/princesa.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "ge-2924"
-      ],
-      "sourceBrief": "Meia-atacante Rodriguinho e meio-campista Pedro Lemos também foram anunciados pelo Tubarão para a temporada 2027.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
