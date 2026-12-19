@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T19:16:31Z",
+  "updatedAt": "2026-12-19T19:43:02Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-19T19:16:31Z",
+      "lastSuccessAt": "2026-12-19T19:43:02Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-19T19:16:31Z",
+      "lastSuccessAt": "2026-12-19T19:43:02Z",
       "error": null
     }
   ],
@@ -1768,6 +1768,23 @@
   ],
   "items": [
     {
+      "id": "a94ca90873f9bb809455",
+      "title": "Jogos de Flamengo e Vasco na Arena da Amazônia conflitam com calendário do Barezão 2027",
+      "url": "https://ge.globo.com/am/noticia/2026/12/19/jogos-de-flamengo-e-vasco-na-arena-da-amazonia-conflitam-com-calendario-do-barezao-2027.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-19T19:37:50Z",
+      "topic": "esportes",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/QKvi7gNwyQ-lQpaDQ_YU2A2kudg=/s.glbimg.com/es/ge/f/original/2016/04/28/image1_4.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Partidas dos clubes cariocas coincidem com jogos de Nacional-AM, Amazonas, Manauara e Manaus; ge procurou FAF e Sedel sobre possíveis mudanças na tabela.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
       "id": "8b95354676a7cf547ea8",
       "title": "Róger Guedes, ex-Corinthians, faz dois gols, e Al-Rayyan é campeão com quarteto brasileiro",
       "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/19/roger-guedes-ex-corinthians-faz-dois-gols-e-al-rayyan-e-campeao-com-quarteto-brasileiro.ghtml",
@@ -1851,7 +1868,7 @@
       "clubIds": [
         "world-espn-86"
       ],
-      "sourceBrief": "Brasileiro tem boa relação com José Mourinho e seguirá cumprindo contrato com o clube espanhol.",
+      "sourceBrief": "Brasileiro tem boa relação com José Mourinho e continuará cumprindo contrato, ao menos até o fim da temporada.",
       "author": null,
       "displayTimeZone": "Europe/Lisbon",
       "displayTimeZoneLabel": "Lisboa"
@@ -2331,7 +2348,7 @@
       "clubIds": [
         "flamengo"
       ],
-      "sourceBrief": "Português assistiu à goleada do Monaco, de Filipe Luís, pela Conference League. Depois, dupla se encontrou.",
+      "sourceBrief": "Português assistiu à goleada do Monaco, de Filipe Luís, sobre o Lincoln Red Imps pela Conference League. Depois, dupla se encontrou.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -12271,25 +12288,6 @@
         "cbf-32816"
       ],
       "sourceBrief": "Atacante divide artilharia do estadual, dá passe para o gol do título contra e revela conversas para renovar para a temporada 2027.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "33985dee093aaa8c17c3",
-      "title": "Remo renova com goleiro Ygor Vinhas",
-      "url": "https://ge.globo.com/pa/futebol/times/remo/noticia/2026/12/12/remo-renova-com-goleiro-ygor-vinhas.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-12T19:33:57Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/Aug8myV4am-uGwv-VJymynANa7M=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2025/D/A/MKFaKxQACFywxAAXF2AQ/ygor-vinhas.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "remo"
-      ],
-      "sourceBrief": "Arqueiro vai para a terceira temporada com a camisa do clube azulino.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
