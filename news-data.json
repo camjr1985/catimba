@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-18T23:25:48Z",
+  "updatedAt": "2026-12-19T00:06:07Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-18T23:25:48Z",
+      "lastSuccessAt": "2026-12-19T00:06:07Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-18T23:25:48Z",
+      "lastSuccessAt": "2026-12-19T00:06:07Z",
       "error": null
     }
   ],
@@ -1767,6 +1767,82 @@
     }
   ],
   "items": [
+    {
+      "id": "0224201cec93e11c68bd",
+      "title": "Palmeiras anuncia renovações de contrato de Kauan Lima, Larson e Heittor",
+      "url": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/12/18/palmeiras-anuncia-renovacoes-de-contrato-de-kauan-lima-larson-e-heittor.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-18T23:57:30Z",
+      "topic": "palmeiras",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/YPrtL_1aAR1SmpWL90NLMa0Wz8M=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/Y/x/nqP7I6TQqvMyQ4RbFNQA/larson.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "palmeiras"
+      ],
+      "sourceBrief": "Goleiro, volante e atacante estenderam seus vínculos com o Verdão.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "d2ee1dd9d58276c15592",
+      "title": "Justiça determina o fim da recuperação judicial do Vasco; entenda",
+      "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/18/justica-determina-o-fim-da-recuperacao-judicial-do-vasco-entenda.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-18T23:54:57Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/ALJUO1l-Tz2lpVB4u3ZQufS0gQk=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/Z/U/iKUTBxR3i6HzABv1nlLg/55429072979-ad9dc04b8f-h.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "vasco"
+      ],
+      "sourceBrief": "Juíza cita jurisprudência do STJ para tratar biênio legal como teto de fiscalização, não prazo mínimo; decisão é comemorada por Lamacchia e direção do associativo.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "c4d088c5c8b7ac41895f",
+      "title": "Justiça do Chile suspende processo contra zagueiro do Inter; confira",
+      "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/18/justica-do-chile-suspende-processo-contra-zagueiro-do-inter-confira.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-18T23:50:30Z",
+      "topic": "futebol",
+      "region": "america-do-sul",
+      "imageUrl": "https://s2-ge.glbimg.com/efXiP03g3KslmOZZ-WlaKXYqP_E=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/g/f/7G86tuRVOBIJxMkU9LZA/agif26102819564252.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "internacional"
+      ],
+      "sourceBrief": "Maripán era acusado de divulgar conteúdo íntimo de influenciadora chilena e terá de cumprir condições estabelecidas pela Justiça.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "bd7ad877447d2322451c",
+      "title": "Botafogo se reúne com Rodrigo Caetano, ex-CBF, em busca de novo executivo de futebol",
+      "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/18/botafogo-se-reune-com-rodrigo-caetano-ex-cbf-em-busca-de-novo-executivo-de-futebol.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-18T23:36:52Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/YD6pQ_FML25N3YtSSKjcq4SSxZI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2025/1/A/88F8WBR2WtcD4Az0TX4g/54917520663-5af1eb2b8b-k.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "botafogo"
+      ],
+      "sourceBrief": "Ex-coordenador da seleção masculina vem mantendo contato com o investidor Gabriel de Alba; retorno é positivo após nova reunião, mas ainda não há acerto.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
     {
       "id": "be3dc3eca7ebd2c77ca5",
       "title": "João Paulo Silva e vice-presidentes assinam carta de renúncia coletiva no Ceará",
@@ -5120,25 +5196,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "59bd688fd975d17cd85d",
-      "title": "Palmeiras encara Ferroviária em jogo de volta da final do Paulistão F",
-      "url": "https://palmeiras.com.br/noticias/palmeiras-encara-ferroviaria-em-jogo-de-volta-da-final-do-paulistao-f/",
-      "sourceId": "palmeiras",
-      "sourceName": "Palmeiras Oficial",
-      "publishedAt": "2026-12-17T20:49:30Z",
-      "topic": "palmeiras",
-      "region": "brasil",
-      "imageUrl": "https://www.palmeiras.com.br/wp-content/uploads/2026/12/NEWS_-Ferroviaria-20.12-1024x576.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "palmeiras"
-      ],
-      "sourceBrief": "Continue reading “Palmeiras encara Ferroviária em jogo de volta da final do Paulistão F”",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "cab3f74496fc4d586cb1",
       "title": "Confira os campeões da Copa Floripa Brasil, competição de base em SC",
       "url": "https://ge.globo.com/sc/futebol/noticia/2026/12/17/confira-os-campeoes-da-copa-floripa-brasil-competicao-de-base-em-sc.ghtml",
@@ -6311,25 +6368,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "7c6c2cf258987e93b788",
-      "title": "Jair Ventura promete time com a cara do Inter e reitera confiança em retorno à Série A",
-      "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/17/jair-ventura-promete-time-com-a-cara-do-inter-e-reitera-confianca-em-retorno-a-serie-a.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-17T14:57:23Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/wWlNSEJIxdm8yVspIV4BTq0cqU0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/5/D/WVB8UrSTmthRQnVuLxAA/jair.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "internacional"
-      ],
-      "sourceBrief": "Técnico se apresentou no Beira-Rio para participar da live promovida pelo clube nesta quinta-feira.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "a5386a5720faf85b073c",
       "title": "Diretoria do Itabaiana anuncia contratação do zagueiro André Penalva",
       "url": "https://ge.globo.com/se/futebol/times/itabaiana/noticia/2026/12/17/diretoria-do-itabaiana-anuncia-contratacao-do-zagueiro-andre-penalva.ghtml",
@@ -6625,44 +6663,6 @@
         "ge-1360"
       ],
       "sourceBrief": "Jogador é o 18º anunciado no Galo da Japi para 2027.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "ad5b3151e034e14ebe56",
-      "title": "Tiquinho deixa renovação nas mãos do Botafogo, que aguarda definição da GDA",
-      "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/17/tiquinho-deixa-renovacao-nas-maos-do-botafogo-que-aguarda-definicao-da-gda.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-17T13:00:03Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/4YrH0RSfwrgeyujAti3VfLQVJSg=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/P/f/HgASm7Q9yoC2IRZbNBBg/55609767933-c0a5b587ac-o.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "botafogo"
-      ],
-      "sourceBrief": "Atacante tem contrato até 31 de dezembro e ainda não foi procurado para renovar.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "56c14be0b8d4511b5381",
-      "title": "Vasco investe quase R$ 150 milhões em reforços e permanências no início da janela",
-      "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/17/vasco-investe-quase-r-150-milhoes-em-reforcos-e-permanencias-no-inicio-da-janela.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-17T13:00:00Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/F2M5DCaxz-SRv1b-sd1fdeFSY2c=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/w/Q/EqCV7rQL6B0zZVu0ATbQ/55680039997-6d4031a87f-h.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "vasco"
-      ],
-      "sourceBrief": "Clube é o mais ativo no mercado da Série A e promete novos investimentos.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -12368,44 +12368,6 @@
         "ge-2924"
       ],
       "sourceBrief": "Meia-atacante Rodriguinho e meio-campista Pedro Lemos também foram anunciados pelo Tubarão para a temporada 2027.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "b8630d9e78a22edc7eb2",
-      "title": "Artilheiro do Caxias em 2026 é o novo atacante do Barra para a próxima temporada",
-      "url": "https://ge.globo.com/sc/futebol/times/barra-sc/noticia/2026/12/11/artilheiro-do-caxias-em-2026-e-o-novo-atacante-do-barra-para-a-proxima-temporada.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-12T00:04:31Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/iFMU4Da46KzFXmjAsqBG807TRNI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/1/O/WPTh7ISRWfBmIR4CPDog/whatsapp-image-2026-04-30-at-22.57.25-1-.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-40387"
-      ],
-      "sourceBrief": "Salatiel, de 34 anos, se torna um dos atletas mais experientes do elenco do Pescador.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "25d3dd1252f6b928dfc5",
-      "title": "Sassá vira conselheiro amoroso nas redes sociais e brinca sobre marcação da esposa: \"É mais fácil jogar bola\"",
-      "url": "https://ge.globo.com/am/futebol/times/nacional-am/noticia/2026/12/11/sassa-vira-conselheiro-amoroso-nas-redes-sociais-e-brinca-sobre-marcacao-da-esposa-e-mais-facil-jogar-bola.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-11T23:34:05Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/_dKn3ktA5xGDgorEFL1tOMt_V04=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/h/u/CnEvAuRZiGeT6rmCahVQ/captura-de-tela-2026-12-11-185812.png",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20050"
-      ],
-      "sourceBrief": "Atacante relembra trajetória no futebol, fala sobre o sucesso dos vídeos bem-humorados na internet e projeta temporada com calendário cheio pelo Leão.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
