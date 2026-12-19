@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T18:44:47Z",
+  "updatedAt": "2026-12-19T18:54:24Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-19T18:44:47Z",
+      "lastSuccessAt": "2026-12-19T18:54:24Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-19T18:44:47Z",
+      "lastSuccessAt": "2026-12-19T18:54:24Z",
       "error": null
     }
   ],
@@ -1768,6 +1768,42 @@
   ],
   "items": [
     {
+      "id": "24b8f03f9d282c971b67",
+      "title": "Vídeo: Rogério Siqueira presenteia Neymar com camisa do ASA e elogia craque: \"Muito receptivo\"",
+      "url": "https://ge.globo.com/al/futebol/times/asa/noticia/2026/12/19/video-rogerio-siqueira-presenteia-neymar-com-camisa-do-asa-e-elogia-craque-muito-receptivo.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-19T18:45:41Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/Ndh0MIgeYIKY8aA-8zrgXWNfHQI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/B/9/6CiyH0T0utUQdpSeQ26w/958163485-18651851659000039-4150511202091405941-n.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20108"
+      ],
+      "sourceBrief": "Presidente alvinegro e camisa 10 do Santos se encontram durante evento de pôker, em São Paulo.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "85ebd31387f14b18cbaa",
+      "title": "Medina se iguala a australiano como segundo maior campeão mundial de surfe; veja ranking",
+      "url": "https://ge.globo.com/surfe/wsl/noticia/2026/12/19/medina-se-iguala-a-australiano-como-segundo-maior-campeao-mundial-de-surfe-veja-ranking.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-19T18:44:12Z",
+      "topic": "esportes",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/GLPwyFtuPrPulvoTp3nZWI3ai_w=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/X/J/EgM0BvS4GLymh7BEWdZg/gabriel-medina-26pipect-0e5a2136-christa-funk.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Tetracampeão do mundo, brasileiro de 32 anos fica atrás apenas do ícone americano Kelly Slater na lista de vencedores da categoria masculina.",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
       "id": "cc3d36c12f3f968a6d75",
       "title": "Marco Gama é apresentado no Criciúma e revela os objetivos da temporada: \"Pensar grande\"",
       "url": "https://ge.globo.com/sc/futebol/times/criciuma/noticia/2026/12/19/marco-gama-e-apresentado-no-criciuma-e-revela-os-objetivos-da-temporada-pensar-grande.ghtml",
@@ -3453,23 +3489,6 @@
       "author": null,
       "displayTimeZone": "Europe/Lisbon",
       "displayTimeZoneLabel": "Lisboa"
-    },
-    {
-      "id": "10e2d51308a40ef5bfbc",
-      "title": "Mogi vence Minas em jogo eletrizante e derruba último invicto do NBB",
-      "url": "https://ge.globo.com/sp/mogi-das-cruzes-suzano/basquete/nbb/noticia/2026/12/18/mogi-vence-minas-em-jogo-eletrizante-e-derruba-ultimo-invicto-do-nbb.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-19T00:07:05Z",
-      "topic": "esportes",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/sql4A5uJ1JuUSPdG7urd6g9akdo=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/n/Z/SWNVYxRmy9Jcs7YtZEqQ/55716501913-afee9112bc-k.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Mogianos garantem classificação para a Copa Super 8 e voltam ao torneio após seis anos.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
     },
     {
       "id": "0224201cec93e11c68bd",
@@ -12286,25 +12305,6 @@
         "cbf-32816"
       ],
       "sourceBrief": "Atacante divide artilharia do estadual, dá passe para o gol do título contra e revela conversas para renovar para a temporada 2027.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "28630dbe552bab3b7410",
-      "title": "ASA vence jogo-treino contra o Falcon-SE; veja a escalação",
-      "url": "https://ge.globo.com/al/futebol/times/asa/noticia/2026/12/12/asa-vence-jogo-treino-contra-o-falcon-se-veja-a-escalacao.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-12T20:22:25Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/5q8VL_1ezjk6llZ8YSY65RjOquM=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/R/R/YZRCwKSUukVZSOKnPCmg/whatsapp-image-2026-12-12-at-18.30.07.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20108"
-      ],
-      "sourceBrief": "Alvinegro começa a fase de testes da pré-temporada.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
