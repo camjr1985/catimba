@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T18:20:17.000Z",
+  "updatedAt": "2026-12-19T18:53:52.386Z",
   "items": [
     {
       "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/novorizontino/noticia/2026/11/30/novorizontino-oficializa-renovacao-com-o-tecnico-enderson-moreira.ghtml",
@@ -1734,20 +1734,6 @@
       "generatedAt": "2026-12-17T21:15:37.404Z"
     },
     {
-      "url": "https://ge.globo.com/rs/futebol/times/gremio/noticia/2026/12/17/gremio-abre-conversas-para-tentar-retorno-de-everton-cebolinha.ghtml",
-      "paragraphs": [
-        "O Grêmio iniciou conversas com o estafe de Everton Cebolinha para seu retorno, conforme desejo de Renato Portaluppi para 2027, mas ainda não apresentou uma proposta.",
-        "A concorrência pelo atacante inclui Santos e Vasco, com a diretoria santista já tendo apresentado uma proposta de renovação."
-      ],
-      "summaryMethod": "catimba-local-summary-v1",
-      "sourceTitle": "Grêmio abre conversas para tentar retorno de Everton Cebolinha",
-      "sourcePublishedAt": "2026-12-17T21:36:42Z",
-      "sourceContentSha256": "abdc7cd7df7de96e3ebb3a41d800cc478c315ad4ef92c1d7056a577bcf047457",
-      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
-      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
-      "generatedAt": "2026-12-18T01:07:05.813Z"
-    },
-    {
       "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/17/inter-antecipa-reapresentacao-e-inicia-preparacao-para-2027-veja-ficou-de-fora.ghtml",
       "paragraphs": [
         "O Inter se reapresentou antecipadamente no CT Parque Gigante após o rebaixamento, iniciando os trabalhos com a nova direção e comissão técnica.",
@@ -1774,20 +1760,6 @@
       "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
       "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
       "generatedAt": "2026-12-18T07:18:50.461Z"
-    },
-    {
-      "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/18/dos-cortes-no-elenco-aos-titulos-os-bastidores-da-reconstrucao-da-base-do-corinthians.ghtml",
-      "paragraphs": [
-        "O título da Supercopa Rei Sub-17 consolidou o ano vitorioso da base do Corinthians, que reconstruiu sua imagem após escândalos na gestão anterior.",
-        "O departamento de formação de atletas passou por profunda reestruturação interna, refletida nos bons resultados obtidos recentemente."
-      ],
-      "summaryMethod": "catimba-local-summary-v1",
-      "sourceTitle": "Dos cortes no elenco aos títulos: os bastidores da reconstrução da base do Corinthians",
-      "sourcePublishedAt": "2026-12-18T07:00:45Z",
-      "sourceContentSha256": "c9e718faddb6b384d316f72478a7a6cb2baa3c76ce6274c05d2970eb138eb53e",
-      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
-      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
-      "generatedAt": "2026-12-18T08:51:41.270Z"
     },
     {
       "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/18/neymar-do-santos-provoca-a-furia-e-campea-mundial-e-o-palmeiras-nao.ghtml",
@@ -2028,6 +2000,58 @@
       "generatedAt": "2026-12-19T14:35:58.670Z"
     },
     {
+      "url": "https://ge.globo.com/futebol/times/atletico-mg/noticia/2026/12/19/demitido-pelo-atletico-mg-paulo-bracks-divulga-relatorio-e-defende-trabalho-a-frente-do-clube.ghtml",
+      "paragraphs": [
+        "Paulo Bracks, ex-gestor do Atlético-MG, divulgou um relatório detalhando resultados expressivos em 2026, incluindo títulos nas categorias de base e avanços nas fases finais de torneios principais. O clube foi o segundo que mais entrou em campo no Brasil, terminando em 4° no Ranking CBF e 5° no Ranking Conmebol.",
+        "O Galo conquistou títulos importantes na base e avançou nas fases finais de torneios principais no ano."
+      ],
+      "summaryMethod": "catimba-local-summary-v1",
+      "sourceTitle": "Demitido pelo Atlético-MG, Paulo Bracks divulga relatório e defende trabalho à frente do clube",
+      "sourcePublishedAt": "2026-12-19T18:23:42Z",
+      "sourceContentSha256": "f009b8f33af17b615a50abd9c9f16e42a520910f56a5c9d550e008741446b81c",
+      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
+      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
+      "generatedAt": "2026-12-19T18:50:14.880Z"
+    },
+    {
+      "url": "https://ge.globo.com/futebol/times/fluminense/noticia/2026/12/19/com-nova-regra-da-cbf-fluminense-chega-proximo-ao-limite-de-jogadores-com-mais-de-23-anos.ghtml",
+      "paragraphs": [
+        "A CBF introduziu uma nova regra com duas listas de inscrição. O Fluminense tem 26 jogadores com mais de 23 anos, próximos ao limite de 30 permitidos.",
+        "O clube carioca busca se adequar às novas regras para a próxima temporada."
+      ],
+      "summaryMethod": "catimba-local-summary-v1",
+      "sourceTitle": "Com nova regra da CBF, Fluminense chega próximo ao limite de jogadores com mais de 23 anos",
+      "sourcePublishedAt": "2026-12-19T18:00:00Z",
+      "sourceContentSha256": "74ab06a32d56e0a65f45b452bc4c67759e8576a6940b699ad4efd4bbb017d2b9",
+      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
+      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
+      "generatedAt": "2026-12-19T18:53:52.386Z"
+    },
+    {
+      "url": "https://ge.globo.com/sc/futebol/times/criciuma/noticia/2026/12/19/marco-gama-e-apresentado-no-criciuma-e-revela-os-objetivos-da-temporada-pensar-grande.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Novo executivo de futebol fala sobre austeridade e responsabilidade com os investimentos do clube."
+    },
+    {
+      "url": "https://ge.globo.com/surfe/wsl/noticia/2026/12/19/e-tetra-e-tetra-gabriel-medina-ganha-4o-titulo-mundial-de-surfe-com-ida-a-semifinal-em-pipeline.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Brasileiro despacha australiano Ethan Ewing nas quartas da etapa derradeira da WSL e não pode mais ser alcançado no ranking de 2026."
+    },
+    {
+      "url": "https://ge.globo.com/am/futebol/times/nacional-am/noticia/2026/12/19/colinaca-a-vista-nacional-planeja-mandar-jogos-da-serie-c-no-estadio-em-2027.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Presidente Saullo Vianna também anuncia novo programa de sócio-torcedor e inauguração de loja física para a próxima temporada."
+    },
+    {
+      "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/19/corinthians-busca-acordo-com-empresario-e-napoli-para-receber-ao-menos-50percent-da-venda-de-andre.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Clube detém 70% dos direitos, mas se vê com pouco poder de negociação por causa do risco de o atleta conseguir rescindir contrato na Justiça."
+    },
+    {
       "url": "https://ge.globo.com/pe/caruaru-regiao/futebol/times/central/noticia/2026/12/19/central-vence-primeiro-jogo-treino-da-pre-temporada-2027.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -2038,12 +2062,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Antônio Carlos, de 20 anos, mantém a forma física treinando no Atlético-AC, em Rio Branco, enquanto empresários analisam propostas."
-    },
-    {
-      "url": "https://ge.globo.com/futebol/times/fluminense/noticia/2026/12/19/com-nova-regra-da-cbf-fluminense-chega-proximo-ao-limite-de-jogadores-com-mais-de-23-anos.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Time carioca tem 27 atletas com mais de 23 anos no elenco principal."
     },
     {
       "url": "https://ge.globo.com/basquete/nba/noticia/2026/12/19/astros-da-wnba-e-nba-aja-wilson-e-bam-adebayo-anunciam-gravidez-e-noivado.ghtml",
@@ -2572,12 +2590,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Jacaré realiza primeiro jogo-teste e vai realizar amistosos contra IAPE e Lago Verde antes da estreia do Campeonato Piauiense do próximo ano."
-    },
-    {
-      "url": "https://ge.globo.com/volei/noticia/2026/12/18/jogo-da-superliga-dura-mais-de-3h-com-confusao-entre-jogadores-goteiras-e-mae-confundindo-atletas.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Capitão do Guarulhos foi expulso após segurar o pescoço de adversário; discussão começou com pedido de desafio do time paulista, que foi malsucedido."
     },
     {
       "url": "https://ge.globo.com/ce/futebol/times/fortaleza/noticia/2026/12/18/fortaleza-sofre-mais-tres-transfer-bans-da-fifa-e-chega-a-seis-punicoes.ghtml",
@@ -3816,12 +3828,6 @@
       "excerpt": "Atlético-MG, Bragantino, Corinthians, Coritiba, São Paulo e Vasco serão os brasileiros na disputa da competição continental."
     },
     {
-      "url": "https://ge.globo.com/futebol/times/atletico-mg/noticia/2026/12/17/cabe-no-seu-time-junior-santos-vera-e-menino-tem-futuro-indefinido-no-atletico-mg.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Jogadores voltam de empréstimo e aguardam decisão de destino para a próxima temporada."
-    },
-    {
       "url": "https://ge.globo.com/pr/futebol/libertadores/noticia/2026/12/17/sorteio-da-fase-previa-da-libertadores-veja-onde-assistir-ao-vivo-potes-e-horario.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -4960,12 +4966,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Funkeiro anuncia pausa na carreira para 2027; clube paranaense não se manifesta sobre declaração."
-    },
-    {
-      "url": "https://ge.globo.com/sc/futebol/times/criciuma/noticia/2026/12/14/presidente-do-criciuma-explica-saida-precoce-de-julio-rondinelli-e-busca-por-novo-executivo-de-futebol.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Matheus Benetton, presidente em exercício do Tigre, se pronunciou sobre acontecimentos recentes no clube."
     },
     {
       "url": "https://ge.globo.com/ac/futebol/times/galvez/noticia/2026/12/14/vai-ser-um-jogo-trocado-projeta-tecnico-do-galvez-sobre-duelo-na-1a-fase-da-copa-do-brasil.ghtml",
