@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T00:10:30.176Z",
+  "updatedAt": "2026-12-19T01:43:44.309Z",
   "items": [
     {
       "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/novorizontino/noticia/2026/11/30/novorizontino-oficializa-renovacao-com-o-tecnico-enderson-moreira.ghtml",
@@ -1692,20 +1692,6 @@
       ]
     },
     {
-      "url": "https://ge.globo.com/futebol/times/atletico-mg/noticia/2026/12/16/jornal-argentino-coloca-lateral-do-lyon-no-radar-do-atletico-mg-para-2027.ghtml",
-      "paragraphs": [
-        "O jornal argentino 'Olé' colocou Nicolás Tagliafico, do Lyon, no radar do Atlético-MG para 2027, junto a Independiente e River Plate.",
-        "Com 34 anos, Tagliafico pode assinar um pré-contrato no início do próximo ano, com contrato até junho de 2027 com o Lyon."
-      ],
-      "summaryMethod": "catimba-local-summary-v1",
-      "sourceTitle": "Jornal coloca campeão mundial pela Argentina no radar do Atlético-MG para 2027",
-      "sourcePublishedAt": "2026-12-16T19:52:56Z",
-      "sourceContentSha256": "399849c961f62eb4f534fe7b7710b493ccfc65877d0a35b74fa305e40559526c",
-      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
-      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
-      "generatedAt": "2026-12-16T20:47:59.747Z"
-    },
-    {
       "url": "https://ge.globo.com/futebol/times/flamengo/noticia/2026/12/16/jorginho-do-flamengo-e-punido-com-quatro-meses-de-suspensao-por-teste-positivo-em-exame-antidoping.ghtml",
       "paragraphs": [
         "Jorginho, do Flamengo, foi punido com quatro meses de suspensão por uso de diurético, podendo recorrer da decisão.",
@@ -1802,20 +1788,6 @@
       "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
       "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
       "generatedAt": "2026-12-17T19:55:02.895Z"
-    },
-    {
-      "url": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/12/17/palmeiras-x-boca-juniors-veja-data-e-horario-dos-jogos-da-recopa.ghtml",
-      "paragraphs": [
-        "A Conmebol confirmou as datas e horários dos jogos entre Palmeiras e Boca Juniors pela Recopa em 2027. As partidas serão realizadas em Buenos Aires e São Paulo, respectivamente.",
-        "Ida: 21h30 do dia 18 de fevereiro; Volta: 21h30 do dia 25 de fevereiro."
-      ],
-      "summaryMethod": "catimba-local-summary-v1",
-      "sourceTitle": "Palmeiras x Boca Juniors: veja data e horário dos jogos da Recopa",
-      "sourcePublishedAt": "2026-12-17T20:54:01Z",
-      "sourceContentSha256": "c316df569ff04e597a80a955934ec7a257fb054fd2a99589b05ecd6e82c0f883",
-      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
-      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
-      "generatedAt": "2026-12-17T21:13:55.028Z"
     },
     {
       "url": "https://ge.globo.com/futebol/times/fluminense/noticia/2026/12/17/em-fim-de-contrato-samuel-granada-se-despede-do-fluminense.ghtml",
@@ -2084,10 +2056,54 @@
       "generatedAt": "2026-12-19T00:10:30.176Z"
     },
     {
+      "url": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/12/18/palmeiras-acerta-compra-de-lucas-barbosa-do-bragantino.ghtml",
+      "paragraphs": [
+        "O Palmeiras adquiriu 80% dos direitos econômicos de Lucas Barbosa do Bragantino por R$ 45 milhões. O Bragantino recebeu o atacante Erick Belé, com o Palmeiras mantendo um direito de recompra.",
+        "O clube paulista incluiu Erick Belé na negociação, vislumbrando seu potencial de valorização."
+      ],
+      "summaryMethod": "catimba-local-summary-v1",
+      "sourceTitle": "Palmeiras acerta compra de Lucas Barbosa e cede Erick Belé ao Bragantino",
+      "sourcePublishedAt": "2026-12-19T00:24:34Z",
+      "sourceContentSha256": "7ba5ab3bdf63646d6cb380fc8238f7a642d46b517460408a69c3cf5434ebee6f",
+      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
+      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
+      "generatedAt": "2026-12-19T01:43:44.309Z"
+    },
+    {
+      "url": "https://ge.globo.com/pe/futebol/times/sport/noticia/2026/12/18/sport-assina-contrato-com-zagueiro-rafael-thyere.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Partes celebraram acordo nesta sexta-feira pelo, e jogador volta à Ilha do Retiro pouco mais de um ano depois da saída, em 2025."
+    },
+    {
+      "url": "https://ge.globo.com/futebol/times/atletico-mg/noticia/2026/12/18/atletico-mg-encerra-negociacao-com-rodrigo-caetano-e-segue-em-busca-de-novo-executivo.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Ex-diretor da CBF teve conversa com CEO do Galo nesta sexta, e as partes optaram por não seguir com as tratativas."
+    },
+    {
+      "url": "https://ge.globo.com/pe/futebol/times/santa-cruz/noticia/2026/12/18/santa-cruz-oficializa-contratacoes-do-lateral-savio-e-do-volante-fernandinho-para-2027.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Dupla chega para reforçar o elenco comandado por Zé Ricardo."
+    },
+    {
+      "url": "https://ge.globo.com/surfe/wsl/noticia/2026/12/18/wsl-pipeline-2026-quando-sera-a-proxima-chamada-para-o-final-day.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Após decretar off nesta sexta-feira, organização da competição deve realizar baterias finais neste sábado com Gabriel Medina próximo do tetracampeonato."
+    },
+    {
+      "url": "https://ge.globo.com/sp/mogi-das-cruzes-suzano/basquete/nbb/noticia/2026/12/18/mogi-vence-minas-em-jogo-eletrizante-e-derruba-ultimo-invicto-do-nbb.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Mogianos garantem classificação para a Copa Super 8 e voltam ao torneio após seis anos."
+    },
+    {
       "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/18/justica-determina-o-fim-da-recuperacao-judicial-do-vasco-entenda.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Juíza cita jurisprudência do STJ para tratar biênio legal como teto de fiscalização, não prazo mínimo; decisão é comemorada por Lamacchia e direção do associativo."
+      "excerpt": "Decisão é comemorada por Lamacchia e direção do associativo."
     },
     {
       "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/18/botafogo-se-reune-com-rodrigo-caetano-ex-cbf-em-busca-de-novo-executivo-de-futebol.ghtml",
@@ -3470,18 +3486,6 @@
       "excerpt": "Atacante consegue liminar para encerrar vínculo que iria até 31 de dezembro; processo ainda cobra R$ 1,06 milhão por pendências financeiras."
     },
     {
-      "url": "https://ge.globo.com/sc/futebol/campeonato-catarinense/noticia/2026/12/17/santa-catarina-anuncia-o-atacante-kaua-giancler-ex-azuriz-para-o-estadual.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Águia do Vale confirmou o reforço nesta quarta-feira."
-    },
-    {
-      "url": "https://ge.globo.com/ma/futebol/campeonato-maranhense/noticia/2026/12/17/olimpiaaraioses-e-mac-fazem-jogo-treino-neste-sabado-pela-preparacao-para-o-maranhense.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Jogo será realizado às 15h30, no Parque Valério Monteiro, e reunirá o estreante Olímpia/Araioses e o atual vice-campeão estadual."
-    },
-    {
       "url": "https://ge.globo.com/es/futebol/times/real-noroeste/noticia/2026/12/17/tecnico-mais-longevo-do-brasil-duzinho-reis-vai-para-sua-nona-temporada-a-frente-do-real-noroeste.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -4604,12 +4608,6 @@
       "excerpt": "Atacante Wilson Júnior, ex-Bahia e Coritiba, está entre os reforços confirmados pelo Trovão Azul para a disputa do Campeonato Paraibano."
     },
     {
-      "url": "https://ge.globo.com/pe/futebol/times/santa-cruz/noticia/2026/12/15/sem-pressa-no-mercado-santa-cruz-decide-esperar-por-atacante-e-volante.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Tricolor põe negociações em modo de espera e confia em readequação salarial do futebol brasileiro para concretizar acertos com atacante Diego Gonçalves e volante Raul."
-    },
-    {
       "url": "https://ge.globo.com/pr/futebol/noticia/2026/12/15/corinthians-x-athletico-pela-supercopa-sub-17-onde-assistir-ao-vivo-horario-e-informacoes.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -4686,12 +4684,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Dupla chega ao CT Afrânio Nunes, em Teresina, e reforça os trabalhos comandados pelo técnico Gerson Gusmão para o Piauiense 2027."
-    },
-    {
-      "url": "https://ge.globo.com/pe/futebol/noticia/2026/12/14/sport-aciona-cnrd-para-cobrar-divida-do-internacional-por-victor-gabriel.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Colorado pagou somente R$ 400 mil dos R$ 2 milhões acordados pela compra de 50% dos direitos econômicos do zagueiro."
     },
     {
       "url": "https://ge.globo.com/rn/futebol/times/america-rn/noticia/2026/12/14/america-rn-anuncia-goleiro-william-ex-america-mg-e-santa-cruz.ghtml",
