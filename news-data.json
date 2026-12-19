@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T08:34:55Z",
+  "updatedAt": "2026-12-19T10:58:56Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-19T08:34:55Z",
+      "lastSuccessAt": "2026-12-19T10:58:56Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-19T08:34:55Z",
+      "lastSuccessAt": "2026-12-19T10:58:56Z",
       "error": null
     }
   ],
@@ -1768,6 +1768,77 @@
   ],
   "items": [
     {
+      "id": "1d4cbb639b16aa68cd5c",
+      "title": "Fluminense-PI e Altos encaram IAPE, campeão maranhense em 2026, em testes na pré-temporada",
+      "url": "https://ge.globo.com/pi/futebol/noticia/2026/12/19/fluminense-pi-e-altos-encaram-iape-campeao-maranhense-em-2026-em-testes-na-pre-temporada.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-19T10:43:11Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/Kt9HRowlzCreIMW46M3hhIHmSkc=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/7/J/Xe4HFAQ7eTwkFfWyBw7Q/whatsapp-image-2026-09-18-at-14.26.53-3-.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-35775",
+        "cbf-53914"
+      ],
+      "sourceBrief": "Vaqueiro marca seu primeiro amistoso no período de preparação, enquanto Jacaré fará segundo jogo-treino na sua pré-temporada.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "82c871621adb8f61898c",
+      "title": "Figueredo cobra intensidade da Unifacisa após fim de sequência invicta no NBB 2026/2027",
+      "url": "https://ge.globo.com/pb/basquete/nbb/noticia/2026/12/19/figueredo-cobra-intensidade-da-unifacisa-apos-fim-de-sequencia-invicta-no-nbb-20262027.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-19T10:41:01Z",
+      "topic": "esportes",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/02SN5ulm_o9FBaCosmf_CeLViVs=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/t/m/WKkaABTcmrEI4q2FnRsQ/img-8684.jpg.jpeg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Armador argentino foi um dos principais pontuadores do Jacaré na derrota para o Franca nessa sexta-feira (18), no Ginásio Pedrocão.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "22796aa2fe84ba64e24e",
+      "title": "São José Basketball visita o Caxias e tenta se reabilitar no NBB",
+      "url": "https://ge.globo.com/sp/vale-do-paraiba-regiao/basquete/nbb/noticia/2026/12/19/sao-jose-basketball-visita-o-caxias-e-tenta-se-reabilitar-no-nbb.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-19T09:00:01Z",
+      "topic": "esportes",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/Dx6RLZ8--ucK4u4w8HP0yo9jnPM=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/M/A/2NcDQaQx2SM08odlYOkg/whatsapp-image-2026-12-17-at-21.03.19.jpeg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Joseenses vêm de uma derrota fora de casa para o União Corinthians.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "9985f9a5db41ba954078",
+      "title": "Quem é Ethan Ewing: adversário de Medina em bateria que vale o título da WSL",
+      "url": "https://ge.globo.com/surfe/wsl/noticia/2026/12/19/quem-e-ethan-ewing-adversario-de-medina-em-bateria-que-vale-o-titulo-da-wsl.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-19T09:00:00Z",
+      "topic": "esportes",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/3HEusNlq3WWt_FbY1mG47yeRAyI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2023/h/P/6wiXAoTv2se2xtDWw9bA/ethan-ewing-23elsal-ryd-9713-beatriz-ryder.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Nascido em North Stradbroke Island, em Queensland, australiano de 28 anos estreou na elite em 2017 e leva vantagem nos confrontos com Gabriel.",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
       "id": "133537414c7f61d61a6f",
       "title": "Grêmio aguarda resposta de Amuzu sobre proposta de renovação; saiba como está situação",
       "url": "https://ge.globo.com/rs/futebol/times/gremio/noticia/2026/12/19/gremio-aguarda-resposta-de-amuzu-sobre-proposta-de-renovacao-saiba-como-esta-situacao.ghtml",
@@ -3427,23 +3498,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "6611337c8a1879eadec4",
-      "title": "Justiça inglesa marca nova audiência de Massa em pleito por título da F1 2008 para fevereiro",
-      "url": "https://ge.globo.com/motor/formula-1/noticia/2026/12/18/justica-inglesa-marca-nova-audiencia-de-massa-em-pleito-por-titulo-da-f1-2008-para-fevereiro.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-18T17:41:46Z",
-      "topic": "esportes",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/5gDKPTQYI7r59a5N_sp1AOpZSCs=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/k/j/m16bgUTgiuWzSuPLCWJg/gettyimages-2243598187.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Ex-F1 segue em litígio com a categoria para o reconhecimento do campeonato de 2008, disputado pelo brasileiro com o inglês Lewis Hamilton.",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
-    },
-    {
       "id": "ea260a0d6977d8452162",
       "title": "Botafogo-PB acerta com Nicholas e reforça elenco para a temporada 2027",
       "url": "https://ge.globo.com/pb/futebol/times/botafogo-pb/noticia/2026/12/18/botafogo-pb-acerta-nicholas-e-reforca-elenco-para-a-temporada-2027.ghtml",
@@ -3502,23 +3556,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "51d2e799c7d2fea50c7f",
-      "title": "ge transmite final da Série A do Amador de Campinas ao vivo e de graça",
-      "url": "https://ge.globo.com/sp/campinas-e-regiao/historias-da-varzea/noticia/2026/12/18/ge-transmite-final-da-serie-a-do-amador-de-campinas-ao-vivo-e-de-graca.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-18T17:26:25Z",
-      "topic": "esportes",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/75y_LNzheWxmlQeshgEC-HAH0jo=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/G/o/nb9G8GQKSSiMT59iCCNw/whatsapp-image-2026-12-18-at-08.50.28.jpeg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Meninos da Vila Rica e EC Pureza disputam o título no domingo, a partir das 10h.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "9df8914450045a56b760",
       "title": "Maior venda do futebol feminino do Flamengo, joia da Seleção é anunciada por time dos EUA",
       "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/18/maior-venda-do-futebol-feminino-do-flamengo-joia-da-selecao-e-anunciada-por-time-dos-eua.ghtml",
@@ -3536,40 +3573,6 @@
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "733878fcf2a444133303",
-      "title": "Pepita se despede do Sorocaba com faixa de capitão e ergue taça do Paulista de Futsal",
-      "url": "https://ge.globo.com/sp/tem-esporte/futsal/noticia/2026/12/18/pepita-se-despede-do-sorocaba-com-faixa-de-capitao-e-ergue-taca-do-paulista-de-futsal.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-18T17:14:44Z",
-      "topic": "esportes",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/sj9Y5Bshc8T2lfdxCDxPff7FztY=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/N/s/AUHTBLQhuomA8blfBF7w/55714936061-51f649e122-c-1-1-.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Homenageado no intervalo da final contra o Corinthians, camisa 8 deixa o clube após 64 gols e quase 200 jogos.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "dc9487f2ad51027e9cc3",
-      "title": "Cristian Ribera leva 3º ouro e fecha etapa da Copa do Mundo de esqui com 100% de aproveitamento",
-      "url": "https://ge.globo.com/paralimpiadas-de-inverno/noticia/2026/12/18/cristian-ribera-leva-3o-ouro-e-fecha-etapa-da-copa-do-mundo-de-esqui-com-100percent-de-aproveitamento.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-18T17:11:06Z",
-      "topic": "esportes",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/VhRbzBz-oZGPLk1G06HRYwMtab8=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/W/o/Ww0hZPSjyzs16SyiGZRg/whatsapp-image-2026-12-18-at-13.02.48.jpeg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Aline Rocha conquista duas pratas e um bronze, e Brasil encerra evento paralímpico com seis medalhas ao todo.",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
     },
     {
       "id": "0ab706f99ff7f12e859b",
