@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T02:29:54.863Z",
+  "updatedAt": "2026-12-19T02:38:28.113Z",
   "coverage": [
     {
       "competition": "brasileirao",
@@ -637,7 +637,7 @@
           "phaseName": "1ª Fase",
           "roundsExpected": 19,
           "roundsFetched": 19,
-          "roundsReused": 11,
+          "roundsReused": 19,
           "documents": 190,
           "failedRounds": [],
           "roundResults": [
@@ -782,7 +782,7 @@
           "phaseName": "2ª Fase",
           "roundsExpected": 6,
           "roundsFetched": 6,
-          "roundsReused": 0,
+          "roundsReused": 6,
           "documents": 24,
           "failedRounds": [],
           "roundResults": [
@@ -844,7 +844,7 @@
           "phaseName": "Final",
           "roundsExpected": 2,
           "roundsFetched": 2,
-          "roundsReused": 0,
+          "roundsReused": 2,
           "documents": 2,
           "failedRounds": [],
           "roundResults": [
@@ -870,7 +870,7 @@
           "phaseName": "1ª Fase",
           "roundsExpected": 10,
           "roundsFetched": 10,
-          "roundsReused": 0,
+          "roundsReused": 10,
           "documents": 480,
           "failedRounds": [],
           "roundResults": [
@@ -952,7 +952,7 @@
           "phaseName": "2ª Fase",
           "roundsExpected": 2,
           "roundsFetched": 2,
-          "roundsReused": 0,
+          "roundsReused": 2,
           "documents": 64,
           "failedRounds": [],
           "roundResults": [
@@ -978,7 +978,7 @@
           "phaseName": "3ª Fase",
           "roundsExpected": 2,
           "roundsFetched": 2,
-          "roundsReused": 0,
+          "roundsReused": 2,
           "documents": 32,
           "failedRounds": [],
           "roundResults": [
@@ -1004,7 +1004,7 @@
           "phaseName": "4ª fase",
           "roundsExpected": 2,
           "roundsFetched": 2,
-          "roundsReused": 0,
+          "roundsReused": 2,
           "documents": 16,
           "failedRounds": [],
           "roundResults": [
@@ -1030,7 +1030,7 @@
           "phaseName": "Quartas de Final",
           "roundsExpected": 2,
           "roundsFetched": 2,
-          "roundsReused": 0,
+          "roundsReused": 2,
           "documents": 8,
           "failedRounds": [],
           "roundResults": [
@@ -1056,7 +1056,7 @@
           "phaseName": "Semifinais",
           "roundsExpected": 2,
           "roundsFetched": 2,
-          "roundsReused": 0,
+          "roundsReused": 2,
           "documents": 4,
           "failedRounds": [],
           "roundResults": [
@@ -1082,7 +1082,7 @@
           "phaseName": "Playoff de Acesso",
           "roundsExpected": 2,
           "roundsFetched": 2,
-          "roundsReused": 0,
+          "roundsReused": 2,
           "documents": 4,
           "failedRounds": [],
           "roundResults": [
@@ -9933,7 +9933,7 @@
       "paidAttendance": null,
       "grossRevenueBRL": null,
       "financialStatus": "document-link-only",
-      "financialCheckedAt": "2026-12-18T19:16:06.098Z",
+      "financialCheckedAt": "2026-12-19T02:38:50.945Z",
       "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
@@ -9960,7 +9960,7 @@
       "paidAttendance": null,
       "grossRevenueBRL": null,
       "financialStatus": "document-link-only",
-      "financialCheckedAt": "2026-12-18T19:16:06.098Z",
+      "financialCheckedAt": "2026-12-19T02:38:50.945Z",
       "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
@@ -10014,7 +10014,7 @@
       "paidAttendance": null,
       "grossRevenueBRL": null,
       "financialStatus": "document-link-only",
-      "financialCheckedAt": "2026-12-18T19:16:06.098Z",
+      "financialCheckedAt": "2026-12-19T02:38:50.945Z",
       "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
@@ -10041,7 +10041,7 @@
       "paidAttendance": null,
       "grossRevenueBRL": null,
       "financialStatus": "document-link-only",
-      "financialCheckedAt": "2026-12-18T19:16:06.098Z",
+      "financialCheckedAt": "2026-12-19T02:38:50.945Z",
       "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
@@ -10068,7 +10068,7 @@
       "paidAttendance": null,
       "grossRevenueBRL": null,
       "financialStatus": "document-link-only",
-      "financialCheckedAt": "2026-12-18T19:16:06.098Z",
+      "financialCheckedAt": "2026-12-19T02:38:50.945Z",
       "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
@@ -10095,7 +10095,7 @@
       "paidAttendance": null,
       "grossRevenueBRL": null,
       "financialStatus": "document-link-only",
-      "financialCheckedAt": "2026-12-18T19:16:06.098Z",
+      "financialCheckedAt": "2026-12-19T02:38:50.945Z",
       "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
@@ -10122,7 +10122,7 @@
       "paidAttendance": null,
       "grossRevenueBRL": null,
       "financialStatus": "document-link-only",
-      "financialCheckedAt": "2026-12-18T19:16:06.098Z",
+      "financialCheckedAt": "2026-12-19T02:38:50.945Z",
       "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
@@ -10149,7 +10149,7 @@
       "paidAttendance": null,
       "grossRevenueBRL": null,
       "financialStatus": "document-link-only",
-      "financialCheckedAt": "2026-12-18T19:16:06.098Z",
+      "financialCheckedAt": "2026-12-19T02:38:50.945Z",
       "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
@@ -10176,7 +10176,7 @@
       "paidAttendance": null,
       "grossRevenueBRL": null,
       "financialStatus": "document-link-only",
-      "financialCheckedAt": "2026-12-18T19:16:06.098Z",
+      "financialCheckedAt": "2026-12-19T02:38:50.945Z",
       "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
@@ -10203,7 +10203,7 @@
       "paidAttendance": null,
       "grossRevenueBRL": null,
       "financialStatus": "document-link-only",
-      "financialCheckedAt": "2026-12-18T19:16:06.098Z",
+      "financialCheckedAt": "2026-12-19T02:38:50.945Z",
       "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
@@ -20243,7 +20243,7 @@
       "paidAttendance": null,
       "grossRevenueBRL": null,
       "financialStatus": "document-link-only",
-      "financialCheckedAt": "2026-12-18T19:16:06.098Z",
+      "financialCheckedAt": "2026-12-19T02:38:50.945Z",
       "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
@@ -20270,7 +20270,7 @@
       "paidAttendance": null,
       "grossRevenueBRL": null,
       "financialStatus": "document-link-only",
-      "financialCheckedAt": "2026-12-18T19:16:06.098Z",
+      "financialCheckedAt": "2026-12-19T02:38:50.945Z",
       "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
@@ -40979,7 +40979,7 @@
     }
   ],
   "financialCoverage": {
-    "checkedAt": "2026-12-19T02:30:18.085Z",
+    "checkedAt": "2026-12-19T02:38:50.945Z",
     "parserVersion": "official-pdf-1",
     "attempted": 12,
     "parsed": 0,
