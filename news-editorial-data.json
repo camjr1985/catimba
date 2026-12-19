@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T15:56:46.000Z",
+  "updatedAt": "2026-12-19T18:20:17.000Z",
   "items": [
     {
       "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/novorizontino/noticia/2026/11/30/novorizontino-oficializa-renovacao-com-o-tecnico-enderson-moreira.ghtml",
@@ -1720,20 +1720,6 @@
       "generatedAt": "2026-12-16T23:37:52.821Z"
     },
     {
-      "url": "https://ge.globo.com/rs/futebol/times/gremio/noticia/2026/12/17/o-que-o-gremio-pensa-sobre-braithwaite-para-2027.ghtml",
-      "paragraphs": [
-        "Martin Braithwaite encerrou 2026 como reserva no Grêmio, após ser artilheiro em 2025. O clube entende que ele é caro, com contrato válido até 2027.",
-        "O Grêmio planeja manter Braithwaite, que fez gols decisivos nas vitórias fora de casa e ajudou a evitar o rebaixamento."
-      ],
-      "summaryMethod": "catimba-local-summary-v1",
-      "sourceTitle": "O que o Grêmio pensa sobre Braithwaite para 2027",
-      "sourcePublishedAt": "2026-12-17T08:00:02Z",
-      "sourceContentSha256": "35efd4b855b792a1a350d7371c00e8269c0b6f5404a98b11c06fa6a919797f91",
-      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
-      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
-      "generatedAt": "2026-12-17T08:39:54.882Z"
-    },
-    {
       "url": "https://ge.globo.com/futebol/times/fluminense/noticia/2026/12/17/em-fim-de-contrato-samuel-granada-se-despede-do-fluminense.ghtml",
       "paragraphs": [
         "Samuel Granada, atacante formado nas categorias de base do Fluminense, se despediu do clube nas redes sociais. O jogador tem contrato até o fim desta temporada e está emprestado ao North District, de Hong Kong, sem retorno ao Fluminense.",
@@ -2042,6 +2028,132 @@
       "generatedAt": "2026-12-19T14:35:58.670Z"
     },
     {
+      "url": "https://ge.globo.com/pe/caruaru-regiao/futebol/times/central/noticia/2026/12/19/central-vence-primeiro-jogo-treino-da-pre-temporada-2027.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Patativa superou equipe local em desafio preparatório antes do início do Campeonato Pernambucano."
+    },
+    {
+      "url": "https://ge.globo.com/ac/futebol/noticia/2026/12/19/com-contrato-chegando-ao-fim-no-fluminense-goleiro-acreano-espera-definicao-deus-esta-no-controle.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Antônio Carlos, de 20 anos, mantém a forma física treinando no Atlético-AC, em Rio Branco, enquanto empresários analisam propostas."
+    },
+    {
+      "url": "https://ge.globo.com/futebol/times/fluminense/noticia/2026/12/19/com-nova-regra-da-cbf-fluminense-chega-proximo-ao-limite-de-jogadores-com-mais-de-23-anos.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Time carioca tem 27 atletas com mais de 23 anos no elenco principal."
+    },
+    {
+      "url": "https://ge.globo.com/basquete/nba/noticia/2026/12/19/astros-da-wnba-e-nba-aja-wilson-e-bam-adebayo-anunciam-gravidez-e-noivado.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Medalhista olímpica e atual MVP da WNBA, jogadora anunciou em entrevista à imprensa internacional que está gravida e noiva de Bam Adebayo, do Miami Heat."
+    },
+    {
+      "url": "https://ge.globo.com/futebol/times/fluminense/noticia/2026/12/19/ex-jogador-do-fluminense-douglas-augusto-realiza-4a-edicao-de-jogo-beneficente.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Evento no Campo do Bambuzal, na Ilha do Governador, distribui cerca de 200 cestas básicas."
+    },
+    {
+      "url": "https://ge.globo.com/al/futebol/times/crb/noticia/2026/12/19/crb-define-perfil-para-novo-tecnico-e-matias-se-despede-consciencia-de-ter-entregue-o-meu-melhor.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Treinador aceitou convite e deixou clube regatiano para comandar o Sport."
+    },
+    {
+      "url": "https://ge.globo.com/am/futebol/times/fast/noticia/2026/12/19/fast-acerta-com-atacante-marcos-vinicius-para-o-campeonato-amazonense-2027.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Atacante de 21 anos estava no Capivariano-SP e acumula passagens pelo futebol brasileiro e do exterior."
+    },
+    {
+      "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/19/joelinton-decide-virada-do-newcastle-ao-sofrer-falta-que-resultou-em-vermelho-e-gol-de-cabeca.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Volante foi derrubado pelo goleiro Kelleher na entrada da área em lance que deixou o Brentford com 10 jogadores aos 30 minutos do primeiro tempo."
+    },
+    {
+      "url": "https://ge.globo.com/rs/futebol/times/gremio/noticia/2026/12/19/amuzu-diz-que-esta-longe-de-renovar-com-o-gremio-e-revela-interesse-de-outros-tres-clubes.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Atacante terminou a temporada como vice-artilheiro do Grêmio com 11 gols."
+    },
+    {
+      "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/futebol/times/botafogo-sp/noticia/2026/12/19/bruno-jose-elogia-claudio-tencati-em-reencontro-com-tecnico-no-botafogo-sp.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Atleta de 28 anos já trabalhou com treinador em 2020, no Brasil de Pelotas."
+    },
+    {
+      "url": "https://ge.globo.com/rs/futebol/times/gremio/noticia/2026/12/19/gremio-aguarda-resposta-de-amuzu-sobre-proposta-de-renovacao-saiba-como-esta-situacao-1.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Atacante terminou a temporada como vice-artilheiro do Grêmio com 11 gols."
+    },
+    {
+      "url": "https://ge.globo.com/se/futebol/times/maruinense/noticia/2026/12/19/maruinense-confirma-manutencao-de-adriano-lopes-como-tecnico-para-2027.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Comandante da conquista do Fantasminha na Série A-2 seguirá na equipe em seu retorno para a elite do estadual."
+    },
+    {
+      "url": "https://ge.globo.com/pe/futebol/times/santa-cruz/noticia/2026/12/19/santa-cruz-negocia-a-chegada-de-atacante-renan-henrique-ex-brusque.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Tricolor faz proposta para trazer jogador, que pertence ao Santa Catarina, e tenta costurar acordo."
+    },
+    {
+      "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/novorizontino/noticia/2026/12/19/executivo-do-novorizontino-preve-a-chegada-de-mais-12-reforcos-e-mostra-otimismo-para-2027.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Edgard Montemor comenta montagem do elenco para a estreia do clube na elite nacional."
+    },
+    {
+      "url": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/12/19/bastidores-palmeiras-optou-por-suspender-salarios-de-jefte-desde-teste-positivo-em-antidoping.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Lateral-esquerdo está com contrato suspenso desde outubro, após a confirmação do resultado do exame; jogador foi suspenso do futebol por dois anos."
+    },
+    {
+      "url": "https://ge.globo.com/futebol/times/flamengo/noticia/2026/12/19/elogiado-por-bap-barroca-explica-missao-no-flamengo-em-2027-trabalho-de-construcao.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Novo coordenador técnico ocupará cargo inédito na estrutura de futebol do clube rubro-negro."
+    },
+    {
+      "url": "https://ge.globo.com/futebol/times/flamengo/noticia/2026/12/19/campeoes-pelo-flamengo-filipe-luis-e-leonardo-jardim-se-encontram-em-monaco.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Português assistiu à goleada do Monaco, de Filipe Luís, pela Conference League. Depois, dupla se encontrou."
+    },
+    {
+      "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/19/villalba-diz-nao-ter-conversado-com-botafogo-sobre-futuro-e-lamenta-queda-e-dificil-explicar.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Contratação mais cara do Botafogo na temporada, uruguaio indica reapresentação ao clube no início de janeiro."
+    },
+    {
+      "url": "https://ge.globo.com/se/futebol/futebol-feminino/noticia/2026/12/19/juventude-de-estancia-decide-classificacao-na-copa-maria-bonita-neste-sabado.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Time sergipano precisa vencer o Ceará, em duelo que acontece às 20h, e torcer por uma combinação para chegar nas semifinais do torneio."
+    },
+    {
+      "url": "https://ge.globo.com/mg/zona-da-mata-centro-oeste/futebol/times/tombense/noticia/2026/12/19/tombense-renova-com-meia-e-recebe-atacante-que-volta-de-emprestimo.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "David Braw e Júlio César encorpam elenco para torneios em 2027."
+    },
+    {
+      "url": "https://ge.globo.com/ba/futebol/times/bahia/noticia/2026/12/19/bahia-anuncia-renovacao-com-o-zagueiro-fredi.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Defensor gaúcho de 20 anos pode ganhar mais espaço com a camisa do Tricolor na próxima temporada."
+    },
+    {
       "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/19/corinthians-encaminha-emprestimo-de-pedro-raul-ao-internacional.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -2075,7 +2187,7 @@
       "url": "https://ge.globo.com/futebol/times/fluminense/noticia/2026/12/19/marcao-podera-voltar-ao-posto-de-auxiliar-em-caso-de-insucesso-como-tecnico-do-fluminense-veja-detalhes.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Treinador seguirá no comando do clube para 2027 e tem reuniões frequentes de planejamento com a diretoria durante as férias."
+      "excerpt": "Treinador seguirá no comando do clube para 2027 e faz reuniões frequentes de planejamento com a diretoria durante as férias."
     },
     {
       "url": "https://ge.globo.com/judo/noticia/2026/12/19/japoneses-decidem-nao-lutar-na-final-e-podio-fica-sem-ouro-no-world-masters-de-judo.ghtml",
@@ -2459,7 +2571,7 @@
       "url": "https://ge.globo.com/pi/futebol/times/altos/noticia/2026/12/18/altos-empata-com-selecao-amadora-em-primeiro-teste-da-pre-temporada-para-2027.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Jacaré realiza primeiro jogo-teste e vai realizar amistosos contra IAPE e Lago Verde-MA antes da estreia do Campeonato Piauiense do próximo ano."
+      "excerpt": "Jacaré realiza primeiro jogo-teste e vai realizar amistosos contra IAPE e Lago Verde antes da estreia do Campeonato Piauiense do próximo ano."
     },
     {
       "url": "https://ge.globo.com/volei/noticia/2026/12/18/jogo-da-superliga-dura-mais-de-3h-com-confusao-entre-jogadores-goteiras-e-mae-confundindo-atletas.ghtml",
@@ -2520,12 +2632,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Em reunião na sede da CBF, representantes de Vasco e Santos reclamaram de período de adaptação."
-    },
-    {
-      "url": "https://ge.globo.com/tenis/noticia/2026/12/18/clube-cria-wimbledon-brasileiro-e-planeja-organizar-torneios-de-tenis-na-grama.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Paraná ganha o primeiro complexo no Brasil de quadras com o piso em que Maria Esther Bueno brilhou."
     },
     {
       "url": "https://ge.globo.com/go/futebol/times/goias/noticia/2026/12/18/roger-silva-e-apresentado-e-espera-resgatar-grandeza-do-goias.ghtml",
@@ -2744,12 +2850,6 @@
       "excerpt": "Ricardo Okabe tem contrato rescindido, assim como os superintendentes comercial e de marketing."
     },
     {
-      "url": "https://ge.globo.com/futebol/times/flamengo/noticia/2026/12/18/danilo-do-flamengo-visita-a-juventus-que-bom-te-ver-de-novo.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Zagueiro aproveitou as férias para ir a Turim, onde reencontrou alguns jogadores e o técnico Luciano Spalletti."
-    },
-    {
       "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/18/em-meio-a-polemicas-mourinho-posta-foto-abracando-endrick.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -2940,12 +3040,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "CBF confirmou estreia do clube na Copa do Brasil para o dia 6 de janeiro, quando enfrenta o Agro-GO."
-    },
-    {
-      "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/18/rebaixado-no-brasileirao-feminino-botafogo-anuncia-saida-de-16-atletas.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Clube carioca caiu para a Série B também no masculino e não será obrigado a montar equipe feminina para 2027."
     },
     {
       "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/18/retrofit-na-vila-prefeitura-embarga-obra-e-santos-fala-em-falha-de-comunicacao.ghtml",
@@ -3368,12 +3462,6 @@
       "excerpt": "Jogador, de 23 anos, disputou a última Série B pelo Athletic-MG."
     },
     {
-      "url": "https://ge.globo.com/pr/futebol/campeonato-paranaense/noticia/2026/12/17/campeonato-paranaense-2027-veja-datas-e-horarios-dos-jogos-da-primeira-rodada.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Estadual tem início antecipado por conta de São Joseense e Paraná Clube na Copa do Brasil."
-    },
-    {
       "url": "https://ge.globo.com/sc/futebol/times/criciuma/noticia/2026/12/17/criciuma-anuncia-o-novo-executivo-de-futebol-marco-gama-ex-sao-bernardo.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -3404,12 +3492,6 @@
       "excerpt": "Treinador não se agradou dos valores oferecidos e ficou insatisfeito com demora para discutir renovação."
     },
     {
-      "url": "https://ge.globo.com/rs/futebol/times/gremio/noticia/2026/12/17/pavon-nao-fica-no-gremio-e-acerta-com-clube-argentino.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Atacante argentino tinha contrato somente até dezembro deste ano."
-    },
-    {
       "url": "https://ge.globo.com/pr/futebol/times/athletico-pr/noticia/2026/12/17/altitude-e-bicampeao-o-caminho-do-athletico-na-fase-preliminar-da-libertadores-2027.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -3428,22 +3510,10 @@
       "excerpt": "Equipe mais antiga do Pará disputará a elite do Estadual e a Série D do Brasileiro."
     },
     {
-      "url": "https://ge.globo.com/futebol/futebol-internacional/futebol-alemao/noticia/2026/12/17/torcedor-sobe-em-poste-ao-lado-do-ct-do-bayern-e-exige-presenca-de-kimmich.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Polícia é acionada para retirar o homem, que chegou a ameaçar atear fogo em si mesmo."
-    },
-    {
       "url": "https://ge.globo.com/sc/futebol/times/avai/noticia/2026/12/17/avai-anuncia-patrocinio-da-univali-para-a-temporada-2027.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Universidade também patrocina o Marcílio Dias e já promoveu ação na Ressacada."
-    },
-    {
-      "url": "https://ge.globo.com/futebol/times/fluminense/noticia/2026/12/17/torcida-escolhe-lucho-acosta-para-assumir-a-camisa-10-do-fluminense.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Enquete realizada pelo ge ofereceu quatro opções diferentes para torcedores votarem após a saída de Ganso."
     },
     {
       "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/paulista/noticia/2026/12/17/paulista-lanca-uniformes-para-2027-com-homenagens-a-titulo-da-copinha-e-estadio.ghtml",
@@ -3498,18 +3568,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Alteração é novidade no torneio do próximo ano, que mantém o sorteio para definição do mata-mata."
-    },
-    {
-      "url": "https://ge.globo.com/sp/mogi-das-cruzes-suzano/futebol/copa-sp-de-futebol-junior/noticia/2026/12/17/copinha-2027-veja-a-tabela-da-primeira-fase-nas-cidades-do-alto-tiete.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "União Mogi e IAC estreiam nos dias 3 e 4 de janeiro pela competição."
-    },
-    {
-      "url": "https://ge.globo.com/sp/campinas-e-regiao/futebol/noticia/2026/12/17/jorge-iggor-transforma-revelacao-de-bebe-em-narracao-e-emociona-pai-sao-paulino.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Narrador surpreendeu Guilherme ao anunciar o nome de Théo como um gol de futebol, em homenagem à paixão da família pelo São Paulo."
     },
     {
       "url": "https://ge.globo.com/am/futebol/times/nacional-am/noticia/2026/12/17/campeao-pelo-nacional-am-equatoriano-kevin-mercado-vai-disputar-o-goianao-pelo-crac.ghtml",
@@ -3612,12 +3670,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Zagueiro de 24 anos estava no Desportivo Brasil e já havia sido regularizado pelo clube no BID da CBF em setembro."
-    },
-    {
-      "url": "https://ge.globo.com/futebol/times/fluminense/noticia/2026/12/17/thiago-silva-do-fluminense-acompanha-jogo-do-filho-na-base-da-selecao-inglesa.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Iago foi um dos zagueiros titulares da Inglaterra sub-16 em amistoso contra a Holanda."
     },
     {
       "url": "https://ge.globo.com/mt/futebol/times/cacerense/noticia/2026/12/17/com-deyverson-e-atacante-colombiano-cacerense-anuncia-17-jogadores-para-o-mato-grossense.ghtml",
@@ -3798,12 +3850,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Técnico do Vaqueiro planeja fechar elenco com 30 jogadores e cita amistosos como fator para avaliar estilos de jogo para disputa da temporada de 2027."
-    },
-    {
-      "url": "https://ge.globo.com/pe/futebol/times/santa-cruz/noticia/2026/12/16/santa-cruz-anuncia-a-contratacao-do-lateral-direito-igor-inocencio-ex-cuiaba.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Clube agora soma quatro reforços oficializados para a temporada 2027."
     },
     {
       "url": "https://ge.globo.com/sp/campinas-e-regiao/futebol/times/guarani/noticia/2026/12/16/guarani-anuncia-ex-ponte-rescinde-com-zagueiro-e-tem-retorno-de-atacante.ghtml",
@@ -4452,12 +4498,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Brasil é o pais que possui mais times diferentes na lista, sendo alguns deles atualmente sem divisão nacional ou mesmo já extintos."
-    },
-    {
-      "url": "https://ge.globo.com/al/futebol/times/crb/noticia/2026/12/15/crb-inicia-pre-temporada-2027-e-mario-marroquim-justifica-saida-de-destaques-do-time.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Clube regatiano também apresenta oficialmente novo executivo de futebol."
     },
     {
       "url": "https://ge.globo.com/sc/futebol/times/chapecoense/noticia/2026/12/15/chapecoense-anuncia-volante-como-primeiro-reforco-para-2027.ghtml",
@@ -5138,12 +5178,6 @@
       "excerpt": "Jogador de 29 anos é o primeiro reforço confirmado pelo Norusca para a próxima temporada."
     },
     {
-      "url": "https://ge.globo.com/sp/campinas-e-regiao/futebol/times/guarani/noticia/2026/12/13/zagueiro-edson-vai-a-justica-contra-o-guarani-e-cobra-r-232-mil.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Ex-Ponte Preta alega ter valores a receber do Bugre por salários e direitos trabalhistas."
-    },
-    {
       "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/futebol/times/comercial-sp/noticia/2026/12/13/comercial-reforma-gramado-do-palma-travassos-para-copinha-e-serie-a4.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -5192,12 +5226,6 @@
       "excerpt": "Atacante divide artilharia do estadual, dá passe para o gol do título contra e revela conversas para renovar para a temporada 2027."
     },
     {
-      "url": "https://ge.globo.com/ba/futebol/times/bahia/noticia/2026/12/12/paulo-tavares-e-eleito-presidente-do-bahia.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Atual vice-presidente rompe com Emerson Ferreti e derrota ex-goleiro nas eleições da Associação Civil do Bahia."
-    },
-    {
       "url": "https://ge.globo.com/al/futebol/times/asa/noticia/2026/12/12/asa-vence-jogo-treino-contra-o-falcon-se-veja-a-escalacao.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -5214,36 +5242,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Jogador de 29 anos pegou referências com dois atacantes que passaram pelo clube."
-    },
-    {
-      "url": "https://ge.globo.com/pb/futebol/times/campinense/noticia/2026/12/12/campinense-anuncia-zagueiro-wellington-rocha-e-lateral-carlos-gabriel-para-temporada-2027.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Zagueiro foi revelado pelas categorias de base do Athletico-PR, enquanto lateral-esquerdo chega para sua primeira passagem pelo futebol paraibano."
-    },
-    {
-      "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/12/inter-vende-jogador-que-gerou-transfer-ban-e-contribuiu-para-rebaixamento-veja-detalhes.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Gol de Ramon do Vitória contra o Internacional O Inter vendeu Ramon ao Vitória. O lateral-esquerdo, que estava emprestado aos baianos desde agosto do ano"
-    },
-    {
-      "url": "https://ge.globo.com/ac/futebol/times/independencia/noticia/2026/12/12/independencia-anuncia-reforcos-define-auxiliar-tecnico-e-agenda-inicio-de-preparacao-no-acre.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Pré-temporada em Rio Branco começa na segunda-feira sob comando do auxiliar técnico Erismeu Silva, ex-Adesg."
-    },
-    {
-      "url": "https://ge.globo.com/rs/futebol/noticia/2026/12/12/reforco-do-gremio-mandaca-e-liberado-pelo-juventude-antes-do-fim-do-contrato.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Volante tem vínculo até o fim do mês, mas não precisará se reapresentar ao clube alviverde na próxima semana."
-    },
-    {
-      "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/futebol/times/comercial-sp/noticia/2026/12/12/valmir-israel-acompanha-sub-20-do-comercial-de-olho-na-serie-a4.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Time está na semifinal da Paulista Cup de forma invicta."
     }
   ]
 }
