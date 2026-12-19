@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T21:48:37Z",
+  "updatedAt": "2026-12-19T22:30:49Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-19T21:48:37Z",
+      "lastSuccessAt": "2026-12-19T22:30:49Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-19T21:48:37Z",
+      "lastSuccessAt": "2026-12-19T22:30:49Z",
       "error": null
     }
   ],
@@ -1768,6 +1768,97 @@
   ],
   "items": [
     {
+      "id": "a58a1b54036c94252bdd",
+      "title": "Vila Nova estreia na Série A contra o Flamengo; veja a tabela do Tigrão",
+      "url": "https://ge.globo.com/go/futebol/times/vila-nova/noticia/2026/12/19/vila-nova-estreia-na-serie-a-contra-o-flamengo-veja-a-tabela-do-tigrao.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-19T22:09:11Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/1rcRVmzNl9tRhQ2hEKCbZjmRjNI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/3/C/twUEpLSXya3SdLlEVm9g/54538788615-627281150d-o.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20079"
+      ],
+      "sourceBrief": "De volta à elite após 41 anos, clube goiano deve mandar primeira rodada em Brasília enquanto conclui ampliação do OBA.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "8f1d79109f7ff723a3de",
+      "title": "Vasco: parte da estrutura e iluminação de São Januário são danificadas com chuvas no Rio de Janeiro",
+      "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/19/vasco-parte-da-estrutura-e-iluminacao-de-sao-januario-sao-danificadas-com-chuvas-no-rio-de-janeiro.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-19T22:05:48Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/3nHJjUQO4ghamNcZLXIPylnm830=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/q/b/bqDyB8RIOmn6KZnsF5jA/55296737422-f650421d68-h.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "vasco"
+      ],
+      "sourceBrief": "Iluminação do local foi cortada para evitar curto-circuito.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "7f2495f9395131cf4946",
+      "title": "Caxias vence São José Basketball e conquista a segunda vitória seguida no NBB",
+      "url": "https://ge.globo.com/sp/vale-do-paraiba-regiao/basquete/nbb/noticia/2026/12/19/caxias-vence-sao-jose-basketball-e-conquista-a-segunda-vitoria-seguida-no-nbb.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-19T22:05:22Z",
+      "topic": "esportes",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/VR7ot8Kh2AN3CexcAJwymllVPI0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/f/d/EAPGB7TwApOMAAN5eGDw/whatsapp-image-2026-12-19-at-18.25.56.jpeg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Gaúchos sobem para a 15ª colocação do campeonato, enquanto paulistas caem para o 16º lugar.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "f82a313764cb088800e8",
+      "title": "Luan intensifica preparação do Nacional para 2027 e destaca carinho por Manaus: \"Me sinto em casa\"",
+      "url": "https://ge.globo.com/am/futebol/times/nacional-am/noticia/2026/12/19/luan-intensifica-preparacao-do-nacional-para-2027-e-destaca-carinho-por-manaus-me-sinto-em-casa.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-19T21:58:46Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/wJDzWoUIwsvxP6wBxtqf5Bpwjdw=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/o/u/mtmCpSQC249IhdjbZnfQ/gemini-generated-image-aefd9f0e50244578.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20050"
+      ],
+      "sourceBrief": "Campeão da Série C pelo Amazonas em 2023, atacante retorna ao futebol amazonense após defender o Itabaiana-SE nesta temporada e mira acesso com o Leão.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "f5bb0d1e708196370464",
+      "title": "Com título no Primavera e acesso pelo Cacerense, técnico Bruno Teixeira vive novo desafio em MT",
+      "url": "https://ge.globo.com/mt/futebol/campeonato-mato-grossense/noticia/2026/12/19/com-titulo-no-primavera-e-acesso-pelo-cacerense-tecnico-bruno-teixeira-vive-novo-desafio-em-mt.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-19T21:43:27Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/XJBfKGRxUZ7Ogttj8N6tR1coJRg=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/N/V/xlIIF2RXmD7OdIPTfgXw/bruno-teixeira-cacerense-2.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Natural de Cáceres, treinador de 40 anos participou do retorno do clube à Primeira Divisão e segue no comando da equipe para a temporada 2027.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
       "id": "0517cee6a72a35ac7690",
       "title": "FMF faz balanço positivo do primeiro ano de gestão e projeta novas competições para 2027",
       "url": "https://ge.globo.com/mt/futebol/campeonato-mato-grossense/noticia/2026/12/19/fmf-faz-balanco-positivo-do-primeiro-ano-de-gestao-e-projeta-novas-competicoes-para-2027.ghtml",
@@ -1795,7 +1886,9 @@
       "region": "brasil",
       "imageUrl": "https://s2-ge.glbimg.com/VQPe3q4_EpjZl8a5tgDJoQUYks0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/h/3/IOSq4BRMaAhLwHS2MfVQ/flu.jpg",
       "imageCredit": null,
-      "clubIds": [],
+      "clubIds": [
+        "fluminense"
+      ],
       "sourceBrief": "Tricolor quebra sequência de vitórias de adversário em Minas Gerais e sobe na tabela.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
@@ -3136,23 +3229,6 @@
       "imageCredit": null,
       "clubIds": [],
       "sourceBrief": "Final começa a partir das 18h, no Ginásio do Universitário, em Rio Branco.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "febb58eda31595288f69",
-      "title": "Campeonato Acreano de Futsal Sub-17 tem semifinais neste sábado, em Rio Branco",
-      "url": "https://ge.globo.com/ac/noticia/2026/12/19/campeonato-acreano-de-futsal-sub-17-tem-semifinais-neste-sabado-em-rio-branco.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-19T13:20:05Z",
-      "topic": "esportes",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/AsyzOHfe-Z5b3etQ4gEd-lj_UoM=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/N/o/4ClBcvT5itJTuJQTCKrQ/1001234410.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Rio Branco e Capixaba se enfrentam a partir das 16h. Colégio AME põe à prova a invencibilidade contra Villa, a partir das 17h.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -6598,23 +6674,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "d28b569dcd4b45555319",
-      "title": "Mario Celso Petraglia, do Athletico, assume a presidência da FFU",
-      "url": "https://ge.globo.com/sp/futebol/noticia/2026/12/17/mario-celso-petraglia-do-athletico-assume-a-presidencia-da-ffu.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-17T21:03:59Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/mKkTC1G61BusG1-RpEtKtKZSstI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2025/Y/8/yg6P8YRFOCA1aBVQqCsw/agif24061616422175.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Dirigente comandará a liga de clubes até dezembro de 2027.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "3c66dc0e0976d4938350",
       "title": "Natan elogia estrutura e justifica escolha pelo Paysandu: “Maior clube da minha carreira”",
       "url": "https://ge.globo.com/pa/futebol/times/paysandu/noticia/2026/12/17/natan-elogia-estrutura-e-justifica-escolha-pelo-paysandu-maior-clube-da-minha-carreira.ghtml",
@@ -6668,25 +6727,6 @@
         "cbf-20034"
       ],
       "sourceBrief": "Gipão ficou no empate sem gols diante do Coruripe, fora de casa, e ainda planeja outras três partidas antes do início do estadual.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "664c816359f86f23a34d",
-      "title": "Em fim de contrato, Samuel Granada se despede do Fluminense",
-      "url": "https://ge.globo.com/futebol/times/fluminense/noticia/2026/12/17/em-fim-de-contrato-samuel-granada-se-despede-do-fluminense.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-17T20:39:22Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/ERk3EsvU7h1Zmxf-TxXlIx7vT7w=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2020/R/y/e0Sf2aSfWJlh4zMtL3cA/50482664657-eebcc668a9-k.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "fluminense"
-      ],
-      "sourceBrief": "Atacante atualmente defende um clube de Hong Kong.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -11496,25 +11536,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "a6ca67e468e7482b8cac",
-      "title": "Vila Nova negocia contratação do atacante Deyverson",
-      "url": "https://ge.globo.com/go/futebol/times/vila-nova/noticia/2026/12/14/vila-nova-negocia-contratacao-do-atacante-deyverson.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-14T15:44:31Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/Lsw-jpF12AsLOKr9HcqKLz0LooI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/U/f/HxCJNUTzyrcoKH5oYRLQ/afp-20260526-b44n9hm-v1-highres-fbllibertadoresligaalways.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20079"
-      ],
-      "sourceBrief": "Experiente jogador de 35 anos está em fim de contrato com a LDU, do Equador.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "6bc1d013872345d83909",
       "title": "Barra fecha a contratação do volante Jorge Jiménez, ex-Chapecoense",
       "url": "https://ge.globo.com/sc/futebol/times/barra-sc/noticia/2026/12/14/barra-fecha-a-contratacao-do-volante-jorge-jimenez-ex-chapecoense.ghtml",
@@ -12286,44 +12307,6 @@
         "cbf-20076"
       ],
       "sourceBrief": "Clube do interior paulista varre o time de maior orçamento do futsal brasileiro e volta a levantar a taça da LNF após seis anos.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "53f83e80b7892ec23fd6",
-      "title": "Taubaté realiza jogo-treino contra Volta Redonda em preparação para Série A2",
-      "url": "https://ge.globo.com/sp/vale-do-paraiba-regiao/futebol/times/taubate/noticia/2026/12/12/taubate-realiza-jogo-treino-contra-volta-redonda-em-preparacao-para-serie-a2.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-12T21:55:47Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/fbTrkGQjHpbYsriD8ZUHJ1e8Wck=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/w/2/A2WBTMRuGlmBqUIhsN4g/whatsapp-image-2026-12-12-at-17.46.36.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "ge-2203"
-      ],
-      "sourceBrief": "Partida ocorreu no centro de treinamento da equipe fluminense.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "fdf117e805d196789f05",
-      "title": "Técnico mais velho do Brasil volta e revela objetivo: \"Encerrar minha carreira com mais um título\"",
-      "url": "https://ge.globo.com/am/futebol/times/amazonas-fc/noticia/2026/12/12/tecnico-mais-velho-do-brasil-volta-e-revela-objetivo-encerrar-minha-carreira-com-mais-um-titulo.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-12T21:50:31Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/5Agy1eYNMs7HBWTpWXiEkhgMdhU=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2025/V/Q/wb5eATQSKFRl4t6gEH0w/whatsapp-image-2025-10-29-at-14.07.32.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-64052"
-      ],
-      "sourceBrief": "Aos 80 anos, Aderbal Lana deixa a função de coordenador técnico e assume novamente o comando do Amazonas para a temporada 2027.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
