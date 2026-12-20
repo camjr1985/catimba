@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-20T18:08:45Z",
+  "updatedAt": "2026-12-20T18:47:29Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-20T18:08:45Z",
+      "lastSuccessAt": "2026-12-20T18:47:29Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-20T18:08:45Z",
+      "lastSuccessAt": "2026-12-20T18:47:29Z",
       "error": null
     }
   ],
@@ -1768,6 +1768,59 @@
   ],
   "items": [
     {
+      "id": "7b6939cbdc91eb8bb95d",
+      "title": "Italiano Perugia bate polonês Zawiercie e conquista tetra do Mundial de Clubes masculino",
+      "url": "https://ge.globo.com/volei/noticia/2026/12/20/italiano-perugia-bate-polones-zawiercie-e-conquista-tetra-do-mundial-de-clubes-masculino.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-20T18:39:13Z",
+      "topic": "esportes",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/DqlS145obvb5c0Nk446pb8LrzNI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/l/A/OSlWGuTnOBAmZ31uHHBg/1a22a36b-64d1-4499-b209-73d10373312d.webp",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Em grande fase, equipe da Itália não dá chance para rival, que atuava em casa, e mantém invencibilidade de quase um ano.",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
+      "id": "59332a862294d2d64c64",
+      "title": "São Paulo no Brasileirão 2027: veja quando o time estreia, as datas dos clássicos e a reta final",
+      "url": "https://ge.globo.com/futebol/times/sao-paulo/noticia/2026/12/20/sao-paulo-no-brasileirao-2027-veja-quando-o-time-estreia-as-datas-dos-classicos-e-a-reta-final.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-20T18:38:58Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/d245BuSgHkaLET6sjtU0P4JfiYs=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/D/y/a6NFqbRHWBQ5RxVBUYHQ/agif26120222250899.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "sao-paulo"
+      ],
+      "sourceBrief": "Estreia será contra o Bahia, nos dias 27 ou 28 de janeiro, no Morumbis, e a última rodada será diante do Fortaleza, fora de casa.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "a2124a9bd23ae5c4852f",
+      "title": "Campeão Paralímpico da Rio 2016 é morto na guerra da Ucrânia, diz site",
+      "url": "https://ge.globo.com/paralimpiadas/noticia/2026/12/20/campeao-paralimpico-da-rio-2016-e-morto-em-guerra-da-ucrania-diz-site.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-20T18:35:21Z",
+      "topic": "esportes",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/aCVQwv4IRdw3WtLJZ1ZYzst8SUU=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/B/n/WPUvKvQNqWdodATeRMzQ/whatsapp-image-2026-12-20-at-15.24.10-1-.jpeg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Mykhailo Oleksandrovych Popov, mesatenista, morreu em um bombardeio russo na cidade de Zaporizhzhia.",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
       "id": "5093f37ff7b2df2c7f08",
       "title": "Coritiba anuncia zagueiro da Chapecoense como primeiro reforço para temporada 2027",
       "url": "https://ge.globo.com/pr/futebol/times/coritiba/noticia/2026/12/20/coritiba-anuncia-zagueiro-da-chapecoense-como-primeiro-reforco-para-temporada-2027.ghtml",
@@ -1798,7 +1851,7 @@
       "imageUrl": "https://s2-ge.glbimg.com/U14SEkkFMzPPchjr0xedBR-J5Ng=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/9/B/pMhzAARkGApBr5SIi2JQ/whatsapp-image-2026-12-20-at-09.18.11-1-.jpeg",
       "imageCredit": null,
       "clubIds": [],
-      "sourceBrief": "Campeão mais jovem da história da modalidade, italiano reúne 20 mil torcedores no Autódromo Enzo e Dino Ferrari, na Itália, para celebrar a conquista.",
+      "sourceBrief": "Campeão mais jovem da história da modalidade, italiano reúne 20 mil torcedores no Autódromo Enzo e Dino Ferrari, na Itália, para comemorar o feito.",
       "author": null,
       "displayTimeZone": "Europe/Lisbon",
       "displayTimeZoneLabel": "Lisboa"
@@ -2632,23 +2685,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "7c46e43b920058e51528",
-      "title": "Guilherme Schimidt conquista o bronze, e Brasil fecha o World Masters de Judô com três pódios",
-      "url": "https://ge.globo.com/judo/noticia/2026/12/20/guilherme-schimidt-conquista-o-bronze-e-brasil-fecha-o-world-masters-de-judo-com-tres-podios.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-20T13:26:59Z",
-      "topic": "esportes",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/pFpsm3b55RtGISQe_9NrffM1SEQ=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/h/k/sURjd2STyQPCy2v1D6HA/55717843077-4e73f42946-o.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Brasileiro era o único representante do país nas disputas por medalhas neste domingo, vencendo o georgiano Luka Javakhishvili na categoria até 90kg.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "b26743b9d5edcf403082",
       "title": "João Neto é confirmado como substituto de Higor César no comando do Atlético-PB",
       "url": "https://ge.globo.com/pb/futebol/times/atletico-pb/noticia/2026/12/20/joao-neto-e-confirmado-como-substituto-de-higor-cesar-no-comando-do-atletico-pb.ghtml",
@@ -2704,23 +2740,6 @@
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "c3f64d5bb93b9729a1ef",
-      "title": "Neymar, Scooby e outros nomes do esporte celebram tetracampeonato mundial de Medina",
-      "url": "https://ge.globo.com/surfe/wsl/noticia/2026/12/20/neymar-scooby-e-outros-nomes-do-esporte-celebram-tetracampeonato-mundial-de-medina.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-20T13:00:00Z",
-      "topic": "esportes",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/aWKJzJzC6E9SxKbRlS7qot8Oloo=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/9/k/AC2We8Q0eAuFMxcemSzA/whatsapp-image-2026-12-19-at-23.19.38.jpeg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Conquista do quarto título mundial, em Pipeline, no Havaí, mobilizou amigos e companheiros de circuito nas redes sociais.",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
     },
     {
       "id": "417c982961b673d2c5f3",
@@ -6476,25 +6495,6 @@
         "cbf-20028"
       ],
       "sourceBrief": "Empresário dos dois jogadores se reunirá com a direção colorada nesta sexta-feira, em Porto Alegre.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "7bcb44ff7efeb719a660",
-      "title": "São Paulo negocia a contratação do zagueiro Patrick, do Novorizontino",
-      "url": "https://ge.globo.com/futebol/times/sao-paulo/noticia/2026/12/18/sao-paulo-negocia-a-contratacao-de-zagueiro-patrick-do-novorizontino.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-18T14:43:48Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/spxQazMLC7k6er7KQks7bF1vsyA=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/k/I/POoVnETlq6G8T1Oofhzw/3.png",
-      "imageCredit": null,
-      "clubIds": [
-        "sao-paulo"
-      ],
-      "sourceBrief": "Defensor tem contrato até 2029 e disputou 46 jogos na Série B do Campeonato Brasileiro.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -11281,26 +11281,6 @@
         "ge-2924"
       ],
       "sourceBrief": "Treinador comanda primeiro período de atividades no Gilbertão, em Manacapuru; elenco conta com 23 atletas para a temporada 2027.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "3f2812091993a98386d1",
-      "title": "Final do Parazão sub-20 entre Remo e Paysandu será no próximo domingo, 20, no Mangueirão",
-      "url": "https://ge.globo.com/pa/futebol/noticia/2026/12/14/final-do-parazao-sub-20-entre-remo-e-paysandu-sera-no-proximo-domingo-20-no-mangueirao.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-14T23:59:10Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/7PbixrLeCbXI6NcAeJjkMoJHE04=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/T/K/lv3IbsQa6HGs6ZikYLew/whatsapp-image-2026-11-16-at-18.17.46.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20017",
-        "remo"
-      ],
-      "sourceBrief": "Clássico Re-Pa em jogo único define o último campeão da base na temporada de 2026.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
