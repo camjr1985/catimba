@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-20T00:52:43.000Z",
+  "updatedAt": "2026-12-20T01:32:50.094Z",
   "items": [
     {
       "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/novorizontino/noticia/2026/11/30/novorizontino-oficializa-renovacao-com-o-tecnico-enderson-moreira.ghtml",
@@ -2028,6 +2028,20 @@
       "generatedAt": "2026-12-19T19:19:59.410Z"
     },
     {
+      "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/19/arsenal-x-manchester-united-na-premier-league-onde-assistir-ao-vivo-e-horario.ghtml",
+      "paragraphs": [
+        "Arsenal, líder com 34 pontos, tenta ampliar vantagem sobre o City, enquanto Manchester United, 19º com 11 pontos, busca evitar a lanterna.",
+        "O clássico pode terminar com os times em posições opostas: líder contra penúltimo, dependendo dos resultados de outros jogos."
+      ],
+      "summaryMethod": "catimba-local-summary-v1",
+      "sourceTitle": "Arsenal x Manchester United na Premier League: onde assistir ao vivo e horário",
+      "sourcePublishedAt": "2026-12-19T20:05:51Z",
+      "sourceContentSha256": "e265d9816879033f657e5b502fad215b029e281b76812b705d39e70089fe57df",
+      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
+      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
+      "generatedAt": "2026-12-20T01:32:50.094Z"
+    },
+    {
       "url": "https://ge.globo.com/surfe/wsl/noticia/2026/12/19/gabriel-medina-recebe-trofeu-do-tetra-mundial-ao-som-de-o-campeao-voltou-e-se-emociona-no-havai-assista.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -2206,12 +2220,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Jogador de 34 anos deixa time goiano após oito temporadas e deve assinar até o final de 2029."
-    },
-    {
-      "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/19/arsenal-x-manchester-united-na-premier-league-onde-assistir-ao-vivo-e-horario.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Time londrino busca abrir maior vantagem para o City, e time de Manchester tenta afastar a crise, podendo terminar a rodada na lanterna."
     },
     {
       "url": "https://ge.globo.com/pr/futebol/times/parana-clube/noticia/2026/12/19/parana-clube-completa-37-anos-e-lanca-camisa-em-homenagem-a-idolo-caio-junior.ghtml",
@@ -5236,12 +5244,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Em 2026, o Galo foi campeão do Paraibano Sub-20 e ficou com o vice-campeonato no Sub-15."
-    },
-    {
-      "url": "https://ge.globo.com/handebol/noticia/2026/12/12/brasil-vence-a-argentina-e-conquista-o-penta-no-sul-centro-americano-de-handebol-feminino.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Com 23 vitórias em 23 confrontos, a seleção brasileira de handebol feminino segue invicta na história do Sul-Centro-Americano. Na noite deste sábado (12), o elenco"
     }
   ]
 }
