@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-20T01:40:56Z",
+  "updatedAt": "2026-12-20T04:52:34Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-20T01:40:56Z",
+      "lastSuccessAt": "2026-12-20T04:52:34Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-20T01:40:56Z",
+      "lastSuccessAt": "2026-12-20T04:52:34Z",
       "error": null
     }
   ],
@@ -1768,6 +1768,23 @@
   ],
   "items": [
     {
+      "id": "adfeaed3c78524995b48",
+      "title": "Jungle Fight: Alan Adler bate Emerson Apache nos pontos e unifica títulos dos penas",
+      "url": "https://ge.globo.com/combate/noticia/2026/12/20/jungle-fight-alan-adler-bate-emerson-apache-nos-pontos-e-unifica-titulos-dos-penas.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-20T04:36:14Z",
+      "topic": "esportes",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/luPXN2hPTsdt9DiA8bnWI46ldN8=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/H/0/LjkQApQjasCTYIWlUAQw/dsc-3040.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Lutador mineiro de 22 anos vence na decisão dividida o então campeão da World League da Selva.",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
       "id": "aa1d0396a560068b1ab5",
       "title": "Medina recebe troféu do tetra mundial ao som de \"o campeão voltou\" e se emociona; assista",
       "url": "https://ge.globo.com/surfe/wsl/noticia/2026/12/19/gabriel-medina-recebe-trofeu-do-tetra-mundial-ao-som-de-o-campeao-voltou-e-se-emociona-no-havai-assista.ghtml",
@@ -1786,7 +1803,7 @@
     },
     {
       "id": "500ac4a324ff4729dbbe",
-      "title": "River Plate goleia Belgrano e é campeão na Argentina com golaço de ex-Botafogo e confusão",
+      "title": "River Plate goleia Belgrano e é campeão na Argentina com golaço de ex-Botafogo e confusão; vídeo",
       "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/19/river-plate-goleia-belgrano-e-e-campeao-na-argentina-com-golaco-de-ex-botafogo-e-confusao.ghtml",
       "sourceId": "ge",
       "sourceName": "ge",
@@ -2558,23 +2575,6 @@
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "85ebd31387f14b18cbaa",
-      "title": "Medina se iguala a australiano como segundo maior campeão mundial de surfe; veja ranking",
-      "url": "https://ge.globo.com/surfe/wsl/noticia/2026/12/19/medina-se-iguala-a-australiano-como-segundo-maior-campeao-mundial-de-surfe-veja-ranking.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-19T18:44:12Z",
-      "topic": "esportes",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/GLPwyFtuPrPulvoTp3nZWI3ai_w=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/X/J/EgM0BvS4GLymh7BEWdZg/gabriel-medina-26pipect-0e5a2136-christa-funk.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Tetracampeão do mundo, brasileiro de 32 anos fica atrás apenas do ícone americano Kelly Slater na lista de vencedores da categoria masculina.",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
     },
     {
       "id": "cc3d36c12f3f968a6d75",
