@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-20T05:27:11Z",
+  "updatedAt": "2026-12-20T06:12:20Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-20T05:27:11Z",
+      "lastSuccessAt": "2026-12-20T06:12:20Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-20T05:27:11Z",
+      "lastSuccessAt": "2026-12-20T06:12:20Z",
       "error": null
     }
   ],
@@ -1767,6 +1767,25 @@
     }
   ],
   "items": [
+    {
+      "id": "49ca91043d3683b78fa4",
+      "title": "Vasco aceita proposta por Spinelli, que avalia transferência para o Mirassol",
+      "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/20/vasco-aceita-proposta-por-spinelli-que-avalia-transferencia-para-o-mirassol.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-20T06:00:01Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/Pn6wQtyEBv5H6k8NWN0IMFU68fM=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/O/Y/bsaGwkRWGiAkcRRXMEwQ/afp-20260722-c2wt9jd-v1-midres-fblsudamericanamedellinvasco.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "vasco"
+      ],
+      "sourceBrief": "Jogador e família avaliam mudança para o interior de São Paulo.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
     {
       "id": "adfeaed3c78524995b48",
       "title": "Jungle Fight: Alan Adler bate Emerson Apache nos pontos e unifica títulos dos penas",
@@ -4780,25 +4799,6 @@
         "cbf-20024"
       ],
       "sourceBrief": "Guilherme Cachoeira tinha vínculo com o clube até 30 de abril de 2027.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "fccbd04d6a58d8439a44",
-      "title": "Andrey Fernandes se reapresentará com o elenco profissional do Vasco; entenda planejamento",
-      "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/18/andrey-fernandes-se-reapresentara-com-o-elenco-profissional-do-vasco-entenda-planejamento.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-18T18:28:32Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/L2nZCnoBsg93KIP0OrQI-t8N4Ss=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/y/c/cGytutTtSADBTZ9k4oHg/55508460422-06047331e0-h.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "vasco"
-      ],
-      "sourceBrief": "Artilheiro do sub-20, atacante foi convocado para a seleção brasileira da categoria e irá disputar o Sul-Americano em janeiro.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
