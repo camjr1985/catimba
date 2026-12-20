@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-20T01:25:50.013Z",
+  "updatedAt": "2026-12-20T05:28:23.734Z",
   "competitions": [
     {
       "competition": "acreano",
@@ -15,7 +15,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/ac/futebol/campeonato-acreano/",
-      "fetchedAt": "2026-12-20T01:25:45.184Z",
+      "fetchedAt": "2026-12-20T05:28:16.593Z",
       "phases": [
         {
           "id": "primeira-fase-acreano-2026",
@@ -1430,7 +1430,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/ba/futebol/campeonato-baiano/",
-      "fetchedAt": "2026-12-20T01:25:45.202Z",
+      "fetchedAt": "2026-12-20T05:28:17.321Z",
       "phases": [
         {
           "id": "22213",
@@ -1735,7 +1735,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/df/futebol/campeonato-brasiliense/",
-      "fetchedAt": "2026-12-20T01:25:45.328Z",
+      "fetchedAt": "2026-12-20T05:28:17.373Z",
       "phases": [
         {
           "id": "22216",
@@ -3877,7 +3877,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/ce/futebol/campeonato-cearense/",
-      "fetchedAt": "2026-12-20T01:25:46.060Z",
+      "fetchedAt": "2026-12-20T05:28:18.049Z",
       "phases": [
         {
           "id": "22209",
@@ -6581,7 +6581,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/pa/futebol/campeonato-paraense/",
-      "fetchedAt": "2026-12-20T01:25:46.543Z",
+      "fetchedAt": "2026-12-20T05:28:18.774Z",
       "phases": [
         {
           "id": "22219",
@@ -8289,7 +8289,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/pe/futebol/campeonato-pernambucano/",
-      "fetchedAt": "2026-12-20T01:25:46.867Z",
+      "fetchedAt": "2026-12-20T05:28:19.044Z",
       "phases": [
         {
           "id": "22138",
@@ -9560,7 +9560,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/pi/futebol/campeonato-piauiense/",
-      "fetchedAt": "2026-12-20T01:25:46.864Z",
+      "fetchedAt": "2026-12-20T05:28:19.180Z",
       "phases": [
         {
           "id": "22231",
@@ -9814,7 +9814,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/rn/futebol/campeonato-potiguar/",
-      "fetchedAt": "2026-12-20T01:25:46.817Z",
+      "fetchedAt": "2026-12-20T05:28:19.261Z",
       "phases": [
         {
           "id": "primeira-fase-potiguar-2026",
@@ -9976,14 +9976,6 @@
           ]
         },
         {
-          "id": "quartas-de-final-potiguar-2026",
-          "name": "Segunda fase",
-          "kind": "knockout",
-          "current": false,
-          "sourceUrl": "https://ge.globo.com/rn/futebol/campeonato-potiguar/",
-          "tables": []
-        },
-        {
           "id": "final-potiguar-2026",
           "name": "Final",
           "kind": "knockout",
@@ -9993,66 +9985,6 @@
         }
       ],
       "matches": [
-        {
-          "id": "350456",
-          "provider": "ge",
-          "date": "2026-02-28",
-          "time": "16:00",
-          "homeId": "9206",
-          "home": "Laguna",
-          "awayId": "353",
-          "away": "Potiguar de Mossoró",
-          "homeScore": 0,
-          "awayScore": 0,
-          "state": "PRESENT",
-          "phase": "Segunda fase",
-          "venue": "Frasqueirão"
-        },
-        {
-          "id": "350457",
-          "provider": "ge",
-          "date": "2026-03-04",
-          "time": "20:00",
-          "homeId": "353",
-          "home": "Potiguar de Mossoró",
-          "awayId": "9206",
-          "away": "Laguna",
-          "homeScore": 1,
-          "awayScore": 0,
-          "state": "PRESENT",
-          "phase": "Segunda fase",
-          "venue": "Fião"
-        },
-        {
-          "id": "350454",
-          "provider": "ge",
-          "date": "2026-02-28",
-          "time": "15:30",
-          "homeId": "4421",
-          "home": "Santa Cruz de Natal",
-          "awayId": "9356",
-          "away": "QFC",
-          "homeScore": 1,
-          "awayScore": 1,
-          "state": "PRESENT",
-          "phase": "Segunda fase",
-          "venue": "Domição"
-        },
-        {
-          "id": "350455",
-          "provider": "ge",
-          "date": "2026-03-04",
-          "time": "16:00",
-          "homeId": "9356",
-          "home": "QFC",
-          "awayId": "4421",
-          "away": "Santa Cruz de Natal",
-          "homeScore": 2,
-          "awayScore": 0,
-          "state": "PRESENT",
-          "phase": "Segunda fase",
-          "venue": "Ninho das Águias"
-        },
         {
           "id": "350925",
           "provider": "ge",
@@ -12838,7 +12770,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/sp/futebol/paulista-serie-a4/",
-      "fetchedAt": "2026-12-20T01:25:47.534Z",
+      "fetchedAt": "2026-12-20T05:28:20.617Z",
       "phases": [
         {
           "id": "primeira-fase-paulista-serie-a4-2026",
@@ -13394,7 +13326,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/sp/futebol/paulista-segunda-divisao/",
-      "fetchedAt": "2026-12-20T01:25:48.087Z",
+      "fetchedAt": "2026-12-20T05:28:21.195Z",
       "phases": [
         {
           "id": "primeira-fase-paulista-segunda-divisao-2026",
@@ -14360,7 +14292,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/rj/futebol/carioca-serie-a2/",
-      "fetchedAt": "2026-12-20T01:25:48.004Z",
+      "fetchedAt": "2026-12-20T05:28:21.286Z",
       "phases": [
         {
           "id": "taca-santos-dumont-campeonato-carioca-serie-a2-2026",
@@ -14716,7 +14648,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/sc/futebol/catarinense-segunda-divisao/",
-      "fetchedAt": "2026-12-20T01:25:48.474Z",
+      "fetchedAt": "2026-12-20T05:28:21.438Z",
       "phases": [
         {
           "id": "fase-unica-campeonato-catarinense-serie-b-2026",
@@ -14929,7 +14861,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/go/futebol/goiano-segunda-divisao/",
-      "fetchedAt": "2026-12-20T01:25:48.148Z",
+      "fetchedAt": "2026-12-20T05:28:21.060Z",
       "phases": [
         {
           "id": "22017",
@@ -15218,7 +15150,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/mg/futebol/mineiro-modulo-2/",
-      "fetchedAt": "2026-12-20T01:25:48.071Z",
+      "fetchedAt": "2026-12-20T05:28:21.141Z",
       "phases": [
         {
           "id": "primeira-fase-mineiro-modulo2-2026",
@@ -15708,7 +15640,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/mg/futebol/mineiro-segunda-divisao/",
-      "fetchedAt": "2026-12-20T01:25:47.911Z",
+      "fetchedAt": "2026-12-20T05:28:21.211Z",
       "phases": [
         {
           "id": "primeira-fase-campeonato-mineiro-segunda-divisao-2026",
@@ -16086,7 +16018,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/pr/futebol/paranaense-serie-b/",
-      "fetchedAt": "2026-12-20T01:25:49.733Z",
+      "fetchedAt": "2026-12-20T05:28:23.576Z",
       "phases": [
         {
           "id": "primeira-fase-paranaense-segunda-divisao-2026",
@@ -16534,7 +16466,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/sp/futebol/campeonato-paulista/",
-      "fetchedAt": "2026-12-20T01:25:46.838Z",
+      "fetchedAt": "2026-12-20T05:28:19.004Z",
       "phases": [
         {
           "id": "22251",
@@ -17000,7 +16932,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/am/futebol/campeonato-amazonense/",
-      "fetchedAt": "2026-12-20T01:25:45.309Z",
+      "fetchedAt": "2026-12-20T05:28:16.614Z",
       "phases": [
         {
           "id": "22261",
@@ -17262,7 +17194,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/rj/futebol/campeonato-carioca/",
-      "fetchedAt": "2026-12-20T01:25:46.275Z",
+      "fetchedAt": "2026-12-20T05:28:18.412Z",
       "phases": [
         {
           "id": "22244",
@@ -17656,7 +17588,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/mg/futebol/campeonato-mineiro/",
-      "fetchedAt": "2026-12-20T01:25:46.444Z",
+      "fetchedAt": "2026-12-20T05:28:18.795Z",
       "phases": [
         {
           "id": "22272",
@@ -18042,7 +17974,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/pr/futebol/campeonato-paranaense/",
-      "fetchedAt": "2026-12-20T01:25:46.552Z",
+      "fetchedAt": "2026-12-20T05:28:18.811Z",
       "phases": [
         {
           "id": "22267",
@@ -18420,7 +18352,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/go/futebol/campeonato-goiano/",
-      "fetchedAt": "2026-12-20T01:25:46.037Z",
+      "fetchedAt": "2026-12-20T05:28:17.750Z",
       "phases": [
         {
           "id": "22281",
@@ -18808,7 +18740,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/sc/futebol/campeonato-catarinense/",
-      "fetchedAt": "2026-12-20T01:25:46.167Z",
+      "fetchedAt": "2026-12-20T05:28:18.021Z",
       "phases": [
         {
           "id": "22255",
@@ -19121,7 +19053,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/al/futebol/campeonato-alagoano/",
-      "fetchedAt": "2026-12-20T01:25:44.945Z",
+      "fetchedAt": "2026-12-20T05:28:16.577Z",
       "phases": [
         {
           "id": "22300",
@@ -19375,7 +19307,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/es/futebol/campeonato-capixaba/",
-      "fetchedAt": "2026-12-20T01:25:46.156Z",
+      "fetchedAt": "2026-12-20T05:28:18.355Z",
       "phases": [
         {
           "id": "22312",
@@ -19688,7 +19620,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/rs/futebol/campeonato-gaucho/",
-      "fetchedAt": "2026-12-20T01:25:46.147Z",
+      "fetchedAt": "2026-12-20T05:28:17.885Z",
       "phases": [
         {
           "id": "22331",
@@ -20082,7 +20014,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/ma/futebol/campeonato-maranhense/",
-      "fetchedAt": "2026-12-20T01:25:46.555Z",
+      "fetchedAt": "2026-12-20T05:28:18.784Z",
       "phases": [
         {
           "id": "22340",
@@ -20336,7 +20268,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/rr/futebol/campeonato-roraimense/",
-      "fetchedAt": "2026-12-20T01:25:46.881Z",
+      "fetchedAt": "2026-12-20T05:28:19.119Z",
       "phases": [
         {
           "id": "22356",
@@ -20572,7 +20504,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/mt/futebol/campeonato-mato-grossense/",
-      "fetchedAt": "2026-12-20T01:25:46.484Z",
+      "fetchedAt": "2026-12-20T05:28:18.778Z",
       "phases": [
         {
           "id": "22364",
@@ -20885,7 +20817,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/pb/futebol/campeonato-paraibano/",
-      "fetchedAt": "2026-12-20T01:25:46.649Z",
+      "fetchedAt": "2026-12-20T05:28:18.826Z",
       "phases": [
         {
           "id": "22328",
@@ -21190,7 +21122,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/se/futebol/campeonato-sergipano/",
-      "fetchedAt": "2026-12-20T01:25:47.448Z",
+      "fetchedAt": "2026-12-20T05:28:20.557Z",
       "phases": [
         {
           "id": "22324",
@@ -21509,7 +21441,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/to/futebol/campeonato-tocantinense/",
-      "fetchedAt": "2026-12-20T01:25:47.506Z",
+      "fetchedAt": "2026-12-20T05:28:20.620Z",
       "phases": [
         {
           "id": "22369",
@@ -21763,7 +21695,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/sp/futebol/paulista-serie-a2/",
-      "fetchedAt": "2026-12-20T01:25:47.393Z",
+      "fetchedAt": "2026-12-20T05:28:20.795Z",
       "phases": [
         {
           "id": "22320",
@@ -22229,7 +22161,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/ms/futebol/campeonato-sul-mato-grossense/",
-      "fetchedAt": "2026-12-20T01:25:47.288Z",
+      "fetchedAt": "2026-12-20T05:28:20.553Z",
       "phases": [
         {
           "id": "22372",
@@ -22542,7 +22474,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/ap/futebol/campeonato-amapaense/",
-      "fetchedAt": "2026-12-20T01:25:45.197Z",
+      "fetchedAt": "2026-12-20T05:28:16.606Z",
       "phases": [
         {
           "id": "22393",
@@ -22796,7 +22728,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/ro/futebol/campeonato-rondoniense/",
-      "fetchedAt": "2026-12-20T01:25:46.852Z",
+      "fetchedAt": "2026-12-20T05:28:19.077Z",
       "phases": [
         {
           "id": "22376",
@@ -23072,7 +23004,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/sp/futebol/paulista-serie-a3/",
-      "fetchedAt": "2026-12-20T01:25:47.491Z",
+      "fetchedAt": "2026-12-20T05:28:20.726Z",
       "phases": [
         {
           "id": "22389",
