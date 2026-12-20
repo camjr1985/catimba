@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-20T19:39:36Z",
+  "updatedAt": "2026-12-20T19:58:38Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-20T19:39:36Z",
+      "lastSuccessAt": "2026-12-20T19:58:38Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-20T19:39:36Z",
+      "lastSuccessAt": "2026-12-20T19:58:38Z",
       "error": null
     }
   ],
@@ -1768,6 +1768,25 @@
   ],
   "items": [
     {
+      "id": "74e18ebfbbe9301c2951",
+      "title": "Neymar comenta renovação e brinca sobre Ganso no Santos: \"De mim não pode duvidar\"",
+      "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/20/neymar-comenta-renovacao-e-brinca-sobre-ganso-no-santos-de-mim-nao-pode-duvidar.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-20T19:39:48Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/lKp7pGs1gIXu61y-pgumIPDNO8k=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/R/s/Yc6jEkTLq9u32ZoepP3Q/whatsapp-image-2026-12-04-at-07.14.53.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "santos"
+      ],
+      "sourceBrief": "Contrato do camisa 10 termina neste mês, mas novo acordo já está encaminhado para 2027.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
       "id": "9bb86615aae3dc917896",
       "title": "Inter confirma saída de goleiro Rochet",
       "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/20/inter-confirma-saida-de-goleiro.ghtml",
@@ -1844,7 +1863,7 @@
     },
     {
       "id": "c77b64c90d958ef2b022",
-      "title": "Caso Nike: Ministério Público pede condenação de Armando Mendonça por supostos crimes no Corinthians",
+      "title": "Caso Nike: MP pede condenação de Armando Mendonça por irregularidades no Corinthians",
       "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/20/caso-nike-ministerio-publico-pede-condenacao-de-armando-mendonca-por-supostos-crimes-no-corinthians.ghtml",
       "sourceId": "ge",
       "sourceName": "ge",
@@ -2703,7 +2722,7 @@
       "imageUrl": "https://s2-ge.glbimg.com/K3pi_NXuEAoLUoMFsk-DD4YQJ3Q=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/K/F/wk5X2zTOANlNEAfn5wpA/whatsapp-image-2026-12-20-at-01.32.21.jpeg",
       "imageCredit": null,
       "clubIds": [],
-      "sourceBrief": "Fafs ainda vai definir data, local e horário da decisão.",
+      "sourceBrief": "Final é nesta segunda-feira, às 20h, no mesmo local.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -12359,25 +12378,6 @@
         "cbf-59102"
       ],
       "sourceBrief": "Atacante de 22 anos foi destaque do futebol capixaba e chega ao Robô após defender Humaitá-AC e Aquidauanense nesta temporada.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "ea9e98165157c0ed3e0d",
-      "title": "Flamengo-PI anuncia volante Ericles Vitor e zagueiro ex-Ivinhema-MS para o Piauiense 2027",
-      "url": "https://ge.globo.com/pi/futebol/noticia/2026/12/13/flamengo-pi-anuncia-volante-ericles-vitor-e-zagueiro-ex-ivinhema-ms-para-o-piauiense-2027.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-13T19:46:44Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/t5Uw2n7nHQBZZfN1L-gjv9RNTuc=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/A/o/wgjq3wQWezB82IzOZv3A/ericles-e-selson-1200x800.png",
-      "imageCredit": null,
-      "clubIds": [
-        "ge-357"
-      ],
-      "sourceBrief": "Leão anuncia mais dois nomes, e equipe chega a oito jogadores confirmados para o estadual na próxima temporada; confira lista.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"

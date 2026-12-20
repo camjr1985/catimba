@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-20T19:42:39.049Z",
+  "updatedAt": "2026-12-20T20:03:05.509Z",
   "items": [
     {
       "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/novorizontino/noticia/2026/11/30/novorizontino-oficializa-renovacao-com-o-tecnico-enderson-moreira.ghtml",
@@ -1986,10 +1986,32 @@
       "generatedAt": "2026-12-20T19:42:39.049Z"
     },
     {
+      "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/20/neymar-comenta-renovacao-e-brinca-sobre-ganso-no-santos-de-mim-nao-pode-duvidar.ghtml",
+      "paragraphs": [
+        "Neymar brinca com a possibilidade de jogar no Santos novamente, enquanto seu contrato termina em breve. A renovação depende de negociações entre ele, seu pai e o presidente Marcelo Teixeira.",
+        "O atual contrato de Neymar encerra no fim do mês, mas a renovação já está encaminhada para 2027."
+      ],
+      "summaryMethod": "catimba-local-summary-v1",
+      "sourceTitle": "Neymar comenta renovação e brinca sobre Ganso no Santos: \"De mim não pode duvidar\"",
+      "sourcePublishedAt": "2026-12-20T19:39:48Z",
+      "sourceContentSha256": "d292109913a458e5fa5bb4a78028d23a9578b69be825ddc7dbe045c600a95fdb",
+      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
+      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
+      "generatedAt": "2026-12-20T20:01:30.547Z"
+    },
+    {
       "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/20/corinthians-e-yuri-alberto-se-aproximam-de-acordo-para-evitar-rescisao-de-contrato.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Partes definiram que o valor da venda do jogador será utilizado prioritariamente para quitar a dívida do clube com o atleta."
+      "paragraphs": [
+        "Corinthians e representantes de Yuri Alberto acertaram um acordo para encerrar a disputa judicial e evitar a rescisão unilateral do contrato.",
+        "O valor da venda quitará a dívida do clube, com qualquer excedente ficando com o Corinthians, que detém 50% dos direitos econômicos."
+      ],
+      "summaryMethod": "catimba-local-summary-v1",
+      "sourceTitle": "Corinthians e Yuri Alberto se aproximam de acordo para evitar rescisão de contrato",
+      "sourcePublishedAt": "2026-12-20T19:33:16Z",
+      "sourceContentSha256": "59106c5607a9c252835e4ae9b17186dcb20d75b6877105ab0cce187fad287820",
+      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
+      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
+      "generatedAt": "2026-12-20T20:03:05.509Z"
     },
     {
       "url": "https://ge.globo.com/atletismo/noticia/2026/12/20/caio-bonfim-conquista-bronze-em-estreia-na-maratona-do-circuito-mundial-de-marcha-atletica.ghtml",
@@ -2271,7 +2293,7 @@
       "url": "https://ge.globo.com/ac/noticia/2026/12/20/rio-branco-e-villa-goleiam-e-avancam-a-final-do-campeonato-acreano-de-futsal-sub-17.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Fafs ainda vai definir data, local e horário da decisão."
+      "excerpt": "Final é nesta segunda-feira, às 20h, no mesmo local."
     },
     {
       "url": "https://ge.globo.com/futebol/times/flamengo/noticia/2026/12/20/barroca-explica-trabalho-como-guardiao-e-revela-recado-de-bap-sua-vida-agora-pertence-ao-flamengo.ghtml",
@@ -5224,12 +5246,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Atacante de 22 anos foi destaque do futebol capixaba e chega ao Robô após defender Humaitá-AC e Aquidauanense nesta temporada."
-    },
-    {
-      "url": "https://ge.globo.com/pi/futebol/noticia/2026/12/13/flamengo-pi-anuncia-volante-ericles-vitor-e-zagueiro-ex-ivinhema-ms-para-o-piauiense-2027.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Leão anuncia mais dois nomes, e equipe chega a oito jogadores confirmados para o estadual na próxima temporada; confira lista."
     }
   ]
 }
