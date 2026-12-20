@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-20T06:12:20.000Z",
+  "updatedAt": "2026-12-20T07:08:56.679Z",
   "items": [
     {
       "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/novorizontino/noticia/2026/11/30/novorizontino-oficializa-renovacao-com-o-tecnico-enderson-moreira.ghtml",
@@ -1762,20 +1762,6 @@
       "generatedAt": "2026-12-18T13:20:01.306Z"
     },
     {
-      "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/18/primeiro-reforco-da-era-textor-no-botafogo-e-anunciado-pelo-the-strongest-da-bolivia.ghtml",
-      "paragraphs": [
-        "O zagueiro Philipe Sampaio, ex-Botafogo, será a primeira contratação da nova gestão no clube carioca, jogando a Libertadores em 2027 pelo The Strongest, da Bolívia.",
-        "Ele jogou a Série B em 2026 pelo Athletic, mas agora está focado nos objetivos do time boliviano."
-      ],
-      "summaryMethod": "catimba-local-summary-v1",
-      "sourceTitle": "Primeiro reforço da era Textor no Botafogo é anunciado pelo The Strongest, da Bolívia",
-      "sourcePublishedAt": "2026-12-18T16:06:29Z",
-      "sourceContentSha256": "eb5faae5c26c6d569b443f10bbf8d03b490dbff10c9bd71a911a04e9c65e789d",
-      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
-      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
-      "generatedAt": "2026-12-18T16:32:34.597Z"
-    },
-    {
       "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/18/miguel-moscardo-assina-primeiro-contrato-profissional-no-corinthians-veja-detalhes.ghtml",
       "paragraphs": [
         "Miguel Moscardo, de 16 anos, assinou seu primeiro contrato profissional com o Corinthians por três anos, com multa rescisória de 100 milhões de euros para o exterior.",
@@ -2040,6 +2026,76 @@
       "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
       "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
       "generatedAt": "2026-12-20T01:49:09.795Z"
+    },
+    {
+      "url": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/12/20/flaco-tem-melhor-temporada-de-um-artilheiro-do-palmeiras-desde-o-ano-magico-de-barcos.ghtml",
+      "paragraphs": [
+        "Flaco López marcou 26 gols em 2026, igualando o recorde de Hernán Barcos em 2012 como maior artilheiro do Palmeiras.",
+        "O atacante argentino foi o principal goleador do time pelo terceiro ano consecutivo, superando os próprios números do ano anterior."
+      ],
+      "summaryMethod": "catimba-local-summary-v1",
+      "sourceTitle": "Flaco tem melhor temporada de um artilheiro do Palmeiras desde o ano mágico de Barcos",
+      "sourcePublishedAt": "2026-12-20T07:00:00Z",
+      "sourceContentSha256": "1f17976856e13440078359155e67496722bf73f7e8136901e2876eac4294f3d6",
+      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
+      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
+      "generatedAt": "2026-12-20T07:05:40.039Z"
+    },
+    {
+      "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/20/da-copa-do-mundo-as-oscilacoes-como-foi-o-2026-dos-titulares-na-lista-de-possiveis-vendas-do-botafogo.ghtml",
+      "paragraphs": [
+        "O Botafogo pediu autorização judicial para negociar jogadores durante o recesso, incluindo Danilo, Montoro, Huguinho, Ferraresi e Gabriel Batista.",
+        "Danilo, principal referência técnica do elenco, teve um ano de altos e baixos, sendo artilheiro com 13 gols, mas desempenhou um segundo semestre ruim."
+      ],
+      "summaryMethod": "catimba-local-summary-v1",
+      "sourceTitle": "Da Copa do Mundo às oscilações: como foi o 2026 dos titulares na lista de possíveis vendas do Botafogo",
+      "sourcePublishedAt": "2026-12-20T07:00:00Z",
+      "sourceContentSha256": "73861dbdefdbdafc1ae75afe4a957eb57a65d02eab79032d9511c3971f98316a",
+      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
+      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
+      "generatedAt": "2026-12-20T07:08:56.679Z"
+    },
+    {
+      "url": "https://ge.globo.com/ba/futebol/times/bahia/noticia/2026/12/20/apos-temporada-com-menor-calendario-em-20-anos-bahia-pode-fazer-ate-73-jogos-em-2027.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Calendário do Tricolor na próxima temporada vai ter Libertadores, Campeonato Brasileiro, Copa do Brasil e Campeonato Baiano."
+    },
+    {
+      "url": "https://ge.globo.com/futebol/times/atletico-mg/noticia/2026/12/20/dupla-de-atacantes-do-atletico-mg-custou-r-8-milhoes-por-gol-em-2026.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Cassierra e Alan Minda custaram aos cofres do Galo, mas não corresponderam às expectativas."
+    },
+    {
+      "url": "https://ge.globo.com/futebol/times/cruzeiro/noticia/2026/12/20/de-terceira-opcao-a-joia-de-r-120-milhoes-otavio-vive-ascensao-meteorica-e-se-firma-no-cruzeiro.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Jovem ganhou sequência ao longo de 2026 e não deu brechas para Cássio após retornar de lesão."
+    },
+    {
+      "url": "https://ge.globo.com/futebol/times/sao-paulo/noticia/2026/12/20/sao-paulo-vai-ao-mercado-em-busca-de-reforcos-e-inicia-contatos-para-contratar-jogadores.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "A meta da diretoria é ter novos atletas já na apresentação do elenco, no dia 2 de janeiro."
+    },
+    {
+      "url": "https://ge.globo.com/pb/futebol/times/treze/noticia/2026/12/20/marquinhos-termina-2026-como-o-atleta-com-mais-jogos-e-com-taca-erguida-como-capitao-do-treze.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Volante disputou 31 jogos e marcou cinco gols com a camisa do Galo da Borborema na temporada."
+    },
+    {
+      "url": "https://ge.globo.com/pe/futebol/times/nautico/noticia/2026/12/20/pivetti-explica-perfil-esperado-de-elenco-do-nautico-e-ve-lacunas-a-preencher.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Técnico também destaca a dificuldade de encontrar peças no mercado sem provocar uma valorização dos atletas procurados."
+    },
+    {
+      "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/futebol/futebol-feminino/paulista-feminino/noticia/2026/12/20/palmeiras-x-ferroviaria-na-final-do-paulistao-feminino-onde-assistir-ao-vivo-e-horario.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Times se enfrentam pela taça na tarde deste domingo, em Araraquara (SP)."
     },
     {
       "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/20/vasco-aceita-proposta-por-spinelli-que-avalia-transferencia-para-o-mirassol.ghtml",
@@ -3344,12 +3400,6 @@
       "excerpt": "Goleiro de 28 anos tem contrato com o clube até dezembro de 2028 e pode bater recorde."
     },
     {
-      "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/18/real-madrid-minimiza-declaracao-de-endrick-e-classifica-atitude-como-erro-juvenil.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Atacante brasileiro manifestou desejo de deixar o clube em janeiro, mas Mourinho não pretende liberá-lo; Milan tem interesse no jogador."
-    },
-    {
       "url": "https://ge.globo.com/futebol/times/fluminense/noticia/2026/12/18/john-kennedy-fabio-e-mais-veja-jogadores-que-entrarao-no-ultimo-ano-de-contrato-com-o-fluminense.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -3480,12 +3530,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Alvirrubro vence por 3 a 0 na Arena América, em Parnamirim. Próximo teste será contra o Atlético Santa Rita, no dia 23."
-    },
-    {
-      "url": "https://ge.globo.com/futebol/times/atletico-mg/noticia/2026/12/17/atletico-mg-se-reapresenta-com-jogadores-da-base-visando-o-estadual-veja-lista.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Galo vai jogar as primeiras rodadas do Estadual com atletas do Sub-20."
     },
     {
       "url": "https://ge.globo.com/se/futebol/times/falcon/noticia/2026/12/17/falcon-chega-a-nove-reforcos-confirmados-para-o-elenco-da-temporada-2027.ghtml",
@@ -3654,12 +3698,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Apresentado na Ressacada, técnico cobra comprometimento e lembra time de Silas."
-    },
-    {
-      "url": "https://ge.globo.com/futebol/times/flamengo/noticia/2026/12/17/vina-nao-chega-a-acordo-com-cruzeiro-e-encaminha-retorno-ao-flamengo.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Salário oferecido pela Raposa não agrada ao lateral-esquerdo, que retornará ao Rio de Janeiro. Ele será avaliado pela comissão técnica de Papa."
     },
     {
       "url": "https://ge.globo.com/sp/vale-do-paraiba-regiao/futebol/times/bragantino/noticia/2026/12/17/ryan-e-jhuan-nunes-do-bragantino-sao-convocados-para-o-sul-americano-sub-20.ghtml",
@@ -3906,12 +3944,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Valores foram retidos em duas decisões judiciais, envolvendo salários e direitos de imagem do atacante; clube tenta reverter bloqueios."
-    },
-    {
-      "url": "https://ge.globo.com/futebol/times/sao-paulo/noticia/2026/12/17/o-que-muda-no-sao-paulo-durante-a-transicao-de-gestao-para-marcelo-portugal-gouvea.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Período de mudança se iniciou oficialmente na última segunda-feira; entenda as diferenças."
     },
     {
       "url": "https://ge.globo.com/pr/futebol/times/coritiba/noticia/2026/12/17/como-o-coritiba-usa-inteligencia-artificial-e-analise-de-dados-para-mapear-e-desenvolver-jogadores.ghtml",
@@ -4470,12 +4502,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Jogador chega para reforçar o meio-campo e reencontra o técnico Léo Goiano, com quem já trabalhou anteriormente."
-    },
-    {
-      "url": "https://ge.globo.com/pe/futebol/times/sport/noticia/2026/12/15/sport-inicia-preparacao-para-2027-veja-lista-de-atletas-presentes-na-reapresentacao.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Clube rubro-negro tem 23 jogadores em início de avaliações físicas; novo executivo de futebol do clube, Guilherme Sousa, tem primeiro contato com atletas."
     },
     {
       "url": "https://ge.globo.com/ac/futebol/times/rio-branco-ac/noticia/2026/12/15/rio-branco-ac-inicia-pre-temporada-com-elenco-quase-completo-tecnico-projeta-treinos-intensos.ghtml",
@@ -5114,12 +5140,6 @@
       "excerpt": "Obra reúne poesia, memória, fotografias e depoimentos de jornalista vítima de câncer em 2025."
     },
     {
-      "url": "https://ge.globo.com/ba/futebol/times/bahia/noticia/2026/12/14/veja-jogadores-do-bahia-em-fim-de-contrato-e-quem-fica-para-2027.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Tricolor tem sete jogadores com contrato no fim e seis que entram no último ano em 2027."
-    },
-    {
       "url": "https://ge.globo.com/sp/campinas-e-regiao/futebol/times/guarani/noticia/2026/12/14/guarani-abre-semana-com-expectativa-de-concluir-negocios-e-anunciar-reforcos-veja-os-nomes.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -5244,12 +5264,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Estádio será sede do Grupo 13 e receberá partidas do estadual em fevereiro."
-    },
-    {
-      "url": "https://ge.globo.com/pb/futebol/times/treze/noticia/2026/12/13/treze-confirma-boa-fase-da-base-com-mais-um-ano-com-resultados-expressivos.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Em 2026, o Galo foi campeão do Paraibano Sub-20 e ficou com o vice-campeonato no Sub-15."
     }
   ]
 }
