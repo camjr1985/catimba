@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-20T11:02:53.000Z",
+  "updatedAt": "2026-12-20T12:50:47.000Z",
   "items": [
     {
       "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/novorizontino/noticia/2026/11/30/novorizontino-oficializa-renovacao-com-o-tecnico-enderson-moreira.ghtml",
@@ -1832,20 +1832,6 @@
       "generatedAt": "2026-12-19T00:10:30.176Z"
     },
     {
-      "url": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/12/18/palmeiras-acerta-compra-de-lucas-barbosa-do-bragantino.ghtml",
-      "paragraphs": [
-        "O Palmeiras adquiriu 80% dos direitos econômicos de Lucas Barbosa do Bragantino por R$ 45 milhões. O Bragantino recebeu o atacante Erick Belé, com o Palmeiras mantendo um direito de recompra.",
-        "O clube paulista incluiu Erick Belé na negociação, vislumbrando seu potencial de valorização."
-      ],
-      "summaryMethod": "catimba-local-summary-v1",
-      "sourceTitle": "Palmeiras acerta compra de Lucas Barbosa e cede Erick Belé ao Bragantino",
-      "sourcePublishedAt": "2026-12-19T00:24:34Z",
-      "sourceContentSha256": "7ba5ab3bdf63646d6cb380fc8238f7a642d46b517460408a69c3cf5434ebee6f",
-      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
-      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
-      "generatedAt": "2026-12-19T01:43:44.309Z"
-    },
-    {
       "url": "https://ge.globo.com/pe/futebol/times/santa-cruz/noticia/2026/12/18/santa-cruz-oficializa-contratacoes-do-lateral-savio-e-do-volante-fernandinho-para-2027.ghtml",
       "paragraphs": [
         "Santa Cruz oficializou as contratações do lateral Sávio e do volante Fernandinho para a temporada 2027.",
@@ -2026,6 +2012,72 @@
       "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
       "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
       "generatedAt": "2026-12-20T07:38:39.642Z"
+    },
+    {
+      "url": "https://ge.globo.com/ma/futebol/times/imperatriz/noticia/2026/12/20/imperatriz-tem-plano-de-recuperacao-judicial-aprovado-pelo-conselho-deliberativo.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Proposta busca reorganizar dívidas acumuladas pelo Cavalo de Aço e será encaminhada à Justiça para continuidade do processo."
+    },
+    {
+      "url": "https://ge.globo.com/ac/noticia/2026/12/20/acre-no-ge-veja-os-principais-destaques-do-esporte-acreano-na-ultima-semana.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Confira o que foi notícia no esporte do Acre na última semana, entre domingo (13) e este sábado (19)."
+    },
+    {
+      "url": "https://ge.globo.com/ma/futebol/times/maranhao/noticia/2026/12/20/maranhao-vence-olimpiaaraioses-em-segundo-jogo-treino-da-pre-temporada.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "O elenco atleticano se reapresenta nesta segunda-feira (21), quando inicia a quarta semana de pré-temporada."
+    },
+    {
+      "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/basquete/nbb/noticia/2026/12/20/shaq-johnson-tem-lesao-no-joelho-confirmada-pelo-franca-basquete-e-passara-por-cirurgia.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Ala-armador se lesionou na última sexta-feira, durante partida contra a Unifacisa, pelo NBB; prazo de recuperação ainda não foi definido."
+    },
+    {
+      "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/20/imprensa-internacional-se-rende-a-raphinha-ja-nao-ha-palavras.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Brasileiro encerra 2026 com 43 gols pelo Barcelona, recebe comparações com Messi e Cristiano Ronaldo e se aproxima de marcas de Neymar e Rivaldo."
+    },
+    {
+      "url": "https://ge.globo.com/pi/futebol/times/flamengo-pi/noticia/2026/12/20/flamengo-pi-tem-23-jogadores-contratados-e-conta-com-20-atletas-em-treinos-na-pre-temporada.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Diretoria pretende fechar grupo com 25 jogadores e segue no mercado em busca de reforços para a disputa do estadual; Tonet comanda treinos."
+    },
+    {
+      "url": "https://ge.globo.com/ma/futebol/times/sampaio-correa/noticia/2026/12/20/sampaio-correa-vence-selecao-de-morros-em-mais-um-teste-da-pre-temporada.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "O técnico Léo Goiano avaliou o desempenho da equipe e destacou a evolução do elenco, principalmente pela reação após sair atrás no placar."
+    },
+    {
+      "url": "https://ge.globo.com/to/futebol/copa-sp-de-futebol-junior/noticia/2026/12/20/batalhao-encara-o-fluminense-na-copinha-dez-anos-apos-feito-historico-do-interporto.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Confronto em Osasco ocorre em 7 de janeiro de 2027."
+    },
+    {
+      "url": "https://palmeiras.com.br/noticias/com-media-de-seis-gols-por-jogo-sub-11-e-campeao-de-torneio-em-portugal/",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "O time Sub-11 do Palmeiras é campeão da IberCup World Final!"
+    },
+    {
+      "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/20/filho-de-cristiano-ronaldo-negocia-primeiro-contrato-profissional-com-o-al-nassr-diz-jornal.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Aos 16 anos, Cristiano Ronaldo Júnior está perto de assinar vínculo de três temporadas e se aproxima da possibilidade de atuar ao lado do pai."
+    },
+    {
+      "url": "https://ge.globo.com/pi/futebol/times/atletico-pi/noticia/2026/12/20/mojeszcyk-projeta-grande-desafio-no-atletico-pi-apos-passagem-no-paraguai-tirar-o-maximo-de-mim.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Técnica fará sua primeira experiência no futebol nordestino após comandar clubes tradicionais do Paraguai, como Cerro Porteño, Olimpia e Libertad."
     },
     {
       "url": "https://ge.globo.com/surfe/wsl/noticia/2026/12/20/entenda-por-que-bandeira-do-atletico-mg-apareceu-em-comemoracao-de-gabriel-medina.ghtml",
@@ -2338,12 +2390,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Gabriel Pereira, outro ex-Timão, também tem papel decisivo com gol e assistência na goleada sobre o Al-Wahda."
-    },
-    {
-      "url": "https://ge.globo.com/sp/vale-do-paraiba-regiao/noticia/2026/12/19/tetracampeao-mundial-de-surfe-gabriel-medina-aprendeu-a-surfar-em-maresias-e-tem-onda-favorita-no-litoral-paulista.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Surfista nasceu em São Sebastião (SP), conquistou quatro títulos mundiais e uma medalha olímpica."
     },
     {
       "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/19/negociacoes-pela-saida-de-endrick-sao-encerradas-e-atacante-aceita-seguir-no-real-madrid.ghtml",
@@ -3372,22 +3418,10 @@
       "excerpt": "Invicta contra as rivais na temporada, equipe grená tenta encerrar jejum de 13 anos no estadual neste domingo, em Araraquara."
     },
     {
-      "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/18/dodo-entra-na-reta-final-de-contrato-com-a-fiorentina-e-desperta-interesse-do-atletico-de-madrid.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Lateral-direito brasileiro poderá assinar pré-contrato a partir de janeiro e é procurado por clube espanhol."
-    },
-    {
       "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/mirassol/noticia/2026/12/18/reinaldo-fala-sobre-renovacao-com-o-mirassol-foi-uma-opcao-muito-facil.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Lateral de 37 anos projeta continuidade do estilo de jogo do Leão com o técnico Mozart."
-    },
-    {
-      "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/18/em-crise-united-negocia-contratacao-de-companheiro-de-cristiano-ronaldo-no-al-nassr-diz-jornal.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Na zona de rebaixamento da Premier League, clube inglês busca reforçar o sistema defensivo e abre conversas pela contratação do zagueiro francês Mohamed Simakan."
     },
     {
       "url": "https://ge.globo.com/ba/futebol/times/bahia/noticia/2026/12/18/em-alta-rodrigo-nestor-dispensa-camisa-dez-e-se-declara-ao-bahia-quero-ter-o-escudo-no-peito.ghtml",
@@ -3424,12 +3458,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Lateral e técnico voltam a trabalhar juntos após conquista da Copinha de 2016 no clube carioca."
-    },
-    {
-      "url": "https://ge.globo.com/futebol/times/atletico-mg/noticia/2026/12/18/entenda-o-que-afasta-atacante-do-mundo-arabe-e-o-aproxima-do-atletico-mg.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "João Marcelo está emprestado ao Shabab Al-Ahli, que tem a opção de comprar neste fim de ano."
     },
     {
       "url": "https://ge.globo.com/pe/futebol/times/nautico/noticia/2026/12/18/zeca-se-coloca-a-disposicao-para-atuar-nas-duas-laterais-do-nautico-tendencia-e-jogar-pela-direita.ghtml",
@@ -4036,12 +4064,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Clubes têm conversas em andamento pelo jogador."
-    },
-    {
-      "url": "https://ge.globo.com/pi/futebol/times/atletico-pi/noticia/2026/12/16/copa-do-brasil-2027-cbf-divulga-data-e-horario-de-jogo-do-atletico-pi-da-primeira-fase.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Auriverde enfrenta o Capitão Poço no estádio Modelão, em Castanhal, no Pará; confronto terá transmissão da CBF TV."
     },
     {
       "url": "https://ge.globo.com/rn/futebol/copa-sp-de-futebol-junior/noticia/2026/12/16/copinha-2027-veja-datas-e-horarios-dos-jogos-de-america-rn-qfc-e-rio-grande.ghtml",
@@ -5202,12 +5224,6 @@
       "excerpt": "Meia tem contrato até o fim de dezembro com o Botafogo, mas não ficará para a disputa da Série B."
     },
     {
-      "url": "https://ge.globo.com/ma/futebol/times/sampaio-correa/noticia/2026/12/13/sampaio-goleia-rosariopinheiro-no-primeiro-teste-da-pre-temporada.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Bolívia Querida venceu por 6 a 0, no CT José Carlos Macieira, e terá mais três amistosos antes da estreia oficial na temporada 2027."
-    },
-    {
       "url": "https://ge.globo.com/ma/futebol/times/maranhao/noticia/2026/12/13/mac-goleia-equipe-sub-20-do-comercial-por-6-a-0-no-primeiro-jogo-treino-da-pre-temporada.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -5224,12 +5240,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Jogador de 33 anos já foi artilheiro das três divisões do Campeonato Pernambucano."
-    },
-    {
-      "url": "https://ge.globo.com/sp/campinas-e-regiao/futebol/times/guarani/noticia/2026/12/13/guarani-contrata-tres-profissionais-para-o-departamento-de-futebol.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Thiago Chinelato, Leonardo Tabai e Fernando Lucas chegam para reforçar os setores de fisiologia, preparação física e análise de desempenho."
     }
   ]
 }
