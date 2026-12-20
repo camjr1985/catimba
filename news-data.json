@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-20T01:24:32Z",
+  "updatedAt": "2026-12-20T01:40:56Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-20T01:24:32Z",
+      "lastSuccessAt": "2026-12-20T01:40:56Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-20T01:24:32Z",
+      "lastSuccessAt": "2026-12-20T01:40:56Z",
       "error": null
     }
   ],
@@ -2558,6 +2558,23 @@
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "85ebd31387f14b18cbaa",
+      "title": "Medina se iguala a australiano como segundo maior campeão mundial de surfe; veja ranking",
+      "url": "https://ge.globo.com/surfe/wsl/noticia/2026/12/19/medina-se-iguala-a-australiano-como-segundo-maior-campeao-mundial-de-surfe-veja-ranking.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-19T18:44:12Z",
+      "topic": "esportes",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/GLPwyFtuPrPulvoTp3nZWI3ai_w=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/X/J/EgM0BvS4GLymh7BEWdZg/gabriel-medina-26pipect-0e5a2136-christa-funk.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Tetracampeão do mundo, brasileiro de 32 anos fica atrás apenas do ícone americano Kelly Slater na lista de vencedores da categoria masculina.",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
     },
     {
       "id": "cc3d36c12f3f968a6d75",
