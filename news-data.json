@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-20T07:02:46Z",
+  "updatedAt": "2026-12-20T07:35:55Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-20T07:02:46Z",
+      "lastSuccessAt": "2026-12-20T07:35:55Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-20T07:02:46Z",
+      "lastSuccessAt": "2026-12-20T07:35:55Z",
       "error": null
     }
   ],
@@ -1825,6 +1825,25 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
+      "id": "4d590800b207b5e3b252",
+      "title": "Corinthians reformula ataque e pode iniciar 2027 só com Memphis Depay no setor",
+      "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/20/corinthians-reformula-ataque-e-pode-iniciar-2027-so-com-memphis-depay-no-setor.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-20T07:00:00Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/_fr5jSdhxYVcyJCYtt5c8iFOs_A=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/R/F/BLGm1vQ1W2Y0Cbn1fwuA/rib8079.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "corinthians"
+      ],
+      "sourceBrief": "Elenco se reapresenta no CT Joaquim Grava no próximo dia 26.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
       "id": "97ba7d3716c7fb22e0d5",
       "title": "De terceira opção a joia de R$ 120 milhões: Otávio vive ascensão meteórica e se firma no Cruzeiro",
       "url": "https://ge.globo.com/futebol/times/cruzeiro/noticia/2026/12/20/de-terceira-opcao-a-joia-de-r-120-milhoes-otavio-vive-ascensao-meteorica-e-se-firma-no-cruzeiro.ghtml",
@@ -1839,6 +1858,44 @@
         "cruzeiro"
       ],
       "sourceBrief": "Jovem ganhou sequência ao longo de 2026 e não deu brechas para Cássio após retornar de lesão.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "5b678477e33b306a3cf7",
+      "title": "Raio-X dos reforços: Paquetá terá brecha para crescer no Flamengo em 2027, e Freitas ganha espaço",
+      "url": "https://ge.globo.com/futebol/times/flamengo/noticia/2026/12/20/raio-x-dos-reforcos-paqueta-tera-brecha-para-crescer-no-flamengo-em-2027-e-freitas-ganha-espaco.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-20T07:00:00Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/RcU99sBMXuwd2IeoMNjQbLHJtCI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/v/q/9Z4EfQSPmOAaMygP5Yvw/agif26112118134160.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "flamengo"
+      ],
+      "sourceBrief": "Devido a suspensão de Jorginho, Lucas Paquetá pode virar titular ao lado de Pulgar e Arrascaeta.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "4db60800f9c818325840",
+      "title": "Savarino, do Fluminense, é o vice-artilheiro do Maracanã em 2026, atrás de Pedro, do Flamengo; veja os gols",
+      "url": "https://ge.globo.com/futebol/times/fluminense/noticia/2026/12/20/savarino-do-fluminense-e-o-vice-artilheiro-do-maracana-em-2026-atras-de-pedro-do-flamengo-veja-os-gols.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-20T07:00:00Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/mNNObpU9pkUUJ-288nKPegvPB0k=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/Y/z/t3NjVdTmqqBW6WAnegWA/dur-3698.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "fluminense"
+      ],
+      "sourceBrief": "Venezuelano foi contratado em janeiro.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -1930,11 +1987,50 @@
       "region": "brasil",
       "imageUrl": "https://s2-ge.glbimg.com/O0mdKtrsiuaImxgV6ratNpOEZIU=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/r/p/EQzFAiS0ecqDBBh64Jdw/703155426-18429222844192436-7535500600175082545-n.jpg",
       "imageCredit": null,
-      "clubIds": [],
+      "clubIds": [
+        "cbf-20038",
+        "palmeiras"
+      ],
       "sourceBrief": "Times se enfrentam pela taça na tarde deste domingo, em Araraquara (SP).",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "a3f039eace1407351ded",
+      "title": "Renovações, quitação e anúncios: o que o Santos precisa resolver na semana do Natal",
+      "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/20/renovacoes-quitacao-e-anuncios-o-que-o-santos-precisa-resolver-na-semana-do-natal.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-20T07:00:00Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/woDEDaeNcIbdv56GffGjxduNmbE=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/V/X/BIIQErRAGNnYOuBszk4w/bsop-2026-unique-neymar-8-.jpg.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "santos"
+      ],
+      "sourceBrief": "Clube quer anunciar novos contratos de trio antes da virada do ano e busca dinheiro para pagar elenco.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "a4baae7cec203ca889d1",
+      "title": "Gabriel Medina supera Pelé e Ayrton Senna em títulos mundiais e se iguala à Rebeca Andrade",
+      "url": "https://ge.globo.com/surfe/wsl/noticia/2026/12/20/gabriel-medina-supera-pele-e-ayrton-senna-em-titulos-mundiais-e-se-iguala-a-rebeca-andrade.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-20T07:00:00Z",
+      "topic": "esportes",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/LtLCLc0XFoUfxbLe7pSam4DrPNM=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/Y/t/tPThBhQEyiTjgM7Pyeog/whatsapp-image-2026-12-19-at-21.27.03-1-.jpeg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Surfista conquistou o quarto título mundial neste sábado, em Pipeline, no Havaí, e se tornou o segundo maior campeão da história do circuito masculino.",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
     },
     {
       "id": "49ca91043d3683b78fa4",
@@ -4197,25 +4293,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "0224201cec93e11c68bd",
-      "title": "Palmeiras anuncia renovações de contrato de Kauan Lima, Larson e Heittor",
-      "url": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/12/18/palmeiras-anuncia-renovacoes-de-contrato-de-kauan-lima-larson-e-heittor.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-18T23:57:30Z",
-      "topic": "palmeiras",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/YPrtL_1aAR1SmpWL90NLMa0Wz8M=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/Y/x/nqP7I6TQqvMyQ4RbFNQA/larson.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "palmeiras"
-      ],
-      "sourceBrief": "Goleiro, volante e atacante estenderam seus vínculos com o Verdão.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "d2ee1dd9d58276c15592",
       "title": "Justiça determina o fim da recuperação judicial do Vasco; entenda",
       "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/18/justica-determina-o-fim-da-recuperacao-judicial-do-vasco-entenda.ghtml",
@@ -5105,25 +5182,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "b44a4950d9d0473ec7ec",
-      "title": "Joaquín Papa vai ao Ninho do Urubu e conhece a estrutura do Flamengo; veja imagens",
-      "url": "https://ge.globo.com/futebol/times/flamengo/noticia/2026/12/18/joaquin-papa-vai-ao-ninho-do-urubu-e-conhece-estrutura-do-flamengo.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-18T18:08:14Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/IZwBHdMN8u1TiSdp4lHapj3PuzU=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/T/n/WqcuBqQPepIcQs3I64Bg/barroca.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "flamengo"
-      ],
-      "sourceBrief": "Treinador teve reuniões nesta sexta-feira. Ele terá mais encontros no CT no sábado e retornará ao Uruguai no domingo.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "13cf4e41feaeb1d7960c",
       "title": "Marcos Lima Verde explica planejamento do CRB para trabalho na pré-temporada",
       "url": "https://ge.globo.com/al/futebol/times/crb/noticia/2026/12/18/marcos-lima-verde-explica-planejamento-do-crb-para-realizar-trabalho-na-pre-temporada.ghtml",
@@ -5913,25 +5971,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "34d6383268c72951d07a",
-      "title": "Justiça restabelece posse de presidente e conselheiros do Corinthians",
-      "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/18/justica-restabelece-provisoriamente-posse-de-presidente-e-conselheiros-do-corinthians.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-18T13:52:53Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/rpyYluro35Bbrn6jpX1NDWmlasQ=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/P/z/2Zr9BtS6SBt6CYAEmkwA/whatsapp-image-2026-11-28-at-17.04.17-4-.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "corinthians"
-      ],
-      "sourceBrief": "Decisão de desembargador do Tribunal de Justiça de São Paulo atende a recurso do clube.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "fe1f84ff48110494550c",
       "title": "São José e Oratório têm datas, horários e locais definidos para estreia na Copa do Brasil 2027",
       "url": "https://ge.globo.com/ap/noticia/2026/12/18/sao-jose-e-oratorio-tem-datas-horarios-e-locais-definidos-para-estreia-na-copa-do-brasil-2027.ghtml",
@@ -6366,6 +6405,25 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
+      "id": "a8212b3c7eb331267a04",
+      "title": "Real Madrid minimiza declaração de Endrick e classifica atitude como “erro juvenil”",
+      "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/18/real-madrid-minimiza-declaracao-de-endrick-e-classifica-atitude-como-erro-juvenil.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-18T07:42:32Z",
+      "topic": "futebol",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/PLagXyNfuVuT2DKTpR1c3MFwkl0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/1/O/D3F1ohReAx6JRfIlBbyw/afp-20261014-d3bg94l-v1-highres-fbleurc1romarealmadrid.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "world-espn-86"
+      ],
+      "sourceBrief": "Atacante brasileiro manifestou desejo de deixar o clube em janeiro, mas Mourinho não pretende liberá-lo; Milan tem interesse no jogador.",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
       "id": "6d14e6abe67bdff832dd",
       "title": "O que Guanaes dizia sobre assumir um grande clube e o cenário que vai encontrar agora no São Paulo",
       "url": "https://ge.globo.com/futebol/times/sao-paulo/noticia/2026/12/18/o-que-guanaes-dizia-sobre-assumir-um-grande-clube-e-o-cenario-que-vai-encontrar-agora-no-sao-paulo.ghtml",
@@ -6380,25 +6438,6 @@
         "sao-paulo"
       ],
       "sourceBrief": null,
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "77ac7621407e070fea84",
-      "title": "John Kennedy, Fábio e mais: veja jogadores que entrarão no último ano de contrato com o Fluminense",
-      "url": "https://ge.globo.com/futebol/times/fluminense/noticia/2026/12/18/john-kennedy-fabio-e-mais-veja-jogadores-que-entrarao-no-ultimo-ano-de-contrato-com-o-fluminense.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-18T07:00:46Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/PpRTw8TONLqIf2cqBjrxq12_L1k=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/X/Y/Vq3A3fRJSCuZ1ccOiTBw/10-3-.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "fluminense"
-      ],
-      "sourceBrief": "Mais de 10 atletas podem ter vínculo encerrado com o clube no fim de 2027.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -6570,25 +6609,6 @@
         "internacional"
       ],
       "sourceBrief": "Duas semanas após o rebaixamento, elenco retornou ao CT nesta quinta-feira para iniciar os trabalhos sob o comando da nova direção e comissão técnica.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "46e67b4560a8953273e1",
-      "title": "Santos renova com Everton Cebolinha",
-      "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/17/santos-renova-com-everton-cebolinha.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-18T01:11:56Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/n4St4kYkJnJ9yQjXN_737FvSFu4=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/B/L/tU1rp1Rea98tQr5M8DQg/agif26091220024543.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "santos"
-      ],
-      "sourceBrief": "Atacante acerta permanência no clube alvinegro até o fim de 2029.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -8955,25 +8975,6 @@
         "cbf-20028"
       ],
       "sourceBrief": "Jogador foi um dos destaques do Avaí no último ano e chega para reforçar o Verdão.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "6da28ae09c02c938fd67",
-      "title": "Jorge Macedo pede desligamento e deixa direção executiva da Ferroviária",
-      "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/futebol/times/ferroviaria/noticia/2026/12/16/jorge-macedo-pede-desligamento-e-deixa-direcao-executiva-da-ferroviaria.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-16T18:03:13Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/7vwQsTHCnfTnyxUQgYZcTy9-BII=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/w/n/y0oxzCQG6kkngN0pucCw/55590307715-d9aa6245c9-o.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20038"
-      ],
-      "sourceBrief": "Dirigente estava no clube desde maio de 2024 e participou da montagem dos elencos que conquistaram três acessos pela Locomotiva.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
