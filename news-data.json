@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-20T21:30:17Z",
+  "updatedAt": "2026-12-20T21:44:06Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-20T21:30:17Z",
+      "lastSuccessAt": "2026-12-20T21:44:06Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-20T21:30:17Z",
+      "lastSuccessAt": "2026-12-20T21:44:06Z",
       "error": null
     }
   ],
@@ -1768,6 +1768,23 @@
   ],
   "items": [
     {
+      "id": "6a71810280e89372365b",
+      "title": "Acre vai sediar pela 1ª vez Campeonato Brasileiro de MTB Marathon em 2027",
+      "url": "https://ge.globo.com/ac/noticia/2026/12/20/acre-vai-sediar-pela-1a-vez-campeonato-brasileiro-de-mtb-marathon-em-2027.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-20T21:35:33Z",
+      "topic": "esportes",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/5u-KgulrRKB_XntGgqAyi-LpuzM=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/x/Y/0m6wnETtOUqkbgSiQayA/whatsapp-image-2026-12-20-at-08.57.08.jpeg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "FAC confirma competição nacional para dia 19 de setembro de 2027 e espera atrair mais de 1 mil ciclistas de todo Brasil.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
       "id": "ad4758724ee602e132d1",
       "title": "Predomínio do Paysandu e novidade no interior: veja os campeões da base no Pará em 2026",
       "url": "https://ge.globo.com/pa/futebol/noticia/2026/12/20/predominio-do-paysandu-e-novidade-no-interior-veja-os-campeoes-da-base-no-para-em-2026.ghtml",
@@ -2136,7 +2153,7 @@
     },
     {
       "id": "d834636fb4f76f3c6958",
-      "title": "Corinthians e Yuri Alberto fecham acordo para evitar rescisão de contrato",
+      "title": "Corinthians e Yuri Alberto fecham acordo para encerrar briga judicial",
       "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/20/corinthians-e-yuri-alberto-se-aproximam-de-acordo-para-evitar-rescisao-de-contrato.ghtml",
       "sourceId": "ge",
       "sourceName": "ge",
@@ -2963,23 +2980,6 @@
       "imageCredit": null,
       "clubIds": [],
       "sourceBrief": "Novo complexo leva o nome do ídolo brasileiro, morto em abril de 2026, e terá programação esportiva e cultural na inauguração.",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
-    },
-    {
-      "id": "0274ff16c7c017141698",
-      "title": "Jogador da NFL tem nome de pentacampeão brasileiro por causa de pai fã de futebol",
-      "url": "https://ge.globo.com/futebol-americano/nfl/noticia/2026/12/20/jogador-da-nfl-tem-nome-de-pentacampeao-brasileiro-por-causa-de-pai-fa-de-futebol.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-20T15:00:00Z",
-      "topic": "esportes",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/EGp2WUweVMc2tQTjsM1kwWpkyaI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/N/9/2TbEaaQBOlDn1ynpcTWA/saveclip.app-652701721-17997565640880224-1883607485045482732-n.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Rivaldo Fairweather foi batizado em homenagem ao ex-camisa 10 da seleção brasileira, tem irmão chamado Ronaldo e busca vaga no elenco principal do Chicago Bears.",
       "author": null,
       "displayTimeZone": "Europe/Lisbon",
       "displayTimeZoneLabel": "Lisboa"
