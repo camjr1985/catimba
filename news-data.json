@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-20T17:43:22Z",
+  "updatedAt": "2026-12-20T18:08:45Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-20T17:43:22Z",
+      "lastSuccessAt": "2026-12-20T18:08:45Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-20T17:43:22Z",
+      "lastSuccessAt": "2026-12-20T18:08:45Z",
       "error": null
     }
   ],
@@ -1768,6 +1768,59 @@
   ],
   "items": [
     {
+      "id": "5093f37ff7b2df2c7f08",
+      "title": "Coritiba anuncia zagueiro da Chapecoense como primeiro reforço para temporada 2027",
+      "url": "https://ge.globo.com/pr/futebol/times/coritiba/noticia/2026/12/20/coritiba-anuncia-zagueiro-da-chapecoense-como-primeiro-reforco-para-temporada-2027.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-20T18:03:02Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/-R0jVcsk76HztJNSnQLxIuCyQZM=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/a/z/X5z9djTviY6nuu6qInJA/arte-viniciuseduardo-20-12-2026-sitecoritiba-1033.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "coritiba"
+      ],
+      "sourceBrief": "Jogador de 21 anos fará parte do grupo para a disputa do Campeonato Paranaense.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "fa0d65af800ce57eda97",
+      "title": "Kimi Antonelli celebra conquista de título da F1 ao lado dos fãs em Ímola: \"Vou lembrar para sempre\"",
+      "url": "https://ge.globo.com/motor/formula-1/noticia/2026/12/20/kimi-antonelli-celebra-conquista-de-titulo-da-f1-ao-lado-dos-fas-em-imola-vou-lembrar-para-sempre.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-20T18:00:29Z",
+      "topic": "esportes",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/U14SEkkFMzPPchjr0xedBR-J5Ng=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/9/B/pMhzAARkGApBr5SIi2JQ/whatsapp-image-2026-12-20-at-09.18.11-1-.jpeg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Campeão mais jovem da história da modalidade, italiano reúne 20 mil torcedores no Autódromo Enzo e Dino Ferrari, na Itália, para celebrar a conquista.",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
+      "id": "de682614d814be722655",
+      "title": "Jogo solidário de Coutinho reúne Neymar e Gabigol no Rio; renda atenderá 350 crianças",
+      "url": "https://ge.globo.com/sp/santos-e-regiao/noticia/2026/12/20/jogo-solidario-de-coutinho-reune-neymar-e-gabigol-no-rio-renda-atendera-350-criancas.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-20T17:49:10Z",
+      "topic": "esportes",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/ofPibd3i0cGSiC08Vkw7vvoIJvc=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/5/m/TtUAcIQqGFa3SFNlXpww/whatsapp-image-2026-12-20-at-14.19.49.jpeg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Renda da primeira edição do evento foi destinada ao Instituto Philippe Coutinho, que atende crianças de Jacarepaguá.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
       "id": "559ac18f99b32dfd00b9",
       "title": "Vila Nova oficializa contratação do lateral-direito Eduardo Ribeiro",
       "url": "https://ge.globo.com/go/futebol/times/vila-nova/noticia/2026/12/20/vila-nova-oficializa-contratacao-do-lateral-direito-eduardo-ribeiro.ghtml",
@@ -2684,23 +2737,6 @@
         "cbf-20372"
       ],
       "sourceBrief": "Proposta busca reorganizar dívidas acumuladas pelo Cavalo de Aço e será encaminhada à Justiça para continuidade do processo.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "de04ab32656e63e66d3e",
-      "title": "Acre no ge: veja os principais destaques do esporte acreano na última semana",
-      "url": "https://ge.globo.com/ac/noticia/2026/12/20/acre-no-ge-veja-os-principais-destaques-do-esporte-acreano-na-ultima-semana.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-20T12:30:01Z",
-      "topic": "esportes",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/Zy-hH0w-sf0DgFaPCSYtmdUvW2Y=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/m/I/5wdxiuRg6Z5WA4zawTTQ/whatsapp-image-2026-12-11-at-14.14.02.jpeg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Confira o que foi notícia no esporte do Acre na última semana, entre domingo (13) e este sábado (19).",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -9821,25 +9857,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "7c05aaf977b8ee8f7ee0",
-      "title": "Guila Bossle é confirmado como treinador do Coritiba para 2027",
-      "url": "https://ge.globo.com/pr/futebol/times/coritiba/noticia/2026/12/16/guila-bossle-e-confirmado-como-treinador-do-coritiba-para-2027.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-16T12:23:58Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/XGjhvQEuF0YA7hPTYb1qykQRD9A=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/4/c/u6g6dJSC2gJgWbBwVfzg/55624181573-3c43e34195-k.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "coritiba"
-      ],
-      "sourceBrief": "Interino no Brasileirão, profissional recebe voto de confiança do departamento de futebol.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "dda8b6f6575ee85747c7",
       "title": "Athletico empresta zagueiro Léo, ex-Vasco e São Paulo, ao Mirassol",
       "url": "https://ge.globo.com/pr/futebol/noticia/2026/12/16/athletico-empresta-zagueiro-leo-ex-vasco-e-sao-paulo-ao-mirassol.ghtml",
@@ -12363,25 +12380,6 @@
         "ge-360"
       ],
       "sourceBrief": "Treinador do Galo faz comparativo de início da pré-temporada atual com 2023, e uso de outros campos como alternativa para trabalhos de campo com jogadores.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "f36fd930c169130b8afe",
-      "title": "Humaitá anuncia contratação do experiente zagueiro Diego para 2027: “O xerife está de volta”",
-      "url": "https://ge.globo.com/ac/futebol/times/humaita/noticia/2026/12/13/humaita-anuncia-contratacao-do-experiente-zagueiro-diego-para-2027-o-xerife-esta-de-volta.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-13T18:07:10Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/jOR7AfPTXqPlk_vik7sK6CN7v_I=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2023/t/W/YPOgqkQ3G8N1X0qaQjFQ/333104532-1221916911771889-7558502813431678553-n.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-54133"
-      ],
-      "sourceBrief": "Defensor de 38 anos reforça o Tourão de Porto Acre, que inicia a pré-temporada no dia 3 de janeiro.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
