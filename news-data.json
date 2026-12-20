@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-20T12:50:47Z",
+  "updatedAt": "2026-12-20T13:45:01Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-20T12:50:47Z",
+      "lastSuccessAt": "2026-12-20T13:45:01Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-20T12:50:47Z",
+      "lastSuccessAt": "2026-12-20T13:45:01Z",
       "error": null
     }
   ],
@@ -1768,6 +1768,97 @@
   ],
   "items": [
     {
+      "id": "7c46e43b920058e51528",
+      "title": "Guilherme Schimidt conquista o bronze, e Brasil fecha o World Masters de Judô com três pódios",
+      "url": "https://ge.globo.com/judo/noticia/2026/12/20/guilherme-schimidt-conquista-o-bronze-e-brasil-fecha-o-world-masters-de-judo-com-tres-podios.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-20T13:26:59Z",
+      "topic": "esportes",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/pFpsm3b55RtGISQe_9NrffM1SEQ=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/h/k/sURjd2STyQPCy2v1D6HA/55717843077-4e73f42946-o.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Brasileiro era o único representante do país nas disputas por medalhas neste domingo, vencendo o georgiano Luka Javakhishvili na categoria até 90kg.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "b26743b9d5edcf403082",
+      "title": "João Neto é confirmado como substituto de Higor César no comando do Atlético-PB",
+      "url": "https://ge.globo.com/pb/futebol/times/atletico-pb/noticia/2026/12/20/joao-neto-e-confirmado-como-substituto-de-higor-cesar-no-comando-do-atletico-pb.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-20T13:16:31Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/gHsfHARwUc1HTz6Jaq0VWKWXU6E=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/B/h/WnyASTRlqQaPCBhBvLYA/joao-neto-durante-passagem-pelo-maranguape.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "ge-1363"
+      ],
+      "sourceBrief": "Treinador vai ser o responsável por comandar o Trovão Azul no Campeonato Paraibano 2027.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "94e415d808e06537bf6a",
+      "title": "Botafogo-PB goleia o Atlético-PE no primeiro jogo-treino visando 2027",
+      "url": "https://ge.globo.com/pb/futebol/times/botafogo-pb/noticia/2026/12/20/botafogo-pb-goleia-o-atletico-pe-no-primeiro-jogo-treino-visando-2027.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-20T13:15:12Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/QZSIP60A6TR6p4vU_5dUrEoSUlY=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/e/Y/1hbRmiQj6v9KerYCw4hA/saveclip.app-869797515-18643249024045657-6750371103848077595-n-1200x800.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-63524"
+      ],
+      "sourceBrief": "Atividade realizada em três tempos de 35 minutos foi vencida pelo Belo por 8 a 1.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "fbf4f6ccb3043cece086",
+      "title": "Herói do título do Novorizontino, Juninho divide fama com cachorro que virou xodó do time campeão",
+      "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/novorizontino/noticia/2026/12/20/heroi-do-titulo-do-novorizontino-juninho-divide-fama-com-cachorro-que-virou-xodo-do-time-campeao.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-20T13:00:00Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/gj-kXCa_rwjUr_eF4_oRCSWDm3w=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/U/i/QpXcvDRPCXvqzwKKXhQw/4.png",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-31514"
+      ],
+      "sourceBrief": "Meia revela lado blogueiro e conta como Salomão conquistou o elenco que conquistou a Série B.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "c3f64d5bb93b9729a1ef",
+      "title": "Neymar, Scooby e outros nomes do esporte celebram tetracampeonato mundial de Medina",
+      "url": "https://ge.globo.com/surfe/wsl/noticia/2026/12/20/neymar-scooby-e-outros-nomes-do-esporte-celebram-tetracampeonato-mundial-de-medina.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-20T13:00:00Z",
+      "topic": "esportes",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/aWKJzJzC6E9SxKbRlS7qot8Oloo=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/9/k/AC2We8Q0eAuFMxcemSzA/whatsapp-image-2026-12-19-at-23.19.38.jpeg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Conquista do quarto título mundial, em Pipeline, no Havaí, mobilizou amigos e companheiros de circuito nas redes sociais.",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
       "id": "417c982961b673d2c5f3",
       "title": "Imperatriz tem plano de recuperação judicial aprovado pelo Conselho Deliberativo",
       "url": "https://ge.globo.com/ma/futebol/times/imperatriz/noticia/2026/12/20/imperatriz-tem-plano-de-recuperacao-judicial-aprovado-pelo-conselho-deliberativo.ghtml",
@@ -1980,7 +2071,7 @@
       "clubIds": [
         "atletico-mg"
       ],
-      "sourceBrief": "Surfista, que é corinthiano, recebeu bandeira de torcedor durante festa pelo tetracampeonato mundial, no Havaí; Isabella Arantes criticou episódio nas redes sociais.",
+      "sourceBrief": "Surfista, que é corintiano, recebeu bandeira de torcedor durante festa pelo tetracampeonato mundial, no Havaí; Isabella Arantes criticou episódio nas redes sociais.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -2809,23 +2900,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "915569611e788a24b8cf",
-      "title": "Franca x Basquete Cearense pelo NBB: veja onde assistir ao vivo e horário",
-      "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/basquete/nbb/noticia/2026/12/19/franca-x-basquete-cearense-pelo-nbb-veja-onde-assistir-ao-vivo-e-horario.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-19T21:00:00Z",
-      "topic": "esportes",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/DJR9fgffT-f8NVuye0jkupwHZVw=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/M/9/uG6z5dS2GBPcLDLQ57nA/958218997-1516281840440390-818090351336345196-n.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Equipes se enfrentam neste domingo, no Pedrocão, em Franca (SP).",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "55f76116a7ec3d92d087",
       "title": "Zagueiro do Milan sofre lesão assustadora e pode ficar fora até o fim da temporada; vídeo forte",
       "url": "https://ge.globo.com/futebol/futebol-internacional/futebol-italiano/noticia/2026/12/19/zagueiro-do-milan-sofre-lesao-assustadora-e-pode-ficar-fora-ate-o-fim-da-temporada.ghtml",
@@ -2916,23 +2990,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "42d93150e5772e748ff0",
-      "title": "Veja os destaques do esporte no Diário TV 1ª Edição deste sábado, 19 de dezembro",
-      "url": "https://ge.globo.com/sp/mogi-das-cruzes-suzano/noticia/2026/12/19/veja-os-destaques-do-esporte-no-diario-tv-1a-edicao-deste-sabado-19-de-dezembro.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-19T19:46:00Z",
-      "topic": "esportes",
-      "region": "brasil",
-      "imageUrl": null,
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Confira as atrações esportivas na edição de 19/12/2026 do Diário TV 1ª Edição.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "7b240e46b0010b298621",
       "title": "Grêmio acerta a contratação de Bruno Rodrigues, do Palmeiras",
       "url": "https://ge.globo.com/rs/futebol/noticia/2026/12/19/gremio-acerta-a-contratacao-de-bruno-rodrigues-do-palmeiras.ghtml",
@@ -2967,23 +3024,6 @@
         "vasco"
       ],
       "sourceBrief": "Decisão da Justiça representa mudança importante na administração financeira do clube.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "a94ca90873f9bb809455",
-      "title": "Jogos de Flamengo e Vasco na Arena da Amazônia conflitam com calendário do Barezão 2027",
-      "url": "https://ge.globo.com/am/noticia/2026/12/19/jogos-de-flamengo-e-vasco-na-arena-da-amazonia-conflitam-com-calendario-do-barezao-2027.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-19T19:37:50Z",
-      "topic": "esportes",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/QKvi7gNwyQ-lQpaDQ_YU2A2kudg=/s.glbimg.com/es/ge/f/original/2016/04/28/image1_4.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Partidas dos clubes cariocas coincidem com jogos de Nacional-AM, Amazonas, Manauara e Manaus; ge procurou FAF e Sedel sobre possíveis mudanças na tabela.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -6434,25 +6474,6 @@
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "ea69779b80b4de7f8c6d",
-      "title": "Antes de Endrick: veja outros nomes que pediram publicamente para deixar o Real Madrid",
-      "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/18/antes-de-endrick-veja-outros-jogadores-que-pediram-publicamente-para-deixar-o-real-madrid.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-18T11:28:00Z",
-      "topic": "futebol",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/TsLKulBSsf9F3D_WbyyRgQvwvQo=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/R/B/bPuTEASD240VtNLr4Abg/whatsapp-image-2026-12-18-at-08.04.13.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "world-espn-86"
-      ],
-      "sourceBrief": "Declaração do atacante brasileiro faz jornal espanhol Marca recordar casos de atletas que manifestaram insatisfação com a falta de espaço no clube.",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
     },
     {
       "id": "c1b7422bf318253582c5",
@@ -10005,25 +10026,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "47547b88761b2b3e6aeb",
-      "title": "Novorizontino oficializa a contratação do lateral Marcelo Hermes, ex-Criciúma",
-      "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/novorizontino/noticia/2026/12/15/novorizontino-oficializa-a-contratacao-do-lateral-marcelo-hermes-ex-criciuma.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-15T21:56:13Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/xM7fJ5TUOdYBwpSbqUVn8JFJENw=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/z/j/Iz3hfLTSKBoVZFqT178w/agif26070820231220.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-31514"
-      ],
-      "sourceBrief": "Jogador de 31 anos disputou mais de 220 partidas pelo time catarinense.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "710c955909d340a8fcc0",
       "title": "Sampaio acerta contratação de Giovani; volante já treina com o elenco",
       "url": "https://ge.globo.com/ma/futebol/times/sampaio-correa/noticia/2026/12/15/sampaio-acerta-contratacao-de-giovani-para-2027-volante-ja-treina-no-ct.ghtml",
@@ -11351,25 +11353,6 @@
         "cbf-62025"
       ],
       "sourceBrief": "Goleiro de 28 anos disputou a Série B de 2026 pelo América-MG.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "3f5cf63e03a810ccb093",
-      "title": "Botafogo-PB não deve aproveitar Erick e avalia novo empréstimo do lateral para 2027",
-      "url": "https://ge.globo.com/pb/futebol/times/botafogo-pb/noticia/2026/12/14/botafogo-pb-nao-deve-aproveitar-erick-e-avalia-novo-emprestimo-do-lateral-2027.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-14T20:15:08Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/la9p9Y0wIjifSsBWSO-6u5LKyDo=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/8/Q/KJKE84Qu6LQNEcDJGpKg/erick-lateral-direito-do-serra-branca.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-63524"
-      ],
-      "sourceBrief": "Lateral-direito de 23 anos está emprestado ao Serra Branca, e diretoria avalia renovar o vínculo com o Carcará ou negociá-lo com outro clube.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
