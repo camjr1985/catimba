@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-20T07:35:55Z",
+  "updatedAt": "2026-12-20T10:30:09Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-20T07:35:55Z",
+      "lastSuccessAt": "2026-12-20T10:30:09Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-20T07:35:55Z",
+      "lastSuccessAt": "2026-12-20T10:30:09Z",
       "error": null
     }
   ],
@@ -1768,6 +1768,61 @@
   ],
   "items": [
     {
+      "id": "86cd8cb0ccd722be8b14",
+      "title": "Isabella Arantes comemora tetra de Gabriel Medina: \"Só Deus sabe o que a gente passou\"",
+      "url": "https://ge.globo.com/surfe/wsl/noticia/2026/12/20/isabella-arantes-comemora-tetra-de-gabriel-medina-so-deus-sabe-o-que-a-gente-passou.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-20T09:00:01Z",
+      "topic": "esportes",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/tMzjjt7NyZy81-5NuaoCx8mrDxY=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/u/d/9h8tYCTSSY4gkbtqGVBg/whatsapp-image-2026-12-19-at-20.53.41.jpeg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Casados desde julho, a modelo acompanhou conquista do quarto título mundial do surfista em Pipeline, após enfrentarem a perda do primeiro filho durante a gestação.",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
+      "id": "86bb4d496b37ad3b1c67",
+      "title": "Grêmio tem prazo para comprar percentual maior de Wallace e estipula preço para venda",
+      "url": "https://ge.globo.com/rs/futebol/times/gremio/noticia/2026/12/20/gremio-tem-prazo-para-comprar-percentual-maior-de-wallace-e-estipula-preco-para-venda.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-20T08:00:00Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/-mgNSl9I0Tv4DUx8HydeAaWVLz0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/l/j/LuOsxSQbejARB3NB5cIA/55582410942-46b1e22a47-o.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "gremio"
+      ],
+      "sourceBrief": "Destaque em 2026, zagueiro é alvo de sondagens de clubes de Portugal e da Itália.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "2e80724229ee46892aa4",
+      "title": "Nova gestão do Inter adota tom duro sobre realidade e pede união: \"Não passaremos por março\"",
+      "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/20/nova-gestao-do-inter-adota-tom-duro-sobre-realidade-e-pede-uniao-nao-passaremos-por-marco.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-20T08:00:00Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/-ULxFUD_zgrktc1cYFTwETNBpZg=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/U/t/FfFTMcT2eS7mQFOdImEQ/55715883549-a851574cd7-k.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "internacional"
+      ],
+      "sourceBrief": "Novos integrantes da gestão comparam situação atual com a do primeiro rebaixamento há 10 anos.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
       "id": "863ecd5dd2df25d1b004",
       "title": "Após temporada com menor calendário em 20 anos, Bahia pode fazer até 73 jogos em 2027",
       "url": "https://ge.globo.com/ba/futebol/times/bahia/noticia/2026/12/20/apos-temporada-com-menor-calendario-em-20-anos-bahia-pode-fazer-ate-73-jogos-em-2027.ghtml",
@@ -2017,7 +2072,7 @@
     },
     {
       "id": "a4baae7cec203ca889d1",
-      "title": "Gabriel Medina supera Pelé e Ayrton Senna em títulos mundiais e se iguala à Rebeca Andrade",
+      "title": "Gabriel Medina supera Pelé e Ayrton Senna em títulos mundiais e se iguala a Rebeca Andrade",
       "url": "https://ge.globo.com/surfe/wsl/noticia/2026/12/20/gabriel-medina-supera-pele-e-ayrton-senna-em-titulos-mundiais-e-se-iguala-a-rebeca-andrade.ghtml",
       "sourceId": "ge",
       "sourceName": "ge",
@@ -4841,25 +4896,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "3d7af5af8da72a697a99",
-      "title": "Grêmio tenta contratação de João Klauss, centroavante da MLS",
-      "url": "https://ge.globo.com/rs/futebol/times/gremio/noticia/2026/12/18/gremio-tenta-contratacao-de-joao-klauss-centroavante-da-mls.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-18T20:16:09Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/L6kdp6DexiWvXkV5PNb8WykLdBg=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2023/l/6/AxcgoWSX2Yw3lN9JXqTA/20230225-stlcityscvaustin-jm3416.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "gremio"
-      ],
-      "sourceBrief": "Jogador foi monitorado durante todo o segundo semestre.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "0c57cb6f070a5755ce7a",
       "title": "Raí Lopes é apresentado pelo CRB e comenta lesão na coxa: \"Fui pego de surpresa\"",
       "url": "https://ge.globo.com/al/futebol/times/crb/noticia/2026/12/18/rai-lopes-e-apresentado-pelo-crb-e-comenta-lesao-na-coxa-fui-pego-de-surpresa.ghtml",
@@ -6590,25 +6626,6 @@
         "cbf-64052"
       ],
       "sourceBrief": "Zagueiro campeão amazonense pela Onça-pintada permanece no elenco para 2027 e projeta nova conquista estadual e uma campanha de destaque na Série C do Brasileiro.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "152cd06afba7ec64d2fd",
-      "title": "Inter antecipa reapresentação e inicia preparação para 2027; veja quem ficou de fora",
-      "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/17/inter-antecipa-reapresentacao-e-inicia-preparacao-para-2027-veja-ficou-de-fora.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-18T01:25:11Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/6Y5QniIDyPP5Q3Q6VqR0ArF50gU=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/5/5/ydWVIrTvWSaBdC8Nc3wA/hzxetlhxiaeum65.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "internacional"
-      ],
-      "sourceBrief": "Duas semanas após o rebaixamento, elenco retornou ao CT nesta quinta-feira para iniciar os trabalhos sob o comando da nova direção e comissão técnica.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -12324,44 +12341,6 @@
         "cbf-20037"
       ],
       "sourceBrief": "Macaca não disputará o torneio em 2027 e terá impacto financeiro com a ausência; clube só ficou fora de duas edições desde 2009.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "38566dbcb2666be9bb7d",
-      "title": "Noroeste anuncia a contratação do meia Lucas Fernandes, ex-São Paulo, para o Paulistão 2027",
-      "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/noroeste/noticia/2026/12/13/noroeste-anuncia-a-contratacao-do-meia-lucas-fernandes-ex-sao-paulo-para-o-paulistao-2027.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-13T10:07:13Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/XusvvTgZjZlKCgpmYZ7WCCzbYjI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2024/q/z/ot5Ab2ScClvWteVhJqeQ/agif24100519364631.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20082"
-      ],
-      "sourceBrief": "Jogador de 29 anos é o primeiro reforço confirmado pelo Norusca para a próxima temporada.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "01e089ede028f4c4c4b5",
-      "title": "Comercial reforma gramado do Palma Travassos para Copinha e Série A4",
-      "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/futebol/times/comercial-sp/noticia/2026/12/13/comercial-reforma-gramado-do-palma-travassos-para-copinha-e-serie-a4.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-13T09:00:00Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/RUG6ocaz5yoac-DpiEJI4rwwlIk=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/j/y/5eGf0aRpW9gf9VrkiHKQ/palma.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "ge-297"
-      ],
-      "sourceBrief": "Estádio será sede do Grupo 13 e receberá partidas do estadual em fevereiro.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"

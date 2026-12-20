@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-20T07:38:39.642Z",
+  "updatedAt": "2026-12-20T10:30:09.000Z",
   "items": [
     {
       "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/novorizontino/noticia/2026/11/30/novorizontino-oficializa-renovacao-com-o-tecnico-enderson-moreira.ghtml",
@@ -1720,20 +1720,6 @@
       "generatedAt": "2026-12-16T23:37:52.821Z"
     },
     {
-      "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/17/inter-antecipa-reapresentacao-e-inicia-preparacao-para-2027-veja-ficou-de-fora.ghtml",
-      "paragraphs": [
-        "O Inter se reapresentou antecipadamente no CT Parque Gigante após o rebaixamento, iniciando os trabalhos com a nova direção e comissão técnica.",
-        "O elenco foi recebido pelo presidente eleito Roberto Melo e pelo técnico Jair Ventura, que comandarão os preparativos para a temporada de 2027."
-      ],
-      "summaryMethod": "catimba-local-summary-v1",
-      "sourceTitle": "Inter antecipa reapresentação e inicia preparação para 2027; veja quem ficou de fora",
-      "sourcePublishedAt": "2026-12-18T01:25:11Z",
-      "sourceContentSha256": "286db05f9c67f122d6f17022d3b8ef98e65f9594c8a211e441f6ccd9a9913bfa",
-      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
-      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
-      "generatedAt": "2026-12-18T02:33:34.062Z"
-    },
-    {
       "url": "https://ge.globo.com/futebol/times/sao-paulo/noticia/2026/12/18/o-que-guanaes-dizia-sobre-assumir-um-grande-clube-e-o-cenario-que-vai-encontrar-agora-no-sao-paulo.ghtml",
       "paragraphs": [
         "Rafael Guanaes, eleito técnico do ano no Brasileirão de 2025, falou sobre os requisitos necessários para dirigir um grande clube.",
@@ -2040,6 +2026,24 @@
       "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
       "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
       "generatedAt": "2026-12-20T07:38:39.642Z"
+    },
+    {
+      "url": "https://ge.globo.com/surfe/wsl/noticia/2026/12/20/isabella-arantes-comemora-tetra-de-gabriel-medina-so-deus-sabe-o-que-a-gente-passou.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Casados desde julho, a modelo acompanhou conquista do quarto título mundial do surfista em Pipeline, após enfrentarem a perda do primeiro filho durante a gestação."
+    },
+    {
+      "url": "https://ge.globo.com/rs/futebol/times/gremio/noticia/2026/12/20/gremio-tem-prazo-para-comprar-percentual-maior-de-wallace-e-estipula-preco-para-venda.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Destaque em 2026, zagueiro é alvo de sondagens de clubes de Portugal e da Itália."
+    },
+    {
+      "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/20/nova-gestao-do-inter-adota-tom-duro-sobre-realidade-e-pede-uniao-nao-passaremos-por-marco.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Novos integrantes da gestão comparam situação atual com a do primeiro rebaixamento há 10 anos."
     },
     {
       "url": "https://ge.globo.com/ba/futebol/times/bahia/noticia/2026/12/20/apos-temporada-com-menor-calendario-em-20-anos-bahia-pode-fazer-ate-73-jogos-em-2027.ghtml",
@@ -2928,12 +2932,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Atual campeão catarinense mantém cores e elementos tradicionais do símbolo."
-    },
-    {
-      "url": "https://ge.globo.com/rs/futebol/times/gremio/noticia/2026/12/18/gremio-tenta-contratacao-de-joao-klauss-centroavante-da-mls.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Jogador foi monitorado durante todo o segundo semestre."
     },
     {
       "url": "https://ge.globo.com/al/futebol/times/crb/noticia/2026/12/18/rai-lopes-e-apresentado-pelo-crb-e-comenta-lesao-na-coxa-fui-pego-de-surpresa.ghtml",
@@ -5244,18 +5242,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Macaca não disputará o torneio em 2027 e terá impacto financeiro com a ausência; clube só ficou fora de duas edições desde 2009."
-    },
-    {
-      "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/noroeste/noticia/2026/12/13/noroeste-anuncia-a-contratacao-do-meia-lucas-fernandes-ex-sao-paulo-para-o-paulistao-2027.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Jogador de 29 anos é o primeiro reforço confirmado pelo Norusca para a próxima temporada."
-    },
-    {
-      "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/futebol/times/comercial-sp/noticia/2026/12/13/comercial-reforma-gramado-do-palma-travassos-para-copinha-e-serie-a4.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Estádio será sede do Grupo 13 e receberá partidas do estadual em fevereiro."
     }
   ]
 }
