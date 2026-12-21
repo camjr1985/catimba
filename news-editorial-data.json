@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-21T20:03:54.010Z",
+  "updatedAt": "2026-12-21T20:29:14.082Z",
   "items": [
     {
       "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/novorizontino/noticia/2026/11/30/novorizontino-oficializa-renovacao-com-o-tecnico-enderson-moreira.ghtml",
@@ -1902,20 +1902,6 @@
       "generatedAt": "2026-12-20T20:01:30.547Z"
     },
     {
-      "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/20/corinthians-e-yuri-alberto-se-aproximam-de-acordo-para-evitar-rescisao-de-contrato.ghtml",
-      "paragraphs": [
-        "Corinthians e representantes de Yuri Alberto acertaram um acordo para encerrar a disputa judicial e evitar a rescisão unilateral do contrato.",
-        "O valor da venda quitará a dívida do clube, com qualquer excedente ficando com o Corinthians, que detém 50% dos direitos econômicos."
-      ],
-      "summaryMethod": "catimba-local-summary-v1",
-      "sourceTitle": "Corinthians e Yuri Alberto se aproximam de acordo para evitar rescisão de contrato",
-      "sourcePublishedAt": "2026-12-20T19:33:16Z",
-      "sourceContentSha256": "59106c5607a9c252835e4ae9b17186dcb20d75b6877105ab0cce187fad287820",
-      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
-      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
-      "generatedAt": "2026-12-20T20:03:05.509Z"
-    },
-    {
       "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/futebol/futebol-feminino/paulista-feminino/noticia/2026/12/20/palmeiras-leva-premio-milionario-por-titulo-do-paulistao-feminino-veja-valor.ghtml",
       "paragraphs": [
         "O Palmeiras conquistou o Paulistão Feminino ao vencer a Ferroviária por 3 a 1, levando uma premiação de R$ 3 milhões distribuída pela FPF.",
@@ -2068,6 +2054,68 @@
       "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
       "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
       "generatedAt": "2026-12-21T20:03:54.010Z"
+    },
+    {
+      "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/21/inter-tem-licencas-de-softwares-de-analise-suspensas-por-falta-de-pagamento.ghtml",
+      "paragraphs": [
+        "O Inter enfrenta dificuldades com licenças de softwares de análise suspensas por falta de pagamento, sendo obrigado a usar contas emprestadas com restrições de acesso.",
+        "O acesso é limitado a certos horários e não permite consultar a base de dados do clube."
+      ],
+      "summaryMethod": "catimba-local-summary-v1",
+      "sourceTitle": "Inter tem licenças de softwares de análise suspensas por falta de pagamento",
+      "sourcePublishedAt": "2026-12-21T20:07:38Z",
+      "sourceContentSha256": "07fde16ea90b0dcb81afa8cf54d844733c07c16357011c7b506c5a533fdbd86c",
+      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
+      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
+      "generatedAt": "2026-12-21T20:29:14.082Z"
+    },
+    {
+      "url": "https://ge.globo.com/futebol-americano/nfl/noticia/2026/12/21/running-back-dos-lions-comemora-touchdown-com-homenagem-a-alex-poatan-assista.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Jahmyr Gibbs marca em partida contra os Vikings, no último domingo, e reproduz dança característica do brasileiro, que recentemente nocauteou Sergei Pavlovich no UFC 335."
+    },
+    {
+      "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/21/gui-negao-do-corinthians-acerta-termos-com-o-novorizontino-mas-ainda-espera-oferta-da-turquia.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Atacante, que esteve na mira do Inter, avançou em negociação com o clube do interior paulista."
+    },
+    {
+      "url": "https://ge.globo.com/es/noticia/2026/12/21/capixaba-denis-jr-domina-tailandes-no-kickboxing-e-vence-no-one-championship.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Lutador chegou à segunda vitória consecutiva na organização."
+    },
+    {
+      "url": "https://ge.globo.com/pr/futebol/times/athletico-pr/noticia/2026/12/21/entenda-por-que-o-athletico-buscou-a-contratacao-de-luan-candido-para-2027.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Defensor desembarca em Curitiba para assinar com o Furacão por uma temporada."
+    },
+    {
+      "url": "https://ge.globo.com/sp/vale-do-paraiba-regiao/futebol/times/bragantino/noticia/2026/12/21/bragantino-renova-com-mylena-e-rafa-mineira-por-mais-duas-temporadas.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Clube vem anunciando renovações de contrato com atletas da equipe."
+    },
+    {
+      "url": "https://ge.globo.com/ce/futebol/times/ceara/noticia/2026/12/21/conselho-fiscal-do-ceara-recomenda-auditoria-externa-para-analisar-contas-e-dividas-do-clube.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Documento é resposta à pedido de impeachment feito por grupo de 27 conselheiros em maio de 2026."
+    },
+    {
+      "url": "https://ge.globo.com/pe/futebol/times/nautico/noticia/2026/12/21/nautico-anuncia-contratacao-do-atacante-lucas-rian-ex-sao-bernardo-e-ceara.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Jogador, de 26 anos, assinou contrato com o Timbu até o final de novembro de 2027."
+    },
+    {
+      "url": "https://ge.globo.com/tenis/noticia/2026/12/21/billie-jean-king-cup-define-duelo-do-brasil-e-muda-sede-das-finais-para-os-eua.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Seleção brasileira feminina de tênis vai enfrentar a Grã-Bretanha nos dias 9 e 10 de abril de 2027, em solo britânico, pelas qualificatórias do torneio."
     },
     {
       "url": "https://ge.globo.com/motor/formula-1/noticia/2026/12/21/aston-martin-anuncia-ex-cadillac-como-novo-diretor-na-f1-com-foco-em-motores.ghtml",
@@ -2454,12 +2502,6 @@
       "excerpt": "Diretoria vai iniciar a temporada utilizando a estrutura do Rubro-Negro."
     },
     {
-      "url": "https://ge.globo.com/sp/mogi-das-cruzes-suzano/basquete/nbb/noticia/2026/12/21/caxias-x-mogi-pelo-nbb-horario-e-onde-assistir-ao-vivo.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Equipes se enfrentam nesta segunda-feira (21), às 19h30, no Sesi, em Caxias do Sul."
-    },
-    {
       "url": "https://ge.globo.com/ce/futebol/times/ceara/noticia/2026/12/21/ceara-realiza-treino-aberto-neste-sabado-26-para-apresentar-o-elenco-a-torcida.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -2608,12 +2650,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Campeão da segunda divisão estadual nesta temporada, o clube se planeja para evitar o rebaixamento e, se possível, brigar por vaga no G-4."
-    },
-    {
-      "url": "https://ge.globo.com/combate/noticia/2026/12/21/jose-aldo-empata-no-jiu-jitsu-e-aprova-convite-para-lutar-boxe-sem-luvas.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Lenda brasileira faz bom desempenho em luta coprincipal do Hype Chile e pede que UFC o libere para fazer combate de trocação no evento."
     },
     {
       "url": "https://ge.globo.com/pe/caruaru-regiao/futebol/times/maguary/noticia/2026/12/21/maguary-empata-com-time-alagoano-em-amistoso-de-pre-temporada.ghtml",
@@ -3390,12 +3426,6 @@
       "excerpt": "Meia tinha pedido rescisão indireta na CNRD por atrasos salariais, mas entrou em acordo com o clube."
     },
     {
-      "url": "https://ge.globo.com/futebol/brasileirao-serie-a/noticia/2026/12/19/brasileirao-2027-cbf-divulga-tabela.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Competição será disputada de 27 de janeiro a 1º de dezembro."
-    },
-    {
       "url": "https://ge.globo.com/go/futebol/times/vila-nova/noticia/2026/12/19/vila-nova-oficializa-contratacao-do-atacante-kaka-de-22-anos.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -4134,12 +4164,6 @@
       "excerpt": "Defensor assinou contrato de uma temporada no Tricolor; última passagem do atleta foi no futebol do Japão."
     },
     {
-      "url": "https://ge.globo.com/pe/futebol/times/nautico/noticia/2026/12/17/nautico-acerta-contratacao-do-atacante-lucas-rian-ex-sao-bernardo.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Atacante de 26 anos pertence ao Ceará e disputou a última Série B pelo clube paulista, onde atuou nas duas últimas temporadas."
-    },
-    {
       "url": "https://ge.globo.com/rn/futebol/times/abc/noticia/2026/12/17/abc-lanca-planos-de-socio-torcedor-para-2027-veja-precos-e-beneficios.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -4258,12 +4282,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Meia de 33 anos e volante de 29 chegam para reforçar o Carcará, que terá jogos contra Maguary-PE e América-RN antes do Campeonato Paraibano 2027."
-    },
-    {
-      "url": "https://ge.globo.com/ce/futebol/times/ceara/noticia/2026/12/17/em-apresentacao-oficial-alex-explica-por-que-escolheu-o-ceara.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Técnico foi apresentado oficialmente na tarde desta quinta (17), na sala de imprensa de Porangabuçu."
     },
     {
       "url": "https://ge.globo.com/pa/futebol/times/remo/noticia/2026/12/17/com-proposta-de-renovacao-patrick-deve-definir-futuro-no-remo-ate-o-fim-do-ano.ghtml",
@@ -4968,12 +4986,6 @@
       "excerpt": "Atacante era aguardado em apresentação desta terça-feira, mas deve permanecer no CRB por problemas familiares."
     },
     {
-      "url": "https://ge.globo.com/pr/futebol/times/athletico-pr/noticia/2026/12/15/athletico-volta-atras-e-cancela-reuniao-para-reformar-estatuto-e-avancar-projeto-da-saf.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Decisão acontece após pedido de conselheiros e dá mais tempo para análise e avaliação da proposta."
-    },
-    {
       "url": "https://ge.globo.com/sp/futebol/times/juventus-sp/noticia/2026/12/15/juventus-sp-lanca-camisas-para-retorno-ao-paulistao-apos-18-anos-veja-preco-e-fotos.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -5284,12 +5296,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Dupla chega ao CT Afrânio Nunes, em Teresina, e reforça os trabalhos comandados pelo técnico Gerson Gusmão para o Piauiense 2027."
-    },
-    {
-      "url": "https://ge.globo.com/rn/futebol/times/america-rn/noticia/2026/12/14/america-rn-anuncia-goleiro-william-ex-america-mg-e-santa-cruz.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Goleiro de 28 anos disputou a Série B de 2026 pelo América-MG."
     }
   ]
 }
