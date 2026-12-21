@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-21T00:05:47Z",
+  "updatedAt": "2026-12-21T00:42:54Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-21T00:05:47Z",
+      "lastSuccessAt": "2026-12-21T00:42:54Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-21T00:05:47Z",
+      "lastSuccessAt": "2026-12-21T00:42:54Z",
       "error": null
     }
   ],
@@ -1767,6 +1767,42 @@
     }
   ],
   "items": [
+    {
+      "id": "1dbcce0bb075881d2e2c",
+      "title": "Campeonato Baiano 2027: confira tabela detalhada dos jogos da primeira fase",
+      "url": "https://ge.globo.com/ba/futebol/campeonato-baiano/noticia/2026/12/20/campeonato-baiano-2027-confira-tabela-detalhada-dos-jogos-da-primeira-fase.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-21T00:18:21Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/001Eqh6R48Tl69VS5aiRxnoEQ8g=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2025/T/9/75vSGoTPGLdXg4k7yS9g/gmvgil3wiaa0j-q.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Bahia e Vitória se enfrentam na quinta rodada; Rubro-Negro faz jogo de abertura da competição contra o Feira FC.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "aaf0b3357b419615fba0",
+      "title": "Bahia mira Bruno Spindel, ex-Flamengo e Cruzeiro, para vaga de Cadu Santoro; veja bastidores",
+      "url": "https://ge.globo.com/ba/futebol/times/bahia/noticia/2026/12/20/bahia-mira-bruno-spindel-ex-flamengo-e-cruzeiro-para-vaga-de-cadu-santoro-veja-bastidores.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-21T00:07:57Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/oSZndY5foppFu9iGS5RgrGxa-Oc=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2024/S/E/iqMDKBTYGSsiCiFQ0URg/whatsapp-image-2024-08-20-at-14.29.06.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "bahia"
+      ],
+      "sourceBrief": "Tricolor negocia chegada de novo dirigente com contrato de dois anos.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
     {
       "id": "53f34573c604158645e4",
       "title": "Vila Nova negocia a contratação do atacante Fabinho, do Coritiba",
@@ -6540,23 +6576,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "a3836a08ccb7af645e6b",
-      "title": "À espera de reforços, técnico enaltece preparação do Atlético-AC e mira briga pelo título do Acreano",
-      "url": "https://ge.globo.com/ac/futebol/times/atletico-ac/noticia/2026/12/18/a-espera-de-reforcos-tecnico-enaltece-preparacao-do-atletico-ac-e-mira-briga-pelo-titulo-do-acreano.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-18T18:00:00Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/Q3dsjNtGap8MGRGcfoQyWY0QcAE=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/Y/J/7SGEnBS1OB0d4XSuf0pg/whatsapp-image-2026-12-18-at-11.32.22.jpeg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Pedro Balú fala sobre trabalho desenvolvido no CT Adauto Frota, com apoio do preparador físico André Karvalho, e diz que aguarda novas contratações.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "f4f263c3a9964b7c3ecb",
       "title": "Barcelona x Real Sociedad em LaLiga: onde assistir ao vivo e horário",
       "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/18/barcelona-x-real-sociedad-em-laliga-onde-assistir-ao-vivo-e-horario.ghtml",
@@ -10241,25 +10260,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "f6f49207fd1f953d4d92",
-      "title": "Entre Manchester e Campeonato Baiano, Bahia vai se dividir em 2027; entenda planejamento",
-      "url": "https://ge.globo.com/ba/futebol/times/bahia/noticia/2026/12/16/entre-manchester-e-campeonato-baiano-bahia-vai-se-dividir-em-2027-entenda-planejamento.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-16T10:38:34Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/zGDDv_awnszG1wiDTBL6plbUV6I=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/9/n/dhHjw2RTSU6Elal4KfvA/55594062826-bdcc5b0a58-k.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "bahia"
-      ],
-      "sourceBrief": "Confira como equipe baiana vai disputar estadual, Copinha e se preparar no exterior.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "e054d86da03d28525e25",
       "title": "Contratações do Cuiabá para 2027: veja quem chega, quem fica e quem vai embora",
       "url": "https://ge.globo.com/mt/futebol/times/cuiaba/noticia/2026/12/16/contratacoes-do-cuiaba-para-2027-veja-quem-chega-quem-fica-e-quem-vai-embora.ghtml",
@@ -12441,25 +12441,6 @@
         "ge-2988"
       ],
       "sourceBrief": "Vice-presidente Ramon Medeiros confirmou o início da pré-temporada até a próxima quinta-feira e fez apelo por novos sócios e patrocinadores.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "da74fafc5fabd742ebad",
-      "title": "Princesa do Solimões oficializa Victor Léo e anuncia lateral Samuel para temporada 2027",
-      "url": "https://ge.globo.com/am/futebol/times/princesa-do-solimoes/noticia/2026/12/13/princesa-do-solimoes-oficializa-victor-leo-e-anuncia-lateral-samuel-para-temporada-2027.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-14T00:15:53Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/LtEQLxC2G_7V-b4fQy3eY1dlTo4=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/B/L/H6OFuNSZGem5TQm2aZ4w/prinhlhkrizajkl.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "ge-2924"
-      ],
-      "sourceBrief": "Volante retorna ao Tubarão após título da Série A2 do Carioca, enquanto lateral de 22 anos chega para sua primeira experiência no futebol amazonense.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
