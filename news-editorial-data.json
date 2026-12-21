@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-20T22:49:37.832Z",
+  "updatedAt": "2026-12-21T00:10:52.417Z",
   "items": [
     {
       "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/novorizontino/noticia/2026/11/30/novorizontino-oficializa-renovacao-com-o-tecnico-enderson-moreira.ghtml",
@@ -2042,6 +2042,58 @@
       "generatedAt": "2026-12-20T22:49:37.832Z"
     },
     {
+      "url": "https://ge.globo.com/mg/futebol/noticia/2026/12/20/cadu-santoro-deixa-o-bahia-e-sera-diretor-executivo-do-atletico-mg-veja-detalhes.ghtml",
+      "paragraphs": [
+        "Cadu Santoro, que classificou o Bahia para a Libertadores por três anos consecutivos, assume o cargo de diretor executivo no Atlético-MG.",
+        "O dirigente, que estava no Grupo City há mais de uma década, deixou o clube baiano para participar na reconstrução do Galo."
+      ],
+      "summaryMethod": "catimba-local-summary-v1",
+      "sourceTitle": "Cadu Santoro deixa o Bahia e será diretor executivo do Atlético-MG; veja detalhes",
+      "sourcePublishedAt": "2026-12-20T23:31:27Z",
+      "sourceContentSha256": "c419731667ba8e907618ea5bb8bccee5f021ca65665b28027dd05f680329ae38",
+      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
+      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
+      "generatedAt": "2026-12-21T00:09:02.844Z"
+    },
+    {
+      "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/20/saida-em-janeiro-e-50percent-de-uma-venda-entenda-o-acordo-entre-corinthians-e-yuri-alberto.ghtml",
+      "paragraphs": [
+        "O acordo entre Corinthians e Yuri Alberto prevê a permanência do atacante até 4 de janeiro. Se a venda for concluída nesse período, o clube receberá 50% do valor.",
+        "Com o acerto, a diretoria evitou um prejuízo de R$ 164 milhões ao garantir sua permanência até essa data."
+      ],
+      "summaryMethod": "catimba-local-summary-v1",
+      "sourceTitle": "Saída em janeiro e 50% de uma venda: entenda o acordo entre Corinthians e Yuri Alberto",
+      "sourcePublishedAt": "2026-12-20T23:05:15Z",
+      "sourceContentSha256": "d36ffed2f563bddc32c90f5bd70efe696a4af4fda117fd9a74dcd0edeeb9be6a",
+      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
+      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
+      "generatedAt": "2026-12-21T00:10:52.417Z"
+    },
+    {
+      "url": "https://ge.globo.com/go/futebol/noticia/2026/12/20/vila-nova-negocia-a-contratacao-do-atacante-fabinho-do-coritiba.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Jogador de 27 anos marcou um gol pelo Coxa na Série A de 2026."
+    },
+    {
+      "url": "https://ge.globo.com/go/futebol/times/goias/noticia/2026/12/20/goias-acerta-a-contratacao-do-lateral-igor-carius.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Jogador foi titular na reta final da campanha de acesso do rival Vila Nova e chega ao Verdão com contrato definitivo."
+    },
+    {
+      "url": "https://ge.globo.com/sc/futebol/times/avai/noticia/2026/12/20/avai-anuncia-a-contratacao-de-atacante-cria-do-santos-e-ex-benfica-para-2027.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Victor Andrade estava no Náutico e tem passagem pela Chapecoense no futebol catarinense."
+    },
+    {
+      "url": "https://ge.globo.com/am/futebol/times/amazonas-fc/noticia/2026/12/20/volto-muito-motivado-diz-iverton-apos-superar-lesao-e-seguir-no-amazonas.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Zagueiro de 25 anos está recuperado e permanece na Onça-pintada para 2027; defensor reforça o elenco de Aderbal Lana na preparação para o Campeonato Amazonense."
+    },
+    {
       "url": "https://ge.globo.com/sc/futebol/times/brusque/noticia/2026/12/20/lateral-esquerdo-vinicius-kaue-ex-athletico-e-selecao-de-base-e-o-novo-reforco-do-brusque.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -2816,12 +2868,6 @@
       "excerpt": "Presidente Saullo Vianna também anuncia novo programa de sócio-torcedor e inauguração de loja física para a próxima temporada."
     },
     {
-      "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/19/corinthians-busca-acordo-com-empresario-e-napoli-para-receber-ao-menos-50percent-da-venda-de-andre.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Clube detém 70% dos direitos, mas se vê com pouco poder de negociação por causa do risco de o atleta conseguir rescindir contrato na Justiça."
-    },
-    {
       "url": "https://ge.globo.com/pe/caruaru-regiao/futebol/times/central/noticia/2026/12/19/central-vence-primeiro-jogo-treino-da-pre-temporada-2027.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -3438,12 +3484,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Volante de 30 anos soma 200 partidas pelo Leão e é o jogador com mais jogos na história do clube."
-    },
-    {
-      "url": "https://ge.globo.com/futebol/times/atletico-mg/noticia/2026/12/18/volante-do-atletico-mg-entra-em-lista-de-reforcos-do-boca-juniors-segundo-jornal-argentino.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Equatoriano tem 52 partidas na temporada e terminou o ano como titular."
     },
     {
       "url": "https://ge.globo.com/futebol/times/cruzeiro/noticia/2026/12/18/cruzeiro-tem-interesse-em-repatriar-lateral-do-borussia-dortmund.ghtml",
@@ -4718,12 +4758,6 @@
       "excerpt": "Moleque Travesso disputará o Campeonato Paulista depois de quase duas décadas."
     },
     {
-      "url": "https://ge.globo.com/go/futebol/times/goias/noticia/2026/12/15/lucas-drubscky-e-apresentado-no-goias-e-rejeita-papel-de-coadjuvante-na-serie-b-precisamos-buscar-o-acesso.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Novo diretor de futebol assume Verdão em meio a cenário financeiro difícil; pré-temporada começa nesta quarta-feira."
-    },
-    {
       "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/sao-bento/noticia/2026/12/15/sao-bento-anuncia-mais-quatro-reforcos-para-a-serie-a3.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -4746,12 +4780,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Treinador terá a missão de comandar a Raposa nas disputas do Campeonato Paraibano e da Série D do Campeonato Brasileiro."
-    },
-    {
-      "url": "https://ge.globo.com/sc/futebol/times/avai/noticia/2026/12/15/avai-contrata-volante-neto-paraiba-e-atacante-vinicius-barata.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Dupla chega ao Leão da Ilha após conquistas estaduais no Paraná e em Alagoas."
     },
     {
       "url": "https://ge.globo.com/am/futebol/times/princesa-do-solimoes/noticia/2026/12/15/dirigente-do-princesa-maddy-mira-meta-do-clube-para-2027-voltar-ao-calendario-da-cbf.ghtml",
@@ -4950,12 +4978,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "MAC terá quatro competições na temporada 2027: Maranhense, Série C, Copa do Nordeste e Copa do Brasil."
-    },
-    {
-      "url": "https://ge.globo.com/ba/futebol/times/bahia/noticia/2026/12/15/bahia-anuncia-pre-temporada-na-europa-e-volta-a-manchester-apos-dois-anos.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Tricolor vai fazer terceira pré-temporada no exterior desde venda da SAF para o Grupo City."
     },
     {
       "url": "https://ge.globo.com/ma/futebol/times/sampaio-correa/noticia/2026/12/15/sampaio-correa-estreia-na-copa-maria-bonita-em-jogo-contra-o-piripiri-em-recife.ghtml",

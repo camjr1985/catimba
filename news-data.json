@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-20T22:46:14Z",
+  "updatedAt": "2026-12-21T00:05:47Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-20T22:46:14Z",
+      "lastSuccessAt": "2026-12-21T00:05:47Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-20T22:46:14Z",
+      "lastSuccessAt": "2026-12-21T00:05:47Z",
       "error": null
     }
   ],
@@ -1768,8 +1768,124 @@
   ],
   "items": [
     {
+      "id": "53f34573c604158645e4",
+      "title": "Vila Nova negocia a contratação do atacante Fabinho, do Coritiba",
+      "url": "https://ge.globo.com/go/futebol/noticia/2026/12/20/vila-nova-negocia-a-contratacao-do-atacante-fabinho-do-coritiba.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-20T23:32:17Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/p4O1gTInfJqo9_-SQSrJhM9D2Zo=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/B/A/fYWZ8kTB6ackjfgUgN1g/55501469306-0901875b30-k.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20079",
+        "coritiba"
+      ],
+      "sourceBrief": "Jogador de 27 anos marcou um gol pelo Coxa na Série A de 2026.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "f9af866e7cab05969991",
+      "title": "Cadu Santoro deixa o Bahia e será diretor executivo do Atlético-MG; veja detalhes",
+      "url": "https://ge.globo.com/mg/futebol/noticia/2026/12/20/cadu-santoro-deixa-o-bahia-e-sera-diretor-executivo-do-atletico-mg-veja-detalhes.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-20T23:31:27Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/5u6nZetre_cAhJ8DQFvPBJGBN-Q=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/8/R/gWeqvYSDC7PLlnARAbEg/55523736199-b2cc84c75c-k.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "atletico-mg",
+        "bahia"
+      ],
+      "sourceBrief": null,
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "15cc503d5c7c90549279",
+      "title": "Goiás acerta a contratação do lateral Igor Cariús",
+      "url": "https://ge.globo.com/go/futebol/times/goias/noticia/2026/12/20/goias-acerta-a-contratacao-do-lateral-igor-carius.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-20T23:14:33Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/s2KAwb0rGRSJZwsMsIyMkouS--Y=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/h/Y/NTue7wSWuA7MEGOKWXSw/55413911710-dd129c0216-3k.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20028"
+      ],
+      "sourceBrief": "Jogador foi titular na reta final da campanha de acesso do rival Vila Nova e chega ao Verdão com contrato definitivo.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "7600669a3ece50b2807f",
+      "title": "Avaí anuncia a contratação de atacante cria do Santos e ex-Benfica para 2027",
+      "url": "https://ge.globo.com/sc/futebol/times/avai/noticia/2026/12/20/avai-anuncia-a-contratacao-de-atacante-cria-do-santos-e-ex-benfica-para-2027.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-20T23:14:21Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/DqQ_9gOpQrDnAo4cwJzDbhPDP2E=/s.glbimg.com/es/ge/f/original/2015/10/22/getimage.ashx5.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20058"
+      ],
+      "sourceBrief": "Victor Andrade estava no Náutico e tem passagem pela Chapecoense no futebol catarinense.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "bb40c020808d8f160279",
+      "title": "Saída em janeiro e 50% de uma venda: entenda o acordo entre Corinthians e Yuri Alberto",
+      "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/20/saida-em-janeiro-e-50percent-de-uma-venda-entenda-o-acordo-entre-corinthians-e-yuri-alberto.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-20T23:05:15Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/fgBBgI0lNSHh-N_qepdGjZlrsow=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/B/t/emU0rmT8qb7MP6lzfZkw/rib2586.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "corinthians"
+      ],
+      "sourceBrief": "Diretoria também evitou um prejuízo financeiro de R$ 164 milhões.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "8c25844cb0303f07d513",
+      "title": "\"Volto muito motivado\", diz Iverton após superar lesão e seguir no Amazonas",
+      "url": "https://ge.globo.com/am/futebol/times/amazonas-fc/noticia/2026/12/20/volto-muito-motivado-diz-iverton-apos-superar-lesao-e-seguir-no-amazonas.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-20T23:04:41Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/GOGx0Og3kJiU1oBAHQ09Vi7RcTU=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/X/R/HiO7zaQdOPGBNJZjPFGA/559572545-18371238121146387-3217530434345186642-n.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-64052"
+      ],
+      "sourceBrief": "Zagueiro de 25 anos está recuperado e permanece na Onça-pintada para 2027; defensor reforça o elenco de Aderbal Lana na preparação para o Campeonato Amazonense.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
       "id": "1ed9b9109358c80dd056",
-      "title": "Lateral-esquerdo Vinícius Kauê, Ex-Athletico e Seleção de base, é o novo reforço do Brusque",
+      "title": "Lateral-esquerdo Vinícius Kauê, ex-Athletico e Seleção de base, é o novo reforço do Brusque",
       "url": "https://ge.globo.com/sc/futebol/times/brusque/noticia/2026/12/20/lateral-esquerdo-vinicius-kaue-ex-athletico-e-selecao-de-base-e-o-novo-reforco-do-brusque.ghtml",
       "sourceId": "ge",
       "sourceName": "ge",
@@ -4425,25 +4541,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "d644ad770dd82da1f4f7",
-      "title": "Corinthians busca acordo com empresário e Napoli para receber ao menos 50% da venda de André",
-      "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/19/corinthians-busca-acordo-com-empresario-e-napoli-para-receber-ao-menos-50percent-da-venda-de-andre.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-19T18:26:40Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/rAl-Kl5NvluPQ7cdd-BYWaqpgUU=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/C/3/fLBbTeTZ6Bo2aaaWQITA/agif26051420002298.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "corinthians"
-      ],
-      "sourceBrief": "Clube detém 70% dos direitos, mas se vê com pouco poder de negociação por causa do risco de o atleta conseguir rescindir contrato na Justiça.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "df16acf8a18bedf9f6b0",
       "title": "Demitido pelo Atlético-MG, Paulo Bracks divulga relatório e defende trabalho à frente do clube",
       "url": "https://ge.globo.com/futebol/times/atletico-mg/noticia/2026/12/19/demitido-pelo-atletico-mg-paulo-bracks-divulga-relatorio-e-defende-trabalho-a-frente-do-clube.ghtml",
@@ -6533,25 +6630,6 @@
         "mirassol"
       ],
       "sourceBrief": "Volante de 30 anos soma 200 partidas pelo Leão e é o jogador com mais jogos na história do clube.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "268448e4904cdcb56cf8",
-      "title": "Volante do Atlético-MG entra em lista de reforços do Boca Juniors, segundo jornal argentino",
-      "url": "https://ge.globo.com/futebol/times/atletico-mg/noticia/2026/12/18/volante-do-atletico-mg-entra-em-lista-de-reforcos-do-boca-juniors-segundo-jornal-argentino.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-18T17:28:20Z",
-      "topic": "futebol",
-      "region": "america-do-sul",
-      "imageUrl": "https://s2-ge.glbimg.com/cRyPB6K9zhv2ugHrriueKZYO6tw=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/e/V/AiFA3NSjyoj8XWl1BB9g/55639009736-c6f4036b27-o.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "atletico-mg"
-      ],
-      "sourceBrief": "Equatoriano tem 52 partidas na temporada e terminou o ano como titular.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -10660,25 +10738,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "bdb712c83ee8906b16e0",
-      "title": "Lucas Drubscky é apresentado no Goiás e rejeita papel de coadjuvante na Série B: \"Precisamos buscar o acesso\"",
-      "url": "https://ge.globo.com/go/futebol/times/goias/noticia/2026/12/15/lucas-drubscky-e-apresentado-no-goias-e-rejeita-papel-de-coadjuvante-na-serie-b-precisamos-buscar-o-acesso.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-15T20:20:23Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/04eKuUF02Mnuxt7XBR2RLdqFiF4=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/D/5/ExEGiIRB2KL6CfMZQB4Q/23.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20028"
-      ],
-      "sourceBrief": "Novo diretor de futebol assume Verdão em meio a cenário financeiro difícil; pré-temporada começa nesta quarta-feira.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "9318c016a72d7482a93a",
       "title": "São Bento anuncia mais quatro reforços para a Série A3",
       "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/sao-bento/noticia/2026/12/15/sao-bento-anuncia-mais-quatro-reforcos-para-a-serie-a3.ghtml",
@@ -10751,25 +10810,6 @@
         "ge-347"
       ],
       "sourceBrief": "Treinador terá a missão de comandar a Raposa nas disputas do Campeonato Paraibano e da Série D do Campeonato Brasileiro.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "5405ebdf4b810c89fc74",
-      "title": "Avaí contrata volante Neto Paraíba e atacante Vinícius Barata",
-      "url": "https://ge.globo.com/sc/futebol/times/avai/noticia/2026/12/15/avai-contrata-volante-neto-paraiba-e-atacante-vinicius-barata.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-15T19:59:10Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/qMdWT5QC_BU4bz01lz_Yk1B6BY0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2025/C/h/3wUwzSQ2O5PJKpLu8IRQ/whatsapp-image-2025-03-18-at-22.40.38.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20058"
-      ],
-      "sourceBrief": "Dupla chega ao Leão da Ilha após conquistas estaduais no Paraná e em Alagoas.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -11396,25 +11436,6 @@
         "cbf-20056"
       ],
       "sourceBrief": "MAC terá quatro competições na temporada 2027: Maranhense, Série C, Copa do Nordeste e Copa do Brasil.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "df38f5f83aef0fb61b85",
-      "title": "Bahia anuncia pré-temporada na Europa e volta a Manchester após três anos",
-      "url": "https://ge.globo.com/ba/futebol/times/bahia/noticia/2026/12/15/bahia-anuncia-pre-temporada-na-europa-e-volta-a-manchester-apos-dois-anos.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-15T12:21:38Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/YHNL6y5Eu2YPCYbYMiy68a3Fynw=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2024/W/9/AYZgdeTqAZfMuxAbOfVg/guardiola.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "bahia"
-      ],
-      "sourceBrief": "Tricolor vai fazer terceira pré-temporada no exterior desde venda da SAF para o Grupo City.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
