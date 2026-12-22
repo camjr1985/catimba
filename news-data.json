@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-22T02:22:53Z",
+  "updatedAt": "2026-12-22T04:10:45Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-22T02:22:53Z",
+      "lastSuccessAt": "2026-12-22T04:10:45Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-22T02:22:53Z",
+      "lastSuccessAt": "2026-12-22T04:10:45Z",
       "error": null
     }
   ],
@@ -1768,6 +1768,23 @@
   ],
   "items": [
     {
+      "id": "f6927a292eea892161f3",
+      "title": "Instituto Paradesportivo abre 220 vagas para aulas gratuitas no Amazonas",
+      "url": "https://ge.globo.com/am/noticia/2026/12/22/instituto-paradesportivo-abre-220-vagas-para-aulas-gratuitas-no-amazonas.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-22T03:04:53Z",
+      "topic": "esportes",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/kI3BeqX3pD095pAfC4FVsA36yUk=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/Z/b/XXtbB9RUuQ8OaOrlEeAQ/1002298017.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Projeto Campeões da Floresta oferece jiu-jitsu e tênis de mesa para crianças, adolescentes e pessoas com deficiência em quatro municípios.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
       "id": "7258174cc23572c0f41d",
       "title": "Maranhão anuncia retorno do atacante Clessione para a temporada de 2027",
       "url": "https://ge.globo.com/ma/futebol/times/maranhao/noticia/2026/12/21/maranhao-anuncia-retorno-do-atacante-clessione-para-a-temporada-de-2027.ghtml",
@@ -1837,6 +1854,25 @@
         "flamengo"
       ],
       "sourceBrief": "Americano rescindiu o contrato menos de um mês após a chegada ao Rubro-Negro.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "cf5d98433228b435eb19",
+      "title": "Presidente eleito do Corinthians quer venda de naming rights da Arena por mais de R$ 1 bilhão",
+      "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/21/presidente-eleito-do-corinthians-quer-venda-de-naming-rights-da-arena-por-mais-de-r-1-bilhao.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-22T00:59:47Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/MEzSXG_QDU1jhACGrsB0JkAdesM=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/d/z/a9Yh44T8qvXfrG0u8eFw/rib4356.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "corinthians"
+      ],
+      "sourceBrief": null,
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -3512,23 +3548,6 @@
         "atletico-mg"
       ],
       "sourceBrief": "Dirigente acumula 13 anos de experiência em uma das maiores franquias do futebol mundial; último trabalho foi no Bahia.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "67fe140e6684e87d2a7c",
-      "title": "Santa Catarina fica no top-5 do Brasileiro de Seleções de vôlei",
-      "url": "https://ge.globo.com/sc/volei/noticia/2026/12/21/santa-catarina-fica-no-top-5-do-brasileiro-de-selecoes-de-volei.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-21T15:34:38Z",
-      "topic": "esportes",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/jIAGcvXzRC9lOyMy6sTp1zoF13U=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/1/B/KzzB3wShCfahRMlqOA3g/015a3605.jpg.jpeg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "A Seleção Catarinense Sub-18 Feminina encerrou a participação na Divisão Especial.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
