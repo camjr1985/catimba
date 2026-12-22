@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-21T23:35:04.944Z",
+  "updatedAt": "2026-12-22T01:45:30.000Z",
   "items": [
     {
       "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/novorizontino/noticia/2026/11/30/novorizontino-oficializa-renovacao-com-o-tecnico-enderson-moreira.ghtml",
@@ -1776,20 +1776,6 @@
       "generatedAt": "2026-12-19T14:35:58.670Z"
     },
     {
-      "url": "https://ge.globo.com/futebol/times/atletico-mg/noticia/2026/12/19/demitido-pelo-atletico-mg-paulo-bracks-divulga-relatorio-e-defende-trabalho-a-frente-do-clube.ghtml",
-      "paragraphs": [
-        "Paulo Bracks, ex-gestor do Atlético-MG, divulgou um relatório detalhando resultados expressivos em 2026, incluindo títulos nas categorias de base e avanços nas fases finais de torneios principais. O clube foi o segundo que mais entrou em campo no Brasil, terminando em 4° no Ranking CBF e 5° no Ranking Conmebol.",
-        "O Galo conquistou títulos importantes na base e avançou nas fases finais de torneios principais no ano."
-      ],
-      "summaryMethod": "catimba-local-summary-v1",
-      "sourceTitle": "Demitido pelo Atlético-MG, Paulo Bracks divulga relatório e defende trabalho à frente do clube",
-      "sourcePublishedAt": "2026-12-19T18:23:42Z",
-      "sourceContentSha256": "f009b8f33af17b615a50abd9c9f16e42a520910f56a5c9d550e008741446b81c",
-      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
-      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
-      "generatedAt": "2026-12-19T18:50:14.880Z"
-    },
-    {
       "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/19/o-que-muda-no-vasco-com-o-fim-da-supervisao-da-recuperacao-judicial-entenda-proximos-passos.ghtml",
       "paragraphs": [
         "A decisão judicial que encerrou a supervisão da recuperação judicial do Vasco dá à SAF autonomia para gerir financeiramente o clube, marcando um passo importante em sua reorganização financeira.",
@@ -1930,20 +1916,6 @@
       "generatedAt": "2026-12-21T00:09:02.844Z"
     },
     {
-      "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/20/saida-em-janeiro-e-50percent-de-uma-venda-entenda-o-acordo-entre-corinthians-e-yuri-alberto.ghtml",
-      "paragraphs": [
-        "O acordo entre Corinthians e Yuri Alberto prevê a permanência do atacante até 4 de janeiro. Se a venda for concluída nesse período, o clube receberá 50% do valor.",
-        "Com o acerto, a diretoria evitou um prejuízo de R$ 164 milhões ao garantir sua permanência até essa data."
-      ],
-      "summaryMethod": "catimba-local-summary-v1",
-      "sourceTitle": "Saída em janeiro e 50% de uma venda: entenda o acordo entre Corinthians e Yuri Alberto",
-      "sourcePublishedAt": "2026-12-20T23:05:15Z",
-      "sourceContentSha256": "d36ffed2f563bddc32c90f5bd70efe696a4af4fda117fd9a74dcd0edeeb9be6a",
-      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
-      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
-      "generatedAt": "2026-12-21T00:10:52.417Z"
-    },
-    {
       "url": "https://ge.globo.com/rs/futebol/times/gremio/noticia/2026/12/21/com-saidas-e-um-reforco-gremio-inicia-reformulacao-e-mudara-todo-ataque-saiba.ghtml",
       "paragraphs": [
         "Grêmio reformula ataque, com saídas de dois jogadores e negociação travada de outro. Bruno Rodrigues foi anunciado, e João Klauss está próximo de ser confirmado como reforço.",
@@ -2054,6 +2026,54 @@
       "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
       "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
       "generatedAt": "2026-12-21T23:35:04.944Z"
+    },
+    {
+      "url": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/12/21/palmeiras-tem-a-craque-do-paulistao-feminino-e-domina-selecao-do-torneio-veja-lista.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Goleira Natascha foi o grande destaque da noite, faturando dois troféus na mesma premiação."
+    },
+    {
+      "url": "https://ge.globo.com/basquete/nbb/noticia/2026/12/21/flamengo-vence-osasco-pouco-depois-de-anunciar-a-saida-de-anton-cook.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Americano rescindiu o contrato menos de um mês após a chegada ao Rubro-Negro."
+    },
+    {
+      "url": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/12/21/conselho-do-palmeiras-aprova-orcamento-de-2027-com-r-13-bilhao-em-receitas-e-superavit.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Verdão projeta terminar o próximo ano com superávit de R$ 4,5 milhões."
+    },
+    {
+      "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/21/presidente-eleito-do-corinthians-critica-postura-de-yuri-alberto-ingratidao-absurda-dele.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Sergio Janikian diz que atacante está saindo do clube pela porta dos fundos: \"Sem o mínimo retorno financeiro de tudo aquilo que investimos nele\"."
+    },
+    {
+      "url": "https://ge.globo.com/pe/futebol/times/santa-cruz/noticia/2026/12/21/santa-cruz-oficializa-goleiro-gabriel-mesquita-o-13o-reforco-para-2027.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Jogador fará sombra ao concorrente da posição, Matheus Albino."
+    },
+    {
+      "url": "https://ge.globo.com/pa/futebol/times/paysandu/noticia/2026/12/21/heroi-do-sub-20-giovani-celebra-titulo-e-vira-a-chave-no-profissional-do-paysandu-nao-vai-faltar-entrega.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Meia de 19 anos fez gol no tempo normal, converteu o pênalti decisivo na final e agora mira espaço no time principal para a temporada."
+    },
+    {
+      "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/21/santos-anuncia-a-renovacao-de-contrato-de-neymar.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Atacante acerta permanência no clube até o fim de 2027."
+    },
+    {
+      "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/futebol/paulista-serie-a3/paulista-serie-a4/noticia/2026/12/21/serie-a4-do-paulista-de-2027-divulga-tabela-basica-confira-os-jogos.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Regionalizada em dois grupos, competição está prevista para começar em 14 de fevereiro."
     },
     {
       "url": "https://ge.globo.com/pe/futebol/times/nautico/noticia/2026/12/21/nautico-oficializa-retorno-do-volante-marco-antonio.ghtml",
@@ -2554,12 +2574,6 @@
       "excerpt": "Clube monta um novo elenco para a próxima temporada."
     },
     {
-      "url": "https://ge.globo.com/volei/noticia/2026/12/21/bicampea-olimpica-fabi-claudino-anuncia-gravidez-de-gemeas-coracao-cheio-de-amor-e-gratidao.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Em publicação nas redes sociais, ex-jogadora de vôlei celebra crescimento da família e revela nomes das filhas: Zuri e Serena."
-    },
-    {
       "url": "https://ge.globo.com/sc/futebol/noticia/2026/12/21/coritiba-enfrenta-equipe-de-serie-d-em-amistoso-nesta-quarta-feira.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -2872,12 +2886,6 @@
       "excerpt": "Clube carioca tem cinco atletas com vínculo até 31 de dezembro, e tendência por saídas se relaciona com menor folha salarial na Série B."
     },
     {
-      "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/21/yuri-alberto-prioriza-europa-mas-nao-descarta-seguir-no-brasil-depois-de-acordo-com-corinthians.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Ainda sem propostas, atacante recebeu sondagens de clubes europeus nas últimas semanas."
-    },
-    {
       "url": "https://ge.globo.com/futebol/times/flamengo/noticia/2026/12/21/flamengo-prioriza-base-em-chegada-de-barroca-e-projeta-melhor-aproveitamento-de-jovens.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -2998,12 +3006,6 @@
       "excerpt": "Galo segue com testes e atualiza relação depois de ter duelo contra o Fluminense-PI sub-20 cancelado."
     },
     {
-      "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/20/yuri-alberto-se-despede-do-corinthians-depois-de-acordo-jamais-sairia-pela-porta-dos-fundos.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Atacante cumprirá contrato com o clube até 4 de janeiro: \"Saio de cabeça erguida\", diz."
-    },
-    {
       "url": "https://ge.globo.com/pa/futebol/times/tuna-luso/noticia/2026/12/20/com-velhos-conhecidos-reforcos-e-mais-base-tuna-define-elenco-para-2027.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -3028,12 +3030,6 @@
       "excerpt": "Técnico do Tubarão avalia primeira semana de preparação e destaca os cuidados para acelerar os trabalhos antes da estreia contra o Manauara, pelo Campeonato Amazonense."
     },
     {
-      "url": "https://ge.globo.com/sp/campinas-e-regiao/futebol/futebol-feminino/paulista-feminino/noticia/2026/12/20/palmeiras-se-torna-maior-campeao-do-paulistao-feminino-veja-lista.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Palestrinas, agora com cinco títulos, passam Corinthians e Santos."
-    },
-    {
       "url": "https://ge.globo.com/ac/futebol/times/atletico-ac/noticia/2026/12/20/atletico-ac-goleia-time-amador-em-1o-amistoso-de-pre-temporada-visando-acreano-2027.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -3050,12 +3046,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Dirigente destaca presença de atletas estrangeiras e brasileiras no grupo de 27 jogadoras e projeta equipe competitiva para estreia no Brasileirão Feminino."
-    },
-    {
-      "url": "https://palmeiras.com.br/noticias/palmeiras-vence-ferroviaria-e-conquista-pentacampeonato-do-paulistao-f/",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Os gols foram marcados por rena Carolina, Glaucia e Lorena Benítez."
     },
     {
       "url": "https://ge.globo.com/al/futebol/times/csa/noticia/2026/12/20/gomez-vai-bem-nos-testes-e-csa-ja-tem-previsao-otimista-para-estreia.ghtml",
@@ -3268,12 +3258,6 @@
       "excerpt": "Tigre estreia em casa contra o Coritiba e fecha participação diante do Juventude."
     },
     {
-      "url": "https://ge.globo.com/futebol/times/flamengo/noticia/2026/12/20/barroca-explica-trabalho-como-guardiao-e-revela-recado-de-bap-sua-vida-agora-pertence-ao-flamengo.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Coordenador técnico falou sobre as atribuições que terá no dia a dia da nova estrutura do futebol rubro-negro."
-    },
-    {
       "url": "https://ge.globo.com/pr/futebol/times/athletico-pr/noticia/2026/12/20/brasileirao-2027-confira-a-tabela-completa-com-jogos-do-athletico.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -3302,12 +3286,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Atacante pertencia ao Palmeiras, mas defendeu o Cruzeiro na última temporada."
-    },
-    {
-      "url": "https://ge.globo.com/ma/futebol/futebol-feminino/noticia/2026/12/20/sampaio-goleia-vitoria-por-7-a-0-e-avanca-a-semifinal-da-copa-maria-bonita.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Tricolor maranhense garante classificação como melhor segundo colocado e enfrenta o Sport por vaga na decisão."
     },
     {
       "url": "https://ge.globo.com/pb/futebol/times/atletico-pb/noticia/2026/12/20/joao-neto-e-confirmado-como-substituto-de-higor-cesar-no-comando-do-atletico-pb.ghtml",
@@ -3766,12 +3744,6 @@
       "excerpt": "Comentarista Cabral Neto avalia busca do clube pernambucano por treinador e aponta consequências da demora no planejamento para 2027."
     },
     {
-      "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/19/agora-zagueiro-willian-arao-explica-atrito-com-cuca-traca-metas-e-ve-santos-pronto-para-a-libertadores.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Em entrevista ao ge, jogador comenta mudança de posição, considera discussão com técnico superada e se mostra impressionado com revelações que integram elenco profissional."
-    },
-    {
       "url": "https://ge.globo.com/futebol/times/cruzeiro/noticia/2026/12/19/kaio-jorge-fecha-2026-com-mais-gols-que-os-outros-11-atacantes-do-cruzeiro-juntos-veja.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -4190,12 +4162,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Com orçamento mais enxuto no próximo ano, clube não deve realizar novas intervenções no CT."
-    },
-    {
-      "url": "https://ge.globo.com/pe/futebol/times/santa-cruz/noticia/2026/12/18/campeoes-juntos-na-base-do-flamengo-thiago-ennes-ganha-aval-de-ze-ricardo-no-santa-cruz.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Lateral e técnico voltam a trabalhar juntos após conquista da Copinha de 2016 no clube carioca."
     },
     {
       "url": "https://ge.globo.com/am/futebol/times/amazonas-fc/noticia/2026/12/18/o-que-me-fez-voltar-foi-o-projeto-e-a-cidade-destaca-bruno-raimres-apos-renovar-com-o-amazonas.ghtml",
