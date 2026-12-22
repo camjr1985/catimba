@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-22T01:45:30Z",
+  "updatedAt": "2026-12-22T02:22:53Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-22T01:45:30Z",
+      "lastSuccessAt": "2026-12-22T02:22:53Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-22T01:45:30Z",
+      "lastSuccessAt": "2026-12-22T02:22:53Z",
       "error": null
     }
   ],
@@ -1767,6 +1767,42 @@
     }
   ],
   "items": [
+    {
+      "id": "7258174cc23572c0f41d",
+      "title": "Maranhão anuncia retorno do atacante Clessione para a temporada de 2027",
+      "url": "https://ge.globo.com/ma/futebol/times/maranhao/noticia/2026/12/21/maranhao-anuncia-retorno-do-atacante-clessione-para-a-temporada-de-2027.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-22T02:13:40Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/ItfoLvwptJrktl3pDBFaAtR_2iU=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2025/M/S/xcfcUUQSOitwPAdTAt0A/fim-do-primeiro-tempo-maranhao-3x0-tuna-lusoavante-maranhao-iuryoliveirafoto.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20043"
+      ],
+      "sourceBrief": "O jogador retorna ao clube após passagens por São José-SP e Manauara-AM e chega para reforçar o setor ofensivo da equipe.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "c2f1bd007d9d1018b387",
+      "title": "Minas vence Praia Clube de virada e assume 3º lugar da Superliga Feminina",
+      "url": "https://ge.globo.com/mg/triangulo-mineiro/volei/noticia/2026/12/21/minas-vence-praia-clube-de-virada-e-assume-3o-lugar-da-superliga-feminina.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-22T02:09:03Z",
+      "topic": "esportes",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/3Cvu8ga6LSNtBVLEhpO_aWe0Ksk=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/e/c/BTGGBfQBuzIg4WmW9VdQ/55722065199-b7b3497e2b-k.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "No clássico Pão de Queijo, disputado na Arena Minas, em Belo Horizonte, o time da casa venceu por 3 sets a 1.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
     {
       "id": "a0af3b010c230af80ec1",
       "title": "Palmeiras tem a craque do Paulistão Feminino e domina seleção do torneio; veja lista",
@@ -12310,25 +12346,6 @@
         "ge-1363"
       ],
       "sourceBrief": "Atacante Wilson Júnior, ex-Bahia e Coritiba, está entre os reforços confirmados pelo Trovão Azul para a disputa do Campeonato Paraibano.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "18009bf3c1af70915b63",
-      "title": "\"Vamos brigar pelos primeiros lugares\", projeta Sérgio Duarte ao iniciar pré-temporada no Princesa",
-      "url": "https://ge.globo.com/am/futebol/times/princesa-do-solimoes/noticia/2026/12/14/vamos-brigar-pelos-primeiros-lugares-projeta-sergio-duarte-ao-iniciar-pre-temporada-no-princesa.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-15T02:07:05Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/xfu4wmXC6rd2g4zvUCI4_GVs-QY=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/3/W/B48QUWSjKW1dupG9AElg/whatsapp-image-2026-12-14-at-11.40.12.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "ge-2924"
-      ],
-      "sourceBrief": "Treinador comanda primeiro período de atividades no Gilbertão, em Manacapuru; elenco conta com 23 atletas para a temporada 2027.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
