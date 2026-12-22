@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-22T22:25:48Z",
+  "updatedAt": "2026-12-22T23:39:41Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-22T22:25:48Z",
+      "lastSuccessAt": "2026-12-22T23:39:41Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-22T22:25:48Z",
+      "lastSuccessAt": "2026-12-22T23:39:41Z",
       "error": null
     }
   ],
@@ -1767,6 +1767,211 @@
     }
   ],
   "items": [
+    {
+      "id": "c807b7e422bee742fb73",
+      "title": "Juventude desiste da contratação do volante Rezende, ex-Bahia; entenda",
+      "url": "https://ge.globo.com/rs/futebol/times/juventude/noticia/2026/12/22/juventude-desiste-da-contratacao-do-volante-rezende-ex-bahia-entenda.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-22T23:19:58Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/enAkyidRBub8X3tkoO2-PVk7qNU=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2024/S/n/sFbwB2T5OSzMmGLlaAww/53577160441-b9ff30aad8-k.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20027"
+      ],
+      "sourceBrief": "Jogador não foi aprovado nos exames médicos.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "0ae54d480b9e9025f1a9",
+      "title": "Lazio vence a Inter de Milão e conquista a Supercopa da Itália pela sexta vez",
+      "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/22/lazio-vence-a-inter-de-milao-e-conquista-a-supercopa-da-italia-pela-sexta-vez.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-22T23:15:41Z",
+      "topic": "futebol",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/puETRdD3LOxpl-jnRAKGAywmLcs=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/j/e/IAvbGAS7Kn4DGIBCgMHg/2026-12-22t215903z-1415347588-up1emcm1p2et7-rtrmadp-3-soccer-italy-int-laz.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Líder invicta do Campeonato Italiano, equipe de Gattuso leva a melhor sobre os atuais campeões nacionais com dois gols de Isaksen.",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
+      "id": "2c04fa0014894aa26bb7",
+      "title": "Com dois acessos à Série B, Michel Douglas projeta o terceiro pelo ASA",
+      "url": "https://ge.globo.com/al/futebol/times/asa/noticia/2026/12/22/com-dois-acessos-a-serie-b-michel-douglas-projeta-o-terceiro-pelo-asa.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-22T23:14:04Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/hQkhstDw8rR1pgljfTK_yRiuZAg=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/z/V/GIsZ35SC2hF58OXt1FCA/whatsapp-image-2026-12-21-at-17.46.12.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20108"
+      ],
+      "sourceBrief": "Centroavante foi um dos destaques do clube arapiraquense no vice-campeonato da Quarta Divisão.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "942826bb57f3438ca72b",
+      "title": "Imperatriz enfrenta Águia de Marabá em amistoso preparatório para a temporada 2027",
+      "url": "https://ge.globo.com/ma/futebol/times/imperatriz/noticia/2026/12/22/imperatriz-enfrenta-aguia-de-maraba-em-amistoso-preparatorio-para-a-temporada-2027.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-22T23:10:16Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/2TlLwZpIyrjhwJmAwIb_9llKCtw=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/U/K/8ce5w7RMa5fMfyxo5DMg/o-mais-querido-da-regiao-tocantina-concluiu-mais-uma-semana-de-pre-temporada-dando-sequencia-ao.png",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20372"
+      ],
+      "sourceBrief": "A partida será disputada no estádio Frei Epifânio D'Abadia, em Imperatriz. Para acompanhar o confronto, os torcedores deverão doar 1 kg de alimento não perecível.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "306ffda2f121fc8fc4cc",
+      "title": "Após um ano parado, Nathan chega ao Avaí apto fisicamente para o retorno aos gramados: \"Não deixei de treinar, me sinto bem\"",
+      "url": "https://ge.globo.com/sc/futebol/times/avai/noticia/2026/12/22/mesmo-um-ano-parado-nathan-chega-ao-avai-apto-fisicamente-para-o-retorno-aos-gramados-nao-deixei-de-treinar-me-sinto-bem.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-22T23:05:18Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/rJHOuKtDhFvge8YQD_JXedGLdS4=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/W/m/ydTwr3SCKvEWpeabAXpA/nathan-meia-do-avai-e-apresentado.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20058"
+      ],
+      "sourceBrief": "Jogador foi apresentado pelo Leão nesta terça-feira e falou sobre os desafios no clube.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "456041933f31763dacde",
+      "title": "Maranhão vai apresentar novos uniformes para a temporada de 2027",
+      "url": "https://ge.globo.com/ma/futebol/times/maranhao/noticia/2026/12/22/maranhao-vai-apresentar-novos-uniformes-para-a-temporada-de-2027.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-22T22:48:38Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/zImTJKR5YkmhhixdYccFB-NSUSU=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/n/3/Gygw0LTJA0B4BG016OAQ/tudo-pronto-aqui-na-arena-pernambuco-o-quadricolor-enfrenta-o-santa-cruz-pe-pelo-cbfser.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20043"
+      ],
+      "sourceBrief": "A iniciativa também busca aproximar o clube da torcida em meio aos preparativos para o próximo ano do Demolidor de Cartazes.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "9bdae56df73e4cc80a83",
+      "title": "Wander avalia equipes do futebol amazonense: \"Melhorou bastante a competitividade\"",
+      "url": "https://ge.globo.com/am/futebol/times/manaus/noticia/2026/12/22/wander-avalia-equipes-do-futebol-amazonense-melhorou-bastante-a-competitividade.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-22T22:43:46Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/usnKmI7WxrpVDfcEGFfBA8JXXhE=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/T/K/ixb40gR5mMe6UEgAMvBw/931316028-1831645741971123-5524439435862585773-n.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-52844"
+      ],
+      "sourceBrief": "Campeão estadual pelo Manaus em 2018, meia-atacante retorna ao clube oito anos depois e destaca mudanças no cenário do futebol da Região Norte.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "87ac7d5c035728681584",
+      "title": "Mozart, técnico do Mirassol, sofre acidente de carro em rodovia do Paraná",
+      "url": "https://ge.globo.com/pr/futebol/noticia/2026/12/22/mozart-tecnico-do-mirassol-sofre-acidente-de-carro-em-rodovia-do-parana.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-22T22:38:28Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/cMXXhAud8hkg4bWJIxDvjJC6RoQ=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/t/2/PHdWAATtKXnCuvE8ZtXg/02-2-.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Treinador não se feriu em colisão do veículo dele com caminhões nesta terça-feira.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "9a94336185a75d932fef",
+      "title": "Após quatro temporadas, Kate Tapia se despede do Palmeiras",
+      "url": "https://palmeiras.com.br/noticias/apos-quatro-temporadas-kate-tapia-se-despede-do-palmeiras/",
+      "sourceId": "palmeiras",
+      "sourceName": "Palmeiras Oficial",
+      "publishedAt": "2026-12-22T22:34:48Z",
+      "topic": "palmeiras",
+      "region": "brasil",
+      "imageUrl": "https://www.palmeiras.com.br/wp-content/uploads/2026/12/fm_4504-1024x576.jpg",
+      "imageCredit": "Fabio Menotti/Palmeiras/by Canon",
+      "clubIds": [
+        "palmeiras"
+      ],
+      "sourceBrief": "O Palmeiras comunica nesta terça-feira (22) que a goleira Kate Tapia não seguirá no clube em 2026.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "1cefcb2430602041ba59",
+      "title": "Cuiabá prevê orçamento de R$ 60 milhões para 2027 e mantém investimento elevado na base",
+      "url": "https://ge.globo.com/mt/futebol/times/cuiaba/noticia/2026/12/22/cuiaba-preve-orcamento-de-r-60-milhoes-para-2027-e-mantem-investimento-elevado-na-base.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-22T22:28:51Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/gPhl-6Kf-kxyQ8f4tmhxFIsrdbk=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/J/X/7kzBwHS3Wmj5gAwMMCTQ/55475773900-45d446a7b9-b.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20800"
+      ],
+      "sourceBrief": "Presidente Cristiano Dresch detalha planejamento financeiro do clube, prevê R$ 18 milhões para o futebol profissional e critica inflação salarial no mercado brasileiro.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "085ab6bce5aed6660e0f",
+      "title": "Jogadores do Corinthians não queriam reapresentação neste ano devido a atrasos salariais",
+      "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/22/corinthians-muda-data-da-reapresentacao-elenco-queria-voltar-so-em-2027-devido-a-atrasos-salariais.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-22T22:26:27Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/rEaaYCqtHRcj6726MqJ46O1Z5cA=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/a/x/ZcZ9ToSp6cU2p5cyFOGg/249855.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "corinthians"
+      ],
+      "sourceBrief": null,
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
     {
       "id": "e6e4109b6819ec99ea8d",
       "title": "Luminense anuncia retorno de Tony Love para o Campeonato Maranhense de 2027",
@@ -3578,6 +3783,23 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
+      "id": "644e7c4dd126a9eebcdd",
+      "title": "São José apresenta elenco para 2027 após reestruturação do centro de treinamento",
+      "url": "https://ge.globo.com/ap/noticia/2026/12/22/sao-jose-apresenta-elenco-para-2027-apos-reestruturacao-do-centro-de-treinamento.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-22T15:14:52Z",
+      "topic": "esportes",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/LqPIHzMjjo_A_5NULV9xWcOPW8w=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/o/e/9SNPTMQMAUO7Xs0sUUVg/938880889-1888977085457871-1870248080473528307-n.jfif",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Vice-campeão amapaense mantém Breno Nery no comando, anuncia reforços e renovações para uma temporada com Amapazão, Copa do Brasil e Série D.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
       "id": "26a0c5ea3cb051e0aa29",
       "title": "Corinthians reintegra o lateral-direito Léo Maná",
       "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/22/corinthians-reintegra-o-lateral-direito-leo-mana.ghtml",
@@ -3800,25 +4022,6 @@
         "fluminense"
       ],
       "sourceBrief": "Tricolor reduz baixas médicas de 44 (2025) para 32 na atual temporada. Atacante e volante ficam no departamento médico em três oportunidades cada.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "ba8e05870c3006bee950",
-      "title": "Time da Série A com mais lesões, Corinthians tem Memphis como o jogador que mais vezes foi ao DM",
-      "url": "https://ge.globo.com/gato-mestre/noticia/2026/12/22/time-da-serie-a-com-mais-lesoes-corinthians-tem-memphis-como-o-jogador-que-mais-vezes-foi-ao-dm.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-22T14:50:00Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/xAsZzyBtbq-864F8OhLfubkPfj0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/L/v/FaFeFBTiKt4ACEwfDQRw/rib3756.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "corinthians"
-      ],
-      "sourceBrief": "Timão tem 49 baixas médicas e registra alta de 14% em 2026.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -4921,6 +5124,23 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
+      "id": "a1b6c5208a101d9a5ef4",
+      "title": "Reserva brilha, e Patriots viram contra Chiefs faltando 8 segundos em noite apagada de Mahomes",
+      "url": "https://ge.globo.com/futebol-americano/nfl/noticia/2026/12/22/reserva-brilha-e-patriots-viram-contra-chiefs-faltando-8-segundos-em-noite-apagada-de-mahomes.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-22T04:43:55Z",
+      "topic": "esportes",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/RaajaSuzPwzhMf_1U322qrS_KWM=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/G/h/xoaoBsTJub20780GSJ2w/2026-12-22t002434z-1993915387-mt1usatoday30644604-rtrmadp-3-nfl-new-england-patriots-at-kansas-city-chiefs.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Tommy DeVito lança dois touchdowns e lidera game-winning drive fora de casa, enquanto quarterback de Kansas City tem atuação para se esquecer.",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
       "id": "9d5051f1d44677493888",
       "title": "Homem que invadiu CT do Bayern para falar com Kimmich foge de clínica e vai à casa do jogador",
       "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/22/homem-que-invadiu-ct-do-bayern-para-falar-com-kimmich-foge-de-clinica-e-vai-a-casa-do-jogador.ghtml",
@@ -5857,23 +6077,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "c0c84a401dd3d7dff298",
-      "title": "Arena Batistão terá média de um jogo a cada dois dias nas primeiras rodadas do Sergipano",
-      "url": "https://ge.globo.com/se/futebol/campeonato-sergipano/noticia/2026/12/21/arena-batistao-recebera-um-jogo-a-cada-dois-dias-nas-primeiras-rodadas-do-sergipano.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-21T18:09:00Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/ZQq-AswMMFOYke_-Hy5XtL4Ek3k=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/D/T/KdGbRAR86pUiy7Vm3mrQ/55148055481-77237b24b8-o.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Maior estádio do futebol sergipano, que passou por impasses após problemas estruturais, terá sete jogos nos 16 primeiros dias do torneio.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "56869726887b7145b61c",
       "title": "Quem é Marcelo Sant'Ana, novo executivo de futebol do Fortaleza? Veja",
       "url": "https://ge.globo.com/ce/futebol/times/fortaleza/noticia/2026/12/21/quem-e-marcelo-santana-novo-executivo-de-futebol-do-fortaleza-veja.ghtml",
@@ -5926,23 +6129,6 @@
         "ge-1360"
       ],
       "sourceBrief": "Atleta é o 19º confirmado no Galo da Japi para a Série A3 2027.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "ad77795fe21def608f3e",
-      "title": "Batalhão define data de embarque para disputa da Copinha 2027",
-      "url": "https://ge.globo.com/to/futebol/times/batalhao/noticia/2026/12/21/batalhao-define-data-de-embarque-para-disputa-da-copinha-2027.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-21T17:26:18Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/frnzarudn7d5AHP0fhybJPAX6Rs=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/R/m/IKm8HcTyeuqvQIB9tBqw/copia-de-foto-e-montagem-vertical-32-.png",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "O time palmense faz parte do Grupo 27, ao lado de Osasco Sporting-SP, Fluminense-RJ e Fast-AM. A chave tem sede em Osasco.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -7052,23 +7238,6 @@
         "world-espn-360"
       ],
       "sourceBrief": "Administrado por grupo contestado, clube inglês acumula trocas de treinadores, contratações improdutivas e dívidas desde a saída de Ferguson; fracasso esportivo pode levar ao rebaixamento.",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
-    },
-    {
-      "id": "06a7759583a906cc0df2",
-      "title": "Copa Feminina de 2027: venda de ingressos para o público geral começa nesta segunda",
-      "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/21/copa-feminina-de-2027-venda-de-ingressos-para-o-publico-geral-comeca-nesta-segunda.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-21T03:00:00Z",
-      "topic": "futebol",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/Z7Wa27xzyTwH0ymUEkqlAK__wqA=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/q/Q/gpR840RZqA12fXDlwwnQ/a2.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Terceira etapa da comercialização abre às 10h (horário de Brasília), com novas remessas de ingressos individuais de todas as categorias.",
       "author": null,
       "displayTimeZone": "Europe/Lisbon",
       "displayTimeZoneLabel": "Lisboa"
@@ -8806,25 +8975,6 @@
         "ge-3434"
       ],
       "sourceBrief": "Jovem de 20 anos chega ao Carcará após se destacar no sub-20 do Bugre.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "b05e2ae6df81219b2056",
-      "title": "“Eu não levei o clube sozinho para a Série C”, diz Bernardo Pessi, presidente do Avaí",
-      "url": "https://ge.globo.com/sc/futebol/times/avai/noticia/2026/12/19/eu-nao-levei-o-clube-sozinho-para-a-serie-c-diz-bernardo-pessi-presidente-do-avai.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-19T13:00:00Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/ytNY5U0DdMhY2TyACwCySr5itAw=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/Z/x/KiFT8FSHS88MXiprEUPA/55688331563-86b823c5cf-k.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20058"
-      ],
-      "sourceBrief": "Dirigente explica demissões e revela folha salarial do Avaí para 2027.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -11995,102 +12145,6 @@
       "author": null,
       "impactStartedAt": "2026-12-16T20:27:10.622Z",
       "impactUntil": "2026-12-18T20:27:10.622Z",
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "b8bd312ed60493669b69",
-      "title": "Copinha 2027: Cuiabá e Paulistano conhecem datas e horários dos jogos",
-      "url": "https://ge.globo.com/mt/futebol/copa-sp-de-futebol-junior/noticia/2026/12/15/copinha-2027-cuiaba-e-paulistano-conhecem-datas-e-horarios-dos-jogos.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-15T23:17:56Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/ilbUIlN9vaq1oH9QyZ7eGA2aG6g=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/3/y/JJ9kHTT5W83imGRZPB2Q/img-7664.jpg.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20800"
-      ],
-      "sourceBrief": "Campeão mato-grossense sub-20, Cuiabá disputa a 10ª edição do torneio, enquanto Paulistano fará estreia na competição.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "368f2882d91811b98c50",
-      "title": "ASA recebe novo contato do Vitória e reabre negociação por Alex Bruno",
-      "url": "https://ge.globo.com/al/futebol/noticia/2026/12/15/asa-recebe-novo-contato-do-vitoria-e-reabre-negociacao-por-alex-bruno.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-15T23:14:16Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/RACbwXpilUVFI6qwyOhK4jyD1fw=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/H/1/3f798QTt6CBAz5Lg2H0A/whatsapp-image-2026-02-28-at-18.50.54.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20108",
-        "vitoria"
-      ],
-      "sourceBrief": "Clube baiano tenta adquirir direitos e manter centroavante para temporada 2027.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "3d967d1e39b6e15f0bd0",
-      "title": "Porto Vitória estreia contra o União São João na Copinha 2027; veja as datas dos jogos",
-      "url": "https://ge.globo.com/es/futebol/times/porto-vitoria/noticia/2026/12/15/porto-vitoria-estreia-contra-o-uniao-sao-joao-na-copinha-2027-veja-as-datas-dos-jogos.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-15T23:11:26Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/337-HxW00Lg7SlAEQ3BZyHuKB_k=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/V/I/rIPtn0Q0qnKXVvv2hQAA/55306349714-46365f6d18-o.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "ge-4527"
-      ],
-      "sourceBrief": "Integrante do Grupo 18, o Verdão Capixaba também vai enfrentar Santos e Itabaiana.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "fe20d5d8b01e223e034c",
-      "title": "Rio Branco-ES estreia contra o Grêmio Prudente na Copinha 2027; veja as datas dos jogos",
-      "url": "https://ge.globo.com/es/futebol/times/rio-branco-es/noticia/2026/12/15/rio-branco-es-estreia-contra-gremio-prudente-na-copinha-2027-veja-as-datas-dos-jogos.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-15T22:52:56Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/-adC2Y-9eL-RGynmkCAJuzk9Nto=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/n/b/3k1E5gTO6o0cAYEx7NAQ/chatgpt-image-24-de-abr.-de-2026-23-04-07.png",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-62546"
-      ],
-      "sourceBrief": "Integrante do Grupo 6, o Capa-Preta também vai enfrentar Chapecoense e Bangu.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "11e99f04a008f7572e6f",
-      "title": "Remanescente do título, Michael Oliveira projeta temporada de 2027 pelo IAPE",
-      "url": "https://ge.globo.com/ma/futebol/times/iape/noticia/2026/12/15/remanescente-do-titulo-michael-oliveira-projeta-temporada-de-2027-pelo-iape.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-15T22:30:54Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/xCNudddAwAwKk9-hfCOZB3tWfmY=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/B/v/k3TQemRFKmFpBfmAKiAQ/sexta-de-treino-e-evolucao-o-canario-da-ilha-finalizou-mais-duas-etapas-de-trabalho-nesta-sex.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-21894"
-      ],
-      "sourceBrief": "O jogador reconhece que a responsabilidade será ainda maior na próxima temporada, principalmente após a conquista do Campeonato Maranhense.",
-      "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
     }
