@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-22T09:33:54.835Z",
+  "updatedAt": "2026-12-22T11:46:54.554Z",
   "items": [
     {
       "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/novorizontino/noticia/2026/11/30/novorizontino-oficializa-renovacao-com-o-tecnico-enderson-moreira.ghtml",
@@ -2042,16 +2042,66 @@
       "generatedAt": "2026-12-22T09:33:54.835Z"
     },
     {
+      "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/22/inter-acelera-reformulacao-com-saida-de-nove-jogadores-e-trocas-na-comissao-veja-nomes.ghtml",
+      "paragraphs": [
+        "O Inter realiza uma reformulação após o rebaixamento, com a saída de nove jogadores e mudanças na comissão técnica e direção.",
+        "Sete membros da comissão técnica ou diretoria também deixam o clube, além dos nove jogadores em fim de contrato."
+      ],
+      "summaryMethod": "catimba-local-summary-v1",
+      "sourceTitle": "Inter acelera reformulação com saída de nove jogadores e trocas na comissão; veja nomes",
+      "sourcePublishedAt": "2026-12-22T08:00:00Z",
+      "sourceContentSha256": "39a045b0919aaac51a98a020f66a829252b207ffae83bb97fa6b44f934bfa804",
+      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
+      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
+      "generatedAt": "2026-12-22T11:46:54.554Z"
+    },
+    {
+      "url": "https://ge.globo.com/pi/futebol/times/altos/noticia/2026/12/22/marcinho-guerreiro-ve-evolucao-tecnica-em-segundo-amistoso-do-altos-na-pre-temporada.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Técnico do Jacaré ainda classifica com o IAPE-MA como um termômetro para o estadual antes da estreia no dia 10 de janeiro."
+    },
+    {
+      "url": "https://ge.globo.com/pe/futebol/noticia/2026/12/22/seu-time-pode-contratar-entenda-por-que-tantos-clubes-sao-punidos-com-transfer-ban.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Além das sanções da Fifa, equipes passaram a sofrer bloqueios nacionais por dívidas."
+    },
+    {
+      "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/futebol/times/ferroviaria/noticia/2026/12/22/ferroviaria-lanca-camisetas-retro-com-homenagens-ao-acesso-de-1955-e-excursao-europeia.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Linha conta com três modelos, além de versões femininas cropped, tem preços a partir de R$ 89,90 na loja oficial do clube."
+    },
+    {
+      "url": "https://ge.globo.com/sc/futebol/times/camboriu/noticia/2026/12/22/camboriu-vence-tres-de-quatro-amistosos-na-preparacao-para-o-catarinense.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Técnico Bruno Coutinho avalia sequência de jogos em cinco dias e elogia elenco."
+    },
+    {
+      "url": "https://ge.globo.com/pe/petrolina-regiao/futebol/times/petrolina/noticia/2026/12/22/petrolina-contrata-bruce-kaic-pernambucano-2027.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Jogadores já treinam com o elenco do Petrolina para a estreia contra o Santa Cruz, no dia 3 de janeiro."
+    },
+    {
+      "url": "https://ge.globo.com/pe/caruaru-regiao/noticia/2026/12/22/reforma-no-autodromo-de-caruaru-preve-utilizacao-do-espaco-em-2027-e-stock-car-em-2028.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Governo Municipal anunciou investimento de R$ 20 milhões para requalificação do lugar."
+    },
+    {
+      "url": "https://ge.globo.com/sc/futebol/times/avai/noticia/2026/12/22/avai-ja-pode-montar-time-titular-apenas-com-reforcos-e-remanescentes.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Leão tem opções para todas as posições e ainda deve anunciar novas contratações."
+    },
+    {
       "url": "https://ge.globo.com/mg/zona-da-mata-centro-oeste/futebol/times/athletic-club/noticia/2026/12/22/confira-os-jogos-do-athletic-na-copa-sao-paulo-de-futebol-junior-em-2027.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Time enfrenta América-SP, Grêmio e Araucária-PR em sequência pelo Grupo 3."
-    },
-    {
-      "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/22/inter-acelera-reformulacao-com-saida-de-nove-jogadores-e-trocas-na-comissao-veja-nomes.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Clube libera jogadores em fim de contrato, como o volante Ronaldo, altera departamentos e tem mudanças até na comunicação."
     },
     {
       "url": "https://ge.globo.com/ba/futebol/noticia/2026/12/22/bahia-encaminha-a-contratacao-de-wagner-leonardo-zagueiro-do-gremio-veja-detalhes.ghtml",
@@ -2612,22 +2662,10 @@
       "excerpt": "Estadual será aberto em 9 de janeiro, com Sergipe e Maruinense; após impasses, Arena Batistão e Mendonção constam na tabela."
     },
     {
-      "url": "https://ge.globo.com/futebol-americano/nfl/noticia/2026/12/21/lions-vencem-vikings-em-duelo-divisional-e-seguem-na-briga-pela-lideranca-da-nfc-norte.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Com dois touchdowns de Jahmyr Gibbs e defesa decisiva no último quarto, Detroit ganha por 27 a 24 em Minneapolis e iguala campanha dos Bears."
-    },
-    {
       "url": "https://ge.globo.com/sc/futebol/times/criciuma/noticia/2026/12/21/umberto-louzer-revela-ideia-de-elenco-curto-e-objetivos-do-criciuma-para-2027.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Treinador tem contrato para Catarinense, Série B e Copa do Brasil."
-    },
-    {
-      "url": "https://ge.globo.com/sp/campinas-e-regiao/especial-publicitario/eldorado/noticia/2026/12/21/valorant-no-brasil-da-torcida-pelo-vct-ao-sonho-de-chegar-ao-radiante.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Paixão nacional e o desejo por subir de elo impulsionam o cenário brasileiro de Valorant."
     },
     {
       "url": "https://ge.globo.com/ac/futebol/times/placido-de-castro/noticia/2026/12/21/placido-de-castro-confirma-retorno-do-tecnico-celio-ivan-apos-seis-temporadas.ghtml",
@@ -3198,12 +3236,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Primeira rodada da competição está marcada para os dias 27 e 28 de janeiro."
-    },
-    {
-      "url": "https://ge.globo.com/pr/futebol/times/parana-clube/noticia/2026/12/20/parana-clube-acerta-a-contratacao-do-atacante-ruan-assis-ex-coritiba.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Jogador de 22 anos está livre no mercado desde a saída do AVS, de Portugal, no início de dezembro."
     },
     {
       "url": "https://ge.globo.com/pi/futsal/noticia/2026/12/20/atletico-pi-anuncia-renovacoes-de-bruno-lambao-e-kaio-muvuka-para-temporada-2027.ghtml",
@@ -4376,22 +4408,10 @@
       "excerpt": "Galo de Jundiaí apresenta três modelos de jogo com referências a diferentes momentos da história do clube."
     },
     {
-      "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/futebol/futebol-feminino/paulista-feminino/noticia/2026/12/17/fatima-dutra-ve-ferroviaria-estrategica-no-empate-contra-palmeiras-e-valoriza-disputa-aberta-na-final.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Lateral participou do gol grená em Barueri e explicou recuo no 2º tempo diante da pressão rival."
-    },
-    {
       "url": "https://ge.globo.com/al/futebol/times/asa/noticia/2026/12/17/com-presenca-de-torcida-asa-confirma-local-do-segundo-amistoso-da-pre-temporada.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Alvinegro recebe o Vitória das Tabocas-PE no próximo sábado, às 17h."
-    },
-    {
-      "url": "https://ge.globo.com/sc/futebol/times/avai/noticia/2026/12/17/ninguem-esta-vindo-para-o-avai-para-fazer-favor-ao-clube-diz-bernardo-franco.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Apresentado na Ressacada, técnico cobra comprometimento e lembra time de Silas."
     },
     {
       "url": "https://ge.globo.com/sp/vale-do-paraiba-regiao/futebol/times/bragantino/noticia/2026/12/17/ryan-e-jhuan-nunes-do-bragantino-sao-convocados-para-o-sul-americano-sub-20.ghtml",
