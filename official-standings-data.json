@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-22T17:14:21.189Z",
+  "updatedAt": "2026-12-22T21:13:20.399Z",
   "competitions": [
     {
       "competition": "brasileirao",
@@ -8,7 +8,7 @@
       "label": "Brasileirão Série A",
       "provider": "cbf",
       "sourceUrl": "https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-a/2026",
-      "fetchedAt": "2026-12-22T17:13:54.994Z",
+      "fetchedAt": "2026-12-22T21:13:10.543Z",
       "currentPhaseId": "1993",
       "phases": [
         {
@@ -611,12 +611,368 @@
       }
     },
     {
+      "competition": "brasileirao",
+      "season": "2027",
+      "label": "Brasileirão Série A",
+      "provider": "cbf",
+      "sourceUrl": "https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-a/2027",
+      "fetchedAt": "2026-12-22T21:13:12.490Z",
+      "currentPhaseId": "2142",
+      "phases": [
+        {
+          "id": "2142",
+          "name": "Fase Única",
+          "kind": "tables",
+          "sourceUrl": "https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-a/2027/2142",
+          "tables": [
+            {
+              "name": "GRUPO ÚNICO",
+              "sourceUrl": "https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-a/2027/2142",
+              "rows": [
+                {
+                  "teamId": "20052",
+                  "teamName": "Athletico Paranaense",
+                  "uf": "PR",
+                  "teamProvider": "cbf",
+                  "rank": 1,
+                  "points": 0,
+                  "played": 0,
+                  "wins": 0,
+                  "draws": 0,
+                  "losses": 0,
+                  "goalsFor": 0,
+                  "goalsAgainst": 0,
+                  "goalDifference": 0
+                },
+                {
+                  "teamId": "62194",
+                  "teamName": "Atlético Mineiro",
+                  "uf": "MG",
+                  "teamProvider": "cbf",
+                  "rank": 2,
+                  "points": 0,
+                  "played": 0,
+                  "wins": 0,
+                  "draws": 0,
+                  "losses": 0,
+                  "goalsFor": 0,
+                  "goalsAgainst": 0,
+                  "goalDifference": 0
+                },
+                {
+                  "teamId": "61377",
+                  "teamName": "Bahia",
+                  "uf": "BA",
+                  "teamProvider": "cbf",
+                  "rank": 3,
+                  "points": 0,
+                  "played": 0,
+                  "wins": 0,
+                  "draws": 0,
+                  "losses": 0,
+                  "goalsFor": 0,
+                  "goalsAgainst": 0,
+                  "goalDifference": 0
+                },
+                {
+                  "teamId": "20001",
+                  "teamName": "Corinthians",
+                  "uf": "SP",
+                  "teamProvider": "cbf",
+                  "rank": 4,
+                  "points": 0,
+                  "played": 0,
+                  "wins": 0,
+                  "draws": 0,
+                  "losses": 0,
+                  "goalsFor": 0,
+                  "goalsAgainst": 0,
+                  "goalDifference": 0
+                },
+                {
+                  "teamId": "61590",
+                  "teamName": "Coritiba SAF",
+                  "uf": "PR",
+                  "teamProvider": "cbf",
+                  "rank": 5,
+                  "points": 0,
+                  "played": 0,
+                  "wins": 0,
+                  "draws": 0,
+                  "losses": 0,
+                  "goalsFor": 0,
+                  "goalsAgainst": 0,
+                  "goalDifference": 0
+                },
+                {
+                  "teamId": "59849",
+                  "teamName": "Cruzeiro",
+                  "uf": "MG",
+                  "teamProvider": "cbf",
+                  "rank": 6,
+                  "points": 0,
+                  "played": 0,
+                  "wins": 0,
+                  "draws": 0,
+                  "losses": 0,
+                  "goalsFor": 0,
+                  "goalsAgainst": 0,
+                  "goalDifference": 0
+                },
+                {
+                  "teamId": "20016",
+                  "teamName": "Flamengo",
+                  "uf": "RJ",
+                  "teamProvider": "cbf",
+                  "rank": 7,
+                  "points": 0,
+                  "played": 0,
+                  "wins": 0,
+                  "draws": 0,
+                  "losses": 0,
+                  "goalsFor": 0,
+                  "goalsAgainst": 0,
+                  "goalDifference": 0
+                },
+                {
+                  "teamId": "20014",
+                  "teamName": "Fluminense",
+                  "uf": "RJ",
+                  "teamProvider": "cbf",
+                  "rank": 8,
+                  "points": 0,
+                  "played": 0,
+                  "wins": 0,
+                  "draws": 0,
+                  "losses": 0,
+                  "goalsFor": 0,
+                  "goalsAgainst": 0,
+                  "goalDifference": 0
+                },
+                {
+                  "teamId": "63238",
+                  "teamName": "Fortaleza SAF",
+                  "uf": "CE",
+                  "teamProvider": "cbf",
+                  "rank": 9,
+                  "points": 0,
+                  "played": 0,
+                  "wins": 0,
+                  "draws": 0,
+                  "losses": 0,
+                  "goalsFor": 0,
+                  "goalsAgainst": 0,
+                  "goalDifference": 0
+                },
+                {
+                  "teamId": "20013",
+                  "teamName": "Grêmio",
+                  "uf": "RS",
+                  "teamProvider": "cbf",
+                  "rank": 10,
+                  "points": 0,
+                  "played": 0,
+                  "wins": 0,
+                  "draws": 0,
+                  "losses": 0,
+                  "goalsFor": 0,
+                  "goalsAgainst": 0,
+                  "goalDifference": 0
+                },
+                {
+                  "teamId": "20027",
+                  "teamName": "Juventude",
+                  "uf": "RS",
+                  "teamProvider": "cbf",
+                  "rank": 11,
+                  "points": 0,
+                  "played": 0,
+                  "wins": 0,
+                  "draws": 0,
+                  "losses": 0,
+                  "goalsFor": 0,
+                  "goalsAgainst": 0,
+                  "goalDifference": 0
+                },
+                {
+                  "teamId": "20385",
+                  "teamName": "Mirassol",
+                  "uf": "SP",
+                  "teamProvider": "cbf",
+                  "rank": 12,
+                  "points": 0,
+                  "played": 0,
+                  "wins": 0,
+                  "draws": 0,
+                  "losses": 0,
+                  "goalsFor": 0,
+                  "goalsAgainst": 0,
+                  "goalDifference": 0
+                },
+                {
+                  "teamId": "31514",
+                  "teamName": "Novorizontino",
+                  "uf": "SP",
+                  "teamProvider": "cbf",
+                  "rank": 13,
+                  "points": 0,
+                  "played": 0,
+                  "wins": 0,
+                  "draws": 0,
+                  "losses": 0,
+                  "goalsFor": 0,
+                  "goalsAgainst": 0,
+                  "goalDifference": 0
+                },
+                {
+                  "teamId": "20002",
+                  "teamName": "Palmeiras",
+                  "uf": "SP",
+                  "teamProvider": "cbf",
+                  "rank": 14,
+                  "points": 0,
+                  "played": 0,
+                  "wins": 0,
+                  "draws": 0,
+                  "losses": 0,
+                  "goalsFor": 0,
+                  "goalsAgainst": 0,
+                  "goalDifference": 0
+                },
+                {
+                  "teamId": "20007",
+                  "teamName": "Red Bull Bragantino",
+                  "uf": "SP",
+                  "teamProvider": "cbf",
+                  "rank": 15,
+                  "points": 0,
+                  "played": 0,
+                  "wins": 0,
+                  "draws": 0,
+                  "losses": 0,
+                  "goalsFor": 0,
+                  "goalsAgainst": 0,
+                  "goalDifference": 0
+                },
+                {
+                  "teamId": "20008",
+                  "teamName": "Santos FC",
+                  "uf": "SP",
+                  "teamProvider": "cbf",
+                  "rank": 16,
+                  "points": 0,
+                  "played": 0,
+                  "wins": 0,
+                  "draws": 0,
+                  "losses": 0,
+                  "goalsFor": 0,
+                  "goalsAgainst": 0,
+                  "goalDifference": 0
+                },
+                {
+                  "teamId": "20005",
+                  "teamName": "São Paulo",
+                  "uf": "SP",
+                  "teamProvider": "cbf",
+                  "rank": 17,
+                  "points": 0,
+                  "played": 0,
+                  "wins": 0,
+                  "draws": 0,
+                  "losses": 0,
+                  "goalsFor": 0,
+                  "goalsAgainst": 0,
+                  "goalDifference": 0
+                },
+                {
+                  "teamId": "60646",
+                  "teamName": "Vasco da Gama Saf",
+                  "uf": "RJ",
+                  "teamProvider": "cbf",
+                  "rank": 18,
+                  "points": 0,
+                  "played": 0,
+                  "wins": 0,
+                  "draws": 0,
+                  "losses": 0,
+                  "goalsFor": 0,
+                  "goalsAgainst": 0,
+                  "goalDifference": 0
+                },
+                {
+                  "teamId": "20079",
+                  "teamName": "Vila Nova",
+                  "uf": "GO",
+                  "teamProvider": "cbf",
+                  "rank": 19,
+                  "points": 0,
+                  "played": 0,
+                  "wins": 0,
+                  "draws": 0,
+                  "losses": 0,
+                  "goalsFor": 0,
+                  "goalsAgainst": 0,
+                  "goalDifference": 0
+                },
+                {
+                  "teamId": "20018",
+                  "teamName": "Vitória",
+                  "uf": "BA",
+                  "teamProvider": "cbf",
+                  "rank": 20,
+                  "points": 0,
+                  "played": 0,
+                  "wins": 0,
+                  "draws": 0,
+                  "losses": 0,
+                  "goalsFor": 0,
+                  "goalsAgainst": 0,
+                  "goalDifference": 0
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "documentCoverage": {
+        "scope": "all-documented-phase-rounds",
+        "phases": [
+          {
+            "phaseId": "2142",
+            "phaseName": "Fase Única",
+            "roundsExpected": 2,
+            "roundsFetched": 2,
+            "roundsReused": 0,
+            "documents": 0,
+            "failedRounds": [],
+            "roundResults": [
+              {
+                "round": 1,
+                "checkedAt": "2026-12-22T21:13:13.527Z",
+                "available": true,
+                "documents": 0,
+                "lastMatchDate": null
+              },
+              {
+                "round": 2,
+                "checkedAt": "2026-12-22T21:13:14.442Z",
+                "available": true,
+                "documents": 0,
+                "lastMatchDate": null
+              }
+            ],
+            "available": true
+          }
+        ]
+      }
+    },
+    {
       "competition": "brasileirao-b",
       "season": "2026",
       "label": "Brasileirão Série B",
       "provider": "cbf",
       "sourceUrl": "https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-b/2026",
-      "fetchedAt": "2026-12-22T17:13:56.701Z",
+      "fetchedAt": "2026-12-22T21:13:14.443Z",
       "currentPhaseId": "2010",
       "phases": [
         {
@@ -1257,7 +1613,7 @@
       "label": "Brasileirão Série C",
       "provider": "cbf",
       "sourceUrl": "https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-c/2026",
-      "fetchedAt": "2026-12-22T17:13:57.511Z",
+      "fetchedAt": "2026-12-22T21:13:15.975Z",
       "currentPhaseId": "2117",
       "phases": [
         {
@@ -1756,7 +2112,7 @@
             "phaseName": "1ª Fase",
             "roundsExpected": 19,
             "roundsFetched": 19,
-            "roundsReused": 10,
+            "roundsReused": 19,
             "documents": 190,
             "failedRounds": [],
             "roundResults": [
@@ -1901,7 +2257,7 @@
             "phaseName": "2ª Fase",
             "roundsExpected": 6,
             "roundsFetched": 6,
-            "roundsReused": 0,
+            "roundsReused": 6,
             "documents": 24,
             "failedRounds": [],
             "roundResults": [
@@ -1959,7 +2315,7 @@
       "label": "Brasileirão Série D",
       "provider": "cbf",
       "sourceUrl": "https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-d/2026",
-      "fetchedAt": "2026-12-22T17:14:02.817Z",
+      "fetchedAt": "2026-12-22T21:13:17.626Z",
       "currentPhaseId": "2099",
       "phases": [
         {
@@ -3564,7 +3920,7 @@
             "phaseName": "Final",
             "roundsExpected": 2,
             "roundsFetched": 2,
-            "roundsReused": 0,
+            "roundsReused": 2,
             "documents": 2,
             "failedRounds": [],
             "roundResults": [
@@ -3590,7 +3946,7 @@
             "phaseName": "1ª Fase",
             "roundsExpected": 10,
             "roundsFetched": 10,
-            "roundsReused": 0,
+            "roundsReused": 10,
             "documents": 480,
             "failedRounds": [],
             "roundResults": [
@@ -3672,7 +4028,7 @@
             "phaseName": "2ª Fase",
             "roundsExpected": 2,
             "roundsFetched": 2,
-            "roundsReused": 0,
+            "roundsReused": 2,
             "documents": 64,
             "failedRounds": [],
             "roundResults": [
@@ -3698,7 +4054,7 @@
             "phaseName": "3ª Fase",
             "roundsExpected": 2,
             "roundsFetched": 2,
-            "roundsReused": 0,
+            "roundsReused": 2,
             "documents": 32,
             "failedRounds": [],
             "roundResults": [
@@ -3724,7 +4080,7 @@
             "phaseName": "4ª fase",
             "roundsExpected": 2,
             "roundsFetched": 2,
-            "roundsReused": 0,
+            "roundsReused": 2,
             "documents": 16,
             "failedRounds": [],
             "roundResults": [
@@ -3750,7 +4106,7 @@
             "phaseName": "Quartas de Final",
             "roundsExpected": 2,
             "roundsFetched": 2,
-            "roundsReused": 0,
+            "roundsReused": 2,
             "documents": 8,
             "failedRounds": [],
             "roundResults": [
@@ -3776,7 +4132,7 @@
             "phaseName": "Semifinais",
             "roundsExpected": 2,
             "roundsFetched": 2,
-            "roundsReused": 0,
+            "roundsReused": 2,
             "documents": 4,
             "failedRounds": [],
             "roundResults": [
@@ -3802,7 +4158,7 @@
             "phaseName": "Playoff de Acesso",
             "roundsExpected": 2,
             "roundsFetched": 2,
-            "roundsReused": 0,
+            "roundsReused": 2,
             "documents": 4,
             "failedRounds": [],
             "roundResults": [
