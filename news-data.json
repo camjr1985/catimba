@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-22T17:11:49Z",
+  "updatedAt": "2026-12-22T18:45:01Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-22T17:11:49Z",
+      "lastSuccessAt": "2026-12-22T18:45:01Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-22T17:11:49Z",
+      "lastSuccessAt": "2026-12-22T18:45:01Z",
       "error": null
     }
   ],
@@ -1768,8 +1768,433 @@
   ],
   "items": [
     {
+      "id": "935e033d00abefaaf285",
+      "title": "Jefté, do Palmeiras, decide ir ao CAS para reduzir suspensão de dois anos por doping; entenda o caso",
+      "url": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/12/22/jefte-do-palmeiras-decide-ir-ao-cas-para-reduzir-suspensao-de-dois-anos-por-doping-entenda-o-caso.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-22T18:44:01Z",
+      "topic": "palmeiras",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/nqxi-AFO5CNa4lHtoWg5zwjnOaw=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/1/o/Y5B2iAS9ml9uP4xtAHIw/29032026-cg-palmeiras-9396-5.png",
+      "imageCredit": null,
+      "clubIds": [
+        "palmeiras"
+      ],
+      "sourceBrief": "Lateral arcará com processo na Suíça para mudança da decisão do TJD-AD após testar positivo para furosemida.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "549d3b3ac051f46890cd",
+      "title": "Richardson expõe dívida do Ceará, revela nove meses de imagem atrasados e cobra reciprocidade",
+      "url": "https://ge.globo.com/ce/futebol/times/ceara/noticia/2026/12/22/richardson-expoe-divida-do-ceara-revela-nove-meses-de-imagem-atrasados-e-cobra-reciprocidade.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-22T18:43:35Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/0DhaUCW0flP_mZta5cRTNaLxo6U=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/M/9/PbrQ8fSp6xQG0uUUvRkg/hhhlnv4xwaajaj4.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20031"
+      ],
+      "sourceBrief": "Fora dos planos para 2027, ídolo do Alvinegro também revelou atraso de quase quatro meses nos salários e fez cobranças à gestão do clube.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "e5e228d2b968cfd63780",
+      "title": "América-RN premia atletas de 12 modalidades no \"Melhores do Ano\"",
+      "url": "https://ge.globo.com/rn/futebol/times/america-rn/noticia/2026/12/22/america-rn-premia-atletas-de-12-modalidades-no-melhores-do-ano.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-22T18:39:26Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/Yjkan0MKt6BF1GwvfYma8OmudQ0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/x/Z/ftBaVHRY2gxrcBLAdWsg/america.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-62025"
+      ],
+      "sourceBrief": "Clube premia os destaques de 2026. Edson Hulk, do futebol de areia, e Isabella Anselmo, da ginástica rítmica, receberam homenagens especiais.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "ef9ca9da9a312fdb9a5e",
+      "title": "Hercílio Luz realiza jogo-treino com sub-20 do Avaí",
+      "url": "https://ge.globo.com/sc/futebol/times/hercilio-luz/noticia/2026/12/22/hercilio-luz-realiza-jogo-treino-com-sub-20-do-avai.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-22T18:39:20Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/xz8Wmpp9E6ZZz0wP822RHeDJoow=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/q/P/0yWuuSRQCGDib38p5OPw/whatsapp-image-2026-12-22-at-13.57.13.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20058",
+        "ge-3032"
+      ],
+      "sourceBrief": "Essa é a segunda atividade do Leão do Sul na pré-temporada.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "b2b26fb93df55912045c",
+      "title": "Novorizontino anuncia a contratação de Eduardo, ex-Mirassol",
+      "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/novorizontino/noticia/2026/12/22/novorizontino-anuncia-a-contratacao-de-eduardo-ex-mirassol.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-22T18:38:54Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/fGA_D6ibBYNrL7JA7KTktuO4p8I=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/q/5/0qsoeqRFugYDhnHBawSQ/afp-20260813-c4m477b-v1-highres-fbllibertadoresmirassolliga.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-31514"
+      ],
+      "sourceBrief": "Meia de 37 anos assinou contrato de um ano e vai disputar a Série A pelo Tigre.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "9cb3d06f8cd8be805ddb",
+      "title": "Ponte Preta renova contrato de atacante com apenas três jogos em 2026",
+      "url": "https://ge.globo.com/sp/campinas-e-regiao/futebol/times/ponte-preta/noticia/2026/12/22/ponte-preta-renova-contrato-de-atacante-com-apenas-tres-jogos-em-2026.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-22T18:37:50Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/QYdWKcLEl6GiCglUfcZBIvrE4UI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/h/e/RTcKY1TYijLJtBkEHBBA/captura-de-tela-2026-08-13-083225.png",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20037"
+      ],
+      "sourceBrief": "Ampliação de vínculo de Vitor Ribeiro já aparece no BID da CBF.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "9c727b026532f7145c27",
+      "title": "Veja os destaques do esporte no Diário TV 1ª Edição desta terça-feira, 22 de dezembro",
+      "url": "https://ge.globo.com/sp/mogi-das-cruzes-suzano/noticia/2026/12/22/veja-os-destaques-do-esporte-no-diario-tv-1a-edicao-desta-terca-feira-22-de-dezembro.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-22T18:36:02Z",
+      "topic": "esportes",
+      "region": "brasil",
+      "imageUrl": null,
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Confira as atrações esportivas na edição de 22/12/2026 do Diário TV 1ª Edição.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "14941fda448114075066",
+      "title": "Sorteio que definirá mando de campo da Recopa Paraibana será realizado nesta quarta-feira",
+      "url": "https://ge.globo.com/pb/futebol/noticia/2026/12/22/sorteio-que-definira-mando-de-campo-da-recopa-paraibana-sera-realizado-nesta-quarta-feira.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-22T18:27:28Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/gVAOT0arjvntIwT9UXJk75a06PQ=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2025/7/l/e5QX8lTOmwPHfZdsau1g/whatsapp-image-2025-03-08-at-17.05.43.jpeg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Confronto entre Botafogo-PB e Treze será no dia 13 de janeiro, abrindo a temporada 2027 na PB.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "0cd2e77e3734552c302a",
+      "title": "Paulistão 2027: veja as datas, os horários e onde assistir aos jogos do Bragantino",
+      "url": "https://ge.globo.com/sp/vale-do-paraiba-regiao/futebol/times/bragantino/noticia/2026/12/22/paulistao-2027-veja-as-datas-os-horarios-e-onde-assistir-aos-jogos-do-bragantino.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-22T18:12:36Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/-6Cy9KHdcJzNVV-CTHPWuLDoaBM=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/v/x/DOVSUJT6WD0NUwDNCerA/55721179901-9042e093f9-k.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "red-bull-bragantino"
+      ],
+      "sourceBrief": "Massa Bruta estreia na competição em 9 de janeiro, contra o Noroeste, em casa.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "a56d595b3dc03b9c60b5",
+      "title": "Aos 17 anos, jogador do North avança da base para o elenco profissional",
+      "url": "https://ge.globo.com/mg/grande-minas-vales/noticia/2026/12/22/aos-17-anos-jogador-do-north-avanca-da-base-para-o-elenco-profissional.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-22T18:06:37Z",
+      "topic": "esportes",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/3_U8jlP0PwQadcDjEjRT3pKFwtQ=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/x/e/QB3tzUQt6b6VfKToVAtA/north1-1-.jpeg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Atleta integrou a equipe Sub-17 do North e tem passagens pelas categorias de base do Fortaleza e do Atlético Clube SulBrasil.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "116b256e63396fd30c93",
+      "title": "Grêmio procura Dodi para tratar de renovação",
+      "url": "https://ge.globo.com/rs/futebol/times/gremio/noticia/2026/12/22/gremio-procura-dodi-para-tratar-de-renovacao.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-22T18:03:58Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/IwntxZn231Opgbefr6UhiP29Eqk=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/G/1/MjpMCiTbmvBd6bP8CcRw/55692627507-8abe3f8867-o.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "gremio"
+      ],
+      "sourceBrief": "Jogador conta com o respaldo do técnico Renato Portaluppi para permanecer.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "c0c166a87c0fba07c6c4",
+      "title": "Após 90 anos, Manchester United passará o Natal na lanterna do Campeonato Inglês",
+      "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/22/apos-90-anos-manchester-united-passara-o-natal-na-lanterna-do-campeonato-ingles.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-22T18:01:11Z",
+      "topic": "futebol",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/EHfOSSVh6cCqwT076F2pcjeULSk=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/T/f/XEUGEeSSmNIVnYnllgAg/2026-12-20t183052z-887041444-up1emck1ffe5p-rtrmadp-3-soccer-england-ars-mun.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "world-espn-360"
+      ],
+      "sourceBrief": "Para especialistas, decisões de curto prazo e gestão dividida ajudam a explicar crise do clube na Inglaterra.",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
+      "id": "29d1ac8e26c7e8f4fe6d",
+      "title": "Fabinho é apresentado pelo América-RN e se emociona ao lembrar mãe e título de 2012",
+      "url": "https://ge.globo.com/rn/futebol/times/america-rn/noticia/2026/12/22/fabinho-e-apresentado-pelo-america-rn-e-se-emociona-ao-lembrar-mae-e-titulo-de-2012.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-22T17:51:58Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/J6YAlHAEmomNQjy6MAcrRVaB4PI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/w/r/JKbMmEQiWFgKSAyRKUtg/fabinho-43.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-62025"
+      ],
+      "sourceBrief": "Aos 40 anos, volante retorna ao clube que o projetou para o cenário nacional.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "f98e545207f8401ddee3",
+      "title": "Alpine anuncia nome e data de lançamento do carro para a F1 2027",
+      "url": "https://ge.globo.com/motor/formula-1/noticia/2026/12/22/alpine-anuncia-nome-e-data-de-lancamento-do-carro-para-a-f1-2027.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-22T17:48:45Z",
+      "topic": "esportes",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/otY8Kp0_1uQQtxW2F4__4k35vXo=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/z/R/KrsPMHQnKP4b4c80SHOg/afp-20261003-d24j96a-v1-highres-autoprixf1brnmas.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Equipe francesa passará a ser patrocinada por uma grife de moda italiana e seguirá no próximo campeonato com os pilotos Pierre Gasly e Franco Colapinto.",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
+      "id": "97cd1b1fc5a647857861",
+      "title": "Tadeu abre mão de R$ 1,3 milhão para trocar o Goiás pelo Inter",
+      "url": "https://ge.globo.com/go/futebol/noticia/2026/12/22/tadeu-abre-mao-de-r-13-milhao-para-trocar-o-goias-pelo-inter.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-22T17:47:57Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/gfNI9cpkDnzQvckZW8etN75zEBE=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/j/p/HRG41HSrWXblcENyW52Q/04-13-.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20028"
+      ],
+      "sourceBrief": "Valor é referente a pendências financeiras do Esmeraldino com o goleiro, que decide não acionar o clube na Justiça.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "27ec7efe11de2d522c6d",
+      "title": "Corinthians alega desgaste físico e emocional e adia reapresentação do elenco para 2027",
+      "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/22/corinthians-alega-desgaste-fisico-e-emocional-e-adia-reapresentacao-do-elenco-para-2027.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-22T17:44:49Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/vn3wTPV913QDzWnQKJcsCrVVAHg=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/r/h/GdEGpGRuOqXB6sKDcArw/whatsapp-image-2026-10-27-at-16.52.01-1-.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "corinthians"
+      ],
+      "sourceBrief": "Jogadores se reapresentarão em 2 de janeiro, apenas uma semana antes da estreia no Paulistão.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "06b3114528f61cff1e95",
+      "title": "Segundo clube em atividade mais antigo de SC comemora 108 anos",
+      "url": "https://ge.globo.com/sc/futebol/times/hercilio-luz/noticia/2026/12/22/segundo-clube-em-atividade-mais-antigo-de-sc-comemora-108-anos.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-22T17:31:08Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/Zfk3x6ah8G78wgYHM1nVCgS_aTY=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/t/P/boUGVaRcGZiuzal7RrHg/753702403-895892413597116-459478620206710565-n.jfif",
+      "imageCredit": null,
+      "clubIds": [
+        "ge-3032"
+      ],
+      "sourceBrief": "Hercílio Luz só fica atrás do Carlos Renaux na lista dos times mais velhos do estado.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "04797946182b2c2be855",
+      "title": "Portuguesa Santista e São Vicente AC firmam acordo para uso do estádio como CT e intercâmbio entre os clubes",
+      "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/noticia/2026/12/22/portuguesa-santista-e-sao-vicente-ac-firmam-acordo-para-uso-do-estadio-como-ct-e-intercambio-entre-os-clubes.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-22T17:31:07Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/DWgWU0D27cXs8KuVepMtCgtETkI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/E/U/3eV6T7RY6v9WCZtTDfog/neymar-2012-2026-12-19t123427.444.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Briosa utilizará o Estádio Mansueto Pierotti para treinos de pré-temporada, sendo também responsável pela manutenção do gramado e da estrutura.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "835826b2ada808c15de9",
+      "title": "A caminho do Palmeiras, Lucas Barbosa encontra Ademir da Guia: \"Prazer em te conhecer, ídolo\"",
+      "url": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/12/22/a-caminho-do-palmeiras-lucas-barbosa-encontra-ademir-da-guia-prazer-em-te-conhecer-idolo.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-22T17:27:45Z",
+      "topic": "palmeiras",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/SQiIzeAGso57R28rZIC7W_QZw7A=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/F/X/4adQvJR5Gno5F27cEesw/whatsapp-image-2026-12-22-at-14.24.50.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "palmeiras"
+      ],
+      "sourceBrief": "Atacante do Bragantino assinará vínculo de cinco anos com o Alviverde.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "40fc996301dc038d82df",
+      "title": "Copa Brasil Feminina de vôlei 2027 tem os confrontos das quartas definidos; veja horários e datas",
+      "url": "https://ge.globo.com/volei/noticia/2026/12/22/copa-brasil-feminina-de-volei-2027-tem-os-confrontos-das-quartas-definidos-veja-horarios-e-datas.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-22T17:24:51Z",
+      "topic": "esportes",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/ztCk_9IhqYwbeZj_sWsqMpDZjMU=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/K/I/e2PErATgSHDTHEV5jbfQ/sesc-fla-praia-1.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Competição nacional reúne os oito melhores do primeiro turno da Superliga em um formato de mata-mata.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "2dc23abe9f1e7a2e0a71",
+      "title": "Iris Sesso rebate Janikian e nega ter sido avisada sobre demissão do Corinthians: \"Fui surpreendida\"",
+      "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/22/iris-sesso-rebate-janikian-e-nega-ter-sido-avisada-sobre-demissao-do-corinthians-fui-surpreendida.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-22T17:19:17Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/8wHV_sU0fl-TaygW4XnIdlKA4yo=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2024/D/U/DB4rOUQY2PLMJuZAelvQ/corinthians16.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "corinthians"
+      ],
+      "sourceBrief": "Ao ge, diretora de futebol feminino diz que recebeu notícia de sua saída do clube pela imprensa e lamenta postura do presidente eleito.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "da67645cecabb381a90d",
+      "title": "Manchester United faz consulta por Éder Militão, mas Real Madrid descarta saída",
+      "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/22/manchester-united-faz-consulta-por-militao-mas-real-madrid-descarta-saida.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-22T17:15:09Z",
+      "topic": "futebol",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/mWQBFWV2qFc1k_UcU-sVrTctMZw=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/x/R/xVzaWASoe5ATO1WIBM5w/2026-10-18t210904z-946277475-up1emai1mr35q-rtrmadp-3-soccer-spain-rma-sev.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "world-espn-360",
+        "world-espn-86"
+      ],
+      "sourceBrief": "Clube inglês busca informações sobre a situação do zagueiro brasileiro, mas espanhóis não têm interesse em negociá-lo.",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
+      "id": "196a9890d1554b19e8cc",
+      "title": "Vanessa Cristina fecha 2026 no top 5 mundial da maratona em cadeira de rodas",
+      "url": "https://ge.globo.com/sp/santos-e-regiao/noticia/2026/12/22/vanessa-cristina-fecha-2026-no-top-5-mundial-da-maratona-em-cadeira-de-rodas.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-22T17:11:00Z",
+      "topic": "esportes",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/5i2ouPVy6dGanNftu7fqJSSIIC0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/X/2/v4AgAATBGJpgZ1HR0e5A/neymar-2012-2026-12-22t112322.797.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Foco de Vanessa Cristina, da Fast Wheels/Fupes, é os Jogos Paralímpicos de Los Angeles, em 2028.",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
       "id": "446b2360a773199da12c",
-      "title": "Seedorf pede ao Corinthians prioridade na renovação de quarteto; veja os nomes",
+      "title": "Seedorf pede ao Corinthians prioridade na renovação de contrato de quatro jogadores",
       "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/22/seedorf-pede-ao-corinthians-prioridade-na-renovacao-de-quarteto-veja-os-nomes.ghtml",
       "sourceId": "ge",
       "sourceName": "ge",
@@ -1856,7 +2281,7 @@
         "cbf-20010",
         "sao-paulo"
       ],
-      "sourceBrief": "Clube paulista fez consulta pelo atacante, mas direção rubro-negra só admite negociar jogador mediante venda.",
+      "sourceBrief": "Clube paulista fez consulta pelo atacante, mas direção rubro-negra só aceita vendê-lo.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -2218,7 +2643,7 @@
       "imageUrl": "https://s2-ge.glbimg.com/kH_w-r0Bd2s5PKaRkdpZtX0KUaA=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/F/A/0lrYGQQjqej1y3JriZuA/a2d02863cbce7f7650a68d4df99278f7fe5ebdc7w.jpg",
       "imageCredit": null,
       "clubIds": [],
-      "sourceBrief": "Veredito é lido no tribunal seis anos depois da morte do astro argentino.",
+      "sourceBrief": "Veredito é lido no tribunal seis anos depois da morte do astro argentino. Leopoldo Luque, médico de Maradona, recebe maior condenação: 10 anos.",
       "author": null,
       "displayTimeZone": "Europe/Lisbon",
       "displayTimeZoneLabel": "Lisboa"
@@ -2766,23 +3191,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "d26dbba300ed4a082940",
-      "title": "De olho no Estadual, Pantanal ajusta elenco e mira calendário nacional em 2028",
-      "url": "https://ge.globo.com/ms/noticia/2026/12/22/de-olho-no-estadual-pantanal-ajusta-elenco-e-mira-calendario-nacional-em-2028.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-22T14:38:17Z",
-      "topic": "esportes",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/KS9eio22ZRVjdMpgXfYq08B-Bao=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/o/m/IfAgeCSiOA3RrnTmF2BA/pantanal-x-uniao-abc.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Após avaliar o grupo na Copa MS, comissão técnica mantém a base, busca reforços e intensifica a preparação para o Campeonato Sul-Mato-Grossense.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "89666d11e4aa4e310363",
       "title": "Real Noroeste terá maratona de nove jogos em 37 dias no Capixaba",
       "url": "https://ge.globo.com/es/futebol/times/real-noroeste/noticia/2026/12/22/real-noroeste-tera-maratona-de-nove-jogos-em-37-dias-no-capixaba.ghtml",
@@ -2852,23 +3260,6 @@
         "ge-2188"
       ],
       "sourceBrief": "Conselho do Marília acata proposta que mantém 100% das ações sob controle do próprio clube.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "dcec6c9ddc1bd4adbdcc",
-      "title": "Futebol de areia: seleções brasileiras iniciam temporada de 2027 no ES",
-      "url": "https://ge.globo.com/es/futebol-de-areia/noticia/2026/12/22/futebol-de-areia-selecoes-brasileiras-iniciam-temporada-de-2027-no-es.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-22T14:07:12Z",
-      "topic": "esportes",
-      "region": "brasil",
-      "imageUrl": null,
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Equipes masculina, feminina e sub-20 farão a preparação em Anchieta, cidade com tradição na modalidade.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -3063,23 +3454,6 @@
       "author": null,
       "displayTimeZone": "Europe/Lisbon",
       "displayTimeZoneLabel": "Lisboa"
-    },
-    {
-      "id": "9121d641da1df69b6be7",
-      "title": "Helinho lamenta lesão de Shaq Johnson e valoriza resposta do elenco do Franca",
-      "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/basquete/nbb/noticia/2026/12/22/helinho-lamenta-lesao-de-shaq-johnson-e-valoriza-resposta-do-elenco-do-franca.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-22T13:25:00Z",
-      "topic": "esportes",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/yrBb8V8T128ZY8AGwWGywIsuvuc=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/n/4/fjxlmcRcy4kGOeW4y0gg/55716288666-c5a0caeadc-k.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Ala rompeu o ligamento patelar, passará por cirurgia e não atuará mais na temporada; clube ainda não confirma se buscará reposição no mercado.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
     },
     {
       "id": "5a463d0130859e3e07d0",
@@ -3834,25 +4208,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "a0af3b010c230af80ec1",
-      "title": "Palmeiras tem a craque do Paulistão Feminino e domina seleção do torneio; veja lista",
-      "url": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/12/21/palmeiras-tem-a-craque-do-paulistao-feminino-e-domina-selecao-do-torneio-veja-lista.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-22T01:20:06Z",
-      "topic": "palmeiras",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/7NqEdMTeGd10kqOxuOHuNg9Sbzk=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/V/x/YnRkoDRXCicpSElsmvig/whatsapp-image-2026-12-21-at-21.47.00.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "palmeiras"
-      ],
-      "sourceBrief": "Goleira Natascha foi o grande destaque da noite, faturando dois troféus na mesma premiação.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "8d77a79c3caae7abc14c",
       "title": "Flamengo vence Osasco pouco depois de anunciar a saída de Anton Cook",
       "url": "https://ge.globo.com/basquete/nbb/noticia/2026/12/21/flamengo-vence-osasco-pouco-depois-de-anunciar-a-saida-de-anton-cook.ghtml",
@@ -3867,63 +4222,6 @@
         "flamengo"
       ],
       "sourceBrief": "Americano rescindiu o contrato menos de um mês após a chegada ao Rubro-Negro.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "cf5d98433228b435eb19",
-      "title": "Presidente eleito do Corinthians quer venda de naming rights da Arena por mais de R$ 1 bilhão",
-      "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/21/presidente-eleito-do-corinthians-quer-venda-de-naming-rights-da-arena-por-mais-de-r-1-bilhao.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-22T00:59:47Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/MEzSXG_QDU1jhACGrsB0JkAdesM=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/d/z/a9Yh44T8qvXfrG0u8eFw/rib4356.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "corinthians"
-      ],
-      "sourceBrief": null,
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "c6c9c87f403244e69f0c",
-      "title": "Conselho do Palmeiras aprova orçamento de 2027 com R$ 1,3 bilhão em receitas e superávit",
-      "url": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/12/21/conselho-do-palmeiras-aprova-orcamento-de-2027-com-r-13-bilhao-em-receitas-e-superavit.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-22T00:27:09Z",
-      "topic": "palmeiras",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/nwovLVKOwxdGGh8k7at39HicPm0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/W/N/ZGBaxLTBGjIBE2AOKmvA/rib1214.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "palmeiras"
-      ],
-      "sourceBrief": "Verdão projeta terminar o próximo ano com superávit de R$ 4,5 milhões.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "c99ea59d6a1d2445bd59",
-      "title": "Presidente eleito do Corinthians critica postura de Yuri Alberto: \"Ingratidão absurda dele\"",
-      "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/21/presidente-eleito-do-corinthians-critica-postura-de-yuri-alberto-ingratidao-absurda-dele.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-21T23:51:38Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/BBAUwKGxn_Mx1rcCBB2HfMxdBkY=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/E/1/SAeAmeQIq8Ppkq2Plh5g/a0fd7f1b-3b18-4488-9ff0-dbdff4d1816d.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "corinthians"
-      ],
-      "sourceBrief": "Sergio Janikian diz que atacante está saindo do clube pela porta dos fundos: \"Sem o mínimo retorno financeiro de tudo aquilo que investimos nele\".",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -4320,23 +4618,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "ae5f61ffeaa802425d81",
-      "title": "Running back dos Lions comemora touchdown com homenagem a Alex Poatan; assista",
-      "url": "https://ge.globo.com/futebol-americano/nfl/noticia/2026/12/21/running-back-dos-lions-comemora-touchdown-com-homenagem-a-alex-poatan-assista.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-21T20:19:35Z",
-      "topic": "esportes",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/lD0PmtOzyQn31metL1UDKjjF2oE=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/c/F/wBbjlBQKGxKGNVHDfaRA/nfl.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Jahmyr Gibbs marca em partida contra os Vikings, no último domingo, e reproduz dança característica do brasileiro, que recentemente nocauteou Sergei Pavlovich no UFC 335.",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
-    },
-    {
       "id": "3f5775859192458a338c",
       "title": "Gui Negão, do Corinthians, acerta termos com o Novorizontino, mas ainda espera oferta da Turquia",
       "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/21/gui-negao-do-corinthians-acerta-termos-com-o-novorizontino-mas-ainda-espera-oferta-da-turquia.ghtml",
@@ -4355,23 +4636,6 @@
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "a01db0dfe9cc395c2d8b",
-      "title": "Capixaba Denis Jr domina tailandês no kickboxing e vence no One Championship",
-      "url": "https://ge.globo.com/es/noticia/2026/12/21/capixaba-denis-jr-domina-tailandes-no-kickboxing-e-vence-no-one-championship.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-21T20:16:37Z",
-      "topic": "esportes",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/Rknc2hbtq53S6fvRjrbslgmIYCY=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/O/K/foXbfyRWu5XIOTRWHHeg/design-sem-nome.png",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Lutador chegou à segunda vitória consecutiva na organização.",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
     },
     {
       "id": "a884b87cc5cef9345a8d",
@@ -5705,23 +5969,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "789fc334db0b5501a733",
-      "title": "Com 5 a 0 na estreia não oficial, São Raimundo ajusta detalhes antes de encarar o Remo no Parazão 2027",
-      "url": "https://ge.globo.com/pa/santarem-regiao/futebol/campeonato-paraense/noticia/2026/12/21/com-5-a-0-na-estreia-nao-oficial-sao-raimundo-ajusta-detalhes-antes-de-encarar-o-remo-no-parazao-2027.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-21T12:51:30Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/7R-Xg_Ax9Ryd725vlx4fYWGXsrE=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/P/3/iD48rZRyuOq0r7Z9gqzQ/whatsapp-image-2026-12-20-at-19.41.26.jpeg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Técnico Rogerinho Gameleira elogiou a movimentação do grupo no Panterão, mas cobrou evolução defensiva e nas bolas paradas.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "cb3554022f2f263d4d6b",
       "title": "Novo vice de futebol detona gestão anterior: \"Inter não falava a verdade para ninguém\"",
       "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/21/novo-vice-de-futebol-detona-gestao-anterior-inter-nao-falava-a-verdade-para-ninguem.ghtml",
@@ -5755,23 +6002,6 @@
         "cbf-34027"
       ],
       "sourceBrief": "Time enfrenta Porto Vitória-ES e Americano no Almeidão; veja dias e horários.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "742d3d0b01a286bb2b3b",
-      "title": "Copa Rio Branco Sub-9 termina com média de 3 gols por jogo e título do CT Furacão; veja raio-X",
-      "url": "https://ge.globo.com/ac/futebol/noticia/2026/12/21/copa-rio-branco-sub-9-termina-com-media-de-3-gols-por-jogo-e-titulo-do-ct-furacao-veja-raio-x.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-21T12:32:39Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/LDMhIRhqYSmsqOLxT0rzSDLwkwA=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/A/6/C7VPcSQXODaLtudtBSvA/whatsapp-image-2026-12-18-at-18.07.14.jpeg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "CT Furacão do Norte garantiu a taça e terminou com o melhor ataque.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -6012,25 +6242,6 @@
       "author": null,
       "displayTimeZone": "Europe/Lisbon",
       "displayTimeZoneLabel": "Lisboa"
-    },
-    {
-      "id": "42d909739491369912cd",
-      "title": "Com saídas e um reforço, Grêmio inicia reformulação e mudará todo ataque; saiba",
-      "url": "https://ge.globo.com/rs/futebol/times/gremio/noticia/2026/12/21/com-saidas-e-um-reforco-gremio-inicia-reformulacao-e-mudara-todo-ataque-saiba.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-21T08:00:00Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/0vE7fVAzUXc11UFzD2lX71aQrMY=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/K/B/a49Dk9Tw2RpgMUcW5rhQ/28d0c245fbd4af1c28e2830f39ffe945f535f798.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "gremio"
-      ],
-      "sourceBrief": "Dois atacantes já deixaram o clube, enquanto Amuzu está longe de renovar e Enamorado também pode sair. Bruno Rodrigues foi anunciado e centroavante está próximo.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
     },
     {
       "id": "f5fdcff3461cb7416f5c",
@@ -6771,25 +6982,6 @@
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "56c8d508456537db19ca",
-      "title": "Milan segue interessado em Endrick, mas evita nova proposta por respeito ao Real Madrid",
-      "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/20/milan-segue-interessado-em-endrick-mas-evita-nova-proposta-por-respeito-ao-real-madrid.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-20T17:21:21Z",
-      "topic": "futebol",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/PLagXyNfuVuT2DKTpR1c3MFwkl0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/1/O/D3F1ohReAx6JRfIlBbyw/afp-20261014-d3bg94l-v1-highres-fbleurc1romarealmadrid.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "world-espn-86"
-      ],
-      "sourceBrief": "Clubes têm relação amistosa, e italianos só voltarão a fazer oferta caso espanhóis mudem posição a respeito do jovem.",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
     },
     {
       "id": "ac3f93eb1d496b88aa43",
@@ -9061,25 +9253,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "3435b0293600f9c41830",
-      "title": "Dos 10 jogadores com contrato para 2027 no Avaí, apenas quatro permanecem",
-      "url": "https://ge.globo.com/sc/futebol/times/avai/noticia/2026/12/18/dos-10-jogadores-com-contrato-para-2027-no-avai-apenas-quatro-permanecem.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-18T15:02:16Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/br5S51OSxA2odeomFHzd813R_IY=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/F/K/Bgx7fbQlAVygUvBiUzyQ/55039859929-a282e53e6b-k.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20058"
-      ],
-      "sourceBrief": "Um está emprestado ao futebol dos EUA, e outro não atua desde fevereiro.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "fc6da3288d4f12e0b70c",
       "title": "Londrina anuncia a contratação de Willian Bigode, ex-Palmeiras, Santos e Athletico",
       "url": "https://ge.globo.com/pr/futebol/times/londrina/noticia/2026/12/18/londrina-anuncia-a-contratacao-de-william-bigode-ex-palmeiras-santos-e-athletico.ghtml",
@@ -9556,25 +9729,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "2ce899098514acc29235",
-      "title": "Sem marcar gols, Renzo López deixa o Ceará após rescisão amigável",
-      "url": "https://ge.globo.com/ce/futebol/times/ceara/noticia/2026/12/17/sem-marcar-gols-renzo-lopez-deixa-o-ceara-apos-rescisao-amigavel.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-18T00:14:36Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/ENcHbC6yjTpfFd-i0EmTPlDW76A=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/6/J/Jhmx1NT9iDDQRah3BtAA/holm01mwgaarqhn.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20031"
-      ],
-      "sourceBrief": "Atacante uruguaio deixa o Vozão depois de 13 partidas, sem conseguir balançar as redes e com apenas duas assistências.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "044f54590f0096737271",
       "title": "ABC lança planos de sócio-torcedor para 2027; veja preços e benefícios",
       "url": "https://ge.globo.com/rn/futebol/times/abc/noticia/2026/12/17/abc-lanca-planos-de-socio-torcedor-para-2027-veja-precos-e-beneficios.ghtml",
@@ -9971,25 +10125,6 @@
         "ge-2921"
       ],
       "sourceBrief": "Rompimento ocorre poucas semanas depois de acordo de permanência; dirigente do Lobão cita falta de adequação do uruguaio ao orçamento do clube.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "2627a2a7d9dee0367831",
-      "title": "Lourenço e Nicolas conseguem rescisão e mais dois jogadores tentam deixar o Goiás",
-      "url": "https://ge.globo.com/go/futebol/times/goias/noticia/2026/12/17/lourenco-e-nicolas-conseguem-rescisao-e-mais-dois-jogadores-tentam-deixar-o-goias.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-17T18:59:28Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/nhc2MtSXwZtsmsLETbYnSrsT8gM=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2025/k/R/yoirdeS4a0BwBK1s0WKw/agif25110117062250.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20028"
-      ],
-      "sourceBrief": "Meia e lateral-esquerdo têm saídas publicadas no BID; Brayann e Marcos Vinícius também buscam encerrar vínculos.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -11524,25 +11659,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "6c4d93235e539b14f5d2",
-      "title": "De contrato renovado, Mancini está a dois meses de alcançar 2º trabalho mais longo da carreira",
-      "url": "https://ge.globo.com/sp/vale-do-paraiba-regiao/futebol/times/bragantino/noticia/2026/12/16/de-contrato-renovado-mancini-esta-a-dois-meses-de-alcancar-2o-trabalho-mais-longo-da-carreira.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-16T09:00:01Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/pU6WXHiCH5jTNQ7NxCbrMV-SQ9g=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/2/m/kCHIaZQBSqu6xz8JgZGg/55299220298-b97830c3de-o.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "red-bull-bragantino"
-      ],
-      "sourceBrief": "Técnico está no Bragantino desde outubro de 2025 e prorrogou vínculo até dezembro de 2027.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "f80251db107aacd5b7e9",
       "title": "Morte de volante da África do Sul deixa marcas no Mamelodi no caminho até a final do Intercontinental",
       "url": "https://ge.globo.com/futebol/futebol-internacional/copa-intercontinental/noticia/2026/12/16/morte-de-volante-da-africa-do-sul-deixa-marcas-no-mamelodi-no-caminho-ate-a-final-do-intercontinental.ghtml",
@@ -12148,139 +12264,6 @@
         "cbf-20106"
       ],
       "sourceBrief": "Meio-campista terminou a temporada como artilheiro e líder de assistências do Fantasma.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "a7a01741fc98e4498abb",
-      "title": "Jogo-treino entre Confiança e Maratá previsto para o próximo sábado é cancelado",
-      "url": "https://ge.globo.com/se/noticia/2026/12/15/jogo-treino-entre-confianca-e-marata-previsto-para-o-proximo-sabado-e-cancelado.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-15T18:21:13Z",
-      "topic": "esportes",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/AYk1C4Lwdv2dSnzm5HHI8a1EtxU=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/i/E/k6OZKiSHePoK7K9nOYdw/whatsapp-image-2026-11-19-at-15.43.56.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-64368"
-      ],
-      "sourceBrief": "Equipe azulina informou que o cancelamento aconteceu por decisão da equipe adversária.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "c3ad95a9eec57d5ba500",
-      "title": "Maurício Ramos promete Maguary com mentalidade forte em 2027",
-      "url": "https://ge.globo.com/pe/caruaru-regiao/futebol/times/maguary/noticia/2026/12/15/mauricio-ramos-promete-maguary-com-mentalidade-forte-em-2027.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-15T18:02:22Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/RmNTzpHn_48mQgwnT4DPUBlu2nU=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/4/e/53CwTCRDSs1dCwuH89xQ/capa-nota-ge-59-.png",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-59116"
-      ],
-      "sourceBrief": "Treinador falou em meio a preparação do time para os próximos desafios.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "98dce5fba0e4a1547b71",
-      "title": "Ituano anuncia a contratação do meia Flávio Mendonça para 2027",
-      "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/ituano/noticia/2026/12/15/ituano-anuncia-a-contratacao-do-meia-flavio-mendonca-para-2027.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-15T17:55:01Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/lWB12nYv_lj9FkYdlql3JVrNSZk=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/t/C/ycjqGdRRyE5Z7vBe8BxQ/snapinsta-1797356190282-1-.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20281"
-      ],
-      "sourceBrief": "Galo de Itu chega a 14 reforços confirmados para a próxima temporada.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "42dd63686bfc24ae24cc",
-      "title": "Contratado por clube do AM, haitiano batizado em homenagem a Garrincha brinca: \"Se jogasse igual, seria melhor\"",
-      "url": "https://ge.globo.com/am/futebol/times/manauara/noticia/2026/12/15/contratado-por-clube-do-am-haitiano-batizado-em-homenagem-a-garrincha-brinca-se-jogasse-igual-seria-melhor.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-15T17:48:27Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/VtciQMm0Zq9ex64LYxrvl6FVfLc=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/0/n/cdzd1JQjuAq9TO7t4ZmQ/ga-6.png",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-59102"
-      ],
-      "sourceBrief": "Atacante de 24 anos chega ao Manauara após passagens por clubes do futebol brasileiro e carrega no nome a homenagem ao ídolo da Seleção Brasileira.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "ba0f2723b21330853712",
-      "title": "Paulista anuncia a contratação do zagueiro Geninho para a Série A3",
-      "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/paulista/noticia/2026/12/15/paulista-anuncia-a-contratacao-do-zagueiro-geninho-para-a-serie-a3.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-15T17:27:55Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/Th5-XfSldehlTydX6A1oGqw_WIM=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/X/Y/GBeZ66TvAUtV8SfXWkng/snapinsta-1797354417887-2-1-.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "ge-1360"
-      ],
-      "sourceBrief": "Galo da Japi chega a 17 reforços confirmados para 2027.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "d1488c8ee01d2a362f35",
-      "title": "Oeirense define programação para primeira semana da pré-temporada para o Piauiense 2027",
-      "url": "https://ge.globo.com/pi/futebol/times/oeirense/noticia/2026/12/15/oeirense-define-programacao-para-primeira-semana-da-pre-temporada-para-o-piauiense-2027.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-15T17:26:21Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/8AJwKNtc5QUu9n0Ub434vJ2Eny0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/N/6/8eyEWaTaWXKmkwOdWrcQ/whatsapp-image-2026-12-14-at-13.22.57-1-.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "ge-4903"
-      ],
-      "sourceBrief": "Elenco inicia trabalhos na academia pela manhã e realiza primeiras atividades no estádio Gerson Campos, em Oeiras.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "402ad57f90a7f4658e2d",
-      "title": "Derek detalha negociação com Botafogo-SP e diz que aceitou proposta \"de imediato\"",
-      "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/futebol/times/botafogo-sp/noticia/2026/12/15/derek-detalha-negociacao-com-botafogo-sp-e-diz-que-aceitou-proposta-de-imediato.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-15T17:13:47Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/lK2EQXwhL9sDaR5MXFM_FdgqFEQ=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/1/2/ai6UXNQNGDGF2FF6OYbQ/55710064823-ad3ce4586e-6k.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-56654"
-      ],
-      "sourceBrief": "Atacante fez consulta a jogadores que passaram pelo clube e recebeu avaliações positivas sobre Pantera.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
