@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-22T04:10:45Z",
+  "updatedAt": "2026-12-22T06:37:28Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-22T04:10:45Z",
+      "lastSuccessAt": "2026-12-22T06:37:28Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-22T04:10:45Z",
+      "lastSuccessAt": "2026-12-22T06:37:28Z",
       "error": null
     }
   ],
@@ -1768,6 +1768,57 @@
   ],
   "items": [
     {
+      "id": "b8da4b9931d5397d59a3",
+      "title": "\"Persistência que virou ouro\": Laina Menezes conquista o Estadual de Jiu-Jítsu após dois vices",
+      "url": "https://ge.globo.com/ro/noticia/2026/12/22/persistencia-que-virou-ouro-laina-menezes-conquista-o-estadual-de-jiu-jitsu-apos-dois-vices.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-22T05:00:00Z",
+      "topic": "esportes",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/k6Q6URtd43WBNRtQ2dXWK0z1_k4=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/3/Y/qo0PuyT2i0wkcbbUBT6A/whatsapp-image-2026-11-27-at-16.38.40.jpeg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Faixa preta de judô com passagem pelo balé, atleta de Rondônia concilia rotina puxada e apoio da família para chegar ao topo do pódio.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "a1b6c5208a101d9a5ef4",
+      "title": "Reserva brilha, e Patriots viram contra Chiefs faltando 8 segundos em noite apagada de Mahomes",
+      "url": "https://ge.globo.com/futebol-americano/nfl/noticia/2026/12/22/reserva-brilha-e-patriots-viram-contra-chiefs-faltando-8-segundos-em-noite-apagada-de-mahomes.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-22T04:43:55Z",
+      "topic": "esportes",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/RaajaSuzPwzhMf_1U322qrS_KWM=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/G/h/xoaoBsTJub20780GSJ2w/2026-12-22t002434z-1993915387-mt1usatoday30644604-rtrmadp-3-nfl-new-england-patriots-at-kansas-city-chiefs.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Tommy DeVito lança dois touchdowns e lidera game-winning drive fora de casa, enquanto quarterback de Kansas City tem atuação para se esquecer.",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
+      "id": "9d5051f1d44677493888",
+      "title": "Homem que invadiu CT do Bayern para falar com Kimmich foge de clínica e vai à casa do jogador",
+      "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/22/homem-que-invadiu-ct-do-bayern-para-falar-com-kimmich-foge-de-clinica-e-vai-a-casa-do-jogador.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-22T04:34:03Z",
+      "topic": "futebol",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/0Z6el2fba1-ve9LHsJcMdBNDGcY=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/V/y/9q0PRNQ1yeTlEOFMsHcQ/2026-11-25t193122z-488883079-up1embp1i88e7-rtrmadp-3-soccer-champions-lil-fcb.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Meia alemão voltou a ser perseguido pelo invasor, que precisou ser retirado do local pela polícia.",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
       "id": "f6927a292eea892161f3",
       "title": "Instituto Paradesportivo abre 220 vagas para aulas gratuitas no Amazonas",
       "url": "https://ge.globo.com/am/noticia/2026/12/22/instituto-paradesportivo-abre-220-vagas-para-aulas-gratuitas-no-amazonas.ghtml",
@@ -3424,23 +3475,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "9db42c77213650d31f7e",
-      "title": "Helinho evita euforia com sequência positiva no NBB e diz que Franca ainda precisa atingir \"automático\"",
-      "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/basquete/nbb/noticia/2026/12/21/helinho-evita-euforia-com-sequencia-positiva-no-nbb-e-diz-que-franca-ainda-precisa-atingir-automatico.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-21T16:25:15Z",
-      "topic": "esportes",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/pdj-6eHJfZS-vEkMMKyC7HVe0NU=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/c/2/90RH1WT6aXUMWFeGPOmg/55719237904-ee8572c5f2-k.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Treinador analisa triunfo sobre Basquete Cearense, admite relaxamento em alguns momentos e estima entrosamento entre 65% e 70%.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "38f48e27377bd710be24",
       "title": "Brusque anuncia a contratação do atacante Brenno Pereira para 2027",
       "url": "https://ge.globo.com/sc/futebol/times/brusque/noticia/2026/12/21/brusque-anuncia-a-contratacao-do-atacante-brenno-pereira-para-2027.ghtml",
@@ -3512,23 +3546,6 @@
         "cbf-37846"
       ],
       "sourceBrief": "Jorge, de 19 anos, e Gabriel Dias, de 18, são as apostas do Carcará para o Campeonato Paraibano.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "809a17ca44a77ee2da18",
-      "title": "Raça Rubro-Negra Amapá marca gol de solidariedade com doação de cestas a projeto de boxe",
-      "url": "https://ge.globo.com/ap/noticia/2026/12/21/raca-rubro-negra-amapa-marca-gol-de-solidariedade-com-doacao-de-cestas-a-projeto-de-boxe.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-21T15:56:42Z",
-      "topic": "esportes",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/zw5lx4LWEaPw7N6Wn6smEFVi2K0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/g/u/ManSO0SM2Wz7wXvXMSGg/raca-rubro-negra-resolucao-melhorada.png",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Organizada do Flamengo entregou alimentos à Academia Nelson dos Anjos, em Macapá; Ação de Natal reforça o trabalho social desenvolvido pelos torcedores.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -6703,23 +6720,6 @@
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "55f76116a7ec3d92d087",
-      "title": "Zagueiro do Milan sofre lesão assustadora e pode ficar fora até o fim da temporada; vídeo forte",
-      "url": "https://ge.globo.com/futebol/futebol-internacional/futebol-italiano/noticia/2026/12/19/zagueiro-do-milan-sofre-lesao-assustadora-e-pode-ficar-fora-ate-o-fim-da-temporada.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-19T20:56:50Z",
-      "topic": "futebol",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/AYKl0GQyHRsoLFy5OgFhhBESyXk=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/f/y/fVY0VgTHGHlAFHFwoxZg/captura-de-tela-2026-12-19-180616.png",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Mario Gila rompe tendão patelar após dividida com Caqueret em confronto contra o Como.",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
     },
     {
       "id": "3aaae98d578d7a58cb22",
