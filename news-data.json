@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-23T23:29:35Z",
+  "updatedAt": "2026-12-23T23:45:11Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-23T23:29:35Z",
+      "lastSuccessAt": "2026-12-23T23:45:11Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-23T23:29:35Z",
+      "lastSuccessAt": "2026-12-23T23:45:11Z",
       "error": null
     }
   ],
@@ -1767,6 +1767,42 @@
     }
   ],
   "items": [
+    {
+      "id": "4519abc0f04628449bc8",
+      "title": "Corinthians desliga supervisor, preparador de goleiros e observador técnico",
+      "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/23/supervisor-preparador-de-goleiros-e-observador-tecnico-sao-desligados-do-corinthians.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-23T23:35:08Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/sArciGKLxnrweVjIex-eGjgIr2E=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/k/W/a7TmFYTmm788jdddBVZQ/245719.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "corinthians"
+      ],
+      "sourceBrief": "Clube inicia reformulação no departamento de futebol para a temporada 2027.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "0861a300cf502f814ee7",
+      "title": "Série A3 do Paulista 2027: veja datas e horários dos jogos da primeira fase",
+      "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/futebol/paulista-serie-a3/noticia/2026/12/23/serie-a3-do-paulista-2027-veja-datas-e-horarios-dos-jogos-da-primeira-fase.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-23T23:31:33Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/p8FslflsOGwNp4xwe0v8girVbUI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2025/o/L/vA4rxcQXmGggeCqejvHQ/trofeu-a3.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Federação Paulista de Futebol divulga tabela detalhada da terceira divisão estadual.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
     {
       "id": "62605ea1d14ad0d59c54",
       "title": "Craques da pescaria? Conheça o reduto de Matheus Pereira e do elenco do Cruzeiro fora de campo",
@@ -6038,23 +6074,6 @@
         "vasco"
       ],
       "sourceBrief": "Argentino será cedido até o fim de 2027 ao clube paulista.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "cb6367728495dbac30bf",
-      "title": "Tabela detalhada do Campeonato Potiguar 2027: veja datas, horários e locais dos jogos",
-      "url": "https://ge.globo.com/rn/futebol/campeonato-potiguar/noticia/2026/12/22/tabela-detalhada-do-campeonato-potiguar-2027-veja-datas-horarios-e-locais-dos-jogos.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-22T16:24:29Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/mHLUP3GQ5xIgCOxHC7ivLt5uIys=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/F/5/xIrdSOReG3bFqnBu2snw/cassiano-lance.jpeg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "América-RN x Alecrim e QFC x Palmeira são os jogos de abertura do estadual, no dia 9 de janeiro.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
