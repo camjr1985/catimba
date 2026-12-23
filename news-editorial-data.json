@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-23T22:25:08.668Z",
+  "updatedAt": "2026-12-23T23:29:35.000Z",
   "items": [
     {
       "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/novorizontino/noticia/2026/11/30/novorizontino-oficializa-renovacao-com-o-tecnico-enderson-moreira.ghtml",
@@ -1692,20 +1692,6 @@
       ]
     },
     {
-      "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/16/inter-sofre-o-quinto-transfer-ban-da-fifa-saiba-detalhes.ghtml",
-      "paragraphs": [
-        "O Inter enfrenta o quinto banimento da Fifa por atraso no pagamento de Alan Benítez, que não mais está no clube.",
-        "A punição impede o registro de novos jogadores por três janelas de transferências ou até a pendência ser quitada."
-      ],
-      "summaryMethod": "catimba-local-summary-v1",
-      "sourceTitle": "Inter sofre o quinto transfer ban da Fifa; saiba detalhes",
-      "sourcePublishedAt": "2026-12-16T22:46:28Z",
-      "sourceContentSha256": "e94da6949709902c497367dad791b26df11f236b50adf4af3afca70bdf0920e9",
-      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
-      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
-      "generatedAt": "2026-12-16T23:37:52.821Z"
-    },
-    {
       "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/18/neymar-do-santos-provoca-a-furia-e-campea-mundial-e-o-palmeiras-nao.ghtml",
       "paragraphs": [
         "Neymar provocou o Palmeiras durante torneio de pôquer, dizendo que o Santos é campeão mundial, referindo-se à Copa Intercontinental vencida pelo clube.",
@@ -1774,20 +1760,6 @@
       "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
       "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
       "generatedAt": "2026-12-21T00:09:02.844Z"
-    },
-    {
-      "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/21/com-alta-medica-barrera-participa-de-jogo-festivo-na-colombia.ghtml",
-      "paragraphs": [
-        "Atacante Jordan Barrera, do Botafogo, participou de um jogo festivo na Colômbia após alta médica. O atleta, de 41 anos, homenageou Teófilo Gutiérrez nas redes sociais.",
-        "Gutiérrez, também de 41 anos, encerrou a carreira em uma partida chamada 'The Last Dance'."
-      ],
-      "summaryMethod": "catimba-local-summary-v1",
-      "sourceTitle": "Com alta médica, Barrera participa de jogo festivo na Colômbia",
-      "sourcePublishedAt": "2026-12-21T16:39:19Z",
-      "sourceContentSha256": "6fc141d70cfb794fb476f99fa22ffe28c15de1c7e9d48aaf9c95f874ee2f5b0a",
-      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
-      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
-      "generatedAt": "2026-12-21T16:59:46.902Z"
     },
     {
       "url": "https://ge.globo.com/pe/futebol/times/santa-cruz/noticia/2026/12/21/santa-cruz-oficializa-goleiro-gabriel-mesquita-o-13o-reforco-para-2027.ghtml",
@@ -1972,10 +1944,58 @@
       "generatedAt": "2026-12-23T22:25:08.668Z"
     },
     {
+      "url": "https://ge.globo.com/futebol/times/cruzeiro/noticia/2026/12/23/craques-da-pescaria-conheca-o-reduto-de-matheus-pereira-e-do-elenco-do-cruzeiro-fora-de-campo.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Pesqueiro em Prudente de Morais virou ponto de encontro dos atletas celestes; atividade também inspirou comemoração de gol de Matheus Pereira."
+    },
+    {
+      "url": "https://ge.globo.com/pa/futebol/times/paysandu/noticia/2026/12/23/paysandu-avanca-na-estrutura-do-ct-e-inicia-plantio-de-campo-exclusivo-para-a-base.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Clube detalha plano para integrar elenco sub-20 ao profissional, além de prever a conclusão de obras administrativas até março de 2027."
+    },
+    {
+      "url": "https://ge.globo.com/es/futebol/noticia/2026/12/23/ferj-confirma-jogos-de-flamengo-e-vasco-no-kleber-andrade-pelo-carioca-2027.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Equipes vão enfrentar o Americano em Cariacica, nos dias 20 e 31 de janeiro."
+    },
+    {
+      "url": "https://ge.globo.com/go/futebol/times/atletico-go/noticia/2026/12/23/joao-paulo-sanches-descarta-desespero-em-reformulacao-do-atletico-go.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Novo gerente de futebol apresenta plano para a temporada 2027 do Dragão e projeta de 10 a 13 contratações."
+    },
+    {
+      "url": "https://ge.globo.com/futebol/times/flamengo/noticia/2026/12/23/flamengo-tera-jogo-do-campeonato-carioca-no-dia-seguinte-a-supercopa.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Tabela desmembrada pela Ferj nesta quarta-feira prevê partida contra o Madureira, pela quarta rodada, em 25 de janeiro."
+    },
+    {
+      "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/23/inter-atrasa-pagamentos-ao-futebol-feminino-e-preve-corte-de-mais-de-50percent-no-orcamento-para-2027.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Clube tem pendências de 13º salário, férias e premiação pelo título da Copa do Brasil."
+    },
+    {
+      "url": "https://ge.globo.com/rn/futebol/times/america-rn/noticia/2026/12/23/america-rn-empata-com-cruzeiro-pb-em-jogo-treino.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Henrique marcou para o Alvirrubro em confronto disputado na Arena América, em Parnamirim."
+    },
+    {
+      "url": "https://ge.globo.com/al/futebol/times/asa/noticia/2026/12/23/vica-conhece-novo-ct-do-asa-e-se-declara-foi-um-clube-que-marcou-minha-carreira.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Técnico conquistou dois Alagoanos, Copa Alagoas e acesso à Série B com vice-campeonato."
+    },
+    {
       "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/23/santos-renova-com-arthur.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Volante de 30 anos fica por duas temporadas no clube."
+      "excerpt": "Volante de 30 anos fica por duas temporadas no clube, até dezembro de 2028."
     },
     {
       "url": "https://ge.globo.com/pa/futebol/times/remo/noticia/2026/12/23/alvo-antigo-brey-e-apresentado-e-declara-que-sempre-desejou-atuar-no-remo.ghtml",
@@ -1999,7 +2019,7 @@
       "url": "https://ge.globo.com/rs/futebol/times/gremio/noticia/2026/12/23/gremio-sofrera-transfer-ban-se-nao-pagar-credores-apos-denuncias-entenda.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Medida foi divulgada nesta quarta-feira e envolve dívidas por Wagner Leonardo e com Willian."
+      "excerpt": "Medida foi divulgada nesta quarta-feira pela Agência Nacional de Regulação e Sustentabilidade do Futebol."
     },
     {
       "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/basquete/nbb/noticia/2026/12/23/shaq-johnson-passa-por-cirurgia-no-joelho-direito-e-tem-previsao-de-retorno-de-6-a-9-meses.ghtml",
@@ -2884,6 +2904,12 @@
       "excerpt": "O jogador de 38 anos chega como mais uma opção para o setor ofensivo do Leão de Paço do Lumiar na próxima temporada."
     },
     {
+      "url": "https://ge.globo.com/futebol-americano/nfl/noticia/2026/12/22/nfl-assista-aos-melhores-momentos-dos-jogos-da-semana-15.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Jacksonville Jaguars, Carolina Panthers e Buffalo Bills vencem seus compromissos e avançam aos playoffs. Confira os melhores lances das 16 partidas."
+    },
+    {
       "url": "https://ge.globo.com/pi/futebol/noticia/2026/12/22/flamengo-pi-anuncia-zagueiro-italo-cutrim-ex-ipojuca-para-o-campeonato-piauiense-2027.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -3106,12 +3132,6 @@
       "excerpt": "Após problemas com logística da viagem para Pernambuco, Alvinegro consegue novo adversário para amistoso. Jogo contra o Santa Cruz será no Frasqueirão, com portões fechados."
     },
     {
-      "url": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/12/22/jefte-do-palmeiras-decide-ir-ao-cas-para-reduzir-suspensao-de-dois-anos-por-doping-entenda-o-caso.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Lateral arcará com processo na Suíça para mudança da decisão do TJD-AD após testar positivo para furosemida."
-    },
-    {
       "url": "https://ge.globo.com/ce/futebol/times/ceara/noticia/2026/12/22/richardson-expoe-divida-do-ceara-revela-nove-meses-de-imagem-atrasados-e-cobra-reciprocidade.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -3256,12 +3276,6 @@
       "excerpt": "Treinador confirmou propostas de fora do Brasil; contrato com o Furacão é até o fim de 2027."
     },
     {
-      "url": "https://ge.globo.com/sp/futebol/campeonato-paulista/noticia/2026/12/22/paulistao-2027-veja-datas-horarios-e-onde-assistir-aos-jogos-da-primeira-fase.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Estadual terá início em 9 de janeiro e final prevista para 7 de março."
-    },
-    {
       "url": "https://ge.globo.com/ba/futebol/noticia/2026/12/22/perto-do-bahia-zagueiro-ja-vibrou-no-meio-da-torcida-do-vitoria-e-mandou-indireta.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -3326,12 +3340,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Furacão registra 33 baixas em 2026, 13 delas graves, de 30 dias ou mais no DM; veja o balanço."
-    },
-    {
-      "url": "https://ge.globo.com/gato-mestre/noticia/2026/12/22/flamengo-repete-a-estrategia-de-poupar-atletas-reduz-lesoes-e-tem-saul-como-maior-baixa.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Rubro-Negro poupa 25 vezes na temporada para evitar lesão ou fazer controle de carga. Volante espanhol perde 21 partidas no ano."
     },
     {
       "url": "https://ge.globo.com/gato-mestre/noticia/2026/12/22/atletico-mg-encerra-2026-com-35-baixas-medicas-victor-hugo-lidera-idas-ao-dm.ghtml",
@@ -4192,12 +4200,6 @@
       "excerpt": "Goleiro Sandro defende uma cobrança e se destaca. Kauã Hinkel e Hugo Stallone marcaram no tempo normal."
     },
     {
-      "url": "https://ge.globo.com/futebol/times/cruzeiro/noticia/2026/12/20/cruzeiro-da-adeus-a-bruno-rodrigues-e-torcida-celebra-saida-veja-reacoes.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Atacante assinou contrato por três temporadas com o Grêmio."
-    },
-    {
       "url": "https://ge.globo.com/sc/futebol/noticia/2026/12/20/encaminhado-com-o-guarani-atacante-rildo-rescinde-com-o-avai.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -4562,12 +4564,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Agência de Regulação arquivou denúncia, após Galo comprovar pagamento de primeira parcela e apresentação de novo acordo."
-    },
-    {
-      "url": "https://ge.globo.com/pi/futebol/noticia/2026/12/18/flamengo-pi-acerta-contratacao-de-atacante-adilio-ex-piaui-para-disputa-do-piauiense-2027.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Jogador de 28 anos terá sua terceira passagem pelo futebol piauiense e tem chegada prevista a Teresina para o dia 20 de dezembro."
     },
     {
       "url": "https://ge.globo.com/sp/campinas-e-regiao/futebol/times/ponte-preta/noticia/2026/12/18/fezes-de-gato-na-academia-e-falta-de-meias-ex-capitao-abre-o-jogo-sobre-caos-na-ponte-preta.ghtml",
@@ -4942,22 +4938,10 @@
       "excerpt": "Jogador de 23 anos chega em definitivo ao Tigre para a temporada 2027."
     },
     {
-      "url": "https://ge.globo.com/rn/noticia/2026/12/17/futsal-america-rn-inicia-renovacoes-da-base-tricampea-para-2027.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Goleiro Anderson Rapadura, o fixo Felipe Patu e os alas Petterson Bruno e Richardson são primeiros nomes confirmados. Técnico Roberto Pereira e seis jogadores saem."
-    },
-    {
       "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/futebol/times/botafogo-sp/noticia/2026/12/17/botafogo-sp-vence-premio-internacional-em-lisboa-por-campanha-contra-violencia-domestica.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Clube conquista troféu principal dos Prémios Lusófonos da Criatividade com ação \"Mãos que denunciam\", realizada pelo sub-20 no Paulista."
-    },
-    {
-      "url": "https://ge.globo.com/pa/futebol/times/paysandu/noticia/2026/12/17/goleiro-matheus-nogueira-retorna-ao-paysandu.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Após defender o Ceará em 2026, o arqueiro retorna de empréstimo e já está integrado ao grupo para os trabalhos de pré-temporada."
     },
     {
       "url": "https://ge.globo.com/pr/futebol/times/operario-pr/noticia/2026/12/17/boschilia-deixa-o-operario-pr-e-acerta-com-clube-da-china.ghtml",
@@ -5066,12 +5050,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Brasil terá oito representantes, seis deles já garantidos na fase de grupos."
-    },
-    {
-      "url": "https://ge.globo.com/pi/futebol/times/fluminense-pi/noticia/2026/12/16/edson-leivinha-detalha-inicio-da-pre-temporada-do-fluminense-pi-e-destaca-busca-por-reforcos.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Técnico do Vaqueiro planeja fechar elenco com 30 jogadores e cita amistosos como fator para avaliar estilos de jogo para disputa da temporada de 2027."
     }
   ]
 }
