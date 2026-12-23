@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-23T17:47:35Z",
+  "updatedAt": "2026-12-23T18:11:28Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-23T17:47:35Z",
+      "lastSuccessAt": "2026-12-23T18:11:28Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-23T17:47:35Z",
+      "lastSuccessAt": "2026-12-23T18:11:28Z",
       "error": null
     }
   ],
@@ -1768,21 +1768,42 @@
   ],
   "items": [
     {
-      "id": "042eeebd73c839b8ce20",
-      "title": "Cristiano Ronaldo marca 992º gol e sai sentindo dores na coxa esquerda",
-      "url": "https://ge.globo.com/futebol/futebol-internacional/futebol-saudita/noticia/2026/12/23/cristiano-ronaldo-marca-992o-gol-e-sai-sentindo-dores-na-coxa-esquerda.ghtml",
+      "id": "08600bdc41ed4c1f1349",
+      "title": "Santos avança por renovações de Arthur e Philippe Coutinho",
+      "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/23/santos-avanca-por-renovacoes-de-arthur-e-philippe-coutinho.ghtml",
       "sourceId": "ge",
       "sourceName": "ge",
-      "publishedAt": "2026-12-23T17:44:28Z",
+      "publishedAt": "2026-12-23T18:08:58Z",
       "topic": "futebol",
-      "region": "mundo",
-      "imageUrl": null,
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/l20AARIEDpAW08KFZWkCaVdInCc=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/h/B/yIKc9QQIAwKDKhgNCqDw/55528979185-a456742eeb-k.jpg",
       "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Atacante faz, de pênalti, o segundo do Al-Nassr sobre o Al-Ahli, mas é substituído na sequência e deixa o gramado mancando.",
+      "clubIds": [
+        "santos"
+      ],
+      "sourceBrief": "Volante e meia estão próximos de assinar por mais uma temporada com o clube.",
       "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "c7f5bb3d02c571265c8a",
+      "title": "Sport encaminha saída de Juan Alano, e executivo confirma negociação salarial com Sobral",
+      "url": "https://ge.globo.com/pe/futebol/times/sport/noticia/2026/12/23/sport-encaminha-saida-de-juan-alano-e-executivo-confirma-negociacao-salarial-com-sobral.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-23T17:47:26Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/4KW23zAuthkaHfUZ86cV9g25Tn0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/x/8/b2CKm5T1SeG8ICGqQkPg/55717451539-d76170ffe2-k.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20010"
+      ],
+      "sourceBrief": "Meia já não participa das atividades do elenco e está em processo de rescisão contratual; clube busca reduzir custos para a Série B de 2027.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
     },
     {
       "id": "fc1bdf11ffde3ddcab0f",
@@ -5357,6 +5378,23 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
+      "id": "644e7c4dd126a9eebcdd",
+      "title": "São José apresenta elenco para 2027 após reestruturação do centro de treinamento",
+      "url": "https://ge.globo.com/ap/noticia/2026/12/22/sao-jose-apresenta-elenco-para-2027-apos-reestruturacao-do-centro-de-treinamento.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-22T15:14:52Z",
+      "topic": "esportes",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/LqPIHzMjjo_A_5NULV9xWcOPW8w=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/o/e/9SNPTMQMAUO7Xs0sUUVg/938880889-1888977085457871-1870248080473528307-n.jfif",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Vice-campeão amapaense mantém Breno Nery no comando, anuncia reforços e renovações para uma temporada com Amapazão, Copa do Brasil e Série D.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
       "id": "d784797db8bb59e0eac2",
       "title": "Campinense blinda Canindé, e Simões explica bastidores da saída de Franklin após a Copa Paraíba",
       "url": "https://ge.globo.com/pb/futebol/times/campinense/noticia/2026/12/22/campinense-blinda-caninde-e-simoes-explica-bastidores-da-saida-de-franklin-apos-a-copa-paraiba.ghtml",
@@ -5579,23 +5617,6 @@
         "gremio"
       ],
       "sourceBrief": "Imortal fecha 2026 com 38 baixas médicas. Lateral Marlon é ausência de 25 partidas do ano.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "fe9a47d47ee8160a33ad",
-      "title": "Inter é o quinto clube da Série A com mais baixas médicas em 2026; Rochet perde 51,8% dos jogos",
-      "url": "https://ge.globo.com/gato-mestre/noticia/2026/12/22/inter-e-o-quinto-clube-da-serie-a-com-mais-baixas-medicas-em-2026-rochet-perde-518percent-dos-jogos.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-22T14:49:55Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/x5wZJlPTTm-kEf6JTH-RHJieeZM=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/y/N/yt439DShCejsucIwZgYg/rib2385.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Colorado reduz número de lesões, mas segue entre os times com mais casos.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -6570,25 +6591,6 @@
         "cbf-20017"
       ],
       "sourceBrief": "Meia de 19 anos fez gol no tempo normal, converteu o pênalti decisivo na final e agora mira espaço no time principal para a temporada.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "7f2cc3a5a2dbf0aab408",
-      "title": "Santos anuncia a renovação de Neymar: \"A história continua\"",
-      "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/21/santos-anuncia-a-renovacao-de-contrato-de-neymar.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-21T23:37:16Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/P4ba6H8AWVlhyl9isq_61AiNRMc=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/r/i/ENHfB2RSuctgkLek6aKQ/rib5101.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "santos"
-      ],
-      "sourceBrief": "Atacante acerta permanência no clube até o fim de 2027.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -7847,25 +7849,6 @@
         "ge-8634"
       ],
       "sourceBrief": "CBF confirmou Estádio Modelão como palco do confronto; casa do adversário paraense tem capacidade inferior à exigida pelo regulamento da competição.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "8ad017a698c2606817e9",
-      "title": "Copa Maria Bonita: Sport enfrenta Sampaio Corrêa por vaga na final; veja onde assistir",
-      "url": "https://ge.globo.com/pe/futebol/times/sport/noticia/2026/12/21/copa-maria-bonita-sport-enfrenta-sampaio-correa-por-vaga-na-final-veja-onde-assistir.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-21T11:03:14Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/0Yez0E62to8TB9chn5EgXsmbLUo=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/s/B/BQk2PwR4K2aaYcc8lr7g/55716233446-73ac433d89-k.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20010"
-      ],
-      "sourceBrief": "Com 100% de aproveitamento e nenhum gol sofrido, Leoas buscam segunda decisão consecutiva; partida na Ilha do Retiro terá transmissão da TV Globo.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -10583,25 +10566,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "e00c37c8e8d0d9631fde",
-      "title": "Obras no hotel do CT da Maravilha do Contorno não serão retomadas pelo Botafogo-PB em 2027",
-      "url": "https://ge.globo.com/pb/futebol/times/botafogo-pb/noticia/2026/12/18/obras-no-hotel-do-ct-da-maravilha-do-contorno-nao-serao-retomadas-pelo-botafogo-pb-em-2027.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-18T07:00:46Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/jU4c8ql0UM24ftwRmUuSxgWD6Fo=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2025/l/0/nB6FDZRBadcIjdPTAwOA/ct-maravilha-do-contorno-botafogo-pb.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-63524"
-      ],
-      "sourceBrief": "Com orçamento mais enxuto no próximo ano, clube não deve realizar novas intervenções no CT.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "a13317453415ce091f4d",
       "title": "\"O que me fez voltar foi o projeto e a cidade\", destaca Bruno Raimres após renovar com o Amazonas",
       "url": "https://ge.globo.com/am/futebol/times/amazonas-fc/noticia/2026/12/18/o-que-me-fez-voltar-foi-o-projeto-e-a-cidade-destaca-bruno-raimres-apos-renovar-com-o-amazonas.ghtml",
@@ -12013,25 +11977,6 @@
         "cbf-20782"
       ],
       "sourceBrief": "Azulão está na segunda semana de preparação para o Campeonato Paraense e para a Série D do Brasileiro, competição que disputará pelo quinto ano seguido.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "7ff1708d3db696e47064",
-      "title": "Rio Branco-ES vence o Vilavelhense em jogo-treino de preparação para o Campeonato Capixaba 2027",
-      "url": "https://ge.globo.com/es/futebol/times/rio-branco-es/noticia/2026/12/16/rio-branco-es-vence-o-vilavelhense-em-jogo-treino-de-preparacao-para-o-campeonato-capixaba-2027.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-16T18:01:28Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/TpgKm9orzWUbZqlRGkFyzO9VaKY=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/Y/e/6zjG9ZRCGBOpYuBMXAxQ/saveclip.app-aqo2v7-hxxmn0hcfe72a8lp97j3hikvlipkieeixza-tzjm1tuahijrfn6-yghno-pel1sxgdzcugeri9wm0lxrpg7sdo2sgx9uao1q.mp4-snapshot-00.14.190.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-62546"
-      ],
-      "sourceBrief": "Victor Rangel, Bruno Langa e Ryan Lopes marcaram os gols da vitória capa-preta por 3 a 1; Jarles Santana descontou para o Vila.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
