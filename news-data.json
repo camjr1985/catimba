@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-23T01:26:21Z",
+  "updatedAt": "2026-12-23T02:52:40Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-23T01:26:21Z",
+      "lastSuccessAt": "2026-12-23T02:52:40Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-23T01:26:21Z",
+      "lastSuccessAt": "2026-12-23T02:52:40Z",
       "error": null
     }
   ],
@@ -12127,25 +12127,6 @@
       "author": null,
       "displayTimeZone": "Europe/Lisbon",
       "displayTimeZoneLabel": "Lisboa"
-    },
-    {
-      "id": "39de8c9f90d778125510",
-      "title": "Formado na base do Vasco, goleiro Léo Silva é o novo reforço do Princesa do Solimões para 2027",
-      "url": "https://ge.globo.com/am/futebol/times/princesa-do-solimoes/noticia/2026/12/15/formado-na-base-do-vasco-goleiro-leo-silva-e-o-novo-reforco-do-princesa-do-solimoes-para-2027.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-16T02:39:34Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/-uU1IreBe85IkKCzPeRH9sedlTg=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/1/G/BwKIKvT4Kvi0tJlFSppg/gemini-generated-image-b894f92fb445df24.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "ge-2924"
-      ],
-      "sourceBrief": "Aos 21 anos, jogador chega do Audax Rio e será o 24º reforço do Tubarão do Norte para a disputa do Campeonato Amazonense.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
     }
   ],
   "timePolicyVersion": 1
