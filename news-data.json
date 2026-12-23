@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-23T00:44:52Z",
+  "updatedAt": "2026-12-23T01:26:21Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-23T00:44:52Z",
+      "lastSuccessAt": "2026-12-23T01:26:21Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-23T00:44:52Z",
+      "lastSuccessAt": "2026-12-23T01:26:21Z",
       "error": null
     }
   ],
@@ -1767,6 +1767,79 @@
     }
   ],
   "items": [
+    {
+      "id": "92d50c838e351b80aea9",
+      "title": "Goleiros potiguares são convocados para a seleção brasileira sub-20 de beach soccer",
+      "url": "https://ge.globo.com/rn/noticia/2026/12/22/goleiros-potiguares-sao-convocados-para-a-selecao-brasileira-sub-20-de-beach-soccer.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-23T01:14:34Z",
+      "topic": "esportes",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/hR4oj65DbmQH_laEehmFFJxbrbc=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/c/w/QoBcUBRhKuM7t2MhXcBg/pedrinho-1.jpeg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Girlian, do Projeto MDO, e Pedrinho, do ABC/Galinhos, defenderão o Brasil na decisão da Liga Evolução 2026, em fevereiro, no Chile.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "47df19cb65945fa32704",
+      "title": "Bauru vence o Brusque em jogo atrasado pela 9ª rodada da Superliga Feminina",
+      "url": "https://ge.globo.com/sc/volei/noticia/2026/12/22/bauru-vence-o-brusque-em-jogo-atrasado-pela-9a-rodada-da-superliga-feminina.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-23T01:10:41Z",
+      "topic": "esportes",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/fhNRctmJsYZjtRJSmUSP4vyqQr8=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/b/n/cSykSFR6iMolwhxkJydw/whatsapp-image-2026-12-22-at-19.52.11.jpeg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Equipe paulista faz 3 sets a 1 no time catarinense, em Santa Catarina.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "fc7e56bc86b78f461f5c",
+      "title": "Uberlândia e URT empatam em amistoso no Parque do Sabiá",
+      "url": "https://ge.globo.com/mg/triangulo-mineiro/futebol/noticia/2026/12/22/uberlandia-e-urt-empatam-em-amistoso-no-parque-do-sabia.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-23T01:08:00Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": null,
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-64223",
+        "ge-1339"
+      ],
+      "sourceBrief": "Partida preparatória para o próximo ano teminou em 1 a 1, na noite desta terça-feira, em Uberlândia.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "4bf32d19b0a478064135",
+      "title": "Fernando Akaoui é reeleito presidente do Conselho no Santos",
+      "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/22/fernando-akaoui-e-reeleito-presidente-do-conselho-no-santos.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-23T00:52:52Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/Uho83AC0eXS-sFffxFBkyLOJPes=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/o/8/fbJHJTTqS9nT4ChxS0Mg/whatsapp-image-2026-05-11-at-16.59.46.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "santos"
+      ],
+      "sourceBrief": "Candidato teve 70% dos votos dos conselheiros do clube da Vila Belmiro.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
     {
       "id": "ea30de686a8a2fe59833",
       "title": "NBA aprova franquia em Las Vegas e terá primeira expansão após 24 anos",
@@ -3524,23 +3597,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "d730c6c0f6d14baed70e",
-      "title": "Round 5: Deiveson Figueiredo enfrenta Brandon Moreno, agora no UFC BJJ",
-      "url": "https://ge.globo.com/combate/noticia/2026/12/22/round-5-deiveson-figueiredo-enfrenta-brandon-moreno-agora-no-ufc-bjj.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-22T16:34:06Z",
-      "topic": "esportes",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/q_9voCrfHif8F8WP1WyJ3KuWils=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2023/i/A/CTMtbzRzuCAb0PIO7yOQ/encarada.jpeg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Evento será no dia 21 de janeiro.",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
-    },
-    {
       "id": "9a953080159116345dff",
       "title": "Vasco encaminha empréstimo de Spinelli ao Mirassol",
       "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/22/vasco-encaminha-emprestimo-de-spinelli-ao-mirassol.ghtml",
@@ -3609,23 +3665,6 @@
       "imageCredit": null,
       "clubIds": [],
       "sourceBrief": "Estadual terá início em 9 de janeiro e final prevista para 7 de março.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "ffb2fa9b1e0af62b48c8",
-      "title": "Rio Branco goleia Villa e conquista título invicto do Campeonato Acreano de Futsal Sub-17",
-      "url": "https://ge.globo.com/ac/noticia/2026/12/22/rio-branco-goleia-villa-e-conquista-titulo-invicto-do-campeonato-acreano-de-futsal-sub-17.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-22T16:15:01Z",
-      "topic": "esportes",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/mM5V7gHhRnuijuHvH2nUDm_scs4=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/I/m/y94kENRTSoUITKYLaMrg/whatsapp-image-2026-12-22-at-08.05.44.jpeg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Time que leva o nome da capital se impõe e aplica 5 a 1 na decisão, nessa segunda-feira, no Ginásio do Universitário, em Rio Branco.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -7106,25 +7145,6 @@
         "fluminense"
       ],
       "sourceBrief": "Clube prevê queda de 30% na folha para a próxima temporada.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "dcb3cd2251fd41f9bd34",
-      "title": "Santos fecha 2026 com o melhor aproveitamento em ano de Série A desde Sampaoli; compare",
-      "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/21/santos-fecha-2026-com-o-melhor-aproveitamento-em-ano-de-serie-a-desde-sampaoli-compare.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-21T07:00:01Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/TA1mRQeqvgswwAcGsNBWR9K9vxM=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/o/f/HU93CNRdSS463ZVQJnGw/agif26120222031314.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "santos"
-      ],
-      "sourceBrief": "Time de 2026 tem o melhor desempenho desde 2019, ano de vice-campeonato brasileiro.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
