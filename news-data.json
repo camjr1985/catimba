@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-23T02:52:40Z",
+  "updatedAt": "2026-12-23T03:42:40Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-23T02:52:40Z",
+      "lastSuccessAt": "2026-12-23T03:42:40Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-23T02:52:40Z",
+      "lastSuccessAt": "2026-12-23T03:42:40Z",
       "error": null
     }
   ],
@@ -1767,6 +1767,44 @@
     }
   ],
   "items": [
+    {
+      "id": "a50cf19c51b04d9ee570",
+      "title": "Judá e mais cinco são registrados no BID e estão aptos para estrear pelo Manauara em 2027",
+      "url": "https://ge.globo.com/am/futebol/times/manauara/noticia/2026/12/23/juda-e-mais-cinco-sao-registrados-no-bid-e-estao-aptos-para-estrear-pelo-manauara-em-2027.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-23T03:27:21Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/eVdlPxNYE8yIV4ZE2qSWF8byU8o=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/B/3/EKomlZTWOdQerd24RCNw/jogadores-do-manauara-no-bid.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-59102"
+      ],
+      "sourceBrief": "Volante tem dois acessos à Série C no currículo; outros cinco reforços também tiveram os nomes publicados pela CBF nesta terça-feira (22).",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "7758458d1d43d4dec5f1",
+      "title": "Real Madrid barra investidas por Endrick e Militão e fecha as portas para saídas de brasileiros",
+      "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/23/real-madrid-barra-investidas-por-endrick-e-militao-e-fecha-as-portas-para-saidas-de-brasileiros.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-23T03:01:00Z",
+      "topic": "futebol",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/YNbLMUXrthGTXarJoNsNBPtwmIg=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/v/C/A7TkzwTqOcyFTG7wFtfQ/whatsapp-image-2026-12-22-at-18.45.57.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "world-espn-86"
+      ],
+      "sourceBrief": "Alvos de Milan e Manchester United, respectivamente, atacante e zagueiro vivem momentos distintos, mas estão nos planos de José Mourinho para a sequência da temporada.",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
     {
       "id": "92d50c838e351b80aea9",
       "title": "Goleiros potiguares são convocados para a seleção brasileira sub-20 de beach soccer",
@@ -7277,23 +7315,6 @@
         "world-espn-360"
       ],
       "sourceBrief": "Administrado por grupo contestado, clube inglês acumula trocas de treinadores, contratações improdutivas e dívidas desde a saída de Ferguson; fracasso esportivo pode levar ao rebaixamento.",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
-    },
-    {
-      "id": "8708aaf3ddaa6e28d1cf",
-      "title": "Mourinho, sobre Vini Jr. na reserva: \"Deixar um dos melhores do mundo no banco dói o coração\"",
-      "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/21/mourinho-sobre-deixar-vini-jr-na-reserva-deixar-um-dos-melhores-do-mundo-no-banco-doi-o-coracao.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-21T03:00:00Z",
-      "topic": "futebol",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/6zvrKbnfszNdHKyH4XM3WMRvdZk=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/5/q/aPVMrNS42CFkjhF6g5QA/2026-12-20t212538z-1274527316-up1emck1nip7o-rtrmadp-3-soccer-spain-dep-rma.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Treinador afirma que atleta aparecerá nos momentos decisivos da Champions League e destaca poderio ofensivo do Real Madrid.",
       "author": null,
       "displayTimeZone": "Europe/Lisbon",
       "displayTimeZoneLabel": "Lisboa"
