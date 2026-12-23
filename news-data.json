@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-23T15:11:38Z",
+  "updatedAt": "2026-12-23T15:20:17Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-23T15:11:38Z",
+      "lastSuccessAt": "2026-12-23T15:20:17Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-23T15:11:38Z",
+      "lastSuccessAt": "2026-12-23T15:20:17Z",
       "error": null
     }
   ],
@@ -1815,7 +1815,8 @@
       "imageUrl": "https://s2-ge.glbimg.com/j2ltx56oe4MlqoXUcpxbd7AohWg=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/p/K/RmY5iZRtGoAwIFUEAFBg/55303078087-372e60f6c3-k.jpg",
       "imageCredit": null,
       "clubIds": [
-        "cbf-20010"
+        "cbf-20010",
+        "sao-paulo"
       ],
       "sourceBrief": "Executivo Guilherme Sousa afirma que clube paulista considerou atacante caro e não apresentou proposta oficial.",
       "author": null,
@@ -6465,25 +6466,6 @@
         "cbf-20028"
       ],
       "sourceBrief": "Defensor de 30 anos estava livre no mercado após encerrar passagem de quatro temporadas pelo CRB.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "7e54dbf8f454bb5da78b",
-      "title": "São Paulo agenda reunião com Lucas para discutir renovação de contrato",
-      "url": "https://ge.globo.com/futebol/times/sao-paulo/noticia/2026/12/21/sao-paulo-agenda-reuniao-com-lucas-para-discutir-renovacao-de-contrato.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-21T21:27:25Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/Q5_aSchXmS24Z7124SOkxb44BkA=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/O/C/NqvREbS5GeGAWhBwz1Rw/rib2363.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "sao-paulo"
-      ],
-      "sourceBrief": "Cícero Souza vai se encontrar pessoalmente com o jogador, visto como prioridade pela diretoria; clube quer reduzir o salário dele para a próxima temporada.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
