@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-24T03:40:57Z",
+  "updatedAt": "2026-12-24T04:52:02Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-24T03:40:57Z",
+      "lastSuccessAt": "2026-12-24T04:52:02Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-24T03:40:57Z",
+      "lastSuccessAt": "2026-12-24T04:52:02Z",
       "error": null
     }
   ],
@@ -1767,6 +1767,26 @@
     }
   ],
   "items": [
+    {
+      "id": "e4da93732f13f68681d8",
+      "title": "Joia do Real Madrid reclama de pouca utilização na Fiorentina e pode voltar à Espanha em janeiro",
+      "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/24/joia-do-real-madrid-reclama-de-pouca-utilizacao-na-fiorentina-e-pode-voltar-a-espanha-em-janeiro.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-24T04:00:00Z",
+      "topic": "futebol",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/ZXHP6QokCo6SkeOjXyKkFdz1UuY=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/v/h/aGoWcxRP268THGhqlOAA/mastantuono.jfif",
+      "imageCredit": null,
+      "clubIds": [
+        "world-espn-109",
+        "world-espn-86"
+      ],
+      "sourceBrief": "Mastantuono ficou no banco nos dois últimos jogos, e clubes vão conversar sobre o futuro do empréstimo.",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
     {
       "id": "14859396f38ceefdc691",
       "title": "Fifa retira os seis transfer bans que fariam o Corinthians perder pontos no Brasileirão",
@@ -7226,23 +7246,6 @@
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "9d5051f1d44677493888",
-      "title": "Homem que invadiu CT do Bayern para falar com Kimmich foge de clínica e vai à casa do jogador",
-      "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/22/homem-que-invadiu-ct-do-bayern-para-falar-com-kimmich-foge-de-clinica-e-vai-a-casa-do-jogador.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-22T04:34:03Z",
-      "topic": "futebol",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/0Z6el2fba1-ve9LHsJcMdBNDGcY=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/V/y/9q0PRNQ1yeTlEOFMsHcQ/2026-11-25t193122z-488883079-up1embp1i88e7-rtrmadp-3-soccer-champions-lil-fcb.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Meia alemão voltou a ser perseguido pelo invasor, que precisou ser retirado do local pela polícia.",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
     },
     {
       "id": "7258174cc23572c0f41d",
