@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-24T01:23:51.000Z",
+  "updatedAt": "2026-12-24T02:54:17.531Z",
   "items": [
     {
       "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/novorizontino/noticia/2026/11/30/novorizontino-oficializa-renovacao-com-o-tecnico-enderson-moreira.ghtml",
@@ -1832,20 +1832,6 @@
       "generatedAt": "2026-12-22T22:33:14.349Z"
     },
     {
-      "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/22/corinthians-muda-data-da-reapresentacao-elenco-queria-voltar-so-em-2027-devido-a-atrasos-salariais.ghtml",
-      "paragraphs": [
-        "Jogadores do Corinthians não queriam reapresentar-se em 26 de dezembro devido a atrasos salariais. O clube justificou a mudança para 2 de janeiro, argumentando que queria dar mais descanso.",
-        "Líderes do grupo vinham avisando o gerente Julio Cesar que não concordavam com a reapresentação sem solução das pendências financeiras."
-      ],
-      "summaryMethod": "catimba-local-summary-v1",
-      "sourceTitle": "Jogadores do Corinthians não queriam reapresentação neste ano devido a atrasos salariais",
-      "sourcePublishedAt": "2026-12-22T22:26:27Z",
-      "sourceContentSha256": "1844689ca909781f9ea9c055a6d0221ca793212c7e638390686afe561f8cafb2",
-      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
-      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
-      "generatedAt": "2026-12-22T23:43:32.190Z"
-    },
-    {
       "url": "https://ge.globo.com/futebol/times/atletico-mg/noticia/2026/12/23/joia-2027-do-atletico-mg-indio-e-versatil-no-meio-e-tem-grande-poder-de-finalizacao-conheca.ghtml",
       "paragraphs": [
         "Índio, meio-campista versátil do Atlético-MG, foi destaque no Sub-20, conquistando a Copa do Brasil, e deve se integrar mais na equipe principal em 2027.",
@@ -1942,6 +1928,32 @@
       "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
       "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
       "generatedAt": "2026-12-23T22:25:08.668Z"
+    },
+    {
+      "url": "https://ge.globo.com/futebol/times/sao-paulo/noticia/2026/12/23/sao-paulo-encaminha-contratacao-de-zagueiro-kanu-do-bahia-veja-detalhes-do-acordo.ghtml",
+      "paragraphs": [
+        "O São Paulo encaminhou a contratação do zagueiro Kanu, do Bahia, com pagamentos progressivos baseados em metas esportivas e com a manutenção de uma porcentagem econômica pelo Bahia.",
+        "O clube paulista e o jogador já acertaram bases salariais para um contrato de dois anos, com ajustes finais sendo realizados."
+      ],
+      "summaryMethod": "catimba-local-summary-v1",
+      "sourceTitle": "São Paulo encaminha a contratação do zagueiro Kanu, do Bahia; veja detalhes do acordo",
+      "sourcePublishedAt": "2026-12-24T02:17:54Z",
+      "sourceContentSha256": "f6ba307b4100ee42d98ce936d273551814234ca387e06a2aec1ff247ad048367",
+      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
+      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
+      "generatedAt": "2026-12-24T02:54:17.531Z"
+    },
+    {
+      "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/23/fifa-retira-os-seis-transfer-bans-que-fariam-o-corinthians-perder-pontos-no-brasileirao.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Timão já havia informado o pagamento das dívidas que poderiam resultar em perda de pontos, mas burocracia atrasou a confirmação da quitação."
+    },
+    {
+      "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/basquete/nbb/noticia/2026/12/23/david-jackson-decide-no-fim-franca-vence-brasilia-e-alcanca-10a-vitoria-seguida-no-nbb.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Veterano ala americano esfria reação rival com cestas de três no ginásio Nilson Nelson."
     },
     {
       "url": "https://ge.globo.com/sp/vale-do-paraiba-regiao/volei/noticia/2026/12/23/suzano-vence-sao-jose-e-assume-a-6a-posicao-da-superliga-confrontos-da-copa-brasil-sao-definidos.ghtml",
@@ -2464,12 +2476,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Encarada nesta quarta-feira em Dubai, na véspera da luta de boxe, deixa rivalidade ainda mais acirrada."
-    },
-    {
-      "url": "https://ge.globo.com/es/noticia/2026/12/23/sem-eventos-no-es-em-2026-jungle-fight-pode-voltar-ao-estado-em-marco.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Wallid Ismail assumiu responsabilidade por falta de edições em solo capixaba e projetou retorno em 2027."
     },
     {
       "url": "https://ge.globo.com/futebol/times/fluminense/noticia/2026/12/23/joao-pedro-gerson-e-mais-veja-quanto-o-fluminense-arrecadou-com-mecanismo-de-solidariedade-em-2026.ghtml",
@@ -3264,6 +3270,12 @@
       "excerpt": "Argentino será cedido até o fim de 2027 ao clube paulista."
     },
     {
+      "url": "https://ge.globo.com/rn/futebol/campeonato-potiguar/noticia/2026/12/22/tabela-detalhada-do-campeonato-potiguar-2027-veja-datas-horarios-e-locais-dos-jogos.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "América-RN x Alecrim e QFC x Palmeira são os jogos de abertura do estadual, no dia 9 de janeiro."
+    },
+    {
       "url": "https://ge.globo.com/pr/futebol/times/athletico-pr/noticia/2026/12/22/odair-hellmann-recusa-ofertas-de-times-do-exterior-e-fica-no-athletico.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -3280,12 +3292,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Rubro-Negro será o sexto clube do atleta no futebol local; jogador está integrado ao elenco e participa da pré-temporada comandada pelo técnico Fernando Tonet."
-    },
-    {
-      "url": "https://ge.globo.com/futebol/times/sao-paulo/noticia/2026/12/22/guanaes-se-reune-com-cicero-souza-pela-primeira-vez-no-ct-do-sao-paulo.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Treinador retornou ao Brasil após férias e se encontrou pessoalmente com executivo na Barra Funda."
     },
     {
       "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/22/com-neymar-garantido-santos-corre-para-resolver-outras-renovacoes-antes-do-fim-do-ano.ghtml",
@@ -3310,12 +3316,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Jogador argentino quer romper contrato válido até 2029 nos próximos dias e pretende escolher entre propostas que tem na mesa."
-    },
-    {
-      "url": "https://ge.globo.com/futebol/times/flamengo/noticia/2026/12/22/saul-avalia-temporada-de-2026-e-se-mostra-animado-com-a-sequencia-no-flamengo-vai-ser-um-bom-ano.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Espanhol afirma que lesão o atrapalhou e elogia a qualidade de vida no Rio de Janeiro."
     },
     {
       "url": "https://ge.globo.com/pb/futebol/times/campinense/noticia/2026/12/22/campinense-blinda-caninde-e-simoes-explica-bastidores-da-saida-de-franklin-apos-a-copa-paraiba.ghtml",
@@ -5038,12 +5038,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Conmebol define confrontos e chaveamento nesta quinta-feira; Athletico e Santos representam o Brasil."
-    },
-    {
-      "url": "https://ge.globo.com/ba/futebol/libertadores/noticia/2026/12/16/libertadores-2027-veja-classificados-potes-do-sorteio-e-datas-da-competicao.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Brasil terá oito representantes, seis deles já garantidos na fase de grupos."
     }
   ]
 }

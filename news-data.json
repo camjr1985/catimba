@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-24T01:23:51Z",
+  "updatedAt": "2026-12-24T02:47:15Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-24T01:23:51Z",
+      "lastSuccessAt": "2026-12-24T02:47:15Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-24T01:23:51Z",
+      "lastSuccessAt": "2026-12-24T02:47:15Z",
       "error": null
     }
   ],
@@ -1768,6 +1768,61 @@
   ],
   "items": [
     {
+      "id": "14859396f38ceefdc691",
+      "title": "Fifa retira os seis transfer bans que fariam o Corinthians perder pontos no Brasileirão",
+      "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/23/fifa-retira-os-seis-transfer-bans-que-fariam-o-corinthians-perder-pontos-no-brasileirao.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-24T02:43:25Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/jtJzCw8aKqVeofeSfOJmrkrieA8=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/r/k/sGBdVzRNKRR6HBEG851A/img-4777.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "corinthians"
+      ],
+      "sourceBrief": "Timão já havia informado o pagamento das dívidas que poderiam resultar em perda de pontos, mas burocracia atrasou a confirmação da quitação.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "4e21033b2b68ced96166",
+      "title": "São Paulo encaminha a contratação do zagueiro Kanu, do Bahia; veja detalhes do acordo",
+      "url": "https://ge.globo.com/futebol/times/sao-paulo/noticia/2026/12/23/sao-paulo-encaminha-contratacao-de-zagueiro-kanu-do-bahia-veja-detalhes-do-acordo.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-24T02:17:54Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/4AOltYXqEsQYeElf9GZD7QLcf8I=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/6/P/0yxqb6QHmB6MRGjxHyyQ/55276295416-9aa52afee4-k.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "sao-paulo"
+      ],
+      "sourceBrief": "Clube nordestino mantém porcentagem dos direitos econômicos e recebe de acordo com metas esportivas.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "8efa151f3fbf09043142",
+      "title": "David Jackson decide no fim, Franca vence Brasília e alcança 10ª vitória seguida no NBB",
+      "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/basquete/nbb/noticia/2026/12/23/david-jackson-decide-no-fim-franca-vence-brasilia-e-alcanca-10a-vitoria-seguida-no-nbb.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-24T02:08:51Z",
+      "topic": "esportes",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/PNuxThUlSZcZIv09b5sR8b3-_gM=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/R/B/baSxcaTEqX4tcV9AlsaQ/whatsapp-image-2026-12-23-at-21.57.57.jpeg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Veterano ala americano esfria reação rival com cestas de três no ginásio Nilson Nelson.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
       "id": "f83c2baa4ea6ee927610",
       "title": "Suzano vence São José e assume a 6ª posição da Superliga; confrontos da Copa Brasil são definidos",
       "url": "https://ge.globo.com/sp/vale-do-paraiba-regiao/volei/noticia/2026/12/23/suzano-vence-sao-jose-e-assume-a-6a-posicao-da-superliga-confrontos-da-copa-brasil-sao-definidos.ghtml",
@@ -3462,23 +3517,6 @@
       "displayTimeZoneLabel": "Lisboa"
     },
     {
-      "id": "ed2c9d06b9d042269469",
-      "title": "Sem eventos no ES em 2026, Jungle Fight pode voltar ao estado em março",
-      "url": "https://ge.globo.com/es/noticia/2026/12/23/sem-eventos-no-es-em-2026-jungle-fight-pode-voltar-ao-estado-em-marco.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-23T15:34:37Z",
-      "topic": "esportes",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/gI0luGobcYXvG16bI3kaAk_uwj8=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2025/i/d/1eEHAFRBKtulMm3PmEfA/img-7910-1-.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Wallid Ismail assumiu responsabilidade por falta de edições em solo capixaba e projetou retorno em 2027.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "5ce601b39c4a38cb9d0f",
       "title": "João Pedro, Gerson e mais: veja quanto o Fluminense arrecadou com mecanismo de solidariedade em 2026",
       "url": "https://ge.globo.com/futebol/times/fluminense/noticia/2026/12/23/joao-pedro-gerson-e-mais-veja-quanto-o-fluminense-arrecadou-com-mecanismo-de-solidariedade-em-2026.ghtml",
@@ -4896,25 +4934,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "085ab6bce5aed6660e0f",
-      "title": "Jogadores do Corinthians não queriam reapresentação neste ano devido a atrasos salariais",
-      "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/22/corinthians-muda-data-da-reapresentacao-elenco-queria-voltar-so-em-2027-devido-a-atrasos-salariais.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-22T22:26:27Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/rEaaYCqtHRcj6726MqJ46O1Z5cA=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/a/x/ZcZ9ToSp6cU2p5cyFOGg/249855.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "corinthians"
-      ],
-      "sourceBrief": null,
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "e6e4109b6819ec99ea8d",
       "title": "Luminense anuncia retorno de Tony Love para o Campeonato Maranhense de 2027",
       "url": "https://ge.globo.com/ma/futebol/times/luminense/noticia/2026/12/22/luminense-anuncia-retorno-de-tony-love-para-o-campeonato-maranhense-de-2027.ghtml",
@@ -6047,6 +6066,23 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
+      "id": "cb6367728495dbac30bf",
+      "title": "Tabela detalhada do Campeonato Potiguar 2027: veja datas, horários e locais dos jogos",
+      "url": "https://ge.globo.com/rn/futebol/campeonato-potiguar/noticia/2026/12/22/tabela-detalhada-do-campeonato-potiguar-2027-veja-datas-horarios-e-locais-dos-jogos.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-22T16:24:29Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/mHLUP3GQ5xIgCOxHC7ivLt5uIys=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/F/5/xIrdSOReG3bFqnBu2snw/cassiano-lance.jpeg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "América-RN x Alecrim e QFC x Palmeira são os jogos de abertura do estadual, no dia 9 de janeiro.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
       "id": "5449e3fddbcf3eae0f05",
       "title": "Odair Hellmann recusa ofertas de times do exterior e fica no Athletico",
       "url": "https://ge.globo.com/pr/futebol/times/athletico-pr/noticia/2026/12/22/odair-hellmann-recusa-ofertas-de-times-do-exterior-e-fica-no-athletico.ghtml",
@@ -6099,25 +6135,6 @@
         "ge-357"
       ],
       "sourceBrief": "Rubro-Negro será o sexto clube do atleta no futebol local; jogador está integrado ao elenco e participa da pré-temporada comandada pelo técnico Fernando Tonet.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "153317a7ffddd494059e",
-      "title": "Guanaes se reúne com Cícero Souza pela primeira vez no CT do São Paulo",
-      "url": "https://ge.globo.com/futebol/times/sao-paulo/noticia/2026/12/22/guanaes-se-reune-com-cicero-souza-pela-primeira-vez-no-ct-do-sao-paulo.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-22T15:53:55Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/OsMquTVMuUeNGzYIoe4GtlBrd54=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/v/c/e0UVqtQDKDVD6cJGGbhw/voce-agarra-no-gaaaaol-2-.png",
-      "imageCredit": null,
-      "clubIds": [
-        "sao-paulo"
-      ],
-      "sourceBrief": "Treinador retornou ao Brasil após férias e se encontrou pessoalmente com executivo na Barra Funda.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -6213,25 +6230,6 @@
         "botafogo"
       ],
       "sourceBrief": "Jogador argentino quer romper contrato válido até 2029 nos próximos dias e pretende escolher entre propostas que tem na mesa.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "cb7d7dad1054636883dd",
-      "title": "Saúl avalia temporada de 2026 e se mostra animado com a sequência no Flamengo: \"Vai ser um bom ano\"",
-      "url": "https://ge.globo.com/futebol/times/flamengo/noticia/2026/12/22/saul-avalia-temporada-de-2026-e-se-mostra-animado-com-a-sequencia-no-flamengo-vai-ser-um-bom-ano.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-22T15:19:36Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/6c6VRGKHGccxu6wA9q_mAY3pCsM=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/d/4/Hk61WiTgSPhHASGQN1Pg/whatsapp-image-2026-09-06-at-18.21.30.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "flamengo"
-      ],
-      "sourceBrief": "Espanhol afirma que lesão o atrapalhou e elogia a qualidade de vida no Rio de Janeiro.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -11851,23 +11849,6 @@
       "imageCredit": null,
       "clubIds": [],
       "sourceBrief": "Conmebol define confrontos e chaveamento nesta quinta-feira; Athletico e Santos representam o Brasil.",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
-    },
-    {
-      "id": "1b3136251fbb7f18a005",
-      "title": "Libertadores 2027: veja classificados, potes do sorteio e datas da competição",
-      "url": "https://ge.globo.com/ba/futebol/libertadores/noticia/2026/12/16/libertadores-2027-veja-classificados-potes-do-sorteio-e-datas-da-competicao.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-17T02:44:59Z",
-      "topic": "futebol",
-      "region": "america-do-sul",
-      "imageUrl": "https://s2-ge.glbimg.com/5h0QTs_Nbdg7rLKcehJT54quFXw=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2025/O/q/o1vFpKQjSzHJf3d2bltw/2025-03-17t235639z-447769065-up1el3h1uieo1-rtrmadp-3-soccer-libertadores-draw.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Brasil terá oito representantes, seis deles já garantidos na fase de grupos.",
       "author": null,
       "displayTimeZone": "Europe/Lisbon",
       "displayTimeZoneLabel": "Lisboa"
