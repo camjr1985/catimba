@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-24T14:53:01Z",
+  "updatedAt": "2026-12-24T15:39:39Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-24T14:53:01Z",
+      "lastSuccessAt": "2026-12-24T15:39:39Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-24T14:53:01Z",
+      "lastSuccessAt": "2026-12-24T15:39:39Z",
       "error": null
     }
   ],
@@ -1767,6 +1767,190 @@
     }
   ],
   "items": [
+    {
+      "id": "8373b1154caf339fa7b9",
+      "title": "Sergipe abre venda de ingressos para amistoso de pré-temporada contra a Seleção da Barra dos Coqueiros",
+      "url": "https://ge.globo.com/se/noticia/2026/12/24/sergipe-abre-venda-de-ingressos-para-amistoso-de-pre-temporada-contra-a-selecao-da-barra-dos-coqueiros.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-24T15:34:45Z",
+      "topic": "esportes",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/Rry8nyKVbIaeg3AOvHj4UHFXDFE=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/r/s/JWblJfT8y85aeVaiHBug/css.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20034"
+      ],
+      "sourceBrief": "Colorado entra em campo para mais um amistoso preparatório neste domingo, às 15h30, no Estádio Municipal João Cruz.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "1cc7b15ca71cd5965d52",
+      "title": "Gusmão destaca consistência defensiva do River-PI e aponta dificuldades na pré-temporada",
+      "url": "https://ge.globo.com/pi/futebol/times/river-pi/noticia/2026/12/24/gusmao-destaca-consistencia-defensiva-do-river-pi-e-aponta-dificuldades-na-pre-temporada.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-24T15:32:12Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/BvWonmhC6TSWDZY4sl2vQwab1Ng=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/8/m/AvzlBASRSWXXCVOzSG9w/new-project-19-.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "ge-360"
+      ],
+      "sourceBrief": "Treinador avalia primeiro jogo-treino após vitória sobre o Piauí e cita problemas estruturais no CT; Galo volta a campo no dia 30, contra o Atlético-PI.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "d5533d6b7b05982c465b",
+      "title": "Boxe: em card de Jake Paul, Luan Medeiros e Pedro Conceição vencem em Dubai",
+      "url": "https://ge.globo.com/combate/noticia/2026/12/24/boxe-em-card-de-jake-paul-luan-medeiros-e-pedro-conceicao-vencem-em-dubai.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-24T15:26:44Z",
+      "topic": "esportes",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/9u0eXH0Is_U4Tx2lm19BNUtttcc=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/C/X/KF5N0aSH60Z41q2RFHvw/captura-de-tela-2026-12-24-120419.png",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Dupla brasileira vence adversários franceses em decisões por pontos e se mantém invictos.",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
+      "id": "c37f370844d2cfdc40f2",
+      "title": "As férias de Abel: técnico do Palmeiras corre com carro novo na pista de Lousada, em Portugal",
+      "url": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/12/24/as-ferias-de-abel-tecnico-do-palmeiras-corre-com-carro-novo-na-pista-de-lousada-em-portugal.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-24T15:13:56Z",
+      "topic": "palmeiras",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/alhDmFfL1I62yKrcffO8adxYf1Y=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/x/o/mJxeAYSGWnUuig5vALOA/whatsapp-image-2026-12-24-at-11.51.24.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "palmeiras"
+      ],
+      "sourceBrief": "Treinador personalizou kart cross e capacete para pilotar durante período de descanso.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "7d38c8a392877086e906",
+      "title": "Ex-Inter, São Paulo e Vasco, Valdívia assina com novo clube da Coreia do Sul",
+      "url": "https://ge.globo.com/mt/futebol/noticia/2026/12/24/ex-inter-sao-paulo-e-vasco-valdivia-assina-com-novo-clube-da-coreia-do-sul.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-24T15:11:02Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/0AGmZEWG1teDLVSg5BO9S1sX9XM=/s.glbimg.com/es/ge/f/original/2017/04/19/jogo10rfd_8881_22LOjTX.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "sao-paulo"
+      ],
+      "sourceBrief": "Meia-atacante de 32 anos estava livre no mercado após quatro temporadas no Jeonnam Dragons; jogador mato-grossense também passou pelo Cuiabá.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "b414976299b273390de4",
+      "title": "Conheça Henrique Teixeira, técnico que vai comandar o Atlético-MG no início do Mineiro",
+      "url": "https://ge.globo.com/futebol/times/atletico-mg/noticia/2026/12/24/conheca-henrique-teixeira-tecnico-que-vai-comandar-o-atletico-mg-no-inicio-do-mineiro.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-24T15:08:29Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/oZ3WuD0bjR_8cgu0K2GzMVF-vBQ=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/h/d/1nndpYQ82BWJg9FaTuOQ/55714621064-1ce6502dcb-3k.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "atletico-mg"
+      ],
+      "sourceBrief": "Treinador do sub-20 estará à frente do time do Galo nas primeiras rodadas do Estadual.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "f50d2a05b6d568b98378",
+      "title": "Ecus anuncia dois reforços e promove dupla da base para a disputa da Série A4 de 2027",
+      "url": "https://ge.globo.com/sp/mogi-das-cruzes-suzano/futebol/times/ecus/noticia/2026/12/24/ecus-anuncia-dois-reforcos-e-promove-dupla-da-base-para-a-disputa-da-serie-a4-de-2027.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-24T15:07:02Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/iA1NPW-3DKzLQX05a9IxRdG1S6I=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/6/1/g9UHVwT3SoL7FsPGSXkQ/fotos-lado-a-lado.jpg.jpeg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Equipe comandada pelo técnico Adriano Rodrigues chega a 17 jogadores confirmados para a quarta divisão paulista.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "b1d02fc73258945a8982",
+      "title": "Australiano recebe suspensão de quatro anos por doping e tráfico de substâncias proibidas no tênis",
+      "url": "https://ge.globo.com/tenis/noticia/2026/12/24/australiano-recebe-suspensao-de-quatro-anos-por-doping-e-trafico-de-substancias-proibidas-no-tenis.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-24T15:02:24Z",
+      "topic": "esportes",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/ighO6SvBM2WkeDY09kUkka92Ie0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/o/6/1RFbLnRXA2mhexBE9fiw/dayne.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Dayne Kelly, que também atua como técnico, só poderá voltar a torneios em 2029.",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
+      "id": "1b94299e3f725ba392b8",
+      "title": "Reforços e finanças: dono do Cruzeiro detalha dificuldades para 2027",
+      "url": "https://ge.globo.com/futebol/times/cruzeiro/noticia/2026/12/24/reforcos-e-financas-dono-do-cruzeiro-detalha-dificuldades-para-2027.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-24T15:00:01Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/XV-nug_FPzW9aQvt0nEy8HGE7rc=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/B/V/AM3b7kRzStjE8zxuq7eA/agif26102320333085.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "cruzeiro"
+      ],
+      "sourceBrief": "Clube mineiro ainda não anunciou reforços para a próxima temporada.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "12913dcd83886ec15ba8",
+      "title": "Fluminense pretende usar Savarino como meia após saída de Ganso",
+      "url": "https://ge.globo.com/futebol/times/fluminense/noticia/2026/12/24/fluminense-pretende-usar-savarino-como-meia-apos-saida-de-ganso.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-24T15:00:00Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/CEgFQ71SAvdF8K9h-r8DLdg3poI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/p/g/YpzOfySjWCYpIaf1mElQ/mdj7457.jpg.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "fluminense"
+      ],
+      "sourceBrief": "Venezuela já externou preferência de jogar centralizado, mas atuou como ponta em 2026.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
     {
       "id": "9c37bdee895d113c732d",
       "title": "Fábio Matias detalha perfil de reforços que busca para o Sport em 2027",
@@ -3779,23 +3963,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "63e9344705d6f79fc47b",
-      "title": "Ex-Ferrari, campeão mundial diz que demitiria Leclerc para manter Hamilton",
-      "url": "https://ge.globo.com/motor/formula-1/noticia/2026/12/23/ex-ferrari-campeao-mundial-diz-que-demitiria-leclerc-para-manter-hamilton.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-23T18:39:58Z",
-      "topic": "esportes",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/4OCtWb2RUYtSqhdOGsLxO2keA8o=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2019/l/D/bw18TkQ0eomptwbRZgAQ/monza1979-3-1280x720.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Ex-piloto Jody Scheckter declarou nunca ter visto o britânico agir de maneira desleal e criticou disputas desnecessárias entre companheiros da escuderia.",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
-    },
-    {
       "id": "4e1a65bc643580a1c536",
       "title": "Como está a negociação do Grêmio para renovar com Amuzu",
       "url": "https://ge.globo.com/rs/futebol/times/gremio/noticia/2026/12/23/como-esta-a-negociacao-do-gremio-para-renovar-com-amuzu.ghtml",
@@ -4231,23 +4398,6 @@
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "777406a1fee731e12a71",
-      "title": "Primeira Descida #196 analisa fase de Mahomes e briga acirrada por vaga nos playoffs da NFL",
-      "url": "https://ge.globo.com/futebol-americano/nfl/noticia/2026/12/23/primeira-descida-196-analisa-fase-de-mahomes-e-briga-acirrada-por-vaga-nos-playoffs-da-nfl.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-23T16:49:43Z",
-      "topic": "esportes",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/ECbxVnTtoND8GKoX95PxcUxOghM=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/C/t/yKQTJ4QYqq3bLZrTkxOQ/2026-12-22t010154z-434251827-mt1usatoday30645139-rtrmadp-3-nfl-new-england-patriots-at-kansas-city-chiefs.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Episódio do podcast avalia confrontos da Semana 15, debate atuações de Josh Allen e Patrick Mahomes, e projeta cenários para a pós-temporada.",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
     },
     {
       "id": "0667f947e18604dbffa7",
@@ -6306,25 +6456,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "df250d58601919c358df",
-      "title": "São Paulo anuncia vaga para CEO no LinkedIn; veja requisitos",
-      "url": "https://ge.globo.com/futebol/times/sao-paulo/noticia/2026/12/22/sao-paulo-anuncia-vaga-para-ceo-no-linkedin-veja-requisitos.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-22T19:19:08Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/jp2ManpTegXExoYym-iBHcGXhKI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/G/9/E9KrcbTQqo4gGuoraQ4A/df92d9d7-96c0-4352-b09e-baa2a3518106.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "sao-paulo"
-      ],
-      "sourceBrief": "Empresa contratada para recrutar profissionais executivos fez post em rede social.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "ed3ac5b8d79fdb745560",
       "title": "Amazonas contrata meia Bruno Pará, de 24 anos, para temporada 2027",
       "url": "https://ge.globo.com/am/futebol/times/amazonas-fc/noticia/2026/12/22/amazonas-contrata-meia-bruno-para-de-24-anos-para-temporada-2027.ghtml",
@@ -6931,6 +7062,23 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
+      "id": "983eec25cf1de1827040",
+      "title": "Paulistão 2027: veja datas, horários e onde assistir aos jogos da primeira fase",
+      "url": "https://ge.globo.com/sp/futebol/campeonato-paulista/noticia/2026/12/22/paulistao-2027-veja-datas-horarios-e-onde-assistir-aos-jogos-da-primeira-fase.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-22T16:17:31Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/cbsSmaHK8npu6cRHJXKmPxV0y1c=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/T/d/g0QtxDRl2ylQf475oGhw/rib6099.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Estadual terá início em 9 de janeiro e final prevista para 7 de março.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
       "id": "9d7c6d59c5c549d5310b",
       "title": "Perto do Bahia, zagueiro já vibrou no meio da torcida do Vitória e mandou indireta",
       "url": "https://ge.globo.com/ba/futebol/noticia/2026/12/22/perto-do-bahia-zagueiro-ja-vibrou-no-meio-da-torcida-do-vitoria-e-mandou-indireta.ghtml",
@@ -7179,25 +7327,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "c6e10eb9c4ad0bb90172",
-      "title": "Fluminense reduz número de lesões em 27% em 2026; Cano e Nonato lideram idas ao DM",
-      "url": "https://ge.globo.com/gato-mestre/noticia/2026/12/22/fluminense-reduz-numero-de-lesoes-em-27percent-em-2026-cano-e-nonato-lideram-idas-ao-dm.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-22T14:50:00Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/CpvTgPFhAyo0fPBZ1gfPUAWOCgc=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/7/1/rKlxxnQi6brUInLNeVsg/agif2608112100374.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "fluminense"
-      ],
-      "sourceBrief": "Tricolor reduz baixas médicas de 44 (2025) para 32 na atual temporada. Atacante e volante ficam no departamento médico em três oportunidades cada.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "2ccfe1fa64d560e5a5aa",
       "title": "Lesões do Grêmio caem 22% na temporada, e Marlon é principal desfalque; veja balanço",
       "url": "https://ge.globo.com/gato-mestre/noticia/2026/12/22/lesoes-do-gremio-caem-22percent-na-temporada-e-marlon-e-principal-desfalque-veja-balanco.ghtml",
@@ -7384,25 +7513,6 @@
         "vitoria"
       ],
       "sourceBrief": "Lateral está emprestado ao clube baiano desde 2025; negociação é estimada em R$ 2,5 milhões.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "8d19b3d0f978bf88a95f",
-      "title": "Atlético-MG vai comprar volante que disputou Copa? Veja valores envolvidos e o que pensa o jogador",
-      "url": "https://ge.globo.com/futebol/times/atletico-mg/noticia/2026/12/22/atletico-mg-vai-comprar-volante-que-disputou-copa-veja-cifras-envolvidas-e-o-que-pensa-o-jogador.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-22T13:57:21Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/6jC4Jccilcb0WUBVLXqEwPRmmyg=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/O/b/RFaSqzSBAJ35kdZZpM7A/gettyimages-2285124333.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "atletico-mg"
-      ],
-      "sourceBrief": "Kevin Castaño está emprestado ao Galo até meados da temporada 2027.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -10484,25 +10594,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "eb2e25d682d78904a690",
-      "title": "Tonet avalia pré-temporada do Flamengo-PI e adaptação ao modelo de jogo para o Piauiense 2027",
-      "url": "https://ge.globo.com/pi/futebol/times/flamengo-pi/noticia/2026/12/19/tonet-avalia-pre-temporada-do-flamengo-pi-e-adaptacao-ao-modelo-de-jogo-para-o-piauiense-2027.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-19T13:07:27Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/VTJhLKa_alABMixPj5a9ZR3xo0M=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/o/t/IsPAhFSLmCpDq1JhpoFg/design-sem-nome-25-.png",
-      "imageCredit": null,
-      "clubIds": [
-        "ge-357"
-      ],
-      "sourceBrief": "Treinador destaca resposta dos jogadores às cargas de treinamento e evolução na assimilação do modelo de jogo; Rubro-Negro pretende fechar elenco com 25 atletas.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "f760cfe5c9c438fc7007",
       "title": "Grêmio Prudente anuncia o atacante Michael, ex-Guarani",
       "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/gremio-prudente/noticia/2026/12/19/gremio-prudente-anuncia-o-atacante-michael-ex-guarani.ghtml",
@@ -11986,78 +12077,6 @@
       "author": null,
       "displayTimeZone": "Europe/Lisbon",
       "displayTimeZoneLabel": "Lisboa"
-    },
-    {
-      "id": "2329c469759a627551b7",
-      "title": "Libertadores 2027: veja os confrontos e o chaveamento das fases prévias",
-      "url": "https://ge.globo.com/pr/futebol/libertadores/noticia/2026/12/17/libertadores-2027-veja-os-confrontos-e-o-chaveamento-das-fases-previas.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-17T15:32:08Z",
-      "topic": "futebol",
-      "region": "america-do-sul",
-      "imageUrl": "https://s2-ge.glbimg.com/kfWy0pb_hkhWEOsnlSjMQYMZC2c=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/I/p/39ZZbWRKa3qXDzQ4XBhw/9051e98ff9fe6146514e3a5cf0f0f7b558091891.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Athletico e Santos entram na segunda fase e buscam vaga na fase de grupos.",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
-    },
-    {
-      "id": "e49988915afb2451cef2",
-      "title": "Amazonas oficializa contratação do zagueiro Bryan Christian para 2027",
-      "url": "https://ge.globo.com/am/futebol/times/amazonas-fc/noticia/2026/12/17/amazonas-oficializa-contratacao-do-zagueiro-bryan-christian-para-2027.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-17T15:28:16Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/dga0LflnDnkBxcNArDPwFKJU_T8=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/U/5/pIUHqDRQOdyOtXdAd9lA/gemini-generated-image-jjmwskjjmwskjjmw.jfif",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-64052"
-      ],
-      "sourceBrief": "Zagueiro de 24 anos estava no Desportivo Brasil e já havia sido regularizado pelo clube no BID da CBF em setembro.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "6661688b828d56706e67",
-      "title": "Com Deyverson e atacante colombiano, Cacerense anuncia 17 jogadores para o Mato-grossense",
-      "url": "https://ge.globo.com/mt/futebol/times/cacerense/noticia/2026/12/17/com-deyverson-e-atacante-colombiano-cacerense-anuncia-17-jogadores-para-o-mato-grossense.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-17T15:13:36Z",
-      "topic": "futebol",
-      "region": "america-do-sul",
-      "imageUrl": "https://s2-ge.glbimg.com/2Cu0ZvuyupNZgJ2YMhDbEiWbEHg=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/V/U/RkjmGKTbGicu63VqrBpA/saveclip.app-946640459-18080618414767481-8647833565914357477-n.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Campeão estadual em 2007, clube de Cáceres retorna à Primeira Divisão depois de quatro temporadas e também aposta em jovens formados nas categorias de base.",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
-    },
-    {
-      "id": "a5386a5720faf85b073c",
-      "title": "Diretoria do Itabaiana anuncia contratação do zagueiro André Penalva",
-      "url": "https://ge.globo.com/se/futebol/times/itabaiana/noticia/2026/12/17/diretoria-do-itabaiana-anuncia-contratacao-do-zagueiro-andre-penalva.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-17T14:56:06Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/DGzKE6unWldPmAcklV0oSmpGIA8=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2022/B/u/92qvKQS1maEjInxOuPKQ/mg-0400.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20057"
-      ],
-      "sourceBrief": "Jogador teve passagem pelo Tricolor em 2022 e está de volta à Serra.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
     }
   ],
   "timePolicyVersion": 1
