@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-24T21:41:41Z",
+  "updatedAt": "2026-12-24T23:22:02Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-24T21:41:41Z",
+      "lastSuccessAt": "2026-12-24T23:22:02Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-24T21:41:41Z",
+      "lastSuccessAt": "2026-12-24T23:22:02Z",
       "error": null
     }
   ],
@@ -1768,6 +1768,63 @@
   ],
   "items": [
     {
+      "id": "e4a802d0352fb6e1204a",
+      "title": "Menino com doença rara conhece elenco do Corinthians e emociona Garro com agradecimento",
+      "url": "https://ge.globo.com/sp/campinas-e-regiao/futebol/noticia/2026/12/24/menino-com-doenca-rara-conhece-elenco-do-corinthians-e-emociona-garro-com-agradecimento.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-24T22:00:49Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/VD_lcWniJFD3oCUf4h43PAw0i6c=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/C/z/OieqaGTLyYQDiezrBNPg/miguelzinho.3.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "corinthians"
+      ],
+      "sourceBrief": "Miguelzinho, de Paulínia, no interior de São Paulo, já teve mais de 80 fraturas ao longo dos 14 anos de vida.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "28d2370c6e074612f2cb",
+      "title": "Grêmio acerta a contratação de centroavante João Klauss",
+      "url": "https://ge.globo.com/rs/futebol/times/gremio/noticia/2026/12/24/gremio-acerta-a-contratacao-de-centroavante-joao-klauss.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-24T21:56:08Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/_OLXu8ojAFe4O-mCqLcclIlT294=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/B/6/S37gWARzSSn9YbNyedDQ/saveclip.app-844966024-18638170342012325-2116229308313503411-n.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "gremio"
+      ],
+      "sourceBrief": "Jogador de 29 anos chega do futebol dos Estados Unidos e retorna ao Tricolor após 10 anos.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "9eb679cea3da8592e1ea",
+      "title": "Valores complicam renovação de Amuzu com o Grêmio; saiba mais",
+      "url": "https://ge.globo.com/rs/futebol/times/gremio/noticia/2026/12/24/valores-complicam-renovacao-de-amuzu-com-o-gremio-saiba-mais.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-24T21:45:55Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/4OV-gw5N935yPJsFXTlzauxwYbw=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/y/B/cDGHSTRAqtCTcoER4Z1Q/gettyimages-2295719794.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "gremio"
+      ],
+      "sourceBrief": "Atacante deve ser o terceiro a deixar o clube ao final do contrato. Athletico, Cruzeiro e Vasco já mostraram interesse, conforme o próprio jogador.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
       "id": "9142ac155df5b81b7f56",
       "title": "Comercial volta a enfrentar América-SP após 16 anos; veja retrospecto contra rivais da A4",
       "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/futebol/times/comercial-sp/noticia/2026/12/24/comercial-volta-a-enfrentar-america-sp-apos-16-anos-veja-retrospecto-contra-rivais-da-a4.ghtml",
@@ -2230,6 +2287,8 @@
       ],
       "sourceBrief": "Clube amazonense recebe nova punição apenas seis dias após a anterior e segue impedido de registrar jogadores para a temporada 2027.",
       "author": null,
+      "impactStartedAt": "2026-12-24T23:22:37.263Z",
+      "impactUntil": "2026-12-26T23:22:37.263Z",
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
     },
@@ -4715,25 +4774,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "4e1a65bc643580a1c536",
-      "title": "Como está a negociação do Grêmio para renovar com Amuzu",
-      "url": "https://ge.globo.com/rs/futebol/times/gremio/noticia/2026/12/23/como-esta-a-negociacao-do-gremio-para-renovar-com-amuzu.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-23T18:39:56Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/w796iJVQnvnM3y92nc8kM4rZWEk=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/r/D/W3wrusQZG08D6UueZqAA/agif2611232131027.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "gremio"
-      ],
-      "sourceBrief": "Jogador enviou contraposta, e direção tenta alinhar termos do novo contrato.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "faf7f8f7f9a0366241fc",
       "title": "Amigo de Ronaldo e três acessos: quem é Paulo Pezzolano, novo técnico do Botafogo",
       "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/23/amigo-de-ronaldo-e-tres-acessos-quem-e-paulo-pezzolano-novo-tecnico-do-botafogo.ghtml",
@@ -5128,25 +5168,6 @@
         "cbf-20024"
       ],
       "sourceBrief": "É a sexta contratação oficializada pelo clube campineiro para a próxima temporada.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "a5ede21c2d8cf60fc5ad",
-      "title": "Corinthians oficializa saída de Iris Sesso do comando do futebol feminino",
-      "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/23/corinthians-oficializa-saida-de-iris-sesso-do-comando-do-futebol-feminino.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-23T16:54:33Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/8wHV_sU0fl-TaygW4XnIdlKA4yo=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2024/D/U/DB4rOUQY2PLMJuZAelvQ/corinthians16.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "corinthians"
-      ],
-      "sourceBrief": "Diretora não está nos planos da gestão do presidente eleito Sérgio Janikian para o próximo triênio.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -11714,101 +11735,6 @@
         "cbf-64052"
       ],
       "sourceBrief": "Zagueiro campeão amazonense pela Onça-pintada permanece no elenco para 2027 e projeta nova conquista estadual e uma campanha de destaque na Série C do Brasileiro.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "044f54590f0096737271",
-      "title": "ABC lança planos de sócio-torcedor para 2027; veja preços e benefícios",
-      "url": "https://ge.globo.com/rn/futebol/times/abc/noticia/2026/12/17/abc-lanca-planos-de-socio-torcedor-para-2027-veja-precos-e-beneficios.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-17T23:09:00Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/i_H5UzcfOcC4uGEPchvHLPId-QY=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/V/i/Q8eCB8SaumbtAY4Uni6g/arena-abc-x-luverdense-01.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20042"
-      ],
-      "sourceBrief": "Programa Nosso Povo terá duas modalidades -Arquibancada e Cadeira -, com pagamentos mensais ou anuais e desconto de 50% para filhos e cônjuges dos associados.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "a1d5af27b7337e1f720d",
-      "title": "Fortaleza espera resposta de Vojvoda, busca executivos e corre para resolver transfer bans",
-      "url": "https://ge.globo.com/ce/futebol/times/fortaleza/noticia/2026/12/17/fortaleza-espera-resposta-de-vojvoda-busca-executivos-e-corre-para-resolver-transfer-bans.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-17T23:03:18Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/YcV_4lwbj8wE2mWAxgDeP1UxM_c=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/e/V/97pEjdSyGm4x9sV84YmA/dscf2298.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-63238"
-      ],
-      "sourceBrief": "Confirmação partiu de Bruno Acioli, presidente do Conselho de Administração da SAF do Fortaleza, em pronunciamento oficial.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "d8d8f4922090dddfca5a",
-      "title": "Primeiro paraense a jogar em 2027, Capitão Poço tem elenco reformulado e técnico da casa",
-      "url": "https://ge.globo.com/pa/futebol/times/capitao-poco/noticia/2026/12/17/primeiro-paraense-a-jogar-em-2027-capitao-poco-tem-elenco-reformulado-e-tecnico-da-casa.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-17T22:22:02Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/XKfy9_zlD_GMY5S_5KuscyV5kQI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/p/A/UpH4HkSBWzutQKrGhxgQ/whatsapp-image-2026-03-09-at-10.53.43-1-.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "ge-5487"
-      ],
-      "sourceBrief": "CAP terá primeira semana de jogos em janeiro com duas decisões: uma em nível nacional e outra estadual.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "2823133d18419e0e7b69",
-      "title": "Comercial e Nacional-SP decidem título da Paulista Cup na próxima terça, em São Paulo",
-      "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/futebol/times/comercial-sp/noticia/2026/12/17/comercial-e-nacional-sp-decidem-titulo-da-paulista-cup-na-proxima-terca-em-sao-paulo.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-17T21:53:15Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/hQuwY3HVBbjsz2r-Qek65dv2HHM=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2025/U/O/QR0jnzTV6R8SAYR5EPEA/ceret-foto.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "ge-297"
-      ],
-      "sourceBrief": "Final do torneio sub-20, preparatório para Copinha, acontece às 10h, no campo do Ceret; Leão do Norte chega invicto à decisão.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "7311363d4fb796bcba2d",
-      "title": "Brandão marca três vezes e América-RN vence Riachuelo em jogo-treino",
-      "url": "https://ge.globo.com/rn/futebol/times/america-rn/noticia/2026/12/17/brandao-marca-tres-vezes-e-america-rn-vence-riachuelo-em-jogo-treino.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-17T21:49:19Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/e5Ms4iybmeh-cADyD1wOqbou57s=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/c/u/xrzf6zQqaoI2AlQTGA0Q/brandao.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-62025"
-      ],
-      "sourceBrief": "Alvirrubro vence por 3 a 0 na Arena América, em Parnamirim. Próximo teste será contra o Atlético Santa Rita, no dia 23.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
