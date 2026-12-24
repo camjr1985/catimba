@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-24T11:54:41Z",
+  "updatedAt": "2026-12-24T12:07:13Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-24T11:54:41Z",
+      "lastSuccessAt": "2026-12-24T12:07:13Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-24T11:54:41Z",
+      "lastSuccessAt": "2026-12-24T12:07:13Z",
       "error": null
     }
   ],
@@ -1768,6 +1768,25 @@
   ],
   "items": [
     {
+      "id": "13a93ce27211f50a66da",
+      "title": "Fim da novela: SAF da Desportiva Ferroviária é assinada nesta terça-feira",
+      "url": "https://ge.globo.com/es/futebol/times/desportiva-ferroviaria/noticia/2026/12/24/fim-da-novela-saf-da-desportiva-ferroviaria-e-assinada-nesta-terca-feira.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-24T12:04:18Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/0gG16O_zbqgfAXW237zCA9IezcE=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/G/l/7yDD1ETJeeGh1BTX1iUw/sonora-assembleia-desportiva-ge-25-07-26.mov-snapshot-00.25-2026.07.27-02.20.42-.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "ge-324"
+      ],
+      "sourceBrief": "Conclusão do processo foi confirmada por representantes do clube e do grupo investidor.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
       "id": "2a94d33aa2d4d232797d",
       "title": "Sousa sofre virada para o Potiguar-RN e perde 1º amistoso da pré-temporada de 2027",
       "url": "https://ge.globo.com/pb/futebol/times/sousa/noticia/2026/12/24/sousa-sofre-virada-para-o-potiguar-rn-e-perde-1o-amistoso-da-pre-temporada-de-2027.ghtml",
@@ -1788,7 +1807,7 @@
     },
     {
       "id": "dcd31f8da90bb71d0585",
-      "title": "Jornal elege Kane como melhor jogador do mundo em 2026; Raphinha é o melhor brasileiro da lista",
+      "title": "Jornal elege Kane como melhor jogador do mundo em 2026; Raphinha é o melhor brasileiro do top-100",
       "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/24/jornal-ingles-elege-kane-como-melhor-jogador-do-mundo-em-2026-raphinha-termina-em-12o.ghtml",
       "sourceId": "ge",
       "sourceName": "ge",
@@ -1798,7 +1817,7 @@
       "imageUrl": "https://s2-ge.glbimg.com/wpiNf_2DQ0DSjlYnEVPVNW4-tHI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/W/q/mRWXFiTJesCT2EULXYvA/2026-10-31t191021z-368304774-up1emav1cz900-rtrmadp-3-soccer-germany-fcb-bvb.jpg",
       "imageCredit": null,
       "clubIds": [],
-      "sourceBrief": "Ranking do \"The Guardian\" tem outros seis brasileiros: Vini Jr., Marquinhos, Alisson, Gabriel Magalhães, João Pedro e Bruno Guimarães.",
+      "sourceBrief": "Ranking do \"The Guardian\" tem outros seis jogadores do Brasil: Vini Jr., Marquinhos, Alisson, Gabriel Magalhães, João Pedro e Bruno Guimarães.",
       "author": null,
       "displayTimeZone": "Europe/Lisbon",
       "displayTimeZoneLabel": "Lisboa"
