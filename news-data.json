@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-24T20:25:49Z",
+  "updatedAt": "2026-12-24T21:16:20Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-24T20:25:49Z",
+      "lastSuccessAt": "2026-12-24T21:16:20Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-24T20:25:49Z",
+      "lastSuccessAt": "2026-12-24T21:16:20Z",
       "error": null
     }
   ],
@@ -1767,6 +1767,45 @@
     }
   ],
   "items": [
+    {
+      "id": "dc970ed77bd70660e2d5",
+      "title": "Resumo da Central: Richarlison na Turquia, Botafogo com ofertas por Danilo e Grêmio tira joia do Ceará",
+      "url": "https://ge.globo.com/pe/futebol/noticia/2026/12/24/resumo-da-central-richarlison-na-turquia-botafogo-com-propostas-por-danilo-e-gremio-tira-joia-do-ceara.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-24T21:03:13Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/u9PUHdUMDBtLv_aP8bdEM6GWIMY=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/N/l/g1pJljQiKtgmYJ625fjg/whatsapp-image-2026-09-13-at-20.22.00.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20031",
+        "gremio"
+      ],
+      "sourceBrief": "Veja essas e outras movimentações do mercado de transferências que agitaram o noticiário às vésperas do Natal.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "7a805550f6ae687b8966",
+      "title": "Cria do Santos marca do meio de campo e garante empate do Águia com o Imperatriz",
+      "url": "https://ge.globo.com/pa/futebol/times/aguia-de-maraba/noticia/2026/12/24/cria-do-santos-marca-do-meio-de-campo-e-garante-empate-do-aguia-com-o-imperatriz.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-24T20:34:56Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/zly0fbnkZo9NXIdC-v9NCQEbxZs=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/O/6/fgiHIaSDGWcsMlERlIYA/saveclip.app-963107025-1244230228010635-3995887546055345549-n.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20782"
+      ],
+      "sourceBrief": "Bicampeão paulista em 2011 e 2012 ao lado de Neymar e Ganso, Tiago Alves voltou a balançar as redes na preparação do time para 2027.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
     {
       "id": "19f173639a5ab77bf248",
       "title": "Papai Noel, atende aí! Torcedores revelam o que gostariam de ganhar para seus times no Natal",
@@ -3787,23 +3826,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "f83c2baa4ea6ee927610",
-      "title": "Suzano vence São José e assume a 6ª posição da Superliga; confrontos da Copa Brasil são definidos",
-      "url": "https://ge.globo.com/sp/vale-do-paraiba-regiao/volei/noticia/2026/12/23/suzano-vence-sao-jose-e-assume-a-6a-posicao-da-superliga-confrontos-da-copa-brasil-sao-definidos.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-24T00:50:34Z",
-      "topic": "esportes",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/uCw6-QF-l6esxyzutrWF59vuvjQ=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/r/0/aMqLrVRii8MMT1UTlGqw/whatsapp-image-2026-12-23-at-19.57.52-1-.jpeg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Equipe do Alto Tietê ultrapassa joseenses na classificação.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "624059ae947a20699731",
       "title": "Inter anuncia Duda Luizelli como gerente de futebol feminino",
       "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/23/inter-anuncia-duda-luizelli-como-gerente-de-futebol-feminino.ghtml",
@@ -4331,23 +4353,6 @@
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "872f7e7002306f9dfc00",
-      "title": "Dustin Poirier revela danos cerebrais irreversíveis: \"Meu cérebro está danificado\"",
-      "url": "https://ge.globo.com/combate/noticia/2026/12/23/dustin-poirier-revela-danos-cerebrais-irreversiveis-meu-cerebro-esta-danificado.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-23T20:07:25Z",
-      "topic": "esportes",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/n0yZ1slxNgbhYtHf61fW8q12eno=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2024/V/d/cdXZrVQzavX3M4IM0HAg/gettyimages-2072416515.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Ex-campeão interino do UFC relata alterações de humor, tratamento psicológico e compara adrenalina das lutas ao efeito de uma droga: \"A vida parecia sem graça\".",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
     },
     {
       "id": "ea414a263fd30c2fe1f2",
@@ -5983,25 +5988,6 @@
       "author": null,
       "displayTimeZone": "Europe/Lisbon",
       "displayTimeZoneLabel": "Lisboa"
-    },
-    {
-      "id": "aa02806842c57f0e4c1d",
-      "title": "Grêmio inicia treinos para o Gauchão com lateral alvo do Flamengo; veja a lista",
-      "url": "https://ge.globo.com/rs/futebol/times/gremio/noticia/2026/12/23/gremio-inicia-treinos-para-o-gauchao-com-lateral-alvo-do-flamengo-veja-a-lista.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-23T08:00:00Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/HDqAooLyU2_Y3_ZWpSPB9us-cAQ=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/E/4/y4AJkBRpGi8wZG56ZLSg/55722288532-9d75246b25-k.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "gremio"
-      ],
-      "sourceBrief": "Pedro Gabriel compõe o grupo sub-20; elenco principal se reapresenta somente em 5 de janeiro.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
     },
     {
       "id": "d2e332e4cc25e8872977",
@@ -9233,25 +9219,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "90725dadb9d6b3ce9485",
-      "title": "Ceará realiza treino aberto neste sábado (26) para apresentar o elenco à torcida",
-      "url": "https://ge.globo.com/ce/futebol/times/ceara/noticia/2026/12/21/ceara-realiza-treino-aberto-neste-sabado-26-para-apresentar-o-elenco-a-torcida.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-21T14:36:07Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/CBlbiFMTe46G0LG5FtJzJp9JOJQ=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/K/S/v1GKAMR8il247eSbLxqw/whatsapp-image-2026-11-12-at-18.06.36.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20031"
-      ],
-      "sourceBrief": "Vovô já contratou 10 reforços para 2027, mas precisa quitar transfer bans para registrá-los.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "3c470ac7c1d6395ec547",
       "title": "Maguary acerta realização de dois amistosos de pré-temporada",
       "url": "https://ge.globo.com/pe/caruaru-regiao/futebol/times/maguary/noticia/2026/12/21/maguary-acerta-realizacao-de-dois-amistosos-de-pre-temporada.ghtml",
@@ -11823,83 +11790,6 @@
         "ge-5517"
       ],
       "sourceBrief": "Goleiro Filipe Costa, meia Júnior Palmares e atacante Thomaz Rocha são os três nomes mais recentes anunciados pelo Carcará.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "c43dcb94e043c71df100",
-      "title": "Ricardo Catalá é apresentado oficialmente no Atlético-GO e projeta temporada competitiva",
-      "url": "https://ge.globo.com/go/futebol/times/atletico-go/noticia/2026/12/17/ricardo-catala-e-apresentado-oficialmente-no-atletico-go-e-projeta-temporada-competitiva.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-17T21:07:02Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/5jRmjgsz57wsy6eVY7KOUNYFaag=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/F/N/w5agSwRtCzKcCbzWE2eA/55714652555-ff9579f466-b.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-62261"
-      ],
-      "sourceBrief": "Treinador reconhece ano desafiador em 2027 e assume o Dragão após passagem pelo São Bernardo.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "3c66dc0e0976d4938350",
-      "title": "Natan elogia estrutura e justifica escolha pelo Paysandu: “Maior clube da minha carreira”",
-      "url": "https://ge.globo.com/pa/futebol/times/paysandu/noticia/2026/12/17/natan-elogia-estrutura-e-justifica-escolha-pelo-paysandu-maior-clube-da-minha-carreira.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-17T21:02:36Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/5cu5lpDdtFZmGaBTBfB7u_prtMs=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/v/8/0mfJVBTpeATpB5kitV2A/55698049414-133a0057bb-k.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20017"
-      ],
-      "sourceBrief": "Volante de 31 anos é um dos oito reforços anunciados pelo Papão para a temporada de 2027.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "2d6d7e10c642dfed2478",
-      "title": "Mixto contrata meia ex-Santos e lateral do Guarani para 2027",
-      "url": "https://ge.globo.com/mt/futebol/times/mixto/noticia/2026/12/17/mixto-contrata-meia-ex-santos-e-lateral-do-guarani-para-2027.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-17T20:57:22Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/338fmxPGAWuDK5QfbGa9ZBBFnsw=/s.glbimg.com/es/ge/f/original/2016/05/01/ronaldo.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20024",
-        "cbf-20064"
-      ],
-      "sourceBrief": "Com as duas contratações, atual campeão mato-grossense chega a 22 jogadores para a temporada, sob o comando do técnico Roberto Fonseca.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "5f3ad79c16f80ae88437",
-      "title": "Massaro destaca comportamento do Sergipe em primeiro amistoso de pré-temporada",
-      "url": "https://ge.globo.com/se/futebol/times/sergipe/noticia/2026/12/17/massaro-destaca-comportamento-do-sergipe-em-primeiro-amistoso-de-pre-temporada.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-17T20:52:01Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/B5iN026NJalpciCiJRonGbLGo7I=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/L/J/AnvA21QA6tNodMoBLHbg/massaro-1-1-.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20034"
-      ],
-      "sourceBrief": "Gipão ficou no empate sem gols diante do Coruripe, fora de casa, e ainda planeja outras três partidas antes do início do estadual.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
