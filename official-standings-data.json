@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-24T11:56:36.526Z",
+  "updatedAt": "2026-12-24T14:53:43.590Z",
   "competitions": [
     {
       "competition": "brasileirao",
@@ -8,7 +8,7 @@
       "label": "Brasileirão Série A",
       "provider": "cbf",
       "sourceUrl": "https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-a/2026",
-      "fetchedAt": "2026-12-24T11:56:08.083Z",
+      "fetchedAt": "2026-12-24T14:52:56.252Z",
       "currentPhaseId": "1993",
       "phases": [
         {
@@ -334,272 +334,272 @@
             "phaseName": "Fase Única",
             "roundsExpected": 38,
             "roundsFetched": 38,
-            "roundsReused": 38,
+            "roundsReused": 0,
             "documents": 380,
             "failedRounds": [],
             "roundResults": [
               {
                 "round": 1,
-                "checkedAt": "2026-12-24T07:09:00.131Z",
+                "checkedAt": "2026-12-24T14:52:59.043Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-01-29"
               },
               {
                 "round": 2,
-                "checkedAt": "2026-12-24T07:09:00.929Z",
+                "checkedAt": "2026-12-24T14:53:00.283Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-02-19"
               },
               {
                 "round": 3,
-                "checkedAt": "2026-12-24T07:09:00.857Z",
+                "checkedAt": "2026-12-24T14:53:00.124Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-02-12"
               },
               {
                 "round": 4,
-                "checkedAt": "2026-12-24T07:09:01.134Z",
+                "checkedAt": "2026-12-24T14:53:00.413Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-09-02"
               },
               {
                 "round": 5,
-                "checkedAt": "2026-12-24T07:09:01.120Z",
+                "checkedAt": "2026-12-24T14:53:00.409Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-03-29"
               },
               {
                 "round": 6,
-                "checkedAt": "2026-12-24T07:09:01.375Z",
+                "checkedAt": "2026-12-24T14:53:00.767Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-03-16"
               },
               {
                 "round": 7,
-                "checkedAt": "2026-12-24T07:09:01.587Z",
+                "checkedAt": "2026-12-24T14:53:00.769Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-03-19"
               },
               {
                 "round": 8,
-                "checkedAt": "2026-12-24T07:09:01.907Z",
+                "checkedAt": "2026-12-24T14:53:01.233Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-03-22"
               },
               {
                 "round": 9,
-                "checkedAt": "2026-12-24T07:09:01.826Z",
+                "checkedAt": "2026-12-24T14:53:01.273Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-04-02"
               },
               {
                 "round": 10,
-                "checkedAt": "2026-12-24T07:09:02.070Z",
+                "checkedAt": "2026-12-24T14:53:01.417Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-04-05"
               },
               {
                 "round": 11,
-                "checkedAt": "2026-12-24T07:09:02.071Z",
+                "checkedAt": "2026-12-24T14:53:01.287Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-04-12"
               },
               {
                 "round": 12,
-                "checkedAt": "2026-12-24T07:09:02.296Z",
+                "checkedAt": "2026-12-24T14:53:02.098Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-04-19"
               },
               {
                 "round": 13,
-                "checkedAt": "2026-12-24T07:09:02.689Z",
+                "checkedAt": "2026-12-24T14:53:01.667Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-04-26"
               },
               {
                 "round": 14,
-                "checkedAt": "2026-12-24T07:09:02.771Z",
+                "checkedAt": "2026-12-24T14:53:02.409Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-05-03"
               },
               {
                 "round": 15,
-                "checkedAt": "2026-12-24T07:09:02.880Z",
+                "checkedAt": "2026-12-24T14:53:02.277Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-05-10"
               },
               {
                 "round": 16,
-                "checkedAt": "2026-12-24T07:09:03.238Z",
+                "checkedAt": "2026-12-24T14:53:02.332Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-05-17"
               },
               {
                 "round": 17,
-                "checkedAt": "2026-12-24T07:09:03.105Z",
+                "checkedAt": "2026-12-24T14:53:02.338Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-05-25"
               },
               {
                 "round": 18,
-                "checkedAt": "2026-12-24T07:09:03.326Z",
+                "checkedAt": "2026-12-24T14:53:02.762Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-05-31"
               },
               {
                 "round": 19,
-                "checkedAt": "2026-12-24T07:09:03.666Z",
+                "checkedAt": "2026-12-24T14:53:03.186Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-07-23"
               },
               {
                 "round": 20,
-                "checkedAt": "2026-12-24T07:09:03.986Z",
+                "checkedAt": "2026-12-24T14:53:03.471Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-07-26"
               },
               {
                 "round": 21,
-                "checkedAt": "2026-12-24T07:09:04.073Z",
+                "checkedAt": "2026-12-24T14:53:03.835Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-11-14"
               },
               {
                 "round": 22,
-                "checkedAt": "2026-12-24T07:09:04.108Z",
+                "checkedAt": "2026-12-24T14:53:03.406Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-08-09"
               },
               {
                 "round": 23,
-                "checkedAt": "2026-12-24T07:09:04.875Z",
+                "checkedAt": "2026-12-24T14:53:04.087Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-08-17"
               },
               {
                 "round": 24,
-                "checkedAt": "2026-12-24T07:09:04.284Z",
+                "checkedAt": "2026-12-24T14:53:04.429Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-08-24"
               },
               {
                 "round": 25,
-                "checkedAt": "2026-12-24T07:09:04.746Z",
+                "checkedAt": "2026-12-24T14:53:04.225Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-08-31"
               },
               {
                 "round": 26,
-                "checkedAt": "2026-12-24T07:09:05.507Z",
+                "checkedAt": "2026-12-24T14:53:04.916Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-09-07"
               },
               {
                 "round": 27,
-                "checkedAt": "2026-12-24T07:09:05.127Z",
+                "checkedAt": "2026-12-24T14:53:04.538Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-09-14"
               },
               {
                 "round": 28,
-                "checkedAt": "2026-12-24T07:09:05.658Z",
+                "checkedAt": "2026-12-24T14:53:04.857Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-09-20"
               },
               {
                 "round": 29,
-                "checkedAt": "2026-12-24T07:09:05.339Z",
+                "checkedAt": "2026-12-24T14:53:05.247Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-10-08"
               },
               {
                 "round": 30,
-                "checkedAt": "2026-12-24T07:09:06.348Z",
+                "checkedAt": "2026-12-24T14:53:05.231Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-10-12"
               },
               {
                 "round": 31,
-                "checkedAt": "2026-12-24T07:09:05.763Z",
+                "checkedAt": "2026-12-24T14:53:05.413Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-10-19"
               },
               {
                 "round": 32,
-                "checkedAt": "2026-12-24T07:09:06.388Z",
+                "checkedAt": "2026-12-24T14:53:05.527Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-10-26"
               },
               {
                 "round": 33,
-                "checkedAt": "2026-12-24T07:09:06.230Z",
+                "checkedAt": "2026-12-24T14:53:05.699Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-10-31"
               },
               {
                 "round": 34,
-                "checkedAt": "2026-12-24T07:09:06.421Z",
+                "checkedAt": "2026-12-24T14:53:05.921Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-11-06"
               },
               {
                 "round": 35,
-                "checkedAt": "2026-12-24T07:09:06.580Z",
+                "checkedAt": "2026-12-24T14:53:06.248Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-11-19"
               },
               {
                 "round": 36,
-                "checkedAt": "2026-12-24T07:09:06.657Z",
+                "checkedAt": "2026-12-24T14:53:06.290Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-11-25"
               },
               {
                 "round": 37,
-                "checkedAt": "2026-12-24T07:09:07.159Z",
+                "checkedAt": "2026-12-24T14:53:06.438Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-11-29"
               },
               {
                 "round": 38,
-                "checkedAt": "2026-12-24T07:09:07.146Z",
+                "checkedAt": "2026-12-24T14:53:06.517Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-12-02"
@@ -616,7 +616,7 @@
       "label": "Brasileirão Série A",
       "provider": "cbf",
       "sourceUrl": "https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-a/2027",
-      "fetchedAt": "2026-12-24T11:56:10.110Z",
+      "fetchedAt": "2026-12-24T14:53:06.524Z",
       "currentPhaseId": "2142",
       "phases": [
         {
@@ -948,14 +948,14 @@
             "roundResults": [
               {
                 "round": 1,
-                "checkedAt": "2026-12-24T11:56:11.190Z",
+                "checkedAt": "2026-12-24T14:53:07.616Z",
                 "available": true,
                 "documents": 0,
                 "lastMatchDate": null
               },
               {
                 "round": 2,
-                "checkedAt": "2026-12-24T11:56:11.709Z",
+                "checkedAt": "2026-12-24T14:53:07.603Z",
                 "available": true,
                 "documents": 0,
                 "lastMatchDate": null
@@ -972,7 +972,7 @@
       "label": "Brasileirão Série B",
       "provider": "cbf",
       "sourceUrl": "https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-b/2026",
-      "fetchedAt": "2026-12-24T11:56:11.709Z",
+      "fetchedAt": "2026-12-24T14:53:07.617Z",
       "currentPhaseId": "2010",
       "phases": [
         {
@@ -1305,20 +1305,20 @@
             "phaseName": "Playoff de Acesso",
             "roundsExpected": 2,
             "roundsFetched": 2,
-            "roundsReused": 2,
+            "roundsReused": 0,
             "documents": 4,
             "failedRounds": [],
             "roundResults": [
               {
                 "round": 1,
-                "checkedAt": "2026-12-24T07:09:10.358Z",
+                "checkedAt": "2026-12-24T14:53:10.417Z",
                 "available": true,
                 "documents": 2,
                 "lastMatchDate": "2026-11-22"
               },
               {
                 "round": 2,
-                "checkedAt": "2026-12-24T07:09:10.470Z",
+                "checkedAt": "2026-12-24T14:53:10.506Z",
                 "available": true,
                 "documents": 2,
                 "lastMatchDate": "2026-11-28"
@@ -1331,272 +1331,272 @@
             "phaseName": "1ª Fase",
             "roundsExpected": 38,
             "roundsFetched": 38,
-            "roundsReused": 38,
+            "roundsReused": 0,
             "documents": 380,
             "failedRounds": [],
             "roundResults": [
               {
                 "round": 1,
-                "checkedAt": "2026-12-24T07:09:10.856Z",
+                "checkedAt": "2026-12-24T14:53:10.951Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-03-22"
               },
               {
                 "round": 2,
-                "checkedAt": "2026-12-24T07:09:11.308Z",
+                "checkedAt": "2026-12-24T14:53:10.968Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-04-02"
               },
               {
                 "round": 3,
-                "checkedAt": "2026-12-24T07:09:10.943Z",
+                "checkedAt": "2026-12-24T14:53:10.930Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-04-06"
               },
               {
                 "round": 4,
-                "checkedAt": "2026-12-24T07:09:10.842Z",
+                "checkedAt": "2026-12-24T14:53:11.253Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-04-12"
               },
               {
                 "round": 5,
-                "checkedAt": "2026-12-24T07:09:11.625Z",
+                "checkedAt": "2026-12-24T14:53:12.387Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-04-19"
               },
               {
                 "round": 6,
-                "checkedAt": "2026-12-24T07:09:11.313Z",
+                "checkedAt": "2026-12-24T14:53:11.568Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-04-27"
               },
               {
                 "round": 7,
-                "checkedAt": "2026-12-24T07:09:11.987Z",
+                "checkedAt": "2026-12-24T14:53:12.235Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-05-04"
               },
               {
                 "round": 8,
-                "checkedAt": "2026-12-24T07:09:11.878Z",
+                "checkedAt": "2026-12-24T14:53:11.994Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-05-12"
               },
               {
                 "round": 9,
-                "checkedAt": "2026-12-24T07:09:11.971Z",
+                "checkedAt": "2026-12-24T14:53:12.089Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-05-18"
               },
               {
                 "round": 10,
-                "checkedAt": "2026-12-24T07:09:12.651Z",
+                "checkedAt": "2026-12-24T14:53:12.307Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-05-25"
               },
               {
                 "round": 11,
-                "checkedAt": "2026-12-24T07:09:12.274Z",
+                "checkedAt": "2026-12-24T14:53:12.780Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-06-01"
               },
               {
                 "round": 12,
-                "checkedAt": "2026-12-24T07:09:12.557Z",
+                "checkedAt": "2026-12-24T14:53:13.196Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-06-10"
               },
               {
                 "round": 13,
-                "checkedAt": "2026-12-24T07:09:13.437Z",
+                "checkedAt": "2026-12-24T14:53:13.181Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-06-16"
               },
               {
                 "round": 14,
-                "checkedAt": "2026-12-24T07:09:13.006Z",
+                "checkedAt": "2026-12-24T14:53:13.336Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-06-23"
               },
               {
                 "round": 15,
-                "checkedAt": "2026-12-24T07:09:12.974Z",
+                "checkedAt": "2026-12-24T14:53:13.387Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-06-30"
               },
               {
                 "round": 16,
-                "checkedAt": "2026-12-24T07:09:13.303Z",
+                "checkedAt": "2026-12-24T14:53:13.470Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-07-07"
               },
               {
                 "round": 17,
-                "checkedAt": "2026-12-24T07:09:13.506Z",
+                "checkedAt": "2026-12-24T14:53:13.998Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-07-13"
               },
               {
                 "round": 18,
-                "checkedAt": "2026-12-24T07:09:13.601Z",
+                "checkedAt": "2026-12-24T14:53:14.354Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-07-18"
               },
               {
                 "round": 19,
-                "checkedAt": "2026-12-24T07:09:14.018Z",
+                "checkedAt": "2026-12-24T14:53:14.238Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-07-23"
               },
               {
                 "round": 20,
-                "checkedAt": "2026-12-24T07:09:15.033Z",
+                "checkedAt": "2026-12-24T14:53:14.772Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-07-28"
               },
               {
                 "round": 21,
-                "checkedAt": "2026-12-24T07:09:14.275Z",
+                "checkedAt": "2026-12-24T14:53:14.438Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-08-11"
               },
               {
                 "round": 22,
-                "checkedAt": "2026-12-24T07:09:14.434Z",
+                "checkedAt": "2026-12-24T14:53:14.520Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-08-16"
               },
               {
                 "round": 23,
-                "checkedAt": "2026-12-24T07:09:14.492Z",
+                "checkedAt": "2026-12-24T14:53:15.043Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-08-20"
               },
               {
                 "round": 24,
-                "checkedAt": "2026-12-24T07:09:14.549Z",
+                "checkedAt": "2026-12-24T14:53:15.254Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-08-25"
               },
               {
                 "round": 25,
-                "checkedAt": "2026-12-24T07:09:14.933Z",
+                "checkedAt": "2026-12-24T14:53:15.265Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-09-01"
               },
               {
                 "round": 26,
-                "checkedAt": "2026-12-24T07:09:15.316Z",
+                "checkedAt": "2026-12-24T14:53:15.492Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-09-06"
               },
               {
                 "round": 27,
-                "checkedAt": "2026-12-24T07:09:15.378Z",
+                "checkedAt": "2026-12-24T14:53:15.630Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-09-10"
               },
               {
                 "round": 28,
-                "checkedAt": "2026-12-24T07:09:15.764Z",
+                "checkedAt": "2026-12-24T14:53:15.831Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-09-15"
               },
               {
                 "round": 29,
-                "checkedAt": "2026-12-24T07:09:15.471Z",
+                "checkedAt": "2026-12-24T14:53:16.089Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-09-22"
               },
               {
                 "round": 30,
-                "checkedAt": "2026-12-24T07:09:16.268Z",
+                "checkedAt": "2026-12-24T14:53:16.576Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-09-29"
               },
               {
                 "round": 31,
-                "checkedAt": "2026-12-24T07:09:16.061Z",
+                "checkedAt": "2026-12-24T14:53:16.384Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-10-03"
               },
               {
                 "round": 32,
-                "checkedAt": "2026-12-24T07:09:16.722Z",
+                "checkedAt": "2026-12-24T14:53:16.628Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-10-08"
               },
               {
                 "round": 33,
-                "checkedAt": "2026-12-24T07:09:16.787Z",
+                "checkedAt": "2026-12-24T14:53:17.059Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-10-13"
               },
               {
                 "round": 34,
-                "checkedAt": "2026-12-24T07:09:16.695Z",
+                "checkedAt": "2026-12-24T14:53:16.899Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-10-20"
               },
               {
                 "round": 35,
-                "checkedAt": "2026-12-24T07:09:16.786Z",
+                "checkedAt": "2026-12-24T14:53:17.024Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-10-27"
               },
               {
                 "round": 36,
-                "checkedAt": "2026-12-24T07:09:17.262Z",
+                "checkedAt": "2026-12-24T14:53:17.645Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-11-02"
               },
               {
                 "round": 37,
-                "checkedAt": "2026-12-24T07:09:17.239Z",
+                "checkedAt": "2026-12-24T14:53:17.630Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-11-08"
               },
               {
                 "round": 38,
-                "checkedAt": "2026-12-24T07:09:17.719Z",
+                "checkedAt": "2026-12-24T14:53:17.668Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-11-14"
@@ -1613,7 +1613,7 @@
       "label": "Brasileirão Série C",
       "provider": "cbf",
       "sourceUrl": "https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-c/2026",
-      "fetchedAt": "2026-12-24T11:56:13.099Z",
+      "fetchedAt": "2026-12-24T14:53:17.851Z",
       "currentPhaseId": "2117",
       "phases": [
         {
@@ -2086,20 +2086,20 @@
             "phaseName": "Final",
             "roundsExpected": 2,
             "roundsFetched": 2,
-            "roundsReused": 2,
+            "roundsReused": 0,
             "documents": 2,
             "failedRounds": [],
             "roundResults": [
               {
                 "round": 1,
-                "checkedAt": "2026-12-24T07:09:19.705Z",
+                "checkedAt": "2026-12-24T14:53:20.302Z",
                 "available": true,
                 "documents": 1,
                 "lastMatchDate": "2026-10-17"
               },
               {
                 "round": 2,
-                "checkedAt": "2026-12-24T07:09:19.695Z",
+                "checkedAt": "2026-12-24T14:53:20.169Z",
                 "available": true,
                 "documents": 1,
                 "lastMatchDate": "2026-10-24"
@@ -2111,42 +2111,44 @@
             "phaseId": "2013",
             "phaseName": "1ª Fase",
             "roundsExpected": 19,
-            "roundsFetched": 19,
-            "roundsReused": 8,
-            "documents": 190,
-            "failedRounds": [],
+            "roundsFetched": 18,
+            "roundsReused": 11,
+            "documents": 180,
+            "failedRounds": [
+              7
+            ],
             "roundResults": [
               {
                 "round": 1,
-                "checkedAt": "2026-12-24T07:09:20.782Z",
+                "checkedAt": "2026-12-24T14:53:20.726Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-04-06"
               },
               {
                 "round": 2,
-                "checkedAt": "2026-12-24T07:09:20.172Z",
+                "checkedAt": "2026-12-24T14:53:21.313Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-04-13"
               },
               {
                 "round": 3,
-                "checkedAt": "2026-12-24T07:09:20.186Z",
+                "checkedAt": "2026-12-24T14:53:20.760Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-04-20"
               },
               {
                 "round": 4,
-                "checkedAt": "2026-12-24T07:09:20.220Z",
+                "checkedAt": "2026-12-24T14:53:20.764Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-04-27"
               },
               {
                 "round": 5,
-                "checkedAt": "2026-12-24T07:09:20.727Z",
+                "checkedAt": "2026-12-24T14:53:21.335Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-05-05"
@@ -2160,21 +2162,21 @@
               },
               {
                 "round": 7,
-                "checkedAt": "2026-12-24T07:09:21.461Z",
-                "available": true,
-                "documents": 10,
-                "lastMatchDate": "2026-05-18"
+                "checkedAt": "2026-12-24T14:53:25.778Z",
+                "available": false,
+                "documents": 0,
+                "error": "fetch failed [UND_ERR_SOCKET]"
               },
               {
                 "round": 8,
-                "checkedAt": "2026-12-24T07:09:21.717Z",
+                "checkedAt": "2026-12-24T14:53:22.046Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-05-25"
               },
               {
                 "round": 9,
-                "checkedAt": "2026-12-24T07:09:21.353Z",
+                "checkedAt": "2026-12-24T14:53:21.771Z",
                 "available": true,
                 "documents": 10,
                 "lastMatchDate": "2026-06-01"
@@ -2257,7 +2259,7 @@
             "phaseName": "2ª Fase",
             "roundsExpected": 6,
             "roundsFetched": 6,
-            "roundsReused": 0,
+            "roundsReused": 6,
             "documents": 24,
             "failedRounds": [],
             "roundResults": [
@@ -4180,7 +4182,9 @@
             "available": true
           }
         ]
-      }
+      },
+      "stale": true,
+      "error": "Fonte oficial indisponível; última consulta preservada."
     }
   ]
 }
