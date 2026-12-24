@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-24T07:51:31Z",
+  "updatedAt": "2026-12-24T09:30:46Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-24T07:51:31Z",
+      "lastSuccessAt": "2026-12-24T09:30:46Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-24T07:51:31Z",
+      "lastSuccessAt": "2026-12-24T09:30:46Z",
       "error": null
     }
   ],
@@ -1767,6 +1767,64 @@
     }
   ],
   "items": [
+    {
+      "id": "c26c56f1be3379aed1b3",
+      "title": "Joia 2027: João Borne recebe atenção especial de Renato no Grêmio e é aposta para o Gauchão",
+      "url": "https://ge.globo.com/rs/futebol/times/gremio/noticia/2026/12/24/joia-2027-joao-borne-recebe-atencao-especial-de-renato-no-gremio-e-e-aposta-para-o-gauchao.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-24T08:00:00Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/PNTZGh6RWJX_iQFA2VAL1sJEYZg=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/m/M/mSkyadSfKf1GBzJLYhvw/55723258731-377fc11db8-k.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "gremio"
+      ],
+      "sourceBrief": null,
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "140aac7ccc44d1391cef",
+      "title": "Jair Ventura revela bastidores de início no Inter, estabelece mantra e cita urgência: \"Temos pressa\"",
+      "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/24/jair-ventura-revela-bastidores-de-inicio-no-inter-estabelece-mantra-e-cita-urgencia-temos-pressa.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-24T08:00:00Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/ncYHD-4AFblM7vH4G6PN4BI8lu8=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/Q/h/Is2ScKSXmhaFd08udc5Q/55718015339-38273a6625-k.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "internacional"
+      ],
+      "sourceBrief": null,
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "ab1246d824bd32b0ed84",
+      "title": "Grêmio Prudente encerra quarta semana de pré-temporada com jogo-treino contra o Maringá",
+      "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/gremio-prudente/noticia/2026/12/24/gremio-prudente-encerra-quarta-semana-de-pre-temporada-com-jogo-treino-contra-o-maringa.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-24T08:00:00Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/ZrzkUV14hpWWKt_zw2zzzc_EJtg=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/B/S/XC73egTrOV1oyXik4B9A/whatsapp-image-2026-12-23-at-17.03.47-1-.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-21918",
+        "ge-3434"
+      ],
+      "sourceBrief": "Equipes se enfrentaram na manhã desta quarta-feira, no CT do Maringá; atividade foi dividida em dois tempos de 40 minutos.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
     {
       "id": "23458f168abfea24fc47",
       "title": "Fantasma do Natal passado: Manchester United tem missão quase impossível contra o rebaixamento",
@@ -4137,23 +4195,6 @@
       "imageCredit": null,
       "clubIds": [],
       "sourceBrief": "Equipe das brasileiras venceu o Monterrey por 7 a 5 no placar agregado, com um gol de Geyse e outro de Priscila no Estádio Azteca.",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
-    },
-    {
-      "id": "1289df51805fa5903456",
-      "title": "Florianópolis recebe Brasil x Holanda pelos qualifiers da Copa Davis em 2027",
-      "url": "https://ge.globo.com/sc/tenis/noticia/2026/12/23/florianopolis-recebe-brasil-vs-holanda-pela-copa-davis-de-tenis-em-2027.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-23T13:28:04Z",
-      "topic": "esportes",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/T1jwO0HbB9f1DRevfCL9PzF8lls=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2023/M/O/MMAfCwRiK3Z4gmg3JDAg/52663000127-2557a0dd96-k.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Costão do Santinho será o palco do duelo da primeira rodada dos qualifiers em fevereiro.",
       "author": null,
       "displayTimeZone": "Europe/Lisbon",
       "displayTimeZoneLabel": "Lisboa"
@@ -7367,25 +7408,6 @@
         "cbf-59896"
       ],
       "sourceBrief": "Time enfrenta América-SP, Grêmio e Araucária-PR em sequência pelo Grupo 3.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "65cf278c3003f9243f15",
-      "title": "Grêmio busca reforço para a criação depois da saída de quatro meias em 2026",
-      "url": "https://ge.globo.com/rs/futebol/times/gremio/noticia/2026/12/22/gremio-busca-reforco-para-a-criacao-depois-da-saida-de-quatro-meias-em-2026.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-22T08:00:01Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/aN3wBFMFlo-93EmyzZHICL0NdSg=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/t/Y/vL8jG8Q9iNjHfGQsmQSQ/55249825605-c47e71a0fa-o.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "gremio"
-      ],
-      "sourceBrief": "Renato Portaluppi quer jogador que se aproxime dos atacantes em 2027; Everton Ribeiro e Melk são opções.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
