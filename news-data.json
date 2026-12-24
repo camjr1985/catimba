@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-24T02:47:15Z",
+  "updatedAt": "2026-12-24T03:40:57Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-24T02:47:15Z",
+      "lastSuccessAt": "2026-12-24T03:40:57Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-24T02:47:15Z",
+      "lastSuccessAt": "2026-12-24T03:40:57Z",
       "error": null
     }
   ],
@@ -6102,6 +6102,23 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
+      "id": "983eec25cf1de1827040",
+      "title": "Paulistão 2027: veja datas, horários e onde assistir aos jogos da primeira fase",
+      "url": "https://ge.globo.com/sp/futebol/campeonato-paulista/noticia/2026/12/22/paulistao-2027-veja-datas-horarios-e-onde-assistir-aos-jogos-da-primeira-fase.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-22T16:17:31Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/cbsSmaHK8npu6cRHJXKmPxV0y1c=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/T/d/g0QtxDRl2ylQf475oGhw/rib6099.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Estadual terá início em 9 de janeiro e final prevista para 7 de março.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
       "id": "9d7c6d59c5c549d5310b",
       "title": "Perto do Bahia, zagueiro já vibrou no meio da torcida do Vitória e mandou indireta",
       "url": "https://ge.globo.com/ba/futebol/noticia/2026/12/22/perto-do-bahia-zagueiro-ja-vibrou-no-meio-da-torcida-do-vitoria-e-mandou-indireta.ghtml",
@@ -11832,23 +11849,6 @@
       "imageCredit": null,
       "clubIds": [],
       "sourceBrief": "Atlético-MG, Bragantino, Corinthians, Coritiba, São Paulo e Vasco serão os brasileiros na disputa da competição continental.",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
-    },
-    {
-      "id": "a155628a536bba212ddf",
-      "title": "Sorteio da fase prévia da Libertadores: veja onde assistir ao vivo, potes e horário",
-      "url": "https://ge.globo.com/pr/futebol/libertadores/noticia/2026/12/17/sorteio-da-fase-previa-da-libertadores-veja-onde-assistir-ao-vivo-potes-e-horario.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-17T03:01:00Z",
-      "topic": "futebol",
-      "region": "america-do-sul",
-      "imageUrl": "https://s2-ge.glbimg.com/5h0QTs_Nbdg7rLKcehJT54quFXw=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2025/O/q/o1vFpKQjSzHJf3d2bltw/2025-03-17t235639z-447769065-up1el3h1uieo1-rtrmadp-3-soccer-libertadores-draw.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Conmebol define confrontos e chaveamento nesta quinta-feira; Athletico e Santos representam o Brasil.",
       "author": null,
       "displayTimeZone": "Europe/Lisbon",
       "displayTimeZoneLabel": "Lisboa"
