@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-24T21:16:20Z",
+  "updatedAt": "2026-12-24T21:41:41Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-24T21:16:20Z",
+      "lastSuccessAt": "2026-12-24T21:41:41Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-24T21:16:20Z",
+      "lastSuccessAt": "2026-12-24T21:41:41Z",
       "error": null
     }
   ],
@@ -1767,6 +1767,44 @@
     }
   ],
   "items": [
+    {
+      "id": "9142ac155df5b81b7f56",
+      "title": "Comercial volta a enfrentar América-SP após 16 anos; veja retrospecto contra rivais da A4",
+      "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/futebol/times/comercial-sp/noticia/2026/12/24/comercial-volta-a-enfrentar-america-sp-apos-16-anos-veja-retrospecto-contra-rivais-da-a4.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-24T21:35:29Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/gJO6G6gGjaHUd97T3EUMTSZdDuE=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/U/o/GdL8jtQryVQdGG8nAEqQ/whatsapp-image-2026-03-18-at-21.25.05.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "ge-297"
+      ],
+      "sourceBrief": "Leão não enfrenta clube de Rio Preto desde 2011; contra demais adversários de 2027, time somou apenas 2 vitórias em 6 partidas neste ano.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "5f97f1e429fc3816c871",
+      "title": "Zé Welison considera remanescentes do elenco como trunfo do Remo para 2027",
+      "url": "https://ge.globo.com/pa/futebol/times/remo/noticia/2026/12/24/ze-welison-considera-remanescentes-do-elenco-como-trunfo-do-remo-para-2027.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-24T21:18:14Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/m1QB_ZPpcjGANlDrF23-i7VGyoY=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/W/b/TAMdQlR4q3A5rekCdBqw/55724908738-f3ce6f2be5-k.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "remo"
+      ],
+      "sourceBrief": "Volante é um dos 13 jogadores de 2026 que seguem no time para a próxima temporada.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
     {
       "id": "dc970ed77bd70660e2d5",
       "title": "Resumo da Central: Richarlison na Turquia, Botafogo com ofertas por Danilo e Grêmio tira joia do Ceará",
@@ -11771,25 +11809,6 @@
         "cbf-62025"
       ],
       "sourceBrief": "Alvirrubro vence por 3 a 0 na Arena América, em Parnamirim. Próximo teste será contra o Atlético Santa Rita, no dia 23.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "358a41003f9a553acce1",
-      "title": "Falcon chega a nove reforços confirmados para o elenco da temporada 2027",
-      "url": "https://ge.globo.com/se/futebol/times/falcon/noticia/2026/12/17/falcon-chega-a-nove-reforcos-confirmados-para-o-elenco-da-temporada-2027.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-17T21:38:50Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/mm2yrmnAxvqEEOKTT19VEhUs55U=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/o/C/zayegWSUWIXBcmhP9L7g/saveclip.app-471722624-18366181165188149-8398793477648785393-n.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "ge-5517"
-      ],
-      "sourceBrief": "Goleiro Filipe Costa, meia Júnior Palmares e atacante Thomaz Rocha são os três nomes mais recentes anunciados pelo Carcará.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
