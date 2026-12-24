@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-24T23:22:02Z",
+  "updatedAt": "2026-12-24T23:45:23Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-24T23:22:02Z",
+      "lastSuccessAt": "2026-12-24T23:45:23Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-24T23:22:02Z",
+      "lastSuccessAt": "2026-12-24T23:45:23Z",
       "error": null
     }
   ],
@@ -1767,6 +1767,42 @@
     }
   ],
   "items": [
+    {
+      "id": "95cfe91c4ff207a579a8",
+      "title": "Cedric Doumbe aplica nocaute brutal em Jake Paul no sexto round; assista",
+      "url": "https://ge.globo.com/combate/noticia/2026/12/24/cedric-doumbe-aplica-nocaute-brutal-em-jake-paul-no-sexto-round-assista.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-24T23:28:44Z",
+      "topic": "esportes",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/E7j1xd3BYvX3qIP5cl7v1-eX2Xk=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/b/c/ohfJRXToAYumbLHBBJBA/2026-12-24t224143z-1804876241-up1emco1r1h8l-rtrmadp-3-boxing-heavyweight-paul-doumbe.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Americano, que não se aposentou como prometido em caso de derrota, quase se envolve em uma briga com KSI após a luta.",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
+      "id": "d0e637d80134ab9b744b",
+      "title": "Na véspera de Natal, CRB anuncia a contratação do técnico Luizinho Lopes",
+      "url": "https://ge.globo.com/al/futebol/times/crb/noticia/2026/12/24/na-vespera-de-natal-crb-anuncia-a-contratacao-do-tecnico-luizinho-lopes.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-24T23:21:53Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/1nFsPUfAEyrPLj2q9_ni93CJQyM=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/W/5/F5JjAZRyWh5vMsWsXTEA/whatsapp-image-2026-08-07-at-22.41.19.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20032"
+      ],
+      "sourceBrief": "Treinador estava no Operário-PR e vai substituir Fábio Matias.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
     {
       "id": "e4a802d0352fb6e1204a",
       "title": "Menino com doença rara conhece elenco do Corinthians e emociona Garro com agradecimento",
@@ -3901,23 +3937,6 @@
         "sao-paulo"
       ],
       "sourceBrief": "Clube nordestino mantém porcentagem dos direitos econômicos e recebe de acordo com metas esportivas.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "8efa151f3fbf09043142",
-      "title": "David Jackson decide no fim, Franca vence Brasília e alcança 10ª vitória seguida no NBB",
-      "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/basquete/nbb/noticia/2026/12/23/david-jackson-decide-no-fim-franca-vence-brasilia-e-alcanca-10a-vitoria-seguida-no-nbb.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-24T02:08:51Z",
-      "topic": "esportes",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/PNuxThUlSZcZIv09b5sR8b3-_gM=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/R/B/baSxcaTEqX4tcV9AlsaQ/whatsapp-image-2026-12-23-at-21.57.57.jpeg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Veterano ala americano esfria reação rival com cestas de três no ginásio Nilson Nelson.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
