@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-25T20:12:49.029Z",
+  "updatedAt": "2026-12-25T20:54:55.066Z",
   "items": [
     {
       "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/novorizontino/noticia/2026/11/30/novorizontino-oficializa-renovacao-com-o-tecnico-enderson-moreira.ghtml",
@@ -1748,20 +1748,6 @@
       "generatedAt": "2026-12-23T07:17:19.454Z"
     },
     {
-      "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/23/do-atacante-de-46-gols-ao-zagueiro-de-r-100-milhoes-tecnico-do-vasco-sub-20-detalha-joias-base-talentosa.ghtml",
-      "paragraphs": [
-        "O Vasco sub-20 conquistou seis títulos, incluindo o Brasileiro e a Libertadores, gerando interesse internacional por jogadores como Andrey Fernandes e Breno Sales, com propostas superiores a R$ 130 milhões recusadas.",
-        "O técnico destaca a base talentosa do clube, apontando os jovens como joias do futuro, sem confirmar negociações concluídas."
-      ],
-      "summaryMethod": "catimba-local-summary-v1",
-      "sourceTitle": "Do atacante de 46 gols ao zagueiro de R$ 100 milhões, técnico do Vasco sub-20 detalha joias: \"Base talentosa\"",
-      "sourcePublishedAt": "2026-12-23T07:00:01Z",
-      "sourceContentSha256": "b3eb26e58abca7b0f124caa7deb968341ae4378f4ddb2200c9941f453a114716",
-      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
-      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
-      "generatedAt": "2026-12-23T07:48:37.398Z"
-    },
-    {
       "url": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/12/23/conmebol-divulga-premiacao-de-r-193-milhoes-ao-palmeiras-por-titulo-da-libertadores.ghtml",
       "paragraphs": [
         "Conmebol premiou o Palmeiras com R$ 193,8 milhões pela Libertadores de 2026 e assegurou mais R$ 16,9 milhões para a participação na competição em 2027.",
@@ -1970,6 +1956,26 @@
       "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
       "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
       "generatedAt": "2026-12-25T20:12:49.029Z"
+    },
+    {
+      "url": "https://ge.globo.com/pa/futebol/noticia/2026/12/25/flamengo-x-boavista-ingressos-no-mangueirao-para-estreia-do-cariocao-custam-a-partir-de-r-125.ghtml",
+      "paragraphs": [
+        "Ingressos para o jogo entre Flamengo e Boavista, válidos pela rodada de abertura do Campeonato Carioca de 2027, estão à venda a partir de R$ 125.",
+        "Cada torcedor pode comprar até cinco ingressos por CPF, com opções para arquibancada e cadeira."
+      ],
+      "summaryMethod": "catimba-local-summary-v1",
+      "sourceTitle": "Flamengo x Boavista: ingressos no Mangueirão para estreia do Cariocão custam a partir de R$ 125",
+      "sourcePublishedAt": "2026-12-25T20:26:54Z",
+      "sourceContentSha256": "4ebb9a32fe7ee06f313968aa220151c20416ab60d34414e049219d4ea0f5b1b9",
+      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
+      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
+      "generatedAt": "2026-12-25T20:54:55.066Z"
+    },
+    {
+      "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/25/vasco-encaminha-emprestimo-de-lyncon-ao-internacional.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Defensor desembarca em Porto Alegre nos próximos dias e assinará vínculo até o fim de 2027."
     },
     {
       "url": "https://ge.globo.com/pe/futebol/noticia/2026/12/25/como-foi-a-noite-de-natal-dos-jogadores-de-sport-nautico-e-santa-cruz-vejas-fotos.ghtml",
@@ -3016,12 +3022,6 @@
       "excerpt": "Novo gerente de futebol apresenta plano para a temporada 2027 do Dragão e projeta de 10 a 13 contratações."
     },
     {
-      "url": "https://ge.globo.com/futebol/times/flamengo/noticia/2026/12/23/flamengo-tera-jogo-do-campeonato-carioca-no-dia-seguinte-a-supercopa.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Tabela desmembrada pela Ferj nesta quarta-feira prevê partida contra o Madureira, pela quarta rodada, em 25 de janeiro."
-    },
-    {
       "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/23/inter-atrasa-pagamentos-ao-futebol-feminino-e-preve-corte-de-mais-de-50percent-no-orcamento-para-2027.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -3752,12 +3752,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Jogador de 20 anos chega ao Tubarão por empréstimo até o final da Série C."
-    },
-    {
-      "url": "https://ge.globo.com/sp/campinas-e-regiao/futebol/noticia/2026/12/22/capivariano-chega-a-20-contratacoes-anunciadas-com-campeao-da-serie-b-pelo-cruzeiro.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Clube vai para a segunda participação consecutiva na elite estadual - a quarta na história."
     },
     {
       "url": "https://ge.globo.com/pr/futebol/noticia/2026/12/22/athletico-encaminha-emprestimo-de-renan-peixoto-para-o-vila-nova.ghtml",
@@ -4934,24 +4928,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Furosemida, um tipo de diurético, foi detectada em exames do lateral-esquerdo."
-    },
-    {
-      "url": "https://ge.globo.com/futebol/times/atletico-mg/noticia/2026/12/18/atletico-mg-repactua-acordo-com-atacante-e-evita-transfer-ban.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Agência de Regulação arquivou denúncia, após Galo comprovar pagamento de primeira parcela e apresentação de novo acordo."
-    },
-    {
-      "url": "https://ge.globo.com/sp/campinas-e-regiao/futebol/times/ponte-preta/noticia/2026/12/18/fezes-de-gato-na-academia-e-falta-de-meias-ex-capitao-abre-o-jogo-sobre-caos-na-ponte-preta.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Danilo Barcelos faz relato sobre pior ano da história do clube e desabafa: \"A Ponte contratou 19 jogadores."
-    },
-    {
-      "url": "https://ge.globo.com/sc/futebol/times/barra-sc/noticia/2026/12/18/barra-apresenta-novo-escudo-para-a-temporada-2027.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Atual campeão catarinense mantém cores e elementos tradicionais do símbolo."
     }
   ]
 }

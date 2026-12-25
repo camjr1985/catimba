@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-25T20:05:14Z",
+  "updatedAt": "2026-12-25T20:50:16Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-25T20:05:14Z",
+      "lastSuccessAt": "2026-12-25T20:50:16Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-25T20:05:14Z",
+      "lastSuccessAt": "2026-12-25T20:50:16Z",
       "error": null
     }
   ],
@@ -1767,6 +1767,44 @@
     }
   ],
   "items": [
+    {
+      "id": "97e14e4e51fd39aa0ff8",
+      "title": "Vasco encaminha empréstimo de Lyncon ao Internacional",
+      "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/25/vasco-encaminha-emprestimo-de-lyncon-ao-internacional.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-25T20:38:53Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/5b2h6_lQZMs0rM07LOvniY6sKXY=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2024/F/4/MqsP5lSgOVmrmfg5Y5BQ/53894150326-b795f40419-o.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "vasco"
+      ],
+      "sourceBrief": "Defensor desembarca em Porto Alegre nos próximos dias e assinará vínculo até o fim de 2027.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "969216e69dd8562813c5",
+      "title": "Flamengo x Boavista: ingressos no Mangueirão para estreia do Cariocão custam a partir de R$ 125",
+      "url": "https://ge.globo.com/pa/futebol/noticia/2026/12/25/flamengo-x-boavista-ingressos-no-mangueirao-para-estreia-do-cariocao-custam-a-partir-de-r-125.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-25T20:26:54Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/Qd4O1jDAGwf7dpxGgnM5j4TORMo=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/e/I/WLfUxQRNe0YhVxaknzRQ/272601484.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "flamengo"
+      ],
+      "sourceBrief": "Times se enfrentam no dia 13 de janeiro, às 21h30, pela primeira rodada do estadual de 2027; vendas já estão abertas.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
     {
       "id": "ac867a5a8ffe54b0b42f",
       "title": "Como foi a noite de Natal dos jogadores de Sport, Náutico e Santa Cruz; vejas fotos",
@@ -5247,25 +5285,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "8d6ea6bbbb3ab91dbf81",
-      "title": "Flamengo terá jogo do Campeonato Carioca no dia seguinte à Supercopa",
-      "url": "https://ge.globo.com/futebol/times/flamengo/noticia/2026/12/23/flamengo-tera-jogo-do-campeonato-carioca-no-dia-seguinte-a-supercopa.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-23T22:48:28Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/GTN-tYo7NK9cW4-wTEZkyAc45GA=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/3/i/gmBJrhQwCkJDYMqz4Geg/whatsapp-image-2026-11-04-at-21.00.46.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "flamengo"
-      ],
-      "sourceBrief": "Tabela desmembrada pela Ferj nesta quarta-feira prevê partida contra o Madureira, pela quarta rodada, em 25 de janeiro.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "ae49c1960993ad001b35",
       "title": "Inter atrasa pagamentos ao futebol feminino e prevê corte de mais de 50% no orçamento para 2027",
       "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/23/inter-atrasa-pagamentos-ao-futebol-feminino-e-preve-corte-de-mais-de-50percent-no-orcamento-para-2027.ghtml",
@@ -7115,25 +7134,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "efedab9d8f8e7bdebbc2",
-      "title": "Do atacante de 46 gols ao zagueiro de R$ 100 milhões, técnico do Vasco sub-20 detalha joias: \"Base talentosa\"",
-      "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/23/do-atacante-de-46-gols-ao-zagueiro-de-r-100-milhoes-tecnico-do-vasco-sub-20-detalha-joias-base-talentosa.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-23T07:00:01Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/gpJS7kg2_WIU1btIXrNBiP3tAc0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/1/i/WP7n15Qo2arQeOfSRIMA/55508465237-d3bc84c3c9-h.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "vasco"
-      ],
-      "sourceBrief": "Matheus Curopos comenta relações com Andrey Fernandes, Breno Sales e Phillipe Gabriel.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "03cef3bd4c164e7fbc44",
       "title": "Adriano Souza quer manter sequência de títulos e torce por Recopa no Amigão",
       "url": "https://ge.globo.com/pb/futebol/times/treze/noticia/2026/12/23/adriano-souza-quer-manter-sequencia-de-titulos-e-torce-por-recopa-no-amigao.ghtml",
@@ -7643,23 +7643,6 @@
         "cbf-62726"
       ],
       "sourceBrief": "Jogador de 20 anos chega ao Tubarão por empréstimo até o final da Série C.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "8ec11e88090d448ad977",
-      "title": "Capivariano chega a 20 contratações anunciadas com campeão da Série B pelo Cruzeiro",
-      "url": "https://ge.globo.com/sp/campinas-e-regiao/futebol/noticia/2026/12/22/capivariano-chega-a-20-contratacoes-anunciadas-com-campeao-da-serie-b-pelo-cruzeiro.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-22T20:05:47Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/CTZDrKQw97HvQG7hZBJzbz6YWAg=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/w/1/qCQGW9QrGHm91kopWTBA/0z2a8410.jpg.jpeg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Clube vai para a segunda participação consecutiva na elite estadual - a quarta na história.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -11463,65 +11446,6 @@
         "palmeiras"
       ],
       "sourceBrief": "Furosemida, um tipo de diurético, foi detectada em exames do lateral-esquerdo.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "699871a1821bf699a9e4",
-      "title": "Atlético-MG repactua acordo com atacante e evita transfer ban",
-      "url": "https://ge.globo.com/futebol/times/atletico-mg/noticia/2026/12/18/atletico-mg-repactua-acordo-com-atacante-e-evita-transfer-ban.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-18T20:33:10Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/LWp8-59v4201dpzn0Z3Nj6e_fCw=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2024/l/4/ZdAhtqSaawja3FLEVgBA/atletico-mg-x-cuiaba-campeonato-brasileiro.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "atletico-mg"
-      ],
-      "sourceBrief": "Agência de Regulação arquivou denúncia, após Galo comprovar pagamento de primeira parcela e apresentação de novo acordo.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília",
-      "impactStartedAt": "2026-12-18T20:48:22.592Z",
-      "impactUntil": "2026-12-20T20:48:22.592Z"
-    },
-    {
-      "id": "1534e19c28f2525707d5",
-      "title": "Fezes de gato na academia e falta de meias: ex-capitão abre o jogo sobre caos na Ponte Preta",
-      "url": "https://ge.globo.com/sp/campinas-e-regiao/futebol/times/ponte-preta/noticia/2026/12/18/fezes-de-gato-na-academia-e-falta-de-meias-ex-capitao-abre-o-jogo-sobre-caos-na-ponte-preta.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-18T20:21:48Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/o5MeLXvdeJtjPOnVj2X1p2xTenw=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/A/A/NYEduqTL2tPYmKCNbIGQ/agif26092019395935.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20037"
-      ],
-      "sourceBrief": "Danilo Barcelos faz relato sobre pior ano da história do clube e desabafa: \"A Ponte contratou 19 jogadores.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "943368f06358937518b8",
-      "title": "Barra apresenta novo escudo para a temporada 2027",
-      "url": "https://ge.globo.com/sc/futebol/times/barra-sc/noticia/2026/12/18/barra-apresenta-novo-escudo-para-a-temporada-2027.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-18T20:20:28Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/W1Bxy24aKjpNnP8MhrCJ5o6BqH0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/i/r/rF0qnmRBmiPyWhKAbPkQ/meu-padrao-nsc-total-3-.png",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-40387"
-      ],
-      "sourceBrief": "Atual campeão catarinense mantém cores e elementos tradicionais do símbolo.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
