@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-25T08:20:32Z",
+  "updatedAt": "2026-12-25T11:03:24Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-25T08:20:32Z",
+      "lastSuccessAt": "2026-12-25T11:03:24Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-25T08:20:32Z",
+      "lastSuccessAt": "2026-12-25T11:03:24Z",
       "error": null
     }
   ],
@@ -1768,6 +1768,40 @@
   ],
   "items": [
     {
+      "id": "b55efba5640abb010e88",
+      "title": "De saída do Grêmio, Giovaninha faz balanço positivo da passagem pelo clube: “Saio de lá muito feliz”",
+      "url": "https://ge.globo.com/sp/mogi-das-cruzes-suzano/futebol/noticia/2026/12/25/de-saida-do-gremio-giovaninha-faz-balanco-positivo-da-passagem-pelo-clube-saio-de-la-muito-feliz.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-25T10:00:01Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/TELdne-WwBZ4T-WdlsCuBkMwqu8=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/l/s/WQJ5z0QJ6e384D49p3Jg/clip-9.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Terceira maior artilheira da história das Mosqueteiras, atacante de Mogi das Cruzes encerra ciclo de três temporadas com 83 jogos e 30 gols.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "d909e98831d585a1ac12",
+      "title": "Klopp é surpreendido com mensagem de Guardiola durante entrevista: \"Estou muito chateado com você\"",
+      "url": "https://ge.globo.com/futebol/futebol-internacional/futebol-ingles/noticia/2026/12/25/klopp-e-surpreendido-com-mensagem-de-guardiola-durante-entrevista-estou-muito-chateado-com-voce.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-25T09:00:01Z",
+      "topic": "futebol",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/RBdmGeQsmgHMrA2WLdYdiWNI3Gc=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2024/G/1/jBt1tWRnuzLV230ecsOg/gettyimages-2066115195.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Espanhol brinca com dificuldade para \"descobrir um plano\" para vencer o treinador alemão quando competiam no futebol inglês.",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
       "id": "f7d630f23f61065f7100",
       "title": "Noroeste acerta o retorno do atacante Fabrício Daniel",
       "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/noroeste/noticia/2026/12/25/noroeste-acerta-o-retorno-do-atacante-fabricio-daniel.ghtml",
@@ -1988,14 +2022,14 @@
       "imageUrl": "https://s2-ge.glbimg.com/xZVcvfsYM37FeclkAhVbrWUgDFs=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/d/3/f60dYgRWqOsbClg6hGbA/carreata-do-acesso-126.jpg.jpeg",
       "imageCredit": null,
       "clubIds": [],
-      "sourceBrief": "Principais times da região não alcançam taças ou acessos e decepcionam torcedores. Só São João del-Rei teve ceia farta e pôde cantar “Noite Felia”.",
+      "sourceBrief": "Principais times da região não alcançam taças ou acessos e decepcionam torcedores. Só São João del-Rei teve ceia farta e pôde cantar “Noite Feliz”.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
     },
     {
       "id": "f46ef89a120d313dedb7",
-      "title": "Sport vai estrear no estadual com time sub-20 e avalia dois nomes para comandar equipe",
+      "title": "Sport estreia no Estadual com time sub-20 e avalia dois nomes para comandar a equipe",
       "url": "https://ge.globo.com/pe/futebol/times/sport/noticia/2026/12/25/sport-vai-estrear-no-estadual-com-time-sub-20-e-avalia-dois-nomes-para-comandar-equipe.ghtml",
       "sourceId": "ge",
       "sourceName": "ge",
@@ -3768,23 +3802,6 @@
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "fba3d30634848ec10abd",
-      "title": "Vote no momento mais marcante da temporada 2026 da F1",
-      "url": "https://ge.globo.com/motor/formula-1/noticia/2026/12/24/vote-no-momento-mais-marcante-da-temporada-2026-da-f1.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-24T11:00:00Z",
-      "topic": "esportes",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/VXWxs1gnfBbUD9XPTlzMtOv2r18=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/q/0/pVQMBlQBGaMQmfWqYS1Q/afp-20261101-d64a4rz-v1-highres-autoprixf1mexrace.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Campeonato vencido por Kimi Antonelli teve feitos históricos do piloto da Mercedes, além de outros momentos que movimentaram a categoria.",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
     },
     {
       "id": "852f3b735fa3df2f6ca2",
@@ -7005,23 +7022,6 @@
       "displayTimeZoneLabel": "Lisboa"
     },
     {
-      "id": "016435f62bfe0a7ad65b",
-      "title": "Com reforços de Capital e Bela Vista, Tocantinense 2027 chega a 73 jogadores confirmados",
-      "url": "https://ge.globo.com/to/futebol/campeonato-tocantinense/noticia/2026/12/22/com-reforcos-de-capital-e-bela-vista-tocantinense-2027-chega-a-73-jogadores-confirmados.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-22T20:24:41Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/CjZUTjw1Fan30nucw9bmbf6Vbeg=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/5/F/tdaYKiRbWIUA3vA5WBTQ/copia-de-foto-e-montagem-vertical-79-.png",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Capital FC liderou anúncios recentes, enquanto Tocantinópolis segue com o maior grupo (28); quatro clubes ainda não divulgaram reforços.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "b6736b6ac1e52efec767",
       "title": "Reforço do Treze, Renato Henrique estabelece conquista do Paraibano 2027 como meta",
       "url": "https://ge.globo.com/pb/futebol/times/treze/noticia/2026/12/22/reforco-do-treze-renato-henrique-estabelece-conquista-do-paraibano-2027-como-meta.ghtml",
@@ -7055,23 +7055,6 @@
         "cbf-20038"
       ],
       "sourceBrief": "Time estreia em casa, contra a Portuguesa, no dia 9 de janeiro, às 17h.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "d17a83063d1756f9e4a6",
-      "title": "Curtinha: FFAC inicia recesso nesta terça-feira e retoma atividades no dia 4 de janeiro",
-      "url": "https://ge.globo.com/ac/futebol/noticia/2026/12/22/curtinha-ffac-inicia-recesso-nesta-terca-feira-e-retoma-atividades-no-dia-4-de-janeiro.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-22T20:17:00Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/Ldewn0wuC8lAel8SuBZcSnyk58U=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/S/U/hVAxjnRaeoTAkIx7RuBQ/saveclip.app-950242890-1841483807118242-908463103830775531-n.png",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Com os trabalhos de 2026 encerrados, a entidade faz pausa para as festividades de fim de ano.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -11733,25 +11716,6 @@
         "ge-360"
       ],
       "sourceBrief": "Defensor, contratado para substituir Careca, realiza primeira atividade com grupo tricolor em Teresina; Galo treina na ANSEF, clube da Polícia Federal.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "2e7902a12312fbaf531f",
-      "title": "Brusque 2027: veja quem chega, quem fica e quem sai",
-      "url": "https://ge.globo.com/sc/futebol/times/brusque/noticia/2026/12/18/brusque-2027-veja-quem-chega-quem-fica-e-quem-sai.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-18T11:00:00Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": null,
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-63843"
-      ],
-      "sourceBrief": "Saiba tudo sobre as movimentações do Quadricolor para 2027.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
