@@ -316,7 +316,7 @@
       "financialStatus": "parsed-official-pdf",
       "evidencePage": 1,
       "evidenceNote": "Total de ingressos utilizados, incluindo gratuidades, conforme o boletim. Capacidade, vendidos e pagantes não são inferidos.",
-      "financialCheckedAt": "2026-12-18T23:06:30.301Z",
+      "financialCheckedAt": "2026-12-25T23:55:20.569Z",
       "ticketsSold": null,
       "stadiumCapacity": null,
       "matchCapacity": null,
@@ -330,7 +330,7 @@
       },
       "financialPdfSha256": "91341367cf19553384c9decf4ecdfef0b685943c5ba5d9be305acae28f5bf231",
       "financialFetchedAt": "2026-12-18T23:06:30.301Z",
-      "financialCheckStatus": "parsed"
+      "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
       "reportId": "faf-am:2026:21",
@@ -560,11 +560,11 @@
     }
   ],
   "financialCoverage": {
-    "checkedAt": "2026-12-25T20:52:37.839Z",
+    "checkedAt": "2026-12-25T23:55:20.569Z",
     "parserVersion": "official-pdf-1",
-    "attempted": 2,
+    "attempted": 1,
     "parsed": 0,
-    "failed": 2,
+    "failed": 1,
     "maxPdfs": 12,
     "scope": "registered-official-documents-only"
   }
