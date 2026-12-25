@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-25T07:03:08Z",
+  "updatedAt": "2026-12-25T08:20:32Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-25T07:03:08Z",
+      "lastSuccessAt": "2026-12-25T08:20:32Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-25T07:03:08Z",
+      "lastSuccessAt": "2026-12-25T08:20:32Z",
       "error": null
     }
   ],
@@ -1767,6 +1767,63 @@
     }
   ],
   "items": [
+    {
+      "id": "f7d630f23f61065f7100",
+      "title": "Noroeste acerta o retorno do atacante Fabrício Daniel",
+      "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/noroeste/noticia/2026/12/25/noroeste-acerta-o-retorno-do-atacante-fabricio-daniel.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-25T08:00:01Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/otVLHdcXhz7cctPqRIUbx2AK7k0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/C/I/MTdgO6RUGsgsKN84UesQ/ge1-2-.png",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20082"
+      ],
+      "sourceBrief": "Jogador de 29 anos chega após defender o São Bernardo e fará sua terceira passagem pelo clube de Bauru.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "7e1a8735e32cf33ee9cf",
+      "title": "Alvo de europeus, zagueiro do Grêmio mira sequência no Gauchão: \"Quero mostrar meu futebol\"",
+      "url": "https://ge.globo.com/rs/futebol/times/gremio/noticia/2026/12/25/alvo-de-europeus-zagueiro-do-gremio-mira-sequencia-no-gauchao-quero-mostrar-meu-futebol.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-25T08:00:00Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/c7AtfWwm7obbK9fLrzMgdpVCERE=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/a/H/OxMBLUTHuc6KCykSY8sQ/55414648714-fe40ee1f50-o.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "gremio"
+      ],
+      "sourceBrief": "Zagueiro vai para o terceiro ano no elenco principal do clube e foi alvo do Shakhtar e do Olympiacos.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "1512a40bcb396ef0ee51",
+      "title": "Com orçamento reduzido, Inter planeja mais espaço para a base; veja quem pode ganhar chances",
+      "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/25/com-orcamento-reduzido-inter-planeja-mais-espaco-para-a-base-veja-quem-pode-ganhar-chances.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-25T08:00:00Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/wFqJvNX167ukdG2pqshfTGbbAbs=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/o/4/CkW3RnRQi3iWAUGIkdpA/55721887775-1064006241-k.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "internacional"
+      ],
+      "sourceBrief": "Colorado deve apostar nos jovens para formar o elenco de 2027. Parte do grupo já treina para o Gauchão.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
     {
       "id": "46f833fadd5ab67bbe48",
       "title": "Gatito abre as portas para volta ao Botafogo na Série B e \"abençoa\" Gabriel no gol: \"Salvou o time\"",
@@ -5735,25 +5792,6 @@
         "ge-2901"
       ],
       "sourceBrief": "Galo do Oeste bateu a equipe paranaense fora de casa por 2 a 1.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "b6edc83e096aec707bdb",
-      "title": "Fabinho se manifesta sobre rebaixamento do Inter: \"Menor folha dos grandes\"",
-      "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/23/fabinho-se-manifesta-sobre-rebaixamento-do-inter-menor-folha-dos-grandes.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-23T14:10:35Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/cLJDb80OK-e_wowCejQFYmlk-ww=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/f/o/x0uUVrRDmUr9RD8hUqTg/rfd-6184-7fff17511d.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "internacional"
-      ],
-      "sourceBrief": "Executivo lamentou queda do Inter para a Série B e disse que enfrentou cenário de dificuldades financeiras.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
