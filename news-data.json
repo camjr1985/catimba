@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-24T23:45:23Z",
+  "updatedAt": "2026-12-25T00:33:52Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-24T23:45:23Z",
+      "lastSuccessAt": "2026-12-25T00:33:52Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-24T23:45:23Z",
+      "lastSuccessAt": "2026-12-25T00:33:52Z",
       "error": null
     }
   ],
@@ -1767,6 +1767,25 @@
     }
   ],
   "items": [
+    {
+      "id": "9085a8aa3de7d0c3698f",
+      "title": "Botafogo tem interesse em Blondel, lateral do Boca Juniors",
+      "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/24/botafogo-tem-interesse-em-blondel-lateral-do-boca-juniors.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-25T00:07:20Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/UT24eDWzQrH4hkyLKqMlLnr6wb8=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/L/Y/SHrrIbTMuTYa627zU2AA/euwsuoz1o-1290x650-1.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "botafogo"
+      ],
+      "sourceBrief": "Defensor é opção a Samuel Xavier, do Fluminense, que também está na mira do clube.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
     {
       "id": "95cfe91c4ff207a579a8",
       "title": "Cedric Doumbe aplica nocaute brutal em Jake Paul no sexto round; assista",
@@ -6101,25 +6120,6 @@
         "atletico-mg"
       ],
       "sourceBrief": "Meio-campista já teve chance no profissional, mas se destacou no Sub-20 na conquista da Copa do Brasil.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "21dd68687439a568283f",
-      "title": "Entenda o que falta para o Botafogo oficializar Rodrigo Caetano como CEO do futebol",
-      "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/23/entenda-o-que-falta-para-o-botafogo-oficializar-rodrigo-caetano-como-ceo-do-futebol.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-23T07:00:01Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/8F5OCucz6Nt9HgHYaakGZ5a6IaY=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/e/F/o9XNY9TSug5vAXHv0xtg/whatsapp-image-2026-05-27-at-01.19.52-1-.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "botafogo"
-      ],
-      "sourceBrief": "Clube e dirigente ajustam detalhes do acordo e aguardam fim do vínculo do executivo com a CBF.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
