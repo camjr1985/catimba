@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-24T23:47:04.971Z",
+  "updatedAt": "2026-12-25T00:34:53.954Z",
   "coverage": [
     {
       "competition": "brasileirao",
@@ -13,7 +13,7 @@
           "phaseName": "Fase Única",
           "roundsExpected": 38,
           "roundsFetched": 38,
-          "roundsReused": 0,
+          "roundsReused": 38,
           "documents": 380,
           "failedRounds": [],
           "roundResults": [
@@ -305,14 +305,14 @@
           "roundResults": [
             {
               "round": 1,
-              "checkedAt": "2026-12-24T23:46:32.693Z",
+              "checkedAt": "2026-12-25T00:34:46.014Z",
               "available": true,
               "documents": 0,
               "lastMatchDate": null
             },
             {
               "round": 2,
-              "checkedAt": "2026-12-24T23:46:33.326Z",
+              "checkedAt": "2026-12-25T00:34:46.285Z",
               "available": true,
               "documents": 0,
               "lastMatchDate": null
@@ -333,7 +333,7 @@
           "phaseName": "Playoff de Acesso",
           "roundsExpected": 2,
           "roundsFetched": 2,
-          "roundsReused": 0,
+          "roundsReused": 2,
           "documents": 4,
           "failedRounds": [],
           "roundResults": [
@@ -359,7 +359,7 @@
           "phaseName": "1ª Fase",
           "roundsExpected": 38,
           "roundsFetched": 38,
-          "roundsReused": 0,
+          "roundsReused": 38,
           "documents": 380,
           "failedRounds": [],
           "roundResults": [
@@ -645,7 +645,7 @@
           "phaseName": "Final",
           "roundsExpected": 2,
           "roundsFetched": 2,
-          "roundsReused": 0,
+          "roundsReused": 2,
           "documents": 2,
           "failedRounds": [],
           "roundResults": [
@@ -670,12 +670,10 @@
           "phaseId": "2013",
           "phaseName": "1ª Fase",
           "roundsExpected": 19,
-          "roundsFetched": 18,
-          "roundsReused": 12,
-          "documents": 180,
-          "failedRounds": [
-            8
-          ],
+          "roundsFetched": 19,
+          "roundsReused": 18,
+          "documents": 190,
+          "failedRounds": [],
           "roundResults": [
             {
               "round": 1,
@@ -728,10 +726,10 @@
             },
             {
               "round": 8,
-              "checkedAt": "2026-12-24T23:46:49.229Z",
-              "available": false,
-              "documents": 0,
-              "error": "fetch failed [ECONNRESET]"
+              "checkedAt": "2026-12-25T00:34:49.344Z",
+              "available": true,
+              "documents": 10,
+              "lastMatchDate": "2026-05-25"
             },
             {
               "round": 9,
@@ -1155,21 +1153,14 @@
       "season": "2027",
       "sourceUrl": "https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-c/2027",
       "available": false,
-      "error": "fetch failed [ECONNRESET]"
-    },
-    {
-      "competition": "brasileirao-d",
-      "season": "2026",
-      "sourceUrl": "https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-d/2026",
-      "available": false,
-      "error": "fetch failed [ECONNRESET]"
+      "error": "The CBF page did not confirm competition and season."
     },
     {
       "competition": "brasileirao-d",
       "season": "2027",
       "sourceUrl": "https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-d/2027",
       "available": false,
-      "error": "fetch failed [ECONNRESET]"
+      "error": "The CBF page did not confirm competition and season."
     }
   ],
   "items": [
@@ -9672,7 +9663,7 @@
       "paidAttendance": null,
       "grossRevenueBRL": null,
       "financialStatus": "document-link-only",
-      "financialCheckedAt": "2026-12-23T02:55:20.386Z",
+      "financialCheckedAt": "2026-12-25T00:35:14.424Z",
       "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
@@ -9699,7 +9690,7 @@
       "paidAttendance": null,
       "grossRevenueBRL": null,
       "financialStatus": "document-link-only",
-      "financialCheckedAt": "2026-12-23T02:55:20.386Z",
+      "financialCheckedAt": "2026-12-25T00:35:14.424Z",
       "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
@@ -9726,7 +9717,7 @@
       "paidAttendance": null,
       "grossRevenueBRL": null,
       "financialStatus": "document-link-only",
-      "financialCheckedAt": "2026-12-23T02:55:20.386Z",
+      "financialCheckedAt": "2026-12-25T00:35:14.424Z",
       "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
@@ -9753,7 +9744,7 @@
       "paidAttendance": null,
       "grossRevenueBRL": null,
       "financialStatus": "document-link-only",
-      "financialCheckedAt": "2026-12-23T02:55:20.386Z",
+      "financialCheckedAt": "2026-12-25T00:35:14.424Z",
       "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
@@ -9780,7 +9771,7 @@
       "paidAttendance": null,
       "grossRevenueBRL": null,
       "financialStatus": "document-link-only",
-      "financialCheckedAt": "2026-12-23T02:55:20.386Z",
+      "financialCheckedAt": "2026-12-25T00:35:14.424Z",
       "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
@@ -9807,7 +9798,7 @@
       "paidAttendance": null,
       "grossRevenueBRL": null,
       "financialStatus": "document-link-only",
-      "financialCheckedAt": "2026-12-23T02:55:20.386Z",
+      "financialCheckedAt": "2026-12-25T00:35:14.424Z",
       "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
@@ -9834,7 +9825,7 @@
       "paidAttendance": null,
       "grossRevenueBRL": null,
       "financialStatus": "document-link-only",
-      "financialCheckedAt": "2026-12-23T02:55:20.386Z",
+      "financialCheckedAt": "2026-12-25T00:35:14.424Z",
       "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
@@ -9861,7 +9852,7 @@
       "paidAttendance": null,
       "grossRevenueBRL": null,
       "financialStatus": "document-link-only",
-      "financialCheckedAt": "2026-12-23T02:55:20.386Z",
+      "financialCheckedAt": "2026-12-25T00:35:14.424Z",
       "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
@@ -9888,7 +9879,7 @@
       "paidAttendance": null,
       "grossRevenueBRL": null,
       "financialStatus": "document-link-only",
-      "financialCheckedAt": "2026-12-23T02:55:20.386Z",
+      "financialCheckedAt": "2026-12-25T00:35:14.424Z",
       "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
@@ -9915,7 +9906,7 @@
       "paidAttendance": null,
       "grossRevenueBRL": null,
       "financialStatus": "document-link-only",
-      "financialCheckedAt": "2026-12-23T02:55:20.386Z",
+      "financialCheckedAt": "2026-12-25T00:35:14.424Z",
       "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
@@ -9942,7 +9933,7 @@
       "paidAttendance": null,
       "grossRevenueBRL": null,
       "financialStatus": "document-link-only",
-      "financialCheckedAt": "2026-12-23T02:55:20.386Z",
+      "financialCheckedAt": "2026-12-25T00:35:14.424Z",
       "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
@@ -10023,7 +10014,7 @@
       "paidAttendance": null,
       "grossRevenueBRL": null,
       "financialStatus": "document-link-only",
-      "financialCheckedAt": "2026-12-23T20:47:04.658Z",
+      "financialCheckedAt": "2026-12-25T00:35:14.424Z",
       "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
@@ -22155,7 +22146,7 @@
       "documentUrl": "https://conteudo.cbf.com.br/sumulas/2026/34275b.pdf",
       "sourceName": "CBF",
       "sourceUrl": "https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-c/2026/2013",
-      "fetchedAt": "2026-12-24T14:53:17.851Z",
+      "fetchedAt": "2026-12-25T00:34:47.304Z",
       "phaseId": "2013",
       "round": 8,
       "discoveryUrl": "https://www.cbf.com.br/api/cbf/jogos/campeonato/1260613/rodada/8/fase/2013",
@@ -22180,7 +22171,7 @@
       "documentUrl": "https://conteudo.cbf.com.br/sumulas/2026/34277b.pdf",
       "sourceName": "CBF",
       "sourceUrl": "https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-c/2026/2013",
-      "fetchedAt": "2026-12-24T14:53:17.851Z",
+      "fetchedAt": "2026-12-25T00:34:47.304Z",
       "phaseId": "2013",
       "round": 8,
       "discoveryUrl": "https://www.cbf.com.br/api/cbf/jogos/campeonato/1260613/rodada/8/fase/2013",
@@ -22205,7 +22196,7 @@
       "documentUrl": "https://conteudo.cbf.com.br/sumulas/2026/34278b.pdf",
       "sourceName": "CBF",
       "sourceUrl": "https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-c/2026/2013",
-      "fetchedAt": "2026-12-24T14:53:17.851Z",
+      "fetchedAt": "2026-12-25T00:34:47.304Z",
       "phaseId": "2013",
       "round": 8,
       "discoveryUrl": "https://www.cbf.com.br/api/cbf/jogos/campeonato/1260613/rodada/8/fase/2013",
@@ -22230,7 +22221,7 @@
       "documentUrl": "https://conteudo.cbf.com.br/sumulas/2026/34271b.pdf",
       "sourceName": "CBF",
       "sourceUrl": "https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-c/2026/2013",
-      "fetchedAt": "2026-12-24T14:53:17.851Z",
+      "fetchedAt": "2026-12-25T00:34:47.304Z",
       "phaseId": "2013",
       "round": 8,
       "discoveryUrl": "https://www.cbf.com.br/api/cbf/jogos/campeonato/1260613/rodada/8/fase/2013",
@@ -22255,7 +22246,7 @@
       "documentUrl": "https://conteudo.cbf.com.br/sumulas/2026/34273b.pdf",
       "sourceName": "CBF",
       "sourceUrl": "https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-c/2026/2013",
-      "fetchedAt": "2026-12-24T14:53:17.851Z",
+      "fetchedAt": "2026-12-25T00:34:47.304Z",
       "phaseId": "2013",
       "round": 8,
       "discoveryUrl": "https://www.cbf.com.br/api/cbf/jogos/campeonato/1260613/rodada/8/fase/2013",
@@ -22280,7 +22271,7 @@
       "documentUrl": "https://conteudo.cbf.com.br/sumulas/2026/34274b.pdf",
       "sourceName": "CBF",
       "sourceUrl": "https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-c/2026/2013",
-      "fetchedAt": "2026-12-24T14:53:17.851Z",
+      "fetchedAt": "2026-12-25T00:34:47.304Z",
       "phaseId": "2013",
       "round": 8,
       "discoveryUrl": "https://www.cbf.com.br/api/cbf/jogos/campeonato/1260613/rodada/8/fase/2013",
@@ -22305,7 +22296,7 @@
       "documentUrl": "https://conteudo.cbf.com.br/sumulas/2026/34276b.pdf",
       "sourceName": "CBF",
       "sourceUrl": "https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-c/2026/2013",
-      "fetchedAt": "2026-12-24T14:53:17.851Z",
+      "fetchedAt": "2026-12-25T00:34:47.304Z",
       "phaseId": "2013",
       "round": 8,
       "discoveryUrl": "https://www.cbf.com.br/api/cbf/jogos/campeonato/1260613/rodada/8/fase/2013",
@@ -22330,7 +22321,7 @@
       "documentUrl": "https://conteudo.cbf.com.br/sumulas/2026/34280b.pdf",
       "sourceName": "CBF",
       "sourceUrl": "https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-c/2026/2013",
-      "fetchedAt": "2026-12-24T14:53:17.851Z",
+      "fetchedAt": "2026-12-25T00:34:47.304Z",
       "phaseId": "2013",
       "round": 8,
       "discoveryUrl": "https://www.cbf.com.br/api/cbf/jogos/campeonato/1260613/rodada/8/fase/2013",
@@ -22355,7 +22346,7 @@
       "documentUrl": "https://conteudo.cbf.com.br/sumulas/2026/34272b.pdf",
       "sourceName": "CBF",
       "sourceUrl": "https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-c/2026/2013",
-      "fetchedAt": "2026-12-24T14:53:17.851Z",
+      "fetchedAt": "2026-12-25T00:34:47.304Z",
       "phaseId": "2013",
       "round": 8,
       "discoveryUrl": "https://www.cbf.com.br/api/cbf/jogos/campeonato/1260613/rodada/8/fase/2013",
@@ -22380,7 +22371,7 @@
       "documentUrl": "https://conteudo.cbf.com.br/sumulas/2026/34279b.pdf",
       "sourceName": "CBF",
       "sourceUrl": "https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-c/2026/2013",
-      "fetchedAt": "2026-12-24T14:53:17.851Z",
+      "fetchedAt": "2026-12-25T00:34:47.304Z",
       "phaseId": "2013",
       "round": 8,
       "discoveryUrl": "https://www.cbf.com.br/api/cbf/jogos/campeonato/1260613/rodada/8/fase/2013",
@@ -41041,11 +41032,11 @@
     }
   ],
   "financialCoverage": {
-    "checkedAt": "2026-12-24T23:47:23.428Z",
+    "checkedAt": "2026-12-25T00:35:14.424Z",
     "parserVersion": "official-pdf-1",
-    "attempted": 9,
+    "attempted": 12,
     "parsed": 0,
-    "failed": 9,
+    "failed": 12,
     "maxPdfs": 12,
     "scope": "registered-official-documents-only"
   }
