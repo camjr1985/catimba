@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-25T01:45:47Z",
+  "updatedAt": "2026-12-25T03:21:58Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,15 +8,15 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-25T01:45:47Z",
+      "lastSuccessAt": "2026-12-25T03:21:58Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-25T00:33:52Z",
-      "error": "Fonte indisponível (HTTP 502). Últimas manchetes válidas preservadas."
+      "lastSuccessAt": "2026-12-25T03:21:58Z",
+      "error": null
     }
   ],
   "clubFeeds": [
