@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-25T21:35:05Z",
+  "updatedAt": "2026-12-25T22:28:21Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-25T21:35:05Z",
+      "lastSuccessAt": "2026-12-25T22:28:21Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-25T21:35:05Z",
+      "lastSuccessAt": "2026-12-25T22:28:21Z",
       "error": null
     }
   ],
@@ -1767,6 +1767,76 @@
     }
   ],
   "items": [
+    {
+      "id": "bdc01674cc526dcc502d",
+      "title": "Sócio da Alliance projeta SAF do Comercial constituída em janeiro",
+      "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/futebol/times/comercial-sp/noticia/2026/12/25/socio-da-alliance-projeta-saf-do-comercial-constituida-em-janeiro.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-25T22:18:07Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/6B2_b1XOgoMV5WRH6GoqPtbxN6c=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/e/K/YlsxyiSg2G1MCaV6WrSw/captura-de-tela-2026-12-24-180159.png",
+      "imageCredit": null,
+      "clubIds": [
+        "ge-297"
+      ],
+      "sourceBrief": "Segundo Caian Oliveira à CBN Ribeirão, due diligence está na reta final para definir como vai tratar dívidas do Leão do Norte.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "df32f94bb87bfc2c0f91",
+      "title": "Veja o desempenho dos clubes do Campeonato Piauiense 2027 em amistosos nesta pré-temporada",
+      "url": "https://ge.globo.com/pi/futebol/campeonato-piauiense/noticia/2026/12/25/veja-o-desempenho-dos-clubes-do-campeonato-piauiense-2027-em-amistosos-nesta-pre-temporada.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-25T21:50:37Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/ibUQjtmNsZVSoHIBJqVHIX4vTUk=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/e/L/W3mmlAR0eRQxC0Hv7zMw/118a6972.jpg.jpeg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Atlético-PI se mantém invicto, enquanto o Teresina possui o pior aproveitamento; Fluminense-PI, Piauí e River-PI disputaram apenas um jogo-teste até o momento.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "48d73ace2eebec5b1d51",
+      "title": "Catarinense representa o Brasil em mundial de xadrez na Turquia",
+      "url": "https://ge.globo.com/sc/noticia/2026/12/25/catarinense-representa-o-brasil-em-mundial-de-xadrez-na-turquia.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-25T21:33:26Z",
+      "topic": "esportes",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/-kTUfdiVb-gKC3rz5Zm4zf0yEzc=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/D/O/A4lhSrS4S06Bl1AC8ONg/saveclip.app-957462361-18393399931226595-8847194463657349033-n.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Thauane Ferreira de Medeiros disputa o campeonato de xadrez rápido e blitz neste sábado.",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
+      "id": "c1dc76528e5a7c449e39",
+      "title": "Bears vencem Packers no Natal, confirmam vaga nos playoffs e complicam rival na NFL",
+      "url": "https://ge.globo.com/futebol-americano/nfl/noticia/2026/12/25/bears-vencem-packers-no-natal-confirmam-vaga-nos-playoffs-e-complicam-rival-na-nfl.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-25T21:32:15Z",
+      "topic": "esportes",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/ximywenldVbEDlyK7Toslg1Phus=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/p/f/vyDrk9Sz6Fxb7R6lXmHg/2026-12-25t180303z-549630444-mt1usatoday30660784-rtrmadp-3-nfl-green-bay-packers-at-chicago-bears.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Com fim de jogo emocionante, equipe de Chicago vence em casa e praticamente elimina o time de Green Bay da briga pela pós-temporada.",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
     {
       "id": "2fa71082cd36f62c7d8a",
       "title": "Então é Natal: veja opções de presente que animariam Luizinho Lopes",
@@ -4229,23 +4299,6 @@
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "b1d02fc73258945a8982",
-      "title": "Australiano recebe suspensão de quatro anos por doping e tráfico de substâncias proibidas no tênis",
-      "url": "https://ge.globo.com/tenis/noticia/2026/12/24/australiano-recebe-suspensao-de-quatro-anos-por-doping-e-trafico-de-substancias-proibidas-no-tenis.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-24T15:02:24Z",
-      "topic": "esportes",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/ighO6SvBM2WkeDY09kUkka92Ie0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/o/6/1RFbLnRXA2mhexBE9fiw/dayne.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Dayne Kelly, que também atua como técnico, só poderá voltar a torneios em 2029.",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
     },
     {
       "id": "1b94299e3f725ba392b8",
@@ -6926,23 +6979,6 @@
       "imageCredit": null,
       "clubIds": [],
       "sourceBrief": "Dos 40 atletas pré-inscritos pelo clube, 60% nasceram em 2010 e 2011; time pode voltar a ter elenco mais jovem da competição.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "37c328c03d20cda96308",
-      "title": "Batalhão vai enfrentar o Fluminense no mesmo estádio onde Interporto venceu time carioca há dez anos",
-      "url": "https://ge.globo.com/to/futebol/copa-sp-de-futebol-junior/noticia/2026/12/23/batalhao-vai-enfrentar-o-fluminense-no-mesmo-estadio-onde-interporto-venceu-time-carioca-ha-dez-anos.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-23T12:00:01Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/uhFDLre3_OPdPVexmwdnLSveCFs=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/D/U/3FBqfbRUSYFkBw7yrvIA/copia-de-foto-e-montagem-vertical-31-.png",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Confronto em Osasco será realizado em 7 de janeiro.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -11352,82 +11388,6 @@
         "cbf-52844"
       ],
       "sourceBrief": "Atacante retorna ao Gavião e destaca identificação com o Amazonas e projeta temporada de conquistas.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "2bcc85afedec9a32d6ee",
-      "title": "Reforço do ASA, Guilherme Moura assegura: \"Vim de cabeça erguida, pronto e preparado\"",
-      "url": "https://ge.globo.com/al/futebol/times/asa/noticia/2026/12/18/reforco-do-asa-guilherme-moura-assegura-vim-de-cabeca-erguida-pronto-e-preparado.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-18T22:07:03Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/BIKkn5A2urBJ9bdHzK0O6dgvRZE=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/0/F/5xi5lnR7iZmgwoqOB3Ag/whatsapp-image-2026-12-18-at-17.36.58-1-.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20108"
-      ],
-      "sourceBrief": "Emprestado pelo Fortaleza, lateral-esquerdo chega para disputar posição com Arthuzinho.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "9b03adc7718a001446d3",
-      "title": "Altos empata com seleção amadora em primeiro teste da pré-temporada para 2027",
-      "url": "https://ge.globo.com/pi/futebol/times/altos/noticia/2026/12/18/altos-empata-com-selecao-amadora-em-primeiro-teste-da-pre-temporada-para-2027.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-18T22:01:42Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/4U-bo0UwDRfRUACsJa_lt0Fs91Q=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/B/a/kCY9PRSIeRgIaRciIvQw/design-sem-nome-41-.png",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-53914"
-      ],
-      "sourceBrief": "Jacaré realiza primeiro jogo-teste e vai realizar amistosos contra IAPE e Lago Verde antes da estreia do Campeonato Piauiense do próximo ano.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "e3ff791c74ed52b069de",
-      "title": "Fortaleza sofre mais três transfer bans da Fifa e chega a seis punições",
-      "url": "https://ge.globo.com/ce/futebol/times/fortaleza/noticia/2026/12/18/fortaleza-sofre-mais-tres-transfer-bans-da-fifa-e-chega-a-seis-punicoes.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-18T21:44:38Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/SB2ERXUGJVw4YrZXkBsA_znQOm0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/O/n/RTHOR6S3AhP5xEQcAxFg/img-0138-easy-resize.com.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-63238"
-      ],
-      "sourceBrief": "Tricolor precisa quitar as seis dívidas para registrar novos jogadores para a temporada de 2027.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "2163fc48460d6c2c412f",
-      "title": "Apresentado no Paysandu, Alysson Dutra destaca polivalência e exalta estrutura: \"Maravilhado\"",
-      "url": "https://ge.globo.com/pa/futebol/times/paysandu/noticia/2026/12/18/apresentado-no-paysandu-alysson-dutra-destaca-polivalencia-e-exalta-estrutura-maravilhado.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-18T21:43:06Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/thN7JyldL4f4qzD-VaLxuW1X8cU=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/A/j/ffCtOFSPGgAu4EmKvexA/55716132764-dcd6340804-o.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20017"
-      ],
-      "sourceBrief": "Defensor chega por empréstimo do Rio Claro com opção de compra; jogador pode atuar tanto como zagueiro quanto na lateral esquerda.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
