@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-26T01:41:25Z",
+  "updatedAt": "2026-12-26T02:37:36Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-26T01:41:25Z",
+      "lastSuccessAt": "2026-12-26T02:37:36Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-26T01:41:25Z",
+      "lastSuccessAt": "2026-12-26T02:37:36Z",
       "error": null
     }
   ],
@@ -1767,6 +1767,23 @@
     }
   ],
   "items": [
+    {
+      "id": "207b0a1e71aeae4e0643",
+      "title": "Bills frustram Natal dos Broncos e vencem duelo direto pela liderança da AFC",
+      "url": "https://ge.globo.com/futebol-americano/nfl/noticia/2026/12/25/bills-frustram-natal-dos-broncos-e-vencem-duelo-direto-pela-lideranca-da-afc.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-26T01:24:39Z",
+      "topic": "esportes",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/nuwvNVaGFouAH0gZdC1Ovhje3Vc=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/E/P/oQsHn2TAK5C0j00Uxu7w/2026-12-25t224403z-494897727-mt1usatoday30661931-rtrmadp-3-nfl-buffalo-bills-at-denver-broncos.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Equipe liderada por Josh Allen vira no minuto final, revidando a derrota sofrida nos últimos playoffs, e abre vantagem na ponta da Conferência Americana.",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
     {
       "id": "ee3bb806f5a194432b2d",
       "title": "LeBron James comanda vitória dos Sixers no reencontro com os Lakers em Los Angeles",
