@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-26T20:22:42Z",
+  "updatedAt": "2026-12-26T20:37:39Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-26T20:22:42Z",
+      "lastSuccessAt": "2026-12-26T20:37:39Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-26T20:22:42Z",
+      "lastSuccessAt": "2026-12-26T20:37:39Z",
       "error": null
     }
   ],
@@ -1768,6 +1768,40 @@
   ],
   "items": [
     {
+      "id": "568d2b9fc1ab8a162715",
+      "title": "Goleiro tem duas falhas em gol bizarro no Boxing Day da Inglaterra; veja",
+      "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/26/goleiro-tem-duas-falhas-em-gol-bizarro-no-boxing-day-da-inglaterra-veja.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-26T20:37:21Z",
+      "topic": "futebol",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/6EB-hVoFHq_IljTOknlfir8TJXc=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/w/E/oGkZLnRPq1LpDxg34guA/captura-de-tela-2026-12-26-173622.png",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Vitória do Notts County sobre o Cambridge, na terceira divisão inglesa, tem lance inusitado.",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
+      "id": "f671f5711a65057ad143",
+      "title": "Em preparação para a Copa do Brasil, Oratório já anunciou 22 jogadores para a temporada",
+      "url": "https://ge.globo.com/ap/noticia/2026/12/26/em-preparacao-para-a-copa-do-brasil-oratorio-ja-anunciou-22-jogadores-para-a-temporada.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-26T20:29:34Z",
+      "topic": "esportes",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/b-MeXjQYTkqtE5H6wA_N3GmcjYU=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/7/q/ZjCPsqSrGW9wBo4CBNDQ/copia-de-aleixo-g1-9-.png",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Equipe amapaense intensifica treinos visando à estreia na competição nacional contra o Cametá-PA.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
       "id": "7b1b034c771f97fa321b",
       "title": "Alvo do Fortaleza, volante do Grêmio tem proposta de clube da Romênia",
       "url": "https://ge.globo.com/rs/futebol/noticia/2026/12/26/alvo-do-fortaleza-volante-do-gremio-tem-proposta-de-clube-da-romenia.ghtml",
@@ -1778,7 +1812,10 @@
       "region": "brasil",
       "imageUrl": "https://s2-ge.glbimg.com/5NDk3CZdT1U9VWENh8K6fGsNsfA=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/4/A/pLjhloTf6O86I8ZWg4Wg/for-x-crb-6-.jpg-1-.jpeg",
       "imageCredit": null,
-      "clubIds": [],
+      "clubIds": [
+        "cbf-63238",
+        "gremio"
+      ],
       "sourceBrief": "Jovem de 23 anos tinha contrato até o final de 2026 com o Leão e pode assinar vínculo em definitivo.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
@@ -3640,23 +3677,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "399db99cb83aa441e999",
-      "title": "Cedric Doumbe cobra Jake Paul por promessa de aposentadoria após nocaute",
-      "url": "https://ge.globo.com/combate/noticia/2026/12/25/cedric-doumbe-cobra-jake-paul-por-promessa-de-aposentadoria-apos-nocaute.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-25T18:02:37Z",
-      "topic": "esportes",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/GFpjrMH92se9UsOifUER4RfplGI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/c/r/bNGAaGQPe9ggcdxalF5A/2026-12-24t223834z-756606858-up1emco1qw88k-rtrmadp-3-boxing-heavyweight-paul-doumbe.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Ex-campeão de kickboxing ironizou falas do rival, que perdeu a luta nesta quinta-feira: \"Ele é um homem de palavra\".",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
-    },
-    {
       "id": "d8fae7c03414e942a886",
       "title": "Atlético-PI confirma renovação de contrato de atletas para a temporada de 2027",
       "url": "https://ge.globo.com/pi/futebol/times/atletico-pi/noticia/2026/12/25/atletico-pi-confirma-renovacao-de-contrato-de-atletas-para-a-temporada-de-2027.ghtml",
@@ -4882,25 +4902,6 @@
         "internacional"
       ],
       "sourceBrief": "Treinador, que dançou para celebrar a permanência do Vitória na Série A, contou que recebeu um aviso em tom de brincadeira do dirigente colorado.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "f8c59eeb7dd58fb18dfd",
-      "title": "Reforço do Grêmio, Bruno Rodrigues posta foto de vermelho, se desculpa e muda cor para azul",
-      "url": "https://ge.globo.com/rs/futebol/times/gremio/noticia/2026/12/24/reforco-do-gremio-bruno-rodrigues-posta-foto-de-vermelho-se-desculpa-e-muda-cor-para-azul.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-24T18:59:18Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/Dubks-fFobFi0iJ-ko82Ws0H-w0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/H/V/AD9eW2R2Kx47n2Qy3mRQ/colagem-1798138624534.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "gremio"
-      ],
-      "sourceBrief": "Atacante tem primeiro contato com a rivalidade Gre-Nal por causa da cor de roupa em ensaio de Natal.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -7665,23 +7666,6 @@
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "bd0b24e49c38a0665e9f",
-      "title": "Diante de 74 mil pessoas, Geyse, Isa Haas e Priscila conquistam o Mexicano com o América",
-      "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/23/diante-de-74-mil-pessoas-geyse-isa-haas-e-priscila-conquistam-o-mexicano-com-o-america.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-23T13:29:27Z",
-      "topic": "futebol",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/lS9QeUnOKJ-UmtxhsnVV7gcIF80=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/L/T/tCc7zFQUAKpADMChbnvQ/2026-12-23t044627z-1866477074-up1emcn0d9d11-rtrmadp-3-soccer-mexico-cfa-mty.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Equipe das brasileiras venceu o Monterrey por 7 a 5 no placar agregado, com um gol de Geyse e outro de Priscila no Estádio Azteca.",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
     },
     {
       "id": "7af86b8a0dff14a357aa",
@@ -10714,25 +10698,6 @@
         "cbf-34027"
       ],
       "sourceBrief": "Níccolas Zardo e João Vítor Lima são oficializados pelo Gavião para temporada.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "dc1408c1b300efb5b886",
-      "title": "Fortaleza anuncia novo executivo de futebol para 2027",
-      "url": "https://ge.globo.com/ce/futebol/times/fortaleza/noticia/2026/12/21/fortaleza-anuncia-novo-executivo-de-futebol-para-2027.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-21T10:03:49Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/SG9YGAs4DrbcTh6-NVOPvGTD5rg=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/D/B/fVgciWS62TAZk2lVAFaw/contratacao-2027-marcelo-bs-1200x547.webp",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-63238"
-      ],
-      "sourceBrief": "Marcelo Sant´Ana chega após passagens por clubes como Bahia, América-RN, Vasco da Gama e Paysandu.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
