@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-26T20:37:39.000Z",
+  "updatedAt": "2026-12-26T22:31:28.000Z",
   "items": [
     {
       "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/novorizontino/noticia/2026/11/30/novorizontino-oficializa-renovacao-com-o-tecnico-enderson-moreira.ghtml",
@@ -1734,20 +1734,6 @@
       "generatedAt": "2026-12-24T09:36:21.318Z"
     },
     {
-      "url": "https://ge.globo.com/es/futebol/noticia/2026/12/24/ingresso-para-jogo-do-flamengo-no-kleber-andrade-custara-r-250-e-time-tera-elenco-principal.ghtml",
-      "paragraphs": [
-        "O Flamengo utilizará seu elenco principal nas três primeiras rodadas do Campeonato Carioca, incluindo o jogo contra o Americano no dia 20 de janeiro.",
-        "Ingressos custarão R$ 250, com opção de meia-entrada por meio da doação de 1 kg de alimento não perecível."
-      ],
-      "summaryMethod": "catimba-local-summary-v1",
-      "sourceTitle": "Ingresso para jogo do Flamengo no Kleber Andrade custará R$ 250 e time terá elenco principal",
-      "sourcePublishedAt": "2026-12-24T14:18:12Z",
-      "sourceContentSha256": "4a9c6b6a136174bb9f227243895736e77997e28c77b9016c74666d34d841ea29",
-      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
-      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
-      "generatedAt": "2026-12-24T14:59:26.086Z"
-    },
-    {
       "url": "https://ge.globo.com/pe/futebol/times/sport/noticia/2026/12/24/fabio-matias-detalha-perfil-de-reforcos-que-busca-para-o-sport-em-2027.ghtml",
       "paragraphs": [
         "Técnico Fábio Matias busca jogadores pouco conhecidos ou que não se firmaram no futebol brasileiro para reforçar o Sport em 2027, priorizando atletas de 20 a 24 anos.",
@@ -1956,6 +1942,60 @@
       "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
       "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
       "generatedAt": "2026-12-26T16:55:59.847Z"
+    },
+    {
+      "url": "https://ge.globo.com/pa/futebol/times/remo/noticia/2026/12/26/na-mira-de-rivais-da-serie-b-remo-e-o-clube-que-mais-cresceu-em-valor-de-mercado-no-brasil-nesta-decada.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Estudo da Sports Value / Valor também aponta o time azulino como o 22° mais valioso do país na atual temporada."
+    },
+    {
+      "url": "https://ge.globo.com/am/noticia/2026/12/26/amazonense-do-al-wasl-projeta-duelo-com-cr7-e-brinca-que-nao-marque-contra-a-gente.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Lateral natural de Humaitá, Rodrigo Oliveira destaca admiração pelo craque português e vive expectativa de enfrentar o Al Nassr pela Champions da Ásia."
+    },
+    {
+      "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/26/vasco-fecha-venda-de-nuno-moreira-para-clube-mexicano.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Português de 27 anos fechou com o Santos Laguna."
+    },
+    {
+      "url": "https://ge.globo.com/sp/campinas-e-regiao/futebol/times/ponte-preta/noticia/2026/12/26/saf-na-ponte-preta-diretoria-prioriza-retomada-do-processo-e-oposicao-vai-a-justica.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Clube campineiro está afundado em grave crise financeira."
+    },
+    {
+      "url": "https://ge.globo.com/futebol/times/flamengo/noticia/2026/12/26/joaquin-papa-tem-previsao-de-chegada-ao-rio-de-janeiro-para-iniciar-trabalho-no-flamengo.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Treinador voltou ao Uruguai para o Natal depois das primeiras reuniões presenciais no Ninho do Urubu."
+    },
+    {
+      "url": "https://ge.globo.com/pi/futebol/times/atletico-pi/noticia/2026/12/26/atletico-pi-anuncia-contratacao-da-meia-natalia-hernandez-ex-deportivo-cali-para-a-temporada-de-2027.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Colombiana de 21 anos acumula passagens pelas seleções de base de seu país e disputará sua primeira temporada no futebol brasileiro."
+    },
+    {
+      "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/basquete/nbb/noticia/2026/12/26/osasco-x-franca-pelo-nbb-veja-onde-assistir-ao-vivo-e-horario.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Equipes se enfrentam neste domingo, no Geodésico, em Osasco, na Grande São Paulo."
+    },
+    {
+      "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/26/al-ahli-ativa-clausula-de-renovacao-com-matheus-goncalves-em-cenario-positivo-para-o-vasco-entenda.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Clube comunica que vai usar gatilho de extensão do vínculo até meados de 2028, o que permite novo empréstimo."
+    },
+    {
+      "url": "https://ge.globo.com/to/futebol/times/batalhao/noticia/2026/12/26/com-max-verstappen-na-lista-batalhao-divulga-relacionados-para-a-copinha-2027.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "O atacante é registrado como Max Carvalho Nascimento e ganhou o apelido de 'Verstappen' do técnico português Paulo Caroço, justamente pela rapidez nas quatro linhas."
     },
     {
       "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/26/goleiro-tem-duas-falhas-em-gol-bizarro-no-boxing-day-da-inglaterra-veja.ghtml",
@@ -3302,12 +3342,6 @@
       "excerpt": "Clube tem quatro transfer bans ativos e corre o risco de mais dois até o fim deste ano."
     },
     {
-      "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/24/brenner-recebe-sondagens-de-clubes-da-mls-e-vasco-avalia-futuro-do-atacante.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Jogador está nos planos de Pedro Emanuel para o ano que vem, mas venda não é descartada."
-    },
-    {
       "url": "https://ge.globo.com/futebol/times/fluminense/noticia/2026/12/24/vitoria-abre-conversas-para-contratar-samuel-xavier-do-fluminense.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -3524,12 +3558,6 @@
       "excerpt": "Jogador pode perder início da próxima temporada do Fantasma."
     },
     {
-      "url": "https://ge.globo.com/pa/futebol/brasileirao-serie-b/noticia/2026/12/23/anresf-analisa-movimento-de-oito-clubes-da-serie-b-sobre-gastos-do-remo-vice-da-cbf-explica-fiscalizacao.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Equipes pedem atenção às movimentações azulinas no mercado; Remo não se manifesta."
-    },
-    {
       "url": "https://ge.globo.com/pi/futebol/noticia/2026/12/23/altos-x-lago-verde-veja-valor-e-onde-comprar-ingressos-para-amistoso-no-estadio-felipao.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -3618,12 +3646,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Lucas Reis, Sillas e Luquinhas marcam em goleada do CAP sobre o adversário; equipe do técnico Jerson Testoni segue invicta na pré-temporada."
-    },
-    {
-      "url": "https://ge.globo.com/pi/futebol/times/atletico-pi/noticia/2026/12/23/atletico-pi-anuncia-meia-ramona-martinez-ex-libertad-para-a-temporada-de-2027.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Paraguaia de 30 anos é o terceiro reforço anunciado pelo CAP para a disputa do Campeonato Brasileiro Feminino. Atleta soma passagens por Palmeiras e Avaí/Kindermann."
     },
     {
       "url": "https://ge.globo.com/pr/futebol/times/athletico-pr/noticia/2026/12/23/athletico-empata-jogo-treino-de-olho-no-paranaense-2027-veja-quem-marcou-e-quem-jogou.ghtml",
@@ -4170,12 +4192,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Leão diminui um caso e soma 26 baixas médicas na temporada. Lesões na coxa são 63% dos casos."
-    },
-    {
-      "url": "https://ge.globo.com/gato-mestre/noticia/2026/12/22/em-sua-primeira-temporada-na-serie-a-em-32-anos-remo-fica-entre-equipes-com-mais-lesoes-no-ano.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "O lateral Mayk e os meias Diego Hernández e Jáderson foram se tratar no DM três vezes."
     },
     {
       "url": "https://ge.globo.com/gato-mestre/noticia/2026/12/22/vitoria-reduz-lesoes-em-32percent-mas-tem-o-atleta-com-mais-jogos-perdidos-na-serie-a.ghtml",
@@ -4890,18 +4906,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Lucão e Vitor Jacaré selam vitória do Cavernão em mais um teste para 2027; clubes realizam mais uma partida nesta quarta-feira, na UFPI."
-    },
-    {
-      "url": "https://ge.globo.com/am/futebol/times/nacional-am/noticia/2026/12/19/luan-intensifica-preparacao-do-nacional-para-2027-e-destaca-carinho-por-manaus-me-sinto-em-casa.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Campeão da Série C pelo Amazonas em 2023, atacante retorna ao futebol amazonense após defender o Itabaiana-SE nesta temporada e mira acesso com o Leão."
-    },
-    {
-      "url": "https://ge.globo.com/go/futebol/times/atletico-go/noticia/2026/12/19/netinho-retira-acao-e-sera-negociado-pelo-atletico-go.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Meia tinha pedido rescisão indireta na CNRD por atrasos salariais, mas entrou em acordo com o clube."
     }
   ]
 }
