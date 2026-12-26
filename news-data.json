@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-26T19:56:53Z",
+  "updatedAt": "2026-12-26T20:22:42Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-26T19:56:53Z",
+      "lastSuccessAt": "2026-12-26T20:22:42Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-26T19:56:53Z",
+      "lastSuccessAt": "2026-12-26T20:22:42Z",
       "error": null
     }
   ],
@@ -1767,6 +1767,97 @@
     }
   ],
   "items": [
+    {
+      "id": "7b1b034c771f97fa321b",
+      "title": "Alvo do Fortaleza, volante do Grêmio tem proposta de clube da Romênia",
+      "url": "https://ge.globo.com/rs/futebol/noticia/2026/12/26/alvo-do-fortaleza-volante-do-gremio-tem-proposta-de-clube-da-romenia.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-26T20:17:31Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/5NDk3CZdT1U9VWENh8K6fGsNsfA=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/4/A/pLjhloTf6O86I8ZWg4Wg/for-x-crb-6-.jpg-1-.jpeg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Jovem de 23 anos tinha contrato até o final de 2026 com o Leão e pode assinar vínculo em definitivo.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "50a8900a5f5c82c87533",
+      "title": "Coritiba se reapresenta para 2027 com pré-temporada intensa e folga curta no Réveillon; veja imagens",
+      "url": "https://ge.globo.com/pr/futebol/times/coritiba/noticia/2026/12/26/coritiba-se-reapresenta-para-2027-com-pre-temporada-intensa-e-folga-curta-no-reveillon-veja-imagens.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-26T20:14:06Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/10PVCoEavuXm7wwzDQpfYQiJomM=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/f/8/j2u9DTTtADL37RFQvL3w/josueee.png",
+      "imageCredit": null,
+      "clubIds": [
+        "coritiba"
+      ],
+      "sourceBrief": "Time principal inicia trabalhos neste sábado sob o comando do técnico Guilherme Bossle.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "682e95e0d4a04bce2406",
+      "title": "Torcida do Ceará conhece elenco em primeiro treino aberto da temporada de 2027",
+      "url": "https://ge.globo.com/ce/futebol/times/ceara/noticia/2026/12/26/torcida-do-ceara-conhece-elenco-em-primeiro-treino-aberto-da-temporada-de-2027.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-26T20:13:01Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/d5-TVguanLD03FxHD61b-W-_7GA=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/n/Z/eBtSDwQlGA4XAbg8ysFQ/whatsapp-image-2026-12-26-at-16.59.41.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20031"
+      ],
+      "sourceBrief": "Treinador Alex cumprimentou a torcida antes do início do treino.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "90e68dc45899e8ba657b",
+      "title": "Vasco terá ingressos a partir de R$ 150 para jogo contra o Madureira em Manaus",
+      "url": "https://ge.globo.com/am/futebol/noticia/2026/12/26/vasco-tera-ingressos-a-partir-de-r-150-para-jogo-contra-o-madureira-em-manaus.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-26T20:09:06Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/puXWrCDMS4IQe-3z7xTszD4PQqM=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2025/s/s/Io7ew5Rz2hNWvmaf2fOQ/whatsapp-image-2025-01-23-at-22.26.58.jpeg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Valores são inferiores aos cobrados para Flamengo x Portuguesa-RJ, que terá ingressos entre R$ 250 e R$ 1,5 mil.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "3cc5cb734e9b5f891ac0",
+      "title": "Com Jeffinho, Botafogo se apresenta e inicia preparação para o Carioca",
+      "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/26/com-jeffinho-botafogo-se-apresenta-e-inicia-preparacao-para-o-carioca.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-26T20:05:07Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/cQGLbTxTDuOljUMrx7Pyl0pbtyo=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/c/r/dTENKMSZOzXFhCwoX28A/instagram-dhbjbkcebtq-1798315291434.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "botafogo"
+      ],
+      "sourceBrief": "Jeffinho é um dos destaques no grupo que disputará as duas rodadas do Carioca.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
     {
       "id": "6ccc80a8573c20147c8f",
       "title": "Confira tabela detalhada do Campeonato Roraimense 2027",
@@ -4288,25 +4379,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "46f833fadd5ab67bbe48",
-      "title": "Gatito abre as portas para volta ao Botafogo na Série B e \"abençoa\" Gabriel no gol: \"Salvou o time\"",
-      "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/25/gatito-abre-as-portas-para-volta-ao-botafogo-na-serie-b-e-abencoa-gabriel-no-gol-salvou-o-time.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-25T07:00:01Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/06cjAmt77EK_FSfM71uB5USKP3k=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2024/X/M/lySIsLTPSzjjt4ISv3KA/54022251804-62d8ba174c-k.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "botafogo"
-      ],
-      "sourceBrief": null,
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "5c081b57320e46ec53b9",
       "title": "Lembra deles? Veja jogadores do Fluminense que foram \"presentes de Natal\" para a torcida nos últimos anos",
       "url": "https://ge.globo.com/futebol/times/fluminense/noticia/2026/12/25/lembra-deles-veja-jogadores-do-fluminense-que-foram-presentes-de-natal-para-a-torcida-nos-ultimos-anos.ghtml",
@@ -5411,25 +5483,6 @@
         "ge-360"
       ],
       "sourceBrief": "Treinador avalia primeiro jogo-treino após vitória sobre o Piauí e cita problemas estruturais no CT; Galo volta a campo no dia 30, contra o Atlético-PI.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "c37f370844d2cfdc40f2",
-      "title": "As férias de Abel: técnico do Palmeiras corre com carro novo na pista de Lousada, em Portugal",
-      "url": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/12/24/as-ferias-de-abel-tecnico-do-palmeiras-corre-com-carro-novo-na-pista-de-lousada-em-portugal.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-24T15:13:56Z",
-      "topic": "palmeiras",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/alhDmFfL1I62yKrcffO8adxYf1Y=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/x/o/mJxeAYSGWnUuig5vALOA/whatsapp-image-2026-12-24-at-11.51.24.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "palmeiras"
-      ],
-      "sourceBrief": "Treinador personalizou kart cross e capacete para pilotar durante período de descanso.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -6901,23 +6954,6 @@
         "ge-2203"
       ],
       "sourceBrief": "Equipes estreiam na competição no início da segunda quinzena de janeiro.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "e07f9673aab827ae205d",
-      "title": "Paulista Série A2 2027: veja datas, horários e onde assistir aos jogos",
-      "url": "https://ge.globo.com/sp/vale-do-paraiba-regiao/futebol/paulista-serie-a2/noticia/2026/12/23/paulista-serie-a2-2027-veja-datas-horarios-e-onde-assistir-aos-jogos.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-23T19:12:37Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/418ZFZxOoaIJ6Yrdt5TSObJR-uY=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2025/P/4/PbiryfSoWwIPeddpKGew/54427781527-76b9088d87-k.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Competição começa em 15 de janeiro e tem fim previsto para 12 de maio.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -8576,25 +8612,6 @@
         "cbf-56654"
       ],
       "sourceBrief": "Time estreia na competição fora de casa, no dia 10 de janeiro, contra Primavera.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "8ef495eaf03aaf2dbf74",
-      "title": "Nicolas Careca pede apoio da torcida na reconstrução do Ceará, e Igor Bohn garante estar 100% recuperado",
-      "url": "https://ge.globo.com/ce/futebol/times/ceara/noticia/2026/12/22/nicolas-careca-pede-apoio-da-torcida-na-reconstrucao-do-ceara-e-igor-bohn-garante-estar-100percent-recuperado.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-22T19:01:46Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/XDY3ew34t7X8LG-xvAjKrXhtjYI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/S/B/IFbXItThuqxhYH0v3pmg/img-1746.jpg.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20031"
-      ],
-      "sourceBrief": "Atacante destaca importância de recuperar a confiança dos torcedores, enquanto goleiro afirma estar plenamente recuperado de lesão sofrida em 2025.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
