@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-25T22:28:21Z",
+  "updatedAt": "2026-12-25T23:54:27Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-25T22:28:21Z",
+      "lastSuccessAt": "2026-12-25T23:54:27Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-25T22:28:21Z",
+      "lastSuccessAt": "2026-12-25T23:54:27Z",
       "error": null
     }
   ],
@@ -1767,6 +1767,23 @@
     }
   ],
   "items": [
+    {
+      "id": "92201058e12a24805be2",
+      "title": "Veja os destaques do esporte no Diário TV 1ª Edição desta sexta-feira, 25 de dezembro",
+      "url": "https://ge.globo.com/sp/mogi-das-cruzes-suzano/noticia/2026/12/25/veja-os-destaques-do-esporte-no-diario-tv-1a-edicao-desta-sexta-feira-25-de-dezembro.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-25T23:26:22Z",
+      "topic": "esportes",
+      "region": "brasil",
+      "imageUrl": null,
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Confira as atrações esportivas na edição de 25/12/2026 do Diário TV 1ª Edição.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
     {
       "id": "bdc01674cc526dcc502d",
       "title": "Sócio da Alliance projeta SAF do Comercial constituída em janeiro",
@@ -4208,23 +4225,6 @@
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "d5533d6b7b05982c465b",
-      "title": "Boxe: em card de Jake Paul, Luan Medeiros e Pedro Conceição vencem em Dubai",
-      "url": "https://ge.globo.com/combate/noticia/2026/12/24/boxe-em-card-de-jake-paul-luan-medeiros-e-pedro-conceicao-vencem-em-dubai.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-24T15:26:44Z",
-      "topic": "esportes",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/9u0eXH0Is_U4Tx2lm19BNUtttcc=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/C/X/KF5N0aSH60Z41q2RFHvw/captura-de-tela-2026-12-24-120419.png",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Dupla brasileira vence adversários franceses em decisões por pontos e se mantém invictos.",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
     },
     {
       "id": "c37f370844d2cfdc40f2",
