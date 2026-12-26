@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-26T07:15:46.112Z",
+  "updatedAt": "2026-12-26T08:40:37.906Z",
   "items": [
     {
       "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/novorizontino/noticia/2026/11/30/novorizontino-oficializa-renovacao-com-o-tecnico-enderson-moreira.ghtml",
@@ -1692,20 +1692,6 @@
       ]
     },
     {
-      "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/19/como-o-inter-pretende-quitar-dividas-para-derrubar-cinco-transfer-bans-e-contratar.ghtml",
-      "paragraphs": [
-        "O Internacional trabalha para derrubar os cinco transfer bans que impedem a inscrição de novos jogadores, com a expectativa de quitar as dívidas de R$ 10,9 milhões na primeira semana de janeiro.",
-        "A nova direção aposta em um fundo de investimento prometido por Roberto Melo, que prevê um aporte de R$ 150 milhões."
-      ],
-      "summaryMethod": "catimba-local-summary-v1",
-      "sourceTitle": "Como o Inter pretende quitar dívidas para derrubar cinco transfer bans e contratar",
-      "sourcePublishedAt": "2026-12-19T08:00:00Z",
-      "sourceContentSha256": "f2315f634b2e9e2303258f7e4992c669d17409e116f80255c6a880fa915f6949",
-      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
-      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
-      "generatedAt": "2026-12-19T08:31:38.668Z"
-    },
-    {
       "url": "https://ge.globo.com/mg/futebol/noticia/2026/12/20/cadu-santoro-deixa-o-bahia-e-sera-diretor-executivo-do-atletico-mg-veja-detalhes.ghtml",
       "paragraphs": [
         "Cadu Santoro, que classificou o Bahia para a Libertadores por três anos consecutivos, assume o cargo de diretor executivo no Atlético-MG.",
@@ -1788,20 +1774,6 @@
       "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
       "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
       "generatedAt": "2026-12-24T02:54:17.531Z"
-    },
-    {
-      "url": "https://ge.globo.com/rs/futebol/times/gremio/noticia/2026/12/24/joia-2027-joao-borne-recebe-atencao-especial-de-renato-no-gremio-e-e-aposta-para-o-gauchao.ghtml",
-      "paragraphs": [
-        "João Borne, de 18 anos, é aposta do Grêmio para o Gauchão, tendo chamado atenção nas categorias de base e marcado 27 gols em 2025.",
-        "Renato Portaluppi o lapidou desde 2026, visando a ligação entre defesa e ataque, sem estreia no time profissional ainda."
-      ],
-      "summaryMethod": "catimba-local-summary-v1",
-      "sourceTitle": "Joia 2027: João Borne recebe atenção especial de Renato no Grêmio e é aposta para o Gauchão",
-      "sourcePublishedAt": "2026-12-24T08:00:00Z",
-      "sourceContentSha256": "d31bdf85f7af9ab5c3e34511fcb4c3c7a9b212e41af2499865e5ebf6c0cafc3e",
-      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
-      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
-      "generatedAt": "2026-12-24T09:34:55.539Z"
     },
     {
       "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/24/jair-ventura-revela-bastidores-de-inicio-no-inter-estabelece-mantra-e-cita-urgencia-temos-pressa.ghtml",
@@ -1984,6 +1956,44 @@
       "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
       "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
       "generatedAt": "2026-12-26T07:15:46.112Z"
+    },
+    {
+      "url": "https://ge.globo.com/futebol/times/flamengo/noticia/2026/12/26/retrospectiva-2026-demissao-de-filipe-luis-quedas-em-mata-matas-e-titulo-brasileiro-marcam-o-ano-do-flamengo.ghtml",
+      "paragraphs": [
+        "Em 2026, o Flamengo conquistou o Campeonato Brasileiro após um ano de altos e baixos, com desgastes internos e eliminações inesperadas, mas se recuperando no segundo semestre.",
+        "O clube fez a maior contratação da história com a volta de Lucas Paquetá e viu Samuel Lino e Carrascal assumirem responsabilidades, enquanto lidava com turbulências financeiras."
+      ],
+      "summaryMethod": "catimba-local-summary-v1",
+      "sourceTitle": "Retrospectiva 2026: demissão de Filipe Luís, quedas em mata-matas e título brasileiro marcam o ano do Flamengo",
+      "sourcePublishedAt": "2026-12-26T07:00:01Z",
+      "sourceContentSha256": "6f2f17165748320d7214a4e3d26a3821f358d8e441eb3d60d6d15c3fa31b9649",
+      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
+      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
+      "generatedAt": "2026-12-26T08:40:37.906Z"
+    },
+    {
+      "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/noroeste/noticia/2026/12/26/noroeste-anuncia-a-contratacao-do-lateral-eric-melo-ex-cuiaba-e-ceara.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Jogador de 26 anos é irmão de volante do Corinthians e também pode atuar como volante."
+    },
+    {
+      "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/26/de-muito-cru-no-cruzeiro-ao-sonho-da-selecao-igor-thiago-conta-bastidores-com-ancelotti-na-copa.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Em entrevista ao ge, atacante do Brentford fala sobre trajetória de superação e descreve estreia como titular no Mundial: \"Melhor sensação da minha vida\"."
+    },
+    {
+      "url": "https://ge.globo.com/rs/futebol/times/gremio/noticia/2026/12/26/centroavante-da-mls-reabre-disputa-pela-posicao-no-gremio-apos-saida-de-carlos-vinicius.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "João Klauss concorre com Braithwaite, que até o momento segue no elenco embora seja considerado caro."
+    },
+    {
+      "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/26/inter-aposta-em-reforcos-conhecidos-de-jair-ventura-e-executivo-para-2027.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Clube encaminhou cinco contratações, e três atletas trabalharam com o treinador ou com o Júlio Rondinelli."
     },
     {
       "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/26/reuniao-com-pezzolano-definira-planejamento-do-botafogo-no-mercado-entenda.ghtml",
@@ -3340,12 +3350,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Cruzeiro, Vasco e Bahia manifestaram interesse em comprar o jogador; cláusula permite ao Wolverhampton encerrar o empréstimo."
-    },
-    {
-      "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/23/anatomia-da-queda-veja-os-contrapontos-do-ceo-do-inter-sobre-divida-e-reducao-de-receitas.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Giovane Zanardo deu a versão da gestão Alessandro Barcellos."
     },
     {
       "url": "https://ge.globo.com/sp/vale-do-paraiba-regiao/futebol/times/bragantino/noticia/2026/12/23/bragantino-feminino-renova-com-mais-tres-jogadoras-para-a-temporada-2027.ghtml",
