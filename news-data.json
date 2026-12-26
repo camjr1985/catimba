@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-26T01:01:04Z",
+  "updatedAt": "2026-12-26T01:41:25Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-26T01:01:04Z",
+      "lastSuccessAt": "2026-12-26T01:41:25Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-26T01:01:04Z",
+      "lastSuccessAt": "2026-12-26T01:41:25Z",
       "error": null
     }
   ],
@@ -1768,6 +1768,23 @@
   ],
   "items": [
     {
+      "id": "ee3bb806f5a194432b2d",
+      "title": "LeBron James comanda vitória dos Sixers no reencontro com os Lakers em Los Angeles",
+      "url": "https://ge.globo.com/basquete/nba/noticia/2026/12/25/lebron-james-comanda-vitoria-dos-sixers-no-reencontro-com-os-lakers-em-los-angeles.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-26T01:16:26Z",
+      "topic": "esportes",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/qjEVEjM1j0pYfK-G_pmkhofbzG8=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/h/r/1Rb5HDRfK1Czqzq8sF4w/afp-20261225-2311714629-v1-midres-philadelphia76ersvlosangeleslakers.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Partida teve inédito confronto pai x filho na NBA.",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
       "id": "92201058e12a24805be2",
       "title": "Veja os destaques do esporte no Diário TV 1ª Edição desta sexta-feira, 25 de dezembro",
       "url": "https://ge.globo.com/sp/mogi-das-cruzes-suzano/noticia/2026/12/25/veja-os-destaques-do-esporte-no-diario-tv-1a-edicao-desta-sexta-feira-25-de-dezembro.ghtml",
@@ -3308,23 +3325,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "95cfe91c4ff207a579a8",
-      "title": "Cedric Doumbe aplica nocaute brutal em Jake Paul no sexto round; assista",
-      "url": "https://ge.globo.com/combate/noticia/2026/12/24/cedric-doumbe-aplica-nocaute-brutal-em-jake-paul-no-sexto-round-assista.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-24T23:28:44Z",
-      "topic": "esportes",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/E7j1xd3BYvX3qIP5cl7v1-eX2Xk=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/b/c/ohfJRXToAYumbLHBBJBA/2026-12-24t224143z-1804876241-up1emco1r1h8l-rtrmadp-3-boxing-heavyweight-paul-doumbe.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Americano, que não se aposentou como prometido em caso de derrota, quase se envolve em uma briga com KSI após a luta.",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
-    },
-    {
       "id": "d0e637d80134ab9b744b",
       "title": "Na véspera de Natal, CRB anuncia a contratação do técnico Luizinho Lopes",
       "url": "https://ge.globo.com/al/futebol/times/crb/noticia/2026/12/24/na-vespera-de-natal-crb-anuncia-a-contratacao-do-tecnico-luizinho-lopes.ghtml",
@@ -3929,23 +3929,6 @@
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "e4d495e61d65734da84a",
-      "title": "Análise: Brasil tem ano \"nota 6\" e precisa crescer para bater recorde de medalhas olímpicas em 2028",
-      "url": "https://ge.globo.com/olimpiadas/blogs/brasil-em-los-angeles/noticia/2026/12/24/analise-brasil-tem-ano-nota-6-e-precisa-crescer-para-bater-recorde-de-medalhas-olimpicas-em-2028.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-24T17:00:00Z",
-      "topic": "esportes",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/t8SH6adjB2bWnE_9YJNhRBcesks=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/8/W/GLOd6pQ76E4HyPIRC3Wg/59445f53-e62c-4b61-9e1c-874a24d44968.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "País garante pódios importantes, mas sofre com 2026 apagado de algumas estrelas e encara dificuldades em esportes consagrados, como vôlei masculino e judô.",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
     },
     {
       "id": "a834fad385d31a5a7637",
