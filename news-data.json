@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-26T19:42:18Z",
+  "updatedAt": "2026-12-26T19:56:53Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-26T19:42:18Z",
+      "lastSuccessAt": "2026-12-26T19:56:53Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-26T19:42:18Z",
+      "lastSuccessAt": "2026-12-26T19:56:53Z",
       "error": null
     }
   ],
@@ -1767,6 +1767,42 @@
     }
   ],
   "items": [
+    {
+      "id": "6ccc80a8573c20147c8f",
+      "title": "Confira tabela detalhada do Campeonato Roraimense 2027",
+      "url": "https://ge.globo.com/rr/futebol/campeonato-roraimense/noticia/2026/12/26/confira-tabela-detalhada-do-campeonato-roraimense-2027.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-26T19:45:52Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/HlXb0ITHEcywR9BBMMEoueexUoo=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/X/y/W2Ha7iSXqwRyYUNBEY6Q/tacacampeonatororaimense.png",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "A 33ª edição da Era Profissional do Estadual em Roraima começa no dia 16 de março com duelo entre Baré e São Raimundo.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "a2f05e3cbfc52e2c14fa",
+      "title": "Falcon desiste, e CSA informa novo adversário para último amistoso da pré-temporada",
+      "url": "https://ge.globo.com/al/futebol/times/csa/noticia/2026/12/26/falcon-desiste-e-csa-informa-novo-adversario-para-ultimo-amistoso-da-pre-temporada.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-26T19:45:39Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/mIXX6nPSfu8oXmsSbSOO7YvZBZg=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/U/n/uYqrUdTaCV9BkkoJtNBg/whatsapp-image-2026-12-23-at-12.50.44.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20045"
+      ],
+      "sourceBrief": "Equipe azulina entra em campo no dia 30 deste mês, às 15h15, em São Luís do Quitunde.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
     {
       "id": "5d9e8f054fa858bae6fa",
       "title": "Berto comenta possibilidade de atuar na lateral no Ceará: “temporada incrível no Nottingham Forest”",
@@ -10833,25 +10869,6 @@
         "ge-2924"
       ],
       "sourceBrief": "Técnico do Tubarão avalia primeira semana de preparação e destaca os cuidados para acelerar os trabalhos antes da estreia contra o Manauara, pelo Campeonato Amazonense.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "d00c94193510b8172927",
-      "title": "Gómez vai bem nos testes e CSA já tem previsão otimista para estreia",
-      "url": "https://ge.globo.com/al/futebol/times/csa/noticia/2026/12/20/gomez-vai-bem-nos-testes-e-csa-ja-tem-previsao-otimista-para-estreia.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-20T20:19:38Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/UW0dt1JyNDRZe2kjTbfQLvFr42M=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/4/x/OoYaNDQGeiqiRd7MkGCQ/48877735142-62632490ed-o-1-.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20045"
-      ],
-      "sourceBrief": "Meia argentino realizou avaliações com o departamento médico na manhã deste domingo.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
