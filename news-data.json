@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-26T02:37:36Z",
+  "updatedAt": "2026-12-26T04:28:17Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-26T02:37:36Z",
+      "lastSuccessAt": "2026-12-26T04:28:17Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-26T02:37:36Z",
+      "lastSuccessAt": "2026-12-26T04:28:17Z",
       "error": null
     }
   ],
@@ -1767,6 +1767,25 @@
     }
   ],
   "items": [
+    {
+      "id": "8e27a3f39726e05fc309",
+      "title": "David completa um mês preso; veja como está o caso do atacante do Vasco",
+      "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/26/david-completa-um-mes-preso-veja-como-esta-o-caso-do-atacante-do-vasco.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-26T04:00:01Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/97jDeRrUGeifN0t2VQQHOOPRIMQ=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/Q/e/AiFeWuSRiqI2TK4qhC3A/temp-images-1ee9f602-8be3-47da-97d6-b4109d4d9808.png",
+      "imageCredit": null,
+      "clubIds": [
+        "vasco"
+      ],
+      "sourceBrief": "Jogador passou o Natal no presídio de Bangu 8, no Rio de Janeiro.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
     {
       "id": "207b0a1e71aeae4e0643",
       "title": "Bills frustram Natal dos Broncos e vencem duelo direto pela liderança da AFC",
@@ -11350,44 +11369,6 @@
         "internacional"
       ],
       "sourceBrief": "Nova direção espera resolver pendências na primeira semana de janeiro e conta com fundo de investimento prometido pelo presidente eleito Roberto Melo.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "453a241493d23037b3dd",
-      "title": "Amazonas chega a 16 transfer bans da Fifa e amplia recorde no Brasil",
-      "url": "https://ge.globo.com/am/futebol/times/amazonas-fc/noticia/2026/12/19/amazonas-chega-a-16-transfer-bans-da-fifa-e-amplia-recorde-no-brasil.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-19T03:12:02Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/Uot8iOr3_FPMjZ4ubN4VnxSfu-Y=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/z/A/hGZPXsRaGbqIf3wHN1Xg/hgogobaw0aavu-x.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-64052"
-      ],
-      "sourceBrief": "Campeão da Série C acumula punições por dívidas e segue impedido de registrar novos jogadores.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "01a8540d0a175edd5eb3",
-      "title": "\"Por mim já era amanhã\", diz Állefe sobre estreia pelo Manaus na temporada 2027",
-      "url": "https://ge.globo.com/am/futebol/times/manaus/noticia/2026/12/18/por-mim-ja-era-amanha-diz-allefe-sobre-estreia-pelo-manaus-na-temporada-2027.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-19T02:38:32Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/sVv1lAn1b4lX34O-UYj08zZ3Y7g=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/z/p/QtMVBLQzyOTKuNDmqYLg/vlcsnap-2026-12-17-23h25m38s890.png",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-52844"
-      ],
-      "sourceBrief": "Atacante retorna ao Gavião e destaca identificação com o Amazonas e projeta temporada de conquistas.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
