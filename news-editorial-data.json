@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-26T09:25:36.000Z",
+  "updatedAt": "2026-12-26T11:19:49.765Z",
   "items": [
     {
       "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/novorizontino/noticia/2026/11/30/novorizontino-oficializa-renovacao-com-o-tecnico-enderson-moreira.ghtml",
@@ -1692,20 +1692,6 @@
       ]
     },
     {
-      "url": "https://ge.globo.com/mg/futebol/noticia/2026/12/20/cadu-santoro-deixa-o-bahia-e-sera-diretor-executivo-do-atletico-mg-veja-detalhes.ghtml",
-      "paragraphs": [
-        "Cadu Santoro, que classificou o Bahia para a Libertadores por três anos consecutivos, assume o cargo de diretor executivo no Atlético-MG.",
-        "O dirigente, que estava no Grupo City há mais de uma década, deixou o clube baiano para participar na reconstrução do Galo."
-      ],
-      "summaryMethod": "catimba-local-summary-v1",
-      "sourceTitle": "Cadu Santoro deixa o Bahia e será diretor executivo do Atlético-MG; veja detalhes",
-      "sourcePublishedAt": "2026-12-20T23:31:27Z",
-      "sourceContentSha256": "c419731667ba8e907618ea5bb8bccee5f021ca65665b28027dd05f680329ae38",
-      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
-      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
-      "generatedAt": "2026-12-21T00:09:02.844Z"
-    },
-    {
       "url": "https://ge.globo.com/pe/futebol/times/santa-cruz/noticia/2026/12/21/santa-cruz-oficializa-goleiro-gabriel-mesquita-o-13o-reforco-para-2027.ghtml",
       "paragraphs": [
         "O Santa Cruz anunciou Gabriel Mesquita como seu 13º reforço para 2027. O goleiro treinava com o elenco desde a última semana, aguardando exames para assinar contrato, após temporada significativa no Paysandu.",
@@ -1972,6 +1958,44 @@
       "generatedAt": "2026-12-26T08:40:37.906Z"
     },
     {
+      "url": "https://ge.globo.com/rs/futebol/times/gremio/noticia/2026/12/26/centroavante-da-mls-reabre-disputa-pela-posicao-no-gremio-apos-saida-de-carlos-vinicius.ghtml",
+      "paragraphs": [
+        "João Klauss reabre a disputa pelo lugar de centroavante titular no Grêmio, concorrendo com Braithwaite, que permanece no elenco apesar de ser considerado caro.",
+        "O dinamarquês tenta recuperar seu espaço, tendo treinado no CT da base durante as férias de dezembro para a próxima temporada."
+      ],
+      "summaryMethod": "catimba-local-summary-v1",
+      "sourceTitle": "Centroavante da MLS reabre disputa pela posição no Grêmio após saída de Carlos Vinicius",
+      "sourcePublishedAt": "2026-12-26T08:00:00Z",
+      "sourceContentSha256": "af6ee451b003d70a04b0f5a45d07d1846246e3fb42f2182e69facfc332adf670",
+      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
+      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
+      "generatedAt": "2026-12-26T11:19:49.765Z"
+    },
+    {
+      "url": "https://ge.globo.com/sc/futebol/times/criciuma/noticia/2026/12/26/emprestado-pelo-atletico-mg-volante-teve-primeira-passagem-no-criciuma-interrompida-por-lesao.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Tigre negocia empréstimo de Paulo Vitor, que atuou pelo clube em 2025."
+    },
+    {
+      "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/futebol/times/ferroviaria/noticia/2026/12/26/ferroviaria-fecha-primeiro-mes-de-pre-temporada-com-6-reforcos-e-na-busca-por-novo-diretor.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "AFE ainda mira ao menos três jogadores para atingir meta de Rogério Corrêa e busca substituto para Jorge Macedo."
+    },
+    {
+      "url": "https://ge.globo.com/ba/futebol/times/bahia/noticia/2026/12/26/apos-temporada-com-menor-calendario-em-20-anos-bahia-pode-fazer-ate-73-jogos-em-2027.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Calendário do Tricolor na próxima temporada vai ter Libertadores, Campeonato Brasileiro, Copa do Brasil e Campeonato Baiano."
+    },
+    {
+      "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/ituano/noticia/2026/12/26/retrospectiva-2026-ituano-ve-sonho-dos-acessos-virar-pesadelo-pelo-segundo-ano-seguido.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Galo de Itu repete os erros de 2025, cai nas semifinais da Série A2 e não passa da primeira fase na Série C."
+    },
+    {
       "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/noroeste/noticia/2026/12/26/noroeste-anuncia-a-contratacao-do-lateral-eric-melo-ex-cuiaba-e-ceara.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -1982,12 +2006,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Em entrevista ao ge, atacante do Brentford fala sobre trajetória de superação e descreve estreia como titular no Mundial: \"Melhor sensação da minha vida\"."
-    },
-    {
-      "url": "https://ge.globo.com/rs/futebol/times/gremio/noticia/2026/12/26/centroavante-da-mls-reabre-disputa-pela-posicao-no-gremio-apos-saida-de-carlos-vinicius.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "João Klauss concorre com Braithwaite, que até o momento segue no elenco embora seja considerado caro."
     },
     {
       "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/26/inter-aposta-em-reforcos-conhecidos-de-jair-ventura-e-executivo-para-2027.ghtml",
@@ -3412,12 +3430,6 @@
       "excerpt": "Paraguaia de 30 anos é o terceiro reforço anunciado pelo CAP para a disputa do Campeonato Brasileiro Feminino. Atleta soma passagens por Palmeiras e Avaí/Kindermann."
     },
     {
-      "url": "https://ge.globo.com/futebol/times/atletico-mg/noticia/2026/12/23/ex-galatico-do-real-madrid-elogia-joia-do-atletico-mg-e-brinca-sobre-contratacao-pago-um-dinheiro.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Michel Salgado exalta Gabriel Veneno, atacante do Galo, que anotou golaço em jogo-treino."
-    },
-    {
       "url": "https://ge.globo.com/pr/futebol/times/athletico-pr/noticia/2026/12/23/athletico-empata-jogo-treino-de-olho-no-paranaense-2027-veja-quem-marcou-e-quem-jogou.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -3596,12 +3608,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Gustavo Almeida tem a missão de desenvolver a categoria no Tricolor."
-    },
-    {
-      "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/futebol/copa-sp-de-futebol-junior/noticia/2026/12/23/pelo-segundo-ano-seguido-meia-noite-vai-disputar-copinha-com-media-de-idade-inferior-a-17-anos.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Dos 40 atletas pré-inscritos pelo clube, 60% nasceram em 2010 e 2011; time pode voltar a ter elenco mais jovem da competição."
     },
     {
       "url": "https://ge.globo.com/sc/futebol/times/hercilio-luz/noticia/2026/12/23/com-atraso-na-obra-do-anibal-costa-hercilio-luz-so-joga-em-casa-na-5a-rodada-do-catarinense.ghtml",
@@ -4922,12 +4928,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Confira o elenco do Marinheiro para a temporada."
-    },
-    {
-      "url": "https://ge.globo.com/pi/futebol/noticia/2026/12/19/fluminense-pi-e-altos-encaram-iape-campeao-maranhense-em-2026-em-testes-na-pre-temporada.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Vaqueiro marca seu primeiro amistoso no período de preparação, enquanto Jacaré fará segundo jogo-treino na sua pré-temporada."
     }
   ]
 }
