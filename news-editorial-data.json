@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-26T15:59:22.000Z",
+  "updatedAt": "2026-12-26T16:55:59.847Z",
   "items": [
     {
       "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/novorizontino/noticia/2026/11/30/novorizontino-oficializa-renovacao-com-o-tecnico-enderson-moreira.ghtml",
@@ -1720,20 +1720,6 @@
       "generatedAt": "2026-12-23T22:25:08.668Z"
     },
     {
-      "url": "https://ge.globo.com/futebol/times/sao-paulo/noticia/2026/12/23/sao-paulo-encaminha-contratacao-de-zagueiro-kanu-do-bahia-veja-detalhes-do-acordo.ghtml",
-      "paragraphs": [
-        "O São Paulo encaminhou a contratação do zagueiro Kanu, do Bahia, com pagamentos progressivos baseados em metas esportivas e com a manutenção de uma porcentagem econômica pelo Bahia.",
-        "O clube paulista e o jogador já acertaram bases salariais para um contrato de dois anos, com ajustes finais sendo realizados."
-      ],
-      "summaryMethod": "catimba-local-summary-v1",
-      "sourceTitle": "São Paulo encaminha a contratação do zagueiro Kanu, do Bahia; veja detalhes do acordo",
-      "sourcePublishedAt": "2026-12-24T02:17:54Z",
-      "sourceContentSha256": "f6ba307b4100ee42d98ce936d273551814234ca387e06a2aec1ff247ad048367",
-      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
-      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
-      "generatedAt": "2026-12-24T02:54:17.531Z"
-    },
-    {
       "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/24/jair-ventura-revela-bastidores-de-inicio-no-inter-estabelece-mantra-e-cita-urgencia-temos-pressa.ghtml",
       "paragraphs": [
         "Jair Ventura foi anunciado recentemente como técnico do Inter e já se sente à vontade, repetindo a palavra 'gigante' como mantra para o time.",
@@ -1984,6 +1970,32 @@
       "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
       "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
       "generatedAt": "2026-12-26T15:20:34.810Z"
+    },
+    {
+      "url": "https://ge.globo.com/futebol/times/flamengo/noticia/2026/12/26/flamengo-chega-a-acordo-com-o-river-plate-para-renovar-emprestimo-de-juan-sayago.ghtml",
+      "paragraphs": [
+        "O Flamengo renovou o empréstimo de Juan Sayago até dezembro de 2027, mantendo os termos originais com opção de compra por 1 milhão de dólares.",
+        "O meia de 19 anos pertence ao River Plate, da Argentina, e agora ficará mais uma temporada no clube."
+      ],
+      "summaryMethod": "catimba-local-summary-v1",
+      "sourceTitle": "Flamengo chega a acordo com o River Plate para renovar empréstimo de Juan Sayago",
+      "sourcePublishedAt": "2026-12-26T16:20:00Z",
+      "sourceContentSha256": "d9466dc40a29b7472a82825b0a62c1f28e41643bac711fd726224783f2bb8258",
+      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
+      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
+      "generatedAt": "2026-12-26T16:55:59.847Z"
+    },
+    {
+      "url": "https://ge.globo.com/pr/futebol/times/coritiba/noticia/2026/12/26/coritiba-anuncia-emprestimo-de-guilherme-aquino-para-clube-do-paulistao.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Zagueiro campeão da Série B com o Coxa assina com a Lusa até o final de 2027."
+    },
+    {
+      "url": "https://ge.globo.com/futebol/times/fluminense/noticia/2026/12/26/sao-paulo-tem-interesse-em-jemmes-do-fluminense-mas-modelo-de-negocio-esfria-conversas.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Diretoria do clube carioca conta com o jogador para 2027 e não pretende negociar por empréstimo."
     },
     {
       "url": "https://ge.globo.com/futebol/times/cruzeiro/noticia/2026/12/26/tem-proposta-arroyo-responde-sobre-futuro-no-cruzeiro.ghtml",
@@ -3012,12 +3024,6 @@
       "excerpt": "Clube mineiro ainda não anunciou reforços para a próxima temporada."
     },
     {
-      "url": "https://ge.globo.com/futebol/times/fluminense/noticia/2026/12/24/fluminense-pretende-usar-savarino-como-meia-apos-saida-de-ganso.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Venezuelano já externou preferência de jogar centralizado, mas atuou como ponta em 2026."
-    },
-    {
       "url": "https://ge.globo.com/ce/futebol/times/fortaleza/noticia/2026/12/24/fortaleza-aprova-alteracoes-no-estatuto-e-na-estrutura-da-saf-veja-o-que-muda.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -3238,12 +3244,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Jogador está nos planos de Pedro Emanuel para o ano que vem, mas venda não é descartada."
-    },
-    {
-      "url": "https://ge.globo.com/futebol/times/flamengo/noticia/2026/12/24/quem-sao-os-jogadores-do-sub-16-do-flamengo-elogiados-por-bap-categoria-que-temos-muito-orgulho.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Presidente do Flamengo diz que espera colher frutos dessa geração a partir de 2028."
     },
     {
       "url": "https://ge.globo.com/futebol/times/fluminense/noticia/2026/12/24/vitoria-abre-conversas-para-contratar-samuel-xavier-do-fluminense.ghtml",
@@ -4686,12 +4686,6 @@
       "excerpt": "Equipes se enfrentam no dia 13 de janeiro, em jogo que vai abrir o calendário estadual em 2027."
     },
     {
-      "url": "https://ge.globo.com/go/futebol/noticia/2026/12/20/vila-nova-negocia-a-contratacao-do-atacante-fabinho-do-coritiba.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Jogador de 27 anos marcou um gol pelo Coxa na Série A de 2026."
-    },
-    {
       "url": "https://ge.globo.com/sc/futebol/times/avai/noticia/2026/12/20/avai-anuncia-a-contratacao-de-atacante-cria-do-santos-e-ex-benfica-para-2027.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -4936,18 +4930,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Patativa superou equipe local em desafio preparatório antes do início do Campeonato Pernambucano."
-    },
-    {
-      "url": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/12/19/bastidores-palmeiras-optou-por-suspender-salarios-de-jefte-desde-teste-positivo-em-antidoping.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Lateral-esquerdo está com contrato suspenso desde outubro, após a confirmação do resultado do exame; jogador foi suspenso do futebol por dois anos."
-    },
-    {
-      "url": "https://ge.globo.com/mg/zona-da-mata-centro-oeste/futebol/times/tombense/noticia/2026/12/19/tombense-renova-com-meia-e-recebe-atacante-que-volta-de-emprestimo.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "David Braw e Júlio César encorpam elenco para torneios em 2027."
     }
   ]
 }
