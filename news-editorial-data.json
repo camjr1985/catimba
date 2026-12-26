@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-26T15:20:34.810Z",
+  "updatedAt": "2026-12-26T15:52:23.000Z",
   "items": [
     {
       "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/novorizontino/noticia/2026/11/30/novorizontino-oficializa-renovacao-com-o-tecnico-enderson-moreira.ghtml",
@@ -1706,20 +1706,6 @@
       "generatedAt": "2026-12-22T06:45:20.056Z"
     },
     {
-      "url": "https://ge.globo.com/futebol/times/cruzeiro/noticia/2026/12/23/qual-foi-o-melhor-jogo-do-cruzeiro-na-temporada-veja-as-opcoes-e-vote.ghtml",
-      "paragraphs": [
-        "Cruzeiro, comandado por Tite, quebrou o jejum de seis anos ao vencer o Campeonato Mineiro, derrotando o Atlético-MG por 1 a 0 em um clássico marcado por confusão.",
-        "Após sair da lanterna, equipe terminou na 3ª colocação no Brasileirão e retornou à Libertadores."
-      ],
-      "summaryMethod": "catimba-local-summary-v1",
-      "sourceTitle": "Qual foi o melhor jogo do Cruzeiro na temporada? Veja as opções e vote",
-      "sourcePublishedAt": "2026-12-23T07:00:01Z",
-      "sourceContentSha256": "a0e07f8c8c9b3797474d14e7ca88a620e6a5d608c9049f87cca3d1ad920531b9",
-      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
-      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
-      "generatedAt": "2026-12-23T07:17:19.454Z"
-    },
-    {
       "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/23/morre-luis-paulo-rosenberg-ex-vice-presidente-do-corinthians.ghtml",
       "paragraphs": [
         "Luis Paulo Rosenberg, ex-vice-presidente do Corinthians, faleceu aos 82 anos, deixando um legado na reconstrução do clube na década de 2000.",
@@ -1998,6 +1984,36 @@
       "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
       "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
       "generatedAt": "2026-12-26T15:20:34.810Z"
+    },
+    {
+      "url": "https://ge.globo.com/futebol/times/cruzeiro/noticia/2026/12/26/tem-proposta-arroyo-responde-sobre-futuro-no-cruzeiro.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Reapresentação do elenco celeste será neste domingo na Toca da Raposa."
+    },
+    {
+      "url": "https://ge.globo.com/ma/noticia/2026/12/26/quem-vende-mais-sampaio-e-mac-iniciam-venda-de-ingressos-para-samara-veja-locais-e-horarios.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Partida será realizada nesta quarta-feira (30), no Nhozinho Santos, e tem disputa pra quem vende mais ingressos."
+    },
+    {
+      "url": "https://ge.globo.com/pe/futebol/times/sport/noticia/2026/12/26/sport-chega-a-acordo-com-fernando-sobral-para-reducao-salarial-em-2027.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Volante recebia cerca de R$ 300 mil mensais; clube e jogador acertaram novos valores, e assinatura do contrato está prevista para segunda-feira."
+    },
+    {
+      "url": "https://ge.globo.com/pb/futebol/noticia/2026/12/26/treze-lidera-ranking-de-maiores-publicos-pagantes-na-paraiba-em-2026-confira-os-numeros.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Galo aparece em cinco dos 10 jogos com maiores públicos pagantes do ano e supera o Botafogo-PB por uma partida na liderança da lista."
+    },
+    {
+      "url": "https://ge.globo.com/ma/noticia/2026/12/26/enquete-ge-80percent-dos-internautas-dizem-que-o-iape-vence-araiosesolimpia-e-levanta-taca-da-copa-dos-campeoes.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Decisão será neste domingo, às 16h, no estádio Nhozinho Santos, em São Luís-MA."
     },
     {
       "url": "https://ge.globo.com/futebol/futebol-internacional/futebol-ingles/noticia/2026/12/26/inglaterra-proibe-patrocinio-de-casas-de-apostas-sem-licenca-a-clubes-a-partir-de-2027.ghtml",
@@ -2556,12 +2572,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Em temporada cercada por expectativa, Leão alterna entre bons e maus momentos, mas se salva de tragédia em meio a fim de ciclo."
-    },
-    {
-      "url": "https://ge.globo.com/sp/tem-esporte/futsal/noticia/2026/12/25/quem-e-ricardinho-tecnico-que-soma-44-finais-no-futsal-no-brasil-e-jogou-com-deco-no-corinthians.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Ex-jogador de futebol e de futsal, o \"Mister\" comanda o Sorocaba há oito anos e foi eleito o melhor treinador da Liga Nacional."
     },
     {
       "url": "https://ge.globo.com/sp/vale-do-paraiba-regiao/futebol/times/bragantino/noticia/2026/12/25/jogadores-do-bragantino-celebram-natal-e-fazem-posts-em-rede-social-veja-fotos.ghtml",
@@ -3980,12 +3990,6 @@
       "excerpt": "Ídolos do clube retornam para retomar carreira e se mostram motivados."
     },
     {
-      "url": "https://ge.globo.com/pe/futebol/times/sport/noticia/2026/12/22/sport-anuncia-a-contratacao-do-tecnico-fabio-matias.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Treinador, de 47 anos, estava no CRB e também acumula passagens por Chapecoense, Portuguesa, Juventude, Coritiba e Botafogo."
-    },
-    {
       "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/futebol/campeonato-paulista/noticia/2026/12/22/botafogo-sp-no-paulistao-2027-confira-datas-horarios-e-onde-assistir.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -4860,12 +4864,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "O técnico Léo Goiano avaliou o desempenho da equipe e destacou a evolução do elenco, principalmente pela reação após sair atrás no placar."
-    },
-    {
-      "url": "https://ge.globo.com/pb/futebol/times/treze/noticia/2026/12/20/marquinhos-termina-2026-como-o-atleta-com-mais-jogos-e-com-taca-erguida-como-capitao-do-treze.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Volante disputou 31 jogos e marcou cinco gols com a camisa do Galo da Borborema na temporada."
     },
     {
       "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/futebol/futebol-feminino/paulista-feminino/noticia/2026/12/20/palmeiras-x-ferroviaria-na-final-do-paulistao-feminino-onde-assistir-ao-vivo-e-horario.ghtml",

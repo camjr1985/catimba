@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-26T15:15:28Z",
+  "updatedAt": "2026-12-26T15:52:23Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-26T15:15:28Z",
+      "lastSuccessAt": "2026-12-26T15:52:23Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-26T15:15:28Z",
+      "lastSuccessAt": "2026-12-26T15:52:23Z",
       "error": null
     }
   ],
@@ -1767,6 +1767,97 @@
     }
   ],
   "items": [
+    {
+      "id": "e6889a60743f77b1d0dd",
+      "title": "Tem proposta? Arroyo responde sobre futuro no Cruzeiro",
+      "url": "https://ge.globo.com/futebol/times/cruzeiro/noticia/2026/12/26/tem-proposta-arroyo-responde-sobre-futuro-no-cruzeiro.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-26T15:36:46Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/MLXInn1HnyBz2xihex218s-YyWc=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/x/R/sgjvxkRCC3mIBZsN8mmQ/agif26102919505222.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "cruzeiro"
+      ],
+      "sourceBrief": "Reapresentação do elenco celeste será neste domingo na Toca da Raposa.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "e4feea8c9ef039713068",
+      "title": "Quem vende mais? Sampaio e MAC iniciam venda de ingressos para Samará; veja locais e horários",
+      "url": "https://ge.globo.com/ma/noticia/2026/12/26/quem-vende-mais-sampaio-e-mac-iniciam-venda-de-ingressos-para-samara-veja-locais-e-horarios.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-26T15:35:42Z",
+      "topic": "esportes",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/rf_FHBlCcXtV-HBtF8AVgomjtro=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/v/t/2vle8CRwWE1c7ppmuZUQ/20261226-123307.jpg.jpeg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Partida será realizada nesta quarta-feira (30), no Nhozinho Santos, e tem disputa pra quem vende mais ingressos.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "5aff8ddfc51a0d6aa291",
+      "title": "Sport chega a acordo com Fernando Sobral para redução salarial em 2027",
+      "url": "https://ge.globo.com/pe/futebol/times/sport/noticia/2026/12/26/sport-chega-a-acordo-com-fernando-sobral-para-reducao-salarial-em-2027.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-26T15:28:09Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/WRD0j0TRpwHAqbFWjDlFMGNh36A=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/a/H/K8fCBsR16bEu2IFRo2cQ/55603948688-ee2ada5f7d-k.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20010"
+      ],
+      "sourceBrief": "Volante recebia cerca de R$ 300 mil mensais; clube e jogador acertaram novos valores, e assinatura do contrato está prevista para segunda-feira.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "31399399ab2c1c3d435b",
+      "title": "Treze lidera ranking de maiores públicos pagantes na Paraíba em 2026; confira os números",
+      "url": "https://ge.globo.com/pb/futebol/noticia/2026/12/26/treze-lidera-ranking-de-maiores-publicos-pagantes-na-paraiba-em-2026-confira-os-numeros.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-26T15:18:38Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/LLVw5C1160Tt5jsH_0gPZ1fii28=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/c/C/4fAB19Sd2b7Xw7Qxd9SA/treze-x-sao-jose.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20071"
+      ],
+      "sourceBrief": "Galo aparece em cinco dos 10 jogos com maiores públicos pagantes do ano e supera o Botafogo-PB por uma partida na liderança da lista.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "dd693162c407f63cd920",
+      "title": "Enquete ge: 80% dos internautas dizem que o IAPE vence Araioses/Olímpia e levanta taça da Copa dos Campeões",
+      "url": "https://ge.globo.com/ma/noticia/2026/12/26/enquete-ge-80percent-dos-internautas-dizem-que-o-iape-vence-araiosesolimpia-e-levanta-taca-da-copa-dos-campeoes.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-26T15:17:29Z",
+      "topic": "esportes",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/btVa6BgKB7szucJQMZuJThCiEtQ=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2025/K/B/TSIhqkRx6nStRAoVhunQ/snapinsta.to-564913024-18115616494541015-8815762720825189936-n.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Decisão será neste domingo, às 16h, no estádio Nhozinho Santos, em São Luís-MA.",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
     {
       "id": "e17c0f8c22fd207c5988",
       "title": "Inglaterra proíbe patrocínio de casas de apostas sem licença a clubes a partir de 2027",
@@ -3664,23 +3755,6 @@
         "mirassol"
       ],
       "sourceBrief": "Em temporada cercada por expectativa, Leão alterna entre bons e maus momentos, mas se salva de tragédia em meio a fim de ciclo.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "8ad2a60ee5462fc5262c",
-      "title": "Quem é Ricardinho, técnico que soma 44 finais no futsal no Brasil e jogou com Deco no Corinthians",
-      "url": "https://ge.globo.com/sp/tem-esporte/futsal/noticia/2026/12/25/quem-e-ricardinho-tecnico-que-soma-44-finais-no-futsal-no-brasil-e-jogou-com-deco-no-corinthians.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-25T13:30:00Z",
-      "topic": "esportes",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/YCRuYe90z7X9GFGjjL295ViwP9Q=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/q/d/ACYC41TAe398jazq71Qg/snapinsta.to-958155237-18655946395020480-827987463464304774-n-1-.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Ex-jogador de futebol e de futsal, o \"Mister\" comanda o Sorocaba há oito anos e foi eleito o melhor treinador da Liga Nacional.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -7700,25 +7774,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "efd4edb2f7d16dae4ffa",
-      "title": "Qual foi o melhor jogo do Cruzeiro na temporada? Veja as opções e vote",
-      "url": "https://ge.globo.com/futebol/times/cruzeiro/noticia/2026/12/23/qual-foi-o-melhor-jogo-do-cruzeiro-na-temporada-veja-as-opcoes-e-vote.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-23T07:00:01Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/9BoU7YM7YHR8somccEejTQbfKsQ=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/p/K/uIWu8bS1a9dpFNa9WSAQ/55237724715-9c89f284ed-k.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "cruzeiro"
-      ],
-      "sourceBrief": "Equipe foi comandada por Tite e Artur Jorge e viveu momentos de altos e baixos no ano.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "03cef3bd4c164e7fbc44",
       "title": "Adriano Souza quer manter sequência de títulos e torce por Recopa no Amigão",
       "url": "https://ge.globo.com/pb/futebol/times/treze/noticia/2026/12/23/adriano-souza-quer-manter-sequencia-de-titulos-e-torce-por-recopa-no-amigao.ghtml",
@@ -8344,25 +8399,6 @@
         "cbf-20045"
       ],
       "sourceBrief": "Ídolos do clube retornam para retomar carreira e se mostram motivados.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "7ca56a0c337e6f28be39",
-      "title": "Sport anuncia a contratação do técnico Fábio Matias",
-      "url": "https://ge.globo.com/pe/futebol/times/sport/noticia/2026/12/22/sport-anuncia-a-contratacao-do-tecnico-fabio-matias.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-22T19:07:57Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/GAFZPNmi8uug5AGPR_0qHEBi8mo=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/W/r/9a0kHfRzW5on1RAR0PtA/fabiomatias.webp",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20010"
-      ],
-      "sourceBrief": "Treinador, de 47 anos, estava no CRB e também acumula passagens por Chapecoense, Portuguesa, Juventude, Coritiba e Botafogo.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -11171,25 +11207,6 @@
         "cbf-20056"
       ],
       "sourceBrief": "O técnico Léo Goiano avaliou o desempenho da equipe e destacou a evolução do elenco, principalmente pela reação após sair atrás no placar.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "dacc9c1bbab89ccaa0c6",
-      "title": "Marquinhos encerra 2026 com taça e recorde de jogos pelo Treze",
-      "url": "https://ge.globo.com/pb/futebol/times/treze/noticia/2026/12/20/marquinhos-termina-2026-como-o-atleta-com-mais-jogos-e-com-taca-erguida-como-capitao-do-treze.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-20T07:00:00Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/-ksffa31p8c6SndELAQgayX90PU=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/x/1/w3KNJ6QtWNz8GbDRw4vQ/treze-campeao-copa-paraiba-2026-3-.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20071"
-      ],
-      "sourceBrief": "Volante disputou 31 jogos e marcou cinco gols com a camisa do Galo da Borborema na temporada.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
