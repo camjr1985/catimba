@@ -316,7 +316,7 @@
       "financialStatus": "parsed-official-pdf",
       "evidencePage": 1,
       "evidenceNote": "Total de ingressos utilizados, incluindo gratuidades, conforme o boletim. Capacidade, vendidos e pagantes não são inferidos.",
-      "financialCheckedAt": "2026-12-26T15:54:27.642Z",
+      "financialCheckedAt": "2026-12-27T00:01:33.095Z",
       "ticketsSold": null,
       "stadiumCapacity": null,
       "matchCapacity": null,
@@ -560,11 +560,11 @@
     }
   ],
   "financialCoverage": {
-    "checkedAt": "2026-12-26T20:28:04.907Z",
+    "checkedAt": "2026-12-27T00:01:33.095Z",
     "parserVersion": "official-pdf-1",
-    "attempted": 2,
+    "attempted": 1,
     "parsed": 0,
-    "failed": 2,
+    "failed": 1,
     "maxPdfs": 12,
     "scope": "registered-official-documents-only"
   }
