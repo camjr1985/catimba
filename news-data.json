@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-27T19:06:24Z",
+  "updatedAt": "2026-12-27T19:41:44Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-27T19:06:24Z",
+      "lastSuccessAt": "2026-12-27T19:41:44Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-27T19:06:24Z",
+      "lastSuccessAt": "2026-12-27T19:41:44Z",
       "error": null
     }
   ],
@@ -1768,6 +1768,97 @@
   ],
   "items": [
     {
+      "id": "1cf0cf818039fa873df4",
+      "title": "Mirassol se reapresenta para a temporada de 2027",
+      "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/mirassol/noticia/2026/12/27/mirassol-se-reapresenta-para-a-temporada-de-2027.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-27T19:36:40Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/CkGYTFXKmiZp5z_AtzKNY8QnsRU=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/H/P/Nr28X7SqmRf8tv5e5PIg/966497325-1657713376385713-7134360039143700114-n.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "mirassol"
+      ],
+      "sourceBrief": "Elenco que será comandado pelo técnico Mozart tem 20 jogadores remanescentes de 2026; veja lista.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "f5090906ea24a6a7a7b1",
+      "title": "Bahia anuncia espanhol do Grupo City como novo diretor de futebol",
+      "url": "https://ge.globo.com/ba/futebol/times/bahia/noticia/2026/12/27/bahia-anuncia-espanhol-do-grupo-city-como-novo-diretor-de-futebol.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-27T19:36:03Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/_ZvKxEZqlmXMVMrdb8eFksTSCOg=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/9/O/UvkVvzTyOAWybgRE0tDA/hakwh8gwsaa1uy3.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "bahia"
+      ],
+      "sourceBrief": "Profissional chega para substituir Cadu Santoro no Tricolor.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "3c6c58c6a7fb674b7147",
+      "title": "Torneio de beach tennis reúne atletas com mais de 50 anos em Itanhaém",
+      "url": "https://ge.globo.com/sp/santos-e-regiao/noticia/2026/12/27/torneio-de-beach-tennis-reune-atletas-com-mais-de-50-anos-em-itanhaem.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-27T19:27:57Z",
+      "topic": "esportes",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/NSPfrs_faV-xu1pQdVaacXPgAOo=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/5/g/BLJNIARUSPcf7YjlEeHw/foto-tradicional-2-.png",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Competição encerrou a temporada de 2026 com disputas, premiações e confraternização entre participantes na Arena 7.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "b73fdcf03aae454fa92d",
+      "title": "Flamengo-PI anuncia e integra goleiro Luís Carlos ao elenco para o Piauiense 2027",
+      "url": "https://ge.globo.com/pi/futebol/noticia/2026/12/27/flamengo-pi-anuncia-e-integra-goleiro-luis-carlos-ao-elenco-para-o-piauiense-2027.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-27T19:27:14Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/l3F-zgVYYN7wSElCWTnaNE7Vfl4=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/B/w/VHDSobSpa0qqlvuNWMYA/whatsapp-image-2026-12-27-at-14.36.14.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "ge-357"
+      ],
+      "sourceBrief": "Elenco se reapresenta, e goleiro de 39 anos realiza o seu primeiro treino com o restante do elenco rubro-negro.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "801a38bdcd7971ada53d",
+      "title": "Ciclista arrecada meia tonelada de alimentos em pedal de 500 km",
+      "url": "https://ge.globo.com/rr/noticia/2026/12/27/ciclista-arrecada-meia-tonelada-de-alimentos-em-pedal-de-500-km.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-27T19:18:37Z",
+      "topic": "esportes",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/nO5X2Fk4B32G7Cn6I14Hayv1y3I=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/A/a/j4lWAFTtSAiHsN3oQPxw/adrianopaulinociclista.png",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Alimentos arrecadados em desafio solidário de Adriano Paulino foram entregues no Natal para famílias em situação de vulnerabilidade, em Boa Vista.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
       "id": "c543f7cb841032dfe4e6",
       "title": "Atlético-AC e Galvez empataram em amistoso de pré-temporada no Florestinha",
       "url": "https://ge.globo.com/ac/futebol/noticia/2026/12/27/atletico-ac-e-galvez-empataram-em-amistoso-de-pre-temporada-no-florestinha.ghtml",
@@ -2006,7 +2097,7 @@
     },
     {
       "id": "b92158a9be371c4a3544",
-      "title": "Goiás sonda goleiro Santos, do Athletico-PR",
+      "title": "Goiás negocia a contratação do goleiro Santos, do Athletico-PR",
       "url": "https://ge.globo.com/go/futebol/noticia/2026/12/27/goias-sonda-goleiro-santos-do-athletico-pr.ghtml",
       "sourceId": "ge",
       "sourceName": "ge",
@@ -3277,23 +3368,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "42a455a3080bd12d9073",
-      "title": "Osasco x Franca pelo NBB: veja onde assistir ao vivo e horário",
-      "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/basquete/nbb/noticia/2026/12/26/osasco-x-franca-pelo-nbb-veja-onde-assistir-ao-vivo-e-horario.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-26T21:00:00Z",
-      "topic": "esportes",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/3LnI3UlFQQaYi09xNAcKACgxALM=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/C/J/AICuPxRlGLdR5nJCAUaA/img-9637.webp",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Equipes se enfrentam neste domingo, no Geodésico, em Osasco, na Grande São Paulo.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "196523e3813e08519207",
       "title": "Al-Ahli ativa cláusula de renovação com Matheus Gonçalves em cenário positivo para o Vasco; entenda",
       "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/26/al-ahli-ativa-clausula-de-renovacao-com-matheus-goncalves-em-cenario-positivo-para-o-vasco-entenda.ghtml",
@@ -3588,23 +3662,6 @@
         "cbf-20108"
       ],
       "sourceBrief": "Jogador, de 28 anos, disputou 41 jogos e marcou oito gols em 2026.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "d9f1d892269b2502dc67",
-      "title": "São José anuncia Deyveson e chega a 15 nomes no elenco para 2027",
-      "url": "https://ge.globo.com/ap/noticia/2026/12/26/sao-jose-anuncia-deyveson-e-chega-a-15-nomes-no-elenco-para-2027.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-26T19:15:26Z",
-      "topic": "esportes",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/L9N7ASzYh_yHMnqBYzukcELneJ8=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/w/B/B52Q4UQRqn8z1hb1mEwQ/copia-de-aleixo-g1-8-.png",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Clube amapaense equilibra reforços e renovações na preparação para três competições no próximo ano.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -10973,25 +11030,6 @@
         "cbf-56220"
       ],
       "sourceBrief": "Comandante com histórico de acessos na Bahia e em Santa Catarina diz que escolheu o clube pelo currículo recente e projeta equipe aguerrida.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "3b28fbbe40fbdee0755b",
-      "title": "Inter encaminha venda de Bruno Gomes para o Bahia; veja valores",
-      "url": "https://ge.globo.com/rs/futebol/noticia/2026/12/21/inter-encaminha-venda-de-bruno-gomes-para-o-bahia.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-21T13:57:33Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/F-fGGBYnAVHkXey2UMNhqm3Vyc8=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/s/k/CAlrP9RvSjxB0lqirKRA/rfd-7168-521c96bf2d.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "bahia"
-      ],
-      "sourceBrief": "Internacional tem acerto apalavrado com o Bahia pelo jogador, ainda que não haja assinatura de contratos até o momento.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
