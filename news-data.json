@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-27T02:59:02Z",
+  "updatedAt": "2026-12-27T05:31:08Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-27T02:59:02Z",
+      "lastSuccessAt": "2026-12-27T05:31:08Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-27T02:59:02Z",
+      "lastSuccessAt": "2026-12-27T05:31:08Z",
       "error": null
     }
   ],
@@ -1768,6 +1768,77 @@
   ],
   "items": [
     {
+      "id": "7fb5a7cbf8fc4a231a1a",
+      "title": "Botafogo tenta Lavega, do Fluminense, para abater dívida por Savarino",
+      "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/27/botafogo-tenta-lavega-do-fluminense-para-abater-divida-por-savarino.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-27T05:00:01Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/IlLoQ61syK6PQQoTNtnaYrNMTBk=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/y/A/eYgNmqQOOQZ4WgHlzIpA/agif26052521474044.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "botafogo",
+        "fluminense"
+      ],
+      "sourceBrief": "Clube gosta do uruguaio e tem valores a receber do rival pela transferência desse ano.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "47070094563e3b4b6f1d",
+      "title": "Commanders viram, fazem os Vikings serem vaiados em casa e continuam na briga pelos playoffs",
+      "url": "https://ge.globo.com/futebol-americano/nfl/noticia/2026/12/27/commanders-viram-fazem-vikings-serem-vaiados-em-casa-e-continuam-na-briga-pelos-playoffs.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-27T04:34:16Z",
+      "topic": "esportes",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/L6CuIT_klkzri_KUrWx0LN902CE=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/c/s/3BdWkCRo26zt7AVI43zg/2026-12-27t014732z-1345294649-mt1usatoday30664865-rtrmadp-3-nfl-washington-commanders-at-minnesota-vikings.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Equipe de Washington cresce depois do intervalo, anota 17 pontos consecutivos e frustra o time da casa, que desperdiça chance de classificação antecipada.",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
+      "id": "f975ee233933596b9689",
+      "title": "Veja os destaques do esporte no Diário TV 1ª Edição deste sábado, 26 de dezembro",
+      "url": "https://ge.globo.com/sp/mogi-das-cruzes-suzano/noticia/2026/12/27/veja-os-destaques-do-esporte-no-diario-tv-1a-edicao-deste-sabado-26-de-dezembro.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-27T03:01:00Z",
+      "topic": "esportes",
+      "region": "brasil",
+      "imageUrl": null,
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Confira as atrações esportivas na edição de 26/12/2026 do Diário TV 1ª Edição.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "84017c61aea584c15244",
+      "title": "Mogi x Pato Basquete pelo NBB: horário e onde assistir ao vivo",
+      "url": "https://ge.globo.com/sp/mogi-das-cruzes-suzano/basquete/nbb/noticia/2026/12/27/mogi-x-pato-basquete-pelo-nbb-horario-e-onde-assistir-ao-vivo.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-27T03:00:00Z",
+      "topic": "esportes",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/0Y33hpUX1fyM_lCvOiEn7g3miWs=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2025/U/J/FZWb68SuCFf4hozWrx0g/54827811512-fbcd230563-k.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Equipes jogam neste domingo (2), às 17h, em Mogi das Cruzes.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
       "id": "b97c846fc15951142ab5",
       "title": "NBA: Hornets vencem os Hawks e chegam à 7ª vitória nos últimos 8 jogos",
       "url": "https://ge.globo.com/basquete/nba/noticia/2026/12/26/nba-hornets-vencem-os-hawks-e-chegam-a-7a-vitoria-nos-ultimos-8-jogos.ghtml",
@@ -3496,57 +3567,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "207b0a1e71aeae4e0643",
-      "title": "Bills frustram Natal dos Broncos e vencem duelo direto pela liderança da AFC",
-      "url": "https://ge.globo.com/futebol-americano/nfl/noticia/2026/12/25/bills-frustram-natal-dos-broncos-e-vencem-duelo-direto-pela-lideranca-da-afc.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-26T01:24:39Z",
-      "topic": "esportes",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/nuwvNVaGFouAH0gZdC1Ovhje3Vc=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/E/P/oQsHn2TAK5C0j00Uxu7w/2026-12-25t224403z-494897727-mt1usatoday30661931-rtrmadp-3-nfl-buffalo-bills-at-denver-broncos.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Equipe liderada por Josh Allen vira no minuto final, revidando a derrota sofrida nos últimos playoffs, e abre vantagem na ponta da Conferência Americana.",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
-    },
-    {
-      "id": "ee3bb806f5a194432b2d",
-      "title": "LeBron James comanda vitória dos Sixers no reencontro com os Lakers em Los Angeles",
-      "url": "https://ge.globo.com/basquete/nba/noticia/2026/12/25/lebron-james-comanda-vitoria-dos-sixers-no-reencontro-com-os-lakers-em-los-angeles.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-26T01:16:26Z",
-      "topic": "esportes",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/qjEVEjM1j0pYfK-G_pmkhofbzG8=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/h/r/1Rb5HDRfK1Czqzq8sF4w/afp-20261225-2311714629-v1-midres-philadelphia76ersvlosangeleslakers.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Partida teve inédito confronto pai x filho na NBA.",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
-    },
-    {
-      "id": "92201058e12a24805be2",
-      "title": "Veja os destaques do esporte no Diário TV 1ª Edição desta sexta-feira, 25 de dezembro",
-      "url": "https://ge.globo.com/sp/mogi-das-cruzes-suzano/noticia/2026/12/25/veja-os-destaques-do-esporte-no-diario-tv-1a-edicao-desta-sexta-feira-25-de-dezembro.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-25T23:26:22Z",
-      "topic": "esportes",
-      "region": "brasil",
-      "imageUrl": null,
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Confira as atrações esportivas na edição de 25/12/2026 do Diário TV 1ª Edição.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "bdc01674cc526dcc502d",
       "title": "Sócio da Alliance projeta SAF do Comercial constituída em janeiro",
       "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/futebol/times/comercial-sp/noticia/2026/12/25/socio-da-alliance-projeta-saf-do-comercial-constituida-em-janeiro.ghtml",
@@ -4322,25 +4342,6 @@
         "cbf-63524"
       ],
       "sourceBrief": "Defensor estava sem espaço no elenco do Belo e foi um pedido do técnico Evaristo Piza.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "d53a786cfcdf9528479c",
-      "title": "Votação: torcida do Botafogo aprova contratação de Pezzolano; veja",
-      "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/25/votacao-torcida-do-botafogo-aprova-contratacao-de-pezzolano-veja.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-25T14:00:00Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/IUazBxSt4wVOHTuMIBmy4RqvGjA=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/b/a/ND3HvgQzKisXiepsEhKQ/rib4114.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "botafogo"
-      ],
-      "sourceBrief": "Treinador uruguaio foi anunciado nesta quarta-feira e terá a missão de comandar a reconstrução do clube.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -5561,26 +5562,6 @@
       "author": null,
       "displayTimeZone": "Europe/Lisbon",
       "displayTimeZoneLabel": "Lisboa"
-    },
-    {
-      "id": "f7aa150444edd799e8b1",
-      "title": "Botafogo tem interesse na contratação de Samuel Xavier, do Fluminense",
-      "url": "https://ge.globo.com/futebol/times/fluminense/noticia/2026/12/24/botafogo-tem-interesse-na-contratacao-de-samuel-xavier-do-fluminense.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-24T16:25:36Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/bdInL1JQoWafvAScdMOG0BlWGYo=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2023/4/d/pXCxyBToWNLjbyVL39iA/52912888986-8a59d90c8f-k.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "botafogo",
-        "fluminense"
-      ],
-      "sourceBrief": "Lateral de 36 anos tem proposta de mais de um clube do Brasil e deve definir futuro em breve.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
     },
     {
       "id": "d7b7255768cfce265426",
