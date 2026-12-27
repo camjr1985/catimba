@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-27T09:48:28Z",
+  "updatedAt": "2026-12-27T12:02:25Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-27T09:48:28Z",
+      "lastSuccessAt": "2026-12-27T12:02:25Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-27T09:48:28Z",
+      "lastSuccessAt": "2026-12-27T12:02:25Z",
       "error": null
     }
   ],
@@ -1768,6 +1768,117 @@
   ],
   "items": [
     {
+      "id": "f21b5b135aa4bcb625ef",
+      "title": "Como é o acordo que fez atacante retirar ação contra o Guarani na Justiça",
+      "url": "https://ge.globo.com/sp/campinas-e-regiao/futebol/times/guarani/noticia/2026/12/27/como-e-o-acordo-que-fez-atacante-retirar-acao-contra-o-guarani-na-justica.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-27T12:00:00Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/sNPefdbCdX6unELbP6LKrGWcBdU=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/l/J/veztefQpmC3MQPRDDAHA/kewen-2.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20024"
+      ],
+      "sourceBrief": "Novo reforço do Tombense, Kewen chegou a ser liberado do contrato com o clube campineiro por falta de pagamentos.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "2c8faa19737bf8c68647",
+      "title": "Retrospectiva 2026: Noroeste mantém vaga na elite paulista, mas fecha ano sem calendário para 2027",
+      "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/noroeste/noticia/2026/12/27/retrospectiva-2026-noroeste-mantem-vaga-na-elite-paulista-mas-fecha-ano-sem-calendario-para-2027.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-27T12:00:00Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/wNSjtBdGCqZDRFw5pH2IyBhLuwQ=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/X/3/qYgJJGTtuIeejW0OB6Hg/ge1-7-.png",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20082"
+      ],
+      "sourceBrief": "Norusca registra 15 empates em 30 jogos, passa por três treinadores e chega à semifinal da Copa Paulista após 14 anos.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "7ebb680502223da89b74",
+      "title": "PSG prepara oferta de R$ 583 milhões por joia turca da Juventus",
+      "url": "https://ge.globo.com/futebol/futebol-internacional/futebol-italiano/noticia/2026/12/27/psg-prepara-oferta-de-r-483-milhoes-por-joia-turca-da-juventus.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-27T11:19:01Z",
+      "topic": "futebol",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/BWM16LSvGAE3mW28471_U4noUYA=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/k/E/3Ct6ALQ76Qo4k5ELHzAw/kenan-yildiz.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "world-espn-111",
+        "world-espn-160"
+      ],
+      "sourceBrief": "Jornal italiano afirma que a Juve não pretende vender Kenan Yildiz, de 21 anos, por menos de R$ 600 milhões.",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
+      "id": "49448ee374bbfc3ebe99",
+      "title": "Rio de Janeiro lidera ranking de atletas e vitórias no Jungle Fight em 2026",
+      "url": "https://ge.globo.com/combate/noticia/2026/12/27/rio-de-janeiro-lidera-ranking-de-atletas-e-vitorias-no-jungle-fight-em-2026.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-27T11:00:00Z",
+      "topic": "esportes",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/zwkVA2-EIngJhoXlDoCUIno0kMA=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/4/Z/OwBX0aSk2BAzJ2C9tH6Q/captura-de-tela-2026-12-23-171611.png",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Levantamento do Combate.com mostra domínio fluminense na temporada; Goiás se destaca pelo aproveitamento dos lutadores.",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
+      "id": "6c9a11bc2d736387f9f5",
+      "title": "Edmundo, Bolasie, Loco Abreu e mais: as históricas transferências inesperadas do futebol catarinense",
+      "url": "https://ge.globo.com/sc/futebol/noticia/2026/12/27/edmundo-bolasie-loco-abreu-e-mais-as-historicas-transferencias-inesperadas-do-futebol-catarinense.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-27T11:00:00Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/icxMMLKiCIfyTnVET8DXaWYO8bs=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/g/d/oGV4P7QhGMNpBqdlSVlQ/kleberson-1536x1024.png",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Em época de mercado da bola, relembre transferências que impactaram os clubes de SC.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "6d13fe79f6b65c1a1500",
+      "title": "Athletico anuncia a contratação de Luan Cândido como primeiro reforço para 2027",
+      "url": "https://ge.globo.com/pr/futebol/times/athletico-pr/noticia/2026/12/27/athletico-anuncia-a-contratacao-de-luan-candido-como-primeiro-reforco-para-2027.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-27T10:58:38Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/fnhxmJCQcTQRHGY8WreELCLNnlk=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/V/b/LaXOoeTCmCfGRSjTa8ug/20261226180511-532f81-scaled.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "athletico-pr"
+      ],
+      "sourceBrief": "Defensor assina com o Furacão por duas temporadas.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
       "id": "dafffec9654f2240b71c",
       "title": "Qual foi o gol mais bonito do Grêmio em 2026? Veja os vídeos e vote",
       "url": "https://ge.globo.com/rs/futebol/times/gremio/noticia/2026/12/27/qual-foi-o-gol-mais-bonito-do-gremio-em-2026-veja-os-videos-e-vote.ghtml",
@@ -1831,7 +1942,7 @@
       "publishedAt": "2026-12-27T07:00:01Z",
       "topic": "futebol",
       "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/dTRZXOYmJzQ9QxoCyp01T1nSvCI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/F/T/DGIF57SVKMMv1BaPkBYg/ge1-1-.png",
+      "imageUrl": "https://s2-ge.glbimg.com/fnhxmJCQcTQRHGY8WreELCLNnlk=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/V/b/LaXOoeTCmCfGRSjTa8ug/20261226180511-532f81-scaled.jpg",
       "imageCredit": null,
       "clubIds": [],
       "sourceBrief": "Com calendário apertado, equipes aceleram busca por reforços; Novorizontino lidera contratações, Grêmio e Juventude têm pacotes engatilhados, e sete times seguem zerados.",
@@ -3847,23 +3958,6 @@
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "b28d95b096d2489ec16a",
-      "title": "Seahawks vencem clássico na noite de Natal e afundam Rams por vaga nos playoffs da NFL",
-      "url": "https://ge.globo.com/futebol-americano/nfl/noticia/2026/12/26/seahawks-vencem-classico-na-noite-de-natal-e-frustram-rams-por-vaga-nos-playoffs-da-nfl.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-26T04:38:10Z",
-      "topic": "esportes",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/PE95LizLcM-i6Cy8XZ8xGC7w3oI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/O/7/wHjV11RqW4gXiWtgkmRw/2026-12-25t230947z-588136606-mt1usatoday30662089-rtrmadp-3-nfl-los-angeles-rams-at-seattle-seahawks.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Defesa pune Matthew Stafford, recebedor brilha, e atual campeão do Super Bowl praticamente elimina o time rival da corrida pela pós-temporada.",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
     },
     {
       "id": "8e27a3f39726e05fc309",
@@ -6905,23 +6999,6 @@
         "remo"
       ],
       "sourceBrief": "Lateral-esquerdo, com passagem pelo Paysandu em 2022, disputou as últimas quatro temporadas no futebol paulista.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "958ae6eb8426066cdf7c",
-      "title": "Porto Vitória vence Tombense no último jogo-treino de 2026",
-      "url": "https://ge.globo.com/es/futebol/noticia/2026/12/23/porto-vitoria-vence-tombense-no-ultimo-jogo-treino-de-2026.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-23T22:08:51Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/ZTDsMXzTzaDcPC1KVDHeuzNI3Dk=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/C/S/qBtaGTRiaqL6BNUuBllA/img-9020.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Matheus Bambu e Mike marcaram os gols da vitória por 2 a 1 do Verdão.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -11228,26 +11305,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "08de734366f8bf867675",
-      "title": "Encaminhado com o Guarani, atacante Rildo rescinde com o Avaí",
-      "url": "https://ge.globo.com/sc/futebol/noticia/2026/12/20/encaminhado-com-o-guarani-atacante-rildo-rescinde-com-o-avai.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-20T15:30:42Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/ORARVnWSOaq3WvbvGp9B0EYM43c=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/B/b/UdubyxRhKBJZcBP9RLlQ/55591454621-98bd21c6fe-k.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20024",
-        "cbf-20058"
-      ],
-      "sourceBrief": "Vínculo do atleta com o Leão era até a metade de 2027.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "7e0fd31146f96bbf7e3b",
       "title": "Botafogo-SP inicia obras de acessibilidade em seu estádio para temporada 2027",
       "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/futebol/times/botafogo-sp/noticia/2026/12/20/botafogo-sp-inicia-obras-de-acessibilidade-em-seu-estadio-para-temporada-2027.ghtml",
@@ -11412,25 +11469,6 @@
         "cbf-20043"
       ],
       "sourceBrief": "O elenco atleticano se reapresenta nesta segunda-feira (21), quando inicia a quarta semana de pré-temporada.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "6192dc093d7b9a52c63a",
-      "title": "Sampaio Corrêa vence seleção de Morros em mais um teste da pré-temporada",
-      "url": "https://ge.globo.com/ma/futebol/times/sampaio-correa/noticia/2026/12/20/sampaio-correa-vence-selecao-de-morros-em-mais-um-teste-da-pre-temporada.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-20T12:00:59Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/wPAeSBwKYmufM0OogjLJOgXk0Zs=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/w/T/PhFyZ6QNWsOr5xcPMSog/o-sampaio-correa-venceu-a-selecao-de-morros-pelo-placar-de-2-a-1-somando-mais-um-teste-importan.png",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20056"
-      ],
-      "sourceBrief": "O técnico Léo Goiano avaliou o desempenho da equipe e destacou a evolução do elenco, principalmente pela reação após sair atrás no placar.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
