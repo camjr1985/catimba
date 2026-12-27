@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-27T05:31:08Z",
+  "updatedAt": "2026-12-27T06:27:19Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-27T05:31:08Z",
+      "lastSuccessAt": "2026-12-27T06:27:19Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-27T05:31:08Z",
+      "lastSuccessAt": "2026-12-27T06:27:19Z",
       "error": null
     }
   ],
@@ -1767,6 +1767,25 @@
     }
   ],
   "items": [
+    {
+      "id": "39180c8b98dba0ce809d",
+      "title": "Grêmio Prudente anuncia a contratação do zagueiro Guilherme Cerqueira",
+      "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/gremio-prudente/noticia/2026/12/27/gremio-prudente-anuncia-a-contratacao-do-zagueiro-guilherme-cerqueira.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-27T05:39:21Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/6wJvU6ghIVrtol7xtyAsM6SYHII=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/2/R/SRdfhsToC7iZe3sJaUDA/286d095e-f936-4362-8883-87ac45712f71.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "ge-3434"
+      ],
+      "sourceBrief": "Defensor de 24 anos é o 13º reforço do Carcará para a temporada 2027.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
     {
       "id": "7fb5a7cbf8fc4a231a1a",
       "title": "Botafogo tenta Lavega, do Fluminense, para abater dívida por Savarino",
