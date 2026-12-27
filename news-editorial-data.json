@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-27T22:10:05.268Z",
+  "updatedAt": "2026-12-27T23:20:02.476Z",
   "items": [
     {
       "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/novorizontino/noticia/2026/11/30/novorizontino-oficializa-renovacao-com-o-tecnico-enderson-moreira.ghtml",
@@ -1804,20 +1804,6 @@
       "generatedAt": "2026-12-26T07:15:46.112Z"
     },
     {
-      "url": "https://ge.globo.com/futebol/times/flamengo/noticia/2026/12/26/retrospectiva-2026-demissao-de-filipe-luis-quedas-em-mata-matas-e-titulo-brasileiro-marcam-o-ano-do-flamengo.ghtml",
-      "paragraphs": [
-        "Em 2026, o Flamengo conquistou o Campeonato Brasileiro após um ano de altos e baixos, com desgastes internos e eliminações inesperadas, mas se recuperando no segundo semestre.",
-        "O clube fez a maior contratação da história com a volta de Lucas Paquetá e viu Samuel Lino e Carrascal assumirem responsabilidades, enquanto lidava com turbulências financeiras."
-      ],
-      "summaryMethod": "catimba-local-summary-v1",
-      "sourceTitle": "Retrospectiva 2026: demissão de Filipe Luís, quedas em mata-matas e título brasileiro marcam o ano do Flamengo",
-      "sourcePublishedAt": "2026-12-26T07:00:01Z",
-      "sourceContentSha256": "6f2f17165748320d7214a4e3d26a3821f358d8e441eb3d60d6d15c3fa31b9649",
-      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
-      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
-      "generatedAt": "2026-12-26T08:40:37.906Z"
-    },
-    {
       "url": "https://ge.globo.com/rs/futebol/times/gremio/noticia/2026/12/26/centroavante-da-mls-reabre-disputa-pela-posicao-no-gremio-apos-saida-de-carlos-vinicius.ghtml",
       "paragraphs": [
         "João Klauss reabre a disputa pelo lugar de centroavante titular no Grêmio, concorrendo com Braithwaite, que permanece no elenco apesar de ser considerado caro.",
@@ -2042,22 +2028,88 @@
       "generatedAt": "2026-12-27T22:10:05.268Z"
     },
     {
+      "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/27/corinthians-encaminha-venda-de-andre-para-o-napoli-por-11-milhoes-de-euros.ghtml",
+      "paragraphs": [
+        "O Corinthians encaminhou a venda de André para o Napoli por 11 milhões de euros, aguardando o envio do contrato para finalizar o negócio.",
+        "O clube receberá 50% do valor ao longo de três anos, 40% irão para o jogador e 10% para seu empresário."
+      ],
+      "summaryMethod": "catimba-local-summary-v1",
+      "sourceTitle": "Corinthians encaminha a venda de André para o Napoli por 11 milhões de euros",
+      "sourcePublishedAt": "2026-12-27T23:01:16Z",
+      "sourceContentSha256": "111971aa2734592ae954d94ef10fb14c7d589b6973b8aa757656b5004334d563",
+      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
+      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
+      "generatedAt": "2026-12-27T23:16:59.512Z"
+    },
+    {
+      "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/27/santos-insiste-em-novo-emprestimo-de-gabigol-e-negocia-com-o-cruzeiro.ghtml",
+      "paragraphs": [
+        "O Santos busca manter Gabigol com novo empréstimo, oferecendo 100% do salário. O Cruzeiro, por outro lado, deseja vendê-lo para recuperar parte do investimento.",
+        "O clube alvinegro intensificou as negociações, aceitando pagar integralmente, contrariando a divisão anterior do custo em 2026."
+      ],
+      "summaryMethod": "catimba-local-summary-v1",
+      "sourceTitle": "Santos insiste em novo empréstimo de Gabigol e negocia com o Cruzeiro",
+      "sourcePublishedAt": "2026-12-27T22:46:49Z",
+      "sourceContentSha256": "7021cb08088fbeb0b33ae14fcf172d3aa9a3a5e91649128b7ff1d1c69e2baad3",
+      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
+      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
+      "generatedAt": "2026-12-27T23:18:39.667Z"
+    },
+    {
+      "url": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/12/27/flaco-lopez-do-palmeiras-recebe-homenagem-em-estadio-que-leva-seu-nome-na-argentina.ghtml",
+      "paragraphs": [
+        "Flaco López, atacante do Palmeiras, foi homenageado em San Lorenzo com a inauguração de um mural representando sua carreira.",
+        "O atacante participou da cerimônia no estádio que leva seu nome, onde discursou, deu autógrafos e tirou fotos com a população."
+      ],
+      "summaryMethod": "catimba-local-summary-v1",
+      "sourceTitle": "Flaco López, do Palmeiras, recebe homenagem em estádio que leva seu nome na Argentina",
+      "sourcePublishedAt": "2026-12-27T22:24:55Z",
+      "sourceContentSha256": "800dedfff8b345404ee7940727677d79df00e9e9b83db62e50e3845d28186e04",
+      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
+      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
+      "generatedAt": "2026-12-27T23:20:02.476Z"
+    },
+    {
+      "url": "https://ge.globo.com/volei/noticia/2026/12/27/aos-40-anos-monique-e-michelle-pavao-lancam-projeto-de-formacao-de-jovens-atletas.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Gêmeas, que completaram 40 anos de idade em outubro, investem no MM Camp, de olho nas novas gerações do vôlei."
+    },
+    {
+      "url": "https://ge.globo.com/basquete/noticia/2026/12/27/flamengo-derrota-o-minas-fora-de-casa-e-emplaca-quarta-vitoria-consecutiva-no-nbb.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Rubro-Negro supera os anfitriões por 77 a 68 na capital mineira."
+    },
+    {
+      "url": "https://ge.globo.com/pi/futebol/times/atletico-pi/noticia/2026/12/27/atletico-pi-acerta-com-atacante-colombiana-maria-torres-ex-santa-fe-e-millonarios-para-2027.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Clube confirma contratação da atleta de 20 anos para a disputa da próxima temporada; jogadora acumula passagens pelas seleções de base da Colômbia."
+    },
+    {
+      "url": "https://ge.globo.com/pe/futebol/times/nautico/noticia/2026/12/27/nautico-anuncia-contratacao-do-zagueiro-anderson-jesus-ex-vila-nova.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Zagueiro, de 31 anos, fez parte do elenco que conseguiu o acesso à Série A pelo clube goiano."
+    },
+    {
+      "url": "https://ge.globo.com/futebol/times/sao-paulo/noticia/2026/12/27/bahia-aguarda-iago-em-reapresentacao-e-jogador-nao-deve-ficar-no-sao-paulo.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "São Paulo tentou estender empréstimo, mas clubes não chegaram a um acordo."
+    },
+    {
       "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/futebol/times/botafogo-sp/noticia/2026/12/27/reforco-do-botafogo-sp-elogia-tencatismo-e-destaca-longevidade-do-tecnico.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Gustavo Barreto atuou com treinador no Criciúma entre 2023 e 2024; comandante quebrou marca no clube ao completar a temporada 2026 no cargo."
+      "excerpt": "Gustavo Barreto atuou com Tencati no Criciúma entre 2023 e 2024; comandante quebrou marca no clube ao completar a temporada 2026 no cargo."
     },
     {
       "url": "https://ge.globo.com/pi/futebol/times/altos/noticia/2026/12/27/altos-vence-o-lago-verde-ma-por-2-a-0-em-terceiro-amistoso-da-pre-temporada-para-2027.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Edrean e Adriano Napão marcam e selam primeira vitória do Jacaré no último jogo-teste da preparação para a próxima temporada."
-    },
-    {
-      "url": "https://ge.globo.com/futebol-americano/nfl/noticia/2026/12/27/quarterback-estreia-na-nfl-com-quatro-interceptacoes-e-panthers-vencem-steelers-fora-de-casa.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Will Howard tem atuação desastrosa, é responsável por metade dos oito turnovers da partida, e afunda a equipe de Pittsburgh contra os já classificados Panthers."
     },
     {
       "url": "https://ge.globo.com/pe/futebol/times/santa-cruz/noticia/2026/12/27/santa-cruz-anuncia-contratacao-de-zagueiro-ricardo-silva-ex-america-mg.ghtml",
@@ -2087,7 +2139,7 @@
       "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/27/deyverson-reforca-torcida-pelo-vasco-e-revela-propostas-do-futebol-brasileiro.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Atacante está de saída da LDU e afirma que meta é voltar para o Brasil: \"O telefone tá tocando\"."
+      "excerpt": "Atacante está de saída da LDU e afirma que meta é voltar para o Brasil: \"O telefone está tocando\"."
     },
     {
       "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/27/breno-bidon-revela-conversa-e-reage-a-saida-de-yuri-alberto-do-corinthians-respeito-a-decisao.ghtml",
@@ -2183,7 +2235,7 @@
       "url": "https://ge.globo.com/to/futebol/copa-do-brasil/noticia/2026/12/27/times-do-to-enfrentam-equipes-de-mt-pela-1a-vez-na-copa-do-brasil-veja-retrospecto-em-outros-torneios.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Em 96 partidas da história do torneio nacional, representantes locais nunca encararam mato-grossenses; União e Gurupi estreiam em janeiro diante de Sport Sinop-MT e Luverdense-MT."
+      "excerpt": "Representantes locais nunca encararam mato-grossenses; União e Gurupi estreiam em janeiro diante de Sport Sinop-MT e Luverdense-MT."
     },
     {
       "url": "https://ge.globo.com/eventos/futebol-de-areia/noticia/2026/12/27/atleta-brasileira-presa-na-russia-volta-ao-brasil-depois-de-acordo-que-extraditou-cidadao-russo.ghtml",
@@ -3470,12 +3522,6 @@
       "excerpt": "Zagueiro conquistou vitória parcial na Câmara de Resolução de Disputas do Tribunal do Futebol da Fifa."
     },
     {
-      "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/24/corinthians-recebe-r-40-milhoes-da-xp-e-paga-parcelas-de-acordo-com-a-uniao-salarios-e-13o.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Valor é menor do que os R$ 65 milhões anunciados anteriormente, mas ajuda o clube a quitar parte das pendências financeiras."
-    },
-    {
       "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/24/entenda-por-que-negociacao-entre-vasco-e-goias-por-lucas-rodrigues-se-arrasta.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -4616,12 +4662,6 @@
       "excerpt": "Belo aposta em jogadores mais jovens e média de idade do time cai de 27,1 anos para 25,8."
     },
     {
-      "url": "https://ge.globo.com/pe/futebol/times/nautico/noticia/2026/12/22/nautico-da-uma-pausa-na-contratacoes-apos-fechar-com-13-reforcos.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "A questão financeira e a estratégia de mercado foram os motivos da decisão, segundo vice-presidente de futebol Emerson Barbosa."
-    },
-    {
       "url": "https://ge.globo.com/ma/futebol/times/maranhao/noticia/2026/12/21/maranhao-anuncia-retorno-do-atacante-clessione-para-a-temporada-de-2027.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -4932,30 +4972,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Equipes se enfrentam no dia 13 de janeiro, em jogo que vai abrir o calendário estadual em 2027."
-    },
-    {
-      "url": "https://ge.globo.com/am/futebol/times/amazonas-fc/noticia/2026/12/20/volto-muito-motivado-diz-iverton-apos-superar-lesao-e-seguir-no-amazonas.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Zagueiro de 25 anos está recuperado e permanece na Onça-pintada para 2027; defensor reforça o elenco de Aderbal Lana na preparação para o Campeonato Amazonense."
-    },
-    {
-      "url": "https://ge.globo.com/sc/futebol/times/brusque/noticia/2026/12/20/lateral-esquerdo-vinicius-kaue-ex-athletico-e-selecao-de-base-e-o-novo-reforco-do-brusque.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Defensor chega para a disputa da temporada de 2027 no Quadricolor."
-    },
-    {
-      "url": "https://ge.globo.com/pi/futebol/times/river-pi/noticia/2026/12/20/river-pi-atualiza-agenda-de-amistosos-apos-cancelamento-de-jogo-contra-o-fluminense-pi-sub-20.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Galo segue com testes e atualiza relação depois de ter duelo contra o Fluminense-PI sub-20 cancelado."
-    },
-    {
-      "url": "https://ge.globo.com/pa/futebol/times/tuna-luso/noticia/2026/12/20/com-velhos-conhecidos-reforcos-e-mais-base-tuna-define-elenco-para-2027.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Águia Guerreira contará com 32 jogadores para o Parazão e a Série D; estreia será no dia 10 de janeiro contra o Amazônia Independente."
     }
   ]
 }
