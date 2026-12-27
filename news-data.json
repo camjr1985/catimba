@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-27T07:56:51Z",
+  "updatedAt": "2026-12-27T09:48:28Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-27T07:56:51Z",
+      "lastSuccessAt": "2026-12-27T09:48:28Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-27T07:56:51Z",
+      "lastSuccessAt": "2026-12-27T09:48:28Z",
       "error": null
     }
   ],
@@ -1767,6 +1767,44 @@
     }
   ],
   "items": [
+    {
+      "id": "dafffec9654f2240b71c",
+      "title": "Qual foi o gol mais bonito do Grêmio em 2026? Veja os vídeos e vote",
+      "url": "https://ge.globo.com/rs/futebol/times/gremio/noticia/2026/12/27/qual-foi-o-gol-mais-bonito-do-gremio-em-2026-veja-os-videos-e-vote.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-27T08:00:00Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/CHnMXY1WYzGtEsAndTBymUPEu7w=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/i/S/1l9Jn4RJ63FD5Dh4F6ZQ/agif26080817534461.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "gremio"
+      ],
+      "sourceBrief": "Separamos 15 pinturas dos 87 gols marcado pelo Tricolor na temporada; escolha o mais bonito.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "ee612ba5f622446909e3",
+      "title": "Qual foi o gol mais bonito do Inter em 2026? Veja os vídeos e vote",
+      "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/27/qual-foi-o-gol-mais-bonito-do-inter-em-2026-veja-os-videos-e-vote.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-27T08:00:00Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/kzDoLLhKkHrzGTir-Tp5NiRlDZg=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/t/o/TYmruFRCKL4rIHVlodbQ/55609932414-35894c4c83-k.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "internacional"
+      ],
+      "sourceBrief": "Separamos 15 golaços dos 78 gols marcados pelo Colorado na temporada; escolha o mais bonito.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
     {
       "id": "7bf39fd8d4515a7cf5cb",
       "title": "Técnico do City cogita barrar Donnarumma: \"Não podemos continuar levando gols bobos\"",
@@ -6791,25 +6829,6 @@
         "cbf-62261"
       ],
       "sourceBrief": "Novo gerente de futebol apresenta plano para a temporada 2027 do Dragão e projeta de 10 a 13 contratações.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "ae49c1960993ad001b35",
-      "title": "Inter atrasa pagamentos ao futebol feminino e prevê corte de mais de 50% no orçamento para 2027",
-      "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/23/inter-atrasa-pagamentos-ao-futebol-feminino-e-preve-corte-de-mais-de-50percent-no-orcamento-para-2027.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-23T22:36:42Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/oe9tyHWtzVBXEatam9cM5CAoGZE=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/X/Y/RKh03VRYuIxUBYFpEjhg/d5-a1121-60c46235db.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "internacional"
-      ],
-      "sourceBrief": "Clube tem pendências de 13º salário, férias e premiação pelo título da Copa do Brasil.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
