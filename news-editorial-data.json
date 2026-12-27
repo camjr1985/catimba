@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-27T02:58:30.717Z",
+  "updatedAt": "2026-12-27T03:03:22.103Z",
   "items": [
     {
       "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/novorizontino/noticia/2026/11/30/novorizontino-oficializa-renovacao-com-o-tecnico-enderson-moreira.ghtml",
@@ -1970,6 +1970,20 @@
       "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
       "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
       "generatedAt": "2026-12-27T02:58:30.717Z"
+    },
+    {
+      "url": "https://ge.globo.com/pa/futebol/times/remo/noticia/2026/12/26/preciso-do-remo-e-o-remo-precisa-de-mim-diz-eduardo-baptista-em-apresentacao-oficial.ghtml",
+      "paragraphs": [
+        "O Remo apresentou Eduardo Baptista como novo técnico para 2027, após cinco anos. Baptista afirma que ambos precisam um do outro.",
+        "Em Belém, ele destacou a forte sinergia com o clube, acreditando que é o momento certo para sua volta."
+      ],
+      "summaryMethod": "catimba-local-summary-v1",
+      "sourceTitle": "\"Preciso do Remo e o Remo precisa de mim\", diz Eduardo Baptista em apresentação oficial",
+      "sourcePublishedAt": "2026-12-26T21:19:46Z",
+      "sourceContentSha256": "87b141f5c0bc6e48043bd599a5b27600cab478e0c0e6d80536b4be209e4a4483",
+      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
+      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
+      "generatedAt": "2026-12-27T03:03:22.103Z"
     },
     {
       "url": "https://ge.globo.com/basquete/nba/noticia/2026/12/26/nba-hornets-vencem-os-hawks-e-chegam-a-7a-vitoria-nos-ultimos-8-jogos.ghtml",

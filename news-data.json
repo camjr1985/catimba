@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-27T02:49:57Z",
+  "updatedAt": "2026-12-27T02:59:02Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-27T02:49:57Z",
+      "lastSuccessAt": "2026-12-27T02:59:02Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-27T02:49:57Z",
+      "lastSuccessAt": "2026-12-27T02:59:02Z",
       "error": null
     }
   ],
@@ -1924,6 +1924,25 @@
         "cbf-20037"
       ],
       "sourceBrief": "Clube campineiro está afundado em grave crise financeira.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "1d08b47359ffc1f08ddf",
+      "title": "\"Preciso do Remo e o Remo precisa de mim\", diz Eduardo Baptista em apresentação oficial",
+      "url": "https://ge.globo.com/pa/futebol/times/remo/noticia/2026/12/26/preciso-do-remo-e-o-remo-precisa-de-mim-diz-eduardo-baptista-em-apresentacao-oficial.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-26T21:19:46Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/VJTK7xlNMIvcUoH3BGME0yxJDrE=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/E/m/ftih5RR7KPMU6BuUDdqw/colagem-1798317654881.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "remo"
+      ],
+      "sourceBrief": null,
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
