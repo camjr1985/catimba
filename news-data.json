@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-27T12:02:25Z",
+  "updatedAt": "2026-12-27T13:54:49Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-27T12:02:25Z",
+      "lastSuccessAt": "2026-12-27T13:54:49Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-27T12:02:25Z",
+      "lastSuccessAt": "2026-12-27T13:54:49Z",
       "error": null
     }
   ],
@@ -1768,6 +1768,97 @@
   ],
   "items": [
     {
+      "id": "bd0aaa750ab43d728be7",
+      "title": "Com Célio Ivan no comando técnico, Plácido de Castro inicia pré-temporada neste domingo",
+      "url": "https://ge.globo.com/ac/futebol/times/placido-de-castro/noticia/2026/12/27/com-celio-ivan-no-comando-tecnico-placido-de-castro-inicia-pre-temporada-neste-domingo.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-27T13:46:00Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/DuHjPOEhi4R4fEd9nE8pELowBiU=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2025/5/I/of4KFbRqmpD8KABYAntw/design-sem-nome-2-.png",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Treinador comanda a maior parte do elenco em treinamento no Estádio Ferreirão, em Plácido de Castro, a partir das 15h30.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "64585cd9b22a0a6bbdeb",
+      "title": "Diany Martins se despede do Palmeiras após seis títulos conquistados",
+      "url": "https://palmeiras.com.br/noticias/diany-martins-se-despede-do-palmeiras-apos-seis-titulos-conquistados/",
+      "sourceId": "palmeiras",
+      "sourceName": "Palmeiras Oficial",
+      "publishedAt": "2026-12-27T13:00:03Z",
+      "topic": "palmeiras",
+      "region": "brasil",
+      "imageUrl": "https://www.palmeiras.com.br/wp-content/uploads/2026/12/IMG_0622-2.jpg-1024x576.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "palmeiras"
+      ],
+      "sourceBrief": "O Palmeiras comunica neste domingo (27) que a meio-campista Diany Martins não irá renovar com o clube.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "63b1c3430d3483e71e86",
+      "title": "Como o Botafogo pretende enxugar em mais de R$ 10 milhões a folha salarial para 2027",
+      "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/27/como-o-botafogo-pretende-enxugar-em-mais-de-r-10-milhoes-a-folha-salarial-para-2027.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-27T13:00:00Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/-zLqyzIvl6Ao8P24dL9fH1_TgMI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/H/A/NdkfL7R6aKAqlkg2ectA/55283763329-2d121de738-o.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "botafogo"
+      ],
+      "sourceBrief": "Clube foi rebaixado para Série B com uma folha na casa dos 25 milhões.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "9f89b5e97ea57a7fd2e4",
+      "title": "Vitória faz proposta por atacante argentino e fica próximo de acerto pelo jogador; veja valor",
+      "url": "https://ge.globo.com/ba/futebol/times/vitoria/noticia/2026/12/27/vitoria-faz-proposta-por-atacante-argentino-e-fica-proximo-de-acerto-pelo-jogador-veja-valor.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-27T12:13:23Z",
+      "topic": "futebol",
+      "region": "america-do-sul",
+      "imageUrl": "https://s2-ge.glbimg.com/ykrP6dIKzzOyZSQIIS7j_zydBBI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/1/N/5mzRWgTYmwhLw2CeaJ2w/reproducao-redes-sociais-instagram-nicoretamarr-widelg.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "vitoria"
+      ],
+      "sourceBrief": "Atleta tem 27 anos e defendeu o Platense-ARG na última temporada.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "81a211bb7005e04c02e0",
+      "title": "Acre no ge: veja os principais destaques do esporte acreano na última semana",
+      "url": "https://ge.globo.com/ac/noticia/2026/12/27/acre-no-ge-veja-os-principais-destaques-do-esporte-acreano-na-ultima-semana.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-27T12:08:01Z",
+      "topic": "esportes",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/hrcPPSu_YIAn9ZUn5ZxQE2QiIUc=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/u/A/gDiAm0RLS1RJgiSReJaA/whatsapp-image-2026-12-20-at-01.32.40.jpeg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Confira o que foi notícia no esporte do Acre na última semana, entre domingo (20) e este sábado (26).",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
       "id": "f21b5b135aa4bcb625ef",
       "title": "Como é o acordo que fez atacante retirar ação contra o Guarani na Justiça",
       "url": "https://ge.globo.com/sp/campinas-e-regiao/futebol/times/guarani/noticia/2026/12/27/como-e-o-acordo-que-fez-atacante-retirar-acao-contra-o-guarani-na-justica.ghtml",
@@ -1807,7 +1898,7 @@
     },
     {
       "id": "7ebb680502223da89b74",
-      "title": "PSG prepara oferta de R$ 583 milhões por joia turca da Juventus",
+      "title": "PSG prepara oferta de R$ 483 milhões por joia turca da Juventus",
       "url": "https://ge.globo.com/futebol/futebol-internacional/futebol-italiano/noticia/2026/12/27/psg-prepara-oferta-de-r-483-milhoes-por-joia-turca-da-juventus.ghtml",
       "sourceId": "ge",
       "sourceName": "ge",
@@ -4274,25 +4365,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "d3f0cf0049d88c2c8504",
-      "title": "Barca do Botafogo: Arthur Cabral é o mais votado para deixar o clube; veja lista",
-      "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/25/barca-do-botafogo-arthur-cabral-e-o-mais-votado-para-deixar-o-clube-veja-lista.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-25T18:29:51Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/57o5tfAJgbN2HOucMqeTWzt0py8=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/F/L/35ue50TgOn9mBpUd6SLg/55531982437-908b1e4dc7-k.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "botafogo"
-      ],
-      "sourceBrief": "Atacante teve 90,8% dos votos para sair do Botafogo em 2027.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "e4f361ecc36963b811c4",
       "title": "Natal do Atlético-GO: veja quem o Dragão já contratou até agora",
       "url": "https://ge.globo.com/go/futebol/times/atletico-go/noticia/2026/12/25/natal-do-atletico-go-veja-quem-o-dragao-ja-contratou-ate-agora.ghtml",
@@ -4441,25 +4513,6 @@
       "author": null,
       "displayTimeZone": "Europe/Lisbon",
       "displayTimeZoneLabel": "Lisboa"
-    },
-    {
-      "id": "55059c9d844ec3c64922",
-      "title": "Abel Ferreira passa Natal em Portugal vestido de Palmeiras e manda mensagem",
-      "url": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/12/25/abel-ferreira-passa-natal-em-portugal-vestido-de-palmeiras-e-manda-mensagem.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-25T16:56:19Z",
-      "topic": "palmeiras",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/TonVo88CQYcMq2Le-Q9-viZ3fVk=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/m/5/z4H5A9SeOUK9JtkPNglg/colagem-1798217133992.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "palmeiras"
-      ],
-      "sourceBrief": "Técnico está com a família na Europa e deve se apresentar depois da estreia no Paulistão.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
     },
     {
       "id": "5e5b6eeb1596c4eacd33",
@@ -6511,23 +6564,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "852f3b735fa3df2f6ca2",
-      "title": "Retrospectiva 2026: Paraíba fez história com dois jogadores entre os titulares da Seleção na Copa",
-      "url": "https://ge.globo.com/pb/futebol/noticia/2026/12/24/retrospectiva-2026-paraiba-fez-historia-com-dois-jogadores-entre-os-titulares-da-selecao-na-copa.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-24T10:52:56Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/JRMo2o1Qwmj4JTr7EFYRHHwX_fE=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/P/t/cEUpFAQ0OvNz5amyBGtg/douglas-santos-matheus-cunha.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Matheus Cunha e Douglas Santos, ambos naturais de João Pessoa, atuaram pela seleção brasileira na Copa do Mundo 2026.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "f1cd041f5780b76478b1",
       "title": "Tombense anuncia meia que jogou 3ª divisão da MLS e cria das bases de Atlético-MG e Athletico-PR",
       "url": "https://ge.globo.com/mg/zona-da-mata-centro-oeste/futebol/times/tombense/noticia/2026/12/24/tombense-anuncia-meia-que-jogou-3a-divisao-da-mls-e-cria-das-bases-de-atletico-mg-e-athletico-pr.ghtml",
@@ -6849,23 +6885,6 @@
         "corinthians"
       ],
       "sourceBrief": "Clube inicia reformulação no departamento de futebol para a temporada 2027.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "0861a300cf502f814ee7",
-      "title": "Série A3 do Paulista 2027: veja datas e horários dos jogos da primeira fase",
-      "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/futebol/paulista-serie-a3/noticia/2026/12/23/serie-a3-do-paulista-2027-veja-datas-e-horarios-dos-jogos-da-primeira-fase.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-23T23:31:33Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/p8FslflsOGwNp4xwe0v8girVbUI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2025/o/L/vA4rxcQXmGggeCqejvHQ/trofeu-a3.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Federação Paulista de Futebol divulga tabela detalhada da terceira divisão estadual.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -11132,26 +11151,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "b4aea5bd9e658bb30e29",
-      "title": "Brasileirão 2027: confira a tabela completa com os jogos de Bahia e Vitória",
-      "url": "https://ge.globo.com/ba/futebol/brasileirao-serie-a/noticia/2026/12/20/brasileirao-2027-confira-a-tabela-completa-com-os-jogos-de-bahia-e-vitoria.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-20T19:26:36Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/-4f4gAREKWxa0wjJEoTJiBtnZgA=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/Z/I/cvJMvXTLixuI5li0Loog/agif26082316110753.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "bahia",
-        "vitoria"
-      ],
-      "sourceBrief": "Primeira rodada da competição está marcada para os dias 27 e 28 de janeiro.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "8fd5a0cbfedf12b1bf70",
       "title": "Riquelmy pretende dar a vida pelo Paysandu e projeta disputa sadia por lugar no meio",
       "url": "https://ge.globo.com/pa/futebol/times/paysandu/noticia/2026/12/20/riquelmy-pretende-dar-a-vida-pelo-paysandu-e-projeta-disputa-sadia-por-lugar-no-meio.ghtml",
@@ -11415,63 +11414,6 @@
       "author": null,
       "displayTimeZone": "Europe/Lisbon",
       "displayTimeZoneLabel": "Lisboa"
-    },
-    {
-      "id": "b26743b9d5edcf403082",
-      "title": "João Neto é confirmado como substituto de Higor César no comando do Atlético-PB",
-      "url": "https://ge.globo.com/pb/futebol/times/atletico-pb/noticia/2026/12/20/joao-neto-e-confirmado-como-substituto-de-higor-cesar-no-comando-do-atletico-pb.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-20T13:16:31Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/gHsfHARwUc1HTz6Jaq0VWKWXU6E=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/B/h/WnyASTRlqQaPCBhBvLYA/joao-neto-durante-passagem-pelo-maranguape.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "ge-1363"
-      ],
-      "sourceBrief": "Treinador vai ser o responsável por comandar o Trovão Azul no Campeonato Paraibano 2027.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "417c982961b673d2c5f3",
-      "title": "Imperatriz tem plano de recuperação judicial aprovado pelo Conselho Deliberativo",
-      "url": "https://ge.globo.com/ma/futebol/times/imperatriz/noticia/2026/12/20/imperatriz-tem-plano-de-recuperacao-judicial-aprovado-pelo-conselho-deliberativo.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-20T12:40:40Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/b2FkqFLoDiDZ8A1ojb2Te-7GolU=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/6/x/BrWsacSFWB25OS3RBh7g/imperatriz-conselho-deliberativo-aprova-plano-de-recuperacao-judicial-do-clubea-sociedade-imper.png",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20372"
-      ],
-      "sourceBrief": "Proposta busca reorganizar dívidas acumuladas pelo Cavalo de Aço e será encaminhada à Justiça para continuidade do processo.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "9673f7b3e31d6b6d9113",
-      "title": "Maranhão vence Olímpia/Araioses em segundo jogo-treino da pré-temporada",
-      "url": "https://ge.globo.com/ma/futebol/times/maranhao/noticia/2026/12/20/maranhao-vence-olimpiaaraioses-em-segundo-jogo-treino-da-pre-temporada.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-20T12:25:18Z",
-      "topic": "futebol",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/tlBuRGD_BposFrs_AamI8lOhIKo=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/v/O/AQBQLvRBGhu9uwTnv5jQ/whatsapp-image-2026-12-19-at-21.53.36.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20043"
-      ],
-      "sourceBrief": "O elenco atleticano se reapresenta nesta segunda-feira (21), quando inicia a quarta semana de pré-temporada.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
     }
   ],
   "timePolicyVersion": 1
