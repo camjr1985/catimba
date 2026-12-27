@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-27T00:07:12Z",
+  "updatedAt": "2026-12-27T01:52:35Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-27T00:07:12Z",
+      "lastSuccessAt": "2026-12-27T01:52:35Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-27T00:07:12Z",
+      "lastSuccessAt": "2026-12-27T01:52:35Z",
       "error": null
     }
   ],
@@ -1768,6 +1768,23 @@
   ],
   "items": [
     {
+      "id": "b97c846fc15951142ab5",
+      "title": "NBA: Hornets vencem os Hawks e chegam à 7ª vitória nos últimos 8 jogos",
+      "url": "https://ge.globo.com/basquete/nba/noticia/2026/12/26/nba-hornets-vencem-os-hawks-e-chegam-a-7a-vitoria-nos-ultimos-8-jogos.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-27T00:56:57Z",
+      "topic": "esportes",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/jwQKKqErBbtIqS-vmCZxjLhoJJc=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/4/R/q39QAQTfGYfBR6VY9TiQ/2026-12-26t204750z-1444813456-mt1usatoday30663123-rtrmadp-3-nba-charlotte-hornets-at-atlanta-hawks.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Jogando fora de casa, Charlotte se impõe e triunfa por 111 a 107 com grande atuação de Naz Reid.",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
       "id": "178db588bb7118dddc4f",
       "title": "Piauiense 2027: veja quais clubes estão há mais tempo sem conquistar o título estadual",
       "url": "https://ge.globo.com/pi/futebol/campeonato-piauiense/noticia/2026/12/26/piauiense-2027-veja-quais-clubes-estao-ha-mais-tempo-sem-conquistar-o-titulo-estadual.ghtml",
@@ -2414,7 +2431,7 @@
     },
     {
       "id": "7df7eaf7758765c97512",
-      "title": "CRB apresenta técnico Luizinho Lopes e anuncia mais dois reforços",
+      "title": "CRB apresenta técnico Luizinho Lopes e anuncia mais três reforços",
       "url": "https://ge.globo.com/al/futebol/times/crb/noticia/2026/12/26/crb-apresenta-tecnico-luizinho-lopes-e-anuncia-mais-dois-reforcos.ghtml",
       "sourceId": "ge",
       "sourceName": "ge",
@@ -2426,7 +2443,7 @@
       "clubIds": [
         "cbf-20032"
       ],
-      "sourceBrief": "Clube fecha com zagueiro, ex-Juventude, e meia que estava na Chapecoense.",
+      "sourceBrief": "Clube fecha com zagueiro, ex-Juventude, meia que estava na Chapecoense e atacante do Criciúma.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -3545,40 +3562,6 @@
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "48d73ace2eebec5b1d51",
-      "title": "Catarinense representa o Brasil em mundial de xadrez na Turquia",
-      "url": "https://ge.globo.com/sc/noticia/2026/12/25/catarinense-representa-o-brasil-em-mundial-de-xadrez-na-turquia.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-25T21:33:26Z",
-      "topic": "esportes",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/-kTUfdiVb-gKC3rz5Zm4zf0yEzc=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/D/O/A4lhSrS4S06Bl1AC8ONg/saveclip.app-957462361-18393399931226595-8847194463657349033-n.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Thauane Ferreira de Medeiros disputa o campeonato de xadrez rápido e blitz neste sábado.",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
-    },
-    {
-      "id": "c1dc76528e5a7c449e39",
-      "title": "Bears vencem Packers no Natal, confirmam vaga nos playoffs e complicam rival na NFL",
-      "url": "https://ge.globo.com/futebol-americano/nfl/noticia/2026/12/25/bears-vencem-packers-no-natal-confirmam-vaga-nos-playoffs-e-complicam-rival-na-nfl.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-25T21:32:15Z",
-      "topic": "esportes",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/ximywenldVbEDlyK7Toslg1Phus=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/p/f/vyDrk9Sz6Fxb7R6lXmHg/2026-12-25t180303z-549630444-mt1usatoday30660784-rtrmadp-3-nfl-green-bay-packers-at-chicago-bears.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Com fim de jogo emocionante, equipe de Chicago vence em casa e praticamente elimina o time de Green Bay da briga pela pós-temporada.",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
     },
     {
       "id": "2fa71082cd36f62c7d8a",
@@ -11382,25 +11365,6 @@
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "500ac4a324ff4729dbbe",
-      "title": "River Plate goleia Belgrano e é campeão na Argentina com golaço de ex-Botafogo e confusão; vídeo",
-      "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/19/river-plate-goleia-belgrano-e-e-campeao-na-argentina-com-golaco-de-ex-botafogo-e-confusao.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-20T00:20:12Z",
-      "topic": "futebol",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/JXxkVXdLlLAyXNOs7Kl1teF_PUo=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/A/8/eq5KylRjCeswGYBwhO6A/2026-12-19t235323z-3437288-up1emcj1ucxgn-rtrmadp-3-soccer-argentina-bel-riv.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "world-espn-16"
-      ],
-      "sourceBrief": "Time dirigido por Leonardo Ponzio leva o Trofeo de Campeones, disputa que envolve os vencedores dos torneios Apertura e Clausura do Campeonato Argentino.",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
     }
   ],
   "timePolicyVersion": 1
