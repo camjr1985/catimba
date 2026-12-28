@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-28T02:12:15.366Z",
+  "updatedAt": "2026-12-28T03:17:31.071Z",
   "coverage": [
     {
       "competition": "brasileirao",
@@ -13,7 +13,7 @@
           "phaseName": "Fase Única",
           "roundsExpected": 38,
           "roundsFetched": 38,
-          "roundsReused": 0,
+          "roundsReused": 38,
           "documents": 380,
           "failedRounds": [],
           "roundResults": [
@@ -305,14 +305,14 @@
           "roundResults": [
             {
               "round": 1,
-              "checkedAt": "2026-12-28T02:11:48.654Z",
+              "checkedAt": "2026-12-28T03:17:26.317Z",
               "available": true,
               "documents": 0,
               "lastMatchDate": null
             },
             {
               "round": 2,
-              "checkedAt": "2026-12-28T02:11:48.642Z",
+              "checkedAt": "2026-12-28T03:17:26.776Z",
               "available": true,
               "documents": 0,
               "lastMatchDate": null
@@ -333,7 +333,7 @@
           "phaseName": "Playoff de Acesso",
           "roundsExpected": 2,
           "roundsFetched": 2,
-          "roundsReused": 0,
+          "roundsReused": 2,
           "documents": 4,
           "failedRounds": [],
           "roundResults": [
@@ -359,7 +359,7 @@
           "phaseName": "1ª Fase",
           "roundsExpected": 38,
           "roundsFetched": 38,
-          "roundsReused": 0,
+          "roundsReused": 38,
           "documents": 380,
           "failedRounds": [],
           "roundResults": [
@@ -645,7 +645,7 @@
           "phaseName": "Final",
           "roundsExpected": 2,
           "roundsFetched": 2,
-          "roundsReused": 0,
+          "roundsReused": 2,
           "documents": 2,
           "failedRounds": [],
           "roundResults": [
@@ -671,7 +671,7 @@
           "phaseName": "1ª Fase",
           "roundsExpected": 19,
           "roundsFetched": 19,
-          "roundsReused": 14,
+          "roundsReused": 19,
           "documents": 190,
           "failedRounds": [],
           "roundResults": [
@@ -1153,21 +1153,14 @@
       "season": "2027",
       "sourceUrl": "https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-c/2027",
       "available": false,
-      "error": "fetch failed [ECONNRESET]"
-    },
-    {
-      "competition": "brasileirao-d",
-      "season": "2026",
-      "sourceUrl": "https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-d/2026",
-      "available": false,
-      "error": "fetch failed [ECONNRESET]"
+      "error": "The CBF page did not confirm competition and season."
     },
     {
       "competition": "brasileirao-d",
       "season": "2027",
       "sourceUrl": "https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-d/2027",
       "available": false,
-      "error": "fetch failed [ECONNRESET]"
+      "error": "The CBF page did not confirm competition and season."
     }
   ],
   "items": [
@@ -9967,7 +9960,7 @@
       "paidAttendance": null,
       "grossRevenueBRL": null,
       "financialStatus": "document-link-only",
-      "financialCheckedAt": "2026-12-27T18:00:10.690Z",
+      "financialCheckedAt": "2026-12-28T03:17:46.643Z",
       "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
@@ -9994,7 +9987,7 @@
       "paidAttendance": null,
       "grossRevenueBRL": null,
       "financialStatus": "document-link-only",
-      "financialCheckedAt": "2026-12-27T18:00:10.690Z",
+      "financialCheckedAt": "2026-12-28T03:17:46.643Z",
       "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
@@ -10021,7 +10014,7 @@
       "paidAttendance": null,
       "grossRevenueBRL": null,
       "financialStatus": "document-link-only",
-      "financialCheckedAt": "2026-12-27T18:00:10.690Z",
+      "financialCheckedAt": "2026-12-28T03:17:46.643Z",
       "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
@@ -10048,7 +10041,7 @@
       "paidAttendance": null,
       "grossRevenueBRL": null,
       "financialStatus": "document-link-only",
-      "financialCheckedAt": "2026-12-27T18:00:10.690Z",
+      "financialCheckedAt": "2026-12-28T03:17:46.643Z",
       "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
@@ -10075,7 +10068,7 @@
       "paidAttendance": null,
       "grossRevenueBRL": null,
       "financialStatus": "document-link-only",
-      "financialCheckedAt": "2026-12-27T18:00:10.690Z",
+      "financialCheckedAt": "2026-12-28T03:17:46.643Z",
       "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
@@ -10102,7 +10095,7 @@
       "paidAttendance": null,
       "grossRevenueBRL": null,
       "financialStatus": "document-link-only",
-      "financialCheckedAt": "2026-12-27T18:00:10.690Z",
+      "financialCheckedAt": "2026-12-28T03:17:46.643Z",
       "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
@@ -10129,7 +10122,7 @@
       "paidAttendance": null,
       "grossRevenueBRL": null,
       "financialStatus": "document-link-only",
-      "financialCheckedAt": "2026-12-27T18:00:10.690Z",
+      "financialCheckedAt": "2026-12-28T03:17:46.643Z",
       "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
@@ -10156,7 +10149,7 @@
       "paidAttendance": null,
       "grossRevenueBRL": null,
       "financialStatus": "document-link-only",
-      "financialCheckedAt": "2026-12-27T18:00:10.690Z",
+      "financialCheckedAt": "2026-12-28T03:17:46.643Z",
       "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
@@ -10183,7 +10176,7 @@
       "paidAttendance": null,
       "grossRevenueBRL": null,
       "financialStatus": "document-link-only",
-      "financialCheckedAt": "2026-12-27T18:00:10.690Z",
+      "financialCheckedAt": "2026-12-28T03:17:46.643Z",
       "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
@@ -10210,7 +10203,7 @@
       "paidAttendance": null,
       "grossRevenueBRL": null,
       "financialStatus": "document-link-only",
-      "financialCheckedAt": "2026-12-27T18:00:10.690Z",
+      "financialCheckedAt": "2026-12-28T03:17:46.643Z",
       "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
@@ -20303,7 +20296,7 @@
       "paidAttendance": null,
       "grossRevenueBRL": null,
       "financialStatus": "document-link-only",
-      "financialCheckedAt": "2026-12-27T18:00:10.690Z",
+      "financialCheckedAt": "2026-12-28T03:17:46.643Z",
       "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
@@ -20330,7 +20323,7 @@
       "paidAttendance": null,
       "grossRevenueBRL": null,
       "financialStatus": "document-link-only",
-      "financialCheckedAt": "2026-12-27T18:00:10.690Z",
+      "financialCheckedAt": "2026-12-28T03:17:46.643Z",
       "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
@@ -41039,11 +41032,11 @@
     }
   ],
   "financialCoverage": {
-    "checkedAt": "2026-12-28T02:12:32.786Z",
+    "checkedAt": "2026-12-28T03:17:46.643Z",
     "parserVersion": "official-pdf-1",
-    "attempted": 10,
+    "attempted": 12,
     "parsed": 0,
-    "failed": 10,
+    "failed": 12,
     "maxPdfs": 12,
     "scope": "registered-official-documents-only"
   }
