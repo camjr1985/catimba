@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-28T08:50:14Z",
+  "updatedAt": "2026-12-28T09:43:21Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-28T08:50:14Z",
+      "lastSuccessAt": "2026-12-28T09:43:21Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-28T08:50:14Z",
+      "lastSuccessAt": "2026-12-28T09:43:21Z",
       "error": null
     }
   ],
@@ -1911,6 +1911,25 @@
         "botafogo"
       ],
       "sourceBrief": "Meia estava emprestado ao time alagoano e pertence ao Boavista, que pede R$ 3 milhões. Proposta deve ser feita assim que Rodrigo Caetano assumir.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "9968a8a2fa66d5a227e8",
+      "title": "Tuma faz balanço da gestão do Conselho do Corinthians: \"Não me arrependo, mas saio frustrado\"",
+      "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/28/tuma-faz-balanco-da-gestao-do-conselho-do-corinthians-nao-me-arrependo-mas-saio-frustrado.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-28T07:00:01Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/gYrXNRsIu1EZxr5zoelnYjB928I=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/B/a/piqEy7SmGdMhdGSYsgOg/20261217-220950581-ios.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "corinthians"
+      ],
+      "sourceBrief": null,
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
