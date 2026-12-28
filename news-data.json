@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-28T09:52:23Z",
+  "updatedAt": "2026-12-28T10:58:10Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-28T09:52:23Z",
+      "lastSuccessAt": "2026-12-28T10:58:10Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-28T09:52:23Z",
+      "lastSuccessAt": "2026-12-28T10:58:10Z",
       "error": null
     }
   ],
@@ -1767,6 +1767,82 @@
     }
   ],
   "items": [
+    {
+      "id": "0ef5bd28bc81e6521834",
+      "title": "Saiba o que falta para a aprovação dos laudos do estádio Felipão, casa do Altos em 2027",
+      "url": "https://ge.globo.com/pi/futebol/noticia/2026/12/28/saiba-o-que-falta-para-a-aprovacao-dos-laudos-do-estadio-felipao-casa-do-altos-em-2027.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-28T10:31:54Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/9Mqi5-Dip5zlg15ePLwT4GS6Y68=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/Q/8/cuB6WhSRiWjtjgVSBWBg/screenshot-3.png",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-53914"
+      ],
+      "sourceBrief": "Corpo de Bombeiros e Vigilância Sanitária realizam inspeções e apontam ajustes para a validação dos documentos; FFP faz próxima vistoria no dia 5 de janeiro.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "db39f27c44d8148ab63c",
+      "title": "Comercial estima custo mensal de R$ 350 mil para disputa da Série A4 do Paulista",
+      "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/futebol/times/comercial-sp/noticia/2026/12/28/comercial-estima-custo-mensal-de-r-350-mil-para-disputa-da-serie-a4-do-paulista.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-28T10:00:00Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/0Q1m-OxF3m4L1geQWkavjUKX7eI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2024/1/k/BEzzRARlWuLgt71ikLzg/joia1.png",
+      "imageCredit": null,
+      "clubIds": [
+        "ge-297"
+      ],
+      "sourceBrief": "Sócio da futura SAF explica que orçamento inclui logística e projeto; elenco de Valmir Israel se apresenta em 4 de janeiro.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "346c29439957b7540dbc",
+      "title": "Elenco, investimento, base e mais: veja desafios do novo diretor de futebol do Bahia",
+      "url": "https://ge.globo.com/ba/futebol/times/bahia/noticia/2026/12/28/elenco-investimento-base-e-mais-veja-desafios-do-novo-diretor-de-futebol-do-bahia.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-28T09:51:29Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/EcJQPPPV0YqHkImUOLcHwlyQROI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/c/l/flu85yT8As343i2AvpdQ/gemini-generated-image-2122dd3b116fc142-696x522.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "bahia"
+      ],
+      "sourceBrief": "Andreu Freixes é anunciado como substituto de Cadu Santoro.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "e170069723008e708fd7",
+      "title": "Força, estilo moderno e problemas físicos: conheça Terán, zagueiro acertado com o Vitória",
+      "url": "https://ge.globo.com/ba/futebol/times/vitoria/noticia/2026/12/28/forca-estilo-moderno-e-problemas-fisicos-conheca-teran-zagueiro-acertado-com-o-vitoria.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-28T09:48:19Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/1scfu6GUl5n8a23esTfT-r1qE3U=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/m/8/QTSNCaRbeuFdMiPOz0yA/agif26042619591662.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "vitoria"
+      ],
+      "sourceBrief": "Em fim de contrato com o Athletico-PR, colombiano tem acerto para defender o Vitória em 2026.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
     {
       "id": "49156bdb6ebfcc5627cf",
       "title": "Ex-Arsenal diz que Vini Jr. usou clube para melhorar contrato com o Real Madrid",
@@ -6311,23 +6387,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "6416636bf43d1a189de4",
-      "title": "Ecus acerta a contratação do zagueiro Maykon Ramos, ex-Paulista, para a Série A4 de 2027",
-      "url": "https://ge.globo.com/sp/mogi-das-cruzes-suzano/futebol/times/ecus/noticia/2026/12/25/ecus-acerta-a-contratacao-do-zagueiro-maykon-ramos-ex-paulista-para-a-serie-a4-de-2027.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-25T12:00:00Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/ro14JXqF9kyK9Sfeu5wSwI8wQPU=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/p/U/ZncRfvQ6KhOmoL424wKw/saveclip.app-504287918-18375283510123562-5127645876744899905-n.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Jogador é o 18º nome confirmado no elenco para a disputa da quarta divisão do estadual.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "5f4b63d568b8d4047d79",
       "title": "Tombense confirma João Vítor e Juanzin e anuncia outros dois reforços para 2027",
       "url": "https://ge.globo.com/mg/zona-da-mata-centro-oeste/futebol/times/tombense/noticia/2026/12/25/tombense-confirma-joao-vitor-e-juanzin-e-anuncia-outros-dois-reforcos-para-2027.ghtml",
@@ -10466,26 +10525,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "10a045d0448479f1ac4f",
-      "title": "Bahia encaminha a contratação de Wagner Leonardo, zagueiro do Grêmio; veja detalhes",
-      "url": "https://ge.globo.com/ba/futebol/noticia/2026/12/22/bahia-encaminha-a-contratacao-de-wagner-leonardo-zagueiro-do-gremio-veja-detalhes.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-22T07:43:40Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/LHj_KuCjmE7M6VYNrZo7JvV3zSQ=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/2/D/yaiPwmRBG0OY0HC2lIZg/55435677214-3b09aa2fdc-k.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "bahia",
-        "gremio"
-      ],
-      "sourceBrief": "Pedido do técnico Rogério Ceni, zagueiro é desejo antigo do clube e já se envolveu em polêmica.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "2ab8062e10d153ea83c0",
       "title": "Botafogo-PB muda perfil de reforços e reduz média de idade do elenco para a temporada 2027",
       "url": "https://ge.globo.com/pb/futebol/times/botafogo-pb/noticia/2026/12/22/botafogo-pb-muda-perfil-de-reforcos-e-reduz-media-de-idade-do-elenco-para-a-temporada-2027.ghtml",
@@ -11173,25 +11212,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "7cb306c1eb5477505d44",
-      "title": "Vitória vai fazer pré-temporada em novo CT do clube; veja imagens",
-      "url": "https://ge.globo.com/ba/futebol/times/vitoria/noticia/2026/12/21/vitoria-vai-fazer-pre-temporada-em-novo-ct-do-clube-veja-imagens.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-21T14:40:39Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/8V0c_2MoZDhjkajO1iI4JuT045Q=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/i/I/mB1jAKTGGuk8yGk7IISg/whatsapp-image-2026-10-09-at-15.09.31.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "vitoria"
-      ],
-      "sourceBrief": "Diretoria vai iniciar a temporada utilizando a estrutura do Rubro-Negro.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "3c470ac7c1d6395ec547",
       "title": "Maguary acerta realização de dois amistosos de pré-temporada",
       "url": "https://ge.globo.com/pe/caruaru-regiao/futebol/times/maguary/noticia/2026/12/21/maguary-acerta-realizacao-de-dois-amistosos-de-pre-temporada.ghtml",
@@ -11434,25 +11454,6 @@
         "cbf-20038"
       ],
       "sourceBrief": "Léo Mendes aponta momento crucial no revés por 3 a 1 e explica exposição no fim após expulsão de Brenda na decisão do Paulista.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "a8b4c61a18c467a1cd96",
-      "title": "Tombense anuncia goleiro e confirma volta de zagueiro para 2027",
-      "url": "https://ge.globo.com/mg/zona-da-mata-centro-oeste/futebol/times/tombense/noticia/2026/12/21/tombense-anuncia-goleiro-e-confirma-volta-de-zagueiro-para-2027.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-21T10:08:13Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/N7-93sS4MPlXkL6PO_sLKYtn0do=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/q/T/oGmAGlQpaS9G3tl2fjaw/jfvl.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-34027"
-      ],
-      "sourceBrief": "Níccolas Zardo e João Vítor Lima são oficializados pelo Gavião para temporada.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
