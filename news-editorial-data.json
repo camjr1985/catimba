@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-28T09:48:33.100Z",
+  "updatedAt": "2026-12-28T09:56:46.299Z",
   "items": [
     {
       "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/novorizontino/noticia/2026/11/30/novorizontino-oficializa-renovacao-com-o-tecnico-enderson-moreira.ghtml",
@@ -2140,6 +2140,20 @@
       "generatedAt": "2026-12-28T09:48:33.100Z"
     },
     {
+      "url": "https://ge.globo.com/futebol/times/sao-paulo/noticia/2026/12/28/como-esta-o-elenco-do-sao-paulo-veja-quem-deve-se-reapresentar-no-dia-2-de-janeiro.ghtml",
+      "paragraphs": [
+        "O São Paulo prepara seu elenco para a próxima temporada, com cerca de 30 jogadores se reapresentando em 2 de janeiro.",
+        "O técnico Rafael Guanaes e o diretor Cícero Souza trabalham na equipe para seu primeiro jogo no Morumbi no dia 10."
+      ],
+      "summaryMethod": "catimba-local-summary-v1",
+      "sourceTitle": "Como está o elenco do São Paulo? Veja quem deve se reapresentar no dia 2 de janeiro",
+      "sourcePublishedAt": "2026-12-28T07:00:01Z",
+      "sourceContentSha256": "c2938c1c517243a5e853e16bf0f2a1b63f43d3db4af74cbe453f94fae30547c7",
+      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
+      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
+      "generatedAt": "2026-12-28T09:56:46.299Z"
+    },
+    {
       "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/28/ex-arsenal-diz-que-vini-jr-usou-clube-para-melhorar-contrato-com-o-real-madrid.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -2174,12 +2188,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Treinador uruguaio terá reuniões com diferentes departamentos no Ninho do Urubu para acelerar o planejamento para 2027."
-    },
-    {
-      "url": "https://ge.globo.com/futebol/times/sao-paulo/noticia/2026/12/28/como-esta-o-elenco-do-sao-paulo-veja-quem-deve-se-reapresentar-no-dia-2-de-janeiro.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Cícero Souza e Rafael Guanaes seguem moldando o elenco, mas algumas decisões serão tomadas somente depois da reapresentação."
     },
     {
       "url": "https://ge.globo.com/gato-mestre/noticia/2026/12/28/janela-da-serie-a-tem-o-menor-volume-de-contratacoes-da-historia-veja-a-lista-de-reforcos.ghtml",
