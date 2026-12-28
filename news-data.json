@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-27T23:14:02Z",
+  "updatedAt": "2026-12-28T01:22:23Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-27T23:14:02Z",
+      "lastSuccessAt": "2026-12-28T01:22:23Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-27T23:14:02Z",
+      "lastSuccessAt": "2026-12-28T01:22:23Z",
       "error": null
     }
   ],
@@ -1768,6 +1768,95 @@
   ],
   "items": [
     {
+      "id": "dc77bbb5fcd2f9058b36",
+      "title": "CBAt pede antecipação da largada da São Silvestre em duas horas devido à previsão de calor intenso",
+      "url": "https://ge.globo.com/atletismo/noticia/2026/12/27/por-conta-do-calor-cbat-solicita-antecipacao-da-largada-da-sao-silvestre-em-duas-horas.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-28T00:57:04Z",
+      "topic": "esportes",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/V2QF6uY-bvfcRqBAX4it93ED0VI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2025/z/v/PmKI6yQJypyMya6Ux0Qw/rib4841.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Confederação Brasileira de Atletismo manifestou preocupação com a segurança dos corredores e, caso a recomendação seja aceita, a primeira largada passaria para as 5h25.",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
+      "id": "5a137193640a4cbf2f7f",
+      "title": "Fernando Mendoza lidera Raiders sobre os Titans e vence duelo à parte contra Cam Ward",
+      "url": "https://ge.globo.com/futebol-americano/nfl/noticia/2026/12/27/fernando-mendoza-lidera-raiders-sobre-os-titans-e-vence-duelo-a-parte-contra-cam-ward.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-28T00:19:12Z",
+      "topic": "esportes",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/V-GKnFRF_evkfFuu9B-ywNkS5iE=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/J/j/xhQHhhSMOSfjjQuGAIcA/2026-12-27t180800z-675298494-mt1usatoday30667699-rtrmadp-3-nfl-tennessee-titans-at-las-vegas-raiders.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Quarterback de Las Vegas comanda vitória e ainda leva a melhor no duelo entre as duas primeiras escolhas gerais dos últimos Drafts da NFL.",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
+      "id": "e19801fe4997b87334f1",
+      "title": "Inter encaminha acerto com zagueiro ex-Palmeiras que estava em Israel",
+      "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/27/inter-encaminha-acerto-com-zagueiro-ex-palmeiras-que-estava-em-israel.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-28T00:04:37Z",
+      "topic": "palmeiras",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/O8Rs1Pit_O9CcrTZl6cPfNHIeJ0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/B/I/n7UVqBSxGRrUleOasGBw/saveclip.app-649074496-17911234935340764-7653096006532454005-n.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "internacional"
+      ],
+      "sourceBrief": "Jogador passa por exames antes de assinar contrato.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "58fec49648c017c0ffa3",
+      "title": "Brostel destaca comprometimento do Estrela e promete equipe competitiva contra a Desportiva",
+      "url": "https://ge.globo.com/es/futebol/times/estrela-do-norte/noticia/2026/12/27/brostel-destaca-comprometimento-do-estrela-e-promete-equipe-competitiva-contra-a-desportiva.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-27T23:58:59Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/W_Fcs8djEqXymkdPby9rryhMtZQ=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/T/M/pM1GeiSyO0EezKeTEq3Q/imagem-gerada-1-8-.png",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Treinador afirma que Alvinegro vai buscar a vitória no Troféu Camilo Cola, apesar de ainda estar em processo de preparação para o Campeonato Capixaba 2027.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "a49e0122c206eb0093c7",
+      "title": "Capitão do Mirassol, João Victor é vendido para o futebol japonês",
+      "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/mirassol/noticia/2026/12/27/capitao-do-mirassol-joao-victor-e-vendido-para-o-futebol-japones.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-27T23:26:27Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/cl0MdjGu7T2vrlmaaDt09kHQ8V0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/z/X/dn33KCTB6nUGekAERQ7Q/afp-20260408-a77t4bj-v1-highres-fbllibertadoresmirassollanus.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "mirassol"
+      ],
+      "sourceBrief": "Zagueiro de 29 anos é negociado com o Shimizu S-Pulse, da J-League, a primeira divisão do Japão.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
       "id": "5fb0d25359352ac28034",
       "title": "Aos 40 anos, Monique e Michelle Pavão lançam projeto de formação de jovens atletas",
       "url": "https://ge.globo.com/volei/noticia/2026/12/27/aos-40-anos-monique-e-michelle-pavao-lancam-projeto-de-formacao-de-jovens-atletas.ghtml",
@@ -2270,7 +2359,7 @@
       "clubIds": [
         "mirassol"
       ],
-      "sourceBrief": "Elenco que será comandado pelo técnico Mozart tem 20 jogadores remanescentes de 2026; veja lista.",
+      "sourceBrief": "Elenco que será comandado pelo técnico Mozart tem 19 jogadores remanescentes de 2026; veja lista.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -3603,40 +3692,6 @@
       "author": null,
       "displayTimeZone": "Europe/Lisbon",
       "displayTimeZoneLabel": "Lisboa"
-    },
-    {
-      "id": "f975ee233933596b9689",
-      "title": "Veja os destaques do esporte no Diário TV 1ª Edição deste sábado, 26 de dezembro",
-      "url": "https://ge.globo.com/sp/mogi-das-cruzes-suzano/noticia/2026/12/27/veja-os-destaques-do-esporte-no-diario-tv-1a-edicao-deste-sabado-26-de-dezembro.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-27T03:01:00Z",
-      "topic": "esportes",
-      "region": "brasil",
-      "imageUrl": null,
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Confira as atrações esportivas na edição de 26/12/2026 do Diário TV 1ª Edição.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "84017c61aea584c15244",
-      "title": "Mogi x Pato Basquete pelo NBB: horário e onde assistir ao vivo",
-      "url": "https://ge.globo.com/sp/mogi-das-cruzes-suzano/basquete/nbb/noticia/2026/12/27/mogi-x-pato-basquete-pelo-nbb-horario-e-onde-assistir-ao-vivo.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-27T03:00:00Z",
-      "topic": "esportes",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/0Y33hpUX1fyM_lCvOiEn7g3miWs=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2025/U/J/FZWb68SuCFf4hozWrx0g/54827811512-fbcd230563-k.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Equipes jogam neste domingo (2), às 17h, em Mogi das Cruzes.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
     },
     {
       "id": "178db588bb7118dddc4f",
@@ -5954,23 +6009,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "b55efba5640abb010e88",
-      "title": "De saída do Grêmio, Giovaninha faz balanço positivo da passagem pelo clube: “Saio de lá muito feliz”",
-      "url": "https://ge.globo.com/sp/mogi-das-cruzes-suzano/futebol/noticia/2026/12/25/de-saida-do-gremio-giovaninha-faz-balanco-positivo-da-passagem-pelo-clube-saio-de-la-muito-feliz.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-25T10:00:01Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/TELdne-WwBZ4T-WdlsCuBkMwqu8=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/l/s/WQJ5z0QJ6e384D49p3Jg/clip-9.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Terceira maior artilheira da história das Mosqueteiras, atacante de Mogi das Cruzes encerra ciclo de três temporadas com 83 jogos e 30 gols.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "d909e98831d585a1ac12",
       "title": "Klopp é surpreendido com mensagem de Guardiola durante entrevista: \"Estou muito chateado com você\"",
       "url": "https://ge.globo.com/futebol/futebol-internacional/futebol-ingles/noticia/2026/12/25/klopp-e-surpreendido-com-mensagem-de-guardiola-durante-entrevista-estou-muito-chateado-com-voce.ghtml",
@@ -6346,23 +6384,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "19f173639a5ab77bf248",
-      "title": "Papai Noel, atende aí! Torcedores revelam o que gostariam de ganhar para seus times no Natal",
-      "url": "https://ge.globo.com/pb/futebol/noticia/2026/12/24/papai-noel-atende-ai-torcedores-revelam-o-que-gostariam-de-ganhar-para-seus-times-no-natal.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-24T20:19:38Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/42qkV7YDWVnyGRiLeLAlPKu9Coo=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/p/m/RB8YrcRRC4Ypxtf1CkHw/natal-desportivo-em-colagem-festiva.png",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Torcedores de Botafogo-PB, Campinense e clubes de outros estados contam quais são os desejos para a temporada de 2027.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "013750e55f5bcfb6aac8",
       "title": "Saída de Jajá reconstrói ataque do Remo para a temporada 2027; veja nomes e números",
       "url": "https://ge.globo.com/pa/futebol/times/remo/noticia/2026/12/24/saida-de-jaja-reconstroi-ataque-do-remo-para-a-temporada-2027-veja-nomes-e-numeros.ghtml",
@@ -6627,25 +6648,6 @@
       "author": null,
       "impactStartedAt": "2026-12-24T23:22:37.263Z",
       "impactUntil": "2026-12-26T23:22:37.263Z",
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "edd7f5beb6afe5ac7089",
-      "title": "Anatomia da queda: os caminhos para a reconstrução do Inter",
-      "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/24/anatomia-da-queda-os-caminhos-para-a-reconstrucao-do-inter.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-24T17:56:54Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/-ULxFUD_zgrktc1cYFTwETNBpZg=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/U/t/FfFTMcT2eS7mQFOdImEQ/55715883549-a851574cd7-k.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "internacional"
-      ],
-      "sourceBrief": "No último capítulo da série, especialistas indicam o que o Internacional precisa fazer para se reorganizar não só na Série B, mas para o futuro.",
-      "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
     },
@@ -11225,25 +11227,6 @@
         "cbf-20029"
       ],
       "sourceBrief": "Papão enfrenta o Luminense no próximo domingo (27), no CT Pereira dos Santos, em mais um compromisso da preparação para a temporada 2027.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "1ffa4b6edc502a53162d",
-      "title": "Mirassol anuncia desconto de 50% no Passaporte 2027 para mulheres e crianças",
-      "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/mirassol/noticia/2026/12/21/mirassol-anuncia-desconto-de-50percent-no-passaporte-2027-para-mulheres-e-criancas.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-21T13:12:01Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/5HdqtxSVygFb7ypFcW8fSwohrEw=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/W/T/AALb4IQH2ksWjiHSytWQ/ge1-1-.png",
-      "imageCredit": null,
-      "clubIds": [
-        "mirassol"
-      ],
-      "sourceBrief": "Promoção é válida para o setor de arquibancada descoberta; torcedores que já adquiriram o pacote terão direito ao reembolso parcial.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
