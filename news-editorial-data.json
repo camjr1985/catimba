@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-28T10:58:10.000Z",
+  "updatedAt": "2026-12-28T12:25:18.644Z",
   "items": [
     {
       "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/novorizontino/noticia/2026/11/30/novorizontino-oficializa-renovacao-com-o-tecnico-enderson-moreira.ghtml",
@@ -2154,6 +2154,76 @@
       "generatedAt": "2026-12-28T09:56:46.299Z"
     },
     {
+      "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/28/seedorf-conta-bastidores-da-reacao-do-corinthians-e-diz-que-luta-contra-o-racismo-motivou-volta.ghtml",
+      "paragraphs": [
+        "Técnico Clarence Seedorf relatou como motivou jogadores do Corinthians a evitar o rebaixamento, citando estratégias como uso de troféus e música.",
+        "Encontrou um grupo humano de alta qualidade, mas um pouco desconectado, e trabalhou para resgatar a confiança dos jogadores."
+      ],
+      "summaryMethod": "catimba-local-summary-v1",
+      "sourceTitle": "Seedorf conta bastidores da reação do Corinthians e diz que luta contra o racismo motivou volta",
+      "sourcePublishedAt": "2026-12-28T12:00:49Z",
+      "sourceContentSha256": "cb4d3c3bc05b5491c1d2a706dad00660d2a311518cb135113bdd8bd48775d6a1",
+      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
+      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
+      "generatedAt": "2026-12-28T12:23:59.106Z"
+    },
+    {
+      "url": "https://ge.globo.com/futebol/times/flamengo/noticia/2026/12/28/papa-inicia-trabalho-presencial-no-flamengo-e-acelera-planejamento-de-2027-veja-os-primeiro-passos.ghtml",
+      "paragraphs": [
+        "O técnico Joaquín Papa começa o trabalho presencial no Flamengo nesta segunda-feira. Ele já conversou com jogadores e o novo coordenador técnico Eduardo Barroca sobre os planos para 2027.",
+        "Agora, Papa se dedica a reuniões com departamentos e planejamento antes da reapresentação do elenco em 4 de janeiro."
+      ],
+      "summaryMethod": "catimba-local-summary-v1",
+      "sourceTitle": "Papa inicia trabalho presencial no Flamengo e acelera planejamento de 2027; veja os primeiro passos",
+      "sourcePublishedAt": "2026-12-28T07:00:01Z",
+      "sourceContentSha256": "17d961c3b87a4bd46250eb4c63f212dba8bdb90641c8c8d1bec2ee173c544bb5",
+      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
+      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
+      "generatedAt": "2026-12-28T12:25:18.644Z"
+    },
+    {
+      "url": "https://ge.globo.com/basquete/nba/noticia/2026/12/28/gui-santos-marca-seu-primeiro-duplo-duplo-da-temporada-em-vitoria-dos-warriors.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Aos 24 anos, brasileiro soma 14 pontos e 10 rebotes na vitória do Golden State Warriors sobre o Minnesota Timberwolves por 105 a 104."
+    },
+    {
+      "url": "https://ge.globo.com/ac/futebol/times/humaita/noticia/2026/12/28/retro-humaita-vexame-na-serie-d-e-ausencia-nos-estaduais-de-base-marcam-temporada.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Na base, time fica fora de todos os estaduais."
+    },
+    {
+      "url": "https://ge.globo.com/to/futebol/times/araguaina/noticia/2026/12/28/retrospectiva-2026-araguaina-comeca-mal-e-fecha-ano-sem-calendario-para-2027.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Tourão do Norte iniciou a temporada defendendo o título do Tocantinense, mas amargou eliminações precoces e ficou sem vagas nacionais para o ano que vem."
+    },
+    {
+      "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/28/inter-revela-procura-de-clubes-por-alan-patrick-e-reconhece-salario-acima-do-orcamento.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Inter tem dificuldade para ter o meia em 2027, mas não descarta permanência."
+    },
+    {
+      "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/28/messi-responde-a-carta-comovente-de-menina-de-11-anos-que-pediu-ajuda-para-vitimas-de-enchente.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Moradora de Corrientes, na Argentina, Antonella escreveu ao craque para pedir doações às famílias atingidas pelas inundações na região."
+    },
+    {
+      "url": "https://ge.globo.com/pb/futebol/noticia/2026/12/28/esporte-de-patos-e-nacional-ficam-no-empate-em-amistoso-quente-no-jose-cavalcanti.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Duelo disputado nesse domingo (27) foi o primeiro teste das equipes de olho no Paraibano 2027."
+    },
+    {
+      "url": "https://ge.globo.com/pb/futebol/times/botafogo-pb/noticia/2026/12/28/retrospectiva-2026-botafogo-pb-quebra-jejum-de-titulos-mas-deixa-acesso-escapar-outra-vez.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Problemas financeiros e administrativos da SAF comandada por Fillipe Félix também marcaram o ano do Alvinegro da Estrela Vermelha."
+    },
+    {
       "url": "https://ge.globo.com/pi/futebol/noticia/2026/12/28/saiba-o-que-falta-para-a-aprovacao-dos-laudos-do-estadio-felipao-casa-do-altos-em-2027.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -2206,12 +2276,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Brasileiro brilha em seu retorno ao time titular do Chelsea neste domingo."
-    },
-    {
-      "url": "https://ge.globo.com/futebol/times/flamengo/noticia/2026/12/28/papa-inicia-trabalho-presencial-no-flamengo-e-acelera-planejamento-de-2027-veja-os-primeiro-passos.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Treinador uruguaio terá reuniões com diferentes departamentos no Ninho do Urubu para acelerar o planejamento para 2027."
     },
     {
       "url": "https://ge.globo.com/gato-mestre/noticia/2026/12/28/janela-da-serie-a-tem-o-menor-volume-de-contratacoes-da-historia-veja-a-lista-de-reforcos.ghtml",
@@ -2584,12 +2648,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Oposta turca e ponteiro polonês encabeçam o top-10 da Volleyball World, que tem Gabi em sexto e Julia Bergmann em oitavo."
-    },
-    {
-      "url": "https://ge.globo.com/basquete/nbb/noticia/2026/12/27/cruzeiro-vence-o-botafogo-de-virada-no-nbb.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Em duelo decisivo por uma vaga na Copa Super 8, equipe mineira virou no segundo quarto e segue viva na briga pelo G8 da competição."
     },
     {
       "url": "https://ge.globo.com/sc/futebol/times/avai/noticia/2026/12/27/avai-contrata-zagueiro-colombiano-para-2027.ghtml",
@@ -3480,12 +3538,6 @@
       "excerpt": "Jogador de 29 anos chega após defender o São Bernardo e fará sua terceira passagem pelo clube de Bauru."
     },
     {
-      "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/25/com-orcamento-reduzido-inter-planeja-mais-espaco-para-a-base-veja-quem-pode-ganhar-chances.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Colorado deve apostar nos jovens para formar o elenco de 2027. Parte do grupo já treina para o Gauchão."
-    },
-    {
       "url": "https://ge.globo.com/pe/futebol/times/nautico/noticia/2026/12/25/zagueiro-contratado-projeta-temporada-de-titulos-e-acesso-pelo-nautico.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -3496,12 +3548,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Cadu Santoro, que estava no Bahia, assina por quatro anos com o Galo; ele assume a vaga de Paulo Bracks, demitido no começo de dezembro."
-    },
-    {
-      "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/25/veja-o-ranking-de-quem-mais-jogou-pelo-corinthians-em-2026.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Gustavo Henrique se destaca com minutos em campo, mesmo tendo menos jogos do que outros jogadores."
     },
     {
       "url": "https://ge.globo.com/futebol/times/cruzeiro/noticia/2026/12/25/independencia-ou-mineirao-cruzeiro-busca-acordo-para-reduzir-gastos-em-2027.ghtml",
@@ -3718,12 +3764,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Entre as mudanças, José Rolim Machado passa a acumular as presidências da Associação e do Conselho de Administração da SAF do Fortaleza Esporte Clube."
-    },
-    {
-      "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/24/brasileira-de-17-anos-e-aprovada-em-testes-para-o-time-b-do-porto.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Meia-atacante Noemi, que já treinou com a seleção sub-15, será a jogadora mais jovem do elenco português."
     },
     {
       "url": "https://ge.globo.com/sp/campinas-e-regiao/futebol/times/ponte-preta/noticia/2026/12/24/ponte-preta-apresenta-novas-camisas-para-2027-veja-fotos.ghtml",
@@ -5020,24 +5060,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Time enfrenta Porto Vitória-ES e Americano no Almeidão; veja dias e horários."
-    },
-    {
-      "url": "https://ge.globo.com/pe/caruaru-regiao/futebol/times/maguary/noticia/2026/12/21/maguary-empata-com-time-alagoano-em-amistoso-de-pre-temporada.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Azulão ficou no empate sem gols com o Murici, em duelo realizado no Arthur Tavares."
-    },
-    {
-      "url": "https://ge.globo.com/sc/futebol/times/chapecoense/noticia/2026/12/21/final-entre-chapecoense-e-atletico-nacional-sera-realizada-em-ia-para-apoiar-familias-das-vitimas-10-anos-depois.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Iniciativa tem site próprio e terá transmissão ao vivo nos canais dos clubes em 26 de janeiro."
-    },
-    {
-      "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/futebol/times/ferroviaria/noticia/2026/12/21/tecnico-da-ferroviaria-lamenta-empate-apos-parada-tecnica-e-exalta-peso-do-palmeiras-na-final.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Léo Mendes aponta momento crucial no revés por 3 a 1 e explica exposição no fim após expulsão de Brenda na decisão do Paulista."
     }
   ]
 }
