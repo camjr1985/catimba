@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T02:45:33Z",
+  "updatedAt": "2026-12-29T03:11:58Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-29T02:45:33Z",
+      "lastSuccessAt": "2026-12-29T03:11:58Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-29T02:45:33Z",
+      "lastSuccessAt": "2026-12-29T03:11:58Z",
       "error": null
     }
   ],
@@ -1768,15 +1768,35 @@
   ],
   "items": [
     {
+      "id": "1264c9818c12ebb04293",
+      "title": "Everton x Manchester City pela Premier League: onde assistir ao vivo e horário",
+      "url": "https://ge.globo.com/futebol/futebol-internacional/futebol-ingles/noticia/2026/12/29/everton-x-manchester-city-pela-premier-league-onde-assistir-ao-vivo-e-horario.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-29T03:00:00Z",
+      "topic": "futebol",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/dXQKv37ngf0ljwLBM1ysPJsU4I0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/O/W/slrsfoRa6N0s22cdmJZQ/2026-12-19t154944z-543496134-up1emcj17yu19-rtrmadp-3-soccer-england-mci-hul.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "world-espn-368",
+        "world-espn-382"
+      ],
+      "sourceBrief": "Equipes se enfrentam em Liverpool, no Hill Dickinson Park, pela 18ª rodada da competição.",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
       "id": "fca4c1bed1149303aeb2",
-      "title": "Donovan Mitchell dá caneta em Jayton Tatum e pontua contra os Celtics; veja",
+      "title": "Donovan Mitchell dá caneta em Jayson Tatum e pontua contra os Celtics; veja",
       "url": "https://ge.globo.com/basquete/nba/noticia/2026/12/28/donovan-mitchell-da-caneta-em-jayton-tatum-e-pontua-contra-os-celtics-veja.ghtml",
       "sourceId": "ge",
       "sourceName": "ge",
       "publishedAt": "2026-12-29T02:24:28Z",
       "topic": "esportes",
       "region": "mundo",
-      "imageUrl": null,
+      "imageUrl": "https://s2-ge.glbimg.com/5r0AZSx24keADlQBukWAYGYxy4M=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/A/E/qGd8dCRI6jNASpXEIAPA/2026-12-29t014842z-669917788-mt1usatoday30674436-rtrmadp-3-nba-cleveland-cavaliers-at-boston-celtics.jpg",
       "imageCredit": null,
       "clubIds": [],
       "sourceBrief": "Equipe de Boston joga em casa e busca a 24ª vitória nesta temporada, sendo 11ª consecutiva.",
@@ -7918,23 +7938,6 @@
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "d909e98831d585a1ac12",
-      "title": "Klopp é surpreendido com mensagem de Guardiola durante entrevista: \"Estou muito chateado com você\"",
-      "url": "https://ge.globo.com/futebol/futebol-internacional/futebol-ingles/noticia/2026/12/25/klopp-e-surpreendido-com-mensagem-de-guardiola-durante-entrevista-estou-muito-chateado-com-voce.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-25T09:00:01Z",
-      "topic": "futebol",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/RBdmGeQsmgHMrA2WLdYdiWNI3Gc=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2024/G/1/jBt1tWRnuzLV230ecsOg/gettyimages-2066115195.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Espanhol brinca com dificuldade para \"descobrir um plano\" para vencer o treinador alemão quando competiam no futebol inglês.",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
     },
     {
       "id": "f7d630f23f61065f7100",
