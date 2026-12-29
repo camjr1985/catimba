@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T18:17:19Z",
+  "updatedAt": "2026-12-29T18:47:00Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-29T18:17:19Z",
+      "lastSuccessAt": "2026-12-29T18:47:00Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-29T18:17:19Z",
+      "lastSuccessAt": "2026-12-29T18:47:00Z",
       "error": null
     }
   ],
@@ -1768,6 +1768,59 @@
   ],
   "items": [
     {
+      "id": "d93737207cb3f0c7db03",
+      "title": "Corrida de Reis 2027: calor antecipa horários de largada por recomendação médica",
+      "url": "https://ge.globo.com/mt/corrida-de-reis/noticia/2026/12/29/corrida-de-reis-2027-calor-antecipa-horarios-de-largada-por-recomendacao-medica.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-29T18:38:57Z",
+      "topic": "esportes",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/trv7QT1LlLKwyYwLk8Fvz5vajuk=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/L/p/BtygR2TbqgtZ7iV5dBkg/whatsapp-image-2026-01-11-at-06.32.31.jpeg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Levantamento climático aponta risco de estresse térmico durante a manhã; atletas devem chegar à concentração a partir das 4h30.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "e53d8f476e27c752401c",
+      "title": "Sul-Mato-Grossense 2027: Federação altera datas de jogos da primeira fase; confira",
+      "url": "https://ge.globo.com/ms/futebol/campeonato-sul-mato-grossense/noticia/2026/12/29/sul-mato-grossense-2027-federacao-altera-datas-de-jogos-da-primeira-fase-confira.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-29T18:29:46Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/1kWoMy0ZfxLIz_eHFaqiRL_elJo=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/l/l/RR3WiWTmSBAwC3CMpgHw/trofeu.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "As alterações foram a pedidos dos clubes mandantes e envolvem Operário-MS, Naviraiense, Ivinhema, Pantanal e Misto-MS.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "8bb41ff091edd3f30af1",
+      "title": "Portuguesa aguarda regularização para anunciar reforços antes do Paulistão",
+      "url": "https://ge.globo.com/futebol/times/portuguesa/noticia/2026/12/29/portuguesa-aguarda-regularizacao-para-anunciar-reforcos-antes-do-paulistao.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-29T18:18:59Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/GB1vubBF0PDmYMZ2kwRfqWye0Qc=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/Q/3/2JeAbYRBCc4JDw8oXdFg/55699445174-f72436b96c-k.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-63521"
+      ],
+      "sourceBrief": "Time de Márcio Zanardi já trabalha com parte dos novos jogadores, mas ainda depende de questões burocráticas para concluir anúncios antes da estreia.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
       "id": "af2c87ea9d252fc7094b",
       "title": "Palmeiras estende vínculo com Laís Melo para temporada de 2027",
       "url": "https://palmeiras.com.br/noticias/palmeiras-estende-vinculo-com-lais-melo-para-temporada-de-2027/",
@@ -2584,7 +2637,7 @@
       "clubIds": [
         "cbf-20037"
       ],
-      "sourceBrief": "Elenco mantém paralisação iniciada na última segunda-feira; jogo-treino de quarta também é cancelado.",
+      "sourceBrief": "Elenco mantém paralisação iniciada na última segunda-feira; presidente Luiz Torrano se manifesta sobre situação e projeta acerto antes da virada do ano.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -3285,23 +3338,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "a77eba17c3bbba28a4e0",
-      "title": "Pinheiros x Franca no NBB: onde assistir ao vivo e horário",
-      "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/basquete/nbb/noticia/2026/12/29/pinheiros-x-franca-no-nbb-onde-assistir-ao-vivo-e-horario.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-29T09:00:00Z",
-      "topic": "esportes",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/GKuR05gPo759fmp8rlUpJIDLKuw=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/M/B/gnIVJ9QoWg58hwvuRtXg/ecp-nbb-pal-x-rio-claro-15.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Times se enfrentam nesta terça-feira, em São Paulo, no último compromisso de 2026 e do primeiro turno.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "031da178b408b5c4df51",
       "title": "Bernabei fica no Inter? Sem voltar aos treinos, lateral tem futuro incerto e aguarda ofertas",
       "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/29/bernabei-fica-no-inter-sem-voltar-aos-treinos-lateral-tem-futuro-incerto-e-aguarda-ofertas.ghtml",
@@ -3654,7 +3690,7 @@
       "clubIds": [
         "cbf-20032"
       ],
-      "sourceBrief": "Galo perde jogadores importantes de 2026, e Luizinho Lopes começa a montar nova base.",
+      "sourceBrief": "CRB perde jogadores importantes de 2026, e Luizinho Lopes começa a montar nova base.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -7209,23 +7245,6 @@
       "author": null,
       "displayTimeZone": "Europe/Lisbon",
       "displayTimeZoneLabel": "Lisboa"
-    },
-    {
-      "id": "6c9a11bc2d736387f9f5",
-      "title": "Edmundo, Bolasie, Loco Abreu e mais: as históricas transferências inesperadas do futebol catarinense",
-      "url": "https://ge.globo.com/sc/futebol/noticia/2026/12/27/edmundo-bolasie-loco-abreu-e-mais-as-historicas-transferencias-inesperadas-do-futebol-catarinense.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-27T11:00:00Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/icxMMLKiCIfyTnVET8DXaWYO8bs=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/g/d/oGV4P7QhGMNpBqdlSVlQ/kleberson-1536x1024.png",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Em época de mercado da bola, relembre transferências que impactaram os clubes de SC.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
     },
     {
       "id": "6d13fe79f6b65c1a1500",
@@ -11003,83 +11022,6 @@
         "cbf-20042"
       ],
       "sourceBrief": "Após problemas com logística da viagem para Pernambuco, Alvinegro consegue novo adversário para amistoso. Jogo contra o Santa Cruz será no Frasqueirão, com portões fechados.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "e5e228d2b968cfd63780",
-      "title": "América-RN premia atletas de 12 modalidades no \"Melhores do Ano\"",
-      "url": "https://ge.globo.com/rn/futebol/times/america-rn/noticia/2026/12/22/america-rn-premia-atletas-de-12-modalidades-no-melhores-do-ano.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-22T18:39:26Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/Yjkan0MKt6BF1GwvfYma8OmudQ0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/x/Z/ftBaVHRY2gxrcBLAdWsg/america.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-62025"
-      ],
-      "sourceBrief": "Clube premia os destaques de 2026. Edson Hulk, do futebol de areia, e Isabella Anselmo, da ginástica rítmica, receberam homenagens especiais.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "ef9ca9da9a312fdb9a5e",
-      "title": "Hercílio Luz realiza jogo-treino com sub-20 do Avaí",
-      "url": "https://ge.globo.com/sc/futebol/times/hercilio-luz/noticia/2026/12/22/hercilio-luz-realiza-jogo-treino-com-sub-20-do-avai.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-22T18:39:20Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/xz8Wmpp9E6ZZz0wP822RHeDJoow=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/q/P/0yWuuSRQCGDib38p5OPw/whatsapp-image-2026-12-22-at-13.57.13.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20058",
-        "ge-3032"
-      ],
-      "sourceBrief": "Essa é a segunda atividade do Leão do Sul na pré-temporada.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "b2b26fb93df55912045c",
-      "title": "Novorizontino anuncia a contratação de Eduardo, ex-Mirassol",
-      "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/novorizontino/noticia/2026/12/22/novorizontino-anuncia-a-contratacao-de-eduardo-ex-mirassol.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-22T18:38:54Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/fGA_D6ibBYNrL7JA7KTktuO4p8I=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/q/5/0qsoeqRFugYDhnHBawSQ/afp-20260813-c4m477b-v1-highres-fbllibertadoresmirassolliga.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-31514"
-      ],
-      "sourceBrief": "Meia de 37 anos assinou contrato de um ano e vai disputar a Série A pelo Tigre.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "9cb3d06f8cd8be805ddb",
-      "title": "Ponte Preta renova contrato de atacante com apenas três jogos em 2026",
-      "url": "https://ge.globo.com/sp/campinas-e-regiao/futebol/times/ponte-preta/noticia/2026/12/22/ponte-preta-renova-contrato-de-atacante-com-apenas-tres-jogos-em-2026.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-22T18:37:50Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/QYdWKcLEl6GiCglUfcZBIvrE4UI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/h/e/RTcKY1TYijLJtBkEHBBA/captura-de-tela-2026-08-13-083225.png",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20037"
-      ],
-      "sourceBrief": "Ampliação de vínculo de Vitor Ribeiro já aparece no BID da CBF.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
