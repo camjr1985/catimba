@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T16:50:06Z",
+  "updatedAt": "2026-12-29T16:57:36Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-29T16:50:06Z",
+      "lastSuccessAt": "2026-12-29T16:57:36Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-29T16:50:06Z",
+      "lastSuccessAt": "2026-12-29T16:57:36Z",
       "error": null
     }
   ],
@@ -1767,6 +1767,25 @@
     }
   ],
   "items": [
+    {
+      "id": "682ef8987c20cb0d1cc1",
+      "title": "Com Benedetti, Botafogo se antecipa a possível saída de Alex Telles em 2027",
+      "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/29/com-benedetti-botafogo-se-antecipa-a-possivel-saida-de-alex-telles-em-2027.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-29T16:52:17Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/pgGTYHFfwL4cYjWWiHdcMqxetpI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/B/4/t1BmyARTeZy6hoVAXOsA/dur-1122.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "botafogo"
+      ],
+      "sourceBrief": "Clube esbarra em alto salário do lateral-esquerdo, que renovou por mais dois anos em 2026; contratação de Benedetti precede uma possível despedida do capitão.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
     {
       "id": "c473129a84ff73800286",
       "title": "Campeonato Potiguar 2027 é lançado com parceria entre FNF e Arena das Dunas",
@@ -5797,25 +5816,6 @@
         "atletico-mg"
       ],
       "sourceBrief": "Meia Victor Hugo tem momento de alta, sofre com lesão e espera recuperar a forma física no início de 2027.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "46da20f14d55336fd20d",
-      "title": "Botafogo mira Crystopher, destaque do CRB, e aposta na boa relação com o Boavista para viabilizar contratação",
-      "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/28/botafogo-mira-crystopher-destaque-do-crb-e-aposta-na-boa-relacao-com-o-boavista-para-viabilizar-contratacao.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-28T07:00:01Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/fhCij1ZA3cUXjPl2vtiRmppyQ9A=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/X/r/yesPQ1Tk2E1IUEjwRU4g/55585827563-0c04c77c0a-k.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "botafogo"
-      ],
-      "sourceBrief": "Meia estava emprestado ao time alagoano e pertence ao Boavista, que pede R$ 3 milhões. Proposta deve ser feita assim que Rodrigo Caetano assumir.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -11114,25 +11114,6 @@
         "cbf-20058"
       ],
       "sourceBrief": "Victor Andrade estreou aos 16 anos e foi chamado de \"novo Neymar\" na Espanha.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "605fe6e242fc23e954e1",
-      "title": "ABC lança uniforme em homenagem aos 20 anos do título estadual de 2007",
-      "url": "https://ge.globo.com/rn/futebol/times/abc/noticia/2026/12/22/abc-lanca-uniforme-em-homenagem-aos-20-anos-do-titulo-estadual-de-2007.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-22T16:55:50Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/p1pobSk5sPR4bAm5bwwpa3_ZTE0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/l/a/JNpntLRQyelNl6MHj44Q/camisa-2.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20042"
-      ],
-      "sourceBrief": "Nova camisa faz referência à vitória por 5 a 2 sobre o América-RN e aos quatro gols marcados por Wallyson naquela decisão.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
