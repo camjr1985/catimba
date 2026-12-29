@@ -10,6 +10,34 @@ export function isGeneralNewsHome(filters={},route={}){
   return !route.production&&!route.broadcast&&!filterKeys.some(key=>Boolean(filters[key]));
 }
 export function isFootballNews(item){return item.topic==='futebol'||item.topic==='palmeiras';}
+function homeSubjectWords(value){
+  // Quoted remarks about another player do not classify the article's subject.
+  return foldCity(String(value||'').slice(0,2000).replace(/"[^"]*"|“[^”]*”|«[^»]*»|'[^']*'/g,' ')).replace(/\s+/g,' ').trim();
+}
+/** Use supplied football-category or player-subject wording, never a person's name. */
+export function isWomensFootballArticle(item){
+  try{
+    const path=decodeURIComponent(new URL(item?.url).pathname).toLowerCase();
+    if(/(?:^|\/)(?:futebol-feminino|brasileirao-feminino|selecao-feminina|libertadores-feminina|copa-do-mundo-feminina)(?:\/|$)/.test(path))return true;
+  }catch{}
+  const title=homeSubjectWords(item?.title),brief=homeSubjectWords(item?.sourceBrief);
+  const competition=/\b(?:futebol|selecao|brasileirao|campeonato brasileiro|libertadores|supercopa|copa (?:do mundo|america|de campeoes)|paulistao|paulista|carioca|mineiro|gauchao)(?:\s+de\s+futebol)?\s+feminin[ao]\b/;
+  const playerSubject=/^(?:(?:a|as|uma|duas)\s+)?(?:jogadoras?|goleiras?|zagueiras?|artilheiras?)\b/;
+  // Some briefs omit the article before a common-gender role. A supplied
+  // reflexive predicate still explicitly describes that player in the feminine.
+  const playerPredicate=/^(?:(?:a|uma)\s+)?(?:atacante|meia|lateral|volante|atleta)\b[^.!?]{0,160}\bse\s+(?:tornar|sentir)\s+(?:ainda\s+)?(?:mais\s+)?(?:valorizadas?|preparadas?|respeitadas?|reconhecidas?|motivadas?|seguras?)\b/;
+  return [title,brief].some(text=>competition.test(text)||playerSubject.test(text)||playerPredicate.test(text));
+}
+/** Editorial exclusions apply only to the main home cover, never the source list. */
+export function isMainHomeHighlightEligible(item){
+  if(!item||typeof item!=='object')return false;
+  if(Array.isArray(item.clubIds)&&item.clubIds.includes('cbf-59896'))return false;
+  try{
+    const url=new URL(item.url);
+    if(url.hostname==='ge.globo.com'&&url.pathname.startsWith('/mg/')&&/\/times\/athletic-club(?:\/|$)/.test(url.pathname))return false;
+  }catch{}
+  return !isWomensFootballArticle(item);
+}
 function nationalFootball(item){
   if(item.region!=='brasil')return false;
   if((item.clubIds||[]).some(id=>homeClubIds.has(id)))return true;
@@ -17,7 +45,7 @@ function nationalFootball(item){
 }
 /** Coverage is explicit editorial selection; dates and attributed stories stay intact. */
 export function selectHomeHighlights(items,{limit=3}={}){
-  const football=items.filter(isFootballNews),selected=[],seen=new Set();
+  const football=items.filter(item=>isFootballNews(item)&&isMainHomeHighlightEligible(item)),selected=[],seen=new Set();
   const pick=pool=>{
     const clubs=new Set(selected.flatMap(item=>item.clubIds||[])),sources=new Set(selected.map(item=>item.sourceId));
     const available=pool.filter(item=>!seen.has(item.id)),newest=Math.max(...available.map(item=>Date.parse(item.publishedAt)));
@@ -170,7 +198,7 @@ export function selectImpactHighlights(items,{now=Date.now(),limit=4,editorialUr
 }
 /** Regional coverage uses verified club IDs and the catalogue, never title guesses. */
 export function selectHomeEdition(items,{now=Date.now(),limit=4,editorialUrls=new Set(),direct=false}={}){
- const ranked=representatives((Array.isArray(items)?items:[]).filter(isFootballNews),{now,editorialUrls}),highlights=direct?selectDirectHomeHighlights(ranked,{now,limit,editorialUrls}):selectImpactHighlights(ranked,{now,limit,editorialUrls}),seen=new Set(highlights.map(canonical)),events=new Set(highlights.map(impactEventKey)),clubCounts=new Map();
+ const ranked=representatives((Array.isArray(items)?items:[]).filter(isFootballNews),{now,editorialUrls}),highlights=direct?selectDirectHomeHighlights(ranked,{now,limit,editorialUrls}):selectImpactHighlights(ranked.filter(isMainHomeHighlightEligible),{now,limit,editorialUrls}),seen=new Set(highlights.map(canonical)),events=new Set(highlights.map(impactEventKey)),clubCounts=new Map();
  for(const item of highlights)for(const id of clubsOf(item))clubCounts.set(id,(clubCounts.get(id)||0)+1);
  const outcomeClubs=new Set(highlights.filter(item=>['champion','relegation'].includes(getNewsImpact(item,{now}).postRoundKind)).flatMap(item=>clubsOf(item).filter(id=>homeClubIds.has(id))));
  const preparationForOutcome=item=>isContinentalPreparation(item,{now})&&clubsOf(item).some(id=>outcomeClubs.has(id));
@@ -223,8 +251,9 @@ export function isCurrentHomeRunnerUp(item,{now=Date.now()}={}){
 /** A short-lived sporting outcome and its next competition lead the edition.
  * Source dates are never rewritten. The rest of the cover is newest first. */
 export function selectDirectHomeHighlights(items,{now=Date.now(),limit=4,editorialUrls=new Set()}={}){
- const major=(Array.isArray(items)?items:[]).filter(item=>isMajorInternationalTitle(item,{now})).sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt));
- const at=Number(now),size=boundedLimit(limit,4),pool=representatives((Array.isArray(items)?items:[]).filter(isFootballNews),{now:at,editorialUrls})
+ const candidates=(Array.isArray(items)?items:[]).filter(isMainHomeHighlightEligible);
+ const major=candidates.filter(item=>isMajorInternationalTitle(item,{now})).sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt));
+ const at=Number(now),size=boundedLimit(limit,4),pool=representatives(candidates.filter(isFootballNews),{now:at,editorialUrls})
   .filter(item=>primaryClub(item)&&!primaryHomeBackground(item,{now:at})&&!getNewsImpact(item,{now:at}).lowPriority&&Date.parse(item.publishedAt)<=at)
   .sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt)||scoreNewsSelection(b,{now:at})-scoreNewsSelection(a,{now:at}));
  const selected=[],seen=new Set(),counts=new Map();

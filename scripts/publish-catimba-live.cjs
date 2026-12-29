@@ -1,6 +1,7 @@
 'use strict';
 const {createHash}=require('node:crypto');
 const {TextDecoder}=require('node:util');
+const {confirmPublishedRef,createCommitAfterTreeCheck}=require('./github-publication.cjs');
 const BRANCH='codex/catimba-live-feed', FILE='catimba-live-data.json', LIMIT=16000;
 const shaOK=x=>typeof x==='string'&&/^[a-f0-9]{40}$/.test(x);
 const blob=text=>{const b=Buffer.from(text);return createHash('sha1').update(Buffer.from(`blob ${b.length}\0`)).update(b).digest('hex');};
@@ -15,7 +16,7 @@ function decode(data){
   if(blob(text)!==data.sha)throw new Error('invalid-snapshot-hash');
   return text;
 }
-async function refreshAndPublish({github,context,core,collectSnapshot,validateSnapshot}){
+async function refreshAndPublish({github,context,core,collectSnapshot,validateSnapshot,sleep}){
   const repo=context.repo;
   if(repo?.owner!=='camjr1985'||repo?.repo!=='catimba'||context.ref!=='refs/heads/main'||!shaOK(context.sha))throw new Error('unauthorized-repository-or-ref');
   const {data:metadata}=await github.rest.repos.get(repo);
@@ -49,14 +50,14 @@ async function refreshAndPublish({github,context,core,collectSnapshot,validateSn
     if(newBlob.sha!==expected)throw new Error('created-blob-mismatch');
     const {data:tree}=await github.rest.git.createTree({...repo,base_tree:original.tree.sha,tree:[{path:FILE,mode:'100644',type:'blob',sha:expected}]});
     if(!shaOK(tree.sha))throw new Error('created-tree-invalid');
-    const {data:commit}=await github.rest.git.createCommit({...repo,message:'Conferir transmissões ao vivo do Catimba, sem IA',tree:tree.sha,parents:[head]});
+    const {data:commit}=await createCommitAfterTreeCheck({github,repo,branch:BRANCH,params:{...repo,message:'Conferir transmissões ao vivo do Catimba, sem IA',tree:tree.sha,parents:[head]},expectedEntry:{path:FILE,mode:'100644',type:'blob',sha:expected},assertBaselineHead:checkHead,sleep});
     if(!shaOK(commit.sha)||commit.tree?.sha!==tree.sha||commit.parents?.length!==1||commit.parents[0].sha!==head)throw new Error('created-commit-mismatch');
     await checkHead();
     if(exists)await github.rest.git.updateRef({...repo,ref:`heads/${BRANCH}`,sha:commit.sha,force:false});
     else await github.rest.git.createRef({...repo,ref:`refs/heads/${BRANCH}`,sha:commit.sha});
     published=commit.sha;
   }
-  if((await github.rest.git.getRef({...repo,ref:`heads/${BRANCH}`})).data.object?.sha!==published)throw new Error('published-ref-mismatch');
+  await confirmPublishedRef({github,repo,branch:BRANCH,expectedSha:published,previousSha:exists?head:null,sleep});
   const readback=decode((await github.rest.repos.getContent({...repo,path:FILE,ref:published})).data);
   if(readback!==text)throw new Error('published-content-mismatch');
   const report={checkedAt:snapshot.checkedAt,head:published,blob:expected,statuses:snapshot.channels.map(({channelId,status,video})=>({channelId,status,videoId:video?.id||null}))};

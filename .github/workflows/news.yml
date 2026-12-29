@@ -10,6 +10,8 @@ on:
       - 'scripts/test_update_news.py'
       - 'scripts/build-reading-edition.cjs'
       - 'reading-edition-qa.cjs'
+      - 'scripts/github-publication.cjs'
+      - 'scripts/test-github-publication.cjs'
       - 'scripts/generate-news-summaries.py'
       - 'scripts/test_generate_news_summaries.py'
       - 'scripts/prepare-news-summary-targets.cjs'
@@ -131,6 +133,7 @@ jobs:
           python scripts/test_generate_news_summaries.py
           node generated-summaries-qa.cjs
           node reading-edition-qa.cjs
+          node scripts/test-github-publication.cjs
           node impact-retention-qa.cjs
           node news-time-qa.cjs
           node news-context-qa.cjs
@@ -176,6 +179,7 @@ jobs:
             const nodePath = require('node:path');
             const {createHash} = require('node:crypto');
             const {buildEdition, mergeGeneratedEditorial, validateNews, readJSON, serialize} = require(nodePath.resolve('scripts/build-reading-edition.cjs'));
+            const {confirmPublishedRef} = require(nodePath.resolve('scripts/github-publication.cjs'));
             const branch = 'codex/news-feed', directory = 'output/news-feed-baseline';
             const paths = ['news-data.json', 'news-editorial-data.json'];
             const validSha = value => typeof value === 'string' && /^[a-f0-9]{40}$/.test(value);
@@ -221,6 +225,5 @@ jobs:
             } else {
               await github.rest.git.createRef({...context.repo, ref:`refs/heads/${branch}`, sha:commit.sha});
             }
-            const {data:published} = await github.rest.git.getRef({...context.repo, ref:`heads/${branch}`});
-            if (published.object?.sha !== commit.sha) throw new Error('Confirmação da publicação divergente.');
-            core.info(`${news.items.length} manchetes e edição de leitura publicadas juntas. Sem IA.`);
+            await confirmPublishedRef({github,repo:context.repo,branch,expectedSha:commit.sha,previousSha:baseline.branchExists?baseline.head:null});
+            core.info(`${news.items.length} manchetes e edição de leitura publicadas juntas, com fontes preservadas.`);
