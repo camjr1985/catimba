@@ -34,7 +34,7 @@ const story=(id,title,clubIds=[],ageHours=1,extra={})=>({id:'https://ge.globo.co
  const limited=home.selectHomeEdition([spoof,outOfCatalog,notFootball],options);assert.equal(limited.regions.length,0);assert(!limited.highlights.includes(notFootball));assert.equal(impact.isImportantImpact(notFootball,options),false);passed++;
 
  const mainFootball=story('men','Botafogo vence e é campeão',['botafogo'],1),youth=story('youth','Botafogo sub-17 vence e é campeão',['botafogo'],0),women=story('women','Santos vence e vai à final da Copa Paulista Feminina',['santos'],0);
- assert(impact.scoreNewsImpact(mainFootball,options)>impact.scoreNewsImpact(youth,options));assert(home.rankNewsImpact([mainFootball,youth,women],options).includes(women));assert(home.rankNewsImpact([mainFootball,youth,women],options).includes(youth));assert.equal(home.selectHomeEdition([women],options).highlights[0],women);passed++;
+ assert(impact.scoreNewsImpact(mainFootball,options)>impact.scoreNewsImpact(youth,options));assert(home.rankNewsImpact([mainFootball,youth,women],options).includes(women));assert(home.rankNewsImpact([mainFootball,youth,women],options).includes(youth));const womenEdition=home.selectHomeEdition([women],options);assert.equal(womenEdition.highlights.length,0);assert(womenEdition.regions.some(group=>group.items.includes(women)));passed++;
 
  const sameClub=[doping,story('fla-result','Flamengo vence com gols de Pedro',['flamengo'],0),story('fla-market','Flamengo anuncia contratação de atacante',['flamengo'],1),routine];
  assert.equal(home.selectImpactHighlights(sameClub,{...options,diversifyClubs:false,limit:4}).length,4);assert.equal(home.selectImpactHighlights(sameClub,{...options,diversifyClubs:true,limit:4}).length,1);passed++;

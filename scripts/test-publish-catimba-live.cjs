@@ -20,9 +20,9 @@ function envelope(raw) {const bytes=Buffer.from(raw);return {type:'file',encodin
 function http(status) {return Object.assign(Error('mock-http-'+status),{status});}
 function rig(options={}) {
   const previous=options.previous||snapshot({at:T-60000}),next=options.next||snapshot();
-  const initialText=options.oldText??text(previous),calls=[],infos=[],warnings=[],contents=new Map([[HEAD,initialText],[MAIN,initialText]]),blobs=new Map([[blob(initialText),initialText]]),trees=new Map();
-  let branchExists=options.exists!==false,branchHead=branchExists?HEAD:null,refCalls=0,collectCalls=0;
-  const state={get head(){return branchHead;},get exists(){return branchExists;},calls,infos,warnings,get collectCalls(){return collectCalls;},trees};
+  const initialText=options.oldText??text(previous),calls=[],infos=[],warnings=[],waits=[],contents=new Map([[HEAD,initialText],[MAIN,initialText]]),blobs=new Map([[blob(initialText),initialText]]),trees=new Map();
+  let branchExists=options.exists!==false,branchHead=branchExists?HEAD:null,refCalls=0,collectCalls=0,postWriteReads=0,commitCalls=0;
+  const state={get head(){return branchHead;},get exists(){return branchExists;},calls,infos,warnings,waits,get collectCalls(){return collectCalls;},trees};
   function record(name,args){calls.push({name,args:clone(args)});}
   const github={rest:{repos:{
     async get(args){record('repos.get',args);return {data:options.metadata??{private:false,default_branch:'main'}};},
@@ -30,17 +30,18 @@ function rig(options={}) {
       const raw=contents.get(args.ref);assert.equal(typeof raw,'string','reads use an immutable existing commit');
       let data=envelope(raw);if(args.ref===COMMIT&&options.badReadback)data=options.badReadback(data);if((args.ref===HEAD||args.ref===MAIN)&&options.badOldFile)data=options.badOldFile(data);return {data};}
   },git:{
-    async getRef(args){record('git.getRef',args);assert.equal(args.ref,'heads/'+BRANCH);refCalls++;if(options.onRef)options.onRef({call:refCalls,state,setHead:value=>{branchExists=true;branchHead=value;}});if(options.refError)throw http(options.refError);if(!branchExists)throw http(404);return {data:{object:{sha:options.badHead||branchHead}}};},
+    async getRef(args){record('git.getRef',args);assert.equal(args.ref,'heads/'+BRANCH);refCalls++;if(options.onRef)options.onRef({call:refCalls,state,setHead:value=>{branchExists=true;branchHead=value;}});if(options.refError)throw http(options.refError);if(!branchExists)throw http(404);let observed=branchHead;if(branchHead===COMMIT&&options.postWriteRefs){const sequence=options.postWriteRefs;observed=sequence[Math.min(postWriteReads++,sequence.length-1)];if(observed instanceof Error)throw observed;}return {data:{object:{sha:options.badHead||observed}}};},
     async getCommit(args){record('git.getCommit',args);const data={sha:args.commit_sha,tree:{sha:TREE}};return {data:options.badBaseline?options.badBaseline(data):data};},
     async createBlob(args){record('git.createBlob',args);assert.equal(args.encoding,'base64');const raw=Buffer.from(args.content,'base64').toString('utf8'),sha=blob(raw);blobs.set(sha,raw);return {data:{sha:options.badBlob||sha}};},
     async createTree(args){record('git.createTree',args);assert.equal(args.base_tree,TREE);const result={[FILE]:blob(initialText),'unrelated.txt':blob('untouched\n')};for(const item of args.tree)result[item.path]=item.sha;trees.set(NEW_TREE,result);return {data:{sha:options.badTree||NEW_TREE}};},
-    async createCommit(args){record('git.createCommit',args);const tree=trees.get(args.tree);assert(tree);contents.set(COMMIT,blobs.get(tree[FILE]));const data={sha:COMMIT,tree:{sha:args.tree},parents:args.parents.map(sha=>({sha}))};return {data:options.badCommit?options.badCommit(data):data};},
+    async getTree(args){record('git.getTree',args);assert.equal(args.tree_sha,NEW_TREE);if(options.treeProofError)throw options.treeProofError;const result=trees.get(args.tree_sha);assert(result);let data={sha:args.tree_sha,truncated:false,tree:Object.entries(result).map(([path,sha])=>({path,mode:'100644',type:'blob',sha}))};if(options.badTreeProof)data=options.badTreeProof(data);return {data};},
+    async createCommit(args){record('git.createCommit',args);const index=commitCalls++;if(options.commitErrors){const error=options.commitErrors[Math.min(index,options.commitErrors.length-1)];if(error)throw error;}const tree=trees.get(args.tree);assert(tree);contents.set(COMMIT,blobs.get(tree[FILE]));const data={sha:COMMIT,tree:{sha:args.tree},parents:args.parents.map(sha=>({sha}))};return {data:options.badCommit?options.badCommit(data):data};},
     async updateRef(args){record('git.updateRef',args);assert.equal(args.force,false);assert.equal(args.ref,'heads/'+BRANCH);if(options.updateConflict){branchHead=OTHER;throw http(422);}assert.equal(branchHead,HEAD,'a sibling commit cannot fast-forward over a concurrently published head');branchHead=args.sha;return {data:{object:{sha:branchHead}}};},
     async createRef(args){record('git.createRef',args);assert.equal(args.ref,'refs/heads/'+BRANCH);if(options.createConflict){branchExists=true;branchHead=OTHER;throw http(422);}assert.equal(branchExists,false);branchExists=true;branchHead=args.sha;return {data:{object:{sha:branchHead}}};}
   }}};
   const context={repo:{owner:'camjr1985',repo:'catimba'},ref:'refs/heads/main',sha:MAIN,...options.context};
   const core={info:value=>infos.push(value),warning:value=>warnings.push(value)};
-  const run=async()=>{const old=Date.now;Date.now=()=>T;try{return await refreshAndPublish({github,context,core,validateSnapshot,collectSnapshot:async()=>{collectCalls++;return clone(next);}});}finally{Date.now=old;}};
+  const run=async()=>{const old=Date.now;Date.now=()=>T;try{return await refreshAndPublish({github,context,core,validateSnapshot,sleep:async ms=>waits.push(ms),collectSnapshot:async()=>{collectCalls++;return clone(next);}});}finally{Date.now=old;}};
   return {...state,get head(){return branchHead;},get exists(){return branchExists;},get collectCalls(){return collectCalls;},run};
 }
 const tests=[];function test(name,run){tests.push({name,run});}
@@ -133,6 +134,31 @@ test('wrapper clock rollback is rejected even when all channel clocks advance',a
   const previous=snapshot({at:T+1000});for(const row of previous.channels)row.checkedAt=iso(T-2000);
   const next=snapshot({at:T});for(const row of next.channels)row.checkedAt=iso(T-1000);
   const r=rig({previous,next});await assert.rejects(r.run,/snapshot-clock-regression/);assert.equal(writes(r).length,0);
+});
+
+test('delayed post-write ref observations converge with one ref update and final immutable byte readback',async()=>{
+  const r=rig({postWriteRefs:[HEAD,HEAD,COMMIT]}),result=await r.run();assert.equal(result.report.head,COMMIT);assert.equal(names(r).filter(x=>x==='git.updateRef').length,1);assert.equal(names(r).filter(x=>x==='git.createCommit').length,1);assert.deepEqual(r.waits,[1000,2000]);assert.deepEqual(r.calls.filter(x=>x.name==='repos.getContent').map(x=>x.args.ref),[HEAD,COMMIT]);assert.equal(r.infos.length,1);
+});
+test('a permanently stale read stays failed and never reports an unconfirmed successful publication',async()=>{
+  const r=rig({postWriteRefs:[HEAD]});await assert.rejects(r.run,/published-ref-mismatch/);assert.equal(r.head,COMMIT);assert.equal(names(r).filter(x=>x==='git.updateRef').length,1);assert.equal(names(r).filter(x=>x==='git.createCommit').length,1);assert.deepEqual(r.waits,[1000,2000,4000,8000]);assert.deepEqual(r.calls.filter(x=>x.name==='repos.getContent').map(x=>x.args.ref),[HEAD]);assert.equal(r.infos.length,0);
+});
+test('post-write403 and429 preserve the error and never cause another ref write or immediate retry',async()=>{
+  for(const status of [403,429]){const error=http(status),r=rig({postWriteRefs:[error,COMMIT]});await assert.rejects(r.run,e=>e===error);assert.equal(names(r).filter(x=>x==='git.updateRef').length,1);assert.deepEqual(r.waits,[]);assert.equal(r.infos.length,0);}
+});
+test('an exact tree availability422 allows one proven retry and only one ref update',async()=>{
+  const error=Object.assign(new Error('Tree SHA does not exist'),{status:422}),r=rig({commitErrors:[error,null]});await r.run();assert.equal(names(r).filter(x=>x==='git.createCommit').length,2);assert.equal(names(r).filter(x=>x==='git.getTree').length,1);assert.equal(names(r).filter(x=>x==='git.updateRef').length,1);assert.deepEqual(r.waits,[1000]);assert.equal(r.infos.length,1);
+});
+test('mismatching tree proof halts before a second commit request or any ref update',async()=>{
+  const error=Object.assign(new Error('Tree SHA does not exist'),{status:422}),r=rig({commitErrors:[error],badTreeProof:data=>({...data,sha:OTHER})});await assert.rejects(r.run,/publication-tree-proof-invalid/);assert.equal(names(r).filter(x=>x==='git.createCommit').length,1);assert(!names(r).includes('git.updateRef'));assert.equal(r.head,HEAD);assert.equal(r.infos.length,0);
+});
+test('a real baseline conflict during tree retry does not overwrite the concurrent head',async()=>{
+  const error=Object.assign(new Error('Tree SHA does not exist'),{status:422}),r=rig({commitErrors:[error],onRef:({call,setHead})=>{if(call===3)setHead(OTHER);}});await assert.rejects(r.run,/feed-changed-no-overwrite/);assert.equal(r.head,OTHER);assert.equal(names(r).filter(x=>x==='git.createCommit').length,1);assert(!names(r).includes('git.getTree'));assert(!names(r).includes('git.updateRef'));assert.equal(r.infos.length,0);
+});
+test('persistent exact tree422 is bounded without any ref write',async()=>{
+  const error=Object.assign(new Error('Tree SHA does not exist'),{status:422}),r=rig({commitErrors:[error]});await assert.rejects(r.run,e=>e===error);assert.equal(names(r).filter(x=>x==='git.createCommit').length,3);assert(!names(r).includes('git.updateRef'));assert.deepEqual(r.waits,[1000,2000]);assert.equal(r.head,HEAD);assert.equal(r.infos.length,0);
+});
+test('authorization failure while proving tree availability is not retried',async()=>{
+  const error=Object.assign(new Error('Tree SHA does not exist'),{status:422}),blocked=http(403),r=rig({commitErrors:[error],treeProofError:blocked});await assert.rejects(r.run,e=>e===blocked);assert.equal(names(r).filter(x=>x==='git.createCommit').length,1);assert.equal(names(r).filter(x=>x==='git.getTree').length,1);assert(!names(r).includes('git.updateRef'));assert.deepEqual(r.waits,[1000]);
 });
 
 (async()=>{let passed=0;for(const item of tests){try{await item.run();passed++;console.log(`ok ${passed} - ${item.name}`);}catch(error){console.error(`not ok ${passed+1} - ${item.name}`);throw error;}}console.log(JSON.stringify({ok:true,passed,total:tests.length,scope:'publisher only; strict injected snapshot fake and stateful GitHub API mocks; no collector/network certification'}));})().catch(error=>{console.error(error);process.exitCode=1;});

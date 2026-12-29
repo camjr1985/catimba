@@ -6,6 +6,7 @@ const os = require('node:os');
 const {spawnSync} = require('node:child_process');
 const {createHash} = require('node:crypto');
 const builder = require('./scripts/build-reading-edition.cjs');
+const publication = require('./scripts/github-publication.cjs');
 const {buildEdition, validateNews, validateEditorial, serialize} = builder;
 const root = __dirname, tests = [];
 const test = (label, run) => tests.push({label, run});
@@ -158,11 +159,11 @@ const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
 const [recover, publish] = scripts.map(script => new AsyncFunction('require', 'github', 'context', 'core', script));
 function rig(options = {}) {
   const H = '1'.repeat(40), T = '2'.repeat(40), C = '3'.repeat(40), U = '4'.repeat(40), changed = '5'.repeat(40);
-  let head = options.cold ? null : H;
+  let head = options.cold ? null : H, postWriteReads = 0;
   const remoteNews = news(), remoteEditorial = editorial();
   if (options.large) remoteNews.padding = 'x'.repeat(1_100_000);
   const remote = new Map([['news-data.json', serialize(remoteNews)], ['news-editorial-data.json', serialize(remoteEditorial)]]);
-  const files = new Map(), calls = [], blobs = new Map();
+  const files = new Map(), calls = [], blobs = new Map(), waits = [], infos = [];
   const mockFS = {
     mkdirSync:() => {},
     writeFileSync:(file, value) => files.set(file, Buffer.isBuffer(value) ? value.toString('utf8') : value),
@@ -176,7 +177,7 @@ function rig(options = {}) {
     const text = remote.get(arg.path), sha = blobSha(text); blobs.set(sha, text);
     return {data:{type:'file', size:Buffer.byteLength(text), sha:options.corruptHash ? changed : sha, encoding:options.large ? 'none' : 'base64', content:options.large ? '' : Buffer.from(text).toString('base64')}};
   }},git:{
-    getRef:async arg => {calls.push(['ref', arg]); if (!head) throw rejected(); return {data:{object:{sha:head}}};},
+    getRef:async arg => {calls.push(['ref', arg]); if (!head) throw rejected(); let observed=head;if(head===C&&options.postWriteRefs){const sequence=options.postWriteRefs;observed=sequence[Math.min(postWriteReads++,sequence.length-1)];if(observed instanceof Error)throw observed;}return {data:{object:{sha:observed}}};},
     getCommit:async arg => {calls.push(['commit-read', arg]); assert.equal(arg.commit_sha, H); return {data:{sha:H, tree:{sha:T}}};},
     getBlob:async arg => {calls.push(['blob-read', arg]); const text = blobs.get(arg.file_sha); return {data:{encoding:'base64', size:Buffer.byteLength(text), content:Buffer.from(text).toString('base64')}};},
     createBlob:async arg => {calls.push(['blob', arg]); assert.equal(arg.encoding, 'base64'); return {data:{sha:blobSha(Buffer.from(arg.content, 'base64'))}};},
@@ -185,10 +186,10 @@ function rig(options = {}) {
     updateRef:async arg => {calls.push(['update', arg]); assert.equal(arg.force, false); assert.equal(arg.ref, 'heads/codex/news-feed'); if (options.rejectUpdate) throw Object.assign(Error('Non-fast-forward'), {status:422}); head = arg.sha; return {data:{}};},
     createRef:async arg => {calls.push(['create-ref', arg]); assert.equal(head, null); assert.equal(arg.ref, 'refs/heads/codex/news-feed'); head = arg.sha; return {data:{}};}
   }}};
-  const requireMock = name => name === 'node:fs' ? mockFS : path.basename(name) === 'build-reading-edition.cjs' ? {...builder, readJSON:file => JSON.parse(mockFS.readFileSync(file))} : require(name);
-  const context = {repo:{owner:'fixture', repo:'fixture'}, sha:H}, core = {info:() => {}};
+  const requireMock = name => name === 'node:fs' ? mockFS : path.basename(name) === 'build-reading-edition.cjs' ? {...builder, readJSON:file => JSON.parse(mockFS.readFileSync(file))} : path.basename(name) === 'github-publication.cjs' ? {...publication,confirmPublishedRef:args=>publication.confirmPublishedRef({...args,sleep:async ms=>waits.push(ms)})} : require(name);
+  const context = {repo:{owner:'fixture', repo:'fixture'}, sha:H}, core = {info:value => infos.push(value)};
   return {
-    calls, files, remote, H, C,
+    calls, files, remote, waits, infos, H, C,
     setHead:value => {head = value;},
     recover:() => recover(requireMock, github, context, core),
     prepare:() => {
@@ -258,6 +259,7 @@ test('CAS recusado pelo GitHub não usa force nem repete tentativa', async () =>
   const run = rig({rejectUpdate:true}); await run.recover(); run.prepare();
   await assert.rejects(() => run.publish(), /Non-fast-forward/);
   assert.equal(run.calls.filter(([kind]) => kind === 'update').length, 1);
+  assert.deepEqual(run.waits, []);
 });
 test('publicação recusa alteração ou perda de objeto próprio após coleta', async () => {
   const run = rig(); await run.recover(); run.prepare();
@@ -272,6 +274,24 @@ test('edição idêntica retorna sem criar commit ou ref', async () => {
   run.remote.set('news-editorial-data.json', serialize(buildEdition(raw, ownEdition)));
   await run.recover(); await run.publish();
   assert.equal(run.calls.filter(([kind]) => ['blob', 'tree', 'commit', 'update', 'create-ref'].includes(kind)).length, 0);
+});
+
+test('workflow confirma a publicação após leituras atrasadas deH sem duplicar commit ou PATCH', async () => {
+  const run=rig({postWriteRefs:['1'.repeat(40),'1'.repeat(40),'3'.repeat(40)]});await run.recover();run.prepare();await run.publish();
+  assert.equal(run.calls.filter(([kind])=>kind==='commit').length,1);assert.equal(run.calls.filter(([kind])=>kind==='update').length,1);assert.deepEqual(run.waits,[1000,2000]);assert.equal(run.infos.length,1);assert.match(run.infos[0],/publicadas juntas/);
+});
+test('workflow mantém falha de confirmação permanente mesmo se a escrita do commit passou', async () => {
+  const run=rig({postWriteRefs:['1'.repeat(40)]});await run.recover();run.prepare();await assert.rejects(run.publish,/published-ref-mismatch/);
+  assert.equal(run.calls.filter(([kind])=>kind==='commit').length,1);assert.equal(run.calls.filter(([kind])=>kind==='update').length,1);assert.deepEqual(run.waits,[1000,2000,4000,8000]);assert.equal(run.infos.length,0);
+});
+test('workflow não repete403 ou429 após a escrita nem anuncia confirmação', async () => {
+  for(const status of [403,429]){const error=Object.assign(new Error('mock HTTP '+status),{status,response:{headers:{'retry-after':'60'}}}),run=rig({postWriteRefs:[error,'3'.repeat(40)]});await run.recover();run.prepare();await assert.rejects(run.publish,e=>e===error);assert.equal(run.calls.filter(([kind])=>kind==='update').length,1);assert.deepEqual(run.waits,[]);assert.equal(run.infos.length,0);}
+});
+test('workflow recusa uma observação de outroSHA sem reescrever a referência', async () => {
+  const run=rig({postWriteRefs:['9'.repeat(40),'3'.repeat(40)]});await run.recover();run.prepare();await assert.rejects(run.publish,/published-ref-mismatch/);assert.equal(run.calls.filter(([kind])=>kind==='update').length,1);assert.deepEqual(run.waits,[]);assert.equal(run.infos.length,0);
+});
+test('workflow espera referência fria visível sem repetir createRef', async () => {
+  const error=Object.assign(new Error('not propagated yet'),{status:404}),run=rig({cold:true,postWriteRefs:[error,'3'.repeat(40)]});await run.recover();run.prepare();await run.publish();assert.equal(run.calls.filter(([kind])=>kind==='create-ref').length,1);assert.equal(run.calls.filter(([kind])=>kind==='update').length,0);assert.deepEqual(run.waits,[1000]);assert.match(run.infos.at(-1),/publicadas juntas/);
 });
 
 (async () => {
