@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T03:11:58Z",
+  "updatedAt": "2026-12-29T03:39:06Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-29T03:11:58Z",
+      "lastSuccessAt": "2026-12-29T03:39:06Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-29T03:11:58Z",
+      "lastSuccessAt": "2026-12-29T03:39:06Z",
       "error": null
     }
   ],
@@ -1767,6 +1767,25 @@
     }
   ],
   "items": [
+    {
+      "id": "b5691043ae3b0fe392e0",
+      "title": "Times do G-12 e da Série A vão buscar reforços no CRB",
+      "url": "https://ge.globo.com/al/futebol/times/crb/noticia/2026/12/29/times-do-g-12-e-da-serie-a-vao-buscar-reforcos-no-crb.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-29T03:16:13Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/F-UIcmctxX8g3WqoAtrks5ikXk0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/6/s/PltHpeSYCbdonscMs2aA/55555193330-e99e922fc9-k.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20032"
+      ],
+      "sourceBrief": "Galo perde jogadores importantes de 2026, e Luizinho Lopes começa a montar nova base.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
     {
       "id": "1264c9818c12ebb04293",
       "title": "Everton x Manchester City pela Premier League: onde assistir ao vivo e horário",
@@ -9623,26 +9642,6 @@
         "cbf-20064"
       ],
       "sourceBrief": "Treinador destaca comprometimento do elenco nos treinamentos e fala sobre Ronaldo Mendes, com quem trabalhou no ABC entre 2014 e 2015.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "54d85c8f9816a18c362c",
-      "title": "Cria do Vasco, Riquelme mira retomada na carreira no CRB para voltar a jogar depois de dois anos",
-      "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/23/cria-do-vasco-riquelme-mira-retomada-na-carreira-no-crb-para-voltar-a-jogar-depois-de-dois-anos.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-23T16:02:34Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/feom9e4P2cdtEaBCH5huEZu7_vU=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/a/x/GGQTLNTGALUgOQxGSFkQ/whatsapp-image-2026-12-23-at-12.11.39.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20032",
-        "vasco"
-      ],
-      "sourceBrief": "Lateral de 24 anos acertou em definitivo com clube alagoano.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
