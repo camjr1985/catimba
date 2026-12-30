@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T07:43:58.263Z",
+  "updatedAt": "2026-12-30T08:40:01.959Z",
   "items": [
     {
       "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/novorizontino/noticia/2026/11/30/novorizontino-oficializa-renovacao-com-o-tecnico-enderson-moreira.ghtml",
@@ -1748,20 +1748,6 @@
       "generatedAt": "2026-12-27T03:03:22.103Z"
     },
     {
-      "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/28/joia-2027-joao-kempes-carrega-legado-do-pai-para-brilhar-no-inter.ghtml",
-      "paragraphs": [
-        "João Kempes, filho de Everton Kempes, estreou no Inter em janeiro de 2026 e busca seguir o legado do pai. O jovem meia de 17 anos já vestiu a camisa colorada no Campeonato Gaúcho.",
-        "O Inter prepara uma nova geração de jogadores para 2027, com João Kempes como uma das promessas destacadas pela qualidade técnica e capacidade de criação."
-      ],
-      "summaryMethod": "catimba-local-summary-v1",
-      "sourceTitle": "Joia 2027: João Kempes carrega legado do pai para brilhar no Inter",
-      "sourcePublishedAt": "2026-12-28T08:00:00Z",
-      "sourceContentSha256": "57a00ff6347e5e8b05165d24fe6bd505e914daefc3286ac7976da686f9910815",
-      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
-      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
-      "generatedAt": "2026-12-28T08:53:36.855Z"
-    },
-    {
       "url": "https://ge.globo.com/futebol/times/cruzeiro/noticia/2026/12/28/artur-jorge-repete-feito-de-mano-e-mais-tres-tecnicos-no-cruzeiro-saiba-mais.ghtml",
       "paragraphs": [
         "Artur Jorge segue a trilha de cinco treinadores que conseguiram encerrar e iniciar uma temporada no Cruzeiro nos últimos 10 anos.",
@@ -1938,20 +1924,6 @@
       "generatedAt": "2026-12-29T18:22:36.444Z"
     },
     {
-      "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/29/nasce-mariah-filha-de-neymar-e-bruna-biancardi-ja-era-amada-antes-de-chegar.ghtml",
-      "paragraphs": [
-        "Mariah, a terceira filha de Neymar e Bruna Biancardi, nasceu em São Paulo nesta terça-feira. Biancardi celebrou o nascimento, escrevendo que Mariah já era amada antes de chegar ao mundo.",
-        "Eles também são pais de Mavie, Mel, Davi Lucca e Helena, de outros relacionamentos."
-      ],
-      "summaryMethod": "catimba-local-summary-v1",
-      "sourceTitle": "Nasce Mariah, filha de Neymar e Bruna Biancardi: \"Já era amada antes de chegar\"",
-      "sourcePublishedAt": "2026-12-29T19:23:01Z",
-      "sourceContentSha256": "57c735dd2ada111b59b3cc1edd8e397de49f9fc544848bac52ea8f3f39699f83",
-      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
-      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
-      "generatedAt": "2026-12-29T19:31:12.427Z"
-    },
-    {
       "url": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/12/29/abel-ferreira-recebe-homenagem-de-clube-que-o-revelou-em-portugal-um-de-nos.ghtml",
       "paragraphs": [
         "Abel Ferreira foi homenageado pelo FC Penafiel, que o revelou como jogador, durante um jogo no Estádio Municipal 25 de Abril.",
@@ -1992,6 +1964,32 @@
       "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
       "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
       "generatedAt": "2026-12-30T07:43:58.263Z"
+    },
+    {
+      "url": "https://ge.globo.com/rs/futebol/times/gremio/noticia/2026/12/30/veja-como-mandaca-se-prepara-para-reforcar-o-gremio-enquanto-ainda-nao-e-anunciado.ghtml",
+      "paragraphs": [
+        "Mandaca, reforço do Grêmio, faz pré-temporada em João Pessoa, sua cidade natal, enquanto ainda não pode se apresentar ao clube devido ao vínculo com o Juventude até esta quinta-feira.",
+        "O preparador físico Dayvid Assis acompanha o jogador, seguindo um cronograma sugerido pelo Tricolor."
+      ],
+      "summaryMethod": "catimba-local-summary-v1",
+      "sourceTitle": "Veja como Mandaca se prepara para reforçar o Grêmio enquanto ainda não é anunciado",
+      "sourcePublishedAt": "2026-12-30T08:00:00Z",
+      "sourceContentSha256": "59f8bb13681a6c7dd3158fd8a93cd7549b72d955db87da3a12bef81a734ebc5b",
+      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
+      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
+      "generatedAt": "2026-12-30T08:40:01.959Z"
+    },
+    {
+      "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/30/imagens-mostram-barco-de-diogenes-inclinando-antes-de-tragedia-em-buzios-veja.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Vídeo foi registrado por câmeras de uma escuna que estava nas proximidades; responsável pela embarcação afirma que barco navegava em alta velocidade."
+    },
+    {
+      "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/30/jair-ventura-tem-missao-de-valorizar-base-do-inter-veja-aproveitamento-no-vitoria.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Treinador precisará potencializar jovens promessas para a disputa da Série B."
     },
     {
       "url": "https://ge.globo.com/ce/futebol/times/fortaleza/noticia/2026/12/30/retrospectiva-2026-entre-crise-e-redencao-fortaleza-atinge-metas-e-carimba-retorno-a-serie-a.ghtml",
@@ -3576,12 +3574,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Ex-capitão do Vitória, zagueiro assina com o Tricolor até o fim de 2028."
-    },
-    {
-      "url": "https://ge.globo.com/rs/futebol/times/gremio/noticia/2026/12/28/wagner-leonardo-se-despede-do-gremio-minha-eterna-gratidao.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Zagueiro, que não se firmou no Tricolor, está de saída para atuar pelo Bahia."
     },
     {
       "url": "https://ge.globo.com/pe/caruaru-regiao/futebol/times/maguary/noticia/2026/12/28/maguary-perde-novamente-em-preparacao-para-o-campeonato-pernambucano.ghtml",
