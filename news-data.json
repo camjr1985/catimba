@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T23:48:31Z",
+  "updatedAt": "2026-12-29T23:58:03Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-29T23:48:31Z",
+      "lastSuccessAt": "2026-12-29T23:58:03Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-29T23:48:31Z",
+      "lastSuccessAt": "2026-12-29T23:58:03Z",
       "error": null
     }
   ],
@@ -1767,6 +1767,25 @@
     }
   ],
   "items": [
+    {
+      "id": "8902ffe0463053eceb56",
+      "title": "Diógenes, do Santos, postou fotos em lancha e usando colete horas antes de acidente em Búzios",
+      "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/29/diogenes-do-santos-postou-fotos-em-lancha-e-usando-colete-horas-antes-de-acidente-em-buzios.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-29T23:51:22Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/u9VRjVvMACnK9SUNXudeqW8dQz0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/0/K/6SV3zJQfAvnUUbz2sjeA/diogenes-lancha.avif",
+      "imageCredit": null,
+      "clubIds": [
+        "santos"
+      ],
+      "sourceBrief": "Jogador está desaparecido após acidente com duas lanchas na Praia dos Ossos.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
     {
       "id": "9a1aff7c611097f6106b",
       "title": "Inter recebe ajuda financeira de Sonda pela quarta vez em pouco mais de 100 dias; veja valor",
