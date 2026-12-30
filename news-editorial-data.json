@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T20:45:19.000Z",
+  "updatedAt": "2026-12-30T21:40:55.000Z",
   "items": [
     {
       "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/novorizontino/noticia/2026/11/30/novorizontino-oficializa-renovacao-com-o-tecnico-enderson-moreira.ghtml",
@@ -1692,20 +1692,6 @@
       ]
     },
     {
-      "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/23/morre-luis-paulo-rosenberg-ex-vice-presidente-do-corinthians.ghtml",
-      "paragraphs": [
-        "Luis Paulo Rosenberg, ex-vice-presidente do Corinthians, faleceu aos 82 anos, deixando um legado na reconstrução do clube na década de 2000.",
-        "Ele foi crucial na campanha de marketing 'Eu nunca vou te abandonar' e na administração após a queda para a Série B."
-      ],
-      "summaryMethod": "catimba-local-summary-v1",
-      "sourceTitle": "Morre Luis Paulo Rosenberg, ex-vice-presidente do Corinthians",
-      "sourcePublishedAt": "2026-12-23T21:28:43Z",
-      "sourceContentSha256": "ab22369eca51a775a70eba8775ef1f5f8d02a03517335ef97f199bfec03c220b",
-      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
-      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
-      "generatedAt": "2026-12-23T22:25:08.668Z"
-    },
-    {
       "url": "https://ge.globo.com/pr/futebol/noticia/2026/12/26/athletico-tenta-a-contratacao-do-goleiro-gabriel-batista-do-botafogo.ghtml",
       "paragraphs": [
         "O Athletico tenta contratar Gabriel Batista, do Botafogo, mas uma primeira proposta foi recusada. Nova oferta está prevista para os próximos dias.",
@@ -1924,20 +1910,6 @@
       "generatedAt": "2026-12-30T16:34:20.310Z"
     },
     {
-      "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/30/santos-cuida-de-traslado-e-organiza-velorio-de-diogenes-em-salao-nobre.ghtml",
-      "paragraphs": [
-        "O Santos está cuidando do traslado e do velório de Diógenes, além de outras três vítimas fatais de um acidente de lancha.",
-        "O clube se ofereceu para pagar os custos e realizar o velório no Salão de Mármore, na Vila Belmiro."
-      ],
-      "summaryMethod": "catimba-local-summary-v1",
-      "sourceTitle": "Santos cuida de traslado e organiza velório de Diógenes em salão nobre",
-      "sourcePublishedAt": "2026-12-30T16:27:28Z",
-      "sourceContentSha256": "57444e1fb19667bc2023f72e3ce6319c0e1336ea58ead70fa0123e292bd64349",
-      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
-      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
-      "generatedAt": "2026-12-30T16:36:00.344Z"
-    },
-    {
       "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/30/tramites-de-liberacao-atrasam-e-velorio-de-diogenes-e-familiares-muda-de-data-e-local.ghtml",
       "paragraphs": [
         "O velório de Diógenes e familiares foi adiado para 1 ou 2 de janeiro e será realizado no Memorial Necrópole Ecumênica, em Santos, devido ao atraso na liberação dos corpos e regras sanitárias.",
@@ -1950,6 +1922,132 @@
       "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
       "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
       "generatedAt": "2026-12-30T20:06:25.248Z"
+    },
+    {
+      "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/30/botafogo-anuncia-contratacao-de-atacante-tulio-eduardo.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Jogador é o terceiro reforço confirmado pelo clube nesta quarta-feira."
+    },
+    {
+      "url": "https://ge.globo.com/se/futebol/times/confianca/noticia/2026/12/30/fora-de-casa-confianca-bate-o-penedense-no-ultimo-amistoso-do-ano.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Dragão foi até Penedo e venceu o time mandante por 2 a 1, finalizando os amistosos preparatórios com duas vitórias e uma derrota."
+    },
+    {
+      "url": "https://ge.globo.com/am/futebol/noticia/2026/12/30/vasco-x-madureira-venda-presencial-de-ingressos-para-duelo-em-manaus-comeca-no-dia-4.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Torcedores poderão comprar entradas com parcelamento em até cinco vezes sem juros; equipe titular do Cruzmaltino está prevista para o confronto na Arena da Amazônia."
+    },
+    {
+      "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/30/video-mostra-diogenes-mergulhando-no-mar-com-colete-horas-antes-do-acidente.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Imagens mostram momento em que lancha estava ancorada perto de uma praia."
+    },
+    {
+      "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/30/esposa-de-diogenes-diz-que-grupo-foi-arremessado-ao-mar-em-acidente-e-lancha-so-tinha-um-colete.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Maria Clara Coutinho não sofreu ferimentos, recebeu alta, e detalhou tragédia em nota oficial via assessoria; goleiro, mãe, filho e babá morreram em acidente."
+    },
+    {
+      "url": "https://ge.globo.com/pb/futebol/times/serra-branca/noticia/2026/12/30/serra-branca-e-derrotado-pelo-america-rn-em-2o-teste-na-pre-temporada.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Carcará do Cariri foi superado pelo Mecão por 2 a 1, na tarde desta quarta-feira (23), em Parnamirim."
+    },
+    {
+      "url": "https://ge.globo.com/al/futebol/times/crb/noticia/2026/12/30/panamenho-carlos-hernadez-e-apresentado-pelo-crb.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Atacante diz que Mikael tem dado apoio a ele no clube."
+    },
+    {
+      "url": "https://ge.globo.com/pi/futebol/noticia/2026/12/30/atletico-pi-empata-em-1-a-1-com-river-pi-em-ultimo-amistoso-antes-da-estreia-na-copa-do-brasil-2027.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Rafael Goiano abre o placar para o Galo, Maicon desperdiça pênalti e Silas garante empate do Cavernão; equipe embarca para o Pará no domingo."
+    },
+    {
+      "url": "https://ge.globo.com/ac/futebol/times/rio-branco-ac/noticia/2026/12/30/rio-branco-ac-entra-na-reta-final-de-preparacao-para-estreia-na-copa-do-brasil-embarque-no-domingo.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Estrelão está na última semana de treinamento para enfrentar Rondoniense, fora de casa, pela 1ª fase da Copa do Brasil."
+    },
+    {
+      "url": "https://ge.globo.com/pb/futebol/times/treze/noticia/2026/12/30/treze-empata-com-palmeira-rn-em-ultimo-teste-do-ano-para-a-temporada-2027.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Equipes ficaram no 0 a 0 em partida marcada por expulsões e rodagem do elenco alvinegro."
+    },
+    {
+      "url": "https://ge.globo.com/ms/futebol/times/dourados/noticia/2026/12/30/dourados-comeca-preparacao-para-o-sul-mato-grossense-2027.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Elenco se apresentou na última segunda-feira (28) após o vice na Copa MS para o Naviraiense."
+    },
+    {
+      "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/30/baterista-do-system-of-a-down-homenageia-diogenes-amigos-de-todo-o-mundo-compartilham-a-dor.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Goleiro, morto em acidente de lancha em Búzios, era fã da banda americana."
+    },
+    {
+      "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/futebol/copa-sp-de-futebol-junior/noticia/2026/12/30/copinha-2027-forte-calor-em-sp-muda-horario-de-jogos-na-primeira-fase.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "FPF informa que segue Comitê Médico para preservar saúde e integridade dos envolvidos nas partidas."
+    },
+    {
+      "url": "https://ge.globo.com/rn/futebol/times/america-rn/noticia/2026/12/30/america-rn-vence-serra-branca-no-ultimo-teste-da-pre-temporada.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Luiz Thiago e Galvan garantem a vitória alvirrubra por 2 a 1. Amistoso foi disputado na Arena América, em Parnamirim."
+    },
+    {
+      "url": "https://ge.globo.com/pa/futebol/times/paysandu/noticia/2026/12/30/paysandu-abre-venda-de-ingressos-para-estreia-em-2027-com-entradas-a-partir-de-r-10.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Time bicolor enfrenta o Capitão Poço pela primeira rodada do Parazão e pelo título da Supercopa Grão-Pará, no dia 10 de janeiro."
+    },
+    {
+      "url": "https://ge.globo.com/pi/futebol/campeonato-piauiense/noticia/2026/12/30/flamengo-pi-vence-teresina-por-1-a-0-com-gol-de-pedro-paulo-em-amistoso-antes-do-piauiense.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Centroavante marca único gol da partida no segundo tempo; confronto foi disputado no setor de esportes da UFPI, em Teresina."
+    },
+    {
+      "url": "https://ge.globo.com/ba/futebol/times/bahia/noticia/2026/12/30/bahia-anuncia-renovacao-de-contrato-com-o-goleiro-leo-vieira.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Em recuperação de lesão no joelho, Léo Vieira permanece no Tricolor até o fim de 2027."
+    },
+    {
+      "url": "https://ge.globo.com/rs/futebol/times/gremio/noticia/2026/12/30/gremio-anuncia-a-contratacao-de-melk-ex-ceara.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Jogador de 20 anos assina contrato por quatro temporadas."
+    },
+    {
+      "url": "https://ge.globo.com/pb/futebol/times/botafogo-pb/noticia/2026/12/30/botafogo-pb-empata-com-o-santa-cruz-rn-em-jogo-treino-no-ct-da-maravilha-do-contorno.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Belo termina fase de testes na pré-temporada com uma vitória, um empate e uma derrota."
+    },
+    {
+      "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/30/botafogo-anuncia-contratacao-de-peralta.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Uruguaio, de 20 anos, é mais uma contratação alvinegra para a temporada de 2027."
+    },
+    {
+      "url": "https://ge.globo.com/go/futebol/times/atletico-go/noticia/2026/12/30/atletico-go-compra-geovany-soares-que-assina-por-tres-anos.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Com ajuda de parceiro, Dragão fecha com atacante por cerca de R$ 3 milhões."
     },
     {
       "url": "https://ge.globo.com/rn/noticia/2026/12/30/santa-cruz-de-natal-empata-com-botafogo-pb-em-ultimo-amistoso.ghtml",
@@ -2129,7 +2227,7 @@
       "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/30/depoimentos-a-policia-contam-detalhes-de-acidente-que-matou-diogenes-e-mais-tres-veja-relatos.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Declarações revelam preocupação com condições do mar e tentativa de salvar vítimas."
+      "excerpt": "ge tem acesso a depoimentos dados à Policia Civil, que revelam preocupação com condições do mar e tentativa de salvar vítimas."
     },
     {
       "url": "https://ge.globo.com/ce/noticia/2026/12/30/karateca-cearense-lorena-santos-fecha-ano-com-medalhas-mundiais-e-mira-evolucao-em-2027.ghtml",
@@ -2346,12 +2444,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Cerimônia será realizada no Salão de Mármore do estádio, restrita a familiares e convidados."
-    },
-    {
-      "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/30/empresario-diz-que-diogenes-nao-sabia-nadar-e-se-jogou-para-salvar-bebe-ato-de-desespero-e-amor.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Agente afirma que jogador pulou no mar em Búzios para tentar resgatar o filho."
     },
     {
       "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/noroeste/noticia/2026/12/30/de-historicas-a-nunca-usadas-torcedor-preserva-historia-do-noroeste-com-mais-de-200-camisas.ghtml",
@@ -3080,12 +3172,6 @@
       "excerpt": "Time de Márcio Zanardi já trabalha com parte dos novos jogadores, mas ainda depende de questões burocráticas para concluir anúncios antes da estreia."
     },
     {
-      "url": "https://palmeiras.com.br/noticias/palmeiras-estende-vinculo-com-lais-melo-para-temporada-de-2027/",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "O Palmeiras divulgou nesta terça-feira (29) a renovação de contrato da atacante Laís Melo para a temporada de 2027."
-    },
-    {
       "url": "https://ge.globo.com/ce/futebol/times/fortaleza/noticia/2026/12/29/kuscevic-pochettino-e-crispim-executivo-do-fortaleza-abre-o-jogo-sobre-saidas-e-renovacoes.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -3156,12 +3242,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Alfredo Egydio Setúbal, Carolina Duque e Ivan Martinho se juntam ao presidente Marcelo Portugal Gouvêa, ao vice Eduardo Alfano e a outros quatro membros."
-    },
-    {
-      "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/29/com-benedetti-botafogo-se-antecipa-a-possivel-saida-de-alex-telles-em-2027.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Clube esbarra em alto salário do lateral-esquerdo, que renovou por mais dois anos em 2026; contratação de Benedetti precede uma possível despedida do capitão."
     },
     {
       "url": "https://ge.globo.com/rn/futebol/campeonato-potiguar/noticia/2026/12/29/campeonato-potiguar-2027-e-lancado-com-parceria-entre-fnf-e-arena-das-dunas.ghtml",
@@ -3336,12 +3416,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Grupo participa de ação voluntariamente; clube está de volta à divisão após mais de 10 anos de ausência."
-    },
-    {
-      "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/29/conheca-benedetti-reforco-do-botafogo-enfrentou-o-palmeiras-na-libertadores-e-marcou-contra-flamengo.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Lateral, de 25 anos, acertou com o Botafogo para a próxima temporada."
     },
     {
       "url": "https://ge.globo.com/ma/futebol/noticia/2026/12/29/enquete-ge-mais-de-52percent-dizem-que-sampaio-vai-ganhar-o-mac-no-samara.ghtml",
@@ -3570,12 +3644,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Treinador considera amistoso importante para a preparação do Rubro-Negro e projeta evolução da equipe nas duas semanas que antecedem a estreia no Campeonato Maranhense."
-    },
-    {
-      "url": "https://ge.globo.com/pe/futebol/noticia/2026/12/28/resumo-da-central-acordo-de-santos-e-cruzeiro-por-gabigol-e-dudu-e-scarpa-fora-do-atletico-mg.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Mercado nesta segunda também tem acerto do Botafogo com lateral argentino, João Klauss anunciado pelo Grêmio, Wagner Leonardo no Bahia e Edenilson contratado pelo Juventude."
     },
     {
       "url": "https://ge.globo.com/go/futebol/times/atletico-go/noticia/2026/12/28/atletico-go-fecha-com-o-zagueiro-gustavo-marins-revelado-pelo-gremio.ghtml",
@@ -3896,12 +3964,6 @@
       "excerpt": "Atleta defendeu as cores do Dinossauro na última edição do Campeonato Paraibano e foi o primeiro nome confirmado pela diretoria para compor a posição."
     },
     {
-      "url": "https://ge.globo.com/pe/futebol/times/sport/noticia/2026/12/28/sport-inicia-venda-de-ingressos-para-estreia-em-2027-com-gratuidades-e-beneficios-para-torcedores.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Clube oferece entrada gratuita para mulheres e crianças, além de permitir que sócios levem um convidado sem pagar ingresso; preços começam em R$ 20."
-    },
-    {
       "url": "https://ge.globo.com/pe/caruaru-regiao/futebol/times/central/noticia/2026/12/28/em-ultimo-teste-na-pre-temporada-central-empata-no-amistoso-contra-o-murici-al.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -4068,12 +4130,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Elenco se reapresenta, e goleiro de 39 anos realiza o seu primeiro treino com o restante do elenco rubro-negro."
-    },
-    {
-      "url": "https://ge.globo.com/al/futebol/times/crb/noticia/2026/12/27/marroquim-comenta-mudanca-de-perfil-nas-novas-contratacoes-do-crb-tem-que-se-reinventar.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Presidente cita fair play financeiro e assegura: \"Quem não se preocupar, vai quebrar a cara\"."
     },
     {
       "url": "https://ge.globo.com/pr/futebol/noticia/2026/12/27/athletico-acerta-emprestimo-do-meia-alejandro-garcia-ao-ceara.ghtml",
@@ -4502,12 +4558,6 @@
       "excerpt": "Bicampeão paulista em 2011 e 2012 ao lado de Neymar e Ganso, Tiago Alves voltou a balançar as redes na preparação do time para 2027."
     },
     {
-      "url": "https://ge.globo.com/ba/futebol/times/bahia/noticia/2026/12/24/primeiro-diretor-do-bahia-na-era-city-santoro-sai-com-recordes-de-venda-e-compra-de-jogadores-lista.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Profissional de confiança do Grupo City, Cadu esteve à frente do futebol do Tricolor por quatro temporadas."
-    },
-    {
       "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/futebol/times/ferroviaria/noticia/2026/12/24/mendes-avalia-2026-da-ferroviaria-e-projeta-maior-uso-da-base-no-ano-que-vem.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -4728,24 +4778,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Documento mostra que o clube foi denunciado pelo Criciúma."
-    },
-    {
-      "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/futebol/times/botafogo-sp/noticia/2026/12/23/botafogo-sp-vence-sertaozinho-em-jogo-treino-preparatorio-para-2027.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Derek marca duas vezes e Morelli completa o placar de 3 a 0; Cláudio Tencati utiliza 25 atletas na atividade."
-    },
-    {
-      "url": "https://ge.globo.com/al/futebol/times/coruripe/noticia/2026/12/23/coruripe-vence-o-sergipe-em-amistoso-veja-gols-e-escalacoes.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Em Aracaju, Márcio e Reina marcam para o Hulk; Phillipe Costa desconta para o Gipão."
-    },
-    {
-      "url": "https://ge.globo.com/ma/futebol/times/moto-club/noticia/2026/12/23/patrick-destaca-preparacao-do-moto-club-para-2027-estamos-trabalhando-forte.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Volante rubro-negro destaca união do elenco e intensidade da pré-temporada para a disputa do Estadual de 2027."
     }
   ]
 }
