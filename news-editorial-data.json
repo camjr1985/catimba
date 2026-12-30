@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T15:36:02.000Z",
+  "updatedAt": "2026-12-30T16:36:00.344Z",
   "items": [
     {
       "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/novorizontino/noticia/2026/11/30/novorizontino-oficializa-renovacao-com-o-tecnico-enderson-moreira.ghtml",
@@ -1980,18 +1980,86 @@
       "generatedAt": "2026-12-30T09:55:45.887Z"
     },
     {
-      "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/30/diogenes-mae-filho-e-baba-quem-sao-as-quatro-vitimas-de-acidente-de-lancha-em-buzios.ghtml",
+      "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/30/diogenes-foi-campeao-na-base-do-inter-e-chamou-atencao-de-dalessandro-e-sobis.ghtml",
       "paragraphs": [
-        "Quatro pessoas morreram em acidente de lancha em Búzios, incluindo o goleiro Diógenes Vinicius da Silva, sua mãe, seu filho de 11 meses e a babá.",
-        "Diógenes era jogador titular do Santos e faria 26 anos na próxima semana, deixando a esposa sobrevivente."
+        "Diógenes, que defendeu o Inter de 2016 a 2019 e conquistou títulos na base, morreu em um acidente de lancha, chamando a atenção de jogadores como D'Alessandro e Sobis, mas nunca atuou pelo time profissional.",
+        "O goleiro era querido pelo vestiário e frequentemente chamado para treinos a pedido dos jogadores de destaque."
       ],
       "summaryMethod": "catimba-local-summary-v1",
-      "sourceTitle": "Diógenes, mãe, filho e babá: quem são as quatro vítimas de acidente de lancha em Búzios",
-      "sourcePublishedAt": "2026-12-30T13:40:18Z",
-      "sourceContentSha256": "dfa12a17202471d671e1de775acf7939300a08f49eb729eb59c491aebbf73b04",
+      "sourceTitle": "Diógenes foi campeão na base do Inter e chamou atenção de D'Alessandro e Sobis",
+      "sourcePublishedAt": "2026-12-30T15:53:57Z",
+      "sourceContentSha256": "fea6294cbd5666ec44cef95aa4946a8702f5e1548d342eb2eacd52fbb574f205",
       "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
       "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
-      "generatedAt": "2026-12-30T14:12:06.450Z"
+      "generatedAt": "2026-12-30T16:34:20.310Z"
+    },
+    {
+      "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/30/santos-cuida-de-traslado-e-organiza-velorio-de-diogenes-em-salao-nobre.ghtml",
+      "paragraphs": [
+        "O Santos está cuidando do traslado e do velório de Diógenes, além de outras três vítimas fatais de um acidente de lancha.",
+        "O clube se ofereceu para pagar os custos e realizar o velório no Salão de Mármore, na Vila Belmiro."
+      ],
+      "summaryMethod": "catimba-local-summary-v1",
+      "sourceTitle": "Santos cuida de traslado e organiza velório de Diógenes em salão nobre",
+      "sourcePublishedAt": "2026-12-30T16:27:28Z",
+      "sourceContentSha256": "57444e1fb19667bc2023f72e3ce6319c0e1336ea58ead70fa0123e292bd64349",
+      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
+      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
+      "generatedAt": "2026-12-30T16:36:00.344Z"
+    },
+    {
+      "url": "https://ge.globo.com/ap/noticia/2026/12/30/talentus-goleia-na-final-da-copa-do-mundo-r3-e-fecha-2026-com-14-titulos.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Escolinha vence o Visão de Águia por 10 a 2 e encerra a temporada com 20 pódios em competições, entre títulos e vice-campeonatos."
+    },
+    {
+      "url": "https://ge.globo.com/tenis/noticia/2026/12/30/djokovic-projeta-recuperacao-de-sinner-apos-cirurgia-no-joelho-sera-muito-dificil-para-retornar.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "O italiano deve ficar fora do circuito por três meses, período em que não disputará o Australian Open e a temporada do saibro."
+    },
+    {
+      "url": "https://ge.globo.com/rj/serra-lagos-norte/noticia/2026/12/30/corpo-de-diogenes-chega-ao-iml-de-cabo-frio-que-reune-as-quatro-vitimas-do-acidente-em-buzios.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Corpo do goleiro do Santos chegou à unidade às 13h15 desta quarta-feira (30)."
+    },
+    {
+      "url": "https://ge.globo.com/basquete/nba/noticia/2026/12/30/cooper-flagg-consegue-seu-2o-triplo-duplo-da-carreira-e-comanda-mavericks-para-vitoria-contra-miami.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Em seu segundo ano de liga, Flagg é o mais jovem a ter uma média de 30 pontos e 10 assistências durante um mês."
+    },
+    {
+      "url": "https://ge.globo.com/rs/futebol/times/juventude/noticia/2026/12/30/juventude-perde-jogo-treino-contra-o-hercilio-luz-em-primeiro-teste-para-a-temporada.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Partida foi realizada na manhã desta quarta-feira no CT Alviverde, em Caxias do Sul."
+    },
+    {
+      "url": "https://ge.globo.com/ce/futebol/noticia/2026/12/30/virada-do-ano-na-estrada-a-jornada-de-quase-3-mil-km-de-um-time-do-ce-rumo-a-copinha.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Viagem de cerca de 50 horas tem custo de R$ 60 mil e paradas estratégicas para banho e refeições."
+    },
+    {
+      "url": "https://ge.globo.com/es/futebol/times/rio-branco-es/noticia/2026/12/30/protagonista-de-titulo-capixaba-theo-kruger-volta-para-o-rio-branco-es-acompanhando-sempre-de-fora.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Lateral-esquerdo foi um dos destaques da campanha de 2025, com assistência para o gol do título."
+    },
+    {
+      "url": "https://ge.globo.com/atletismo/noticia/2026/12/30/olho-neles-fabio-jesus-e-nubia-oliveira-sao-esperancas-brasileiras-para-fim-de-jejum-na-sao-silvestre.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Atletas baianos tentam acabar com seca de vitórias do Brasil na tradicional prova desta quinta-feira (31)."
+    },
+    {
+      "url": "https://ge.globo.com/pb/futebol/times/atletico-santa-rita/noticia/2026/12/30/atletico-santa-rita-anuncia-pacotao-de-reforcos-para-o-campeonato-paraibano-2027.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Pedro Lucas, Raphael Monteiro e Wendson Lopes chegam para reforçar o elenco do Verdão do Vale."
     },
     {
       "url": "https://ge.globo.com/sp/tem-esporte/futebol/noticia/2026/12/30/diogenes-estreou-no-profissional-em-jogo-do-santos-na-serie-b-video.ghtml",
@@ -2003,13 +2071,13 @@
       "url": "https://ge.globo.com/sp/campinas-e-regiao/futebol/times/guarani/noticia/2026/12/30/guarani-apresenta-mais-tres-reforcos-e-junior-todinho-cita-volta-para-casa.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Ruan Teixeira e Gustavo também falam pela primeira vez como jogadores do Bugre."
+      "excerpt": "Ruan Teixeira e Gustavo Fagundes também falam pela primeira vez como jogadores do Bugre."
     },
     {
       "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/30/corinthians-anuncia-saida-de-duda-sampaio-meia-defendera-clube-norte-americano.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Jogadora tem negociação encaminhada com o Kansas City, dos Estados Unidos."
+      "excerpt": "Jogadora tem negociação encaminhada com o Kansas City, que pagará R$ 6,37 milhões pela transferência."
     },
     {
       "url": "https://ge.globo.com/pa/futebol/noticia/2026/12/30/clubes-paraenses-lamentam-morte-de-goleiro-do-santos.ghtml",
@@ -2354,12 +2422,6 @@
       "excerpt": "Em enquete realizada pelo ge, volante recebeu 43,51% dos votos entre os destaques positivos, enquanto treinadores concentraram 58,73% na escolha da maior decepção do ano."
     },
     {
-      "url": "https://ge.globo.com/sp/mogi-das-cruzes-suzano/volei/noticia/2026/12/30/retrospectiva-2026-suzano-volei-passa-por-reformulacao-e-bate-na-trave-no-paulista-mais-uma-vez.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Equipe tem chegada de 11 atletas, novo técnico e precisa superar problemas extra quadra na disputa da Superliga."
-    },
-    {
       "url": "https://ge.globo.com/al/futebol/times/asa/noticia/2026/12/30/asa-recebe-nesta-quarta-o-guarany-se-em-arapiraca.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -2408,12 +2470,6 @@
       "excerpt": "Com o término desta etapa da fase classificatória, Mogi, Minas, Franca, Unifacisa, Flamengo, Pinheiros, Corinthians e Bauru garantiram vaga na Copa Super 8."
     },
     {
-      "url": "https://ge.globo.com/olimpiadas/noticia/2026/12/29/campea-olimpica-de-judo-rafaela-silva-anuncia-chegada-do-primeiro-filho-veja-fotos.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Aos 34 anos, lutadora brasileira é casada com a ex-judoca Eleudis Valentim desde 2020."
-    },
-    {
       "url": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/12/29/irmao-de-diogenes-da-base-do-palmeiras-estava-em-acidente-de-lancha-e-passa-bem.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -2460,12 +2516,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Profissional assume cargo após Guilherme Nascimento, ex-treinador da categoria, ser promovido à comissão técnica do time principal."
-    },
-    {
-      "url": "https://ge.globo.com/combate/noticia/2026/12/29/oktagon-100-makhmud-muradov-vence-e-conquista-segundo-cinturao.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Centésima edição do evento foi realizada nesta terça em Praga e contou com três disputas de títulos."
     },
     {
       "url": "https://ge.globo.com/ma/futebol/times/imperatriz/noticia/2026/12/29/imperatriz-enfrenta-o-aguia-de-maraba-em-segundo-amistoso-da-pre-temporada.ghtml",
@@ -2670,12 +2720,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Treinador chega para assumir sub-20 do Azulão com saída de Rommel Vieira."
-    },
-    {
-      "url": "https://ge.globo.com/futebol-americano/nfl/noticia/2026/12/29/nfl-assista-aos-melhores-momentos-da-semana-16.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "A duas rodadas do fim da temporada regular, 50% das vagas dos playoffs já foram preenchidas. Confira os melhores lances das 16 partidas."
     },
     {
       "url": "https://ge.globo.com/pb/futebol/times/atletico-santa-rita/noticia/2026/12/29/atletico-santa-rita-anuncia-guilherme-leite-primeiro-reforco-2027.ghtml",
@@ -3542,12 +3586,6 @@
       "excerpt": "Jogador de 27 anos estava por último no Sport e chega ao Verdão em definitivo."
     },
     {
-      "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/28/inter-tem-divida-com-churrascaria-por-comemoracao-de-titulo-do-futebol-feminino-veja-valor.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Clube acumula dívidas, e nova gestão trabalha para solucionar crise financeira no Beira-Rio."
-    },
-    {
       "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/tanabi/noticia/2026/12/28/tanabi-anuncia-dupla-de-zagueiros-para-a-serie-a4.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -3576,12 +3614,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Treinador escalou formação que pode servir de base para confronto contra o Central, nos Aflitos; atividade no CT Wilson Campos foi fechada à imprensa."
-    },
-    {
-      "url": "https://ge.globo.com/ac/futebol/times/atletico-ac/noticia/2026/12/28/tecnico-aprova-empate-do-atletico-ac-em-amistoso-e-confirma-acerto-com-zagueiro-ex-vila-nova.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Pedro Balú diz que time procurou explorar contra-ataques e soube suportar investidas do Galvez no empate por 1 a 1, nesse sábado."
     },
     {
       "url": "https://ge.globo.com/pi/futebol/futebol-feminino/noticia/2026/12/28/atletico-pi-anuncia-as-renovacoes-das-goleiras-grazy-e-isabel-para-2027.ghtml",
@@ -3632,12 +3664,6 @@
       "excerpt": "Equipe sub-20 terá três dias de treinamentos em Teresina antes de embarcar para São Paulo; estreia será contra o Vocem, no domingo, em Assis."
     },
     {
-      "url": "https://ge.globo.com/sp/mogi-das-cruzes-suzano/futebol/noticia/2026/12/28/retrospectiva-2026-futebol-do-alto-tiete-tem-rebaixamento-na-a3-e-acesso-frustrado-na-bezinha.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Ecus, IAC, União Mogi e União Suzano disputaram três divisões diferentes do futebol paulista em 2026."
-    },
-    {
       "url": "https://ge.globo.com/pr/futebol/times/athletico-pr/noticia/2026/12/28/aposentadoria-precoce-e-tecnico-campeao-conheca-espanhol-que-comanda-athletico-no-paranaense.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -3654,12 +3680,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Rubro estreia nova coleção na Copinha; clube disputará a Série A4 na próxima temporada."
-    },
-    {
-      "url": "https://ge.globo.com/pb/futebol/noticia/2026/12/28/ex-santos-victor-ferraz-se-inspira-em-dorival-cuca-e-sampaoli-para-seguir-carreira-de-treinador.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Técnico do Botafogo-PB destaca os profissionais que marcaram sua trajetória em novo documentário."
     },
     {
       "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/28/responsavel-por-revelar-endrick-aconselha-atacante-a-esperar-ate-junho-para-decidir-futuro.ghtml",
@@ -4728,30 +4748,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Lucas Reis, Sillas e Luquinhas marcam em goleada do CAP sobre o adversário; equipe do técnico Jerson Testoni segue invicta na pré-temporada."
-    },
-    {
-      "url": "https://ge.globo.com/mt/futebol/campeonato-mato-grossense/noticia/2026/12/23/roberto-fonseca-comenta-chegada-de-ex-santos-e-avalia-pre-temporada-do-mixto.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Treinador destaca comprometimento do elenco nos treinamentos e fala sobre Ronaldo Mendes, com quem trabalhou no ABC entre 2014 e 2015."
-    },
-    {
-      "url": "https://ge.globo.com/sc/futebol/times/brusque/noticia/2026/12/23/brusque-anuncia-a-contratacao-do-zagueiro-leo-gobo-ex-ypiranga.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Defensor de 30 anos disputou a Série C de 2026 pelo clube gaúcho."
-    },
-    {
-      "url": "https://ge.globo.com/al/futebol/times/csa/noticia/2026/12/23/csa-vence-o-sporting-por-2-a-0-em-jogo-treino-veja-os-gols.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Meia Juliano Fabro e zagueiro Roni Lobo fizeram os gols da vitória azulina no CT Gustavo Paiva."
-    },
-    {
-      "url": "https://ge.globo.com/go/futebol/times/vila-nova/noticia/2026/12/23/vila-nova-paga-14o-salario-a-funcionarios-como-premio-pelo-acesso-a-serie-a.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Hugo Jorge Bravo revela bonificação para colaboradores do operacional e das categorias de base."
     }
   ]
 }
