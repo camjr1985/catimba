@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T09:50:14Z",
+  "updatedAt": "2026-12-30T12:39:11Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-30T09:50:14Z",
+      "lastSuccessAt": "2026-12-30T12:39:11Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-30T09:50:14Z",
+      "lastSuccessAt": "2026-12-30T12:39:11Z",
       "error": null
     }
   ],
@@ -1768,6 +1768,264 @@
   ],
   "items": [
     {
+      "id": "ad4a091da5875902978f",
+      "title": "Polícia Civil confirma morte de Diógenes, goleiro do Santos, após acidente de lancha em Búzios",
+      "url": "https://ge.globo.com/rj/serra-lagos-norte/noticia/2026/12/30/policia-civil-confirma-morte-de-diogenes-goleiro-do-santos-apos-acidente-de-lancha-em-buzios.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-30T12:32:15Z",
+      "topic": "esportes",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/u9VRjVvMACnK9SUNXudeqW8dQz0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/0/K/6SV3zJQfAvnUUbz2sjeA/diogenes-lancha.avif",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Corpo do jogador de 25 anos foi localizado por mergulhadores nesta quarta-feira (30), no segundo dia de buscas.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "ae4c537d11454852abbd",
+      "title": "Diógenes jogou no Inter, chegou ao Santos no sub-20 e virou titular em 2026",
+      "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/30/diogenes-jogou-no-inter-chegou-ao-santos-no-sub-20-e-virou-titular-em-2026.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-30T12:30:30Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/f-JE0EQLoggn249WK5bod1WMvx0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/A/j/3EhwAAQjyV9aoWB32oHA/55583601729-3d307d088c-3k.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "santos"
+      ],
+      "sourceBrief": "Goleiro morreu em um acidente de lancha na Praia dos Ossos, em Búzios, no Rio de Janeiro.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "bf3ffab017951d92e9bd",
+      "title": "Morre Diógenes Vinicius, goleiro do Santos, após acidente com lancha em Búzios, no Rio de Janeiro",
+      "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/30/morre-diogenes-vinicius-goleiro-do-santos-apos-acidente-com-lancha-em-buzios-no-rio-de-janeiro.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-30T12:27:06Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/f-JE0EQLoggn249WK5bod1WMvx0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/A/j/3EhwAAQjyV9aoWB32oHA/55583601729-3d307d088c-3k.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "santos"
+      ],
+      "sourceBrief": "Aos 25 anos, jogador foi uma das três vítimas de acidente na última terça-feira (29).",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "512ae3b3a61086a9c119",
+      "title": "Marinha também abre investigação para apurar acidente com lancha envolvendo Diógenes",
+      "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/30/marinha-tambem-abre-investigacao-para-apurar-acidente-com-lancha-envolvendo-diogenes.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-30T12:22:19Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/b4DfGAuUTIByjDuOWDzlG74zPT0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/n/E/JGg4R3TTO8Lep86OYhNg/whatsapp-image-2026-12-30-at-05.51.06.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "santos"
+      ],
+      "sourceBrief": "Enquanto a Polícia Civil investiga se houve crime, Marinha tenta entender possíiveis causas técnicas do acidente; entenda a diferença.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "5fa0da839307e06ea31c",
+      "title": "Lukaku fica próximo de clube espanhol que luta contra o rebaixamento",
+      "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/30/lukaku-fica-proximo-de-clube-espanhol-que-luta-contra-o-rebaixamento.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-30T12:21:01Z",
+      "topic": "futebol",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/tepf3QmyQ2_vUtb1KFAZPoyYp4E=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/f/V/anEIXBQzGfcSR1mSdAEg/afp-20261114-d7gb98x-v1-highres-fbleurnationsbeltraining.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Celta de Vigo encaminha contratação do atacante belga, que quer deixar o Fenerbahçe.",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
+      "id": "0a680b85bbd9dae4f220",
+      "title": "Serra Branca reforça elenco com dupla formada no Grêmio e Rafael Jansen, ex-Treze e Campinense",
+      "url": "https://ge.globo.com/pb/futebol/times/serra-branca/noticia/2026/12/30/serra-branca-reforca-elenco-com-dupla-formada-no-gremio-e-rafael-jansen-ex-treze-e-campinense.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-30T12:20:31Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/LMM95SSkDKJJr0zeazIfLeWDFQU=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/M/e/lJmnXATAqCTflJbQc9KQ/serra-branca-pedro-tiago-juntos.png",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-37846"
+      ],
+      "sourceBrief": "Atletas foram anunciados para compor o grupo de Tiago Batizoco no Paraibano e na Série D em 2027.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "dfa9dcf776e0dc09b45b",
+      "title": "Gurupi tem maior jejum do Campeonato Tocantinense entre campeões; veja lista",
+      "url": "https://ge.globo.com/to/futebol/campeonato-tocantinense/noticia/2026/12/30/gurupi-tem-maior-jejum-do-campeonato-tocantinense-entre-campeoes-veja-lista.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-30T12:00:01Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/2tfqLYWW6z30SGiJps4KcHg1Q7U=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2023/B/q/8pR6PZRKePPa78lrixLg/whatsapp-image-2023-04-09-at-15.00.51.jpeg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Camaleão do Sul não levanta a taça desde 2016 e lidera fila histórica; das oito equipes da elite em 2027, metade busca conquista inédita.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "ab17f5982cc5a3335638",
+      "title": "\"O gol custa caro\", diz técnico Bernardo Franco sobre busca do Avaí por um camisa 9",
+      "url": "https://ge.globo.com/sc/futebol/times/avai/noticia/2026/12/30/o-gol-custa-caro-diz-tecnico-bernardo-franco-sobre-busca-do-avai-por-um-camisa-9.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-30T12:00:00Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/pSeEMy7a8soks37GXDAGtA38pxM=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/P/S/s1THQCT5iFfYqNctZ0Eg/55732606314-65e9554c2a-k.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20058"
+      ],
+      "sourceBrief": "Técnico confirma conversas com Nicolas, encaminha chegada de Kayon e detalha modelo de jogo para 2027.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "04aa4c4cd338fb2d142d",
+      "title": "Marcelo Marelli vê Série A2 como a mais difícil dos últimos anos, mas confia em campanha do Marília",
+      "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/marilia/noticia/2026/12/30/marcelo-marelli-ve-serie-a2-como-a-mais-dificil-dos-ultimos-anos-mas-confia-em-campanha-do-marilia.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-30T12:00:00Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/kTetbBu2c-U5XxncBREOmq6KMhI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/H/8/v2RZGrSCaNjnrmMBbXgA/whatsapp-image-2026-12-29-at-12.14.50.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "ge-2188"
+      ],
+      "sourceBrief": "Treinador fala sobre pré-temporada e coloca classificação à segunda fase como primeiro objetivo do MAC.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "a81410a0b1c7ab461636",
+      "title": "Delegado confirma morte de mãe, babá e filho do goleiro Diógenes e explica prisão de marinheiro",
+      "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/30/delegado-confirma-morte-de-mae-baba-e-filho-do-goleiro-diogenes-e-explica-prisao-de-marinheiro.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-30T11:45:14Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/u9VRjVvMACnK9SUNXudeqW8dQz0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/0/K/6SV3zJQfAvnUUbz2sjeA/diogenes-lancha.avif",
+      "imageCredit": null,
+      "clubIds": [
+        "santos"
+      ],
+      "sourceBrief": "Responsável pela embarcação teria fugido do local do acidente sem prestar socorro às vítimas.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "29ab5ff89e91c5e5f013",
+      "title": "Jardineiro do Leicester? Saiba como o Coritiba mantém gramado do Couto com \"padrão europeu\"",
+      "url": "https://ge.globo.com/pr/futebol/times/coritiba/noticia/2026/12/30/jardineiro-do-leicester-saiba-como-o-coritiba-mantem-gramado-do-couto-com-padrao-europeu.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-30T11:33:01Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/eeFarKRrhE7RGeo7wkZPGmSFUPQ=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/S/x/pS9uZBS6AUxjnJWRzeUA/hnxbtrgxcaao9-f.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "coritiba"
+      ],
+      "sourceBrief": "Coxa, que tem gramado elogiado nas redes sociais, tem equipe própria de manutenção desde 2019.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "31e9cbed6b88bc751f9d",
+      "title": "Joia 2027: versátil, Pepê Fermino amadurece e fica perto da estreia no profissional do Santos",
+      "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/30/joia-2027-versatil-pepe-fermino-amadurece-e-fica-perto-da-estreia-no-profissional-do-santos.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-30T11:00:02Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/EvWtSLEd8R5h1YGlN7p68VkjkZE=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/A/1/gxTkBvQku5pAjIlRh76Q/snapgram.io-yqp17mee8qhj.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "santos"
+      ],
+      "sourceBrief": "Meio-campista já esteve perto de jogar no time principal neste ano, mas a chance ficou para 2027.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "efaed6efd720f7da07cc",
+      "title": "Bayern prepara aumento e quer aproximar salário de Olise ao de Kane; veja valores",
+      "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/30/bayern-prepara-aumento-e-quer-aproximar-salario-de-olise-ao-de-kane-veja-valores.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-30T10:25:05Z",
+      "topic": "futebol",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/Gbxxic4ZyFubAgB0CS5rTqDRlGQ=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/F/I/yDF1ytRZugUe1MBeNE8A/afp-20260910-c7y6446-v2-highres-topshotfbleurc1bayernmunichbodoglimt.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Clube alemão tem pressa para renovar contrato do atacante francês; vínculo atual termina em 2029.",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
+      "id": "6426df22c0e6990e7919",
+      "title": "Time do Rio Branco-ES na Copinha 2027 terá média de idade de 17 anos",
+      "url": "https://ge.globo.com/es/futebol/times/rio-branco-es/noticia/2026/12/30/time-do-rio-branco-es-na-copinha-2027-tera-media-de-idade-de-17-anos.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-30T10:00:01Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/Rl-4J7fPupftAX-lj7zh425OfUE=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/j/8/y5YrhATayWFEaz5idvRQ/luan-1-.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-62546"
+      ],
+      "sourceBrief": "Dos 26 atletas inscritos, 65% nasceram em 2009 e 2010; clube aposta em jovens com potencial para ganhar experiência e fazer negócios.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
       "id": "1d21d31d41f7bedb07ec",
       "title": "Buscas por Diógenes são retomadas em Búzios nesta quarta-feira",
       "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/30/buscas-por-diogenes-sao-retomadas-em-buzios-nesta-quarta-feira.ghtml",
@@ -1820,25 +2078,6 @@
         "santos"
       ],
       "sourceBrief": "Diógenes Vinicius da Silva, de 25 anos, está desaparecido.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "f2c6becef6f3203a4269",
-      "title": "Imagens mostram barco com Diógenes inclinando antes de tragédia em Búzios; veja",
-      "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/30/imagens-mostram-barco-de-diogenes-inclinando-antes-de-tragedia-em-buzios-veja.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-30T08:14:10Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/ognVLESDibCTrr-uFr2B9Duvm50=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/V/J/QfYS5nRum0fZlgODAZiQ/snapgram.io-23lon4gvfr3c-ezgif.com-crop.gif",
-      "imageCredit": null,
-      "clubIds": [
-        "santos"
-      ],
-      "sourceBrief": "Vídeo foi registrado por câmeras de uma escuna que estava nas proximidades; responsável pela embarcação afirma que barco navegava em alta velocidade.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -1980,7 +2219,7 @@
     },
     {
       "id": "8fb06f1c62f60ca80392",
-      "title": "Palmeiras avalia futuro de 14 jogadores que atingem idade limite da base depois da Copinha",
+      "title": "Palmeiras avalia futuro de 14 jogadores que atingem idade-limite da base depois da Copinha",
       "url": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/12/30/palmeiras-avalia-futuro-de-14-jogadores-que-atingem-idade-limite-da-base-depois-da-copinha.ghtml",
       "sourceId": "ge",
       "sourceName": "ge",
@@ -2078,7 +2317,7 @@
       "publishedAt": "2026-12-30T07:00:00Z",
       "topic": "futebol",
       "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/Hr4_XHLbnM0xsjI8N0pV41kX4F0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/q/O/Zl3xorTTAY2jx0ULpSpQ/agif2605101705076.jpg",
+      "imageUrl": "https://s2-ge.glbimg.com/9XOObtA89Ok1K7MlmSS9b-XZ3JU=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/x/3/xYyH9iThaBOOhASBmTuA/55577815401-29b2227711-h.jpg",
       "imageCredit": null,
       "clubIds": [
         "cbf-20023"
@@ -2178,25 +2417,6 @@
       "displayTimeZoneLabel": "Lisboa"
     },
     {
-      "id": "ee45881bd26b5edb4dfe",
-      "title": "Prefeito de Búzios atualiza buscas por Diógenes e confirma apoio de helicóptero e drones",
-      "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/30/prefeito-de-buzios-atualiza-buscas-por-diogenes-e-confirma-apoio-de-helicoptero-e-drones.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-30T03:38:30Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/S5P5ZIlESMY70mugUrfU5lRs3tU=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/A/v/0L0JqSQ5OwcsNupGGvaw/426295026-18414192886013843-2318338436334479662-n.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "santos"
-      ],
-      "sourceBrief": "Alexandre Martins publicou vídeo sobre a operação e informou que equipes da Marinha, dos Bombeiros e de órgãos municipais seguem mobilizadas.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "cafce1c4d31eeb08e89b",
       "title": "“Não há negociação”: empresário revela impasse entre Milan e Real Madrid por Endrick",
       "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/30/nao-ha-negociacao-empresario-revela-impasse-entre-milan-e-real-madrid-por-endrick.ghtml",
@@ -2230,25 +2450,6 @@
         "flamengo"
       ],
       "sourceBrief": "Clube russo mantém conversas com estafe do meia colombiano, mas não enviou proposta.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "a4531100478b06fce14b",
-      "title": "Diógenes: o que se sabe sobre o acidente de lancha e as buscas pelo goleiro do Santos",
-      "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/30/diogenes-o-que-se-sabe-sobre-o-acidente-de-lancha-e-as-buscas-pelo-goleiro-do-santos.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-30T03:00:16Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/Q-5ghKpyQDdsD7WtOCfZ-x178A0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/u/D/Yx3GCxSaWVPvSqPzEONA/diogenes-lancha-2.avif",
-      "imageCredit": null,
-      "clubIds": [
-        "santos"
-      ],
-      "sourceBrief": "Jogador está desaparecido após lancha virar em Búzios; mãe, filho e babá morreram, de acordo com delegado.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -2323,25 +2524,6 @@
       "author": null,
       "displayTimeZone": "Europe/Lisbon",
       "displayTimeZoneLabel": "Lisboa"
-    },
-    {
-      "id": "e6ef6ee19bf7c53ce234",
-      "title": "Neymar diz que Diógenes é forte e pede ao goleiro do Santos: \"Aparece, meu parceiro\"",
-      "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/29/neymar-diz-que-diogenes-e-forte-e-pede-para-goleiro-do-santos-aparece.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-30T01:46:39Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/S5P5ZIlESMY70mugUrfU5lRs3tU=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/A/v/0L0JqSQ5OwcsNupGGvaw/426295026-18414192886013843-2318338436334479662-n.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "santos"
-      ],
-      "sourceBrief": "Atacante usa redes sociais para se manifestar sobre acidente envolvendo colega de time.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
     },
     {
       "id": "4b2ec61c089662ef6e15",
@@ -2485,44 +2667,6 @@
         "cbf-20039"
       ],
       "sourceBrief": "Treinador teve nome publicado no BID da CBF nesta terça-feira, assim como o auxiliar César Lucena e jogadores contratados para 2027.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "00924d2f93d7ada73517",
-      "title": "Amigo de Diógenes diz que piloto de lancha fugiu sem prestar socorro após acidente",
-      "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/29/amigo-de-diogenes-diz-que-piloto-de-lancha-fugiu-sem-prestar-socorro-apos-acidente.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-29T23:57:48Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/f-JE0EQLoggn249WK5bod1WMvx0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/A/j/3EhwAAQjyV9aoWB32oHA/55583601729-3d307d088c-3k.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "santos"
-      ],
-      "sourceBrief": "Eduardo Silva estava em uma das lanchas envolvidas em acidente em Armação de Búzios-RJ.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "8902ffe0463053eceb56",
-      "title": "Diógenes, do Santos, postou fotos em lancha e usando colete horas antes de acidente em Búzios",
-      "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/29/diogenes-do-santos-postou-fotos-em-lancha-e-usando-colete-horas-antes-de-acidente-em-buzios.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-29T23:51:22Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/u9VRjVvMACnK9SUNXudeqW8dQz0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/0/K/6SV3zJQfAvnUUbz2sjeA/diogenes-lancha.avif",
-      "imageCredit": null,
-      "clubIds": [
-        "santos"
-      ],
-      "sourceBrief": "Jogador está desaparecido após acidente com duas lanchas na Praia dos Ossos; duas mulheres e um bebê morreram.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -3278,23 +3422,6 @@
         "cbf-20057"
       ],
       "sourceBrief": "Tricolor acumulou problemas com eliminação decepcionante no estadual, campanhas ruins nas copas, três técnicos e rebaixamento que parecia improvável no fim da Série C.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "66e3c2db1291be36b759",
-      "title": "Meia Maratona do Sol abre inscrições para edição 2027; veja como participar",
-      "url": "https://ge.globo.com/rn/noticia/2026/12/29/meia-maratona-do-sol-abre-inscricoes-para-edicao-2027-veja-como-participar.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-29T20:30:44Z",
-      "topic": "esportes",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/ABPRF0-YFMxCr49ElX-JJWlsVn8=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/a/A/tCyOnwR4mqwUvwcX5vbQ/meia-d2.jpeg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Prova será realizada nos dias 18 e 19 de setembro, com largada e chegada na Arena das Dunas, em Natal.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -4827,23 +4954,6 @@
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "e2e707b0b948239757c1",
-      "title": "Retrô - Futsal: títulos históricos, recorde mundial e conquistas de ponta a ponta",
-      "url": "https://ge.globo.com/ac/noticia/2026/12/29/retro-futsal-titulos-historicos-recorde-mundial-e-conquistas-de-ponta-a-ponta.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-29T12:52:16Z",
-      "topic": "esportes",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/52gDIeOoFk1K_qPCF4TduVGUjeA=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/u/I/gCZvxhSbevwnoc5B5o7w/retrospectiva-do-futsal-acreano-2026.png",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Do adulto à base, temporada foi marcada por hegemonias locais, feitos individuais históricos na Copa Norte, destaque escolar nacional e título mundial de dirigente.",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
     },
     {
       "id": "c5c00775cc16b46890e1",
@@ -7795,40 +7905,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "c543f7cb841032dfe4e6",
-      "title": "Atlético-AC e Galvez empatam em amistoso de pré-temporada no Florestinha",
-      "url": "https://ge.globo.com/ac/futebol/noticia/2026/12/27/atletico-ac-e-galvez-empataram-em-amistoso-de-pre-temporada-no-florestinha.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-27T19:03:21Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/l5CnZQoqj57HJzg1Y2icTWI-WVg=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/L/Q/VavgbPTkStUuA883X2pg/fut-835-de-1664-.jpg.jpeg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Galo Carijó sai na frente do marcador, mas Imperador busca empate por 1 a 1, nesse sábado.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "517261da58c1ee82711b",
-      "title": "Times do TO enfrentam equipes de MT pela 1ª vez na Copa do Brasil; veja retrospecto em outros torneios",
-      "url": "https://ge.globo.com/to/futebol/copa-do-brasil/noticia/2026/12/27/times-do-to-enfrentam-equipes-de-mt-pela-1a-vez-na-copa-do-brasil-veja-retrospecto-em-outros-torneios.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-27T18:59:38Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/18gDD5XFVFJ9_4hwRDD2mEjxbzA=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2024/v/a/Ap4fH5RiAj72tGSgFknw/whatsapp-image-2024-06-08-at-18.13.16.jpeg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Representantes locais nunca encararam mato-grossenses; União e Gurupi estreiam em janeiro diante de Sport Sinop-MT e Luverdense-MT.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "edd7f8bbf87ba8afbd0b",
       "title": "Marroquim comenta mudança de perfil nas novas contratações do CRB: \"Tem que se reinventar\"",
       "url": "https://ge.globo.com/al/futebol/times/crb/noticia/2026/12/27/marroquim-comenta-mudanca-de-perfil-nas-novas-contratacoes-do-crb-tem-que-se-reinventar.ghtml",
@@ -7883,23 +7959,6 @@
         "ge-3032"
       ],
       "sourceBrief": "Atividade será no período da manhã, no CT do clube gaúcho.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "4d94a0a2b0e00266e45c",
-      "title": "Campeonato Paraibano 2027: conheça os técnicos dos 10 clubes que vão disputar a competição",
-      "url": "https://ge.globo.com/pb/futebol/noticia/2026/12/27/campeonato-paraibano-2027-conheca-os-tecnicos-dos-10-clubes-que-vao-disputar-a-competicao.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-27T17:44:29Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/AFFaor6fCHklWHPCtqOqufgTBLI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/j/R/cTi3UqQBmVuJ5lr6r56w/design-sem-nome-3-.png",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Lista reúne treinadores jovens e experientes, com passagens por grandes clubes e novidades na elite estadual.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -7999,23 +8058,6 @@
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "fb5cc4c8c853302469e8",
-      "title": "A oito gols do milésimo, Cristiano Ronaldo fica fora de último jogo do Al-Nassr em 2026",
-      "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/27/a-oito-gols-do-milesimo-cristiano-ronaldo-fica-fora-de-ultimo-jogo-do-al-nassr-em-2026.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-27T16:04:50Z",
-      "topic": "futebol",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/zxj8XPRLaj9sxWjt_PWg796pgNQ=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/V/8/gpUAtVSzakVwicUfN3Yw/2026-12-23t153305z-493091809-up1emcn17742x-rtrmadp-3-soccer-saudi-ahl-nsr.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Al-Nassr vai a campo com time reserva, sem nenhuma estrela.",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
     },
     {
       "id": "8b21764864261c297692",
@@ -10049,25 +10091,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "ebb0dbd54fa722f49528",
-      "title": "Coritiba: saiba como está a reforma do gramado do Couto Pereira para 2027",
-      "url": "https://ge.globo.com/pr/futebol/times/coritiba/noticia/2026/12/24/coritiba-saiba-como-esta-a-reforma-do-gramado-do-couto-pereira-para-2027.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-24T07:00:01Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/vTmwWmYwu2zIhxoxr8gr8gfwoDA=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/B/t/qBCxnATNC9qvu3Z0AI7g/whatsapp-image-2026-12-23-at-18.19.30.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "coritiba"
-      ],
-      "sourceBrief": "Clube vai replantar 4,2 mil metros quadrados de grama e fará estreia no Paranaense na Vila Capanema.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "7fc9bd9a002fad3da363",
       "title": "Moacir Júnior abre bastidores da reconstrução do América-MG e projeta temporada de 2027",
       "url": "https://ge.globo.com/futebol/times/america-mg/noticia/2026/12/24/moacir-junior-abre-bastidores-da-reconstrucao-do-america-mg-e-projeta-temporada-de-2027.ghtml",
@@ -11058,63 +11081,6 @@
         "bahia"
       ],
       "sourceBrief": "Gustavo Almeida tem a missão de desenvolver a categoria no Tricolor.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "884b93c03325346bda26",
-      "title": "Com atraso na obra do Aníbal Costa, Hercílio Luz só joga em casa na 5ª rodada do Catarinense",
-      "url": "https://ge.globo.com/sc/futebol/times/hercilio-luz/noticia/2026/12/23/com-atraso-na-obra-do-anibal-costa-hercilio-luz-so-joga-em-casa-na-5a-rodada-do-catarinense.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-23T12:00:00Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/GPo8wWS2R1fam-bTHE-xuiAWimw=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/t/k/4csPxtT9KZDsJSAiIBrg/whatsapp-image-2026-12-09-at-12.59.22.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "ge-3032"
-      ],
-      "sourceBrief": "Leão do Sul vai usar o estádio Orlando Scarpelli no início do estadual.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "b1c91d86f5c60650a5ec",
-      "title": "Harlei revela bastidores da escolha de técnico do Noroeste e afirma: “Nome certo”",
-      "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/noroeste/noticia/2026/12/23/harlei-revela-bastidores-da-escolha-de-tecnico-do-noroeste-e-afirma-nome-certo.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-23T12:00:00Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/D07EUrgEUbv_rqc1MEdPygCv_QQ=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/L/o/tatAfnSqAtckabueXiWQ/3.png",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20082"
-      ],
-      "sourceBrief": "Executivo de futebol relembra encontro com o Eduardo Souza e detalha negociação para contratar o meia Lucas Fernandes.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "74b10912f8c10439729d",
-      "title": "“Feliz Ano Novo”: Campinense lança camisa especial de réveillon; confira detalhes e valores",
-      "url": "https://ge.globo.com/pb/futebol/times/campinense/noticia/2026/12/23/feliz-ano-novo-campinense-lanca-camisa-especial-de-reveillon-confira-detalhes-e-valores.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-23T11:36:12Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/M8B_xxSThHghPt-xdtnSf3kzYIU=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/i/M/BWlAHWTdm3URFBzB3nLQ/whatsapp-image-2026-12-22-at-15.14.34-1-.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "ge-347"
-      ],
-      "sourceBrief": "Raposa mantém tradição das últimas temporadas e divulga material na cor predominantemente branca com detalhes rubro-negros na gola e nas mangas.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
