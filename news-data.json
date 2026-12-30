@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T04:55:13Z",
+  "updatedAt": "2026-12-30T06:02:32Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-30T04:55:13Z",
+      "lastSuccessAt": "2026-12-30T06:02:32Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-30T04:55:13Z",
+      "lastSuccessAt": "2026-12-30T06:02:32Z",
       "error": null
     }
   ],
@@ -1768,6 +1768,42 @@
   ],
   "items": [
     {
+      "id": "776fe5a8aa829fcf91d4",
+      "title": "ASA recebe nesta quarta o Guarany-SE em Arapiraca",
+      "url": "https://ge.globo.com/al/futebol/times/asa/noticia/2026/12/30/asa-recebe-nesta-quarta-o-guarany-se-em-arapiraca.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-30T05:07:56Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/PIrOSbBJadTsns-Rmii2BklmwaI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/w/z/AdStQwQcS24FmAgIrZbw/963146971-1348442067408422-3803607765156436673-n.png",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20108"
+      ],
+      "sourceBrief": "Técnico Itamar Schulle avalia o time no último amistoso do ano.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "e5d4c643bd6a6784a118",
+      "title": "Adrenalina, fronteiras cruzadas e paixão marcam o motocross em Porto Velho",
+      "url": "https://ge.globo.com/ro/noticia/2026/12/30/adrenalina-fronteiras-cruzadas-e-paixao-marcam-o-motocross-em-porto-velho.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-30T05:00:00Z",
+      "topic": "esportes",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/zpA1NtbYfKPRlVW3do9TR2UyLOs=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/B/s/3A8exfSh2JpaNCrO6FTQ/whatsapp-image-2026-09-15-at-10.18.15.jpeg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Entre fronteiras cruzadas, gerações na pista e títulos decididos no detalhe, o encerramento em Porto Velho deixou um legado que vai além do cronômetro.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
       "id": "b062fd5dcb914d7daec1",
       "title": "CSA enfrenta o América de Propriá em amistoso no interior de Alagoas",
       "url": "https://ge.globo.com/al/futebol/times/csa/noticia/2026/12/30/csa-enfrenta-o-america-de-propria-em-amistoso-no-interior-de-alagoas.ghtml",
@@ -3110,23 +3146,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "c4c4d9cda3146fb0def5",
-      "title": "Futsal brasileiro tem 27 nomes indicados ao prêmio de melhor do mundo; veja todas as categorias",
-      "url": "https://ge.globo.com/pr/futsal/noticia/2026/12/29/futsal-brasileiro-tem-27-nomes-indicados-ao-premio-de-melhor-do-mundo-veja-todas-as-categorias.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-29T20:04:19Z",
-      "topic": "esportes",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/MNWtOhakt_plpGDuvmWpA7wiu1o=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/P/e/rnTnXSReCUbaOnV0m3Fg/colagem-1798574525668.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Vencedores do Futsal Awards 2026 serão anunciados no dia 7 de janeiro de 2027.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "cd98b8fc92c35e264f7b",
       "title": "Sousa ainda busca um zagueiro experiente para fechar elenco de olho no Paraibano 2027",
       "url": "https://ge.globo.com/pb/futebol/times/sousa/noticia/2026/12/29/sousa-ainda-busca-um-zagueiro-experiente-para-fechar-elenco-de-olho-no-paraibano-2027.ghtml",
@@ -3141,23 +3160,6 @@
         "cbf-20390"
       ],
       "sourceBrief": "Dinossauro conta com cinco nomes para a posição, mas três deles passaram pela base do clube.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "ac96c75d8f2055c882aa",
-      "title": "Samba e retrospectiva marcam último Churrasquinho do GE de 2026",
-      "url": "https://ge.globo.com/sp/campinas-e-regiao/especial-publicitario/aurora-alimentos-dicas-de-churrasco/noticia/2026/12/29/samba-e-retrospectiva-marcam-ultimo-churrasquinho-do-ge-de-2026.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-29T19:54:45Z",
-      "topic": "esportes",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/zDAXgywjln2K8WKWI2AhcA37SI8=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/2/q/frRpy8Rtm6WkwxJjKBaw/foto-1.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Episódio especial com Bruna Ficagna e Alexandre Azank reuniu torcedores de vários times para confraternizar e relembrar os resultados do Campeonato Brasileiro.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -8033,23 +8035,6 @@
       "imageCredit": null,
       "clubIds": [],
       "sourceBrief": "Vitor Severino foi auxiliar do técnico em Grêmio e Botafogo e assumiu como treinador principal no Arouca, em Portugal.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "3bb2d7e9a6a92d777bc6",
-      "title": "Atlético de Santa Rita anuncia Wescley Gonçalves como técnico para o Paraibano 2027",
-      "url": "https://ge.globo.com/pb/futebol/times/atletico-santa-rita/noticia/2026/12/27/atletico-de-santa-rita-anuncia-wesley-goncalves-como-tecnico-para-o-paraibano-2027.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-27T14:33:42Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/S5SkzK0Z8-kR44bBasaUZIdJM88=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/H/A/VP8uABQ2OmS7ZqSXE7Tw/whatsapp-image-2026-12-27-at-11.29.44.jpeg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Treinador de 42 anos tem passagens como jogador por Vasco e Corinthians e já comandou equipes do futebol carioca.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
