@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T16:31:00Z",
+  "updatedAt": "2026-12-30T17:58:09Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-30T16:31:00Z",
+      "lastSuccessAt": "2026-12-30T17:58:09Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-30T16:31:00Z",
+      "lastSuccessAt": "2026-12-30T17:58:09Z",
       "error": null
     }
   ],
@@ -1768,15 +1768,368 @@
   ],
   "items": [
     {
+      "id": "9b4713eb135ab3970cf3",
+      "title": "Influenciador Júlio Mamute volta à São Silvestre após perder mais de 120 kg e projeta cortar 2h no tempo",
+      "url": "https://ge.globo.com/atletismo/noticia/2026/12/30/influenciador-julio-mamute-volta-a-sao-silvestre-apos-perder-mais-de-120-kg-e-projeta-cortar-2h-no-tempo.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-30T17:56:00Z",
+      "topic": "esportes",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/KrLR1bGdZ2Ok0xvdYuW-gXrqJGQ=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/N/7/A7EdqfSvmzmOyh6u4dQA/venci-a-mim-mesmo-alguns-registros-oficiais-da-nossa-epica-aventura-da-sao-silvestre-2025-post.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Influenciador pernambucano chegou a pesar 310kg e emagreceu com mudança de hábitos e dieta, sem cirurgia.",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
+      "id": "93bb06eb4118d8dfd311",
+      "title": "Vila Nova confirma clássico com Goiás no Accioly e abre check-in para sócios",
+      "url": "https://ge.globo.com/go/futebol/times/vila-nova/noticia/2026/12/30/vila-nova-confirma-classico-com-goias-no-accioly-e-abre-check-in-para-socios.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-30T17:55:07Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/p6bheiO_-8uySkb9OtPONc7zQTg=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/M/d/bA608USZ6oJtPwQOqNTA/accioly.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20079"
+      ],
+      "sourceBrief": "Jogo da 2ª rodada do Goianão será disputado pelos rivais na casa do Atlético-GO.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "5f71183034f9abfdb073",
+      "title": "Atlético-PI anuncia as renovações de pivôs Gugu Flores, Jé e Dieguinho para temporada de 2027",
+      "url": "https://ge.globo.com/pi/futsal/noticia/2026/12/30/atletico-pi-anuncia-as-renovacoes-de-pivos-gugu-flores-je-e-dieguinho-para-temporada-de-2027.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-30T17:52:13Z",
+      "topic": "esportes",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/i9C8FAJwpOKTmzXHp-UznmMcVPs=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/A/O/UAmAMnT6C6Jb3YBBP6dA/saveclip.app-985232405-1763768455168352-5168195620593730064-n-1200x800.png",
+      "imageCredit": null,
+      "clubIds": [
+        "ge-8634"
+      ],
+      "sourceBrief": "Três jogadores seguem no elenco do Cavernão para próxima temporada após campanha do bicampeonato brasileiro de futsal; clube chega a 13 jogadores com permanências confirmadas.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "040c47b3f92c6db3f73e",
+      "title": "Atlético-PI anuncia as renovações de fixos Douglas, Luan, Guedes e Renatinho para temporada de 2027",
+      "url": "https://ge.globo.com/pi/futsal/noticia/2026/12/30/atletico-pi-anuncia-as-renovacoes-de-fixos-douglas-luan-guedes-e-renatinho-para-temporada-de-2027.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-30T17:48:46Z",
+      "topic": "esportes",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/DQQlpy6tb-Blj6tiREOBcBei4Z4=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/a/L/RPXIhqRf6pUCMn1WecHg/saveclip.app-958340614-1802310397498076-8399487394713170929-n-1200x800.png",
+      "imageCredit": null,
+      "clubIds": [
+        "ge-8634"
+      ],
+      "sourceBrief": "Quatro jogadores estão confirmado no elenco do Cavernão após campanha do bicampeonato brasileiro de futsal; clube chega a 10 jogadores com permanências confirmadas.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "b24b890490eefe82932e",
+      "title": "Brasileiro relembra dia em que surpreendeu Paul Tergat e fez história ao vencer São Silvestre",
+      "url": "https://ge.globo.com/pr/noticia/2026/12/30/brasileiro-relembra-dia-em-que-surpreendeu-paul-tergat-e-fez-historia-ao-vencer-sao-silvestre.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-30T17:44:33Z",
+      "topic": "esportes",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/2u77CpCuPmCNw3_fP3vOCaTkfqw=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/J/r/AuSSGNR6u2VpQhA3hi4Q/colagem-1798643864271.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Émerson Iser Bem bateu o queniano, maior vencedor da corrida de rua, na edição de 1997.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "7a911ed5b32590ca3512",
+      "title": "North x URT: Jogo de abertura do Mineiro tem horário alterado",
+      "url": "https://ge.globo.com/mg/grande-minas-vales/noticia/2026/12/30/north-x-urt-jogo-de-abertura-do-mineiro-tem-horario-alterado.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-30T17:42:54Z",
+      "topic": "esportes",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/PxoSJ2EspdT7ALZyzUZ4htPk7mM=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/Q/g/LOGUxxQMazWAD45FBLRg/264-img-4217.jpg.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "ge-1339",
+        "ge-5667"
+      ],
+      "sourceBrief": "De acordo com a assessoria de comunicação da equipe de Montes Claros, a mudança ocorreu em função do calor.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "12266e8a6d21c0e74e29",
+      "title": "Lagarto anuncia jogadores com passagens pelo futebol sergipano para o clube em 2027",
+      "url": "https://ge.globo.com/se/futebol/times/lagarto/noticia/2026/12/30/lagarto-anuncia-jogadores-com-passagens-pelo-futebol-sergipano-para-o-clube-em-2027.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-30T17:37:19Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/tHataLAiFhu_RmRLSPGm9eZKa_8=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2023/w/P/hniNh9RKAsmsLaukF4pg/whatsapp-image-2023-04-20-at-11.28.18.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-35680"
+      ],
+      "sourceBrief": "Volantes Diogo e Ronald se juntam ao atacante Piauí na nova leva de contratações confirmadas pelo Verdão.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "e9eb8e9bb4442f2dbeb9",
+      "title": "Time de hóquei no gelo demite dirigente suspeito de instalar câmera em vestiário feminino",
+      "url": "https://ge.globo.com/outros-esportes/noticia/2026/12/30/time-de-hoquei-no-gelo-demite-dirigente-suspeito-de-instalar-camera-em-vestiario-feminino.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-30T17:32:20Z",
+      "topic": "esportes",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/jQM4GEOwLDfmzOJyTT5M-dJwlGQ=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/k/l/RVU4EmSTubl0uSOWy6Iw/whatsapp-image-2026-12-30-at-14.09.11.jpeg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Club Hielo Jaca, da Espanha, denunciou o caso à polícia e abriu canal de apoio para as famílias das atletas afetadas.",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
+      "id": "ec6f1453daeba5dee17e",
+      "title": "Ceará se despede de Richardson nas redes sociais",
+      "url": "https://ge.globo.com/ce/futebol/times/ceara/noticia/2026/12/30/ceara-se-despede-de-richardson-nas-redes-sociais.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-30T17:31:54Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/Glut1XORkExNDjqyU7K8Ht8rMpE=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2025/k/A/K7xVpHTVeLK2N4aqHZmA/whatsapp-image-2025-08-30-at-16.24.14.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20031"
+      ],
+      "sourceBrief": "Além do volante, o Ceará também se despediu de Richard e Luiz Otávio.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "7f9db23b8ad9e0bf26ec",
+      "title": "Cruzeiro renova com goleira Camila, decisiva no título da Libertadores sobre o Corinthians",
+      "url": "https://ge.globo.com/futebol/times/cruzeiro/noticia/2026/12/30/cruzeiro-renova-com-goleira-camila-decisiva-no-titulo-da-libertadores-sobre-o-corinthians.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-30T17:23:05Z",
+      "topic": "futebol",
+      "region": "america-do-sul",
+      "imageUrl": "https://s2-ge.glbimg.com/4NvJ2S-k0OKcCmlDPc2aSuRP2Sw=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/c/O/TTDBBIRKaYtZgEK5xZmw/55624439572-04eaf7d256-k.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "cruzeiro"
+      ],
+      "sourceBrief": "Jogadora ganhou chance após lesão de Cláudia e também garantiu título do Mineiro.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "3589d9d76c45a8b1b1af",
+      "title": "Delegado aponta negligência em morte de Diógenes e familiares: \"Não havia coletes suficientes\"",
+      "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/30/delegado-aponta-negligencia-em-morte-de-diogenes-e-familiares-nao-havia-coletes-suficientes.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-30T17:19:22Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/Is6eZWb7vZTrXAfv8jCfu9YnC8g=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/g/7/xeHAPxQ76mNFN0dPBebQ/whatsapp-image-2026-12-30-at-13.15.45.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "santos"
+      ],
+      "sourceBrief": "Responsável pela investigação, Lauro Coelho Ferreira Neto apura se outras falhas agravaram instabilidade da embarcação.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "50327b07d096400c3fc2",
+      "title": "Retrospectiva 2026: Atlético-PI, Piauí, River-PI e Flamengo-PI fazem campanhas históricas no ano",
+      "url": "https://ge.globo.com/pi/futebol/noticia/2026/12/30/retrospectiva-2026-atletico-pi-piaui-river-pi-e-flamengo-pi-fazem-campanhas-historicas-no-ano.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-30T17:11:37Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/4p9lSqko9Vq5tLXN0n57-ng4Tps=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/H/R/jz04zASOe4N0TfufFlsA/colagem-1798649978625.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "ge-360"
+      ],
+      "sourceBrief": "Temporada teve bicampeonato estadual, acessos à elite, campanhas inéditas em competições nacionais e retorno de clubes tradicionais à Primeira Divisão.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "1daef4408d3de252c4c3",
+      "title": "Santa Cruz oficializa contratação do volante João Vitor, ex-Londrina",
+      "url": "https://ge.globo.com/pe/futebol/times/santa-cruz/noticia/2026/12/30/santa-cruz-oficializa-contratacao-do-volante-joao-vitor-ex-londrina.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-30T17:07:07Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/EmIF9IAG-C4--24W-A5Y-T2w20U=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/O/R/jk54CUTJOU1oxuZLMAlg/55540623503-3bd2ed13cf-k.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20039"
+      ],
+      "sourceBrief": "Tricolor chega à marca de 14 contratações para a temporada; onze dos reforços já estão regularizados.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "b5796878af2c24548ee0",
+      "title": "São Silvestre: conterrâneo de Piu corre até 180 km por semana e mira pódio",
+      "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/atletismo/noticia/2026/12/30/sao-silvestre-conterraneo-de-piu-corre-ate-180-km-por-semana-e-mira-podio.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-30T17:00:01Z",
+      "topic": "esportes",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/l3uYa4Pab6d_aUC8Dl9xqDsbGW4=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2024/i/d/DjhQevSae20q8Wr3naNQ/sao-silvestre.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Terceiro melhor brasileiro da prova em 2025, Walace Evangelista foi revelado no mesmo projeto que descobriu Alison dos Santos, em São Joaquim da Barra (SP).",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "c54c18fd85d3d07a0955",
+      "title": "Clubes baianos lamentam morte de Diógenes, goleiro do Santos, e de seus familiares",
+      "url": "https://ge.globo.com/ba/noticia/2026/12/30/clubes-baianos-lamentam-morte-de-diogenes-goleiro-do-santos-e-de-seus-familiares.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-30T16:57:12Z",
+      "topic": "esportes",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/ugo-33ShMpvE-tUfZiG0i9vB57c=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/E/Z/TMp3RPRneJliky5g1KBg/whatsapp-image-2026-12-30-at-13.46.23.jpeg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Goleiro de 25 anos e três familiares são vítimas de acidente de lancha em Búzios.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "f168a7bb3bc157d9c12c",
+      "title": "Tombense solicita que jogo contra Cruzeiro pelo Mineiro passe do Almeidão para o Ipatingão",
+      "url": "https://ge.globo.com/mg/zona-da-mata-centro-oeste/futebol/campeonato-mineiro/noticia/2026/12/30/tombense-solicita-que-jogo-contra-cruzeiro-pelo-mineiro-passe-do-almeidao-para-o-ipatingao.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-30T16:54:30Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/d21qYvx_Q2Loi9I_xDGsmUnQWBI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2025/x/D/r0VShRRLWBG84Ad27yWA/whatsapp-image-2025-05-10-at-18.33.31.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-34027",
+        "cruzeiro"
+      ],
+      "sourceBrief": "Time decide levar jogo da Zona da Mata para Vale do Aço por questões logísticas e de arrecadação.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "9c39fa5c815737ecc516",
+      "title": "Velório de Diógenes será na Vila Belmiro, casa do Santos, nesta quinta-feira",
+      "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/30/velorio-de-diogenes-sera-na-vila-belmiro-casa-do-santos-nesta-quinta-feira.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-30T16:44:12Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/-6F0p8NAjdoJnChSKUYs2QXPrQ8=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/I/h/s5R0q6QrStTaXWeB1hfA/carrossel-luto-diogenes-1-.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "santos"
+      ],
+      "sourceBrief": "Cerimônia será realizada no Salão de Mármore do estádio, restrita a familiares e convidados.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "9fafe969ee8794499586",
+      "title": "Empresário diz que Diógenes não sabia nadar e se jogou para salvar bebê: \"Ato de desespero e amor\"",
+      "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/30/empresario-diz-que-diogenes-nao-sabia-nadar-e-se-jogou-para-salvar-bebe-ato-de-desespero-e-amor.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-30T16:42:31Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/u9VRjVvMACnK9SUNXudeqW8dQz0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/0/K/6SV3zJQfAvnUUbz2sjeA/diogenes-lancha.avif",
+      "imageCredit": null,
+      "clubIds": [
+        "santos"
+      ],
+      "sourceBrief": "Agente afirma que jogador pulou no mar em Búzios para tentar resgatar o filho.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "a264b4aece13a4f781f9",
+      "title": "De históricas a nunca usadas: torcedor preserva história do Noroeste com mais de 200 camisas",
+      "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/noroeste/noticia/2026/12/30/de-historicas-a-nunca-usadas-torcedor-preserva-historia-do-noroeste-com-mais-de-200-camisas.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-30T16:38:44Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/x2Ymq8mmzff1LGAeW2GltxUbxD8=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/A/0/cISot9R5Wqa3KTz1PfbA/1.png",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20082"
+      ],
+      "sourceBrief": "Augusto Brasil iniciou coleção há mais de 20 anos e reúne peças das mais variadas do clube de coração.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
       "id": "6ee72aea4403d55fac98",
-      "title": "Santos cuida de traslado e organiza velório de Diógenes em salão nobre",
+      "title": "Santos cuida de traslado e organiza velório de Diógenes em salão nobre da Vila Belmiro",
       "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/30/santos-cuida-de-traslado-e-organiza-velorio-de-diogenes-em-salao-nobre.ghtml",
       "sourceId": "ge",
       "sourceName": "ge",
       "publishedAt": "2026-12-30T16:27:28Z",
       "topic": "futebol",
       "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/f-JE0EQLoggn249WK5bod1WMvx0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/A/j/3EhwAAQjyV9aoWB32oHA/55583601729-3d307d088c-3k.jpg",
+      "imageUrl": "https://s2-ge.glbimg.com/-6F0p8NAjdoJnChSKUYs2QXPrQ8=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/I/h/s5R0q6QrStTaXWeB1hfA/carrossel-luto-diogenes-1-.jpg",
       "imageCredit": null,
       "clubIds": [
         "santos"
@@ -2332,25 +2685,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "0021c61736dd145dcab1",
-      "title": "Gabriel Brazão, goleiro do Santos, lamenta morte do companheiro Diógenes: \"Fará muita falta\"",
-      "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/30/gabriel-brazao-do-santos-lamenta-morte-do-companheiro-diogenes-fara-muita-falta.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-30T14:08:26Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/xu1megTW7e-9w_E5y_MIcmtoTpU=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/J/6/BqnKrxR5yGUznS5OtvqA/saveclip.app-671759316-18058092500687635-5579166816994118930-n.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "santos"
-      ],
-      "sourceBrief": "Goleiro homenageou Diógenes, vítima de acidente de lancha em Búzios, no Rio de Janeiro.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "b16381666c2bc396821e",
       "title": "Avaí lamenta morte do goleiro Diógenes, que passou no clube antes de transferência para o Santos",
       "url": "https://ge.globo.com/sc/futebol/times/avai/noticia/2026/12/30/avai-lamenta-morte-do-goleiro-diogenes-que-passou-no-clube-antes-de-transferencia-para-o-santos.ghtml",
@@ -2476,25 +2810,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "5729b65060140f207b47",
-      "title": "Piloto de lancha preso após acidente em Búzios não tinha autorização para transportar passageiros, diz polícia",
-      "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/30/piloto-de-lancha-preso-apos-acidente-em-buzios-nao-tinha-autorizacao-para-transportar-passageiros-diz-policia.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-30T13:48:36Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/tO-y5PaNONq8QC-txKvu6dhL2Rk=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/s/W/ZwCjEtQBWIBPrBgxnrqg/55618651606-56a993225a-k.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "santos"
-      ],
-      "sourceBrief": "Prefeito de Búzios, Alexandre Martins, apresentou uma versão diferente da divulgada pela PM e afirmou que o piloto estaria habilitado.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "c7bcf71b9508b8751ff6",
       "title": "Sergipano Davi Mendonça é indicado ao prêmio de melhor técnico de futsal do mundo",
       "url": "https://ge.globo.com/se/noticia/2026/12/30/sergipano-davi-mendonca-e-indicado-ao-premio-de-melhor-tecnico-de-futsal-do-mundo.ghtml",
@@ -2507,23 +2822,6 @@
       "imageCredit": null,
       "clubIds": [],
       "sourceBrief": "Treinador do Joinville conquistou três títulos em seu primeiro ano no clube e está entre os cinco concorrentes da categoria no Futsal Awards 2026.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "78aca64ace7e53a3e7fd",
-      "title": "Brasil fatura quatro dos sete prêmios Pan-Americano de Badminton em 2026",
-      "url": "https://ge.globo.com/pi/badminton/noticia/2026/12/30/brasil-fatura-quatro-dos-sete-premios-pan-americano-de-badminton-em-2026.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-30T13:37:29Z",
-      "topic": "esportes",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/10QfqW9SGneNei4yU5RwpfQVcYE=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/n/r/pmFg3rQ3qK16yzNvuePA/colagem-1798636362022.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Juliana Vieira, Kauana Beckenkamp, Davi Silva e Sânia Lima foram premiados pelo desempenho nas respectivas categorias.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -2603,23 +2901,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "e46231af762cd12ca86c",
-      "title": "Veja top-5 de matérias que viralizaram no ge Piauí em 2026",
-      "url": "https://ge.globo.com/pi/noticia/2026/12/30/veja-top-5-de-materias-que-viralizaram-no-ge-piaui-em-2026.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-30T12:58:46Z",
-      "topic": "esportes",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/D5m1Rad0h7fMzHyygqPHT0lvhJw=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/0/U/to1nZaTnmGf6mYAXnhag/colagem-1798635587839.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Desabafo de treinador, Whindersson contra Popó, rebaixamento histórico e destaques piauienses no futebol internacional marcaram a cobertura esportiva do ano.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "771d02a42d88881b93d8",
       "title": "CBF, Conmebol e clubes se solidarizam com morte de Diógenes, do Santos: \"Futebol brasileiro está de luto\"",
       "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/30/clubes-se-solidarizam-com-morte-de-diogenes-goleiro-do-santos.ghtml",
@@ -2654,23 +2935,6 @@
       "author": null,
       "displayTimeZone": "Europe/Lisbon",
       "displayTimeZoneLabel": "Lisboa"
-    },
-    {
-      "id": "ad4a091da5875902978f",
-      "title": "Polícia Civil confirma morte de Diógenes, goleiro do Santos, após acidente de lancha em Búzios",
-      "url": "https://ge.globo.com/rj/serra-lagos-norte/noticia/2026/12/30/policia-civil-confirma-morte-de-diogenes-goleiro-do-santos-apos-acidente-de-lancha-em-buzios.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-30T12:32:15Z",
-      "topic": "esportes",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/u9VRjVvMACnK9SUNXudeqW8dQz0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/0/K/6SV3zJQfAvnUUbz2sjeA/diogenes-lancha.avif",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Corpo do jogador de 25 anos foi localizado por mergulhadores nesta quarta-feira (30), no segundo dia de buscas.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
     },
     {
       "id": "bf3ffab017951d92e9bd",
@@ -3226,23 +3490,6 @@
       "imageCredit": null,
       "clubIds": [],
       "sourceBrief": "Zagueiro Branthwaite puxou norueguês aos 42 minutos do segundo tempo, mas árbitro Chris Kavanagh, após conversa com cabine do VAR, mandou o jogo seguir.",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
-    },
-    {
-      "id": "2e8988d40acbf7c8bdb7",
-      "title": "Warriors perdem Curry por lesão no joelho em meio à contratação de Anthony Davis",
-      "url": "https://ge.globo.com/basquete/nba/noticia/2026/12/29/em-meio-a-negociacao-por-anthony-davis-warriors-perdem-curry-por-lesao-no-joelho.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-30T02:38:33Z",
-      "topic": "esportes",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/LVPFxg9eyNco6SoVuE09CoK_bqA=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/k/o/s1htjBQ2KBOXct5Tx39A/gettyimages-2304692306.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Curry desfalcará a equipe nesta quarta-feira (30), enquanto Warriors fecham acordo com Wizards para contratar Anthony Davis.",
       "author": null,
       "displayTimeZone": "Europe/Lisbon",
       "displayTimeZoneLabel": "Lisboa"
@@ -6110,25 +6357,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "62fb02b49e77fe00746d",
-      "title": "Botafogo acerta contratação do lateral Benedetti; veja valores e tempo de contrato",
-      "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/28/botafogo-acerta-contratacao-do-lateral-benedetti-veja-valores-e-tempo-de-contrato.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-28T23:23:41Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/wtRG9aTlGeMmpg8FaAZF30MkJLM=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2025/o/w/9AFYBAR0GTsZfErcp7eQ/afp-20250926-76tu6a3-v1-highres-fbllibertadoresestudiantesflamengo.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "botafogo"
-      ],
-      "sourceBrief": "Jogador reforçará o elenco alvinegro em 2027.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "e575c6af1edda940bc25",
       "title": "Sport encaminha venda de atacante Barletta para o Houston Dynamo, da MLS",
       "url": "https://ge.globo.com/pe/futebol/times/sport/noticia/2026/12/28/sport-encaminha-venda-de-atacante-barletta-para-o-houston-fc-da-mls.ghtml",
@@ -7110,26 +7338,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "78a199d9c48dfa426a74",
-      "title": "Cruzeiro recua sobre venda e alinha novo empréstimo de Gabigol ao Santos",
-      "url": "https://ge.globo.com/mg/futebol/noticia/2026/12/28/cruzeiro-recua-sobre-venda-e-alinha-novo-emprestimo-de-gabigol-ao-santos.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-28T16:46:50Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/SHESP7ZOwmoktd-xvo9-GRScwOg=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/c/R/fU9JAASvWZaNgloFaTlQ/rib9278.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "cruzeiro",
-        "santos"
-      ],
-      "sourceBrief": "Clubes conversam ao longo das últimas semanas para que atacante siga no Peixe.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "24de30ed488230048b5b",
       "title": "Náutico perde jogo-treino para o Vitória; veja escalação que deve começar a temporada 2027",
       "url": "https://ge.globo.com/pe/futebol/times/nautico/noticia/2026/12/28/nautico-perde-jogo-treino-para-o-vitoria-veja-escalacao-que-deve-comecar-a-temporada-2027.ghtml",
@@ -7238,25 +7446,6 @@
         "cbf-20032"
       ],
       "sourceBrief": "Galo passa por reformulação no elenco e treinador tem duas semanas de trabalho até a estreia no Alagoano.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "7e08cd013959b1538bd2",
-      "title": "Ceará anuncia contratação do colombiano Alejandro García até 2027",
-      "url": "https://ge.globo.com/ce/futebol/times/ceara/noticia/2026/12/28/ceara-anuncia-contratacao-do-colombiano-alejandro-garcia-ate-2027.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-28T15:53:40Z",
-      "topic": "futebol",
-      "region": "america-do-sul",
-      "imageUrl": "https://s2-ge.glbimg.com/NATMalgOG1_P275LDDmvnFXQI1U=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/b/k/xF59CrTo2ph8L6jmA4RQ/alejandrociaxcap-1600-scaled.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20031"
-      ],
-      "sourceBrief": "Meio-campista que defendeu o Athletico-PR na última temporada é o 11º reforço anunciado pelo Vovô para 2027.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -7770,25 +7959,6 @@
       "displayTimeZoneLabel": "Lisboa"
     },
     {
-      "id": "1d66eb15d4d157fd3703",
-      "title": "Artur Jorge repete feito de Mano e mais três técnicos no Cruzeiro; saiba mais",
-      "url": "https://ge.globo.com/futebol/times/cruzeiro/noticia/2026/12/28/artur-jorge-repete-feito-de-mano-e-mais-tres-tecnicos-no-cruzeiro-saiba-mais.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-28T07:00:01Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/iHC6EgV95A2KqQUZ4RCbcVu4SqQ=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/h/S/BFkhJWSLOwy3aqjr3AtQ/55687328215-4549cb3cdf-k.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "cruzeiro"
-      ],
-      "sourceBrief": "Treinador entra em seleto grupo de técnicos que conseguiram finalizar e começar uma temporada pelo clube.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "1fd26e3ac3ac8e235e87",
       "title": "Escolha o melhor jogador e a maior decepção do Náutico em 2026",
       "url": "https://ge.globo.com/pe/futebol/times/nautico/noticia/2026/12/28/escolha-o-melhor-jogador-e-a-maior-decepcao-do-nautico-em-2026.ghtml",
@@ -7917,25 +8087,6 @@
         "mirassol"
       ],
       "sourceBrief": "Zagueiro de 29 anos é negociado com o Shimizu S-Pulse, da J-League, a primeira divisão do Japão.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "7cedd8c8ad151ca0eb33",
-      "title": "Atlético-PI acerta com atacante colombiana Maria Torres, ex-Santa Fé e Millonarios, para 2027",
-      "url": "https://ge.globo.com/pi/futebol/times/atletico-pi/noticia/2026/12/27/atletico-pi-acerta-com-atacante-colombiana-maria-torres-ex-santa-fe-e-millonarios-para-2027.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-27T22:27:53Z",
-      "topic": "futebol",
-      "region": "america-do-sul",
-      "imageUrl": "https://s2-ge.glbimg.com/7foE9g60GbVoRUQPEQ-HUE2JZ9I=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/a/s/gtPLuGTkAqYdwtT0BC9Q/snapinsta-ai-ddzrnxujlba-1-.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "ge-8634"
-      ],
-      "sourceBrief": "Clube confirma contratação da atleta de 20 anos para a disputa da próxima temporada; jogadora acumula passagens pelas seleções de base da Colômbia.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -8608,25 +8759,6 @@
         "remo"
       ],
       "sourceBrief": null,
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "33c49e33f83f8433a642",
-      "title": "Atlético-PI anuncia contratação da meia Natalia Hernández, ex-Deportivo Cali, para a temporada de 2027",
-      "url": "https://ge.globo.com/pi/futebol/times/atletico-pi/noticia/2026/12/26/atletico-pi-anuncia-contratacao-da-meia-natalia-hernandez-ex-deportivo-cali-para-a-temporada-de-2027.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-26T21:05:19Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/UwvLOTxgg3unafrKZ3wZPPdzeWw=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/Y/m/by8ikySWSih3oTbTm1gQ/saveclip.app-469552929-18376189909107520-3040943692572225405-n.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "ge-8634"
-      ],
-      "sourceBrief": "Colombiana de 21 anos acumula passagens pelas seleções de base de seu país e disputará sua primeira temporada no futebol brasileiro.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -10753,103 +10885,6 @@
         "red-bull-bragantino"
       ],
       "sourceBrief": "Clube vem anunciando renovações de contrato com atletas da equipe.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "fc1bdf11ffde3ddcab0f",
-      "title": "Portuguesa anuncia a contratação do atacante Echaporã",
-      "url": "https://ge.globo.com/futebol/times/portuguesa/noticia/2026/12/23/portuguesa-anuncia-a-contratacao-do-atacante-echapora.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-23T17:44:24Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/7AZ6gA5RWH4bsSyijR2--Hydp74=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2024/6/E/P26bamTXm5AmEAsWDfiA/whatsapp-image-2024-02-13-at-18.17.05-1-.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-63521"
-      ],
-      "sourceBrief": "Atacante é mais um reforço da Lusa para a disputa do Paulistão 2027.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "30865e1e5442d8f86d2f",
-      "title": "Presidente do Figueirense SAF pede desligamento nesta quarta-feira",
-      "url": "https://ge.globo.com/sc/futebol/times/figueirense/noticia/2026/12/23/presidente-do-figueirense-saf-pede-desligamento-nesta-quarta-feira.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-23T17:43:40Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/sBoxSVBbjbM9uq9acrKAQ9B2O88=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/c/k/L2opOmRoaFBmJAeLe7Fg/55273734368-a3a386e312-k.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-59879"
-      ],
-      "sourceBrief": "Eduardo Mafra alega questões pessoais e familiares para sair do cargo.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "55e12e9e26677c3b6027",
-      "title": "Lei do Ex define jogo-treino entre Guarani e Inter de Limeira",
-      "url": "https://ge.globo.com/sp/campinas-e-regiao/futebol/noticia/2026/12/23/lei-do-ex-define-jogo-treino-entre-guarani-e-inter-de-limeira.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-23T17:40:47Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/23OH_fkCIgb8i56A3bleq0KE3A0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/1/C/A0fEqKRh29HGAhBl2mkw/whatsapp-image-2026-12-23-at-13.55.04.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20024",
-        "cbf-20107"
-      ],
-      "sourceBrief": "Atividade foi realizada no Brinco de Ouro.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "4daddaa881f5620d8cab",
-      "title": "Briosa contrata goleiro do Santos FC por empréstimo e anuncia mais três reforços para a temporada",
-      "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/portuguesa-santista/noticia/2026/12/23/briosa-contrata-goleiro-do-santos-fc-por-emprestimo-e-anuncia-mais-tres-reforcos-para-a-temporada.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-23T17:34:41Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/StzKOq7DM6oFzxL9JIwfOWZ5Tgo=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/l/W/nqhTsITwA3quaz3aQIqQ/neymar-2012-2026-12-23t120441.774.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "ge-1331"
-      ],
-      "sourceBrief": "Entre os últimos quatro reforços, foram anunciados dois meio-campistas, um goleiro e um zagueiro.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "7103c4a354f223def77a",
-      "title": "Atlético-PI goleia o Teresina por 5 a 1 em segundo amistoso entre as equipes na pré-temporada",
-      "url": "https://ge.globo.com/pi/futebol/noticia/2026/12/23/atletico-pi-goleia-o-teresina-por-5-a-1-em-segundo-amistoso-entre-as-equipes-na-pre-temporada.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-23T17:32:41Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/fI5QuYtVYzqF8U1gOitDddN33Yc=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/i/Q/xJLwsjSdWFDUEDKBW8wA/img-1228.jpg-1-.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "ge-8634",
-        "ge-9359"
-      ],
-      "sourceBrief": "Lucas Reis, Sillas e Luquinhas marcam em goleada do CAP sobre o adversário; equipe do técnico Jerson Testoni segue invicta na pré-temporada.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
