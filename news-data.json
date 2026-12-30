@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T23:58:03Z",
+  "updatedAt": "2026-12-30T00:57:00Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-29T23:58:03Z",
+      "lastSuccessAt": "2026-12-30T00:57:00Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-29T23:58:03Z",
+      "lastSuccessAt": "2026-12-30T00:57:00Z",
       "error": null
     }
   ],
@@ -1768,6 +1768,135 @@
   ],
   "items": [
     {
+      "id": "aef41ae87ced1d61f26c",
+      "title": "Leonardo Jardim agradece à torcida do Flamengo: \"Ajudaram a ganhar nossos títulos\"",
+      "url": "https://ge.globo.com/futebol/times/flamengo/noticia/2026/12/29/leonardo-jardim-agradece-a-torcida-do-flamengo-ajudaram-a-ganhar-nossos-titulos.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-30T00:52:25Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/qwML2cX5ousLf7NVgjG3gLhFaIw=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/T/C/2oGT39RPAZRb7vbtnjvQ/18.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "flamengo"
+      ],
+      "sourceBrief": "Em meio a desgaste na relação com os rubro-negros, técnico faz vídeo com recado \"a todos os flamenguistas\".",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "377edb57e17a3203b6ac",
+      "title": "Faculdade em Petrolina abre seletiva para bolsas de estudo destinadas a atletas e paratletas",
+      "url": "https://ge.globo.com/pe/petrolina-regiao/noticia/2026/12/29/faculdade-em-petrolina-abre-seletiva-para-bolsas-de-estudo-destinadas-a-atletas-e-paratletas.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-30T00:20:41Z",
+      "topic": "esportes",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/Q4ABbzwcTOGBkD7mEZnu1yxTuhA=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2025/B/B/a4rqBqRieozXyGw609TQ/basqmasc-am-2025.09.19-1687-.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Inscrições seguem até 20 de janeiro e são voltadas para candidatos que desejam ingressar em cursos presenciais de graduação.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "c92320f31610afa3c817",
+      "title": "Sampaio e Maranhão fazem clássico amistoso de olho na temporada de 2027",
+      "url": "https://ge.globo.com/ma/futebol/noticia/2026/12/29/sampaio-e-maranhao-fazem-classico-amistoso-de-olho-na-temporada-de-2027.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-30T00:07:21Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/-cg39tkVhQw7bzlddY24lhTA_YQ=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/P/u/AT39FpTBi2ymOjwPcfTg/whatsapp-image-2026-12-03-at-10.29.27.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20043"
+      ],
+      "sourceBrief": "Equipes se enfrentam nesta quarta-feira, no Nhozinho Santos, após vencerem todos os amistosos preparatórios para a temporada de 2027.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "09e4bf0ffe8388519876",
+      "title": "Benedetti se reapresenta para pré-temporada do Palmeiras após problema com voo",
+      "url": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/12/29/benedetti-se-reapresenta-para-pre-temporada-do-palmeiras-apos-problema-com-voo.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-30T00:02:05Z",
+      "topic": "palmeiras",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/o50KsC2bNhiYljlwKKeo-2aL5TU=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/j/y/qpVtuHRe2I8Ad4093Rzg/ftm-0548.jpg-1536x1229.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "palmeiras"
+      ],
+      "sourceBrief": "Zagueiro era esperado pelo time alviverde na segunda-feira, mas teve retorno adiado em um dia por um problema no voo dos Estados Unidos.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "89a99287fbc1475a6bf8",
+      "title": "Ex-coletor de lixo vira nº 1 da maratona brasileira e tenta superar africanos na São Silvestre",
+      "url": "https://ge.globo.com/atletismo/noticia/2026/12/29/ex-coletor-de-lixo-vira-no-1-da-maratona-brasileira-e-tenta-superar-africanos-na-sao-silvestre.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-30T00:00:00Z",
+      "topic": "esportes",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/nknJzVKaqMFJonbVXTOt7sLEsIM=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2022/n/b/9ZiYPpTa2wBog3LdYfrQ/rib6430-2.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Quarto colocado em 2022, Fábio Jesus quer quebrar hegemonia africana na corrida de São Paulo e pavimentar o retorno do Brasil à maratona olímpica.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "c599b7e8711aba10768f",
+      "title": "Santa Cruz regulariza técnico Zé Ricardo e reforços para estreia no Pernambucano",
+      "url": "https://ge.globo.com/pe/futebol/times/santa-cruz/noticia/2026/12/29/santa-cruz-regulariza-tecnico-ze-ricardo-e-reforcos-para-estreia-no-pernambucano.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-29T23:58:27Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/CQB5P90lWCu3HfR6IqrzJot2lNQ=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/9/j/eIsYGASdqSuLL7KQ9qEA/santa-cruz.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20039"
+      ],
+      "sourceBrief": "Treinador teve nome publicado no BID da CBF nesta terça-feira, assim como o auxiliar César Lucena e jogadores contratados para 2027.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "00924d2f93d7ada73517",
+      "title": "Amigo de Diógenes diz que piloto de lancha fugiu sem prestar socorro após acidente",
+      "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/29/amigo-de-diogenes-diz-que-piloto-de-lancha-fugiu-sem-prestar-socorro-apos-acidente.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-29T23:57:48Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/f-JE0EQLoggn249WK5bod1WMvx0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/A/j/3EhwAAQjyV9aoWB32oHA/55583601729-3d307d088c-3k.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "santos"
+      ],
+      "sourceBrief": "Eduardo Silva estava em uma das lanchas envolvidas em acidente em Armação de Búzios-RJ.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
       "id": "8902ffe0463053eceb56",
       "title": "Diógenes, do Santos, postou fotos em lancha e usando colete horas antes de acidente em Búzios",
       "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/29/diogenes-do-santos-postou-fotos-em-lancha-e-usando-colete-horas-antes-de-acidente-em-buzios.ghtml",
@@ -1871,7 +2000,7 @@
       "publishedAt": "2026-12-29T23:27:58Z",
       "topic": "esportes",
       "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/gyP3V8KikkSwaUKPYTM7aoMdpWQ=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/L/4/4VbgS4RoieaunTw2SGKw/img-2425.jpg",
+      "imageUrl": "https://s2-ge.glbimg.com/bPdTCur_wiCoZK3FqW0J23fYSIw=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/v/5/hOzjEMQyAebGBE6DwKcg/7c393889-ea01-41c2-923a-894934acb74d.jpeg",
       "imageCredit": null,
       "clubIds": [],
       "sourceBrief": "Centésima edição do evento foi realizada nesta terça em Praga e contou com três disputas de títulos.",
@@ -1907,12 +2036,12 @@
       "publishedAt": "2026-12-29T23:20:38Z",
       "topic": "futebol",
       "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/f-JE0EQLoggn249WK5bod1WMvx0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/A/j/3EhwAAQjyV9aoWB32oHA/55583601729-3d307d088c-3k.jpg",
+      "imageUrl": "https://s2-ge.glbimg.com/u9VRjVvMACnK9SUNXudeqW8dQz0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/0/K/6SV3zJQfAvnUUbz2sjeA/diogenes-lancha.avif",
       "imageCredit": null,
       "clubIds": [
         "santos"
       ],
-      "sourceBrief": "Jogador esteve envolvido em acidente com duas lanchas na Praia dos Ossos e está desaparecido.",
+      "sourceBrief": "Jogador esteve envolvido em acidente entre duas lanchas na Praia dos Ossos e está desaparecido.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -1962,12 +2091,12 @@
       "publishedAt": "2026-12-29T23:10:54Z",
       "topic": "futebol",
       "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/f-JE0EQLoggn249WK5bod1WMvx0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/A/j/3EhwAAQjyV9aoWB32oHA/55583601729-3d307d088c-3k.jpg",
+      "imageUrl": "https://s2-ge.glbimg.com/u9VRjVvMACnK9SUNXudeqW8dQz0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/0/K/6SV3zJQfAvnUUbz2sjeA/diogenes-lancha.avif",
       "imageCredit": null,
       "clubIds": [
         "santos"
       ],
-      "sourceBrief": "Jogador esteve envolvido em acidente com duas lanchas na Praia dos Ossos.",
+      "sourceBrief": "Jogador esteve envolvido em acidente entre duas lanchas na Praia dos Ossos.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -3188,23 +3317,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "26aa34c78aa5e66aa38a",
-      "title": "Sergipana Eliatriz Almeida é convocada para comissão da seleção feminina de beach soccer",
-      "url": "https://ge.globo.com/se/noticia/2026/12/29/sergipana-eliatriz-almeida-e-convocada-para-comissao-da-selecao-feminina-de-beach-soccer.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-29T17:48:51Z",
-      "topic": "esportes",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/yzlKmOoyCLWB_bcQPoDckE4W9Gc=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/z/I/o5ajFnT1mJPlOUeQNnjA/eliatriz.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Profissional integra comissão da equipe principal mais uma vez, visando o desafio internacional contra os EUA em janeiro.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "5674a8b260757aac0d85",
       "title": "Vila Nova acerta com lateral-direito Ewerthon, que estava no Atlético-GO",
       "url": "https://ge.globo.com/go/futebol/times/vila-nova/noticia/2026/12/29/vila-nova-acerta-com-lateral-direito-ewerthon-que-estava-no-atletico-go.ghtml",
@@ -3670,23 +3782,6 @@
         "internacional"
       ],
       "sourceBrief": "Maripán, Bernabei, Carbonero e Vitinho não se reapresentaram no prazo e têm futuro indefinido.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "4cf409e73bae3e6106e8",
-      "title": "Ypiranga anuncia Coca como primeiro reforço para o Amapazão 2027",
-      "url": "https://ge.globo.com/ap/noticia/2026/12/29/ypiranga-anuncia-coca-como-primeiro-reforco-para-o-amapazao-2027.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-29T15:45:33Z",
-      "topic": "esportes",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/KQr5u2H8M9rzdv411hFrnkPM8N8=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/u/L/2oetFsTwWAIGDDV4AFqQ/whatsapp-image-2026-12-29-at-12.43.58.jpeg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Atacante de 26 anos chega do Independente de Tucuruí e inicia a lista de contratações do Clube da Torre para a próxima temporada.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -5224,25 +5319,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "90395d3d03e4f52fdb62",
-      "title": "Grupo do início do Paulista se reapresenta, e Bertinato celebra renovação: ‘Comprovação do meu trabalho’",
-      "url": "https://palmeiras.com.br/noticias/grupo-do-inicio-do-paulista-se-reapresenta-e-bertinato-celebra-renovacao-comprovacao-do-meu-trabalho/",
-      "sourceId": "palmeiras",
-      "sourceName": "Palmeiras Oficial",
-      "publishedAt": "2026-12-28T21:26:42Z",
-      "topic": "palmeiras",
-      "region": "brasil",
-      "imageUrl": "https://www.palmeiras.com.br/wp-content/uploads/2026/12/FTM_0274.jpg-1024x576.jpeg",
-      "imageCredit": "FABIO MENOTTI",
-      "clubIds": [
-        "palmeiras"
-      ],
-      "sourceBrief": "A preparação para 2027 de parte do elenco do Palmeiras teve início nesta segunda-feira (28), na Academia de Futebol.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "f0b164383a7b781fbbd3",
       "title": "Inter confirma saída de preparador físico uma semana depois da contratação",
       "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/28/inter-confirma-saida-de-preparador-fisico-uma-semana-depois-da-contratacao.ghtml",
@@ -5862,25 +5938,6 @@
       "imageCredit": null,
       "clubIds": [],
       "sourceBrief": "Série do Globo Esporte, com reportagens de Alberto Borém, visita espaços que guardam histórias, personagens e tradições do futebol capixaba.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "5884393743564669af1b",
-      "title": "Saiba quem é Sayago e entenda por que o Flamengo decidiu renovar empréstimo",
-      "url": "https://ge.globo.com/futebol/times/flamengo/noticia/2026/12/28/saiba-quem-e-sayago-e-entenda-por-que-o-flamengo-decidiu-renovar-emprestimo.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-28T18:16:29Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/b1mu-tN35zPgErc0tMaG91RhizE=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/x/C/yrDGucT3SzfZd10zUXnw/1771014238.webp",
-      "imageCredit": null,
-      "clubIds": [
-        "flamengo"
-      ],
-      "sourceBrief": "Meia argentino de 19 anos foi cedido novamente pelo River Plate e vive expectativa pela primeira oportunidade no profissional.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
