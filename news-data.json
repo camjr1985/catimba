@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T08:12:07Z",
+  "updatedAt": "2026-12-31T09:11:43Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-31T08:12:07Z",
+      "lastSuccessAt": "2026-12-31T09:11:43Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-31T08:12:07Z",
+      "lastSuccessAt": "2026-12-31T09:11:43Z",
       "error": null
     }
   ],
@@ -28,7 +28,7 @@
     {
       "clubId": "palmeiras",
       "url": "https://pox.globo.com/rss/ge/futebol/times/palmeiras/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "atletico-mg",
@@ -108,7 +108,7 @@
     {
       "clubId": "vitoria",
       "url": "https://pox.globo.com/rss/ge/ba/futebol/times/vitoria/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "bahia",
@@ -368,7 +368,7 @@
     {
       "clubId": "cbf-20108",
       "url": "https://pox.globo.com/rss/ge/al/futebol/times/asa/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "cbf-20236",
@@ -923,7 +923,7 @@
     {
       "clubId": "ge-4527",
       "url": "https://pox.globo.com/rss/ge/es/futebol/times/porto-vitoria/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "ge-324",
@@ -1058,7 +1058,7 @@
     {
       "clubId": "ge-5664",
       "url": "https://pox.globo.com/rss/ge/mg/futebol/times/itabirito/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "ge-4865",
@@ -1068,7 +1068,7 @@
     {
       "clubId": "ge-5667",
       "url": "https://pox.globo.com/rss/ge/mg/grande-minas-vales/futebol/times/north/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "ge-1339",
@@ -1093,7 +1093,7 @@
     {
       "clubId": "ge-2909",
       "url": "https://pox.globo.com/rss/ge/pa/futebol/times/santa-rosa/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "ge-2557",
@@ -1513,7 +1513,7 @@
     {
       "clubId": "ge-5596",
       "url": "https://pox.globo.com/rss/ge/sp/ribeirao-preto-e-regiao/futebol/times/lemense/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "ge-297",
@@ -1653,7 +1653,7 @@
     {
       "clubId": "ge-2903",
       "url": "https://pox.globo.com/rss/ge/go/futebol/times/goianesia/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "ge-2579",
@@ -1723,7 +1723,7 @@
     {
       "clubId": "ge-1349",
       "url": "https://pox.globo.com/rss/ge/mg/grande-minas-vales/futebol/times/ipatinga/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "ge-4103",
@@ -1767,6 +1767,63 @@
     }
   ],
   "items": [
+    {
+      "id": "e06c5b525fcbbba7a076",
+      "title": "Técnico exalta metodologia da base no Athletic e justifica elenco mais jovem na Copa São Paulo 2027",
+      "url": "https://ge.globo.com/mg/zona-da-mata-centro-oeste/futebol/times/athletic-club/noticia/2026/12/31/tecnico-exalta-metodologia-da-base-no-athletic-e-justifica-elenco-mais-jovem-na-copa-sao-paulo-2027.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-31T09:00:00Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/90wkKCbtS6c9P-19g0Vw9-YosAU=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/E/g/Lj3LK1RiSM8Exo52F5ig/whatsapp-image-2026-12-29-at-08.49.19.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-59896"
+      ],
+      "sourceBrief": "Allan Santhiago afirma que alinhamento entre as categorias permite que jogadores sub-15 e sub-17 tenham integração facilitada ao time júnior.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "c1c306d512b758c220b6",
+      "title": "Retrospectiva 2026: Ferroviária tem ano mágico no masculino e bate na trave no feminino",
+      "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/futebol/times/ferroviaria/noticia/2026/12/31/retrospectiva-2026-ferroviaria-tem-ano-magico-no-masculino-e-bate-na-trave-no-feminino.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-31T09:00:00Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/os4dlJp2oZ0D6bN0BIdtW1fYqBE=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/Y/u/Xb8prVTneQQvjfy5MKyw/whatsapp-image-2026-05-13-at-21.12.22.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20038"
+      ],
+      "sourceBrief": "Em temporada histórica, clube volta ao Paulistão e à Série B; Guerreiras ficam com vice no estadual e base é destaque.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "e3a0675d9d42d3b451e2",
+      "title": "Esposa de Diógenes emociona com homenagem ao filho e à família: “Vocês eram tudo”",
+      "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/31/esposa-de-diogenes-emociona-com-homenagem-ao-filho-e-a-familia-voces-eram-tudo.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-31T08:37:55Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/xzfUUo3tpCv7Odwgz7-tT95Hj7s=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/V/r/n46h1oTI2ikOBmXmEUIw/snapgram.io-406394455386.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "santos"
+      ],
+      "sourceBrief": "Maria Clara publicou fotos e mensagens dedicadas ao goleiro do Santos, ao filho Miguel Vinícius, à sogra Vilma Maria e à babá Kátia Regina.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
     {
       "id": "41fea1ed8bb0c08cbed2",
       "title": "Retrospectiva 2026: Juventude cumpre meta do acesso, mas falta de título frustra; veja destaques",
@@ -3815,25 +3872,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "13ce10f2b64b8943bd1a",
-      "title": "Presidente da Fifa presta homenagem a Diógenes, goleiro do Santos: \"Perda devastadora\"",
-      "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/30/presidente-da-fifa-presta-homenagem-a-diogenes-goleiro-do-santos-perda-devastadora.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-30T17:57:47Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/tDYVbpNngD0pS95IbgIe5TdRRlo=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/j/y/SlhwIrQ1qDLcmSSvKueQ/screenshot-16.png",
-      "imageCredit": null,
-      "clubIds": [
-        "santos"
-      ],
-      "sourceBrief": "Gianni Infantino faz publicação em português sobre acidente envolvendo goleiro.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "9b4713eb135ab3970cf3",
       "title": "Influenciador Júlio Mamute volta à São Silvestre após perder mais de 120 kg e projeta cortar 2h no tempo",
       "url": "https://ge.globo.com/atletismo/noticia/2026/12/30/influenciador-julio-mamute-volta-a-sao-silvestre-apos-perder-mais-de-120-kg-e-projeta-cortar-2h-no-tempo.ghtml",
@@ -4033,6 +4071,7 @@
       "imageUrl": "https://s2-ge.glbimg.com/4p9lSqko9Vq5tLXN0n57-ng4Tps=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/H/R/jz04zASOe4N0TfufFlsA/colagem-1798649978625.jpg",
       "imageCredit": null,
       "clubIds": [
+        "ge-357",
         "ge-360"
       ],
       "sourceBrief": "Temporada teve bicampeonato estadual, acessos à elite, campanhas inéditas em competições nacionais e retorno de clubes tradicionais à Primeira Divisão.",
@@ -9989,25 +10028,6 @@
         "cbf-20019"
       ],
       "sourceBrief": "Tigre negocia empréstimo de Paulo Vitor, que atuou pelo clube em 2025.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "1b7210fb58c2b78608d1",
-      "title": "Ferroviária fecha primeiro mês de pré-temporada com 6 reforços e na busca por novo diretor",
-      "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/futebol/times/ferroviaria/noticia/2026/12/26/ferroviaria-fecha-primeiro-mes-de-pre-temporada-com-6-reforcos-e-na-busca-por-novo-diretor.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-26T11:00:00Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/1UeSBEIUdU-RPoW2PIZJ9yba4cc=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/R/0/BgjCxhSs2LOTXKfbRyrg/55717038467-f983f8f8e2-k.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20038"
-      ],
-      "sourceBrief": "AFE ainda mira ao menos três jogadores para atingir meta de Rogério Corrêa e busca substituto para Jorge Macedo.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
