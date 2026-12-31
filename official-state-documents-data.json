@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-27T06:33:10.281Z",
+  "updatedAt": "2026-12-31T00:00:53.582Z",
   "items": [
     {
       "reportId": "sport:2026-07-18:brasileirao-b",
@@ -434,7 +434,7 @@
       "financialStatus": "parsed-official-pdf",
       "evidencePage": 1,
       "evidenceNote": "Total de ingressos utilizados, incluindo gratuidades, conforme o boletim. Capacidade, vendidos e pagantes não são inferidos.",
-      "financialCheckedAt": "2026-12-23T23:31:20.418Z",
+      "financialCheckedAt": "2026-12-31T00:00:53.582Z",
       "ticketsSold": null,
       "stadiumCapacity": null,
       "matchCapacity": null,
@@ -448,7 +448,7 @@
       },
       "financialPdfSha256": "6f89b6302eeba7720cf6e44c92a499e7ae56a6556dae95c24f1f4449138dff54",
       "financialFetchedAt": "2026-12-23T23:31:20.418Z",
-      "financialCheckStatus": "parsed"
+      "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
       "reportId": "faf-am:2026:13",
@@ -470,7 +470,7 @@
       "financialStatus": "parsed-official-pdf",
       "evidencePage": 1,
       "evidenceNote": "Total de ingressos utilizados, incluindo gratuidades, conforme o boletim. Capacidade, vendidos e pagantes não são inferidos.",
-      "financialCheckedAt": "2026-12-23T23:31:20.418Z",
+      "financialCheckedAt": "2026-12-31T00:00:53.582Z",
       "ticketsSold": null,
       "stadiumCapacity": null,
       "matchCapacity": null,
@@ -484,7 +484,7 @@
       },
       "financialPdfSha256": "d05ef13f070e26d0033af553e31f187d86c526e2c6054c4655712d0aa4e1feb6",
       "financialFetchedAt": "2026-12-23T23:31:20.418Z",
-      "financialCheckStatus": "parsed"
+      "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
       "reportId": "faf-am:2026:14",
@@ -506,7 +506,7 @@
       "financialStatus": "parsed-official-pdf",
       "evidencePage": 1,
       "evidenceNote": "Total de ingressos utilizados, incluindo gratuidades, conforme o boletim. Capacidade, vendidos e pagantes não são inferidos.",
-      "financialCheckedAt": "2026-12-23T23:31:20.418Z",
+      "financialCheckedAt": "2026-12-31T00:00:53.582Z",
       "ticketsSold": null,
       "stadiumCapacity": null,
       "matchCapacity": null,
@@ -519,7 +519,7 @@
         "grossRevenueBRL": 1
       },
       "financialPdfSha256": "e174da109bc8636e4337f81805888bdc6a469b8fd200c1f13cfdbde297caa3d4",
-      "financialFetchedAt": "2026-12-23T23:31:20.418Z",
+      "financialFetchedAt": "2026-12-31T00:00:53.582Z",
       "financialCheckStatus": "parsed"
     },
     {
@@ -536,8 +536,8 @@
       "sourceUrl": "https://www.futebolpaulista.com.br/",
       "documentUrl": "https://conteudo.fpf.org.br/Competicoes/2026/4474/boletins-financeiros/25/boletins/25.pdf?v=410fb0b4-9e71-4f57-8fa2-ebadf0b8a19f",
       "fetchedAt": "2026-12-09T19:20:24.000Z",
-      "financialFetchedAt": "2026-12-23T23:31:20.418Z",
-      "financialCheckedAt": "2026-12-23T23:31:20.418Z",
+      "financialFetchedAt": "2026-12-31T00:00:53.582Z",
+      "financialCheckedAt": "2026-12-31T00:00:53.582Z",
       "financialCheckStatus": "parsed",
       "financialStatus": "parsed-official-pdf",
       "totalAttendance": null,
@@ -560,11 +560,11 @@
     }
   ],
   "financialCoverage": {
-    "checkedAt": "2026-12-30T20:45:54.219Z",
+    "checkedAt": "2026-12-31T00:00:53.582Z",
     "parserVersion": "official-pdf-1",
-    "attempted": 0,
-    "parsed": 0,
-    "failed": 0,
+    "attempted": 4,
+    "parsed": 2,
+    "failed": 2,
     "maxPdfs": 12,
     "scope": "registered-official-documents-only"
   }

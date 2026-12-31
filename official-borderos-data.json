@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T20:45:35.812Z",
+  "updatedAt": "2026-12-31T00:00:34.144Z",
   "coverage": [
     {
       "competition": "brasileirao",
@@ -13,13 +13,13 @@
           "phaseName": "Fase Única",
           "roundsExpected": 38,
           "roundsFetched": 38,
-          "roundsReused": 38,
+          "roundsReused": 37,
           "documents": 380,
           "failedRounds": [],
           "roundResults": [
             {
               "round": 1,
-              "checkedAt": "2026-12-30T18:00:25.213Z",
+              "checkedAt": "2026-12-31T00:00:27.952Z",
               "available": true,
               "documents": 10,
               "lastMatchDate": "2026-01-29"
@@ -305,14 +305,14 @@
           "roundResults": [
             {
               "round": 1,
-              "checkedAt": "2026-12-30T20:45:16.048Z",
+              "checkedAt": "2026-12-31T00:00:29.506Z",
               "available": true,
               "documents": 0,
               "lastMatchDate": null
             },
             {
               "round": 2,
-              "checkedAt": "2026-12-30T20:45:16.300Z",
+              "checkedAt": "2026-12-31T00:00:29.519Z",
               "available": true,
               "documents": 0,
               "lastMatchDate": null
@@ -671,7 +671,7 @@
           "phaseName": "1ª Fase",
           "roundsExpected": 19,
           "roundsFetched": 19,
-          "roundsReused": 9,
+          "roundsReused": 19,
           "documents": 190,
           "failedRounds": [],
           "roundResults": [
@@ -816,7 +816,7 @@
           "phaseName": "2ª Fase",
           "roundsExpected": 6,
           "roundsFetched": 6,
-          "roundsReused": 0,
+          "roundsReused": 6,
           "documents": 24,
           "failedRounds": [],
           "roundResults": [
@@ -878,7 +878,7 @@
           "phaseName": "Final",
           "roundsExpected": 2,
           "roundsFetched": 2,
-          "roundsReused": 0,
+          "roundsReused": 2,
           "documents": 2,
           "failedRounds": [],
           "roundResults": [
@@ -904,7 +904,7 @@
           "phaseName": "1ª Fase",
           "roundsExpected": 10,
           "roundsFetched": 10,
-          "roundsReused": 0,
+          "roundsReused": 10,
           "documents": 480,
           "failedRounds": [],
           "roundResults": [
@@ -986,7 +986,7 @@
           "phaseName": "2ª Fase",
           "roundsExpected": 2,
           "roundsFetched": 2,
-          "roundsReused": 0,
+          "roundsReused": 2,
           "documents": 64,
           "failedRounds": [],
           "roundResults": [
@@ -1012,7 +1012,7 @@
           "phaseName": "3ª Fase",
           "roundsExpected": 2,
           "roundsFetched": 2,
-          "roundsReused": 0,
+          "roundsReused": 2,
           "documents": 32,
           "failedRounds": [],
           "roundResults": [
@@ -1038,7 +1038,7 @@
           "phaseName": "4ª fase",
           "roundsExpected": 2,
           "roundsFetched": 2,
-          "roundsReused": 0,
+          "roundsReused": 2,
           "documents": 16,
           "failedRounds": [],
           "roundResults": [
@@ -1064,7 +1064,7 @@
           "phaseName": "Quartas de Final",
           "roundsExpected": 2,
           "roundsFetched": 2,
-          "roundsReused": 0,
+          "roundsReused": 2,
           "documents": 8,
           "failedRounds": [],
           "roundResults": [
@@ -1090,7 +1090,7 @@
           "phaseName": "Semifinais",
           "roundsExpected": 2,
           "roundsFetched": 2,
-          "roundsReused": 0,
+          "roundsReused": 2,
           "documents": 4,
           "failedRounds": [],
           "roundResults": [
@@ -1116,7 +1116,7 @@
           "phaseName": "Playoff de Acesso",
           "roundsExpected": 2,
           "roundsFetched": 2,
-          "roundsReused": 0,
+          "roundsReused": 2,
           "documents": 4,
           "failedRounds": [],
           "roundResults": [
@@ -1180,7 +1180,7 @@
       "documentUrl": "https://conteudo.cbf.com.br/sumulas/2026/1421b.pdf",
       "sourceName": "CBF",
       "sourceUrl": "https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-a/2026/1993",
-      "fetchedAt": "2026-12-30T18:00:22.405Z",
+      "fetchedAt": "2026-12-31T00:00:25.366Z",
       "phaseId": "1993",
       "round": 1,
       "discoveryUrl": "https://www.cbf.com.br/api/cbf/jogos/campeonato/1260611/rodada/1/fase/1993",
@@ -1205,7 +1205,7 @@
       "documentUrl": "https://conteudo.cbf.com.br/sumulas/2026/1423b.pdf",
       "sourceName": "CBF",
       "sourceUrl": "https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-a/2026/1993",
-      "fetchedAt": "2026-12-30T18:00:22.405Z",
+      "fetchedAt": "2026-12-31T00:00:25.366Z",
       "phaseId": "1993",
       "round": 1,
       "discoveryUrl": "https://www.cbf.com.br/api/cbf/jogos/campeonato/1260611/rodada/1/fase/1993",
@@ -1230,7 +1230,7 @@
       "documentUrl": "https://conteudo.cbf.com.br/sumulas/2026/1424b.pdf",
       "sourceName": "CBF",
       "sourceUrl": "https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-a/2026/1993",
-      "fetchedAt": "2026-12-30T18:00:22.405Z",
+      "fetchedAt": "2026-12-31T00:00:25.366Z",
       "phaseId": "1993",
       "round": 1,
       "discoveryUrl": "https://www.cbf.com.br/api/cbf/jogos/campeonato/1260611/rodada/1/fase/1993",
@@ -1255,7 +1255,7 @@
       "documentUrl": "https://conteudo.cbf.com.br/sumulas/2026/1426b.pdf",
       "sourceName": "CBF",
       "sourceUrl": "https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-a/2026/1993",
-      "fetchedAt": "2026-12-30T18:00:22.405Z",
+      "fetchedAt": "2026-12-31T00:00:25.366Z",
       "phaseId": "1993",
       "round": 1,
       "discoveryUrl": "https://www.cbf.com.br/api/cbf/jogos/campeonato/1260611/rodada/1/fase/1993",
@@ -1280,7 +1280,7 @@
       "documentUrl": "https://conteudo.cbf.com.br/sumulas/2026/1427b.pdf",
       "sourceName": "CBF",
       "sourceUrl": "https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-a/2026/1993",
-      "fetchedAt": "2026-12-30T18:00:22.405Z",
+      "fetchedAt": "2026-12-31T00:00:25.366Z",
       "phaseId": "1993",
       "round": 1,
       "discoveryUrl": "https://www.cbf.com.br/api/cbf/jogos/campeonato/1260611/rodada/1/fase/1993",
@@ -1305,7 +1305,7 @@
       "documentUrl": "https://conteudo.cbf.com.br/sumulas/2026/1428b.pdf",
       "sourceName": "CBF",
       "sourceUrl": "https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-a/2026/1993",
-      "fetchedAt": "2026-12-30T18:00:22.405Z",
+      "fetchedAt": "2026-12-31T00:00:25.366Z",
       "phaseId": "1993",
       "round": 1,
       "discoveryUrl": "https://www.cbf.com.br/api/cbf/jogos/campeonato/1260611/rodada/1/fase/1993",
@@ -1330,7 +1330,7 @@
       "documentUrl": "https://conteudo.cbf.com.br/sumulas/2026/1429b.pdf",
       "sourceName": "CBF",
       "sourceUrl": "https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-a/2026/1993",
-      "fetchedAt": "2026-12-30T18:00:22.405Z",
+      "fetchedAt": "2026-12-31T00:00:25.366Z",
       "phaseId": "1993",
       "round": 1,
       "discoveryUrl": "https://www.cbf.com.br/api/cbf/jogos/campeonato/1260611/rodada/1/fase/1993",
@@ -1355,7 +1355,7 @@
       "documentUrl": "https://conteudo.cbf.com.br/sumulas/2026/14210b.pdf",
       "sourceName": "CBF",
       "sourceUrl": "https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-a/2026/1993",
-      "fetchedAt": "2026-12-30T18:00:22.405Z",
+      "fetchedAt": "2026-12-31T00:00:25.366Z",
       "phaseId": "1993",
       "round": 1,
       "discoveryUrl": "https://www.cbf.com.br/api/cbf/jogos/campeonato/1260611/rodada/1/fase/1993",
@@ -1380,7 +1380,7 @@
       "documentUrl": "https://conteudo.cbf.com.br/sumulas/2026/1422b.pdf",
       "sourceName": "CBF",
       "sourceUrl": "https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-a/2026/1993",
-      "fetchedAt": "2026-12-30T18:00:22.405Z",
+      "fetchedAt": "2026-12-31T00:00:25.366Z",
       "phaseId": "1993",
       "round": 1,
       "discoveryUrl": "https://www.cbf.com.br/api/cbf/jogos/campeonato/1260611/rodada/1/fase/1993",
@@ -1405,7 +1405,7 @@
       "documentUrl": "https://conteudo.cbf.com.br/sumulas/2026/1425b.pdf",
       "sourceName": "CBF",
       "sourceUrl": "https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-a/2026/1993",
-      "fetchedAt": "2026-12-30T18:00:22.405Z",
+      "fetchedAt": "2026-12-31T00:00:25.366Z",
       "phaseId": "1993",
       "round": 1,
       "discoveryUrl": "https://www.cbf.com.br/api/cbf/jogos/campeonato/1260611/rodada/1/fase/1993",
@@ -10041,7 +10041,7 @@
       "paidAttendance": null,
       "grossRevenueBRL": null,
       "financialStatus": "document-link-only",
-      "financialCheckedAt": "2026-12-29T23:58:38.331Z",
+      "financialCheckedAt": "2026-12-31T00:00:53.582Z",
       "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
@@ -10068,7 +10068,7 @@
       "paidAttendance": null,
       "grossRevenueBRL": null,
       "financialStatus": "document-link-only",
-      "financialCheckedAt": "2026-12-29T23:58:38.331Z",
+      "financialCheckedAt": "2026-12-31T00:00:53.582Z",
       "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
@@ -10095,7 +10095,7 @@
       "paidAttendance": null,
       "grossRevenueBRL": null,
       "financialStatus": "document-link-only",
-      "financialCheckedAt": "2026-12-29T23:58:38.331Z",
+      "financialCheckedAt": "2026-12-31T00:00:53.582Z",
       "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
@@ -10122,7 +10122,7 @@
       "paidAttendance": null,
       "grossRevenueBRL": null,
       "financialStatus": "document-link-only",
-      "financialCheckedAt": "2026-12-29T23:58:38.331Z",
+      "financialCheckedAt": "2026-12-31T00:00:53.582Z",
       "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
@@ -10149,7 +10149,7 @@
       "paidAttendance": null,
       "grossRevenueBRL": null,
       "financialStatus": "document-link-only",
-      "financialCheckedAt": "2026-12-29T23:58:38.331Z",
+      "financialCheckedAt": "2026-12-31T00:00:53.582Z",
       "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
@@ -10176,7 +10176,7 @@
       "paidAttendance": null,
       "grossRevenueBRL": null,
       "financialStatus": "document-link-only",
-      "financialCheckedAt": "2026-12-29T23:58:38.331Z",
+      "financialCheckedAt": "2026-12-31T00:00:53.582Z",
       "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
@@ -10203,7 +10203,7 @@
       "paidAttendance": null,
       "grossRevenueBRL": null,
       "financialStatus": "document-link-only",
-      "financialCheckedAt": "2026-12-29T23:58:38.331Z",
+      "financialCheckedAt": "2026-12-31T00:00:53.582Z",
       "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
@@ -20296,7 +20296,7 @@
       "paidAttendance": null,
       "grossRevenueBRL": null,
       "financialStatus": "document-link-only",
-      "financialCheckedAt": "2026-12-29T23:58:38.331Z",
+      "financialCheckedAt": "2026-12-31T00:00:53.582Z",
       "financialCheckStatus": "unavailable-or-unsupported"
     },
     {
@@ -41032,11 +41032,11 @@
     }
   ],
   "financialCoverage": {
-    "checkedAt": "2026-12-30T20:45:54.219Z",
+    "checkedAt": "2026-12-31T00:00:53.582Z",
     "parserVersion": "official-pdf-1",
-    "attempted": 12,
+    "attempted": 8,
     "parsed": 0,
-    "failed": 12,
+    "failed": 8,
     "maxPdfs": 12,
     "scope": "registered-official-documents-only"
   }
