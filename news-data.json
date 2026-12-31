@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T09:11:43Z",
+  "updatedAt": "2026-12-31T10:39:54Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-31T09:11:43Z",
+      "lastSuccessAt": "2026-12-31T10:39:54Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-31T09:11:43Z",
+      "lastSuccessAt": "2026-12-31T10:39:54Z",
       "error": null
     }
   ],
@@ -28,7 +28,7 @@
     {
       "clubId": "palmeiras",
       "url": "https://pox.globo.com/rss/ge/futebol/times/palmeiras/",
-      "available": false
+      "available": true
     },
     {
       "clubId": "atletico-mg",
@@ -108,7 +108,7 @@
     {
       "clubId": "vitoria",
       "url": "https://pox.globo.com/rss/ge/ba/futebol/times/vitoria/",
-      "available": false
+      "available": true
     },
     {
       "clubId": "bahia",
@@ -368,7 +368,7 @@
     {
       "clubId": "cbf-20108",
       "url": "https://pox.globo.com/rss/ge/al/futebol/times/asa/",
-      "available": false
+      "available": true
     },
     {
       "clubId": "cbf-20236",
@@ -923,7 +923,7 @@
     {
       "clubId": "ge-4527",
       "url": "https://pox.globo.com/rss/ge/es/futebol/times/porto-vitoria/",
-      "available": false
+      "available": true
     },
     {
       "clubId": "ge-324",
@@ -1058,7 +1058,7 @@
     {
       "clubId": "ge-5664",
       "url": "https://pox.globo.com/rss/ge/mg/futebol/times/itabirito/",
-      "available": false
+      "available": true
     },
     {
       "clubId": "ge-4865",
@@ -1068,7 +1068,7 @@
     {
       "clubId": "ge-5667",
       "url": "https://pox.globo.com/rss/ge/mg/grande-minas-vales/futebol/times/north/",
-      "available": false
+      "available": true
     },
     {
       "clubId": "ge-1339",
@@ -1093,7 +1093,7 @@
     {
       "clubId": "ge-2909",
       "url": "https://pox.globo.com/rss/ge/pa/futebol/times/santa-rosa/",
-      "available": false
+      "available": true
     },
     {
       "clubId": "ge-2557",
@@ -1513,7 +1513,7 @@
     {
       "clubId": "ge-5596",
       "url": "https://pox.globo.com/rss/ge/sp/ribeirao-preto-e-regiao/futebol/times/lemense/",
-      "available": false
+      "available": true
     },
     {
       "clubId": "ge-297",
@@ -1653,7 +1653,7 @@
     {
       "clubId": "ge-2903",
       "url": "https://pox.globo.com/rss/ge/go/futebol/times/goianesia/",
-      "available": false
+      "available": true
     },
     {
       "clubId": "ge-2579",
@@ -1723,7 +1723,7 @@
     {
       "clubId": "ge-1349",
       "url": "https://pox.globo.com/rss/ge/mg/grande-minas-vales/futebol/times/ipatinga/",
-      "available": false
+      "available": true
     },
     {
       "clubId": "ge-4103",
@@ -1767,6 +1767,80 @@
     }
   ],
   "items": [
+    {
+      "id": "2b625afe1bdf98a04541",
+      "title": "SAF do Comercial quer instalar gramado sintético no Palma Travassos",
+      "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/futebol/times/comercial-sp/noticia/2026/12/31/saf-do-comercial-quer-instalar-gramado-sintetico-no-palma-travassos.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-31T10:30:00Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/26Cy1aUOhguCjv8Ju7LhXeDJyzQ=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/4/n/efumYnRtO40GJtWsuADw/captura-de-tela-2026-09-11-180902.png",
+      "imageCredit": null,
+      "clubIds": [
+        "ge-297"
+      ],
+      "sourceBrief": "Cotação inicial prevê investimento de R$ 2,5 milhões.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "dfea0063ad563333a917",
+      "title": "Quenianos dominam São Silvestre 2026, e Núbia Oliveira leva o Brasil ao pódio",
+      "url": "https://ge.globo.com/atletismo/noticia/2026/12/31/quenianos-sao-campeoes-da-sao-silvestre-2026-nubia-oliveira-completa-o-podio-pelo-3o-ano-seguido.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-31T10:01:04Z",
+      "topic": "esportes",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/ydJ9GuEWXmrOULkAvkGcKYE9MvE=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/a/B/OH8W6BT7m6XEn9ZvUc4g/dsc-9460.jpeg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Sheila Chepkirui e Samwel Mailu vencem a 101ª edição da tradicional corrida de rua em São Paulo; Brasil segue em jejum de títulos.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "1c1bb9f56018d1531efc",
+      "title": "Retrospectiva do Vitória 2026: título regional, viradas, mudança de rota e alívio no fim",
+      "url": "https://ge.globo.com/ba/futebol/times/vitoria/noticia/2026/12/31/retrospectiva-do-vitoria-2026-titulo-regional-viradas-mudanca-de-rota-e-alivio-no-fim.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-31T09:28:30Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/UvW-Y6_hAjeztDFQpIJl8nLeEJE=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/f/0/7AYQHFRA6BeiVTAaJSMg/vitoria-nodestao.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "vitoria"
+      ],
+      "sourceBrief": "Rubro-Negro passa por sustos, mas termina o ano com saldo positivo.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "7fb6807f9f39fecd2c30",
+      "title": "Retrospectiva do Bahia 2026: quedas precoces, título estadual e marcas históricas no Brasileiro",
+      "url": "https://ge.globo.com/ba/futebol/times/bahia/noticia/2026/12/31/retrospectiva-do-bahia-2026-quedas-precoces-titulo-estadual-e-marcas-historicas-no-brasileiro.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-31T09:25:13Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/fGZEmms3VNdBNr4JVhNrPMk-Om8=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/j/Y/2Dnc3JTqK54nOFIhh7cQ/55687372514-ad6a4e5291-k.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "bahia"
+      ],
+      "sourceBrief": "Temporada do Tricolor começou com título animador, passou por frustrações, protestos e terminou com recorde.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
     {
       "id": "e06c5b525fcbbba7a076",
       "title": "Técnico exalta metodologia da base no Athletic e justifica elenco mais jovem na Copa São Paulo 2027",
@@ -2062,7 +2136,7 @@
       "clubIds": [
         "santos"
       ],
-      "sourceBrief": "Goleiro será velado no Salão de Mármore da Vila Belmiro, junto da mãe e do filho de 11 meses.",
+      "sourceBrief": "Goleiro será velado em Santos, junto da mãe e do filho de 11 meses.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -3632,23 +3706,6 @@
       "displayTimeZoneLabel": "Lisboa"
     },
     {
-      "id": "4d8588d70b3a9e20e912",
-      "title": "Com direito a camarote \"all inclusive\", clube do Paulistão aumenta capacidade de estádio",
-      "url": "https://ge.globo.com/sp/campinas-e-regiao/noticia/2026/12/30/com-direito-a-camarote-all-inclusive-clube-do-paulistao-aumenta-capacidade-de-estadio.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-30T18:55:36Z",
-      "topic": "esportes",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/gRfD-vyJc-rZSHsDy-mT8ZwiBgg=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/q/a/2GAZl8SG2UJS9k3sddLg/whatsapp-image-2026-12-30-at-10.53.50-1-.jpeg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Primavera instala novas estruturas no Ítalo Mário Limongi para a disputa da elite estadual.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "8f65a9150378bc7b245b",
       "title": "LNF confirma Atlético-PI entre as equipes participantes da divisão Silver para 2027; saiba o que muda",
       "url": "https://ge.globo.com/pi/futsal/noticia/2026/12/30/lnf-confirma-atletico-pi-entre-as-equipes-participantes-da-divisao-silver-para-2027-saiba-o-que-muda.ghtml",
@@ -4070,10 +4127,7 @@
       "region": "brasil",
       "imageUrl": "https://s2-ge.glbimg.com/4p9lSqko9Vq5tLXN0n57-ng4Tps=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/H/R/jz04zASOe4N0TfufFlsA/colagem-1798649978625.jpg",
       "imageCredit": null,
-      "clubIds": [
-        "ge-357",
-        "ge-360"
-      ],
+      "clubIds": [],
       "sourceBrief": "Temporada teve bicampeonato estadual, acessos à elite, campanhas inéditas em competições nacionais e retorno de clubes tradicionais à Primeira Divisão.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
@@ -7208,23 +7262,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "c8cc5d4028733481eee1",
-      "title": "São Raimundo enfrenta a Seleção de Belterra em último amistoso de 2026",
-      "url": "https://ge.globo.com/pa/santarem-regiao/futebol/campeonato-paraense/noticia/2026/12/29/sao-raimundo-enfrenta-a-selecao-de-belterra-em-ultimo-amistoso-de-2026.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-29T13:02:09Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/uP-pAFAMR9HesatYYmkqv2wwwUI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/B/z/p8Dt9zS1CRiq5zlEB8PQ/whatsapp-image-2026-12-26-at-21.23.59.jpeg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Partida preparatória para o Parazão 2027 será disputada na quinta-feira (31), às 16h, no Estádio Dedé Cão, em Belterra.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "2e5dbf64694bf2b54513",
       "title": "Fluminense terá que administrar estrangeiros com nova regra e retorno de emprestados",
       "url": "https://ge.globo.com/futebol/times/fluminense/noticia/2026/12/29/fluminense-tera-que-administrar-estrangeiros-com-nova-regra-e-retorno-de-emprestados.ghtml",
@@ -8579,23 +8616,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "78887042735ed4626e9b",
-      "title": "Ex-Santos, Victor Ferraz se inspira em Dorival, Cuca e Sampaoli para seguir carreira de treinador",
-      "url": "https://ge.globo.com/pb/futebol/noticia/2026/12/28/ex-santos-victor-ferraz-se-inspira-em-dorival-cuca-e-sampaoli-para-seguir-carreira-de-treinador.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-28T15:00:11Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/HByxvXUe8Uk5__CFFwSoOk_uNgM=/s.glbimg.com/es/ge/f/original/2019/07/21/48338577356_79b247bb69_o.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Técnico do Botafogo-PB destaca os profissionais que marcaram sua trajetória em novo documentário.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "90ca3d24f27b8935aa13",
       "title": "Responsável por revelar Endrick aconselha atacante a esperar até junho para decidir futuro",
       "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/28/responsavel-por-revelar-endrick-aconselha-atacante-a-esperar-ate-junho-para-decidir-futuro.ghtml",
@@ -9436,25 +9456,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "9f89b5e97ea57a7fd2e4",
-      "title": "Vitória faz proposta por atacante argentino e fica próximo de acerto pelo jogador; veja valor",
-      "url": "https://ge.globo.com/ba/futebol/times/vitoria/noticia/2026/12/27/vitoria-faz-proposta-por-atacante-argentino-e-fica-proximo-de-acerto-pelo-jogador-veja-valor.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-27T12:13:23Z",
-      "topic": "futebol",
-      "region": "america-do-sul",
-      "imageUrl": "https://s2-ge.glbimg.com/ykrP6dIKzzOyZSQIIS7j_zydBBI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/1/N/5mzRWgTYmwhLw2CeaJ2w/reproducao-redes-sociais-instagram-nicoretamarr-widelg.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "vitoria"
-      ],
-      "sourceBrief": "Atleta tem 27 anos e defendeu o Platense-ARG na última temporada.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "f21b5b135aa4bcb625ef",
       "title": "Como é o acordo que fez atacante retirar ação contra o Guarani na Justiça",
       "url": "https://ge.globo.com/sp/campinas-e-regiao/futebol/times/guarani/noticia/2026/12/27/como-e-o-acordo-que-fez-atacante-retirar-acao-contra-o-guarani-na-justica.ghtml",
@@ -9834,26 +9835,6 @@
         "ge-2185"
       ],
       "sourceBrief": "Conheça a história de apaixonados pelo Canário, que mantém a paixão mesmo na crise.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "4ee8fb24b988e204f77f",
-      "title": "Fora dos planos, Ademir não fica no Bahia em 2027 e tem Botafogo como provável destino",
-      "url": "https://ge.globo.com/ba/futebol/noticia/2026/12/26/fora-dos-planos-ademir-nao-fica-no-bahia-em-2027-e-tem-botafogo-como-provavel-destino.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-26T14:25:56Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/Vy-TZCrGLWQMKj80yApX_vqETko=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/j/3/FWVB8tTQWxrYYT7DWD3A/55446418911-bd6ea055f4-c.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "bahia",
-        "botafogo"
-      ],
-      "sourceBrief": "Atacante de 31 anos teve o contrato renovado por metas, mas vai ser liberado sem custos.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
