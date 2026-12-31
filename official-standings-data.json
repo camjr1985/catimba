@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T22:10:17.270Z",
+  "updatedAt": "2026-12-31T22:13:24.350Z",
   "competitions": [
     {
       "competition": "brasileirao",
@@ -8,7 +8,7 @@
       "label": "Brasileirão Série A",
       "provider": "cbf",
       "sourceUrl": "https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-a/2026",
-      "fetchedAt": "2026-12-31T22:09:27.306Z",
+      "fetchedAt": "2026-12-31T22:13:13.900Z",
       "currentPhaseId": "1993",
       "phases": [
         {
@@ -334,7 +334,7 @@
             "phaseName": "Fase Única",
             "roundsExpected": 38,
             "roundsFetched": 38,
-            "roundsReused": 0,
+            "roundsReused": 38,
             "documents": 380,
             "failedRounds": [],
             "roundResults": [
@@ -616,7 +616,7 @@
       "label": "Brasileirão Série A",
       "provider": "cbf",
       "sourceUrl": "https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-a/2027",
-      "fetchedAt": "2026-12-31T22:09:38.529Z",
+      "fetchedAt": "2026-12-31T22:13:15.929Z",
       "currentPhaseId": "2142",
       "phases": [
         {
@@ -942,7 +942,7 @@
             "phaseName": "Fase Única",
             "roundsExpected": 2,
             "roundsFetched": 2,
-            "roundsReused": 0,
+            "roundsReused": 2,
             "documents": 0,
             "failedRounds": [],
             "roundResults": [
@@ -972,7 +972,7 @@
       "label": "Brasileirão Série B",
       "provider": "cbf",
       "sourceUrl": "https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-b/2026",
-      "fetchedAt": "2026-12-31T22:09:39.548Z",
+      "fetchedAt": "2026-12-31T22:13:16.327Z",
       "currentPhaseId": "2010",
       "phases": [
         {
@@ -1305,7 +1305,7 @@
             "phaseName": "Playoff de Acesso",
             "roundsExpected": 2,
             "roundsFetched": 2,
-            "roundsReused": 0,
+            "roundsReused": 2,
             "documents": 4,
             "failedRounds": [],
             "roundResults": [
@@ -1331,7 +1331,7 @@
             "phaseName": "1ª Fase",
             "roundsExpected": 38,
             "roundsFetched": 38,
-            "roundsReused": 0,
+            "roundsReused": 38,
             "documents": 380,
             "failedRounds": [],
             "roundResults": [
@@ -1613,7 +1613,7 @@
       "label": "Brasileirão Série C",
       "provider": "cbf",
       "sourceUrl": "https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-c/2026",
-      "fetchedAt": "2026-12-31T22:09:50.663Z",
+      "fetchedAt": "2026-12-31T22:13:17.347Z",
       "currentPhaseId": "2117",
       "phases": [
         {
@@ -2086,7 +2086,7 @@
             "phaseName": "Final",
             "roundsExpected": 2,
             "roundsFetched": 2,
-            "roundsReused": 0,
+            "roundsReused": 2,
             "documents": 2,
             "failedRounds": [],
             "roundResults": [
@@ -2111,15 +2111,10 @@
             "phaseId": "2013",
             "phaseName": "1ª Fase",
             "roundsExpected": 19,
-            "roundsFetched": 15,
-            "roundsReused": 9,
-            "documents": 150,
-            "failedRounds": [
-              7,
-              9,
-              10,
-              11
-            ],
+            "roundsFetched": 19,
+            "roundsReused": 15,
+            "documents": 190,
+            "failedRounds": [],
             "roundResults": [
               {
                 "round": 1,
@@ -2165,10 +2160,10 @@
               },
               {
                 "round": 7,
-                "checkedAt": "2026-12-31T22:09:59.039Z",
-                "available": false,
-                "documents": 0,
-                "error": "fetch failed [UND_ERR_SOCKET]"
+                "checkedAt": "2026-12-31T22:13:19.901Z",
+                "available": true,
+                "documents": 10,
+                "lastMatchDate": "2026-05-18"
               },
               {
                 "round": 8,
@@ -2179,24 +2174,24 @@
               },
               {
                 "round": 9,
-                "checkedAt": "2026-12-31T22:09:59.795Z",
-                "available": false,
-                "documents": 0,
-                "error": "fetch failed [ECONNRESET]"
+                "checkedAt": "2026-12-31T22:13:20.388Z",
+                "available": true,
+                "documents": 10,
+                "lastMatchDate": "2026-06-01"
               },
               {
                 "round": 10,
-                "checkedAt": "2026-12-31T22:10:00.107Z",
-                "available": false,
-                "documents": 0,
-                "error": "fetch failed [ECONNRESET]"
+                "checkedAt": "2026-12-31T22:13:21.407Z",
+                "available": true,
+                "documents": 10,
+                "lastMatchDate": "2026-06-15"
               },
               {
                 "round": 11,
-                "checkedAt": "2026-12-31T22:09:59.796Z",
-                "available": false,
-                "documents": 0,
-                "error": "fetch failed [ECONNRESET]"
+                "checkedAt": "2026-12-31T22:13:21.276Z",
+                "available": true,
+                "documents": 10,
+                "lastMatchDate": "2026-06-22"
               },
               {
                 "round": 12,
@@ -2320,7 +2315,7 @@
       "label": "Brasileirão Série D",
       "provider": "cbf",
       "sourceUrl": "https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-d/2026",
-      "fetchedAt": "2026-12-31T16:28:17.872Z",
+      "fetchedAt": "2026-12-31T22:13:21.740Z",
       "currentPhaseId": "2099",
       "phases": [
         {
@@ -3925,7 +3920,7 @@
             "phaseName": "Final",
             "roundsExpected": 2,
             "roundsFetched": 2,
-            "roundsReused": 0,
+            "roundsReused": 2,
             "documents": 2,
             "failedRounds": [],
             "roundResults": [
@@ -3951,7 +3946,7 @@
             "phaseName": "1ª Fase",
             "roundsExpected": 10,
             "roundsFetched": 10,
-            "roundsReused": 0,
+            "roundsReused": 10,
             "documents": 480,
             "failedRounds": [],
             "roundResults": [
@@ -4033,7 +4028,7 @@
             "phaseName": "2ª Fase",
             "roundsExpected": 2,
             "roundsFetched": 2,
-            "roundsReused": 0,
+            "roundsReused": 2,
             "documents": 64,
             "failedRounds": [],
             "roundResults": [
@@ -4059,7 +4054,7 @@
             "phaseName": "3ª Fase",
             "roundsExpected": 2,
             "roundsFetched": 2,
-            "roundsReused": 0,
+            "roundsReused": 2,
             "documents": 32,
             "failedRounds": [],
             "roundResults": [
@@ -4085,7 +4080,7 @@
             "phaseName": "4ª fase",
             "roundsExpected": 2,
             "roundsFetched": 2,
-            "roundsReused": 0,
+            "roundsReused": 2,
             "documents": 16,
             "failedRounds": [],
             "roundResults": [
@@ -4111,7 +4106,7 @@
             "phaseName": "Quartas de Final",
             "roundsExpected": 2,
             "roundsFetched": 2,
-            "roundsReused": 0,
+            "roundsReused": 2,
             "documents": 8,
             "failedRounds": [],
             "roundResults": [
@@ -4137,7 +4132,7 @@
             "phaseName": "Semifinais",
             "roundsExpected": 2,
             "roundsFetched": 2,
-            "roundsReused": 0,
+            "roundsReused": 2,
             "documents": 4,
             "failedRounds": [],
             "roundResults": [
@@ -4163,7 +4158,7 @@
             "phaseName": "Playoff de Acesso",
             "roundsExpected": 2,
             "roundsFetched": 2,
-            "roundsReused": 0,
+            "roundsReused": 2,
             "documents": 4,
             "failedRounds": [],
             "roundResults": [
@@ -4185,9 +4180,7 @@
             "available": true
           }
         ]
-      },
-      "stale": true,
-      "error": "Fonte oficial indisponível; última consulta preservada."
+      }
     }
   ]
 }
