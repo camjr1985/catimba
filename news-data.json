@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T22:27:27Z",
+  "updatedAt": "2026-12-30T23:58:36Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-30T22:27:27Z",
+      "lastSuccessAt": "2026-12-30T23:58:36Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-30T22:27:27Z",
+      "lastSuccessAt": "2026-12-30T23:58:36Z",
       "error": null
     }
   ],
@@ -1768,6 +1768,159 @@
   ],
   "items": [
     {
+      "id": "0ed64279b0aa323878b7",
+      "title": "Bahia anuncia saída de 12 jogadoras do elenco feminino; veja os nomes",
+      "url": "https://ge.globo.com/ba/futebol/times/bahia/noticia/2026/12/30/bahia-anuncia-saida-de-12-jogadoras-do-elenco-feminino-veja-os-nomes.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-30T23:07:57Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/xH-Ap4d2Ht9B_sGSxaTE6j2aRjQ=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/j/X/1BMcKTRLGhRzGbTnU3JQ/bahiafem.jfif",
+      "imageCredit": null,
+      "clubIds": [
+        "bahia"
+      ],
+      "sourceBrief": "Tricolor libera atletas que tiveram poucas oportunidades, mas velhas conhecidas do elenco também estão na lista.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "225266dad29448a82236",
+      "title": "Coruripe vence o Maruinense e testa nova formação em amistoso",
+      "url": "https://ge.globo.com/al/futebol/noticia/2026/12/30/coruripe-vence-o-maruinense-e-testa-nova-formacao-em-amistoso.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-30T23:01:30Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/PhaDdm6eD45CCHXmZ6_x0zayOAY=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/z/f/4yKcBKSeKWT5rorn0n9w/aac-foto-jogo-coruripe-x-maruinense-30-12-26.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "ge-1382"
+      ],
+      "sourceBrief": "Hulk faz 1 a 0 sobre o atual campeão sergipano da Série A2, no Gerson Amaral.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "88c7e635c9660ed531cb",
+      "title": "Resumo da Central: Botafogo anuncia três, Grêmio fecha com Melk e Carrascal fala sobre futuro no Fla",
+      "url": "https://ge.globo.com/pe/futebol/noticia/2026/12/30/resumo-da-central-botafogo-anuncia-tres-gremio-fecha-com-melk-e-carrascal-fala-sobre-futuro-no-fla.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-30T23:00:18Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/u9PUHdUMDBtLv_aP8bdEM6GWIMY=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/N/l/g1pJljQiKtgmYJ625fjg/whatsapp-image-2026-09-13-at-20.22.00.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "botafogo",
+        "gremio"
+      ],
+      "sourceBrief": null,
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "f360d5289c5fdf1742bd",
+      "title": "Sub-20 vence São Bernardo e Ibrachina em jogos-treino antes da Copinha",
+      "url": "https://palmeiras.com.br/noticias/sub-20-vence-sao-bernardo-e-ibrachina-em-jogos-treino-antes-da-copinha/",
+      "sourceId": "palmeiras",
+      "sourceName": "Palmeiras Oficial",
+      "publishedAt": "2026-12-30T22:53:36Z",
+      "topic": "palmeiras",
+      "region": "brasil",
+      "imageUrl": "https://www.palmeiras.com.br/wp-content/uploads/2026/12/FTM_1300.jpg-1024x576.jpeg",
+      "imageCredit": "Fabio Menotti/Palmeiras/by Canon",
+      "clubIds": [
+        "palmeiras"
+      ],
+      "sourceBrief": "Pela manhã, o Verdão superou o São Bernardo por 4 a 2, com gols de Thauan, Antônio Marcos, Miguel Bilong e Ícaro.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "9265aab1663368a360b3",
+      "title": "Velório de Diógenes e familiares será nesta sexta-feira, em Santos",
+      "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/30/velorio-de-diogenes-e-familiares-sera-nesta-sexta-feira-em-santos.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-30T22:47:56Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/tO-y5PaNONq8QC-txKvu6dhL2Rk=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/s/W/ZwCjEtQBWIBPrBgxnrqg/55618651606-56a993225a-k.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "santos"
+      ],
+      "sourceBrief": "Cerimônia será no dia 1º de janeiro, no Memorial Necrópole Ecumênica.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "562cb12dd6919985050a",
+      "title": "Destaque do Flamengo em 2026, Samuel Lino cria instituto em sua cidade natal e inspira crianças",
+      "url": "https://ge.globo.com/futebol/times/flamengo/noticia/2026/12/30/destaque-do-flamengo-em-2026-samuel-lino-cria-instituto-em-sua-cidade-natal-e-inspira-criancas.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-30T22:40:15Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/nF9yDVC1-3Kq8IpZxQGL1fXHUqI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/j/E/IPnyi1Qd60yNq6Fp5Ayw/whatsapp-image-2026-12-30-at-19.18.05.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "flamengo"
+      ],
+      "sourceBrief": "Projeto gerido pela mãe do atacante acolhe cerca de 380 jovens para prática de futebol, vôlei e judô.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "b8c403171791b8984d27",
+      "title": "Vasco divulga lista de inscritos para a Copinha de 2027; veja relacionados",
+      "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/30/vasco-divulga-lista-de-inscritos-para-a-copinha-de-2027-veja-relacionados.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-30T22:36:48Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/YBntS33xgt06Mv4sSndYXEAwUPA=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/k/X/Mwu29CS8CpxcVgl9zpaQ/hae-75xwoaecjrf.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "vasco"
+      ],
+      "sourceBrief": "Clube relaciona 30 atletas para a Copa São Paulo de Futebol Júnior.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "7bc07eabc19c07b7c6c7",
+      "title": "Ewerton Potiguar marca e QFC bate Cruzeiro-PB em amistoso",
+      "url": "https://ge.globo.com/rn/futebol/times/qfc/noticia/2026/12/30/ewerton-potiguar-marca-e-qfc-bate-cruzeiro-pb-em-amistoso.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-30T22:29:40Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/A-M3plT12dMbpgZShkiGpgtO65Q=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/k/f/I4uZcBQ9ywjvHdRqVcSA/qfc-9.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "ge-9356"
+      ],
+      "sourceBrief": "Vitória marca inauguração de ampliação do Estádio Francisco Ribeiro, casa do QFC, em Parnamirim.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
       "id": "f22ef84ed31d65c2bad6",
       "title": "Em seu segundo ano no profissional, Brian diz que pretende se firmar como titular no Paysandu",
       "url": "https://ge.globo.com/pa/futebol/times/paysandu/noticia/2026/12/30/em-seu-segundo-ano-no-profissional-brian-diz-que-pretende-se-firmar-como-titular-no-paysandu.ghtml",
@@ -2050,7 +2203,7 @@
     },
     {
       "id": "1c451fee8f3645453871",
-      "title": "Panamenho Carlos Hernádez é apresentado pelo CRB",
+      "title": "Panamenho Carlos Hernández é apresentado pelo CRB",
       "url": "https://ge.globo.com/al/futebol/times/crb/noticia/2026/12/30/panamenho-carlos-hernadez-e-apresentado-pelo-crb.ghtml",
       "sourceId": "ge",
       "sourceName": "ge",
@@ -2668,7 +2821,7 @@
     },
     {
       "id": "ac130219667482f1afd6",
-      "title": "Bahia renova contrato do volante argentino Lautaro López",
+      "title": "Bahia decide não renovar contrato do volante argentino Lautaro López",
       "url": "https://ge.globo.com/ba/futebol/times/bahia/noticia/2026/12/30/bahia-renova-contrato-do-volante-argentino-lautaro-lopez.ghtml",
       "sourceId": "ge",
       "sourceName": "ge",
@@ -2680,7 +2833,7 @@
       "clubIds": [
         "bahia"
       ],
-      "sourceBrief": "No clube desde setembro, volante de 21 anos ainda não estreou com a camisa tricolor.",
+      "sourceBrief": "No clube desde setembro, volante de 21 anos não estreou com a camisa tricolor.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -3505,10 +3658,7 @@
       "region": "brasil",
       "imageUrl": "https://s2-ge.glbimg.com/4p9lSqko9Vq5tLXN0n57-ng4Tps=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/H/R/jz04zASOe4N0TfufFlsA/colagem-1798649978625.jpg",
       "imageCredit": null,
-      "clubIds": [
-        "ge-357",
-        "ge-360"
-      ],
+      "clubIds": [],
       "sourceBrief": "Temporada teve bicampeonato estadual, acessos à elite, campanhas inéditas em competições nacionais e retorno de clubes tradicionais à Primeira Divisão.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
@@ -3549,25 +3699,6 @@
         "cruzeiro"
       ],
       "sourceBrief": "Time decide levar jogo da Zona da Mata para Vale do Aço por questões logísticas e de arrecadação.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "9c39fa5c815737ecc516",
-      "title": "Velório de Diógenes será na Vila Belmiro, casa do Santos, nesta quinta-feira",
-      "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/30/velorio-de-diogenes-sera-na-vila-belmiro-casa-do-santos-nesta-quinta-feira.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-30T16:44:12Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/-6F0p8NAjdoJnChSKUYs2QXPrQ8=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/I/h/s5R0q6QrStTaXWeB1hfA/carrossel-luto-diogenes-1-.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "santos"
-      ],
-      "sourceBrief": "Cerimônia será realizada no Salão de Mármore do estádio, restrita a familiares e convidados.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -5043,25 +5174,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "7d1e7c26cd67e8484aa9",
-      "title": "Botafogo acerta a contratação de Túlio Eduardo, atacante da Chapecoense",
-      "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/29/botafogo-acerta-a-contratacao-de-tulio-eduardo-atacante-da-chapecoense.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-29T22:38:14Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/q2gi2zIXrnaentbxeDZNWKjfjIE=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/1/L/u2FTNzTAaVGKqNujDXoA/55452758955-21cab031fc-k.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "botafogo"
-      ],
-      "sourceBrief": "Clube carioca pagou multa rescisória para contar com o atacante de 22 anos.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "902220b98914f223505e",
       "title": "América-MG acerta com o goleiro Yuri Sena, do Vitória, para disputa da Série C 2027",
       "url": "https://ge.globo.com/ba/futebol/noticia/2026/12/29/america-mg-acerta-com-o-goleiro-yuri-sena-do-vitoria-para-disputa-da-serie-c-2027.ghtml",
@@ -5307,25 +5419,6 @@
         "corinthians"
       ],
       "sourceBrief": "Valor da negociação é de 11 milhões de euros (cerca de R$ 66,5 milhões), e clube terá direito a 50% do montante.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "7468b75a5c75b5138a2a",
-      "title": "Abel Ferreira, do Palmeiras, recebe homenagem de clube que o revelou em Portugal: \"Um de nós\"",
-      "url": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/12/29/abel-ferreira-recebe-homenagem-de-clube-que-o-revelou-em-portugal-um-de-nos.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-29T21:09:53Z",
-      "topic": "palmeiras",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/SZDDv0eDOaKBbK2J81vyQR6OBOs=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/j/0/7E8onIRDWiLuIQfugyBQ/saveclip.app-972794380-18683848738018998-1274511250434473336-n.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "palmeiras"
-      ],
-      "sourceBrief": "Clube da segunda divisão portuguesa recebeu o técnico do Palmeiras durante jogo no Estádio Municipal 25 de Abril.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -5856,25 +5949,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "6e5b4cbeb2f94fc982cf",
-      "title": "Grêmio, prefeitura e empresas assinam acordo para demolição do estádio Olímpico",
-      "url": "https://ge.globo.com/rs/futebol/times/gremio/noticia/2026/12/29/gremio-prefeitura-e-empresas-assinam-acordo-para-demolicao-do-estadio-olimpico.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-29T18:48:47Z",
-      "topic": "futebol",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/fIAtw4tO0XRTNMI74P8h09nadr8=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/P/1/dXgr2fToyeSw4hXasOuQ/whatsapp-image-2026-12-29-at-15.22.47.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "gremio"
-      ],
-      "sourceBrief": "Antigo estádio gremista será colocado abaixo até dezembro de 2027 para dar lugar e empreendimentos residenciais.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "e53d8f476e27c752401c",
       "title": "Sul-Mato-Grossense 2027: Federação altera datas de jogos da primeira fase; confira",
       "url": "https://ge.globo.com/ms/futebol/campeonato-sul-mato-grossense/noticia/2026/12/29/sul-mato-grossense-2027-federacao-altera-datas-de-jogos-da-primeira-fase-confira.ghtml",
@@ -6339,25 +6413,6 @@
         "atletico-mg"
       ],
       "sourceBrief": "Cadu Santoro teve reunião com jogadores na Cidade do Galo.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "bbd2975fa72567375f59",
-      "title": "De férias no Uruguai, Arrascaeta acelera preparação física antes de retorno ao Flamengo",
-      "url": "https://ge.globo.com/futebol/times/flamengo/noticia/2026/12/29/de-ferias-no-uruguai-arrascaeta-acelera-preparacao-fisica-antes-de-retorno-ao-flamengo.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-29T15:55:49Z",
-      "topic": "futebol",
-      "region": "america-do-sul",
-      "imageUrl": "https://s2-ge.glbimg.com/sscteIaiWx0_b4kjlnEBq_hRaLY=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/A/a/fIB760RCA3oqxC0FOwKQ/1.png",
-      "imageCredit": null,
-      "clubIds": [
-        "flamengo"
-      ],
-      "sourceBrief": "Camisa 10 realiza atividades na praia antes da reapresentação do elenco. Início de trabalho no Ninho do Urubu será em 4 de janeiro.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -6848,23 +6903,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "c8cc5d4028733481eee1",
-      "title": "São Raimundo enfrenta a Seleção de Belterra em último amistoso de 2026",
-      "url": "https://ge.globo.com/pa/santarem-regiao/futebol/campeonato-paraense/noticia/2026/12/29/sao-raimundo-enfrenta-a-selecao-de-belterra-em-ultimo-amistoso-de-2026.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-29T13:02:09Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/uP-pAFAMR9HesatYYmkqv2wwwUI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/B/z/p8Dt9zS1CRiq5zlEB8PQ/whatsapp-image-2026-12-26-at-21.23.59.jpeg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Partida preparatória para o Parazão 2027 será disputada na quinta-feira (31), às 16h, no Estádio Dedé Cão, em Belterra.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "2e5dbf64694bf2b54513",
       "title": "Fluminense terá que administrar estrangeiros com nova regra e retorno de emprestados",
       "url": "https://ge.globo.com/futebol/times/fluminense/noticia/2026/12/29/fluminense-tera-que-administrar-estrangeiros-com-nova-regra-e-retorno-de-emprestados.ghtml",
@@ -6918,40 +6956,6 @@
         "sao-paulo"
       ],
       "sourceBrief": "Ex-volante, dirigente chega para novo desafio após passagens nas gestões de Sport e Criciúma.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "f47b70dd2ff89b472fa2",
-      "title": "Copinha 2027: União-TO divulga relacionados para o torneio",
-      "url": "https://ge.globo.com/to/futebol/times/uniao-araguainense/noticia/2026/12/29/copinha-2027-uniao-to-divulga-relacionados-para-o-torneio.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-29T12:00:00Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/LHOsNTfAj_A0dvm0Cps6adV2geo=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/N/R/v3BJJcSxSdXZD39mxiRA/img-1052.jpg-1-.jpeg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "A equipe enfrentará Atlético-MG, Ponte Preta e Francana, anfitriã da chave. A estreia será no dia 2 de janeiro, às 21h15, contra a Francana.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "e20fceba229d11e19366",
-      "title": "Cruzeiro-PB anuncia a contratação de zagueiro campeão paraibano pelo Treze em 2023",
-      "url": "https://ge.globo.com/pb/futebol/times/cruzeiro-pb/noticia/2026/12/29/cruzeiro-pb-anuncia-a-contratacao-de-zagueiro-campeao-paraibano-pelo-treze-em-2023.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-29T11:53:22Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/amOJXaEi1yo9ulT4NNQEvSuORBI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/a/B/C4izyARBaOWW3axusntg/saveclip.app-944853500-18653900437024812-1991107274803182491-n-1200x800.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Campeão da Copa Paraíba, Saulo Ananias vai reforçar a Raposa na disputa do Paraibano 2027.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -7656,25 +7660,6 @@
         "santos"
       ],
       "sourceBrief": "Obrigação de compra por meta esportiva é incluída em contrato de atacante.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "57574cc7f8f4c47b990c",
-      "title": "Vasco faz alterações na comissão técnica de Pedro Emanuel; entenda o que muda",
-      "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/28/vasco-faz-alteracoes-na-comissao-tecnica-de-pedro-emanuel-entenda-o-que-muda.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-28T21:12:53Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/fs1-n0kepe2I-h4hKmtI3swhoXk=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2024/8/w/p4YjPKTGCjFLad4LsTkA/1.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "vasco"
-      ],
-      "sourceBrief": "Clube anunciou duas mudanças nesta segunda-feira, na reapresentação.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -9896,25 +9881,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "27138a228a912cd250e8",
-      "title": "Após temporada com menor calendário em 20 anos, Bahia pode fazer até 73 jogos em 2027",
-      "url": "https://ge.globo.com/ba/futebol/times/bahia/noticia/2026/12/26/apos-temporada-com-menor-calendario-em-20-anos-bahia-pode-fazer-ate-73-jogos-em-2027.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-26T10:41:47Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/9kLrf7EivvHD7QGRt72yTJXbYd4=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/Z/O/MDMcDZQDmO2DjK4iNi8w/55645724222-92d4f611a0-k.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "bahia"
-      ],
-      "sourceBrief": "Calendário do Tricolor na próxima temporada vai ter Libertadores, Campeonato Brasileiro, Copa do Brasil e Campeonato Baiano.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "eb3715f11cfb3445054c",
       "title": "Retrospectiva 2026: Ituano vê sonho dos acessos virar pesadelo pelo segundo ano seguido",
       "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/ituano/noticia/2026/12/26/retrospectiva-2026-ituano-ve-sonho-dos-acessos-virar-pesadelo-pelo-segundo-ano-seguido.ghtml",
@@ -10961,25 +10927,6 @@
         "corinthians"
       ],
       "sourceBrief": "Timão já havia informado o pagamento das dívidas que poderiam resultar em perda de pontos, mas burocracia atrasou a confirmação da quitação.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "f1ca7fb7281af0d0b969",
-      "title": "João Paulo Sanches descarta desespero em reformulação do Atlético-GO",
-      "url": "https://ge.globo.com/go/futebol/times/atletico-go/noticia/2026/12/23/joao-paulo-sanches-descarta-desespero-em-reformulacao-do-atletico-go.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-23T22:58:28Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/aaXqZu29184FKtq8xLtVUO-Y68U=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/o/a/BK5oO1QsqJ1RGeDLDQZA/55714240451-0e4f9592fd-b.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-62261"
-      ],
-      "sourceBrief": "Novo gerente de futebol apresenta plano para a temporada 2027 do Dragão e projeta de 10 a 13 contratações.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
