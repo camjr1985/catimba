@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T01:07:03Z",
+  "updatedAt": "2026-12-31T01:22:44Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-31T01:07:03Z",
+      "lastSuccessAt": "2026-12-31T01:22:44Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-31T01:07:03Z",
+      "lastSuccessAt": "2026-12-31T01:22:44Z",
       "error": null
     }
   ],
@@ -3733,6 +3733,7 @@
       "imageUrl": "https://s2-ge.glbimg.com/4p9lSqko9Vq5tLXN0n57-ng4Tps=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/H/R/jz04zASOe4N0TfufFlsA/colagem-1798649978625.jpg",
       "imageCredit": null,
       "clubIds": [
+        "ge-357",
         "ge-360"
       ],
       "sourceBrief": "Temporada teve bicampeonato estadual, acessos à elite, campanhas inéditas em competições nacionais e retorno de clubes tradicionais à Primeira Divisão.",
@@ -6938,23 +6939,6 @@
         "cbf-20029"
       ],
       "sourceBrief": "Defensor de 21 anos atuou profissionalmente pelo Brasília e amplia as opções de Cristiano Bassoli para o setor defensivo.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "c7e961adbc521d67d393",
-      "title": "Rodrigo Ramos comenta visita de Pimentinha no CT do Sampaio na semana do Samará: \"Bateu saudade\"",
-      "url": "https://ge.globo.com/ma/futebol/noticia/2026/12/29/rodrigo-ramos-comenta-visita-de-pimentinha-no-ct-do-sampaio-na-semana-do-samara-bateu-saudade.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-29T13:08:33Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/uGTUDmpFIlxmg7gaf3RHZLkfxko=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/T/H/EtVjdSRUKyDsMLoB1iyQ/whatsapp-image-2026-12-29-at-09.58.19.jpeg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Atacante maranhense é ídolo na Bolívia Querida e atualmente defende o MAC; times se encontram nesta quarta-feira.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
