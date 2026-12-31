@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T01:59:18Z",
+  "updatedAt": "2026-12-31T03:02:58Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-31T01:59:18Z",
+      "lastSuccessAt": "2026-12-31T03:02:58Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-31T01:59:18Z",
+      "lastSuccessAt": "2026-12-31T03:02:58Z",
       "error": null
     }
   ],
@@ -1814,7 +1814,7 @@
       "publishedAt": "2026-12-31T00:10:59Z",
       "topic": "futebol",
       "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/s75bKMzBYC3yG_bV_Rf1bjoQ3Sc=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/6/h/LOWyvZSrqBdd7MwnRAvw/abc-campinense.jpg",
+      "imageUrl": "https://s2-ge.glbimg.com/eMvHZoxVDbvfidBymNGAxJR3mBo=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/n/O/Z6w114QJ2bFCu9OvQcMA/igor.jpeg",
       "imageCredit": null,
       "clubIds": [
         "cbf-20042"
@@ -2926,7 +2926,7 @@
       "clubIds": [
         "ge-3032"
       ],
-      "sourceBrief": "Guilherme Queiroz e Miguel marcaram os gols da vitória por 2 a 0, em Caxias do Sul.",
+      "sourceBrief": "Leão do Sul soma duas vitórias e um empate em três jogos-treino, sem sofrer gols.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -3732,7 +3732,9 @@
       "region": "brasil",
       "imageUrl": "https://s2-ge.glbimg.com/4p9lSqko9Vq5tLXN0n57-ng4Tps=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/H/R/jz04zASOe4N0TfufFlsA/colagem-1798649978625.jpg",
       "imageCredit": null,
-      "clubIds": [],
+      "clubIds": [
+        "ge-360"
+      ],
       "sourceBrief": "Temporada teve bicampeonato estadual, acessos à elite, campanhas inéditas em competições nacionais e retorno de clubes tradicionais à Primeira Divisão.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
@@ -6943,6 +6945,23 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
+      "id": "c8cc5d4028733481eee1",
+      "title": "São Raimundo enfrenta a Seleção de Belterra em último amistoso de 2026",
+      "url": "https://ge.globo.com/pa/santarem-regiao/futebol/campeonato-paraense/noticia/2026/12/29/sao-raimundo-enfrenta-a-selecao-de-belterra-em-ultimo-amistoso-de-2026.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-29T13:02:09Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/uP-pAFAMR9HesatYYmkqv2wwwUI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/B/z/p8Dt9zS1CRiq5zlEB8PQ/whatsapp-image-2026-12-26-at-21.23.59.jpeg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Partida preparatória para o Parazão 2027 será disputada na quinta-feira (31), às 16h, no Estádio Dedé Cão, em Belterra.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
       "id": "2e5dbf64694bf2b54513",
       "title": "Fluminense terá que administrar estrangeiros com nova regra e retorno de emprestados",
       "url": "https://ge.globo.com/futebol/times/fluminense/noticia/2026/12/29/fluminense-tera-que-administrar-estrangeiros-com-nova-regra-e-retorno-de-emprestados.ghtml",
@@ -8653,23 +8672,6 @@
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "37c07ec5bfc25f16ccac",
-      "title": "Messi responde a carta comovente de menina de 11 anos que pediu ajuda para vítimas de enchente",
-      "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/28/messi-responde-a-carta-comovente-de-menina-de-11-anos-que-pediu-ajuda-para-vitimas-de-enchente.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-28T11:35:22Z",
-      "topic": "futebol",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/HOfE8SAPs6ZkOmcnYIGnzb-44As=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/f/r/CHHeMeRB21NA5lUFuMBg/agif26100623120678.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Moradora de Corrientes, na Argentina, Antonella escreveu ao craque para pedir doações às famílias atingidas pelas inundações na região.",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
     },
     {
       "id": "573637e28cd0f0ae338a",
@@ -10948,25 +10950,6 @@
         "cbf-63524"
       ],
       "sourceBrief": "Jogador renovou recentemente com o clube paulista e terá vínculo com o Belo até o final da Série C.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "14859396f38ceefdc691",
-      "title": "Fifa retira os seis transfer bans que fariam o Corinthians perder pontos no Brasileirão",
-      "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/23/fifa-retira-os-seis-transfer-bans-que-fariam-o-corinthians-perder-pontos-no-brasileirao.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-24T02:43:25Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/jtJzCw8aKqVeofeSfOJmrkrieA8=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/r/k/sGBdVzRNKRR6HBEG851A/img-4777.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "corinthians"
-      ],
-      "sourceBrief": "Timão já havia informado o pagamento das dívidas que poderiam resultar em perda de pontos, mas burocracia atrasou a confirmação da quitação.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
