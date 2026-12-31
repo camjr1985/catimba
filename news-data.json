@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T08:00:04Z",
+  "updatedAt": "2026-12-31T08:12:07Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-31T08:00:04Z",
+      "lastSuccessAt": "2026-12-31T08:12:07Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-31T08:00:04Z",
+      "lastSuccessAt": "2026-12-31T08:12:07Z",
       "error": null
     }
   ],
@@ -1767,6 +1767,25 @@
     }
   ],
   "items": [
+    {
+      "id": "41fea1ed8bb0c08cbed2",
+      "title": "Retrospectiva 2026: Juventude cumpre meta do acesso, mas falta de título frustra; veja destaques",
+      "url": "https://ge.globo.com/rs/futebol/times/juventude/noticia/2026/12/31/retrospectiva-2026-juventude-cumpre-meta-do-acesso-mas-falta-de-titulo-frustra-veja-destaques.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-31T08:00:00Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/dbXXyzk392sTLxAIDt3TaYLLRck=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/P/S/i2rHqMRgCI544llTI8CA/agif26111416571571.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20027"
+      ],
+      "sourceBrief": "Alviverde foi dono da melhor defesa da Série B, garantiu acesso direto e por dois pontos não colocou uma taça no armário.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
     {
       "id": "19085740bcf9e0bdabc5",
       "title": "Você sabia? Lucas Barbosa quase jogou no Palmeiras dez anos atrás, mas foi parar em rival",
@@ -4013,7 +4032,9 @@
       "region": "brasil",
       "imageUrl": "https://s2-ge.glbimg.com/4p9lSqko9Vq5tLXN0n57-ng4Tps=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/H/R/jz04zASOe4N0TfufFlsA/colagem-1798649978625.jpg",
       "imageCredit": null,
-      "clubIds": [],
+      "clubIds": [
+        "ge-360"
+      ],
       "sourceBrief": "Temporada teve bicampeonato estadual, acessos à elite, campanhas inéditas em competições nacionais e retorno de clubes tradicionais à Primeira Divisão.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
@@ -6097,25 +6118,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "ee9402fe53ed096ad7a6",
-      "title": "Grêmio encaminha a contratação de Melk, de saída do Ceará; saiba detalhes",
-      "url": "https://ge.globo.com/rs/futebol/times/gremio/noticia/2026/12/29/gremio-encaminha-a-contratacao-de-melk-de-saida-do-ceara-saiba-detalhes.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-29T19:45:20Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/V9bfzRGijJVj7ugilxNs3Apc7qo=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/n/f/DL2BokRJaRGeAVgafeaQ/whatsapp-image-2026-05-31-at-16.46.22.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "gremio"
-      ],
-      "sourceBrief": "Meia-atacante obteve liminar na justiça e já teve rescisão com o clube cearense publicada no BID, mas gaúchos devem manter acordo com compensação financeira.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "84a4c3c1dedd6dc0adb9",
       "title": "Com Ponte em crise, presidente diz que renuncia se oposição tiver proposta \"factível''",
       "url": "https://ge.globo.com/sp/campinas-e-regiao/futebol/times/ponte-preta/noticia/2026/12/29/com-ponte-em-crise-presidente-diz-que-renuncia-se-oposicao-tiver-proposta-factivel.ghtml",
@@ -7167,6 +7169,23 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
+      "id": "c8cc5d4028733481eee1",
+      "title": "São Raimundo enfrenta a Seleção de Belterra em último amistoso de 2026",
+      "url": "https://ge.globo.com/pa/santarem-regiao/futebol/campeonato-paraense/noticia/2026/12/29/sao-raimundo-enfrenta-a-selecao-de-belterra-em-ultimo-amistoso-de-2026.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-29T13:02:09Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/uP-pAFAMR9HesatYYmkqv2wwwUI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/B/z/p8Dt9zS1CRiq5zlEB8PQ/whatsapp-image-2026-12-26-at-21.23.59.jpeg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Partida preparatória para o Parazão 2027 será disputada na quinta-feira (31), às 16h, no Estádio Dedé Cão, em Belterra.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
       "id": "2e5dbf64694bf2b54513",
       "title": "Fluminense terá que administrar estrangeiros com nova regra e retorno de emprestados",
       "url": "https://ge.globo.com/futebol/times/fluminense/noticia/2026/12/29/fluminense-tera-que-administrar-estrangeiros-com-nova-regra-e-retorno-de-emprestados.ghtml",
@@ -7352,25 +7371,6 @@
         "vitoria"
       ],
       "sourceBrief": "Com a chegada do zagueiro ao Bahia, ge lista jogadores que já defenderam os dois maiores clubes do estado.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "031da178b408b5c4df51",
-      "title": "Bernabei fica no Inter? Sem voltar aos treinos, lateral tem futuro incerto e aguarda ofertas",
-      "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/29/bernabei-fica-no-inter-sem-voltar-aos-treinos-lateral-tem-futuro-incerto-e-aguarda-ofertas.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-29T08:00:01Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/D2AdeE35MvIBa1n_-Q2VmwDixro=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/X/3/bA2OaVT3GB7nRxNDpfUw/rfd-29047-b6f9ddcd16.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "internacional"
-      ],
-      "sourceBrief": "Argentino ainda não se apresentou enquanto grupo já trabalha de olho na disputa do Gauchão.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -8535,6 +8535,23 @@
         "ge-295"
       ],
       "sourceBrief": "Rubro estreia nova coleção na Copinha; clube disputará a Série A4 na próxima temporada.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "78887042735ed4626e9b",
+      "title": "Ex-Santos, Victor Ferraz se inspira em Dorival, Cuca e Sampaoli para seguir carreira de treinador",
+      "url": "https://ge.globo.com/pb/futebol/noticia/2026/12/28/ex-santos-victor-ferraz-se-inspira-em-dorival-cuca-e-sampaoli-para-seguir-carreira-de-treinador.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-28T15:00:11Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/HByxvXUe8Uk5__CFFwSoOk_uNgM=/s.glbimg.com/es/ge/f/original/2019/07/21/48338577356_79b247bb69_o.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Técnico do Botafogo-PB destaca os profissionais que marcaram sua trajetória em novo documentário.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
