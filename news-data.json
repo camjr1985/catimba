@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T22:16:40Z",
+  "updatedAt": "2026-12-31T22:41:45Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-31T22:16:40Z",
+      "lastSuccessAt": "2026-12-31T22:41:45Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-31T22:16:40Z",
+      "lastSuccessAt": "2026-12-31T22:41:45Z",
       "error": null
     }
   ],
@@ -1768,6 +1768,42 @@
   ],
   "items": [
     {
+      "id": "217e2fccb5f8d7ad8cd0",
+      "title": "Paysandu define os 18 convocados para a disputa da Copinha 2027; veja a lista",
+      "url": "https://ge.globo.com/pa/futebol/times/paysandu/noticia/2026/12/31/paysandu-define-os-18-convocados-para-a-disputa-da-copinha-2027-veja-a-lista.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-31T22:26:29Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/stJh395Rzvv0ErF_1vdQNeaPdqU=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/a/k/JBKhFvSa6U5185SxzBLw/55720406642-1e929b53c7-k.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20017"
+      ],
+      "sourceBrief": "Atual campeão paraense, Papão embarca para São Paulo neste sábado. Estreia na competição será na segunda-feira, contra o Ibrachina.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "6e932dee81385b98db4d",
+      "title": "FAF fecha parceria com empresa amazonense para venda de ingressos do Barezão 2027",
+      "url": "https://ge.globo.com/am/futebol/campeonato-amazonense/noticia/2026/12/31/faf-fecha-parceria-com-empresa-amazonense-para-venda-de-ingressos-do-barezao-2027.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-31T22:24:11Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/UI7AvDswoJ5lImXI_GX6C9LjNZg=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/J/f/9SwgM7RDmtSS92yHxKWw/colagem-1798755706157.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "DOZE Tickets será responsável pela comercialização digital das entradas para os jogos do Campeonato Amazonense; compra será feita pela internet.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
       "id": "c8da59a96e6f4dd401c6",
       "title": "Obras do Estádio Resendão, em Gurupi, estão paralisadas; entenda",
       "url": "https://ge.globo.com/to/futebol/noticia/2026/12/31/obras-do-estadio-resendao-em-gurupi-estao-paralisadas-entenda.ghtml",
@@ -1796,7 +1832,7 @@
       "imageUrl": "https://s2-ge.glbimg.com/TclX3qjPgfSle82ayQlNhNCPMxo=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/c/z/UP4n5BSVyh3Mn6Im3OLg/afp-20261231-2312423720-v1-midres-sanantoniospursvcharlottehornets.jpg",
       "imageCredit": null,
       "clubIds": [],
-      "sourceBrief": "Astro francês marca 31 pontos em partida contra o Charlotte Hornets e chega ao 19º jogo seguido com pelo menos 25 pontos anotados.",
+      "sourceBrief": "Astro francês marca 31 pontos em partida contra o Charlotte Hornets e termina o 19º jogo seguido com pelo menos 25 pontos anotados.",
       "author": null,
       "displayTimeZone": "Europe/Lisbon",
       "displayTimeZoneLabel": "Lisboa"
@@ -5657,6 +5693,7 @@
       "imageUrl": "https://s2-ge.glbimg.com/4p9lSqko9Vq5tLXN0n57-ng4Tps=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/H/R/jz04zASOe4N0TfufFlsA/colagem-1798649978625.jpg",
       "imageCredit": null,
       "clubIds": [
+        "ge-357",
         "ge-360"
       ],
       "sourceBrief": "Temporada teve bicampeonato estadual, acessos à elite, campanhas inéditas em competições nacionais e retorno de clubes tradicionais à Primeira Divisão.",
