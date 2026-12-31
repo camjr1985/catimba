@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T15:41:53Z",
+  "updatedAt": "2026-12-31T16:28:03Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-31T15:41:53Z",
+      "lastSuccessAt": "2026-12-31T16:28:03Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-31T15:41:53Z",
+      "lastSuccessAt": "2026-12-31T16:28:03Z",
       "error": null
     }
   ],
@@ -1768,8 +1768,101 @@
   ],
   "items": [
     {
+      "id": "e2d5c925fa1d048a4e5c",
+      "title": "Inter acerta contratação de Danny Morais para as categorias de base",
+      "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/31/inter-acerta-contratacao-de-danny-morais-para-as-categorias-de-base.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-31T16:13:32Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/pLnt1cxDvbzj96UtBbXCqWKfkCs=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2020/d/Y/9VPUtBRGC2czRenxz94g/mpp-2362.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "internacional"
+      ],
+      "sourceBrief": "Ex-zagueiro deixa cargo de comentarista no Grupo Globo para assumir nova função no clube gaúcho.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "1bbabc1ffd7bef84f1e9",
+      "title": "Torcida do Grêmio elege gol de Carlos Vinícius o mais bonito de 2026; veja",
+      "url": "https://ge.globo.com/rs/futebol/times/gremio/noticia/2026/12/31/torcida-do-gremio-elege-gol-de-carlos-vinicius-o-mais-bonito-de-2026-veja.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-31T16:05:24Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/lR9dZDaAaKVwjQHeE0hDI_gXdnc=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/8/v/oHZGarRS6KaU0Bj2HD8g/agif26032216583257.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "gremio"
+      ],
+      "sourceBrief": "Lance do atacante não evitou a derrota para o Vasco em São Januário.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "4fbaaa939055e0fe5b9b",
+      "title": "De Allan a Viña: veja os jogadores que retornam ao Flamengo em 2027",
+      "url": "https://ge.globo.com/futebol/times/flamengo/noticia/2026/12/31/de-allan-a-vina-veja-os-jogadores-que-retornam-ao-flamengo-em-2027.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-31T16:00:00Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/6qq-GSk_vASSdmAXHdu7nxGN8aM=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/W/A/1j7ARlTAax5MLHzx51Og/carrossel-emprestados-flamengo.v1.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "flamengo"
+      ],
+      "sourceBrief": "Clube rubro-negro tem seis atletas com vínculo se encerrando na virada deste ano. Três deles, no entanto, sequer se reapresentarão no Ninho do Urubu.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "60233f595fc082d97476",
+      "title": "Copinha 2027: Campo Grande-MS tem horários dos jogos alterados por conta do calor",
+      "url": "https://ge.globo.com/ms/futebol/copa-sp-de-futebol-junior/noticia/2026/12/31/copinha-2027-campo-grande-ms-tem-horarios-dos-jogos-alterados-por-conta-do-calor.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-31T15:39:50Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/NiF71WBl1lYTRRU10F6Mv7tYtXY=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2024/R/Z/oxr5wlTvuMcAgJ9yBUaA/52652546028-75f9ee231d-k.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Federação Paulista de Futebol divulgou a nova tabela detalhada com os jogos das três rodadas da fase de grupos.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "e08776647e2f3028f7b0",
+      "title": "Quem fica? Fortaleza tem 11 jogadores em fim de contrato; veja quem pode seguir em 2027",
+      "url": "https://ge.globo.com/ce/futebol/times/fortaleza/noticia/2026/12/31/quem-fica-fortaleza-tem-11-jogadores-em-fim-de-contrato-veja-quem-pode-seguir-em-2027.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-31T15:39:26Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/pa_c_5UGrDJWsubQf8QMQ6j89Bs=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/U/l/nxtcK1S3C3PqX9q7kMsQ/img-0361-easy-resize.com.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-63238"
+      ],
+      "sourceBrief": "Tricolor encaminha acertos com quatro atletas da lista para a nova temporada.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
       "id": "c4d289e85873268708b7",
-      "title": "Com Bruno Samudio, Botafogo divulga lista de inscritos na Copinha 2027; veja nomes",
+      "title": "Com Bruno Samudio e nomes do sub-17, Botafogo divulga inscritos na Copinha 2027; veja lista",
       "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/31/com-bruno-samudio-botafogo-divulga-lista-de-inscritos-na-copinha-2027-veja-nomes.ghtml",
       "sourceId": "ge",
       "sourceName": "ge",
@@ -3554,7 +3647,7 @@
       "clubIds": [
         "atletico-mg"
       ],
-      "sourceBrief": "Com empréstimo de atacante, Galo alinha permanência em definitivo de Ícaro Campos, que pertence ao time gaúcho.",
+      "sourceBrief": "Com empréstimo de atacante, Galo alinha permanência em definitivo de Ícaro Campos, que pertencia ao time gaúcho.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -4859,6 +4952,7 @@
       "imageUrl": "https://s2-ge.glbimg.com/4p9lSqko9Vq5tLXN0n57-ng4Tps=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/H/R/jz04zASOe4N0TfufFlsA/colagem-1798649978625.jpg",
       "imageCredit": null,
       "clubIds": [
+        "ge-357",
         "ge-360"
       ],
       "sourceBrief": "Temporada teve bicampeonato estadual, acessos à elite, campanhas inéditas em competições nacionais e retorno de clubes tradicionais à Primeira Divisão.",
@@ -6037,25 +6131,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "aef41ae87ced1d61f26c",
-      "title": "Leonardo Jardim agradece à torcida do Flamengo: \"Ajudaram a ganhar nossos títulos\"",
-      "url": "https://ge.globo.com/futebol/times/flamengo/noticia/2026/12/29/leonardo-jardim-agradece-a-torcida-do-flamengo-ajudaram-a-ganhar-nossos-titulos.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-30T00:52:25Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/qwML2cX5ousLf7NVgjG3gLhFaIw=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/T/C/2oGT39RPAZRb7vbtnjvQ/18.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "flamengo"
-      ],
-      "sourceBrief": "Em meio a desgaste na relação com os rubro-negros, técnico faz vídeo com recado \"a todos os flamenguistas\".",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "c92320f31610afa3c817",
       "title": "Sampaio e Maranhão fazem clássico amistoso de olho na temporada de 2027",
       "url": "https://ge.globo.com/ma/futebol/noticia/2026/12/29/sampaio-e-maranhao-fazem-classico-amistoso-de-olho-na-temporada-de-2027.ghtml",
@@ -6495,25 +6570,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "a856eac9df0ac3a29180",
-      "title": "De saída do Internacional, Rochet acerta com Inter Miami, da MLS",
-      "url": "https://ge.globo.com/rs/futebol/noticia/2026/12/29/rochet-ex-internacional-acerta-com-inter-miami-da-mls.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-29T21:15:32Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/Nfs2k8ySyJV7oOtXxhITPVE0094=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/j/2/LZ83esTOCj9ONAWLD0KA/gettyimages-2283503710.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "internacional"
-      ],
-      "sourceBrief": "Goleiro uruguaio termina o contrato com o clube gaúcho no fim deste mês e poderá reencontrar o amigo Suárez no time de Messi.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "d6da1253ca9a04d4c1f0",
       "title": "Corinthians libera André para viajar à Itália e fazer exames pelo Napoli",
       "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/29/corinthians-libera-andre-para-viajar-a-italia-e-realizar-exames-pelo-napoli.ghtml",
@@ -6605,23 +6661,6 @@
         "atletico-mg"
       ],
       "sourceBrief": "Volante retorna de empréstimo do River Plate, mas pode continuar na Argentina.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "8f0c9fb201c5148ef1c9",
-      "title": "Quem foram os campeões do futebol de MS em 2026? Relembre as campanhas",
-      "url": "https://ge.globo.com/ms/futebol/noticia/2026/12/29/quem-foram-os-campeoes-do-futebol-de-ms-em-2026-relembre-as-campanhas.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-29T20:52:34Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/wB95F---obgK6l6UxpuPIGPTyL0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/J/n/sLA2F9QIiNvKCRQzRigg/pantanal-x-operario.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Operário-MS chegou ao tricampeonato sul-mato-grossense e o Pantanal ficou com o título do feminino; Naviraiense levantou a Copa MS.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -10484,25 +10523,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "782eeaaa06c7b5d1e1fb",
-      "title": "Presente de Natal: Fortaleza anuncia renovação de Vojvoda até o fim de 2027",
-      "url": "https://ge.globo.com/ce/futebol/times/fortaleza/noticia/2026/12/25/presente-de-natal-fortaleza-anuncia-renovacao-de-vojvoda-ate-o-fim-de-2027.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-25T16:14:47Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/o1GHJBxB-sHbxanQ-b-fv9wNA3w=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/i/S/SNbn6NT8ekb3wNfbC8vg/whatsapp-image-2026-12-19-at-16.16.59.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-63238"
-      ],
-      "sourceBrief": "Treinador permanece no Leão e se apresenta para pré-temporada no dia 27 de dezembro, no Pici.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "4aa2b4f6442411b1840f",
       "title": "Samará da pré-temporada tem disputa pré-jogo para saber quem vende mais ingressos; veja detalhes",
       "url": "https://ge.globo.com/ma/futebol/times/sampaio-correa/noticia/2026/12/25/samara-da-pre-temporada-tem-disputa-pre-jogo-para-saber-quem-vende-mais-ingressos-veja-detalhes.ghtml",
@@ -10957,25 +10977,6 @@
         "sao-paulo"
       ],
       "sourceBrief": "Jogador foi um dos principais destaques da campanha do acesso do Fortaleza, que subiu para a Série A junto com o clube goiano.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "d7b7255768cfce265426",
-      "title": "Bruno José compara Botafogo-SP de 2019 ao atual e destaca salto estrutural",
-      "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/futebol/times/botafogo-sp/noticia/2026/12/24/bruno-jose-compara-botafogo-sp-de-2019-ao-atual-e-destaca-salto-estrutural.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-24T16:05:37Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/ntxCJ-FjeKS_uoXVbPqJ24Su2-A=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/r/k/2de6GBQOuQ87e2xI2iJw/55712832962-a2684e12bf-k.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-56654"
-      ],
-      "sourceBrief": "Atacante relembra primeira passagem, destaca melhorias como hotel e academia e celebra retorno a Ribeirão Preto.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
