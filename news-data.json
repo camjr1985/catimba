@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T00:22:53Z",
+  "updatedAt": "2027-01-01T02:46:50Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2027-01-01T00:22:53Z",
+      "lastSuccessAt": "2027-01-01T02:46:50Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2027-01-01T00:22:53Z",
+      "lastSuccessAt": "2027-01-01T02:46:50Z",
       "error": null
     }
   ],
@@ -1767,6 +1767,42 @@
     }
   ],
   "items": [
+    {
+      "id": "7df5149619d08d425eee",
+      "title": "Clube mais antigo de MT, Paulistano estreia na Copinha; veja convocados",
+      "url": "https://ge.globo.com/mt/futebol/copa-sp-de-futebol-junior/noticia/2026/12/31/clube-mais-antigo-de-mt-paulistano-estreia-na-copinha-veja-convocados.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2027-01-01T00:39:44Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/MbiEN6GqVGn68cXOCujV-GNsxa8=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/M/I/r3gyplRHe9mB8dhhBL2w/img-6510.jpg-1-.jpeg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Técnico Santos destaca preparação mental do elenco e projeta classificação à segunda fase na estreia do clube no torneio.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "2b5a1262242896f6ba6b",
+      "title": "Retrospectiva 2026: Rio Branco-ES tem pior temporada da era SAF e fica de fora das competições nacionais em 2027",
+      "url": "https://ge.globo.com/es/futebol/times/rio-branco-es/noticia/2026/12/31/retrospectiva-2026-rio-branco-es-tem-pior-temporada-da-era-saf-e-fica-de-fora-das-competicoes-nacionais-em-2027.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2027-01-01T00:25:38Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": null,
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-62546"
+      ],
+      "sourceBrief": "Capa-Preta foi vice-campeão da Copa Centro-Oeste, sofreu eliminações precoces nos torneios estaduais e caiu na segunda fase da Série D.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
     {
       "id": "0e32ed3a61d4535b4d59",
       "title": "Retrospectiva 2026: Vitória-ES bate na trave em torneios estaduais e amplia estádio",
@@ -5747,7 +5783,9 @@
       "region": "brasil",
       "imageUrl": "https://s2-ge.glbimg.com/4p9lSqko9Vq5tLXN0n57-ng4Tps=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/H/R/jz04zASOe4N0TfufFlsA/colagem-1798649978625.jpg",
       "imageCredit": null,
-      "clubIds": [],
+      "clubIds": [
+        "ge-360"
+      ],
       "sourceBrief": "Temporada teve bicampeonato estadual, acessos à elite, campanhas inéditas em competições nacionais e retorno de clubes tradicionais à Primeira Divisão.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
@@ -9752,25 +9790,6 @@
         "cbf-62546"
       ],
       "sourceBrief": "Marca da Sonótica estará estampada no uniforme da equipe profissional, além de estar presente em diferentes espaços de comunicação e propriedades comerciais do Capa-Preta.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "e1d6ddb537fa5cb7f8bd",
-      "title": "Rio Branco-ES anuncia empresa capixaba fabricante de tintas como nova patrocinadora",
-      "url": "https://ge.globo.com/es/futebol/times/rio-branco-es/noticia/2026/12/28/rio-branco-es-anuncia-empresa-capixaba-fabricante-de-tintas-como-nova-patrocinadora.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-28T06:03:51Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/GT8MzCl1So6v7pnc32kjLNCW0Fs=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/c/t/DhATi3RPAbIqM0Pvczgg/whatsapp-image-2026-12-11-at-11.41.03.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-62546"
-      ],
-      "sourceBrief": "Parceiro comercial do Brancão, Grupo Argalit é um dos maiores do ramo no Brasil.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
