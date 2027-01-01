@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T11:27:20Z",
+  "updatedAt": "2027-01-01T11:53:50Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2027-01-01T11:27:20Z",
+      "lastSuccessAt": "2027-01-01T11:53:50Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2027-01-01T11:27:20Z",
+      "lastSuccessAt": "2027-01-01T11:53:50Z",
       "error": null
     }
   ],
@@ -1767,6 +1767,25 @@
     }
   ],
   "items": [
+    {
+      "id": "f2af371ba4205f4af46e",
+      "title": "Vitória repete calendário e vai fazer de 54 a 68 jogos em 2027",
+      "url": "https://ge.globo.com/ba/futebol/times/vitoria/noticia/2027/01/01/vitoria-repete-calendario-e-vai-fazer-de-54-a-68-jogos-em-2027.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2027-01-01T11:26:30Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/pnrbXtwGxNHlOSiULlBSUgN8LGU=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/N/t/9TX9RwRkOaAo8dbGb3qA/55651195928-d8f41da808-3k-1-.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "vitoria"
+      ],
+      "sourceBrief": "Fora da Copa Sul-Americana, Rubro-Negro tem quatro competições pela frente na próxima temporada.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
     {
       "id": "6d73e59ccd073dff7a07",
       "title": "Soteldo permanece no Fluminense, que pagará mais R$ 11 milhões ao Santos",
@@ -6137,6 +6156,7 @@
       "imageUrl": "https://s2-ge.glbimg.com/4p9lSqko9Vq5tLXN0n57-ng4Tps=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/H/R/jz04zASOe4N0TfufFlsA/colagem-1798649978625.jpg",
       "imageCredit": null,
       "clubIds": [
+        "ge-357",
         "ge-360"
       ],
       "sourceBrief": "Temporada teve bicampeonato estadual, acessos à elite, campanhas inéditas em competições nacionais e retorno de clubes tradicionais à Primeira Divisão.",
@@ -9758,25 +9778,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "e170069723008e708fd7",
-      "title": "Força, estilo moderno e problemas físicos: conheça Terán, zagueiro acertado com o Vitória",
-      "url": "https://ge.globo.com/ba/futebol/times/vitoria/noticia/2026/12/28/forca-estilo-moderno-e-problemas-fisicos-conheca-teran-zagueiro-acertado-com-o-vitoria.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-28T09:48:19Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/1scfu6GUl5n8a23esTfT-r1qE3U=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/m/8/QTSNCaRbeuFdMiPOz0yA/agif26042619591662.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "vitoria"
-      ],
-      "sourceBrief": "Em fim de contrato com o Athletico-PR, colombiano tem acerto para defender o Vitória em 2026.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "24d6e035367b62303b0c",
       "title": "Desportiva anuncia empresa de soluções financeiras como patrocinadora máster",
       "url": "https://ge.globo.com/es/futebol/times/desportiva-ferroviaria/noticia/2026/12/28/desportiva-anuncia-empresa-de-solucoes-financeiras-como-patrocinadora-master.ghtml",
@@ -11019,25 +11020,6 @@
         "cbf-59879"
       ],
       "sourceBrief": "Última demonstração nos sites oficias do clube foi do exercício de 2023.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "5f4b63d568b8d4047d79",
-      "title": "Tombense confirma João Vítor e Juanzin e anuncia outros dois reforços para 2027",
-      "url": "https://ge.globo.com/mg/zona-da-mata-centro-oeste/futebol/times/tombense/noticia/2026/12/25/tombense-confirma-joao-vitor-e-juanzin-e-anuncia-outros-dois-reforcos-para-2027.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-25T11:46:16Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/Dom_y41jk7fisk_huODX1c-MZdk=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/h/B/abC1z6QYKRByLw7WnOdw/juanzin.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-34027"
-      ],
-      "sourceBrief": "Além de volante e atacante, time oficializa zagueiro Marcondes e meia Brayan para o ano que vem.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
