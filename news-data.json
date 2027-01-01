@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T22:41:45Z",
+  "updatedAt": "2027-01-01T00:22:53Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2026-12-31T22:41:45Z",
+      "lastSuccessAt": "2027-01-01T00:22:53Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2026-12-31T22:41:45Z",
+      "lastSuccessAt": "2027-01-01T00:22:53Z",
       "error": null
     }
   ],
@@ -1767,6 +1767,99 @@
     }
   ],
   "items": [
+    {
+      "id": "0e32ed3a61d4535b4d59",
+      "title": "Retrospectiva 2026: Vitória-ES bate na trave em torneios estaduais e amplia estádio",
+      "url": "https://ge.globo.com/es/futebol/times/vitoria-es/noticia/2026/12/31/retrospectiva-2026-vitoria-es-bate-na-trave-em-torneios-estaduais-e-amplia-estadio.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2027-01-01T00:22:15Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/zDXq3Cmb2jOQ_X6_SZEgwjyZLDM=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/3/Z/qquIQjTt64c7CA0l4BhA/55030156589-e52f94808f-o.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20081"
+      ],
+      "sourceBrief": "Alvianil esteve perto de conquistar o Campeonato Capixaba e a Copa ES deste ano.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "2b94443c472ba1cbe2ec",
+      "title": "Retrospectiva 2026: Desportiva completa dez anos sem títulos, mas renova esperança com a SAF",
+      "url": "https://ge.globo.com/es/futebol/times/desportiva-ferroviaria/noticia/2026/12/31/retrospectiva-2026-desportiva-completa-dez-anos-sem-titulos-mas-renova-esperanca-com-a-saf.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2027-01-01T00:20:49Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/iateotb9BXKaLFi9G_hacgpqa9M=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/Z/H/SkwcVwSUivL4k8kldxgg/whatsapp-image-2026-03-05-at-19.31.05.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "ge-324"
+      ],
+      "sourceBrief": "Temporada grená acabou no início de março.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "4e0c18605d7352398152",
+      "title": "Botafogo anuncia a contratação do lateral-esquerdo Benedetti, ex-Estudiantes",
+      "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/31/botafogo-anuncia-a-contratacao-do-lateral-esquerdo-benedetti-ex-estudiantes.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2027-01-01T00:03:57Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/GIBAZhKss11219o6GRxOuTGNuzs=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/M/c/73USSgSSALrZa0ivBAxw/captura-de-tela-2026-12-31-210633.png",
+      "imageCredit": null,
+      "clubIds": [
+        "botafogo"
+      ],
+      "sourceBrief": "Lateral chega ao clube carioca por empréstimo até o fim de 2027.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "d3cfe41daaab0a1b41b3",
+      "title": "Botafogo anuncia contratação de Ademir, ex-atacante do Bahia",
+      "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/31/botafogo-anuncia-contratacao-de-ademir-ex-atacante-do-bahia.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-31T23:34:26Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/iaaQ9RejnkMNMjTAb5ew5lH31lY=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/N/g/wfLDX2T7icV5XcBRBtcA/ee736d0ba7a74192813aee9d0506ce87.png",
+      "imageCredit": null,
+      "clubIds": [
+        "botafogo"
+      ],
+      "sourceBrief": "Atacante de 31 anos bateu metas para renovar automaticamente com o Bahia, mas foi liberado sem custos; contrato irá até o fim de 2028.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "221ae52a2c6cd1f6ce8b",
+      "title": "Treinador de Neymar na infância é demitido pelo Fast na véspera do Ano Novo e a 9 dias da estreia",
+      "url": "https://ge.globo.com/am/futebol/times/fast/noticia/2026/12/31/treinador-de-neymar-na-infancia-e-demitido-pelo-fast-na-vespera-do-ano-novo-e-a-9-dias-da-estreia.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-31T23:25:18Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/_E1s3TO_d_0bx3HQQe2b672UaBg=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/O/5/caKAjgRD6fGA67TiZPEA/gemini-generated-image-v6o1v0v6o1v0v6o1.jfif",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Darlan Sant’Ana deixa o Rolo Compressor após derrota em jogo-treino para o Princesa do Solimões; diretoria espera anunciar substituto até sexta (1º).",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
     {
       "id": "217e2fccb5f8d7ad8cd0",
       "title": "Paysandu define os 18 convocados para a disputa da Copinha 2027; veja a lista",
@@ -4356,25 +4449,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "7d226257f21f303dab1f",
-      "title": "Botafogo anuncia a contratação do atacante Túlio Eduardo",
-      "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/30/botafogo-anuncia-a-contratacao-do-atacante-tulio-eduardo.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-30T22:04:36Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/q2gi2zIXrnaentbxeDZNWKjfjIE=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/1/L/u2FTNzTAaVGKqNujDXoA/55452758955-21cab031fc-k.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "botafogo"
-      ],
-      "sourceBrief": "Jogador é o terceiro reforço anunciado pelo clube nesta quarta-feira.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "73c93c0a1d8638487038",
       "title": "Sub-20 do Grêmio perde jogo-treino para o Avaí em preparação para o Gauchão",
       "url": "https://ge.globo.com/rs/futebol/times/gremio/noticia/2026/12/30/sub-20-do-gremio-perde-jogo-treino-para-o-avai-em-preparacao-para-o-gauchao.ghtml",
@@ -4468,25 +4542,6 @@
       "author": null,
       "impactStartedAt": "2026-12-31T15:42:44.511Z",
       "impactUntil": "2027-01-02T15:42:44.511Z",
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "60fa65d63ab2817f8f11",
-      "title": "Botafogo anuncia contratação de atacante Túlio Eduardo",
-      "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/30/botafogo-anuncia-contratacao-de-atacante-tulio-eduardo.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-30T21:40:05Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/q2gi2zIXrnaentbxeDZNWKjfjIE=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/1/L/u2FTNzTAaVGKqNujDXoA/55452758955-21cab031fc-k.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "botafogo"
-      ],
-      "sourceBrief": "Jogador é o terceiro reforço confirmado pelo clube nesta quarta-feira.",
-      "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
     },
@@ -5692,10 +5747,7 @@
       "region": "brasil",
       "imageUrl": "https://s2-ge.glbimg.com/4p9lSqko9Vq5tLXN0n57-ng4Tps=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/H/R/jz04zASOe4N0TfufFlsA/colagem-1798649978625.jpg",
       "imageCredit": null,
-      "clubIds": [
-        "ge-357",
-        "ge-360"
-      ],
+      "clubIds": [],
       "sourceBrief": "Temporada teve bicampeonato estadual, acessos à elite, campanhas inéditas em competições nacionais e retorno de clubes tradicionais à Primeira Divisão.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
@@ -6090,23 +6142,6 @@
         "cbf-20043"
       ],
       "sourceBrief": "Atacante de 39 anos encerra passagem pelo MAC em comum acordo com o clube; jogador visitou o CT da Bolívia Querida nesta semana.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "95e6b79ee2305eaa0274",
-      "title": "Clubes cearenses lamentam morte de Diógenes, goleiro do Santos, e de seus familiares",
-      "url": "https://ge.globo.com/ce/futebol/noticia/2026/12/30/clubes-cearenses-lamentam-morte-de-diogenes-goleiro-do-santos-e-de-seus-familiares.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-30T13:53:58Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/hPDrmyDQgxI55v78-lkgA3o4_JU=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/o/u/DAdPMdTBSYxFZ1orUEow/rib0143.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Goleiro de 25 anos e três familiares foram vítimas de um acidente de lancha em Búzios, no Rio de Janeiro, na terça (29).",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
