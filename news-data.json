@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T20:25:09Z",
+  "updatedAt": "2027-01-01T22:13:13Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2027-01-01T20:25:09Z",
+      "lastSuccessAt": "2027-01-01T22:13:13Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2027-01-01T20:25:09Z",
+      "lastSuccessAt": "2027-01-01T22:13:13Z",
       "error": null
     }
   ],
@@ -1768,8 +1768,213 @@
   ],
   "items": [
     {
+      "id": "79983dd97f170d7f30a4",
+      "title": "Thiago Alves deixa cargo de gerente de futebol do Botafogo",
+      "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2027/01/01/thiago-alves-deixa-cargo-de-gerente-de-futebol-do-botafogo.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2027-01-01T22:05:52Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/Wky_8Kx2gPr4et7p82nFXXROAqo=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2027/3/w/JRQ2BjQ4Oj3Dmjxb1wmg/captura-de-tela-2027-01-01-185752.png",
+      "imageCredit": null,
+      "clubIds": [
+        "botafogo"
+      ],
+      "sourceBrief": "Dirigente era esperado em estrutura para a temporada 2027, mas alegou questões familiares ao sair do Botafogo; contratação gerou polêmica por histórico no Boavista.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "58124f3946ece4976932",
+      "title": "Estilo Fenômeno... Jogadores do CRB raspam a cabeça antes da estreia na Copinha; assista",
+      "url": "https://ge.globo.com/al/futebol/times/crb/noticia/2027/01/01/estilo-fenomeno-jogadores-do-crb-raspam-a-cabeca-antes-da-estreia-na-copinha.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2027-01-01T22:05:04Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/ZMEPF5b24e8cb3eRwZY-ojx4LWA=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2027/w/8/G8mXEOTMADuAUsNgOu8g/crbcareca.png",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20032"
+      ],
+      "sourceBrief": "Galo joga no próximo domingo contra a Portuguesa Santista.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "f37daa081a410955f1bc",
+      "title": "Copinha 2027: União ABC viaja para São Paulo e estreia no domingo; veja elenco",
+      "url": "https://ge.globo.com/ms/futebol/times/uniao-abc/noticia/2027/01/01/copinha-2027-uniao-abc-viaja-para-sao-paulo-e-estreia-no-domingo-veja-elenco.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2027-01-01T21:24:50Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/ALKkPQjckXaf2svluqaemxQmeMA=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/n/M/kyK83xQ4aqpQYALkh2yw/img-0818.jpg.jpeg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Equipe de Campo Grande disputa a competição após três anos e estreia no próximo domingo (3), contra o I9, pelo grupo 14.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "dc055f4a0fb8c35387e8",
+      "title": "Remo lamenta morte do atacante Arthur Sales, de 24 anos",
+      "url": "https://ge.globo.com/pa/futebol/times/remo/noticia/2027/01/01/remo-lamenta-morte-do-atacante-arthur-sales-de-24-anos.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2027-01-01T21:23:27Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/C1ib3pzdR_jpaZYQvBFFHCSOyBo=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/l/0/FvEF7VRdy27yCaDrNDRA/sales-web.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "remo"
+      ],
+      "sourceBrief": "Jogador defendia o Mamelodi Sundowns, da África do Sul; clube paraense manifestou solidariedade aos familiares e amigos.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "d06534765fb65fc47d4f",
+      "title": "CBF e Presidente da Fifa lamentam morte de Arthur Sales: \"Profundamente entristecido\"",
+      "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2027/01/01/presidente-da-fifa-e-cbf-se-manifestam-sobre-morte-de-arthur-sales-profundamente-entristecido.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2027-01-01T21:21:24Z",
+      "topic": "futebol",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/f--Axe3HPpz27if22tsl9u_AFbA=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2025/g/U/DBcu39TKWuR33TQbrpHw/arthur.jpeg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Atacante, ex-Vasco, faleceu nesta sexta-feira depois de ter sofrido um choque de cabeça em treinamento no último dia 19.",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
+      "id": "cd37d974561be382ce8f",
+      "title": "Antes da estreia do Campeonato Sergipano, Confiança confirma atacante Marcelinho",
+      "url": "https://ge.globo.com/se/futebol/times/confianca/noticia/2027/01/01/antes-da-estreia-do-campeonato-sergipano-confianca-confirma-atacante-marcelinho.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2027-01-01T21:15:01Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/IsNpMYgwfERGD2xEGmQMLTgh-_I=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2024/e/D/VLFWVDTJKLCbXex8jLzA/marcelinhobarra-762x429.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-64368"
+      ],
+      "sourceBrief": "Jogador tem passagens por clubes da Série C do Brasileiro e já trabalha em pré-temporada com elenco azulino.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "0d09778aba2abbcb01ff",
+      "title": "Athetico anuncia que volante Luiz Gustavo não seguirá no clube em 2027",
+      "url": "https://ge.globo.com/pr/futebol/times/athletico-pr/noticia/2027/01/01/athetico-anuncia-que-volante-luiz-gustavo-nao-seguira-no-clube-em-2027.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2027-01-01T21:12:42Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/85WWl_0ZWGwQp9JmKO9Ep85hZ7o=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/q/g/tAuB2RTAKeOvaJZ9ZMWg/chaxcap3.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "athletico-pr"
+      ],
+      "sourceBrief": "O jogador, de 39 anos, fez 35 jogos pelo Furacão em 2026, com quatro gols marcados e uma assistência.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "d20db04f267b74b69c66",
+      "title": "Atlético-MG comunica saída de trio, e cria do São Paulo fica livre no mercado",
+      "url": "https://ge.globo.com/futebol/times/atletico-mg/noticia/2027/01/01/atletico-mg-comunica-saida-de-trio-e-cria-do-sao-paulo-fica-livre-no-mercado.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2027-01-01T21:08:20Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/xyCa6YfJvf3C6SWo1D63FfR0xwo=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/u/R/ByzBcKSAK75H1XxNAz9Q/55596165405-df5c7df170-k.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "atletico-mg"
+      ],
+      "sourceBrief": "Igor Gomes ficou quatro temporadas no clube e não teve seu contrato renovado para 2027.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "8e6f5594e8ab25f0c56c",
+      "title": "CRB desembarca em SP e acelera preparação para estreia na Copinha contra a Portuguesa Santista",
+      "url": "https://ge.globo.com/al/futebol/times/crb/noticia/2027/01/01/crb-desembarca-em-sp-e-acelera-preparacao-para-estreia-na-copinha-contra-a-portuguesa-santista.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2027-01-01T21:05:25Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/xMSVqzq8bpv9XiuYcax3gzkYf08=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2027/Q/Q/v6x9OgReOKFJSKWvvdjw/delegacaocrb.png",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20032"
+      ],
+      "sourceBrief": "Delegação regatiana já iniciou os trabalhos na capital paulista; técnico Otávio Augusto projeta adaptação rápida ao gramado sintético do Ceret.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "4bdf019c889040085bf6",
+      "title": "Justiça mantém prisão de piloto de lancha envolvida em acidente que matou goleiro do Santos e outras 3 pessoas em Búzios",
+      "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2027/01/01/justica-mantem-prisao-de-piloto-de-lancha-envolvida-em-acidente-que-matou-goleiro-do-santos-e-outras-3-pessoas-em-buzios.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2027-01-01T20:51:34Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/PlxCX2_Qr3whcXvO0czWieG1q-U=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/h/I/0tjcvSQ1OPdpy4ddNptw/dioooo111.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "santos"
+      ],
+      "sourceBrief": "Elialdo Paes da Silva passou por audiência de custódia nesta quinta-feira (31). Ele é investigado por homicídio doloso, na modalidade de dolo eventual.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "3b6057d805bc09dbf52f",
+      "title": "Com atacante sul-coreano, Remo define elenco com 23 jogadores para a disputa da Copinha",
+      "url": "https://ge.globo.com/pa/futebol/times/remo/noticia/2027/01/01/com-atacante-sul-coreano-remo-define-elenco-com-23-jogadores-para-a-disputa-da-copinha.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2027-01-01T20:34:32Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/bhjYCGXHSZZitoyT1fS5agicYOA=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2027/1/2/8nEbqNQpm6yXvtM2gFcw/e2c42a2a-655b-4455-aca1-7c3c49e8677c.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "remo"
+      ],
+      "sourceBrief": "Delegação azulina viaja neste sábado para o interior de São Paulo; estreia do Leãozinho será no dia 4 de janeiro contra o Água Santa.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
       "id": "8a125d54226f50a9b5bb",
-      "title": "Que venha 2027! CSA registra imagens da festa de ano novo de seus jogadores; veja",
+      "title": "Que venha 2027! CSA registra imagens da festa de Ano Novo de seus jogadores; veja",
       "url": "https://ge.globo.com/al/futebol/times/csa/noticia/2027/01/01/que-venha-2027-csa-registra-imagens-da-festa-de-ano-novo-de-seus-jogadores-veja.ghtml",
       "sourceId": "ge",
       "sourceName": "ge",
@@ -4438,25 +4643,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "b050d8052fb46b0d067b",
-      "title": "Rwan Cruz rescinde contrato com Botafogo e segue em definitivo para o Ludogorets",
-      "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/31/rwan-cruz-rescinde-contrato-com-botafogo-e-segue-em-definitivo-para-o-ludogorets.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-31T16:54:29Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/I9W1CnHSuBgvapqd5eKwg5R3EeQ=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2025/A/h/yyAVvSQ2WzXlbM6Ez7Ig/70.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "botafogo"
-      ],
-      "sourceBrief": "Contrato do jogador se estendia até o fim de 2028. Jogador já está no Ludogorets, clube que defendeu por empréstimo em 2026.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "534a8ef2f20c4662d38a",
       "title": "Ito Roque avalia preparação do Campinense e aponta ajustes para o Paraibano 2027",
       "url": "https://ge.globo.com/pb/futebol/times/campinense/noticia/2026/12/31/ito-roque-avalia-preparacao-campinense-e-aponta-ajustes-paraibano-2027.ghtml",
@@ -4791,23 +4977,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "0b9a6912709daf08a4c4",
-      "title": "Sul-Mato-Grossense 2027: veja quem são os técnicos dos 10 clubes",
-      "url": "https://ge.globo.com/ms/futebol/campeonato-sul-mato-grossense/noticia/2026/12/31/sul-mato-grossense-2027-veja-quem-sao-os-tecnicos-dos-10-clubes.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-31T14:38:17Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/SwdfcL0rLzdDoTP96HNpeqLzfc8=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/v/G/bMo0m4R9AlEz1daWUbyQ/tecnicos-1.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Campeonato estadual começa no próximo dia 10 de janeiro; confira quais treinadores seguiram da última temporada para a próxima.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "02309feb89a19b9b6f4e",
       "title": "Vasco anuncia empréstimo de Spinelli ao Mirassol",
       "url": "https://ge.globo.com/sp/tem-esporte/futebol/noticia/2026/12/31/vasco-anuncia-emprestimo-de-spinelli-ao-mirassol.ghtml",
@@ -4917,23 +5086,6 @@
         "cbf-20071"
       ],
       "sourceBrief": "Meio-campista de 22 anos já está integrado ao elenco do Galo comandado por Adriano Souza.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "b42d6cd2cfc58f4b06ba",
-      "title": "Laura Valverde, de Angra dos Reis, se despede do Red Bull Bragantino após duas temporadas",
-      "url": "https://ge.globo.com/rj/sul-do-rio-costa-verde/futebol/noticia/2026/12/31/laura-valverde-de-angra-dos-reis-se-despede-do-red-bull-bragantino-apos-duas-temporadas.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-31T13:55:10Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/p5S5h6A8JpnwuulGJ-TI6pjzkO0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2025/D/X/Jt28RVRe23HCfpfOhjYg/whatsapp-image-2025-08-01-at-16.07.11.jpeg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Atleta de 23 anos deve definir próximo desafio para 2027 nas próximas semanas.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -5431,25 +5583,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "e3a0675d9d42d3b451e2",
-      "title": "Esposa de Diógenes emociona com homenagem ao filho e à família: “Vocês eram tudo”",
-      "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/31/esposa-de-diogenes-emociona-com-homenagem-ao-filho-e-a-familia-voces-eram-tudo.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-31T08:37:55Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/xzfUUo3tpCv7Odwgz7-tT95Hj7s=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/V/r/n46h1oTI2ikOBmXmEUIw/snapgram.io-406394455386.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "santos"
-      ],
-      "sourceBrief": "Maria Clara publicou fotos e mensagens dedicadas ao goleiro do Santos, ao filho Miguel Vinícius, à sogra Vilma Maria e à babá Kátia Regina.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "41fea1ed8bb0c08cbed2",
       "title": "Retrospectiva 2026: Juventude cumpre meta do acesso, mas falta de título frustra; veja destaques",
       "url": "https://ge.globo.com/rs/futebol/times/juventude/noticia/2026/12/31/retrospectiva-2026-juventude-cumpre-meta-do-acesso-mas-falta-de-titulo-frustra-veja-destaques.ghtml",
@@ -5679,7 +5812,7 @@
     },
     {
       "id": "0ed64279b0aa323878b7",
-      "title": "Bahia anuncia saída de 12 jogadoras do elenco feminino; veja os nomes",
+      "title": "Bahia anuncia saída de 13 jogadoras do elenco feminino; veja os nomes",
       "url": "https://ge.globo.com/ba/futebol/times/bahia/noticia/2026/12/30/bahia-anuncia-saida-de-12-jogadoras-do-elenco-feminino-veja-os-nomes.ghtml",
       "sourceId": "ge",
       "sourceName": "ge",
@@ -6958,6 +7091,25 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
+      "id": "50327b07d096400c3fc2",
+      "title": "Retrospectiva 2026: Atlético-PI, Piauí, River-PI e Flamengo-PI fazem campanhas históricas no ano",
+      "url": "https://ge.globo.com/pi/futebol/noticia/2026/12/30/retrospectiva-2026-atletico-pi-piaui-river-pi-e-flamengo-pi-fazem-campanhas-historicas-no-ano.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2026-12-30T17:11:37Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/4p9lSqko9Vq5tLXN0n57-ng4Tps=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/H/R/jz04zASOe4N0TfufFlsA/colagem-1798649978625.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "ge-360"
+      ],
+      "sourceBrief": "Temporada teve bicampeonato estadual, acessos à elite, campanhas inéditas em competições nacionais e retorno de clubes tradicionais à Primeira Divisão.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
       "id": "1daef4408d3de252c4c3",
       "title": "Santa Cruz oficializa contratação do volante João Vitor, ex-Londrina",
       "url": "https://ge.globo.com/pe/futebol/times/santa-cruz/noticia/2026/12/30/santa-cruz-oficializa-contratacao-do-volante-joao-vitor-ex-londrina.ghtml",
@@ -7903,25 +8055,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "c8f9317793298c23f0a4",
-      "title": "CRB divulga a lista de 23 jogadores para a disputa da Copa São Paulo",
-      "url": "https://ge.globo.com/al/futebol/times/crb/noticia/2026/12/29/crb-divulga-a-lista-de-23-jogadores-para-a-disputa-da-copa-sao-paulo.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-29T22:34:21Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/CNlQCbciuLF3GKNI_0xbuG0aNb4=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/O/G/AhkoEESyyVdvqGiRdKcw/834868250-17992480656018559-6572762132316462732-n.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20032"
-      ],
-      "sourceBrief": "Galinho é comandado pelo técnico Otávio Augusto.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "d1a87c59ca3b2f008920",
       "title": "Falcon anuncia três contratações e chega a 26 nomes para a temporada 2027",
       "url": "https://ge.globo.com/se/futebol/times/falcon/noticia/2026/12/29/falcon-anuncia-tres-contratacoes-e-chega-a-19-nomes-para-a-temporada-2027.ghtml",
@@ -8095,25 +8228,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "ba45426a3fc2695bf2a7",
-      "title": "Ex-clube de técnico do Atlético-MG demonstra interesse em Fausto Vera; veja detalhes",
-      "url": "https://ge.globo.com/futebol/times/atletico-mg/noticia/2026/12/29/ex-clube-de-tecnico-do-atletico-mg-demonstra-interesse-em-fausto-vera-veja-detalhes.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-29T21:03:18Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/rR_0mdjy0LuOPnEBasSL8eQpZ20=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2025/A/A/EYkJAQSzuUr5xl6nlI1g/agif25091416150910.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "atletico-mg"
-      ],
-      "sourceBrief": "Volante retorna de empréstimo do River Plate, mas pode continuar na Argentina.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "51e900104973981966dd",
       "title": "Santa Cruz notifica empresa e cobra suspensão de cobranças de planos de sócio para 2027",
       "url": "https://ge.globo.com/pe/futebol/times/santa-cruz/noticia/2026/12/29/santa-cruz-notifica-empresa-e-cobra-suspensao-de-cobrancas-de-planos-de-socio-para-2027.ghtml",
@@ -8147,25 +8261,6 @@
         "cbf-20107"
       ],
       "sourceBrief": "Últimos documentos são assinados para grupo que conta com Ronaldo e Roberto Carlos ficar com 80% das ações.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "ffc654e9b3ce84988943",
-      "title": "Geovane se despede do CRB e retorna ao futebol ucraniano",
-      "url": "https://ge.globo.com/al/futebol/times/crb/noticia/2026/12/29/geovane-se-despede-do-crb-e-retorna-ao-futebol-ucraniano.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-29T20:41:00Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/vOkhFKMKsujASt0DkWgxN8YVv2w=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/b/A/Cmr7G9Tvm8kHwtzKVcHQ/55043677402-c778824049-k.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20032"
-      ],
-      "sourceBrief": "Meio-campista tem contrato com o Epitsentr até junho de 2027 e deve se apresentar até a segunda semana de janeiro.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -8245,23 +8340,6 @@
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "4549c2d2a6a90da28bc5",
-      "title": "Campeão mundial pelo São Paulo, Thiago Ribeiro chega a clube do AM e fala sobre estreia: \"Quero fazer gols\"",
-      "url": "https://ge.globo.com/am/futebol/times/fast/noticia/2026/12/29/campeao-mundial-pelo-sao-paulo-thiago-ribeiro-chega-a-clube-do-am-e-fala-sobre-estreia-quero-fazer-gols.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-29T20:18:30Z",
-      "topic": "futebol",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/x0DwCoYq_CTFN-DmhOtSXM-YV4c=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/Z/6/rd6rpiRsuROTzcHAepEg/gemini-generated-image-6dc0d51975117e2a.jpeg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Aos 40 anos, atacante reforça o Fast na temporada que marca o retorno do clube à elite do Campeonato Amazonense após cinco anos.",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
     },
     {
       "id": "16befc52cab1ecfcaf4b",
@@ -9441,25 +9519,6 @@
         "cbf-63322"
       ],
       "sourceBrief": "Partida será disputada no dia 6 de janeiro, às 19h.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "ea09efbbc8764e841800",
-      "title": "Focado no Parazão, David Braga elogia pré-temporada do Remo e aprova métodos de Eduardo Baptista",
-      "url": "https://ge.globo.com/pa/futebol/times/remo/noticia/2026/12/28/focado-no-parazao-david-braga-elogia-pre-temporada-do-remo-e-aprova-metodos-de-eduardo-baptista.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-28T20:44:40Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/rh-aaFXtrXpNmWtEOgqMTs-W__c=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/9/g/Gj19tZQaOnx2zq9taVPQ/agif26100721245382.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "remo"
-      ],
-      "sourceBrief": "Meia destaca entrosamento do grupo e afirma que pensamento é somente no clube azulino.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
