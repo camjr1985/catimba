@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T07:42:54.800Z",
+  "updatedAt": "2027-01-01T10:23:20.390Z",
   "items": [
     {
       "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/novorizontino/noticia/2026/11/30/novorizontino-oficializa-renovacao-com-o-tecnico-enderson-moreira.ghtml",
@@ -1784,20 +1784,6 @@
       "generatedAt": "2026-12-30T07:43:58.263Z"
     },
     {
-      "url": "https://ge.globo.com/rs/futebol/times/gremio/noticia/2026/12/30/veja-como-mandaca-se-prepara-para-reforcar-o-gremio-enquanto-ainda-nao-e-anunciado.ghtml",
-      "paragraphs": [
-        "Mandaca, reforço do Grêmio, faz pré-temporada em João Pessoa, sua cidade natal, enquanto ainda não pode se apresentar ao clube devido ao vínculo com o Juventude até esta quinta-feira.",
-        "O preparador físico Dayvid Assis acompanha o jogador, seguindo um cronograma sugerido pelo Tricolor."
-      ],
-      "summaryMethod": "catimba-local-summary-v1",
-      "sourceTitle": "Veja como Mandaca se prepara para reforçar o Grêmio enquanto ainda não é anunciado",
-      "sourcePublishedAt": "2026-12-30T08:00:00Z",
-      "sourceContentSha256": "59f8bb13681a6c7dd3158fd8a93cd7549b72d955db87da3a12bef81a734ebc5b",
-      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
-      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
-      "generatedAt": "2026-12-30T08:40:01.959Z"
-    },
-    {
       "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/30/adson-de-saida-entenda-por-que-destaque-da-sul-americana-esta-fora-dos-planos-do-vasco.ghtml",
       "paragraphs": [
         "Adson, destaque da Sul-Americana em 2026, está saindo do Vasco para reforçar o São Paulo em 2027. O atacante, após sofrer duas lesões graves, foi descartado dos planos do clube.",
@@ -2034,6 +2020,38 @@
       "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
       "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
       "generatedAt": "2027-01-01T07:42:54.800Z"
+    },
+    {
+      "url": "https://ge.globo.com/rs/futebol/times/gremio/noticia/2027/01/01/gremio-vira-o-ano-sem-acerto-com-jogadores-em-fim-de-contrato-veja-situacao-de-cada-um.ghtml",
+      "paragraphs": [
+        "Grêmio terminou 2026 sem acerto com seis jogadores. Três já renovaram, enquanto Amuzu e Dodi negociam permanência. Caio Paulista também pode seguir.",
+        "O clube ofereceu renovação a Dodi com redução salarial e vínculo de três anos, proposta analisada pelo jogador."
+      ],
+      "summaryMethod": "catimba-local-summary-v1",
+      "sourceTitle": "Grêmio vira o ano sem acerto com jogadores em fim de contrato; veja situação de cada um",
+      "sourcePublishedAt": "2027-01-01T08:00:00Z",
+      "sourceContentSha256": "79568d35d702b3ca864f378528b959eaf0a3d343255da804c22918938f2fb72b",
+      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
+      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
+      "generatedAt": "2027-01-01T10:23:20.390Z"
+    },
+    {
+      "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/futebol/times/ferroviaria/noticia/2027/01/01/ferroviaria-abre-2027-em-busca-de-substituto-para-jorge-macedo.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Diretor-executivo foi para a base do Internacional."
+    },
+    {
+      "url": "https://ge.globo.com/sp/mogi-das-cruzes-suzano/futebol/times/ecus/noticia/2027/01/01/ecus-contrata-goleiro-e-zagueiro-e-promove-jovens-do-sub-17-para-a-serie-a4.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Elenco chega a 22 jogadores confirmados para a disputa da quarta divisão do Paulista de 2027."
+    },
+    {
+      "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2027/01/01/inter-abre-2027-com-seis-reforcos-acertados-e-prepara-anuncios-veja-quem-sao.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Nova direção busca reformular elenco após rebaixamento, mas precisa derrubar cinco transfer bans para registrar contratações."
     },
     {
       "url": "https://ge.globo.com/ba/futebol/times/bahia/noticia/2027/01/01/bahia-faz-96-anos-em-temporada-de-maior-exigencia-por-salto-veja-recordes-que-clube-pode-alcancar.ghtml",
@@ -3356,12 +3374,6 @@
       "excerpt": "Lateral-esquerdo foi um dos destaques da campanha de 2025, com assistência para o gol do título."
     },
     {
-      "url": "https://ge.globo.com/pb/futebol/times/atletico-santa-rita/noticia/2026/12/30/atletico-santa-rita-anuncia-pacotao-de-reforcos-para-o-campeonato-paraibano-2027.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Pedro Lucas, Raphael Monteiro e Wendson Lopes chegam para reforçar o elenco do Verdão do Vale."
-    },
-    {
       "url": "https://ge.globo.com/sp/campinas-e-regiao/futebol/times/guarani/noticia/2026/12/30/guarani-apresenta-mais-tres-reforcos-e-junior-todinho-cita-volta-para-casa.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -3372,12 +3384,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Jogadora tem negociação encaminhada com o Kansas City, que pagará R$ 6,37 milhões pela transferência."
-    },
-    {
-      "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/30/inter-anuncia-demissao-de-ceo-do-clube.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Giovane Zanardo deixa o clube junto com Diretor Executivo de Marketing e Receitas."
     },
     {
       "url": "https://ge.globo.com/sp/campinas-e-regiao/futebol/noticia/2026/12/30/volante-consegue-na-justica-liberacao-do-guarani-e-fica-livre-para-assinar-com-a-ferroviaria.ghtml",
@@ -4562,12 +4568,6 @@
       "excerpt": "Jogador de 31 anos também tem passagem pelo futebol europeu e já está integrado ao elenco rubro-negro na pré-temporada."
     },
     {
-      "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/futebol/times/ferroviaria/noticia/2026/12/27/diretora-da-ferroviaria-projeta-reapresentacao-em-11-de-janeiro-e-ve-mercado-super-agressivo.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Nuty Silveira fala após vice no Paulistão, admite possibilidade de perdas no elenco e destaca prioridade para atletas da base."
-    },
-    {
       "url": "https://ge.globo.com/ma/futebol/times/luminense/noticia/2026/12/27/luminense-anuncia-contratacao-do-meia-willyam-bolinha-para-o-campeonato-maranhense-de-2027.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -4860,12 +4860,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Além de volante e atacante, time oficializa zagueiro Marcondes e meia Brayan para o ano que vem."
-    },
-    {
-      "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/noroeste/noticia/2026/12/25/noroeste-acerta-o-retorno-do-atacante-fabricio-daniel.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Jogador de 29 anos chega após defender o São Bernardo e fará sua terceira passagem pelo clube de Bauru."
     }
   ]
 }

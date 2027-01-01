@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T07:37:24Z",
+  "updatedAt": "2027-01-01T10:20:28Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2027-01-01T07:37:24Z",
+      "lastSuccessAt": "2027-01-01T10:20:28Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2027-01-01T07:37:24Z",
+      "lastSuccessAt": "2027-01-01T10:20:28Z",
       "error": null
     }
   ],
@@ -1768,6 +1768,80 @@
   ],
   "items": [
     {
+      "id": "93a04b3fc75f94ff6ae4",
+      "title": "Ferroviária abre 2027 em busca de substituto para Jorge Macedo",
+      "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/futebol/times/ferroviaria/noticia/2027/01/01/ferroviaria-abre-2027-em-busca-de-substituto-para-jorge-macedo.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2027-01-01T09:00:01Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/axe0oQH0oBB48MFLvCP_g8Q2I9g=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/O/B/rQyZSjReeCtNGcaYcfnw/55676427920-406cf736ce-k.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20038"
+      ],
+      "sourceBrief": "Diretor-executivo foi para a base do Internacional.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "eeaa906220389fdac563",
+      "title": "Ecus contrata goleiro e zagueiro e promove jovens do Sub-17 para a Série A4",
+      "url": "https://ge.globo.com/sp/mogi-das-cruzes-suzano/futebol/times/ecus/noticia/2027/01/01/ecus-contrata-goleiro-e-zagueiro-e-promove-jovens-do-sub-17-para-a-serie-a4.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2027-01-01T09:00:00Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/EE69SNZy6RfuewdvafyS7frvlPQ=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/V/i/So7Tn0TVKzHC1STdQOWQ/colagem-1798745016248.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Elenco chega a 22 jogadores confirmados para a disputa da quarta divisão do Paulista de 2027.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "eac0bd3ed88d6b99fdae",
+      "title": "Grêmio vira o ano sem acerto com jogadores em fim de contrato; veja situação de cada um",
+      "url": "https://ge.globo.com/rs/futebol/times/gremio/noticia/2027/01/01/gremio-vira-o-ano-sem-acerto-com-jogadores-em-fim-de-contrato-veja-situacao-de-cada-um.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2027-01-01T08:00:00Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/UL_2WNDCCK-ohbvSRGcW533uMvE=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/Y/e/0SPB7YQZmh6IGWHuABVg/55248543292-50ab6fe3fd-k.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "gremio"
+      ],
+      "sourceBrief": "Clube já anunciou três reforços, mas ainda tenta a permanência de três atletas do elenco.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "f5c0e8a6b5b06e6f91cb",
+      "title": "Inter abre 2027 com seis reforços acertados e prepara anúncios; veja quem são",
+      "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2027/01/01/inter-abre-2027-com-seis-reforcos-acertados-e-prepara-anuncios-veja-quem-sao.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2027-01-01T08:00:00Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/DUQc57Rx-lyoEneVowSojwqA-vo=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/5/h/mNR5ljQ3CfoN7pdOfUmg/agif26080920225622.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "internacional"
+      ],
+      "sourceBrief": "Nova direção busca reformular elenco após rebaixamento, mas precisa derrubar cinco transfer bans para registrar contratações.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
       "id": "7975121d2cb1c9e7b941",
       "title": "Bahia faz 96 anos em temporada de maior exigência por salto; veja recordes que clube pode alcançar",
       "url": "https://ge.globo.com/ba/futebol/times/bahia/noticia/2027/01/01/bahia-faz-96-anos-em-temporada-de-maior-exigencia-por-salto-veja-recordes-que-clube-pode-alcancar.ghtml",
@@ -1819,6 +1893,8 @@
       ],
       "sourceBrief": "Diretoria começa o ano pressionada por cobranças e com uma série de compromissos a resolver.",
       "author": null,
+      "impactStartedAt": "2027-01-01T10:21:16.623Z",
+      "impactUntil": "2027-01-03T10:21:16.623Z",
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
     },
@@ -6023,6 +6099,7 @@
       "imageUrl": "https://s2-ge.glbimg.com/4p9lSqko9Vq5tLXN0n57-ng4Tps=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/H/R/jz04zASOe4N0TfufFlsA/colagem-1798649978625.jpg",
       "imageCredit": null,
       "clubIds": [
+        "ge-357",
         "ge-360"
       ],
       "sourceBrief": "Temporada teve bicampeonato estadual, acessos à elite, campanhas inéditas em competições nacionais e retorno de clubes tradicionais à Primeira Divisão.",
@@ -6163,23 +6240,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "e2acffbc0d6bd1a0c366",
-      "title": "Atlético Santa Rita anuncia pacotão de reforços para o Campeonato Paraibano 2027",
-      "url": "https://ge.globo.com/pb/futebol/times/atletico-santa-rita/noticia/2026/12/30/atletico-santa-rita-anuncia-pacotao-de-reforcos-para-o-campeonato-paraibano-2027.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-30T15:46:57Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/Qqg5RTjkfjyPWynQQjvfaPYd4gE=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/8/P/GFTWtdQyiKxV7IiNuiiQ/colagem-1798645333943.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Pedro Lucas, Raphael Monteiro e Wendson Lopes chegam para reforçar o elenco do Verdão do Vale.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "3e5b7d3805e02e2448d3",
       "title": "Guarani apresenta mais três reforços, e Júnior Todinho cita volta para casa",
       "url": "https://ge.globo.com/sp/campinas-e-regiao/futebol/times/guarani/noticia/2026/12/30/guarani-apresenta-mais-tres-reforcos-e-junior-todinho-cita-volta-para-casa.ghtml",
@@ -6213,25 +6273,6 @@
         "corinthians"
       ],
       "sourceBrief": "Jogadora tem negociação encaminhada com o Kansas City, que pagará R$ 6,37 milhões pela transferência.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "bd3cc415f25fbdc24897",
-      "title": "Inter anuncia demissão de CEO do clube",
-      "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/30/inter-anuncia-demissao-de-ceo-do-clube.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-30T15:23:15Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/z_B4AZcubwbPJwLfsiJy4iand_U=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2024/I/l/noPB63RSqgkcuh7epd4w/0e40b6a5-65fb-4b98-9cad-68c328fbb862.jfif",
-      "imageCredit": null,
-      "clubIds": [
-        "internacional"
-      ],
-      "sourceBrief": "Giovane Zanardo deixa o clube junto com Diretor Executivo de Marketing e Receitas.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -6681,25 +6722,6 @@
         "red-bull-bragantino"
       ],
       "sourceBrief": "Equipe terminou o Brasileirão em oitavo lugar, vai para Sul-Americana e teve queda precoce na Copa do Brasil.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "eabbc3e4c9345995fc6e",
-      "title": "Veja como Mandaca se prepara para reforçar o Grêmio enquanto ainda não é anunciado",
-      "url": "https://ge.globo.com/rs/futebol/times/gremio/noticia/2026/12/30/veja-como-mandaca-se-prepara-para-reforcar-o-gremio-enquanto-ainda-nao-e-anunciado.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-30T08:00:00Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/LhxoJ01Epj-xsVzoFl4BswC_tQI=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/T/L/jOdLxURiiqRwpcdgIY0Q/whatsapp-image-2026-12-29-at-gg-1-.jpeg",
-      "imageCredit": null,
-      "clubIds": [
-        "gremio"
-      ],
-      "sourceBrief": "Volante passa férias em João Pessoa e treina à parte com preparador físico antes de se apresentar ao novo clube.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -10043,25 +10065,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "c6912989900b66513d3a",
-      "title": "Diretora da Ferroviária projeta reapresentação em 11 de janeiro e vê mercado \"super agressivo\"",
-      "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/futebol/times/ferroviaria/noticia/2026/12/27/diretora-da-ferroviaria-projeta-reapresentacao-em-11-de-janeiro-e-ve-mercado-super-agressivo.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-27T16:05:12Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/jcppupLZWSQrwAjkmiTZQT1S5zs=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/X/L/XwPxwxSwuCOBtPGpbmPQ/55726075098-6e98479dec-k.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20038"
-      ],
-      "sourceBrief": "Nuty Silveira fala após vice no Paulistão, admite possibilidade de perdas no elenco e destaca prioridade para atletas da base.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "8b21764864261c297692",
       "title": "Luminense anuncia contratação do meia Willyam Bolinha para o Campeonato Maranhense de 2027",
       "url": "https://ge.globo.com/ma/futebol/times/luminense/noticia/2026/12/27/luminense-anuncia-contratacao-do-meia-willyam-bolinha-para-o-campeonato-maranhense-de-2027.ghtml",
@@ -11015,25 +11018,6 @@
         "cbf-34027"
       ],
       "sourceBrief": "Além de volante e atacante, time oficializa zagueiro Marcondes e meia Brayan para o ano que vem.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "f7d630f23f61065f7100",
-      "title": "Noroeste acerta o retorno do atacante Fabrício Daniel",
-      "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/noroeste/noticia/2026/12/25/noroeste-acerta-o-retorno-do-atacante-fabricio-daniel.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-25T08:00:01Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/otVLHdcXhz7cctPqRIUbx2AK7k0=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/C/I/MTdgO6RUGsgsKN84UesQ/ge1-2-.png",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-20082"
-      ],
-      "sourceBrief": "Jogador de 29 anos chega após defender o São Bernardo e fará sua terceira passagem pelo clube de Bauru.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
