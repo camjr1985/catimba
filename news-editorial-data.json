@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T18:25:34.439Z",
+  "updatedAt": "2027-01-01T18:51:36.346Z",
   "items": [
     {
       "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/novorizontino/noticia/2026/11/30/novorizontino-oficializa-renovacao-com-o-tecnico-enderson-moreira.ghtml",
@@ -2006,6 +2006,26 @@
       "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
       "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
       "generatedAt": "2027-01-01T18:25:34.439Z"
+    },
+    {
+      "url": "https://ge.globo.com/futebol/times/flamengo/noticia/2027/01/01/arrascaeta-e-bruno-henrique-terao-chance-de-alcancar-feito-que-so-nove-atletas-atingiram-no-flamengo.ghtml",
+      "paragraphs": [
+        "Arrascaeta e Bruno Henrique, próximos de 400 jogos pelo Flamengo, buscam atingir 500 partidas, marca alcançada por apenas Léo Moura neste século.",
+        "Os dois ídolos precisam de 1 e 3 jogos, respectivamente, para superar a barreira, mantendo seus bustos na Gávea desde 2026."
+      ],
+      "summaryMethod": "catimba-local-summary-v1",
+      "sourceTitle": "Arrascaeta e Bruno Henrique terão chance de alcançar feito que só nove atletas atingiram no Flamengo",
+      "sourcePublishedAt": "2027-01-01T16:34:25Z",
+      "sourceContentSha256": "e413e9f76904311edd869e33856df23677880f593f05e74cdd9925f7762590a3",
+      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
+      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
+      "generatedAt": "2027-01-01T18:51:36.346Z"
+    },
+    {
+      "url": "https://ge.globo.com/pi/futebol/times/oeirense/noticia/2027/01/01/presidente-do-oeirense-revela-maior-folha-salarial-da-historia-do-clube-para-2027-r-125-mil.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Fabiano Pimentel afirma que valor é o menor entre os participantes do Campeonato Piauiense e cita clubes com despesas mensais de até R$ 600 mil."
     },
     {
       "url": "https://ge.globo.com/futebol/times/fluminense/noticia/2027/01/01/fluminense-comeca-2027-com-fabio-john-kennedy-e-outros-quatro-em-ultimo-ano-de-contrato-veja-lista.ghtml",
@@ -4862,12 +4882,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Técnico conta que conseguiu recuperar a confiança do grupo durante a Série D e lembra que decidir mata-mata em casa foi fundamental."
-    },
-    {
-      "url": "https://ge.globo.com/go/futebol/times/atletico-go/noticia/2026/12/25/natal-do-atletico-go-veja-quem-o-dragao-ja-contratou-ate-agora.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Após ficar perto do acesso à Série A, equipe começa a reformulação do elenco para a temporada de 2027."
     }
   ]
 }

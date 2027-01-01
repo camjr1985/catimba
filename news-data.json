@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T18:23:03Z",
+  "updatedAt": "2027-01-01T18:43:32Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2027-01-01T18:23:03Z",
+      "lastSuccessAt": "2027-01-01T18:43:32Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2027-01-01T18:23:03Z",
+      "lastSuccessAt": "2027-01-01T18:43:32Z",
       "error": null
     }
   ],
@@ -1768,6 +1768,25 @@
   ],
   "items": [
     {
+      "id": "49406396056f8baa9c9b",
+      "title": "Presidente do Oeirense revela maior folha salarial da história do clube para 2027: \"R$ 125 mil\"",
+      "url": "https://ge.globo.com/pi/futebol/times/oeirense/noticia/2027/01/01/presidente-do-oeirense-revela-maior-folha-salarial-da-historia-do-clube-para-2027-r-125-mil.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2027-01-01T18:27:17Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/XfMiTvxI4i6eWeyVs_jKii8NQHU=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/a/H/6AOfZyR7W7QHJXcvYerQ/oeirense-oficial-1798498118-4062418534004611313-16562012482.png",
+      "imageCredit": null,
+      "clubIds": [
+        "ge-4903"
+      ],
+      "sourceBrief": "Fabiano Pimentel afirma que valor é o menor entre os participantes do Campeonato Piauiense e cita clubes com despesas mensais de até R$ 600 mil.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
       "id": "7caaed6eb7438eecf215",
       "title": "E o mexicano da base do Flamengo? Reyes não tem empréstimo renovado e volta para o América-MEX",
       "url": "https://ge.globo.com/futebol/times/flamengo/noticia/2027/01/01/e-o-mexicano-da-base-do-flamengo-reyes-nao-tem-emprestimo-renovado-e-volta-para-o-america-mex.ghtml",
@@ -2117,6 +2136,25 @@
       "author": null,
       "displayTimeZone": "Europe/Lisbon",
       "displayTimeZoneLabel": "Lisboa"
+    },
+    {
+      "id": "b670adfad3023ecb1e36",
+      "title": "Arrascaeta e Bruno Henrique terão chance de alcançar feito que só nove atletas atingiram no Flamengo",
+      "url": "https://ge.globo.com/futebol/times/flamengo/noticia/2027/01/01/arrascaeta-e-bruno-henrique-terao-chance-de-alcancar-feito-que-so-nove-atletas-atingiram-no-flamengo.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2027-01-01T16:34:25Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/TujpWqefO1VJ2xcg43qRV3pflWw=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2027/6/S/waD0rBS5W8azsLfKzYmQ/whatsapp-image-2027-01-01-at-12.43.12.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "flamengo"
+      ],
+      "sourceBrief": null,
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
     },
     {
       "id": "bc125427b6c4f16bcf97",
@@ -6818,6 +6856,7 @@
       "imageUrl": "https://s2-ge.glbimg.com/4p9lSqko9Vq5tLXN0n57-ng4Tps=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/H/R/jz04zASOe4N0TfufFlsA/colagem-1798649978625.jpg",
       "imageCredit": null,
       "clubIds": [
+        "ge-357",
         "ge-360"
       ],
       "sourceBrief": "Temporada teve bicampeonato estadual, acessos à elite, campanhas inéditas em competições nacionais e retorno de clubes tradicionais à Primeira Divisão.",
@@ -11074,25 +11113,6 @@
         "cbf-20042"
       ],
       "sourceBrief": "Técnico conta que conseguiu recuperar a confiança do grupo durante a Série D e lembra que decidir mata-mata em casa foi fundamental.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "e4f361ecc36963b811c4",
-      "title": "Natal do Atlético-GO: veja quem o Dragão já contratou até agora",
-      "url": "https://ge.globo.com/go/futebol/times/atletico-go/noticia/2026/12/25/natal-do-atletico-go-veja-quem-o-dragao-ja-contratou-ate-agora.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-25T18:24:10Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/VrVNlnSgXwDUDP5UiSugiN3fkw4=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/F/5/hqzvFvQt20VJ10L16amg/55714297334-4aa8a1e766-b.jpg",
-      "imageCredit": null,
-      "clubIds": [
-        "cbf-62261"
-      ],
-      "sourceBrief": "Após ficar perto do acesso à Série A, equipe começa a reformulação do elenco para a temporada de 2027.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
