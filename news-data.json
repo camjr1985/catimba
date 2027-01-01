@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T02:53:53Z",
+  "updatedAt": "2027-01-01T03:17:55Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2027-01-01T02:53:53Z",
+      "lastSuccessAt": "2027-01-01T03:17:55Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2027-01-01T02:53:53Z",
+      "lastSuccessAt": "2027-01-01T03:17:55Z",
       "error": null
     }
   ],
@@ -693,7 +693,7 @@
     {
       "clubId": "cbf-20319",
       "url": "https://pox.globo.com/rss/ge/rs/futebol/times/sao-jose-rs/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "cbf-33061",
@@ -718,17 +718,17 @@
     {
       "clubId": "cbf-37846",
       "url": "https://pox.globo.com/rss/ge/pb/futebol/times/serra-branca/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "cbf-20390",
       "url": "https://pox.globo.com/rss/ge/pb/futebol/times/sousa/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "cbf-62217",
       "url": "https://pox.globo.com/rss/ge/ce/futebol/times/tirol/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "cbf-20288",
@@ -743,7 +743,7 @@
     {
       "clubId": "cbf-20810",
       "url": "https://pox.globo.com/rss/ge/ap/futebol/times/trem/",
-      "available": true
+      "available": false
     },
     {
       "clubId": "cbf-20071",
@@ -1767,6 +1767,40 @@
     }
   ],
   "items": [
+    {
+      "id": "cb9d89dd2dea4859822f",
+      "title": "A oito gols do milésimo, Cristiano Ronaldo começa 2027 em clássico contra o Al-Hilal; veja onde assistir",
+      "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2027/01/01/a-oito-gols-do-milesimo-cristiano-ronaldo-comeca-2027-em-classico-contra-o-al-hilal-veja-onde-assistir.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2027-01-01T03:00:00Z",
+      "topic": "futebol",
+      "region": "mundo",
+      "imageUrl": "https://s2-ge.glbimg.com/A8v2KTmr-FGPuE62qIymVw0YlT4=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/R/E/oo0xUdTwy1KaDrqnLmqA/2026-12-20t161607z-758293334-up1emck196txy-rtrmadp-3-soccer-saudi-nsr-khl.jpg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Al-Nassr enfrenta o rival nesta sexta-feira, em confronto direto pela liderança do Campeonato Saudita.",
+      "author": null,
+      "displayTimeZone": "Europe/Lisbon",
+      "displayTimeZoneLabel": "Lisboa"
+    },
+    {
+      "id": "4a54fc652460b4dd78d4",
+      "title": "Relevância nacional? Veja todas as participações de paraibanos no Campeonato Brasileiro desde 2001",
+      "url": "https://ge.globo.com/pb/futebol/noticia/2027/01/01/relevancia-nacional-veja-todas-as-participacoes-de-paraibanos-no-campeonato-brasileiro-desde-2001.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2027-01-01T03:00:00Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/-HXFJwX1Z5MEoMHQF-n9jv267Ng=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/A/4/Ji1VErSFiRqJvlxyxuAA/design-sem-nome-34-.png",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Levantamento do ge reúne participações de clubes paraibanos nas quatro divisões do futebol nacional no século XXI.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
     {
       "id": "7df5149619d08d425eee",
       "title": "Clube mais antigo de MT, Paulistano estreia na Copinha; veja convocados",
@@ -5783,10 +5817,7 @@
       "region": "brasil",
       "imageUrl": "https://s2-ge.glbimg.com/4p9lSqko9Vq5tLXN0n57-ng4Tps=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/H/R/jz04zASOe4N0TfufFlsA/colagem-1798649978625.jpg",
       "imageCredit": null,
-      "clubIds": [
-        "ge-357",
-        "ge-360"
-      ],
+      "clubIds": [],
       "sourceBrief": "Temporada teve bicampeonato estadual, acessos à elite, campanhas inéditas em competições nacionais e retorno de clubes tradicionais à Primeira Divisão.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
@@ -5980,23 +6011,6 @@
       "displayTimeZoneLabel": "Brasília"
     },
     {
-      "id": "f7977176280f484acd21",
-      "title": "Clubes paraenses lamentam morte de goleiro do Santos",
-      "url": "https://ge.globo.com/pa/futebol/noticia/2026/12/30/clubes-paraenses-lamentam-morte-de-goleiro-do-santos.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-30T15:31:02Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/LH6NBC8fPeeV6cnKbo-YlzsmQb4=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/f/F/bdRTGYRUWCUXh3n3IAHQ/55539452185-643b419992-o.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Diógenes morreu em acidente de lancha em Búzios, no Rio de Janeiro; acidente também vitimou mãe, filho e babá da família do atleta.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
       "id": "3f35705e0702668e8ad8",
       "title": "Elogiado por Abel, Benedetti avalia evolução e projeta 2027: ‘Hora de colher frutos’",
       "url": "https://palmeiras.com.br/noticias/elogiado-por-abel-benedetti-avalia-evolucao-e-projeta-2027-hora-de-colher-frutos/",
@@ -6145,23 +6159,6 @@
         "cbf-20058"
       ],
       "sourceBrief": "Jogador passou pela base do Leão em 2020 e voltou à Ressacada quatro anos depois.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "6b57a20c1a8c309c9c7e",
-      "title": "Ingressos da Copinha 2027 serão retirados via aplicativo oficial; saiba como funciona",
-      "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/futebol/copa-sp-de-futebol-junior/noticia/2026/12/30/ingressos-da-copinha-2027-serao-retirados-via-aplicativo-oficial-saiba-como-funciona.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-30T14:04:35Z",
-      "topic": "futebol",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/sKl2jY9aiVDEtETaPEPaqAYG_cs=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/u/O/ofc07NQtehe1cbyDklEg/taca-copinha.jpeg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Plataforma é novidade para próxima edição da competição; torneio vai de 2 a 25 de janeiro.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -8592,23 +8589,6 @@
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "9c508f7d3f8a6943e343",
-      "title": "Um século de rivalidade e só três finais: por que 2027 promete ser histórico para Boca x River",
-      "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/29/um-seculo-de-rivalidade-e-so-tres-finais-por-que-2027-promete-ser-historico-para-boca-x-river.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-29T05:06:02Z",
-      "topic": "futebol",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/nRGaQjskHyr2GkdS4fgFM6gBHZg=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2018/2/B/T4j1o6R8yBcBpp0dBa5g/2018-12-09t223155z-1571938239-rc1695969d30-rtrmadp-3-soccer-libertadores-riv-boj.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Gigantes argentinos vão decidir dois títulos no ano que vem e disputar clássico valendo troféu pela primeira vez desde a Libertadores de 2018.",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
     },
     {
       "id": "47ce8d73595e4c77c91d",
