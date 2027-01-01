@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T11:50:50.399Z",
+  "updatedAt": "2027-01-01T18:24:51.391Z",
   "competitions": [
     {
       "competition": "acreano",
@@ -1430,7 +1430,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/ba/futebol/campeonato-baiano/",
-      "fetchedAt": "2027-01-01T11:50:43.135Z",
+      "fetchedAt": "2027-01-01T18:24:45.804Z",
       "phases": [
         {
           "id": "22213",
@@ -1735,7 +1735,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/df/futebol/campeonato-brasiliense/",
-      "fetchedAt": "2027-01-01T11:50:43.066Z",
+      "fetchedAt": "2027-01-01T18:24:45.896Z",
       "phases": [
         {
           "id": "22216",
@@ -1954,7 +1954,7 @@
           "id": "358768",
           "provider": "ge",
           "date": "2027-01-09",
-          "time": null,
+          "time": "15:30:00",
           "homeId": "4105",
           "home": "Samambaia",
           "awayId": "388",
@@ -1963,43 +1963,13 @@
           "awayScore": null,
           "state": "FUTURE",
           "phase": "Primeira fase",
-          "venue": ""
-        },
-        {
-          "id": "358769",
-          "provider": "ge",
-          "date": "2027-01-09",
-          "time": null,
-          "homeId": "1391",
-          "home": "Ceilândia",
-          "awayId": "380",
-          "away": "Sobradinho",
-          "homeScore": null,
-          "awayScore": null,
-          "state": "FUTURE",
-          "phase": "Primeira fase",
-          "venue": ""
-        },
-        {
-          "id": "358770",
-          "provider": "ge",
-          "date": "2027-01-09",
-          "time": null,
-          "homeId": "378",
-          "home": "Gama",
-          "awayId": "4410",
-          "away": "Paranoá",
-          "homeScore": null,
-          "awayScore": null,
-          "state": "FUTURE",
-          "phase": "Primeira fase",
-          "venue": ""
+          "venue": "Boca do Jacaré"
         },
         {
           "id": "358771",
           "provider": "ge",
           "date": "2027-01-09",
-          "time": null,
+          "time": "17:00:00",
           "homeId": "3385",
           "home": "Capital-DF",
           "awayId": "381",
@@ -2008,13 +1978,28 @@
           "awayScore": null,
           "state": "FUTURE",
           "phase": "Primeira fase",
-          "venue": ""
+          "venue": "JK (DF)"
+        },
+        {
+          "id": "358770",
+          "provider": "ge",
+          "date": "2027-01-09",
+          "time": "19:30:00",
+          "homeId": "378",
+          "home": "Gama",
+          "awayId": "4410",
+          "away": "Paranoá",
+          "homeScore": null,
+          "awayScore": null,
+          "state": "FUTURE",
+          "phase": "Primeira fase",
+          "venue": "Bezerrão (DF)"
         },
         {
           "id": "358772",
           "provider": "ge",
-          "date": "2027-01-09",
-          "time": null,
+          "date": "2027-01-10",
+          "time": "15:30:00",
           "homeId": "4417",
           "home": "Real Brasília",
           "awayId": "5000",
@@ -2023,7 +2008,22 @@
           "awayScore": null,
           "state": "FUTURE",
           "phase": "Primeira fase",
-          "venue": ""
+          "venue": "Bezerrão (DF)"
+        },
+        {
+          "id": "358769",
+          "provider": "ge",
+          "date": "2027-01-10",
+          "time": "16:00:00",
+          "homeId": "1391",
+          "home": "Ceilândia",
+          "awayId": "380",
+          "away": "Sobradinho",
+          "homeScore": null,
+          "awayScore": null,
+          "state": "FUTURE",
+          "phase": "Primeira fase",
+          "venue": "Abadião"
         }
       ]
     },
@@ -3877,7 +3877,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/ce/futebol/campeonato-cearense/",
-      "fetchedAt": "2027-01-01T11:50:43.506Z",
+      "fetchedAt": "2027-01-01T18:24:47.185Z",
       "phases": [
         {
           "id": "22209",
@@ -6581,7 +6581,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/pa/futebol/campeonato-paraense/",
-      "fetchedAt": "2027-01-01T11:50:43.756Z",
+      "fetchedAt": "2027-01-01T18:24:47.547Z",
       "phases": [
         {
           "id": "22219",
@@ -8290,7 +8290,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/pe/futebol/campeonato-pernambucano/",
-      "fetchedAt": "2027-01-01T11:50:44.464Z",
+      "fetchedAt": "2027-01-01T18:24:47.981Z",
       "phases": [
         {
           "id": "22138",
@@ -9502,6 +9502,21 @@
           "venue": "Paulo Coelho"
         },
         {
+          "id": "360055",
+          "provider": "ge",
+          "date": "2027-01-03",
+          "time": "17:00:00",
+          "homeId": "4898",
+          "home": "Retrô",
+          "awayId": "2888",
+          "away": "Vitória-PE",
+          "homeScore": null,
+          "awayScore": null,
+          "state": "FUTURE",
+          "phase": "Segundo turno (Frevo)",
+          "venue": "Cláudio Correia"
+        },
+        {
           "id": "360054",
           "provider": "ge",
           "date": "2027-01-03",
@@ -9530,21 +9545,6 @@
           "state": "FUTURE",
           "phase": "Segundo turno (Frevo)",
           "venue": "Ilha do Retiro"
-        },
-        {
-          "id": "360055",
-          "provider": "ge",
-          "date": "2027-01-03",
-          "time": "20:30:00",
-          "homeId": "4898",
-          "home": "Retrô",
-          "awayId": "2888",
-          "away": "Vitória-PE",
-          "homeScore": null,
-          "awayScore": null,
-          "state": "FUTURE",
-          "phase": "Segundo turno (Frevo)",
-          "venue": "Cláudio Correia"
         }
       ]
     },
@@ -9561,7 +9561,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/pi/futebol/campeonato-piauiense/",
-      "fetchedAt": "2027-01-01T11:50:44.281Z",
+      "fetchedAt": "2027-01-01T18:24:48.268Z",
       "phases": [
         {
           "id": "22231",
@@ -9815,7 +9815,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/rn/futebol/campeonato-potiguar/",
-      "fetchedAt": "2027-01-01T11:50:44.317Z",
+      "fetchedAt": "2027-01-01T18:24:47.972Z",
       "phases": [
         {
           "id": "final-potiguar-2026",
@@ -13168,7 +13168,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/sp/futebol/paulista-segunda-divisao/",
-      "fetchedAt": "2027-01-01T11:50:46.046Z",
+      "fetchedAt": "2027-01-01T18:24:49.888Z",
       "phases": [
         {
           "id": "primeira-fase-paulista-segunda-divisao-2026",
@@ -14134,7 +14134,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/rj/futebol/carioca-serie-a2/",
-      "fetchedAt": "2027-01-01T11:50:46.384Z",
+      "fetchedAt": "2027-01-01T18:24:49.745Z",
       "phases": [
         {
           "id": "taca-santos-dumont-campeonato-carioca-serie-a2-2026",
@@ -14490,7 +14490,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/sc/futebol/catarinense-segunda-divisao/",
-      "fetchedAt": "2027-01-01T11:50:46.062Z",
+      "fetchedAt": "2027-01-01T18:24:49.838Z",
       "phases": [
         {
           "id": "fase-unica-campeonato-catarinense-serie-b-2026",
@@ -14703,7 +14703,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/go/futebol/goiano-segunda-divisao/",
-      "fetchedAt": "2027-01-01T11:50:46.088Z",
+      "fetchedAt": "2027-01-01T18:24:50.513Z",
       "phases": [
         {
           "id": "22017",
@@ -14992,7 +14992,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/mg/futebol/mineiro-modulo-2/",
-      "fetchedAt": "2027-01-01T11:50:46.100Z",
+      "fetchedAt": "2027-01-01T18:24:49.765Z",
       "phases": [
         {
           "id": "primeira-fase-mineiro-modulo2-2026",
@@ -15482,7 +15482,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/mg/futebol/mineiro-segunda-divisao/",
-      "fetchedAt": "2027-01-01T11:50:46.256Z",
+      "fetchedAt": "2027-01-01T18:24:49.578Z",
       "phases": [
         {
           "id": "primeira-fase-campeonato-mineiro-segunda-divisao-2026",
@@ -15860,7 +15860,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/pr/futebol/paranaense-serie-b/",
-      "fetchedAt": "2027-01-01T11:50:49.843Z",
+      "fetchedAt": "2027-01-01T18:24:51.032Z",
       "phases": [
         {
           "id": "primeira-fase-paranaense-segunda-divisao-2026",
@@ -16308,7 +16308,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/sp/futebol/campeonato-paulista/",
-      "fetchedAt": "2027-01-01T11:50:44.230Z",
+      "fetchedAt": "2027-01-01T18:24:47.964Z",
       "phases": [
         {
           "id": "22251",
@@ -16774,7 +16774,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/am/futebol/campeonato-amazonense/",
-      "fetchedAt": "2027-01-01T11:50:42.980Z",
+      "fetchedAt": "2027-01-01T18:24:45.864Z",
       "phases": [
         {
           "id": "22261",
@@ -17036,7 +17036,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/rj/futebol/campeonato-carioca/",
-      "fetchedAt": "2027-01-01T11:50:43.626Z",
+      "fetchedAt": "2027-01-01T18:24:46.337Z",
       "phases": [
         {
           "id": "22244",
@@ -17430,7 +17430,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/mg/futebol/campeonato-mineiro/",
-      "fetchedAt": "2027-01-01T11:50:43.946Z",
+      "fetchedAt": "2027-01-01T18:24:47.677Z",
       "phases": [
         {
           "id": "22272",
@@ -17715,7 +17715,7 @@
           "id": "359214",
           "provider": "ge",
           "date": "2027-01-03",
-          "time": "17:00:00",
+          "time": "19:00:00",
           "homeId": "5667",
           "home": "North",
           "awayId": "1339",
@@ -17816,7 +17816,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/pr/futebol/campeonato-paranaense/",
-      "fetchedAt": "2027-01-01T11:50:44.101Z",
+      "fetchedAt": "2027-01-01T18:24:47.626Z",
       "phases": [
         {
           "id": "22267",
@@ -18194,7 +18194,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/go/futebol/campeonato-goiano/",
-      "fetchedAt": "2027-01-01T11:50:43.494Z",
+      "fetchedAt": "2027-01-01T18:24:46.349Z",
       "phases": [
         {
           "id": "22281",
@@ -18490,7 +18490,7 @@
           "awayScore": null,
           "state": "FUTURE",
           "phase": "Primeira fase",
-          "venue": ""
+          "venue": "Jonas Duarte"
         },
         {
           "id": "359260",
@@ -18582,7 +18582,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/sc/futebol/campeonato-catarinense/",
-      "fetchedAt": "2027-01-01T11:50:43.437Z",
+      "fetchedAt": "2027-01-01T18:24:46.552Z",
       "phases": [
         {
           "id": "22255",
@@ -18895,7 +18895,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/al/futebol/campeonato-alagoano/",
-      "fetchedAt": "2027-01-01T11:50:42.993Z",
+      "fetchedAt": "2027-01-01T18:24:45.812Z",
       "phases": [
         {
           "id": "22300",
@@ -19149,7 +19149,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/es/futebol/campeonato-capixaba/",
-      "fetchedAt": "2027-01-01T11:50:43.614Z",
+      "fetchedAt": "2027-01-01T18:24:46.325Z",
       "phases": [
         {
           "id": "22312",
@@ -19462,7 +19462,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/rs/futebol/campeonato-gaucho/",
-      "fetchedAt": "2027-01-01T11:50:43.517Z",
+      "fetchedAt": "2027-01-01T18:24:46.414Z",
       "phases": [
         {
           "id": "22331",
@@ -19856,7 +19856,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/ma/futebol/campeonato-maranhense/",
-      "fetchedAt": "2027-01-01T11:50:43.807Z",
+      "fetchedAt": "2027-01-01T18:24:47.661Z",
       "phases": [
         {
           "id": "22340",
@@ -20110,7 +20110,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/rr/futebol/campeonato-roraimense/",
-      "fetchedAt": "2027-01-01T11:50:44.402Z",
+      "fetchedAt": "2027-01-01T18:24:48.171Z",
       "phases": [
         {
           "id": "22356",
@@ -20346,7 +20346,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/mt/futebol/campeonato-mato-grossense/",
-      "fetchedAt": "2027-01-01T11:50:43.799Z",
+      "fetchedAt": "2027-01-01T18:24:47.763Z",
       "phases": [
         {
           "id": "22364",
@@ -20659,7 +20659,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/pb/futebol/campeonato-paraibano/",
-      "fetchedAt": "2027-01-01T11:50:43.857Z",
+      "fetchedAt": "2027-01-01T18:24:47.596Z",
       "phases": [
         {
           "id": "22328",
@@ -20964,7 +20964,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/se/futebol/campeonato-sergipano/",
-      "fetchedAt": "2027-01-01T11:50:45.407Z",
+      "fetchedAt": "2027-01-01T18:24:49.180Z",
       "phases": [
         {
           "id": "22324",
@@ -21283,7 +21283,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/to/futebol/campeonato-tocantinense/",
-      "fetchedAt": "2027-01-01T11:50:45.607Z",
+      "fetchedAt": "2027-01-01T18:24:49.108Z",
       "phases": [
         {
           "id": "22369",
@@ -21537,7 +21537,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/sp/futebol/paulista-serie-a2/",
-      "fetchedAt": "2027-01-01T11:50:45.242Z",
+      "fetchedAt": "2027-01-01T18:24:49.091Z",
       "phases": [
         {
           "id": "22320",
@@ -22003,7 +22003,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/ms/futebol/campeonato-sul-mato-grossense/",
-      "fetchedAt": "2027-01-01T11:50:45.273Z",
+      "fetchedAt": "2027-01-01T18:24:49.341Z",
       "phases": [
         {
           "id": "22372",
@@ -22316,7 +22316,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/ap/futebol/campeonato-amapaense/",
-      "fetchedAt": "2027-01-01T11:50:43.232Z",
+      "fetchedAt": "2027-01-01T18:24:45.924Z",
       "phases": [
         {
           "id": "22393",
@@ -22570,7 +22570,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/ro/futebol/campeonato-rondoniense/",
-      "fetchedAt": "2027-01-01T11:50:44.356Z",
+      "fetchedAt": "2027-01-01T18:24:48.212Z",
       "phases": [
         {
           "id": "22376",
@@ -22846,7 +22846,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/sp/futebol/paulista-serie-a3/",
-      "fetchedAt": "2027-01-01T11:50:45.267Z",
+      "fetchedAt": "2027-01-01T18:24:49.114Z",
       "phases": [
         {
           "id": "22389",
@@ -23312,7 +23312,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/ac/futebol/campeonato-acreano/",
-      "fetchedAt": "2027-01-01T11:50:43.081Z",
+      "fetchedAt": "2027-01-01T18:24:45.825Z",
       "phases": [
         {
           "id": "22396",
@@ -23574,7 +23574,7 @@
       "provider": "ge",
       "sourceName": "ge",
       "sourceUrl": "https://ge.globo.com/sp/futebol/paulista-serie-a4/",
-      "fetchedAt": "2027-01-01T11:50:45.777Z",
+      "fetchedAt": "2027-01-01T18:24:49.165Z",
       "phases": [
         {
           "id": "22416",
