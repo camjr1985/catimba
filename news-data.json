@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-02T08:29:30Z",
+  "updatedAt": "2027-01-02T10:13:18Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2027-01-02T08:29:30Z",
+      "lastSuccessAt": "2027-01-02T10:13:18Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2027-01-02T08:29:30Z",
+      "lastSuccessAt": "2027-01-02T10:13:18Z",
       "error": null
     }
   ],
@@ -1768,6 +1768,82 @@
   ],
   "items": [
     {
+      "id": "df606696bb7903d2b535",
+      "title": "Maringá no Paranaense 2027: time-base, reforços, objetivo e agenda de jogos",
+      "url": "https://ge.globo.com/pr/futebol/times/maringa/noticia/2027/01/02/maringa-no-paranaense-2027-time-base-reforcos-objetivo-e-agenda-de-jogos.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2027-01-02T09:00:01Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/5AC4gyO23Qf9R2B2vAQtl5W9VPs=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/b/8/CRNK8xQsikZOfoLt7G1Q/saveclip.app-958781300-1045865378568516-6980571776645512304-n-2-.png",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-21918"
+      ],
+      "sourceBrief": "Dogão brigou contra o rebaixamento em 2026 e mira fazer diferente nesta edição.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "d509e997c66f5394e456",
+      "title": "Cianorte no Paranaense 2027: time-base, reforços, objetivo e agenda de jogos",
+      "url": "https://ge.globo.com/pr/futebol/times/cianorte/noticia/2027/01/02/cianorte-no-paranaense-2027-time-base-reforcos-objetivo-e-agenda-de-jogos.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2027-01-02T09:00:00Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/OYq485d3QV-uDnFXDbgDH1k_TAk=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/Z/x/3g15WBRAWJKjyAdXcQeQ/img-9050.jpg.jpeg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-20816"
+      ],
+      "sourceBrief": "Leão do Vale estreia contra o Coritiba, no dia 4 de janeiro, na Vila Capanema.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "eb8ba7c448b956d87212",
+      "title": "Cascavel no Paranaense 2027: time-base, reforços, objetivo e agenda de jogos",
+      "url": "https://ge.globo.com/pr/futebol/times/fc-cascavel/noticia/2027/01/02/cascavel-no-paranaense-2027-time-base-reforcos-objetivo-e-agenda-de-jogos.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2027-01-02T09:00:00Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/KfJIkysCrgH5j2MsBQKBnB18HOw=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/V/V/xk9nSRQJ2uI3WRtVJnnw/saveclip.app-958749957-1891926755490747-7954299265179485653-n.png",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-21922"
+      ],
+      "sourceBrief": "Serpente mira retomada depois de brigar contra o rebaixamento na edição passada.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
+      "id": "bcffa6f014a1075a5a85",
+      "title": "Londrina no Paranaense 2027: time-base, reforços, objetivo e agenda de jogos",
+      "url": "https://ge.globo.com/pr/futebol/times/londrina/noticia/2027/01/02/londrina-no-paranaense-2027-time-base-reforcos-objetivo-e-agenda-de-jogos.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2027-01-02T09:00:00Z",
+      "topic": "futebol",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/tsF6hNZyomaLuqe0F6_0YWVBFvQ=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/B/S/a33JcASKOh7ZZr34lQBg/55732544097-6687772d90-k.jpg",
+      "imageCredit": null,
+      "clubIds": [
+        "cbf-62726"
+      ],
+      "sourceBrief": "Tubarão faz estreia contra o Foz do Iguaçu, no dia 6 de janeiro, no Estádio do ABC.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
+    {
       "id": "93b2837fddac467b3995",
       "title": "Azuriz no Paranaense 2027: time-base, reforços, objetivo e agenda de jogos",
       "url": "https://ge.globo.com/pr/futebol/times/azuriz/noticia/2027/01/02/azuriz-no-paranaense-2027-time-base-reforcos-objetivo-e-agenda-de-jogos.ghtml",
@@ -2252,23 +2328,6 @@
       "imageCredit": null,
       "clubIds": [],
       "sourceBrief": "Lista reúne jogadores que vão entrar em reta final de contrato e vivem indefinição sobre o futuro.",
-      "author": null,
-      "displayTimeZone": "Europe/Lisbon",
-      "displayTimeZoneLabel": "Lisboa"
-    },
-    {
-      "id": "b5ea78b0ba4e1f1ed159",
-      "title": "LeBron bate o próprio recorde como jogador mais velho a fazer um triplo-duplo",
-      "url": "https://ge.globo.com/basquete/nba/noticia/2027/01/02/lebron-bate-o-proprio-recorde-como-jogador-mais-velho-a-fazer-um-triplo-duplo.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2027-01-02T04:26:40Z",
-      "topic": "esportes",
-      "region": "mundo",
-      "imageUrl": "https://s2-ge.glbimg.com/MkKL1JhMKlkC_aYc7jxk4uP93WA=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2027/a/U/vu5g2tT7yT3kNRDaZpYQ/2027-01-02t011128z-1300494929-mt1usatoday30699016-rtrmadp-3-nba-philadelphia-76ers-at-milwaukee-bucks-1-.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Astro comandou a sétima vitória consecutiva da franquia sobre o Milwaukee Bucks, que não vence o 76ers desde novembro de 2025.",
       "author": null,
       "displayTimeZone": "Europe/Lisbon",
       "displayTimeZoneLabel": "Lisboa"
@@ -7441,6 +7500,7 @@
       "imageUrl": "https://s2-ge.glbimg.com/4p9lSqko9Vq5tLXN0n57-ng4Tps=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/H/R/jz04zASOe4N0TfufFlsA/colagem-1798649978625.jpg",
       "imageCredit": null,
       "clubIds": [
+        "ge-357",
         "ge-360"
       ],
       "sourceBrief": "Temporada teve bicampeonato estadual, acessos à elite, campanhas inéditas em competições nacionais e retorno de clubes tradicionais à Primeira Divisão.",
