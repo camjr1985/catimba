@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-02T00:35:23Z",
+  "updatedAt": "2027-01-02T01:35:16Z",
   "windowDays": 7,
   "maxItems": 1800,
   "sources": [
@@ -8,14 +8,14 @@
       "id": "ge",
       "name": "ge",
       "url": "https://ge.globo.com/",
-      "lastSuccessAt": "2027-01-02T00:35:23Z",
+      "lastSuccessAt": "2027-01-02T01:35:16Z",
       "error": null
     },
     {
       "id": "palmeiras",
       "name": "Palmeiras Oficial",
       "url": "https://www.palmeiras.com.br/central-de-midia/noticias/",
-      "lastSuccessAt": "2027-01-02T00:35:23Z",
+      "lastSuccessAt": "2027-01-02T01:35:16Z",
       "error": null
     }
   ],
@@ -1767,6 +1767,23 @@
     }
   ],
   "items": [
+    {
+      "id": "1defdc30d13dcf76702a",
+      "title": "Ex-árbitro assistente FIFA comanda pré-temporada da arbitragem acreana; veja programação",
+      "url": "https://ge.globo.com/ac/noticia/2027/01/01/ex-arbitro-assistente-fifa-comanda-pre-temporada-da-arbitragem-acreana-veja-programacao.ghtml",
+      "sourceId": "ge",
+      "sourceName": "ge",
+      "publishedAt": "2027-01-02T00:54:29Z",
+      "topic": "esportes",
+      "region": "brasil",
+      "imageUrl": "https://s2-ge.glbimg.com/QyXGXrjBLOirLtE1-YlSeV3NAJA=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2027/0/R/BreSHeSLadndXNMfPdIQ/whatsapp-image-2027-01-01-at-19.37.40.jpeg",
+      "imageCredit": null,
+      "clubIds": [],
+      "sourceBrief": "Clériston Clay comanda instruções teóricas e práticas na Faculdade Unama e no Estádio Tonicão, em Rio Branco, neste fim de semana.",
+      "author": null,
+      "displayTimeZone": "America/Sao_Paulo",
+      "displayTimeZoneLabel": "Brasília"
+    },
     {
       "id": "61ff7bed1e450cdfde65",
       "title": "Maurinho projeta Parintins no cenário nacional e diz: \"A gente tem a obrigação de ser competitivo\"",
@@ -4190,23 +4207,6 @@
       "imageCredit": null,
       "clubIds": [],
       "sourceBrief": "Confira as atrações esportivas na edição de 31/12/2026 do Diário TV 1ª Edição.",
-      "author": null,
-      "displayTimeZone": "America/Sao_Paulo",
-      "displayTimeZoneLabel": "Brasília"
-    },
-    {
-      "id": "386605988ed75b00a0ef",
-      "title": "Paratleta alagoano conquista Corrida de São Silvestre: \"Maior prazer de representar o estado\"",
-      "url": "https://ge.globo.com/al/noticia/2026/12/31/paratleta-alagoano-conquista-corrida-de-sao-silvestre-maior-prazer-de-representar-o-estado.ghtml",
-      "sourceId": "ge",
-      "sourceName": "ge",
-      "publishedAt": "2026-12-31T20:00:58Z",
-      "topic": "esportes",
-      "region": "brasil",
-      "imageUrl": "https://s2-ge.glbimg.com/RzL8SnMAO2zvA6GlWo4QU562umA=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/w/S/L5tECQQzqLzB91YpXSwg/950702256-18481488496190685-8038483118565848238-n.jpg",
-      "imageCredit": null,
-      "clubIds": [],
-      "sourceBrief": "Givaldo Santos sobe ao pódio da maior prova de rua do Brasil.",
       "author": null,
       "displayTimeZone": "America/Sao_Paulo",
       "displayTimeZoneLabel": "Brasília"
@@ -7140,6 +7140,7 @@
       "imageUrl": "https://s2-ge.glbimg.com/4p9lSqko9Vq5tLXN0n57-ng4Tps=/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/H/R/jz04zASOe4N0TfufFlsA/colagem-1798649978625.jpg",
       "imageCredit": null,
       "clubIds": [
+        "ge-357",
         "ge-360"
       ],
       "sourceBrief": "Temporada teve bicampeonato estadual, acessos à elite, campanhas inéditas em competições nacionais e retorno de clubes tradicionais à Primeira Divisão.",
