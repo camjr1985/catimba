@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-02T07:00:59.000Z",
+  "updatedAt": "2027-01-02T07:12:47.248Z",
   "items": [
     {
       "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/novorizontino/noticia/2026/11/30/novorizontino-oficializa-renovacao-com-o-tecnico-enderson-moreira.ghtml",
@@ -1840,34 +1840,6 @@
       "generatedAt": "2026-12-31T00:03:11.956Z"
     },
     {
-      "url": "https://ge.globo.com/futebol/times/flamengo/noticia/2026/12/30/destaque-do-flamengo-em-2026-samuel-lino-cria-instituto-em-sua-cidade-natal-e-inspira-criancas.ghtml",
-      "paragraphs": [
-        "Samuel Lino, jogador do Flamengo, estendeu sua carreira fora dos gramados com um projeto social gerido pela sua mãe, atendendo 380 jovens em futebol, vôlei e judô.",
-        "Dona Vânia, que trabalhava em dois hospitais, se identifica com mães solteiras, inspiradas por suas próprias dificuldades."
-      ],
-      "summaryMethod": "catimba-local-summary-v1",
-      "sourceTitle": "Destaque do Flamengo em 2026, Samuel Lino cria instituto em sua cidade natal e inspira crianças",
-      "sourcePublishedAt": "2026-12-30T22:40:15Z",
-      "sourceContentSha256": "7db65f5fe16390ba8e360ce8c2efff9a37b2c9457f8897141871fdbc47ffdfb4",
-      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
-      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
-      "generatedAt": "2026-12-31T00:06:56.174Z"
-    },
-    {
-      "url": "https://ge.globo.com/futebol/times/fluminense/noticia/2026/12/31/veja-quanto-o-fluminense-recebera-pela-venda-de-riquelme-ao-bragantino.ghtml",
-      "paragraphs": [
-        "O Fluminense vendeu Riquelme ao Bragantino por US$ 8,5 milhões (R$ 48,6 milhões). O atacante, de 19 anos, era um dos principais ativos da base tricolor.",
-        "O clube manterá 80% dos direitos econômicos, enquanto Riquelme e seu representante têm 20% e 10%, respectivamente."
-      ],
-      "summaryMethod": "catimba-local-summary-v1",
-      "sourceTitle": "Veja quanto o Fluminense receberá pela venda de Riquelme ao Bragantino",
-      "sourcePublishedAt": "2026-12-31T07:00:00Z",
-      "sourceContentSha256": "a1aa43b53fc6a0de44df41c2ff29ce7da025a02b9693a442b4e44df1693d7d31",
-      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
-      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
-      "generatedAt": "2026-12-31T10:45:42.806Z"
-    },
-    {
       "url": "https://ge.globo.com/futebol/times/cruzeiro/noticia/2026/12/31/rainha-da-america-2026-artilheira-do-cruzeiro-byanca-brasil-amplia-hegemonia-do-brasil.ghtml",
       "paragraphs": [
         "Byanca Brasil, artilheira do Cruzeiro, venceu a votação do El País para o prêmio Rainha da América 2026, consolidando a hegemonia do Brasil.",
@@ -2022,6 +1994,38 @@
       "generatedAt": "2027-01-02T00:30:44.390Z"
     },
     {
+      "url": "https://ge.globo.com/futebol/times/atletico-mg/noticia/2027/01/02/solucao-para-o-ataque-dupla-retorna-ao-atletico-mg-e-mira-chance-no-mineiro.ghtml",
+      "paragraphs": [
+        "Atlético-MG conta com Cadu e João Marcelo para fortalecer ataque no Mineiro após período de empréstimo. O clube busca soluções para um setor que teve problemas em 2026, iniciando o estadual com jovens jogadores e experientes atacantes.",
+        "O Atlético-MG iniciará o Mineiro com um grupo formado por jovens jogadores e contará com Cadu e João Marcelo, que passaram por empréstimos recentemente."
+      ],
+      "summaryMethod": "catimba-local-summary-v1",
+      "sourceTitle": "Solução para o ataque? Dupla retorna ao Atlético-MG e mira chance no Mineiro",
+      "sourcePublishedAt": "2027-01-02T07:00:01Z",
+      "sourceContentSha256": "e723c957c756686fe40588c52ca19c939955982f7d349781804105bd8646a0c0",
+      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
+      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
+      "generatedAt": "2027-01-02T07:12:47.248Z"
+    },
+    {
+      "url": "https://ge.globo.com/ce/futebol/noticia/2027/01/02/veja-como-os-clubes-cearenses-chegam-para-a-copinha-2027.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Ceará, Fortaleza, Quixadá e Tirol são os representantes cearenses na competição."
+    },
+    {
+      "url": "https://ge.globo.com/futebol/times/cruzeiro/noticia/2027/01/02/menos-gastos-e-confianca-na-manutencao-cruzeiro-comemora-106-anos-em-nova-era-da-saf.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Clube faz aniversário de olho em títulos, mas em momento de redução de custos com o time profissional masculino."
+    },
+    {
+      "url": "https://ge.globo.com/futebol/times/fluminense/noticia/2027/01/02/fluminense-se-reapresenta-para-a-temporada-2027-sem-reforcos-e-com-elenco-ainda-em-aberto.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Diretoria ainda trabalha para reduzir a folha salarial."
+    },
+    {
       "url": "https://ge.globo.com/pb/futebol/times/serra-branca/noticia/2027/01/02/serra-branca-aposta-em-juventude-no-perfil-de-reforcos-para-a-temporada-2027.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -2034,16 +2038,82 @@
       "excerpt": "Treinador afirma que processo de reconstrução não diminui responsabilidade por conquistas; Tricolor não terá centroavante Anselmo Ramon na estreia contra o Petrolina."
     },
     {
+      "url": "https://ge.globo.com/pr/futebol/times/coritiba/noticia/2027/01/02/coritiba-no-paranaense-2027-time-base-reforcos-objetivo-e-agenda-de-jogos.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Coxa estreia contra o Cianorte, no dia 4 de janeiro, na Vila Capanema, em Curitiba."
+    },
+    {
+      "url": "https://ge.globo.com/pr/futebol/times/operario-pr/noticia/2027/01/02/operario-pr-no-paranaense-2027-time-base-reforcos-objetivo-e-agenda-de-jogos.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Fantasma é o atual bicampeão do Estadual e tenta manter o embalo mesmo sem Gabriel Boschilia."
+    },
+    {
+      "url": "https://ge.globo.com/pr/futebol/times/parana-clube/noticia/2027/01/02/parana-clube-no-paranaense-2027-time-base-reforcos-objetivo-e-agenda-de-jogos.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Estreia será no domingo, às 16h (de Brasília), contra o Paranavaí, na Vila Capanema."
+    },
+    {
+      "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2027/01/02/sem-concessoes-entenda-como-rigidez-norteia-negociacoes-com-elenco-do-botafogo-para-2027.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Clube traça parâmetros para renegociar vencimentos de atletas do grupo atual e não quer abrir exceções."
+    },
+    {
+      "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2027/01/02/elenco-do-corinthians-se-reapresenta-para-pre-temporada-com-baixas-e-valores-a-receber.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Estreia da equipe de Seedorf em 2027 acontece no próximo sábado, contra o Novorizontino, pelo Paulistão."
+    },
+    {
+      "url": "https://ge.globo.com/futebol/times/palmeiras/noticia/2027/01/02/nao-e-so-veiga-palmeiras-tem-mais-tres-jogadores-que-voltam-de-emprestimo-para-2027.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Gilberto, Luighi e Rômulo voltam ao Verdão na próxima semana, e diretoria estuda possibilidades para negociar o trio."
+    },
+    {
+      "url": "https://ge.globo.com/futebol/times/vasco/noticia/2027/01/02/carlos-vinicius-e-mosquera-se-apresentam-ao-vasco-para-iniciar-pre-temporada.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Dupla para o ataque se apresenta neste sábado para dar início aos treinamentos em 2027."
+    },
+    {
       "url": "https://ge.globo.com/pb/futebol/times/treze/noticia/2027/01/02/adriano-souza-ve-evolucao-do-treze-mas-cobra-melhora-no-ataque-antes-da-recopa.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Técnico destacou a boa adaptação do elenco ao novo esquema, mas demonstrou preocupação com a falta de gols nos amistosos antes da temporada 2027."
     },
     {
+      "url": "https://ge.globo.com/pe/futebol/campeonato-pernambucano/noticia/2027/01/02/sport-x-decisao-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Equipes estreiam na edição 2027 do Campeonato Pernambucano em partida na Ilha do Retiro."
+    },
+    {
+      "url": "https://ge.globo.com/pe/futebol/times/nautico/noticia/2027/01/02/anderson-jesus-ganha-espaco-entre-titulares-do-nautico-e-projeta-temporada-de-conquistas.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Zagueiro treinou entre os titulares durante a pré-temporada e deve começar o Campeonato Pernambucano entre os 11 escolhidos pelo técnico Bruno Pivetti."
+    },
+    {
+      "url": "https://ge.globo.com/pr/futebol/times/athletico-pr/noticia/2027/01/02/athletico-no-paranaense-2027-time-base-reforcos-objetivo-e-agenda-de-jogos.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Furacão repete fórmula da temporada passada e vai dar rodagem a jovens jogadores."
+    },
+    {
       "url": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/futebol/copa-sp-de-futebol-junior/noticia/2027/01/02/atletico-mg-x-ponte-preta-na-copinha-onde-assistir-ao-vivo-e-horario.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Times se enfrentam pela primeira rodada do Grupo 9, em Franca (SP)."
+    },
+    {
+      "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2027/01/02/santos-vai-incluir-diogenes-entre-idolos-eternos-e-pagar-auxilio-a-familia-apos-o-fim-do-contrato.ghtml",
+      "kind": "source-excerpt",
+      "generatedBy": "catimba-source-excerpt-v1",
+      "excerpt": "Presidente Marcelo Teixeira já tinha confirmado que o contrato do goleiro será cumprido."
     },
     {
       "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2027/01/02/cristiano-ronaldo-alisson-e-mais-veja-nomes-que-estao-nos-ultimos-seis-meses-de-contrato.ghtml",
@@ -2916,22 +2986,10 @@
       "excerpt": "Lance do lateral no Gauchão recebeu maior número de votos na enquete promovida pelo ge."
     },
     {
-      "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/31/tiquinho-soares-se-despede-nao-nasci-botafogo-mas-prometo-ser-para-sempre.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Atacantes não terão o vínculo renovado e ficarão livres no mercado a partir de 1º de janeiro."
-    },
-    {
       "url": "https://ge.globo.com/futebol/times/fluminense/noticia/2026/12/31/fluminense-usara-inicio-de-2027-para-observar-elenco-identificar-carencias-e-definir-futuros-de-jogadores.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Elenco conta com retornos de empréstimos, como Lavega e Lezcano, e ainda terá jovens da base no início do Carioca."
-    },
-    {
-      "url": "https://palmeiras.com.br/noticias/palmeiras-assegura-permanencia-da-zagueira-carla-tays-para-time-feminino/",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "O Palmeiras segue investindo na juventude e na solidez do seu sistema defensivo."
     },
     {
       "url": "https://ge.globo.com/go/futebol/times/vila-nova/noticia/2026/12/31/vila-nova-oficializa-a-contratacao-de-mailton-do-sao-paulo.ghtml",
@@ -2980,12 +3038,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Todas as partidas terão transmissão na RBS TV, sportv, Premiere ou Youtube de Gaúcha Esportes."
-    },
-    {
-      "url": "https://ge.globo.com/rs/futebol/campeonato-gaucho/noticia/2026/12/31/gauchao-2027-tem-tabela-divulgada-com-datas-e-horarios-confira.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Campeonato tem início em 9 de janeiro e termina em 7 de março."
     },
     {
       "url": "https://ge.globo.com/sp/campinas-e-regiao/futebol/times/guarani/noticia/2026/12/31/conselho-fiscal-expoe-crise-do-guarani-e-questiona-gastos-veja-valores.ghtml",
@@ -3048,12 +3100,6 @@
       "excerpt": "Clube está no mercado atrás de cinco jogadores para funções carentes no elenco."
     },
     {
-      "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/31/santos-vai-cumprir-contrato-de-diogenes-ate-o-fim-e-familia-tem-direito-a-seguro-de-vida.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Clube decide manter pagamentos à família do jogador até dezembro de 2028."
-    },
-    {
       "url": "https://ge.globo.com/sp/tem-esporte/futebol/noticia/2026/12/31/vasco-anuncia-emprestimo-de-spinelli-ao-mirassol.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -3094,12 +3140,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Evento une esporte e torcida no dia 31 de janeiro; kit do atleta inclui camisa especial, medalha, número de peito e hidratação."
-    },
-    {
-      "url": "https://ge.globo.com/futebol/times/sao-paulo/noticia/2026/12/31/sao-paulo-se-acerta-com-vila-nova-libera-mailton-mas-impoe-clausula-de-retorno-entenda.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Lateral-direito terá contrato com o Tricolor ampliado para ser emprestado por uma temporada."
     },
     {
       "url": "https://ge.globo.com/pi/futebol/times/flamengo-pi/noticia/2026/12/31/tonet-avalia-teste-contra-teresina-e-aponta-potencial-de-crescimento-do-flamengo-pi-para-2027.ghtml",
@@ -3516,12 +3556,6 @@
       "excerpt": "Leão do Sul soma duas vitórias e um empate em três jogos-treino, sem sofrer gols."
     },
     {
-      "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/30/brenner-desperta-interesse-do-cincinnati-e-de-outros-clubes-da-mls-veja-o-que-o-vasco-pensa.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Atacante defendeu o Cincinnati antes de chegar ao Vasco, que já esteve aberto a negociação no meio do ano."
-    },
-    {
       "url": "https://ge.globo.com/pe/futebol/times/nautico/noticia/2026/12/30/nautico-confirma-contratacao-do-atacante-kleiton-pego-ex-paysandu-para-2027.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -3664,12 +3698,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Responsável pela investigação, Lauro Coelho Ferreira Neto apura se outras falhas agravaram instabilidade da embarcação."
-    },
-    {
-      "url": "https://ge.globo.com/pi/futebol/noticia/2026/12/30/retrospectiva-2026-atletico-pi-piaui-river-pi-e-flamengo-pi-fazem-campanhas-historicas-no-ano.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Temporada teve bicampeonato estadual, acessos à elite, campanhas inéditas em competições nacionais e retorno de clubes tradicionais à Primeira Divisão."
     },
     {
       "url": "https://ge.globo.com/pe/futebol/times/santa-cruz/noticia/2026/12/30/santa-cruz-oficializa-contratacao-do-volante-joao-vitor-ex-londrina.ghtml",
@@ -3900,22 +3928,10 @@
       "excerpt": "Treinador teve nome publicado no BID da CBF nesta terça-feira, assim como o auxiliar César Lucena e jogadores contratados para 2027."
     },
     {
-      "url": "https://ge.globo.com/futebol/times/atletico-mg/noticia/2026/12/29/atletico-mg-encaminha-emprestimo-de-junior-santos-a-clube-da-serie-a.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Clube tem tratativas avançadas com o Juventude."
-    },
-    {
       "url": "https://ge.globo.com/ma/futebol/times/luminense/noticia/2026/12/29/alajhony-silva-destaca-evolucao-do-luminense-na-pre-temporada-estamos-muito-motivados.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Leão de Paço está na quarta semana de preparação para o Campeonato Maranhense de 2027."
-    },
-    {
-      "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/29/corinthians-define-gabriel-amaral-como-novo-tecnico-do-sub-17.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Profissional assume cargo após Guilherme Nascimento, ex-treinador da categoria, ser promovido à comissão técnica do time principal."
     },
     {
       "url": "https://ge.globo.com/ma/futebol/times/imperatriz/noticia/2026/12/29/imperatriz-enfrenta-o-aguia-de-maraba-em-segundo-amistoso-da-pre-temporada.ghtml",
@@ -4230,12 +4246,6 @@
       "excerpt": "Elenco mantém paralisação iniciada na última segunda-feira; presidente Luiz Torrano se manifesta sobre situação e projeta acerto antes da virada do ano."
     },
     {
-      "url": "https://ge.globo.com/pe/futebol/noticia/2026/12/29/nautico-esta-cedendo-o-atacante-kayon-por-emprestimo-ao-avai.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Revelado na base alvirrubra, jogador de 22 anos disputou a Série C de 2026 pelo Botafogo-PB; zagueiro Índio também será emprestado."
-    },
-    {
       "url": "https://ge.globo.com/ac/futebol/times/humaita/noticia/2026/12/29/humaita-acerta-contratacao-de-atacante-ex-madureira-para-disputa-do-acreano-2027.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -4330,12 +4340,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Belo faz último jogo-treino do ano nesta quarta, contra o Santa Cruz-RN, na Maravilha do Contorno."
-    },
-    {
-      "url": "https://ge.globo.com/pe/futebol/times/sport/noticia/2026/12/29/sport-aposta-em-fabio-matias-por-perfil-de-trabalho-com-jovens-e-orcamento-reduzido.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Diretor de futebol Augusto Caldas destaca perfil do treinador, que tem experiência na formação de jovens e capacidade de trabalhar com orçamento limitado."
     },
     {
       "url": "https://ge.globo.com/pr/futebol/times/coritiba/noticia/2026/12/29/tecnico-efetivado-pelo-coritiba-ganha-voto-de-confianca-e-assume-maior-desafio-da-carreira-sonho.ghtml",
@@ -4722,12 +4726,6 @@
       "excerpt": "Elenco se reapresenta, e goleiro de 39 anos realiza o seu primeiro treino com o restante do elenco rubro-negro."
     },
     {
-      "url": "https://ge.globo.com/pr/futebol/noticia/2026/12/27/athletico-acerta-emprestimo-do-meia-alejandro-garcia-ao-ceara.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Jogador colombiano estava fora dos planos do Furacão e reforça o Vozão para 2027."
-    },
-    {
       "url": "https://ge.globo.com/sc/futebol/noticia/2026/12/27/hercilio-luz-fara-jogo-treino-com-o-juventude-na-quarta-feira.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -4774,12 +4772,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "O confronto foi disputado no CT Pereira dos Santos, em São José de Ribamar, e contou com a presença de torcedores."
-    },
-    {
-      "url": "https://ge.globo.com/pr/futebol/times/coritiba/noticia/2026/12/27/coritiba-contrata-ex-botafogo-e-bahia-como-auxiliar-tecnico-permanente-veja-detalhes.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Felipe Lucena volta ao Coxa após passagem com Eduardo Barroca em 2020 e vai trabalhar ao lado de Guilherme Bossle."
     },
     {
       "url": "https://ge.globo.com/sc/futebol/noticia/2026/12/27/criciuma-aceita-proposta-e-gui-lobo-deve-ser-anunciado-na-chapecoense-em-breve.ghtml",
