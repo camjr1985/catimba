@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-02T00:00:40.349Z",
+  "updatedAt": "2027-01-02T00:30:44.390Z",
   "items": [
     {
       "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/novorizontino/noticia/2026/11/30/novorizontino-oficializa-renovacao-com-o-tecnico-enderson-moreira.ghtml",
@@ -2008,6 +2008,20 @@
       "generatedAt": "2027-01-02T00:00:40.349Z"
     },
     {
+      "url": "https://ge.globo.com/futebol/times/fluminense/noticia/2027/01/01/fluminense-anuncia-inscritos-para-a-copinha-2027-veja-lista.ghtml",
+      "paragraphs": [
+        "O Fluminense anunciou a lista de jogadores inscritos para a Copa São Paulo de Futebol Júnior de 2027 e viaja neste sábado para Osasco.",
+        "A estreia está prevista para 4 de janeiro contra o Fast Club, com atletas de cinco nacionalidades."
+      ],
+      "summaryMethod": "catimba-local-summary-v1",
+      "sourceTitle": "Fluminense anuncia inscritos para a Copinha 2027; veja lista",
+      "sourcePublishedAt": "2027-01-01T23:14:55Z",
+      "sourceContentSha256": "5497df892f02443dee8882f92b1dffc8d16f9373ae1289b55ff4f665f766f843",
+      "modelId": "Qwen/Qwen2.5-7B-Instruct-GGUF",
+      "modelRevision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
+      "generatedAt": "2027-01-02T00:30:44.390Z"
+    },
+    {
       "url": "https://ge.globo.com/am/futebol/times/parintins/noticia/2027/01/01/maurinho-projeta-parintins-no-cenario-nacional-e-diz-a-gente-tem-a-obrigacao-de-ser-competitivo.ghtml",
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
@@ -2018,12 +2032,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Astro do Dallas Mavericks aparece atrás apenas de Victor Wembanyama e Luka Doncic em ranking divulgado nesta sexta-feira."
-    },
-    {
-      "url": "https://ge.globo.com/futebol/times/fluminense/noticia/2027/01/01/fluminense-anuncia-inscritos-para-a-copinha-2027-veja-lista.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Equipe comandada por Fred viaja neste sábado e estreia no dia 4 de janeiro."
     },
     {
       "url": "https://ge.globo.com/paralimpiadas/noticia/2027/01/01/novas-regras-antidoping-entram-em-vigor-no-esporte-paralimpico-veja-o-que-muda.ghtml",
@@ -3632,12 +3640,6 @@
       "kind": "source-excerpt",
       "generatedBy": "catimba-source-excerpt-v1",
       "excerpt": "Responsável pela investigação, Lauro Coelho Ferreira Neto apura se outras falhas agravaram instabilidade da embarcação."
-    },
-    {
-      "url": "https://ge.globo.com/pi/futebol/noticia/2026/12/30/retrospectiva-2026-atletico-pi-piaui-river-pi-e-flamengo-pi-fazem-campanhas-historicas-no-ano.ghtml",
-      "kind": "source-excerpt",
-      "generatedBy": "catimba-source-excerpt-v1",
-      "excerpt": "Temporada teve bicampeonato estadual, acessos à elite, campanhas inéditas em competições nacionais e retorno de clubes tradicionais à Primeira Divisão."
     },
     {
       "url": "https://ge.globo.com/pe/futebol/times/santa-cruz/noticia/2026/12/30/santa-cruz-oficializa-contratacao-do-volante-joao-vitor-ex-londrina.ghtml",
